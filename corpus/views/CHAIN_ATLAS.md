@@ -28,13 +28,13 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 | `X.safetychain0901` | 2026-09-01 | `SAFETY_CHAIN.md` | Safety(3): for every pair-free T, |T| >= 3, the triple-sum counts are never h-periodic mod 4 -- 'the whole prize obligation on the safety side' | ⬜ `X.safetychain0901.safety3` |
 | `X.digital0825` | 2026-08-25 | `THE_DIGITAL_PROOF.md` | the FRI challenge is a receipt; soundness at capacity is its audit; delta* = 1 - rho - a*/n off the exact ladder | ⬜ `X.digital0825.answer`, ✅ `X.digital0825.vacuity` |
 | `X.lean0825` | 2026-08-25 | `notes/LEAN_THE_PROOF_20260825.md` | THE_PROOF's elementary lemmas machine-checked in terminal-lean (Chain/*): 3034 jobs, 0 sorries, axioms-clean | ✅ `X.lean0825.antichain`, ✅ `X.lean0825.bridge`, ✅ `X.lean0825.chart`, ✅ `X.lean0825.fold`, ✅ `X.lean0825.gap`, ✅ `X.lean0825.gate`, ✅ `X.lean0825.pinpay`, ✅ `X.lean0825.slack` |
-| `X.proof0825` | 2026-08-25 | `THE_PROOF.md` | delta* = 1 - rho - a*/n two-sided, a* = 2^{s*-1} + 1 = 4097 at n = 2^20 (s* = ceil(log2(c n/A)), c = log2(3)/2) | ✅ `X.proof0825.list`, ⬜ `X.proof0825.menu`, ❌ `X.proof0825.theorem` |
+| `X.proof0825` | 2026-08-25 | `THE_PROOF.md` | delta* = 1 - rho - a*/n two-sided, a* = 2^{s*-1} + 1 = 4097 at n = 2^20 (s* = ceil(log2(c n/A)), c = log2(3)/2) | ❌ `X.proof0825.list`, ⬜ `X.proof0825.menu`, ❌ `X.proof0825.theorem` |
 | `X.beautiful0824` | 2026-08-24 | `THE_BEAUTIFUL_CHAIN.md` | FRI is sound at capacity iff its own fold collapses more than it creates: |Bad| <= sum_t |F^(t)|/fibre(t), a* = max(2, least rung whose census fits) | ⬜ `X.beautiful0824.chain` |
 | `X.paper0823` | 2026-08-23 | `CHAIN_PAPER.md` | Theorem A (attack, unconditional) and Theorem B (safety at the answer point, modulo the census law and cleanness) | ⬜ `X.paper0823.prize` |
 | `X.landing0820` | 2026-08-20 | `LANDING_DIGITAL.md` | delta* = (n - kappa - 2)/n (rung a = 2); the attack side finished; the safety side reduced to the Keystone (K1), (K2) and TIV(n, p) | ⬜ `X.landing0820.theorem` |
 | `X.ledger0820` | 2026-08-20 | `CHAIN.md` | Theorem A outright; Theorem B (delta*_mca = 1 - rho - 2/n in the band) modulo K1 + K3 + the quotient collapse; Theorem C at a named prime | ⬜ `X.ledger0820.C16` |
 | `X.parametric0820` | 2026-08-20 | `notes/CHAIN_PARAMETRIC.md` | soundness <=> X + log2(1 + Theta) <= A, X = log2 C(h, m/2): Parts I-V unconditional and instance-free; K1-K3 open | ⬜ `X.parametric0820.soundness` |
-| `X.answers0816` | 2026-08-16 | `THE_ANSWERS.md` | at RS[F, mu_256, 128], eps* = 2^-128, p ~ 2^255: delta*_mca = 125/256, delta*_list = 126/256 (m = 1), conditionally | ⬜ `X.answers0816.list`, ⬜ `X.answers0816.list_m`, ⬜ `X.answers0816.mca` |
+| `X.answers0816` | 2026-08-16 | `THE_ANSWERS.md` | at RS[F, mu_256, 128], eps* = 2^-128, p ~ 2^255: delta*_mca = 125/256, delta*_list = 126/256 (m = 1), conditionally | ⬜ `X.answers0816.list`, ✅ `X.answers0816.list_m`, ⬜ `X.answers0816.mca` |
 | `X.reduction0816` | 2026-08-16 | `THE_REDUCTION.md` | (old target n = 256, delta* = 1 - rho - 2/n) the attack half reduced to one number rho_sigma(p minus 0) <= 6.2147, closed by semistability + the RSD conjecture; the safety half untouched | ⬜ `X.reduction0816.attack`, ⬜ `X.reduction0816.safety` |
 | `X.links0814` | 2026-08-14 | `notes/PROOF_CHAIN_20260814.md` | eps_mca <= poly(n)/q uniformly in q, closing the 128-bit budget with ~83 bits to spare; with Cho26's cap the threshold is pinned in [1 - rho - 2^-7.99, 1 - rho - 2^-9] | ⬜ `X.links0814.prize` |
 | `X.ag0813` | 2026-08-13 | `notes/PROOFCHAIN_ag_20260813.md` | eps(delta) = Theta~(max(L(delta), C(n, (1-delta)n)/p^h)), delta* = min(r_E, delta_rung) at the four rates, modulo Lemma K | ⬜ `X.ag0813.prize` |
@@ -1056,9 +1056,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 *File:* `THE_PROOF.md`  
 *Note:* six steps, one chart, one determinant, one budget; revised through R538 (2026-08-30). Supersedes THE_DIGITAL_PROOF as the presentation (R518). S041 (08-30): the operative safety gap moved to SAFETY.md 7 / THE_PROTOCOL 9. The corpus later moved the safety half one bracket, to a* = 8193 (K.coding.the_safety_half_was_a_bracket_too_optimistic), so the theorem as written is refuted on its safety side; its mechanisms stand
 
-- ✅ **the list half (R536)** `X.proof0825.list` — chain: *[P], verified both directions*
+- ❌ **the list half (R536)** `X.proof0825.list` — chain: *[P], verified both directions*
   MCA pays a-1, the list pays a: MCA binds at every rate, the list follows one rung later, DEEP comes free
-  - route ✅ *one condition longer*: proved by `K.coding.the_list_is_not_a_second_open_problem` (PROVED/LIVE)
+  - route ❌ *one condition longer*: proved by `K.coding.the_list_is_not_a_second_open_problem` (PROVED/SUPERSEDED)
   - ↔ same_role `X.paper0823.listside` — THE_PROOF closes the monomial-family list half; the universal/interleaved half stays in its open item 5
 - ⬜ **open 4: the menu** `X.proof0825.menu` — chain: *open*
   a*(rho) per row, the 1/8 instantiation at M = 2048, the intermediate-rung attack at rates below 1/2
@@ -1342,9 +1342,10 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
           - ↔ same_role `X.parametric0820.K3` — K3 is a disjunction: the RSD input, or a direct bound on rho_sigma(p minus 0)
           - ↔ same_role `X.reduction0816.rsd` — the same external conjecture closes THE_REDUCTION's residual
   - ↔ same_role `X.proof0825.list` — the list answer one rung above MCA (08-16) / MCA binds and the list follows one condition later (08-26)
-- ⬜ **the list answer for constant m >= 2** `X.answers0816.list_m` — chain: *[OPEN]*
+- ✅ **the list answer for constant m >= 2** `X.answers0816.list_m` — chain: *[OPEN]*
   conjecturally the same 126/256
   - route ⬜ *fold embedding (a,b) -> a(x^2) + x b(x^2) + [GGR11] Lemma 2.10*: gap: R331: GGR11 evidence provably insufficient at the prize point
+  - route ✅ *random projection over F (prize range, eps*^2|F| < 1)*: proved by `K.coding.interleaving_is_free_for_the_list_in_the_prize_range` (PROVED/LIVE)
   - ↔ same_role `X.paper0823.listside` — interleaving degree m >= 2
 - ⬜ **1 the Grand MCA answer: 125/256** `X.answers0816.mca` — chain: *conditional; attack tag withdrawn by R331*
   delta*_mca = 125/256 = 0.48828125 (rung 3 at n = 256)
@@ -1791,7 +1792,7 @@ flowchart TD
     X_answers0816_g2["⬜ (G2) the unit-theta evaluation"]
     X_answers0816_list["⬜ 2 the Grand List answer (m = 1): 126/256"]
     X_answers0816_list_attack["✅ list attack side"]
-    X_answers0816_list_m["⬜ the list answer for constant m >= 2"]
+    X_answers0816_list_m["✅ the list answer for constant m >= 2"]
     X_answers0816_list_safety["⬜ list safety side"]
     X_answers0816_mca["⬜ 1 the Grand MCA answer: 125/256"]
     X_answers0816_mca_attack["⬜ MCA attack side"]
@@ -2055,7 +2056,7 @@ flowchart TD
     X_proof0825_fold["✅ 5 step two: the fold preserves the gap"]
     X_proof0825_gap["✅ 4 step one: a lie is a gapped locator"]
     X_proof0825_gate["⬜ 8 step five: the gate (the staircase is Lucas)"]
-    X_proof0825_list["✅ the list half (R536)"]
+    X_proof0825_list["❌ the list half (R536)"]
     X_proof0825_menu["⬜ open 4: the menu"]
     X_proof0825_pinpay["✅ 6 step three: pin or pay"]
     X_proof0825_residue["⬜ open 1: the safety residue"]

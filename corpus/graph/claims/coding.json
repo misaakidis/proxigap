@@ -3563,6 +3563,39 @@
   "status": "PROVED",
   "verified_how": "explains rather than extends: the classical bounds extract everything the place infinity contains"
  },
+ "K.coding.interleaving_is_free_for_the_list_in_the_prize_range": {
+  "concepts": [
+   "C.interleaved_code",
+   "C.list_decoding"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "C.interleaved_code"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.delta_star.LD",
+  "payoff": "closes O6 in the prize range; [GGR11] is not needed",
+  "provenance": [
+   {
+    "anchor": "THE LIST CHALLENGE AT `8193`: INTERLEAVING IS FREE IN THE PRIZE RANGE",
+    "commit": "a4fca430",
+    "date": "2026-10-20",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A random combination of the m rows keeps L0 interleaved list members distinct unless it hits one of C(L0,2) hyperplanes, so whenever eps*^2|F| < 1 (exactly |F| < 2^256 at eps* = 2^-128) the list challenge has the same answer for every interleaving degree m, for every F-linear code.",
+  "status": "PROVED",
+  "verified_how": "[P] three-line proof (linearity, agreement sets preserved, collision probability <= 1/|F| per pair); [T] o026ug(a): 594 words, 171072 projections over F_17"
+ },
  "K.coding.jlr26_is_withdrawn": {
   "concepts": [
    "C.retraction_ledger"
@@ -7312,6 +7345,46 @@
   "status": "MEASURED",
   "verified_how": "measured through three refinements, each of which closes most of the previous open set and reproduces the same question"
  },
+ "K.coding.the_list_does_not_follow_mca_one_rung_later_at_8193": {
+  "concepts": [
+   "C.list_decoding"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.list_pays_one_more_condition"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.interleaving_is_free_for_the_list_in_the_prize_range"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.interleaving_is_free_for_the_list_in_the_prize_range"
+   }
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "object": "O.delta_star.LD",
+  "payoff": "the list challenge is a second open problem: its safety half is a list bound for smooth RS between the counting threshold 4114 and 8191, not a corollary of MCA",
+  "provenance": [
+   {
+    "anchor": "THE LIST CHALLENGE AT `8193`: INTERLEAVING IS FREE IN THE PRIZE RANGE",
+    "commit": "a4fca430",
+    "date": "2026-10-20",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "At 8193 the list does not follow MCA one rung later: the two-term bracket is bought by the free certificate, which a list pays (e_M(T)=0, at most C(128,63)=2^124.15 at rung 8192), and counting attacks the list only at rungs <= 4113 (BLS12-381, rate 1/2). List safety at rung a follows from CA safety of RS[n/2-1] at a+1; the answer rung lies in [4114, 8192] given that.",
+  "status": "PROVED",
+  "verified_how": "[P] monomial identity + [CS25] Thm 2 + exact average list; [T] o026ug(b)-(e): identity over F_17, average over F_5, two-term word lists at n=64 mod 998244353 (497 pierced, 7 listed), odd dimension k'=31. The conjecture that the answer is the counting threshold 4114 is [C] and not part of this claim."
+ },
  "K.coding.the_list_half_is_not_optional": {
   "concepts": [
    "C.list_decoding"
@@ -7368,6 +7441,7 @@
   "holds_in": [
    "G.smooth"
   ],
+  "killed_by": "a4fca430",
   "object": "O.delta_star.LD",
   "payoff": "if it holds, it halves the prize -- and it is in direct tension with the incumbents' framing, which is worth stating rather than hiding",
   "provenance": [
@@ -7379,10 +7453,12 @@
    }
   ],
   "read_depth": "NOTE",
-  "standing": "LIVE",
+  "standing": "SUPERSEDED",
   "statement": "MCA binds at every rate, so delta* is set by MCA and the list follows one condition later; DEEP comes free. Both bounds are verified, so the list half is a corollary here rather than a second open problem.",
   "status": "PROVED",
-  "verified_how": "[P] R536, both bounds verified"
+  "superseded_by": "K.coding.the_list_does_not_follow_mca_one_rung_later_at_8193",
+  "verified_how": "[P] R536, both bounds verified",
+  "why_closed": "Computed at the old answer point 4097, where the counting threshold (about 4096 at 256-bit fields) coincided with the staircase answer. At 8193 the two-term bracket does not transfer to lists (the list pays the free certificate) and counting attacks the list only at rungs <= 4113; 'MCA binds at every rate' and the safety direction (list at a <= CA of RS[n/2-1] at a+1) stand."
  },
  "K.coding.the_live_risk_is_that_safety_at_8193_may_be_false": {
   "concepts": [

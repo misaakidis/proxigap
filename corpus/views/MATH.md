@@ -8205,7 +8205,7 @@ w agrees with f on A (|A| = k'+1)  <=>  e_A(f) = (1/u) sum_{x in mu_u} f(x) x V^
 MCA pays a - 1 conditions, the list pays a -- the same bill, one line longer.   MCA BINDS AT EVERY RATE, so delta* is set by MCA and the list follows;  DEEP comes free
 ```
 - EQUATION, PROVED
-- holds when: both bounds verified. The list is therefore NOT a second open problem
+- holds when: both bounds verified. The list is therefore NOT a second open problem [FENCE 2026-10-20, round note §174 (a4fca430): the condition count stands and is a theorem as the monomial identity with partner RS[n/2-1]; 'the list follows one rung later' and 'NOT a second open problem' held at the old answer point 4097 only. At 8193 counting attacks the list at rung <= 4113 and the two-term bracket does not transfer, so the list answer rung lies in [4114, 8192]; see K.coding.the_list_does_not_follow_mca_one_rung_later_at_8193]
 - regimes: G.smooth
 - verified: [P] R536, both bounds verified
 - `988838d` SYNTHESIS_SESSION_517_536_20260825.md

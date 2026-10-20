@@ -183,4 +183,16 @@ audit · 08-20: rung 2, over the allowance on 08-23 · 08-25: a* = 4097, safety 
   route:** read that subproblem's "Tried" and `chain_step` on its lineage. Summaries overstate: trust a status only when
   a corpus node or a harness backs it.
 
+## 8. The second challenge: list size (added after round note §174)
+
+- **Interleaving is free in the prize range** (`K.coding.interleaving_is_free_for_the_list_in_the_prize_range`): a random projection reduces
+  every `m` to `m = 1` when `ε*²|𝔽| < 1`, i.e. `|𝔽| < 2^256`. O6 is closed there.
+- **The list does not follow MCA one rung later at 8193** (`K.coding.the_list_does_not_follow_mca_one_rung_later_at_8193`, superseding R536's
+  `K.coding.the_list_is_not_a_second_open_problem`):
+  - counting attacks the list at every rung `≤ 4113` (BLS12-381, rate ½);
+  - the two-term bracket does not transfer, because a list pays the free certificate;
+  - list safety at rung `a` ⟸ CA safety of `RS[n/2−1]` at `a+1`.
+- **The list answer** is rung `∈ [4114, 8192]` given that; `[C]` it is the counting threshold `4114`. Its safety half — a list bound for smooth
+  RS between `4114` and `8191` — is a **fifth open subproblem**, independent of R and L1–L3.
+
 Status: a map, no new result. The prize is not proved.

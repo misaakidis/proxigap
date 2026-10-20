@@ -8689,3 +8689,20 @@ step carries `refuted_by`, so the proposal's chain root compiles BROKEN. The bre
 - The 08-14 season identity (COMMIT depth).
 - The safety criterion (DERIV).
 - CHAIN_PARAMETRIC Parts I–V (a superseded whole with two known errors).
+
+## Batch 118 — the list challenge at 8193 (round note §174, a4fca430), 2026-10-20
+
+Incremental, one commit. Banked:
+- `K.coding.interleaving_is_free_for_the_list_in_the_prize_range` (PROVED, ⟨any⟩): a random projection reduces every interleaving degree to
+  m = 1 whenever ε*²|𝔽| < 1, which is exactly |𝔽| < 2^256 at ε* = 2^−128. The chain step `X.answers0816.list_m` gains a route discharged by it.
+- `K.coding.the_list_does_not_follow_mca_one_rung_later_at_8193` (PROVED, G.prize_deployed). It **supersedes**
+  `K.coding.the_list_is_not_a_second_open_problem` (R536), killed_by a4fca430:
+  - at 8193 counting attacks the list at rungs ≤ 4113;
+  - the two-term bracket does not transfer, because a list pays the free certificate;
+  - the safety direction stands with partner RS[n/2−1].
+  The conjecture that the list answer is the counting threshold 4114 is [C] and kept out of the claim.
+- `M.list_pays_one_more_condition` is fenced in `holds_when`, not superseded: the condition count is still true (the monomial identity);
+  only "the list follows" and "not a second open problem" were tied to 4097.
+
+Effect on the atlas: `X.proof0825.list` compiles BROKEN, because its only route rested on the superseded claim. That is the intended
+reading: at 8193 it no longer holds. `X.answers0816.list_m` compiles PROVED.

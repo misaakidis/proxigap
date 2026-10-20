@@ -636,7 +636,7 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "both bounds verified. The list is therefore NOT a second open problem",
+  "holds_when": "both bounds verified. The list is therefore NOT a second open problem [FENCE 2026-10-20, round note §174 (a4fca430): the condition count stands and is a theorem as the monomial identity with partner RS[n/2-1]; 'the list follows one rung later' and 'NOT a second open problem' held at the old answer point 4097 only. At 8193 counting attacks the list at rung <= 4113 and the two-term bracket does not transfer, so the list answer rung lies in [4114, 8192]; see K.coding.the_list_does_not_follow_mca_one_rung_later_at_8193]",
   "kind": "EQUATION",
   "payoff": "collapses the two Grand Challenges to one question plus a corollary, which is the strongest possible form of the scope claim if it holds",
   "provenance": [

@@ -307,6 +307,12 @@
    {
     "gap": "R331: GGR11 evidence provably insufficient at the prize point",
     "name": "fold embedding (a,b) -> a(x^2) + x b(x^2) + [GGR11] Lemma 2.10"
+   },
+   {
+    "name": "random projection over F (prize range, eps*^2|F| < 1)",
+    "discharged_by": [
+     "K.coding.interleaving_is_free_for_the_list_in_the_prize_range"
+    ]
    }
   ],
   "source": [
