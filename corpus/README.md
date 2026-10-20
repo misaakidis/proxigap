@@ -18,7 +18,10 @@ October notes: the radix-2 framework, places, Kummer, fold-clock and closing-pro
 | **quarantined** | 8 items awaiting adjudication (one is a live challenge to the answer point) |
 
 **The chain atlas** (`views/CHAIN_ATLAS.md`, MCP `chains` / `chain_step`) holds the repository's proof
-chains as written, compiled against the graph, with every parallel route and closed attempt per step.
+chains as written, compiled against the graph, with every parallel route and closed attempt per step:
+39 chains from 2026-07-21 to 10-18, 292 steps, 29 `same_statement` clusters. Each step is compiled to
+PROVED, LEAN (machine-checked; the Lean projects were rebuilt to check), CONDITIONAL, ASSUMED,
+UNBANKED (proved in its note, no corpus node), OPEN or BROKEN (rests on, or is refuted by, the graph).
 
 **Start at `HINTS_FOR_THE_PROVER.md` § "Read first — 2026-10-20"** for where the prize stands
 and the ranked frontier.

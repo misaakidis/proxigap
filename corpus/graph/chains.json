@@ -29,6 +29,36 @@
   "target": "at RS[F, mu_256, 128], eps* = 2^-128, p ~ 2^255: delta*_mca = 125/256, delta*_list = 126/256 (m = 1), conditionally",
   "title": "THE ANSWERS: the programme's answers to the two Grand Challenges"
  },
+ "X.architecture0810": {
+  "date": "2026-08-10",
+  "file": "notes/ORCH_the_proof_architecture.md",
+  "note": "partly superseded the same day (ORCH_the_product_pin): the product-pin family moves the banked delta* one rung; L4's target becomes 'the momentum shell is the maximum'",
+  "source": [
+   {
+    "anchor": "## 5. THE SHAPE OF THE FINISHED PROOF",
+    "commit": "a6bbacde",
+    "date": "2026-08-10",
+    "file": "notes/ORCH_the_proof_architecture.md"
+   }
+  ],
+  "target": "L1 + L2 + L3 reduce both challenges to u = 256; L4 the list upper half; C.7 + L5 the list lower half; DG25 the MCA lower half; L6 the MCA upper half",
+  "title": "THE PROOF ARCHITECTURE: the prize factors into six lemmas"
+ },
+ "X.assembly0813": {
+  "date": "2026-08-13",
+  "file": "notes/PRIZE_ASSEMBLY_20260813.md",
+  "note": "audit flag in the file: the long-carried strip floor 0.46472 is not re-certified; 0.40625 is the number stood behind",
+  "source": [
+   {
+    "anchor": "> **Theorem P3 (the pin).**",
+    "commit": "7f4aca1a",
+    "date": "2026-08-13",
+    "file": "notes/PRIZE_ASSEMBLY_20260813.md"
+   }
+  ],
+  "target": "an unconditional two-sided pin delta* in [0.40625, 0.496078] at n = 2^20, b = 255; the strip between is irreducibly a counting problem",
+  "title": "THE PRIZE, PROVED TO ITS BOUNDARY: the unconditional pin and the irreducibility theorem"
+ },
  "X.beautiful0824": {
   "date": "2026-08-24",
   "file": "THE_BEAUTIFUL_CHAIN.md",
@@ -43,6 +73,36 @@
   ],
   "target": "FRI is sound at capacity iff its own fold collapses more than it creates: |Bad| <= sum_t |F^(t)|/fibre(t), a* = max(2, least rung whose census fits)",
   "title": "THE BEAUTIFUL CHAIN: the proof as it wants to be written (rev 3)"
+ },
+ "X.book0811": {
+  "date": "2026-08-11",
+  "file": "notes/ORCH_the_proof_from_the_book.md",
+  "note": "BIT-GAIN 0; five routes killed, each with the number that kills it",
+  "source": [
+   {
+    "anchor": "## 2. The one-extra-point architecture",
+    "commit": "30b64c1d",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_proof_from_the_book.md"
+   }
+  ],
+  "target": "the list bound at delta* from (I) an inverse theorem at the shell and (II) a fibre bound: 2^20 . (fibre) <= 2^128",
+  "title": "THE PROOF FROM THE BOOK: the one-extra-point architecture"
+ },
+ "X.c1plan0724": {
+  "date": "2026-07-24",
+  "file": "notes/COMPLETION_PLAN_C1.md",
+  "note": "the July framing (p ~ n^2, the Gauss-pair sheaf family); the moment/tensor route is a two-sided dead end; everything reduces to Missing Lemma X",
+  "source": [
+   {
+    "anchor": "## 0. The one-paragraph situation",
+    "commit": "b38e88ee",
+    "date": "2026-07-24",
+    "file": "notes/COMPLETION_PLAN_C1.md"
+   }
+  ],
+  "target": "C1, arithmetic self-averaging: quenched worst-case = annealed up to the classified exceptional family {1217, 1249, 2113, 2273, 2657}",
+  "title": "C1 completion plan: the roadmap to finish the proofs (July framing)"
  },
  "X.closing": {
   "absorbs": [
@@ -79,6 +139,36 @@
   ],
   "target": "assume (K1) and (K2): delta*_C = 1 - rho - a*/n two-sided, a* = 8193 at rate 1/2 (BLS12-381)",
   "title": "THE COMPLETE CHAIN: the prize as one theorem with two hypotheses"
+ },
+ "X.compression0810": {
+  "date": "2026-08-10",
+  "file": "notes/ORCH_the_elementary_chain.md",
+  "note": "the one-hyperplane bound was falsified the same hour (weight-1 errors), repaired as a stratified count; the toy anomaly was resolved the same day as the product-pin theorem, which killed the crystal-extremal clause",
+  "source": [
+   {
+    "anchor": "## 1. THE COMPRESSION CHAIN — five links, each elementary",
+    "commit": "7e3e6fe7",
+    "date": "2026-08-10",
+    "file": "notes/ORCH_the_elementary_chain.md"
+   }
+  ],
+  "target": "count squarefree divisors of z^u - 1 in affine subspaces of coefficient space; the budget 2^128 = sqrt(2^256)",
+  "title": "THE ELEMENTARY CHAIN (08-10): the upper half as squarefree divisors of z^u - 1 in affine subspaces"
+ },
+ "X.conditional0721": {
+  "date": "2026-07-21",
+  "file": "notes/conditional_chain.md",
+  "note": "outcome (ii): the conjecture supplies step 3 only; the provisional conjecture is false as stated at list-face parameters (3.1)",
+  "source": [
+   {
+    "anchor": "## 1. The chain, step by step",
+    "commit": "d4fbf49a",
+    "date": "2026-07-21",
+    "file": "notes/conditional_chain.md"
+   }
+  ],
+  "target": "Lambda_max(m) <= n^{o(1)} for 1 - sqrt(rho) < delta < 1 - rho - C/log n (p ~ n^2), hence the list challenge in the interior band",
+  "title": "The conditional chain: divisibility conjecture -> the ABF 2026/680 list challenge, and where it breaks"
  },
  "X.crystalline0911": {
   "date": "2026-09-11",
@@ -124,6 +214,21 @@
   "target": "eps_mca = #{P | x^n - 1 squarefree with a gap h}, bounded by polynomial arithmetic; the last line (mixed at the first 2-collision) is the prize's bound side",
   "title": "THE ELEMENTARY CHAIN: lacunary cyclotomic divisors"
  },
+ "X.entropy0813": {
+  "date": "2026-08-13",
+  "file": "notes/CHAIN_entropy_energy_geometry_20260813.md",
+  "note": "'a proof shape, not a theorem'",
+  "source": [
+   {
+    "anchor": "## 5. The two-case argument  **[the chain]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/CHAIN_entropy_energy_geometry_20260813.md"
+   }
+  ],
+  "target": "residual kernel points of Phi_h are crystal (zero occupancy entropy), height-bounded defects (low), or annealed-empty (high); FB* forbids the middle",
+  "title": "THE CHAIN: entropy, energy, and the geometry of one morphism"
+ },
  "X.exterior0916": {
   "date": "2026-09-16",
   "file": "notes/THE_EXTERIOR_CHAIN_20260916.md",
@@ -137,6 +242,21 @@
   ],
   "target": "on the coordinate line the census is (3^{n/2a} - 1)/2 at a power of two and 0 otherwise; at the prize a* = 8193 nothing pierces the coordinate line",
   "title": "The exterior-algebra chain, and the rate-1/2 census in closed form"
+ },
+ "X.fifth0809": {
+  "date": "2026-08-09",
+  "file": "notes/ORCH_the_fifth_moment_architecture.md",
+  "note": "the reduced instance governs the coset-derived families only; non-class words are L2",
+  "source": [
+   {
+    "anchor": "## 1. The chain",
+    "commit": "3cd45eec",
+    "date": "2026-08-09",
+    "file": "notes/ORCH_the_fifth_moment_architecture.md"
+   }
+  ],
+  "target": "for all but 2^-94.8 of p in P: Lambda_max(reduced instance (256, 129, 1), p) <= M_5(p)^{1/5} <= 2^128, assuming GCD repulsion",
+  "title": "THE FIFTH-MOMENT ARCHITECTURE: Hoelder + a first moment over the prime family + cyclotomic gcd repulsion"
  },
  "X.foldclock1019": {
   "date": "2026-10-19",
@@ -390,6 +510,21 @@
   "target": "by (E0) the prize is the census of one linear form on the pierced family: (C) how many distinct certificates is proved; (S) which T pierce is the whole remaining content",
   "title": "The statement: what the open problem is, in one page"
  },
+ "X.summary0813": {
+  "date": "2026-08-13",
+  "file": "notes/SUMMARY_elementary_chain_20260813.md",
+  "note": "the day's index for X.elementary0813; its table of retracted and killed claims enters as gap routes",
+  "source": [
+   {
+    "anchor": "## 8. What is still open",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/SUMMARY_elementary_chain_20260813.md"
+   }
+  ],
+  "target": "the bound side on the strip (delta_B, r_E): the elementary chain's last line, the mixed cell, split three ways",
+  "title": "SUMMARY 2026-08-13: the elementary chain, the mixed cell, and what is still open"
+ },
  "X.symbolic0917": {
   "date": "2026-09-17",
   "file": "notes/THE_SYMBOLIC_CHAIN_20260917.md",
@@ -418,6 +553,21 @@
   ],
   "target": "a ternary vector whose spectrum has a hole of length L is periodic; so the certificate count is the census of a tiny family and delta* is where it crosses the budget",
   "title": "The chain in one object: a ternary vector with a spectral hole"
+ },
+ "X.tree0811": {
+  "date": "2026-08-11",
+  "file": "notes/ORCH_the_proof_tree.md",
+  "note": "Theorem 145, the exceptional-set theorem, is 'the end of the averaging road' (P2)",
+  "source": [
+   {
+    "anchor": "## 3. Theorem 146 — the proof tree",
+    "commit": "c77c32ae",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_proof_tree.md"
+   }
+  ],
+  "target": "the prize at every admissible field (reading A) modulo (BOT) and (BULK)",
+  "title": "THE PROOF TREE (Theorem 146): the conditional proof of the prize, every leaf statused"
  },
  "X.y0920": {
   "date": "2026-09-20",

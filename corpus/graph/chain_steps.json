@@ -461,6 +461,340 @@
   "statement": "Regev-Stephens-Davidowitz: the reverse-Minkowski bound for stable lattices, applicable by Theorem 132-A",
   "tag": "external conjecture; proved through rank 32 unimodular"
  },
+ "X.architecture0810.L1": {
+  "chain": "X.architecture0810",
+  "kind": "LEMMA",
+  "label": "L1 the fibre-Vandermonde lemma",
+  "routes": [
+   {
+    "name": "Vandermonde on a fibre",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**L1 — the fibre-Vandermonde lemma**",
+    "commit": "a6bbacde",
+    "date": "2026-08-10",
+    "file": "notes/ORCH_the_proof_architecture.md"
+   }
+  ],
+  "statement": "coset-aligned agreement upstairs <=> interleaved column agreement downstairs, exactly",
+  "tag": "elementary; provable now"
+ },
+ "X.architecture0810.L2": {
+  "chain": "X.architecture0810",
+  "kind": "LEMMA",
+  "label": "L2 interleaving-freeness at the base",
+  "links": [
+   {
+    "note": "interleaving-freeness",
+    "rel": "same_role",
+    "to": "X.ledger0820.C15"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "the measured half",
+    "name": "dim V = 1 reduction proved; max at dim 1 measured"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**L2 — interleaving-freeness at the base**",
+    "commit": "a6bbacde",
+    "date": "2026-08-10",
+    "file": "notes/ORCH_the_proof_architecture.md"
+   }
+  ],
+  "statement": "Lambda(C^{=m}, delta) = Lambda(C, delta)",
+  "tag": "partially proven"
+ },
+ "X.architecture0810.L3": {
+  "chain": "X.architecture0810",
+  "kind": "LEMMA",
+  "label": "L3 the alignment theorem (A1): large lists are crystals",
+  "routes": [
+   {
+    "gap": "the equality case is in Lean; its stability version is not",
+    "lean": [
+     "Proxigap/Domain/Uncertainty.lean::uncertainty_eq_of_addChar"
+    ],
+    "name": "uncertainty equality cases (Donoho-Stark) + Lam-Leung"
+   },
+   {
+    "gap": "open",
+    "name": "the all-or-nothing route"
+   },
+   {
+    "gap": "weakest as a proof",
+    "name": "the projective / dihedral route"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**L3 — THE ALIGNMENT THEOREM (A1): large lists are crystals**",
+    "commit": "a6bbacde",
+    "date": "2026-08-10",
+    "file": "notes/ORCH_the_proof_architecture.md"
+   }
+  ],
+  "statement": "any f with a list > 2^{eps u} at a quantized radius is coset-aligned up to a suppressed defect",
+  "tag": "'the mountain'"
+ },
+ "X.architecture0810.L4": {
+  "chain": "X.architecture0810",
+  "kind": "LEMMA",
+  "label": "L4 the finite base case",
+  "links": [
+   {
+    "note": "the finite base case at u = 256",
+    "rel": "same_role",
+    "to": "X.answers0816.list_safety"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "the C.7 construction gives 2^{123.17}; the product pin moved the target",
+    "name": "no f zeroes more than 2^128 of the e_T"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**L4 — the finite base case.**",
+    "commit": "a6bbacde",
+    "date": "2026-08-10",
+    "file": "notes/ORCH_the_proof_architecture.md"
+   }
+  ],
+  "statement": "max over f of the codewords agreeing with f on >= 129 points of mu_256 is <= 2^128",
+  "tag": "open"
+ },
+ "X.architecture0810.L5": {
+  "chain": "X.architecture0810",
+  "kind": "LEMMA",
+  "label": "L5 the step lemma",
+  "routes": [
+   {
+    "gap": "open",
+    "name": "measure at toy scale first"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**L5 — the step lemma**",
+    "commit": "a6bbacde",
+    "date": "2026-08-10",
+    "file": "notes/ORCH_the_proof_architecture.md"
+   }
+  ],
+  "statement": "decide flat vs interpolating between rungs",
+  "tag": "open"
+ },
+ "X.architecture0810.L6": {
+  "chain": "X.architecture0810",
+  "kind": "LEMMA",
+  "label": "L6 the MCA upper half",
+  "links": [
+   {
+    "note": "list => MCA without loss (L6') / MCA binds and the list follows (R536)",
+    "rel": "same_role",
+    "to": "X.proof0825.list"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "same alignment perimeter",
+    "name": "line-decoding descent"
+   },
+   {
+    "gap": "open",
+    "name": "L6' list => MCA without the square-root loss"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**L6 — the MCA upper half.**",
+    "commit": "a6bbacde",
+    "date": "2026-08-10",
+    "file": "notes/ORCH_the_proof_architecture.md"
+   }
+  ],
+  "statement": "eps_mca(C, delta*) <= 2^-128: beyond-Johnson MCA for unfolded smooth RS",
+  "tag": "open"
+ },
+ "X.architecture0810.mcalower": {
+  "chain": "X.architecture0810",
+  "kind": "LEMMA",
+  "label": "2 the MCA lower half",
+  "routes": [
+   {
+    "name": "[DG25] Lemma 4.20",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 2. THE MCA LOWER HALF IS ALREADY PROVABLE — Lemma 4.20 closes it",
+    "commit": "a6bbacde",
+    "date": "2026-08-10",
+    "file": "notes/ORCH_the_proof_architecture.md"
+   }
+  ],
+  "statement": "Lemma 4.20 [DG25] + the annealed volume + pair suppression: eps_ca > 2^-128 for delta > 1 - rho - H(rho)/log2|F|",
+  "tag": "'already provable'"
+ },
+ "X.architecture0810.proof": {
+  "chain": "X.architecture0810",
+  "kind": "THEOREM",
+  "label": "5 the shape of the finished proof",
+  "routes": [
+   {
+    "children": [
+     "X.architecture0810.L1",
+     "X.architecture0810.L2",
+     "X.architecture0810.L3",
+     "X.architecture0810.L4",
+     "X.architecture0810.L5",
+     "X.architecture0810.L6",
+     "X.architecture0810.mcalower"
+    ],
+    "name": "six lemmas"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 5. THE SHAPE OF THE FINISHED PROOF",
+    "commit": "a6bbacde",
+    "date": "2026-08-10",
+    "file": "notes/ORCH_the_proof_architecture.md"
+   }
+  ],
+  "statement": "L1 + L2 + L3 => reduce to u = 256; L4 => list upper half; C.7 + L5 => list lower half; DG25 => MCA lower half; L6 or L6' => MCA upper half",
+  "tag": "none of L1-L6 claimed"
+ },
+ "X.assembly0813.P1": {
+  "chain": "X.assembly0813",
+  "kind": "LEMMA",
+  "label": "P1 the freeze flank (Lemma F1)",
+  "links": [
+   {
+    "note": "height as the policing mechanism",
+    "rel": "same_role",
+    "to": "X.links0814.link2"
+   }
+  ],
+  "routes": [
+   {
+    "name": "height at one level",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 1. Theorem P1 — the freeze flank, self-contained",
+    "commit": "7f4aca1a",
+    "date": "2026-08-13",
+    "file": "notes/PRIZE_ASSEMBLY_20260813.md"
+   }
+  ],
+  "statement": "if ceil(h_l/2) b > (m/4)(log2(m/2) + 2l) then d_l = 0 for every configuration dark to depth h",
+  "tag": "[P] self-contained"
+ },
+ "X.assembly0813.P3": {
+  "chain": "X.assembly0813",
+  "kind": "THEOREM",
+  "label": "P3 the pin",
+  "routes": [
+   {
+    "children": [
+     "X.assembly0813.P1",
+     "X.assembly0813.attack"
+    ],
+    "name": "P1 + the attack flank"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **Theorem P3 (the pin).**",
+    "commit": "7f4aca1a",
+    "date": "2026-08-13",
+    "file": "notes/PRIZE_ASSEMBLY_20260813.md"
+   }
+  ],
+  "statement": "delta* in [0.40625, 0.496078]: lower end by P1, upper end by the banked attack side",
+  "tag": "[P] as assembled"
+ },
+ "X.assembly0813.P4": {
+  "chain": "X.assembly0813",
+  "kind": "LEMMA",
+  "label": "P4 irreducibility",
+  "routes": [
+   {
+    "name": "pigeonhole",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 2. Theorem P4 — irreducibility: the strip cannot be closed pointwise",
+    "commit": "7f4aca1a",
+    "date": "2026-08-13",
+    "file": "notes/PRIZE_ASSEMBLY_20260813.md"
+   }
+  ],
+  "statement": "immediately above the flank accidents are guaranteed by a one-bit pigeonhole margin: no per-level rigidity argument closes the strip",
+  "tag": "[P]"
+ },
+ "X.assembly0813.attack": {
+  "chain": "X.assembly0813",
+  "kind": "LEMMA",
+  "label": "the other flank",
+  "routes": [
+   {
+    "name": "the banked ladder",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 3. The other flank, and the pin",
+    "commit": "7f4aca1a",
+    "date": "2026-08-13",
+    "file": "notes/PRIZE_ASSEMBLY_20260813.md"
+   }
+  ],
+  "statement": "above r_E' = 0.496078 the annealed bound and the banked ladder put eps_mca past the budget",
+  "tag": "banked"
+ },
+ "X.assembly0813.residue": {
+  "chain": "X.assembly0813",
+  "kind": "LEMMA",
+  "label": "4 the exact residue",
+  "links": [
+   {
+    "note": "the average-over-fields count (08-13) became route (b) of the next day's chain",
+    "rel": "same_role",
+    "to": "X.links0814.avg"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "no moment method (W3), no height method (P1 sharp), no pointwise method (P4)",
+    "name": "average over the ~2^229 admissible fields"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**The prize will be proved by:**",
+    "commit": "7f4aca1a",
+    "date": "2026-08-13",
+    "file": "notes/PRIZE_ASSEMBLY_20260813.md"
+   }
+  ],
+  "statement": "the average-over-fields count of completions of the P4-guaranteed deep accidents, at annealed order with subexponential loss",
+  "tag": "open"
+ },
  "X.beautiful0824.chain": {
   "chain": "X.beautiful0824",
   "kind": "THEOREM",
@@ -760,6 +1094,171 @@
   ],
   "statement": "both ends of the strata closed, leaving a finite middle interval with budget 2^{7.0} at the instance",
   "tag": "[O]"
+ },
+ "X.book0811.I": {
+  "chain": "X.book0811",
+  "kind": "LEMMA",
+  "label": "Lemma I the inverse theorem at the shell",
+  "links": [
+   {
+    "note": "large lists are crystals / the inverse theorem at the shell",
+    "rel": "same_role",
+    "to": "X.architecture0810.L3"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "open",
+    "name": "the compression program"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 4. Lemma I — the inverse theorem, and its elementary engine",
+    "commit": "30b64c1d",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_proof_from_the_book.md"
+   }
+  ],
+  "statement": "every word whose shell-list exceeds budget is a torus-translate of the binomial pin word",
+  "tag": "open; no proof exists"
+ },
+ "X.book0811.II": {
+  "chain": "X.book0811",
+  "kind": "LEMMA",
+  "label": "Lemma II the fibre bound",
+  "links": [
+   {
+    "rel": "same_role",
+    "to": "X.architecture0810.L4"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "misses by 9.15 bits",
+    "name": "the minor / maximality program, level-2 ceiling 2^{117.15}"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**(b) The union arithmetic is within ten bits of closing, from proved inputs alone. [P]+[M]**",
+    "commit": "30b64c1d",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_proof_from_the_book.md"
+   }
+  ],
+  "statement": "one extra evaluation condition cuts every pinned fibre below 2^108",
+  "tag": "open; 9.15 bits short from proved inputs"
+ },
+ "X.book0811.bound": {
+  "chain": "X.book0811",
+  "kind": "THEOREM",
+  "label": "2 the union over the extra point",
+  "routes": [
+   {
+    "children": [
+     "X.book0811.I",
+     "X.book0811.II",
+     "X.book0811.vandermonde"
+    ],
+    "name": "(I) + (II)"
+   },
+   {
+    "gap": "KILLED: t^2/n - k < 0 at delta*, vacuous; higher moments reduce to pairwise",
+    "name": "second moment / Johnson and higher moments"
+   },
+   {
+    "gap": "KILLED: allows 2^{~10^6} families",
+    "name": "pure set-theoretic packing"
+   },
+   {
+    "gap": "KILLED: rate 1 on the half-domain",
+    "name": "threshold splitting across antipodal halves"
+   },
+   {
+    "gap": "KILLED: paired agreement 4097 is below any decoding radius; the adversary is fold-hostile",
+    "name": "per-word fold induction"
+   },
+   {
+    "gap": "KILLED: short by a factor 64",
+    "name": "the matching-product polynomial method"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 2. The one-extra-point architecture",
+    "commit": "30b64c1d",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_proof_from_the_book.md"
+   }
+  ],
+  "statement": "Lambda_{delta*}(w) <= sum over x0 of #{B : g_B(x0) = w(x0)} + debris",
+  "tag": "conditional on (I) and (II)"
+ },
+ "X.book0811.vandermonde": {
+  "chain": "X.book0811",
+  "kind": "LEMMA",
+  "label": "3 the Vandermonde is a unit away from 2",
+  "routes": [
+   {
+    "name": "norm computation",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 3. Why 2-power domains: the Vandermonde is a unit away from 2 **[P]**",
+    "commit": "30b64c1d",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_proof_from_the_book.md"
+   }
+  ],
+  "statement": "every Lagrange denominator on mu_{2^kappa} has 2-power norm, so interpolation is integral at every odd prime",
+  "tag": "[P], verified u = 8, 16, 32"
+ },
+ "X.c1plan0724.C1": {
+  "chain": "X.c1plan0724",
+  "kind": "THEOREM",
+  "label": "C1 arithmetic self-averaging",
+  "links": [
+   {
+    "note": "quenched = annealed at one prime: July's C1, October's (H)",
+    "rel": "same_role",
+    "to": "X.foldclock1019.H"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "the main line",
+    "name": "Target A: the period-comparison bound on |pQ_NP|"
+   },
+   {
+    "gap": "premise consistent, not established",
+    "name": "Target B: sign-definiteness as Hodge-index positivity"
+   },
+   {
+    "gap": "the elementary fallback",
+    "name": "Target D: the reduced Stepanov atom"
+   },
+   {
+    "gap": "DEAD (two-sided): C = rank^2 = 4 sharp, forced by USp Sato-Tate",
+    "name": "the moment / tensor route"
+   },
+   {
+    "gap": "open; decisive case w = 2, k = 3",
+    "name": "Missing Lemma X: a kappa/d-uniform sheaf-side Deshouillers-Iwaniec large sieve for the Gauss-pair family"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 0. The one-paragraph situation",
+    "commit": "b38e88ee",
+    "date": "2026-07-24",
+    "file": "notes/COMPLETION_PLAN_C1.md"
+   }
+  ],
+  "statement": "quenched worst-case N-bar equals annealed, up to the classified exceptional family",
+  "tag": "[OPEN]; placed, not proved"
  },
  "X.closing.L1": {
   "chain": "X.closing",
@@ -1400,6 +1899,216 @@
   "statement": "assume (K1), (K2): delta*_C = 1 - rho - a*/n, attack below by the two-term line, safety above from (K1) through the descent of 2 and the count of 3",
   "tag": "conditional; the audit corrects 'two hypotheses' to four or five"
  },
+ "X.compression0810.bound": {
+  "chain": "X.compression0810",
+  "kind": "THEOREM",
+  "label": "the upper half as a divisor count",
+  "routes": [
+   {
+    "gap": "FALSIFIED the same hour: a weight-1 error puts C(255,126) ~ 2^250 subsets on one hyperplane",
+    "name": "N(c) <= 2^128 on one hyperplane"
+   },
+   {
+    "children": [
+     "X.compression0810.count"
+    ],
+    "gap": "the inductive dichotomy 'every functional is poor or near-parity'; the crystal-extremal clause killed by the product pin",
+    "name": "the stratified count + the exact fold recursion N_u(c) = sum N_{u/2}(c(B_1))"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 2. THE SAME-DAY FALSIFICATION, AND THE STRATIFIED REPAIR",
+    "commit": "7e3e6fe7",
+    "date": "2026-08-10",
+    "file": "notes/ORCH_the_elementary_chain.md"
+   }
+  ],
+  "statement": "the stratified count fits the budget: level t lives on degree-(b+1-t) divisors in a codimension-t subspace",
+  "tag": "open"
+ },
+ "X.compression0810.count": {
+  "chain": "X.compression0810",
+  "kind": "THEOREM",
+  "label": "1 the compression chain",
+  "links": [
+   {
+    "note": "agreement sets as squarefree divisors of z^u - 1",
+    "rel": "same_role",
+    "to": "X.elementary0813.T1"
+   }
+  ],
+  "routes": [
+   {
+    "name": "degree-drop, full-domain identity, syndromes, key equation, divisors in a hyperplane",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 1. THE COMPRESSION CHAIN — five links, each elementary",
+    "commit": "7e3e6fe7",
+    "date": "2026-08-10",
+    "file": "notes/ORCH_the_elementary_chain.md"
+   }
+  ],
+  "statement": "agreement sets = squarefree degree-b divisors of z^u - 1 on an affine hyperplane H_c",
+  "tag": "machine-verified at u = 8, p = 17"
+ },
+ "X.conditional0721.s1": {
+  "chain": "X.conditional0721",
+  "kind": "LEMMA",
+  "label": "1 the locator correspondence",
+  "links": [
+   {
+    "note": "the list is a fibre count (07-21, list side) / the MCA bad set is a certificate image (08-25)",
+    "rel": "same_role",
+    "to": "X.proof0825.bridge"
+   }
+  ],
+  "routes": [
+   {
+    "lean": [
+     "Proxigap/Locator.lean::locator_agreement_eq",
+     "Proxigap/Locator.lean::locator_sub_degree_lt",
+     "Proxigap/Locator.lean::agreement_card_le"
+    ],
+    "name": "Proxigap/Locator.lean"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| 1 | **Locator correspondence.**",
+    "commit": "d4fbf49a",
+    "date": "2026-07-21",
+    "file": "notes/conditional_chain.md"
+   }
+  ],
+  "statement": "Lambda_max(m) = max_z X_z and X_z = |Lambda(f_z, delta)| exactly",
+  "tag": "[THEOREM, Lean]"
+ },
+ "X.conditional0721.s3": {
+  "chain": "X.conditional0721",
+  "kind": "LEMMA",
+  "label": "3 the fibre second moment (N1, N2)",
+  "routes": [
+   {
+    "gap": "FALSE at list-face parameters (3.1, 4/4 tested)",
+    "name": "the divisibility conjecture as given"
+   },
+   {
+    "gap": "conjectural",
+    "name": "(N1) + (N2)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **(N1) Vinogradov restatement (mandatory — the provisional form is false).**",
+    "commit": "d4fbf49a",
+    "date": "2026-07-21",
+    "file": "notes/conditional_chain.md"
+   }
+  ],
+  "statement": "Vinogradov restatement and the distinct-entry normalisation",
+  "tag": "the conjecture, restated"
+ },
+ "X.conditional0721.s4": {
+  "chain": "X.conditional0721",
+  "kind": "LEMMA",
+  "label": "4 l2 -> l-infinity (N3, N4)",
+  "links": [
+   {
+    "note": "second moments cannot reach the maximum",
+    "rel": "same_role",
+    "to": "X.book0811.bound"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "core_object rung 5, the open kernel",
+    "name": "(N4a) or (N4b)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **(N4) An ℓ^∞ statement. Either:**",
+    "commit": "d4fbf49a",
+    "date": "2026-07-21",
+    "file": "notes/conditional_chain.md"
+   }
+  ],
+  "statement": "uniformity in the moment order; an l-infinity statement (2r-fold matching or a tilted Halasz bound)",
+  "tag": "BREAK (fundamental)"
+ },
+ "X.conditional0721.s5": {
+  "chain": "X.conditional0721",
+  "kind": "LEMMA",
+  "label": "5 the interleaving boundary term (N5)",
+  "routes": [
+   {
+    "gap": "a separate object",
+    "name": "signed collisions"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **(N5) Word-uniform subcritical `S`-bound.**",
+    "commit": "d4fbf49a",
+    "date": "2026-07-21",
+    "file": "notes/conditional_chain.md"
+   }
+  ],
+  "statement": "|S| <= n^{o(1)} (main term) in agr_n = 2 agr^(2) + S",
+  "tag": "BREAK"
+ },
+ "X.conditional0721.s6": {
+  "chain": "X.conditional0721",
+  "kind": "LEMMA",
+  "label": "6 degree-uniform applicability (N6)",
+  "routes": [
+   {
+    "gap": "absent at degree Theta(n)",
+    "name": "subgroup-sum technology"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **(N6) Degree-uniform applicability.**",
+    "commit": "d4fbf49a",
+    "date": "2026-07-21",
+    "file": "notes/conditional_chain.md"
+   }
+  ],
+  "statement": "(N1) at degree floor(w/2) = Theta(n)",
+  "tag": "un-approached"
+ },
+ "X.conditional0721.thm": {
+  "chain": "X.conditional0721",
+  "kind": "THEOREM",
+  "label": "the conditional theorem",
+  "routes": [
+   {
+    "children": [
+     "X.conditional0721.s1",
+     "X.conditional0721.s3",
+     "X.conditional0721.s4",
+     "X.conditional0721.s5",
+     "X.conditional0721.s6"
+    ],
+    "name": "steps 1-7"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Conditional theorem, honestly stated:**",
+    "commit": "d4fbf49a",
+    "date": "2026-07-21",
+    "file": "notes/conditional_chain.md"
+   }
+  ],
+  "statement": "(N1)-(N6) => Lambda_max(m) <= n^{o(1)} in the interior band",
+  "tag": "outcome (ii)"
+ },
  "X.crystalline0911.2D": {
   "chain": "X.crystalline0911",
   "kind": "LEMMA",
@@ -1902,6 +2611,21 @@
   "chain": "X.elementary0813",
   "kind": "LEMMA",
   "label": "the last line: mixed at the first 2-collision",
+  "links": [
+   {
+    "note": "the last line split three ways (summary of the same day)",
+    "rel": "splits_into",
+    "to": "X.summary0813.D1"
+   },
+   {
+    "rel": "splits_into",
+    "to": "X.summary0813.Dbounded"
+   },
+   {
+    "rel": "splits_into",
+    "to": "X.summary0813.Dlarge"
+   }
+  ],
   "routes": [
    {
     "gap": "the |D| = 1 strip",
@@ -1950,6 +2674,162 @@
   ],
   "statement": "P = H(x^2) P_U with gcd(P_U(x), P_U(-x)) = 1; e_1(P_U) = 0",
   "tag": "[ELEM]"
+ },
+ "X.entropy0813.FB": {
+  "chain": "X.entropy0813",
+  "kind": "LEMMA",
+  "label": "Lemma FB* no intermediate occupancy entropy",
+  "links": [
+   {
+    "note": "the intermediate regime: occupancy entropy (entropy chain) / mixed at the first 2-collision (elementary chain)",
+    "rel": "same_role",
+    "to": "X.elementary0813.mixed"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "open",
+    "name": "occupancy energy restricted to the kernel"
+   },
+   {
+    "gap": "[TRY]: the base cell, the curve u + v + w = 0",
+    "name": "start at Lemma E2 (energy of Phi_1 on 3-sets)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **Lemma FB* (no intermediate occupancy entropy on the residual kernel).**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/CHAIN_entropy_energy_geometry_20260813.md"
+   }
+  ],
+  "statement": "every residual kernel point has Sigma_l(A) in [0, c log n] or within n^{1-c} of n H2(delta)",
+  "tag": "open"
+ },
+ "X.entropy0813.chain": {
+  "chain": "X.entropy0813",
+  "kind": "THEOREM",
+  "label": "5 the two-case argument",
+  "routes": [
+   {
+    "children": [
+     "X.entropy0813.crystal",
+     "X.entropy0813.energy",
+     "X.entropy0813.low",
+     "X.entropy0813.high",
+     "X.entropy0813.FB"
+    ],
+    "name": "zero / low / high + FB*"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 5. The two-case argument  **[the chain]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/CHAIN_entropy_energy_geometry_20260813.md"
+   }
+  ],
+  "statement": "occupancy entropy 0 -> crystal; small -> defect + height; typical -> mixing + S < T; in between forbidden by fold-balance",
+  "tag": "a proof shape"
+ },
+ "X.entropy0813.crystal": {
+  "chain": "X.entropy0813",
+  "kind": "LEMMA",
+  "label": "ker Phi = crystal over Q (Theorem A)",
+  "links": [
+   {
+    "note": "Theorem A, the crystal",
+    "rel": "same_role",
+    "to": "X.ag0813.s2"
+   }
+  ],
+  "routes": [
+   {
+    "name": "Theorem A",
+    "partial": [
+     "M.crystal_count"
+    ],
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| `ker Φ = crystal` over `ℚ` | Theorem A, one identity |",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/CHAIN_entropy_energy_geometry_20260813.md"
+   }
+  ],
+  "statement": "zero occupancy entropy is the crystal, counted",
+  "tag": "Theorem A"
+ },
+ "X.entropy0813.energy": {
+  "chain": "X.entropy0813",
+  "kind": "LEMMA",
+  "label": "the energy identity",
+  "routes": [
+   {
+    "lean": [
+     "Proxigap/EnergyIdentity.lean::T_eq_triv_add_acc",
+     "Proxigap/EnergyIdentity.lean::normalizedPairs_eq_triv_union_acc"
+    ],
+    "name": "Proxigap/EnergyIdentity.lean"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| additive energy = floor + gas | Lean `EnergyIdentity`, 0 `sorry` |",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/CHAIN_entropy_energy_geometry_20260813.md"
+   }
+  ],
+  "statement": "additive energy = floor + gas (normalised pairs split into trivial and accidental)",
+  "tag": "Lean, 0 sorry"
+ },
+ "X.entropy0813.high": {
+  "chain": "X.entropy0813",
+  "kind": "LEMMA",
+  "label": "case High: mixing",
+  "routes": [
+   {
+    "gap": "open: the inductive step of Lemma E",
+    "name": "folded Stepanov at general (h, m)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Case High.**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/CHAIN_entropy_energy_geometry_20260813.md"
+   }
+  ],
+  "statement": "Phi_h mixes on maxent families, so the kernel is exp(S - T) < 1 on the strip; mixing at h = 1, m = 2 is GV/HBK/Stepanov",
+  "tag": "h = 1 literature; general (h, m) open"
+ },
+ "X.entropy0813.low": {
+  "chain": "X.entropy0813",
+  "kind": "LEMMA",
+  "label": "case Low: defect + height",
+  "routes": [
+   {
+    "name": "height on small support",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Case Low.**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/CHAIN_entropy_energy_geometry_20260813.md"
+   }
+  ],
+  "statement": "A = pullback of a level-l configuration up to a small defect; Theorem B' on the defect bites",
+  "tag": "Theorem B'"
  },
  "X.exterior0916.E4": {
   "chain": "X.exterior0916",
@@ -2066,6 +2946,101 @@
   ],
   "statement": "e_{t/2}(T) = 0: three families proved sufficient (antipodal, coset, reflective = (RSC)); exhaustiveness REFUTED at (32, 8): 384 unexplained",
   "tag": "[P] sufficiency; [X] exhaustiveness; S2 unowned"
+ },
+ "X.fifth0809.cond": {
+  "chain": "X.fifth0809",
+  "kind": "THEOREM",
+  "label": "the conditional theorem",
+  "links": [
+   {
+    "note": "averages over the prime family: the fifth moment (08-09) / the exceptional-set theorem (08-11)",
+    "rel": "same_role",
+    "to": "X.tree0811.A"
+   }
+  ],
+  "routes": [
+   {
+    "children": [
+     "X.fifth0809.holder",
+     "X.fifth0809.pair",
+     "X.fifth0809.gcd"
+    ],
+    "name": "Hoelder, collision expansion, divisor bound, pair term, GCD repulsion, Markov"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> ### CONDITIONAL THEOREM.",
+    "commit": "3cd45eec",
+    "date": "2026-08-09",
+    "file": "notes/ORCH_the_fifth_moment_architecture.md"
+   }
+  ],
+  "statement": "assume GCD repulsion: for all but 2^-94.8 of p, Lambda_max <= 2^128",
+  "tag": "conditional on one lemma"
+ },
+ "X.fifth0809.gcd": {
+  "chain": "X.fifth0809",
+  "kind": "LEMMA",
+  "label": "GCD repulsion",
+  "routes": [
+   {
+    "gap": "open at scale",
+    "name": "the ideal-norm ledger at toy scale"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> ### GCD REPULSION (open — the last lemma of the reduced instance).",
+    "commit": "3cd45eec",
+    "date": "2026-08-09",
+    "file": "notes/ORCH_the_fifth_moment_architecture.md"
+   }
+  ],
+  "statement": "for r = 3, 4, 5 distinct classes, the gcd ideal admits a prime of P rarely enough: the (1^5) pattern's 2^{1031.8} improves to <= 2^620",
+  "tag": "open"
+ },
+ "X.fifth0809.holder": {
+  "chain": "X.fifth0809",
+  "kind": "LEMMA",
+  "label": "(1)-(3) Hoelder, collision expansion, the divisor bound",
+  "routes": [
+   {
+    "name": "elementary",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**(1) Hölder, mod `p` [proved, trivial]:**",
+    "commit": "3cd45eec",
+    "date": "2026-08-09",
+    "file": "notes/ORCH_the_fifth_moment_architecture.md"
+   }
+  ],
+  "statement": "Lambda_max(p) <= M_5(p)^{1/5}; M_5(p) = M_5(0) + excess(p); a nonzero difference is divisible by at most 4 primes of P",
+  "tag": "[proved]"
+ },
+ "X.fifth0809.pair": {
+  "chain": "X.fifth0809",
+  "kind": "LEMMA",
+  "label": "the pair term",
+  "routes": [
+   {
+    "name": "sum the divisor bound",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **THEOREM (the pair term, unconditional).**",
+    "commit": "3cd45eec",
+    "date": "2026-08-09",
+    "file": "notes/ORCH_the_fifth_moment_architecture.md"
+   }
+  ],
+  "statement": "E_p[excess on two-class patterns] <= 2^{545.2}, 86 bits below M_5(0)",
+  "tag": "[P] unconditional"
  },
  "X.foldclock1019.A": {
   "chain": "X.foldclock1019",
@@ -6307,6 +7282,116 @@
   "statement": "the other inputs of the cyclotomic-line route (audit 2026-09-11 (f)); (A) extremality retracted on measurement",
   "tag": "open"
  },
+ "X.summary0813.D1": {
+  "chain": "X.summary0813",
+  "kind": "LEMMA",
+  "label": "|D| = 1, |C| >= h+1",
+  "routes": [
+   {
+    "gap": "not carried out",
+    "name": "Stepanov on Q_d + f (perturbation degree = excess)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "mixed, |D|=1, |C|≥h+1",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/SUMMARY_elementary_chain_20260813.md"
+   }
+  ],
+  "statement": "P_C = Q_d + f, Hankel(p_.(C)) of rank <= 2 on the h-window",
+  "tag": "[OPEN]"
+ },
+ "X.summary0813.Dbounded": {
+  "chain": "X.summary0813",
+  "kind": "LEMMA",
+  "label": "|D| bounded",
+  "routes": [
+   {
+    "gap": "open",
+    "name": "Pade / Hankel"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "mixed, |D| bounded:",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/SUMMARY_elementary_chain_20260813.md"
+   }
+  ],
+  "statement": "the same with Hankel rank <= 2|D|",
+  "tag": "[OPEN]"
+ },
+ "X.summary0813.Dlarge": {
+  "chain": "X.summary0813",
+  "kind": "LEMMA",
+  "label": "|D| large",
+  "routes": [
+   {
+    "gap": "closer to the original S-B''",
+    "name": "many chords"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "mixed, |D| large:",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/SUMMARY_elementary_chain_20260813.md"
+   }
+  ],
+  "statement": "two large fragments cancelling on k != 2 mod 4",
+  "tag": "[OPEN]"
+ },
+ "X.summary0813.mixed": {
+  "chain": "X.summary0813",
+  "kind": "THEOREM",
+  "label": "8 the last line, split",
+  "links": [
+   {
+    "rel": "same_statement",
+    "to": "X.elementary0813.mixed"
+   }
+  ],
+  "routes": [
+   {
+    "children": [
+     "X.summary0813.D1",
+     "X.summary0813.Dbounded",
+     "X.summary0813.Dlarge"
+    ],
+    "name": "the three cases"
+   },
+   {
+    "gap": "KILLED: size 3 is the easy residual (GV); the strip is large s",
+    "name": "Lemma K (residual unpaired size drops to 3)"
+   },
+   {
+    "gap": "KILLED at n = 16: s/n = Theta(1), median ~1/4, rises with p",
+    "name": "polarisation: residual support on o(n) unpolarised bits"
+   },
+   {
+    "gap": "KILLED: 3600 residual at (17, 1), n = 16",
+    "name": "Lemma LC as emptiness"
+   },
+   {
+    "gap": "KILLED: wrong object; C(n,j)/p^h is a character coefficient",
+    "name": "pigeonhole forces the kernel"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 8. What is still open",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/SUMMARY_elementary_chain_20260813.md"
+   }
+  ],
+  "statement": "mixed at the first 2-collision, in three cases by the chord set D",
+  "tag": "[OPEN]"
+ },
  "X.symbolic0917.K1mid": {
   "chain": "X.symbolic0917",
   "kind": "THEOREM",
@@ -6564,6 +7649,178 @@
   ],
   "statement": "#{distinct values} = cen(h, s) = sum_{u >= d} C(h, u) 2^{h-u}",
   "tag": "[P] NS1003 31(b)"
+ },
+ "X.tree0811.A": {
+  "chain": "X.tree0811",
+  "kind": "LEMMA",
+  "label": "145 the exceptional-set theorem",
+  "links": [
+   {
+    "note": "averaged-over-primes theorems: 2^-39.6 (08-11) ... 2^-103.8 (10-19)",
+    "rel": "same_role",
+    "to": "X.foldclock1019.horizon"
+   }
+  ],
+  "routes": [
+   {
+    "name": "omega-free formula + one prime per vector + Markov",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 1. Theorem 145 — the exceptional-set theorem **[P]**",
+    "commit": "c77c32ae",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_proof_tree.md"
+   }
+  ],
+  "statement": "in any dyadic band [2^j, 2^{j+1}], j >= 224, at most (3^m - 1)/(m . 1024) = 2^185.9 primes violate the wall",
+  "tag": "[P]"
+ },
+ "X.tree0811.BOT": {
+  "chain": "X.tree0811",
+  "kind": "LEMMA",
+  "label": "(BOT) the bottom strata",
+  "routes": [
+   {
+    "children": [
+     "X.tree0811.W",
+     "X.tree0811.RIG"
+    ],
+    "name": "unit-window ternary counting"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "├─ (BOT) strata w = 16, 17:",
+    "commit": "c77c32ae",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_proof_tree.md"
+   }
+  ],
+  "statement": "strata w = 16, 17 carry <= 3 orbits",
+  "tag": "reduced to (W) + (RIG)"
+ },
+ "X.tree0811.BULK": {
+  "chain": "X.tree0811",
+  "kind": "LEMMA",
+  "label": "(BULK) the typical strata",
+  "links": [
+   {
+    "note": "the typical-weight strata / the concentration gate",
+    "rel": "same_role",
+    "to": "X.answers0816.g1"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "no tool in the catalogue; exact constraints: the k-point hierarchy (Thm 144)",
+    "name": "a deterministic 4-point exclusion at typical weight"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "└─ (BULK) strata w >= 18:",
+    "commit": "c77c32ae",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_proof_tree.md"
+   }
+  ],
+  "statement": "strata w >= 18 carry no 4-orbit coincidence",
+  "tag": "OPEN: 'the problem'"
+ },
+ "X.tree0811.L1": {
+  "chain": "X.tree0811",
+  "kind": "LEMMA",
+  "label": "(L1) the ledger reduction",
+  "routes": [
+   {
+    "name": "the 30.6-bit ledger",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "├─ (L1) Ledger reduction:",
+    "commit": "c77c32ae",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_proof_tree.md"
+   }
+  ],
+  "statement": "prize at field p <== N(p) <= 1023",
+  "tag": "BANKED (30.6-bit ledger)"
+ },
+ "X.tree0811.RIG": {
+  "chain": "X.tree0811",
+  "kind": "ASSUMPTION",
+  "label": "(RIG) ternary rigidity",
+  "source": [
+   {
+    "anchor": "(RIG) near-flat units do not",
+    "commit": "c77c32ae",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_proof_tree.md"
+   }
+  ],
+  "statement": "near-flat units do not preserve ternarity",
+  "tag": "open; measured favourable"
+ },
+ "X.tree0811.W": {
+  "chain": "X.tree0811",
+  "kind": "ASSUMPTION",
+  "label": "(W) Weber",
+  "links": [
+   {
+    "note": "h+(256) = 1: an assumption here (08-11); THE_PROOF (08-23) cites it as a theorem (Miller) inside the frame of its star route",
+    "rel": "same_role",
+    "to": "X.proof0825.star"
+   }
+  ],
+  "note": "THE_PROOF (R523) states h+(256) = 1 as a theorem (Miller); the corpus holds it only as bibliography (L.spine_b_arithmetic), so it stays an assumption here",
+  "source": [
+   {
+    "anchor": "open inputs:  (W)  Weber h+(256) = 1",
+    "commit": "c77c32ae",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_proof_tree.md"
+   }
+  ],
+  "statement": "h+(256) = 1",
+  "tag": "open; believed; 'a century-old named problem used in the safe direction'"
+ },
+ "X.tree0811.prize": {
+  "chain": "X.tree0811",
+  "kind": "THEOREM",
+  "label": "146 the proof tree",
+  "routes": [
+   {
+    "children": [
+     "X.tree0811.L1",
+     "X.tree0811.BOT",
+     "X.tree0811.BULK"
+    ],
+    "name": "ledger + per-field closure"
+   },
+   {
+    "children": [
+     "X.tree0811.L1",
+     "X.tree0811.A"
+    ],
+    "gap": "an average: all but 2^-39.6 of fields, not every field",
+    "name": "ledger + the exceptional-set theorem (almost all fields)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 3. Theorem 146 — the proof tree",
+    "commit": "c77c32ae",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_proof_tree.md"
+   }
+  ],
+  "statement": "prize at field p <== N(p) <= 1023 (the ledger); all but <= 2^185.9 fields per band satisfy it; per-field closure = (BOT) + (BULK)",
+  "tag": "'proved modulo two hypotheses'"
  },
  "X.y0920.F": {
   "chain": "X.y0920",

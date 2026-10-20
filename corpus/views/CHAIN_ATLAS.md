@@ -38,7 +38,17 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 | `X.reduction0816` | 2026-08-16 | `THE_REDUCTION.md` | (old target n = 256, delta* = 1 - rho - 2/n) the attack half reduced to one number rho_sigma(p minus 0) <= 6.2147, closed by semistability + the RSD conjecture; the safety half untouched | ⬜ `X.reduction0816.attack`, ⬜ `X.reduction0816.safety` |
 | `X.links0814` | 2026-08-14 | `notes/PROOF_CHAIN_20260814.md` | eps_mca <= poly(n)/q uniformly in q, closing the 128-bit budget with ~83 bits to spare; with Cho26's cap the threshold is pinned in [1 - rho - 2^-7.99, 1 - rho - 2^-9] | ⬜ `X.links0814.prize` |
 | `X.ag0813` | 2026-08-13 | `notes/PROOFCHAIN_ag_20260813.md` | eps(delta) = Theta~(max(L(delta), C(n, (1-delta)n)/p^h)), delta* = min(r_E, delta_rung) at the four rates, modulo Lemma K | ⬜ `X.ag0813.prize` |
+| `X.assembly0813` | 2026-08-13 | `notes/PRIZE_ASSEMBLY_20260813.md` | an unconditional two-sided pin delta* in [0.40625, 0.496078] at n = 2^20, b = 255; the strip between is irreducibly a counting problem | 📄 `X.assembly0813.P3`, 📄 `X.assembly0813.P4`, ⬜ `X.assembly0813.residue` |
 | `X.elementary0813` | 2026-08-13 | `notes/PROOFCHAIN_elementary_20260813.md` | eps_mca = #{P | x^n - 1 squarefree with a gap h}, bounded by polynomial arithmetic; the last line (mixed at the first 2-collision) is the prize's bound side | ⬜ `X.elementary0813.bound` |
+| `X.entropy0813` | 2026-08-13 | `notes/CHAIN_entropy_energy_geometry_20260813.md` | residual kernel points of Phi_h are crystal (zero occupancy entropy), height-bounded defects (low), or annealed-empty (high); FB* forbids the middle | ⬜ `X.entropy0813.chain` |
+| `X.summary0813` | 2026-08-13 | `notes/SUMMARY_elementary_chain_20260813.md` | the bound side on the strip (delta_B, r_E): the elementary chain's last line, the mixed cell, split three ways | ⬜ `X.summary0813.mixed` |
+| `X.book0811` | 2026-08-11 | `notes/ORCH_the_proof_from_the_book.md` | the list bound at delta* from (I) an inverse theorem at the shell and (II) a fibre bound: 2^20 . (fibre) <= 2^128 | ⬜ `X.book0811.bound` |
+| `X.tree0811` | 2026-08-11 | `notes/ORCH_the_proof_tree.md` | the prize at every admissible field (reading A) modulo (BOT) and (BULK) | ⬜ `X.tree0811.prize` |
+| `X.architecture0810` | 2026-08-10 | `notes/ORCH_the_proof_architecture.md` | L1 + L2 + L3 reduce both challenges to u = 256; L4 the list upper half; C.7 + L5 the list lower half; DG25 the MCA lower half; L6 the MCA upper half | ⬜ `X.architecture0810.proof` |
+| `X.compression0810` | 2026-08-10 | `notes/ORCH_the_elementary_chain.md` | count squarefree divisors of z^u - 1 in affine subspaces of coefficient space; the budget 2^128 = sqrt(2^256) | ⬜ `X.compression0810.bound` |
+| `X.fifth0809` | 2026-08-09 | `notes/ORCH_the_fifth_moment_architecture.md` | for all but 2^-94.8 of p in P: Lambda_max(reduced instance (256, 129, 1), p) <= M_5(p)^{1/5} <= 2^128, assuming GCD repulsion | ⬜ `X.fifth0809.cond` |
+| `X.c1plan0724` | 2026-07-24 | `notes/COMPLETION_PLAN_C1.md` | C1, arithmetic self-averaging: quenched worst-case = annealed up to the classified exceptional family {1217, 1249, 2113, 2273, 2657} | ⬜ `X.c1plan0724.C1` |
+| `X.conditional0721` | 2026-07-21 | `notes/conditional_chain.md` | Lambda_max(m) <= n^{o(1)} for 1 - sqrt(rho) < delta < 1 - rho - C/log n (p ~ n^2), hence the list challenge in the interior band | ⬜ `X.conditional0721.thm` |
 
 ## Clusters — the same statement in several chains
 
@@ -130,46 +140,50 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - 📄 `X.proof0825.gap` — *4 step one: a lie is a gapped locator* (2026-08-25; chain says: [P]) — V_T = prod_b D_{U_b}(X^{2^b}); a rung-a failure is e_1 = ... = e_{a-1} = 0 with certificate +-e_a
 
 **Cluster 18.**
+- ⬜ `X.elementary0813.mixed` — *the last line: mixed at the first 2-collision* (2026-08-13; chain says: [OPEN]) — few chords: |D| = 1 strip, p_k(C) = -(1 + i^k) d^k with |C| >= h + 1; many chords: two large fragments
+- ⬜ `X.summary0813.mixed` — *8 the last line, split* (2026-08-13; chain says: [OPEN]) — mixed at the first 2-collision, in three cases by the chord set D
+
+**Cluster 19.**
 - ⬜ `X.exterior0916.middle` — *the middle window (general lines, S2)* (2026-09-16; chain says: [P] sufficiency; [X] exhaustiveness; S2 unowned) — e_{t/2}(T) = 0: three families proved sufficient (antipodal, coset, reflective = (RSC)); exhaustiveness REFUTED at (32, 8): 384 unexplained
 - ⬜ `X.ternary0916.R1` — *R1 the free points (link 5)* (2026-09-16; chain says: residue, untested) — the hole needs the two free parts to cancel; at r = 0 the chain closes outright: this is S2, general lines, a rank question
 
-**Cluster 19.**
+**Cluster 20.**
 - ✅ `X.general.link3` — *link 3 the mass bound* (2026-09-05; chain says: [P]) — an exact zero is small at every conductor: |T| <= C(j) (12 at rung 3; 57, 483, 5581 at rungs 4-6), uniform in h
 - ✅ `X.geometric0905.s1` — *step 1 triple-angle identity and energy* (2026-09-05; chain says: [P] O026 77) — an exact zero has at most twelve points: n <= 2 + 3 sqrt(delta) <= 12
 
-**Cluster 20.**
+**Cluster 21.**
 - ✅ `X.general.zsafety3` — *Z-safety(3)* (2026-09-05; chain says: [P] (O026 79)) — no pair-free T subset Z/2h with |T| >= 3 has e_3(T) = 0 over Z, every h = 2^m
 - ✅ `X.geometric0905.theorem` — *Theorem (Z-safety(3), geometric)* (2026-09-05; chain says: [P]) — e_3(T) != 0 for pair-free T, |T| >= 3, h = 2^m >= 4
 
-**Cluster 21.**
+**Cluster 22.**
 - ✅ `X.handoff0920.window` — *192 the window theorem* (2026-09-20; chain says: [P]) — e_i(T) = 0 on (d, d+a'), a' > 2d => d islands + cosets of mu_M
 - ✅ `X.y0920.T1` — *T1 the window theorem* (2026-09-20; chain says: [P]<0>) — e_d(T) != 0, e_i(T) = 0 for d < i < d + a', a' > 2d => T = D u P, P a union of mu_M-cosets
 
-**Cluster 22.**
+**Cluster 23.**
 - 🔷 `X.lean0825.fold` — *5 the fold preserves the gap* (2026-08-25; chain says: P (Lean)) — full row rank of the band stack: from pB + qA = 0, coprimality and deg p < deg A force p = q = 0; the Pell coupling
 - 📄 `X.proof0825.fold` — *5 step two: the fold preserves the gap* (2026-08-25; chain says: [P]) — the truncated band stack of the coprime pair (A_U, B_U) has full row rank at every truncation, so the gap transfers to the half-length shared locator
 
-**Cluster 23.**
+**Cluster 24.**
 - 🔷 `X.lean0825.pinpay` — *6 pin or pay* (2026-08-25; chain says: P (Lean)) — pinned => the rung does not grow; the free branch pays exactly the carry
 - ✅ `X.proof0825.pinpay` — *6 step three: pin or pay* (2026-08-25; chain says: [P - derived at R533, B136]) — prod(1 - tz) = A(z) B(z^2): A's odd coefficients vanish to order a, the even half descends at rung ceil(a/2); u = 0 or u >= a; F = (u - a)/2
 
-**Cluster 24.**
+**Cluster 25.**
 - 🔷 `X.lean0825.slack` — *7 the slack law, the corner, overshoot* (2026-08-25; chain says: P (Lean)) — sigma' = sigma/2 - u and termination; V = X^a + c is a mu_a-coset (0 < a); overshoot => empty
 - ✅ `X.proof0825.slack` — *7 step four: the slack law* (2026-08-25; chain says: [P]) — sigma' = sigma/2 - u: every telescope ends at the corner (a coset) or overshoots (empty)
 
-**Cluster 25.**
+**Cluster 26.**
 - 📄 `X.ledger0820.thmA` — *C6 Theorem A, the attack* (2026-08-20; chain says: [P] unconditional) — the product word x^{n-1} + x^kappa has C(n, s)/n list elements; its quotient line gives as many bad challenges: delta*_mca, delta*_list <= 1 - (kappa+2)/n
 - 📄 `X.paper0823.thmA` — *66 Theorem A (the attack)* (2026-08-23; chain says: unconditional; every rate; every field containing mu_n) — if C(n, kappa+1)/n > 2^{A+1} and E >= log2 kappa + 2 then delta*_mca, delta*_list <= 1 - (kappa+2)/n: capacity is at rung >= 2
 
-**Cluster 26.**
+**Cluster 27.**
 - ❌ `X.octave0911.ceiling` — *the ceiling (K1++)* (2026-09-11; chain says: [M] conjecture) — max_F v(e_j(T)) in [2h, 5h/2 - 6], which with 5h/2 - 6 < 3h gives (K1) at every conductor
 - ⬜ `X.proposal0908.theta1` — *(Theta1) the bounded-depth theorem* (2026-09-08; chain says: conjecture; the proposed proof shape [X] NS1003 74) — 8 does not divide e_j(T) for fold-injective T: depth <= 2 (the 2-power Chebotarev)
 
-**Cluster 27.**
+**Cluster 28.**
 - ⬜ `X.paper0823.menu` — *69 the menu* (2026-08-23; chain says: [O]) — the intermediate-rung attack: at rates below 1/2 every non-dyadic rung in the bracket must be attacked
 - ⬜ `X.proof0825.menu` — *open 4: the menu* (2026-08-25; chain says: open) — a*(rho) per row, the 1/8 instantiation at M = 2048, the intermediate-rung attack at rates below 1/2
 
-**Cluster 28.**
+**Cluster 29.**
 - ⬜ `X.parametric0820.K3` — *K3 the lattice input* (2026-08-20; chain says: [RSD]-conditional) — VI.9's [RSD] input, or a direct bound on rho_sigma(p minus 0)
 - ⬜ `X.reduction0816.residual` — *the residual is one number* (2026-08-16; chain says: exact restatement) — rho_sigma(p minus 0) <= 6.2147 at q = 0.5052, sigma = 2.1450
 
@@ -187,11 +201,19 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 | `X.answers0816.mca_safety` | same_role | `X.reduction0816.attack` | max over classes of N(lambda) at n = 256; THE_REDUCTION calls this side 'the attack half (old target)' |
 | `X.answers0816.rsd` | same_role | `X.parametric0820.K3` | K3 is a disjunction: the RSD input, or a direct bound on rho_sigma(p minus 0) |
 | `X.answers0816.rsd` | same_role | `X.reduction0816.rsd` | the same external conjecture closes THE_REDUCTION's residual |
+| `X.architecture0810.L2` | same_role | `X.ledger0820.C15` | interleaving-freeness |
+| `X.architecture0810.L4` | same_role | `X.answers0816.list_safety` | the finite base case at u = 256 |
+| `X.architecture0810.L6` | same_role | `X.proof0825.list` | list => MCA without loss (L6') / MCA binds and the list follows (R536) |
+| `X.assembly0813.P1` | same_role | `X.links0814.link2` | height as the policing mechanism |
+| `X.assembly0813.residue` | same_role | `X.links0814.avg` | the average-over-fields count (08-13) became route (b) of the next day's chain |
 | `X.beautiful0824.l10` | same_statement | `X.paper0823.clean` | the certificate at the named prime |
 | `X.beautiful0824.l3` | same_role | `X.paper0823.thmA` |  |
 | `X.beautiful0824.l4` | same_role | `X.paper0823.digital` |  |
 | `X.beautiful0824.l6` | same_method | `X.proof0825.fold` | the polyphase determinant / the factored resultant |
 | `X.beautiful0824.l9` | same_role | `X.paper0823.census` | the census: a squeeze of the middle strata (rev 3) / the wide-stratum spread (69) |
+| `X.book0811.I` | same_role | `X.architecture0810.L3` | large lists are crystals / the inverse theorem at the shell |
+| `X.book0811.II` | same_role | `X.architecture0810.L4` |  |
+| `X.c1plan0724.C1` | same_role | `X.foldclock1019.H` | quenched = annealed at one prime: July's C1, October's (H) |
 | `X.closing.L1` | same_statement | `X.master.s6` | the assembly identifies (L1) with Lane G's (0-i) and the master plan's Conjecture III |
 | `X.closing.L2` | splits_into | `X.master.s4` | (L2) / Step B contains the characteristic-zero structure the master plan builds in steps 3-5; the assembly lists (Core_2) among (L2)'s proved sub-cases |
 | `X.closing.L2` | splits_into | `X.master.s5` | the base-of-the-tower census is the level-2 part of the characteristic-zero census |
@@ -202,16 +224,25 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 | `X.complete0907.K2` | same_role | `X.general.tiv` | the modular keystone vs TIV as a count |
 | `X.complete0907.bridge` | same_statement | `X.statement0918.rest` | the general-line bridge named by the 09-11 audit |
 | `X.complete0907.theorem` | same_role | `X.closing.theorem` | the whole prize in each chain's own reduction |
+| `X.compression0810.count` | same_role | `X.elementary0813.T1` | agreement sets as squarefree divisors of z^u - 1 |
+| `X.conditional0721.s1` | same_role | `X.proof0825.bridge` | the list is a fibre count (07-21, list side) / the MCA bad set is a certificate image (08-25) |
+| `X.conditional0721.s4` | same_role | `X.book0811.bound` | second moments cannot reach the maximum |
 | `X.crystalline0911.2D` | same_statement | `X.general.mod4` | two-digit binding = mod-4 safety(3) |
 | `X.crystalline0911.NP` | same_statement | `X.general.tiv` | TIV as a count |
 | `X.digital0825.bisim` | same_statement | `X.beautiful0824.l5` | building and verifying are two evaluations of one Bellman recursion |
 | `X.digital0825.vacuity` | same_statement | `X.paper0823.vacuity` |  |
 | `X.elementary0813.T1` | same_role | `X.complete0907.E0` |  |
 | `X.elementary0813.U` | same_role | `X.proof0825.pinpay` | unpaired degree 0 or >= 3 (08-13) / the carry dichotomy u = 0 or u >= a (08-26) |
+| `X.elementary0813.mixed` | splits_into | `X.summary0813.D1` | the last line split three ways (summary of the same day) |
+| `X.elementary0813.mixed` | splits_into | `X.summary0813.Dbounded` |  |
+| `X.elementary0813.mixed` | splits_into | `X.summary0813.Dlarge` |  |
 | `X.elementary0813.pairs` | same_role | `X.proof0825.pinpay` | factor off pairs: P = H(x^2) P_U (08-13) / prod(1 - tz) = A(z) B(z^2) (08-26) |
+| `X.entropy0813.FB` | same_role | `X.elementary0813.mixed` | the intermediate regime: occupancy entropy (entropy chain) / mixed at the first 2-collision (elementary chain) |
+| `X.entropy0813.crystal` | same_role | `X.ag0813.s2` | Theorem A, the crystal |
 | `X.exterior0916.E4` | same_method | `X.y0920.T1` | descent from a vanishing window to coset unions: the exterior chain's prefix descent and the window theorem |
 | `X.exterior0916.E4` | same_method | `X.ternary0916.link6` | a hole (window of vanishing) forces periodicity |
 | `X.exterior0916.middle` | same_statement | `X.ternary0916.R1` | both name general lines (S2) as the residue the coordinate/star case misses |
+| `X.fifth0809.cond` | same_role | `X.tree0811.A` | averages over the prime family: the fifth moment (08-09) / the exceptional-set theorem (08-11) |
 | `X.foldclock1019.H` | same_role | `X.closing.L3` | (H) is the horizon instance of the field half (L3)/(K) |
 | `X.foldclock1019.H` | same_role | `X.proof0825.residue` | the field half at one named prime: August's accident question, October's square-root statement |
 | `X.foldclock1019.L1` | same_statement | `X.closing.L1` | (L1): rich lines are carrier lines |
@@ -302,7 +333,11 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 | `X.statement0918.C` | same_statement | `X.ternary0916.link8` | both cite NS1003 31 |
 | `X.statement0918.K1` | same_statement | `X.symbolic0917.K1mid` | the middle-layer case of the same keystone |
 | `X.statement0918.S` | same_role | `X.closing.RB` | the whole remaining content in two eras: which configurations pierce (09-18) vs the non-clique bad parameters (10-18) |
+| `X.summary0813.mixed` | same_statement | `X.elementary0813.mixed` |  |
 | `X.symbolic0917.Y7` | same_method | `X.y0920.M1` | Lam-Leung at p = 2 in trigonometric form vs the diameter matching |
+| `X.tree0811.A` | same_role | `X.foldclock1019.horizon` | averaged-over-primes theorems: 2^-39.6 (08-11) ... 2^-103.8 (10-19) |
+| `X.tree0811.BULK` | same_role | `X.answers0816.g1` | the typical-weight strata / the concentration gate |
+| `X.tree0811.W` | same_role | `X.proof0825.star` | h+(256) = 1: an assumption here (08-11); THE_PROOF (08-23) cites it as a theorem (Miller) inside the frame of its star route |
 | `X.y0920.F` | same_statement | `X.closing.L2` | the closing assembly's (L2) is 'the chain's Step B and (star)/(F)' (4.2) |
 | `X.y0920.K` | same_statement | `X.closing.L3` | the assembly identifies (L3) with this chain's (K) |
 | `X.y0920.T2b` | same_statement | `X.closing.two_term_line` | the same two-term line and ternary family |
@@ -1450,6 +1485,30 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
       - route ⬜ *Kummer descent*: gap: review 08-13: a configuration not a union of pairs keeps unpaired size a positive fraction of n after a typical fold; the strip is the large-s residual
       - ↔ same_role `X.elementary0813.mixed` — the corrected last line: the difficulty is large unpaired size, not s <= 3
 
+### `X.assembly0813` — THE PRIZE, PROVED TO ITS BOUNDARY: the unconditional pin and the irreducibility theorem (2026-08-13)
+
+*Target:* an unconditional two-sided pin delta* in [0.40625, 0.496078] at n = 2^20, b = 255; the strip between is irreducibly a counting problem  
+*File:* `notes/PRIZE_ASSEMBLY_20260813.md`  
+*Note:* audit flag in the file: the long-carried strip floor 0.46472 is not re-certified; 0.40625 is the number stood behind
+
+- 📄 **P3 the pin** `X.assembly0813.P3` — chain: *[P] as assembled*
+  delta* in [0.40625, 0.496078]: lower end by P1, upper end by the banked attack side
+  - route 📄 *P1 + the attack flank*
+    - 📄 **P1 the freeze flank (Lemma F1)** `X.assembly0813.P1` — chain: *[P] self-contained*
+      if ceil(h_l/2) b > (m/4)(log2(m/2) + 2l) then d_l = 0 for every configuration dark to depth h
+      - route 📄 *height at one level*
+      - ↔ same_role `X.links0814.link2` — height as the policing mechanism
+    - 📄 **the other flank** `X.assembly0813.attack` — chain: *banked*
+      above r_E' = 0.496078 the annealed bound and the banked ladder put eps_mca past the budget
+      - route 📄 *the banked ladder*
+- 📄 **P4 irreducibility** `X.assembly0813.P4` — chain: *[P]*
+  immediately above the flank accidents are guaranteed by a one-bit pigeonhole margin: no per-level rigidity argument closes the strip
+  - route 📄 *pigeonhole*
+- ⬜ **4 the exact residue** `X.assembly0813.residue` — chain: *open*
+  the average-over-fields count of completions of the P4-guaranteed deep accidents, at annealed order with subexponential loss
+  - route ⬜ *average over the ~2^229 admissible fields*: gap: no moment method (W3), no height method (P1 sharp), no pointwise method (P4)
+  - ↔ same_role `X.links0814.avg` — the average-over-fields count (08-13) became route (b) of the next day's chain
+
 ### `X.elementary0813` — THE ELEMENTARY CHAIN: lacunary cyclotomic divisors (2026-08-13)
 
 *Target:* eps_mca = #{P | x^n - 1 squarefree with a gap h}, bounded by polynomial arithmetic; the last line (mixed at the first 2-collision) is the prize's bound side  
@@ -1484,6 +1543,233 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
       few chords: |D| = 1 strip, p_k(C) = -(1 + i^k) d^k with |C| >= h + 1; many chords: two large fragments
       - route ⬜ *few chords: Pade, LC(p_k(C)) <= 2|D|*: gap: the |D| = 1 strip
       - route ⬜ *many chords*: gap: two large fragments
+      - ↔ splits_into `X.summary0813.D1` — the last line split three ways (summary of the same day)
+      - ↔ splits_into `X.summary0813.Dbounded`
+      - ↔ splits_into `X.summary0813.Dlarge`
+
+### `X.entropy0813` — THE CHAIN: entropy, energy, and the geometry of one morphism (2026-08-13)
+
+*Target:* residual kernel points of Phi_h are crystal (zero occupancy entropy), height-bounded defects (low), or annealed-empty (high); FB* forbids the middle  
+*File:* `notes/CHAIN_entropy_energy_geometry_20260813.md`  
+*Note:* 'a proof shape, not a theorem'
+
+- ⬜ **5 the two-case argument** `X.entropy0813.chain` — chain: *a proof shape*
+  occupancy entropy 0 -> crystal; small -> defect + height; typical -> mixing + S < T; in between forbidden by fold-balance
+  - route ⬜ *zero / low / high + FB**
+    - 📄 **ker Phi = crystal over Q (Theorem A)** `X.entropy0813.crystal` — chain: *Theorem A*
+      zero occupancy entropy is the crystal, counted
+      - route 📄 *Theorem A*: partial: `M.crystal_count` (PROVED/LIVE)
+      - ↔ same_role `X.ag0813.s2` — Theorem A, the crystal
+    - 🔷 **the energy identity** `X.entropy0813.energy` — chain: *Lean, 0 sorry*
+      additive energy = floor + gas (normalised pairs split into trivial and accidental)
+      - route 🔷 *Proxigap/EnergyIdentity.lean*: Lean: `Proxigap/EnergyIdentity.lean::T_eq_triv_add_acc`, `Proxigap/EnergyIdentity.lean::normalizedPairs_eq_triv_union_acc`
+    - 📄 **case Low: defect + height** `X.entropy0813.low` — chain: *Theorem B'*
+      A = pullback of a level-l configuration up to a small defect; Theorem B' on the defect bites
+      - route 📄 *height on small support*
+    - ⬜ **case High: mixing** `X.entropy0813.high` — chain: *h = 1 literature; general (h, m) open*
+      Phi_h mixes on maxent families, so the kernel is exp(S - T) < 1 on the strip; mixing at h = 1, m = 2 is GV/HBK/Stepanov
+      - route ⬜ *folded Stepanov at general (h, m)*: gap: open: the inductive step of Lemma E
+    - ⬜ **Lemma FB* no intermediate occupancy entropy** `X.entropy0813.FB` — chain: *open*
+      every residual kernel point has Sigma_l(A) in [0, c log n] or within n^{1-c} of n H2(delta)
+      - route ⬜ *occupancy energy restricted to the kernel*: gap: open
+      - route ⬜ *start at Lemma E2 (energy of Phi_1 on 3-sets)*: gap: [TRY]: the base cell, the curve u + v + w = 0
+      - ↔ same_role `X.elementary0813.mixed` — the intermediate regime: occupancy entropy (entropy chain) / mixed at the first 2-collision (elementary chain)
+
+### `X.summary0813` — SUMMARY 2026-08-13: the elementary chain, the mixed cell, and what is still open (2026-08-13)
+
+*Target:* the bound side on the strip (delta_B, r_E): the elementary chain's last line, the mixed cell, split three ways  
+*File:* `notes/SUMMARY_elementary_chain_20260813.md`  
+*Note:* the day's index for X.elementary0813; its table of retracted and killed claims enters as gap routes
+
+- ⬜ **8 the last line, split** `X.summary0813.mixed` — chain: *[OPEN]*
+  mixed at the first 2-collision, in three cases by the chord set D
+  - route ⬜ *the three cases*
+    - ⬜ **|D| = 1, |C| >= h+1** `X.summary0813.D1` — chain: *[OPEN]*
+      P_C = Q_d + f, Hankel(p_.(C)) of rank <= 2 on the h-window
+      - route ⬜ *Stepanov on Q_d + f (perturbation degree = excess)*: gap: not carried out
+    - ⬜ **|D| bounded** `X.summary0813.Dbounded` — chain: *[OPEN]*
+      the same with Hankel rank <= 2|D|
+      - route ⬜ *Pade / Hankel*: gap: open
+    - ⬜ **|D| large** `X.summary0813.Dlarge` — chain: *[OPEN]*
+      two large fragments cancelling on k != 2 mod 4
+      - route ⬜ *many chords*: gap: closer to the original S-B''
+  - route ⬜ *Lemma K (residual unpaired size drops to 3)*: gap: KILLED: size 3 is the easy residual (GV); the strip is large s
+  - route ⬜ *polarisation: residual support on o(n) unpolarised bits*: gap: KILLED at n = 16: s/n = Theta(1), median ~1/4, rises with p
+  - route ⬜ *Lemma LC as emptiness*: gap: KILLED: 3600 residual at (17, 1), n = 16
+  - route ⬜ *pigeonhole forces the kernel*: gap: KILLED: wrong object; C(n,j)/p^h is a character coefficient
+  - ↔ same_statement `X.elementary0813.mixed`
+
+### `X.book0811` — THE PROOF FROM THE BOOK: the one-extra-point architecture (2026-08-11)
+
+*Target:* the list bound at delta* from (I) an inverse theorem at the shell and (II) a fibre bound: 2^20 . (fibre) <= 2^128  
+*File:* `notes/ORCH_the_proof_from_the_book.md`  
+*Note:* BIT-GAIN 0; five routes killed, each with the number that kills it
+
+- ⬜ **2 the union over the extra point** `X.book0811.bound` — chain: *conditional on (I) and (II)*
+  Lambda_{delta*}(w) <= sum over x0 of #{B : g_B(x0) = w(x0)} + debris
+  - route ⬜ *(I) + (II)*
+    - ⬜ **Lemma I the inverse theorem at the shell** `X.book0811.I` — chain: *open; no proof exists*
+      every word whose shell-list exceeds budget is a torus-translate of the binomial pin word
+      - route ⬜ *the compression program*: gap: open
+      - ↔ same_role `X.architecture0810.L3` — large lists are crystals / the inverse theorem at the shell
+    - ⬜ **Lemma II the fibre bound** `X.book0811.II` — chain: *open; 9.15 bits short from proved inputs*
+      one extra evaluation condition cuts every pinned fibre below 2^108
+      - route ⬜ *the minor / maximality program, level-2 ceiling 2^{117.15}*: gap: misses by 9.15 bits
+      - ↔ same_role `X.architecture0810.L4`
+    - 📄 **3 the Vandermonde is a unit away from 2** `X.book0811.vandermonde` — chain: *[P], verified u = 8, 16, 32*
+      every Lagrange denominator on mu_{2^kappa} has 2-power norm, so interpolation is integral at every odd prime
+      - route 📄 *norm computation*
+  - route ⬜ *second moment / Johnson and higher moments*: gap: KILLED: t^2/n - k < 0 at delta*, vacuous; higher moments reduce to pairwise
+  - route ⬜ *pure set-theoretic packing*: gap: KILLED: allows 2^{~10^6} families
+  - route ⬜ *threshold splitting across antipodal halves*: gap: KILLED: rate 1 on the half-domain
+  - route ⬜ *per-word fold induction*: gap: KILLED: paired agreement 4097 is below any decoding radius; the adversary is fold-hostile
+  - route ⬜ *the matching-product polynomial method*: gap: KILLED: short by a factor 64
+
+### `X.tree0811` — THE PROOF TREE (Theorem 146): the conditional proof of the prize, every leaf statused (2026-08-11)
+
+*Target:* the prize at every admissible field (reading A) modulo (BOT) and (BULK)  
+*File:* `notes/ORCH_the_proof_tree.md`  
+*Note:* Theorem 145, the exceptional-set theorem, is 'the end of the averaging road' (P2)
+
+- ⬜ **146 the proof tree** `X.tree0811.prize` — chain: *'proved modulo two hypotheses'*
+  prize at field p <== N(p) <= 1023 (the ledger); all but <= 2^185.9 fields per band satisfy it; per-field closure = (BOT) + (BULK)
+  - route ⬜ *ledger + per-field closure*
+    - 📄 **(L1) the ledger reduction** `X.tree0811.L1` — chain: *BANKED (30.6-bit ledger)*
+      prize at field p <== N(p) <= 1023
+      - route 📄 *the 30.6-bit ledger*
+    - 🟨 **(BOT) the bottom strata** `X.tree0811.BOT` — chain: *reduced to (W) + (RIG)*
+      strata w = 16, 17 carry <= 3 orbits
+      - route 🟨 *unit-window ternary counting*
+        - 🟪 **(W) Weber** `X.tree0811.W` — chain: *open; believed; 'a century-old named problem used in the safe direction'*
+          h+(256) = 1
+          - ↔ same_role `X.proof0825.star` — h+(256) = 1: an assumption here (08-11); THE_PROOF (08-23) cites it as a theorem (Miller) inside the frame of its star route
+        - 🟪 **(RIG) ternary rigidity** `X.tree0811.RIG` — chain: *open; measured favourable*
+          near-flat units do not preserve ternarity
+    - ⬜ **(BULK) the typical strata** `X.tree0811.BULK` — chain: *OPEN: 'the problem'*
+      strata w >= 18 carry no 4-orbit coincidence
+      - route ⬜ *a deterministic 4-point exclusion at typical weight*: gap: no tool in the catalogue; exact constraints: the k-point hierarchy (Thm 144)
+      - ↔ same_role `X.answers0816.g1` — the typical-weight strata / the concentration gate
+  - route ⬜ *ledger + the exceptional-set theorem (almost all fields)*: gap: an average: all but 2^-39.6 of fields, not every field
+    - 📄 **(L1) the ledger reduction** `X.tree0811.L1` — chain: *BANKED (30.6-bit ledger)* *(see above)*
+    - 📄 **145 the exceptional-set theorem** `X.tree0811.A` — chain: *[P]*
+      in any dyadic band [2^j, 2^{j+1}], j >= 224, at most (3^m - 1)/(m . 1024) = 2^185.9 primes violate the wall
+      - route 📄 *omega-free formula + one prime per vector + Markov*
+      - ↔ same_role `X.foldclock1019.horizon` — averaged-over-primes theorems: 2^-39.6 (08-11) ... 2^-103.8 (10-19)
+
+### `X.architecture0810` — THE PROOF ARCHITECTURE: the prize factors into six lemmas (2026-08-10)
+
+*Target:* L1 + L2 + L3 reduce both challenges to u = 256; L4 the list upper half; C.7 + L5 the list lower half; DG25 the MCA lower half; L6 the MCA upper half  
+*File:* `notes/ORCH_the_proof_architecture.md`  
+*Note:* partly superseded the same day (ORCH_the_product_pin): the product-pin family moves the banked delta* one rung; L4's target becomes 'the momentum shell is the maximum'
+
+- ⬜ **5 the shape of the finished proof** `X.architecture0810.proof` — chain: *none of L1-L6 claimed*
+  L1 + L2 + L3 => reduce to u = 256; L4 => list upper half; C.7 + L5 => list lower half; DG25 => MCA lower half; L6 or L6' => MCA upper half
+  - route ⬜ *six lemmas*
+    - 📄 **L1 the fibre-Vandermonde lemma** `X.architecture0810.L1` — chain: *elementary; provable now*
+      coset-aligned agreement upstairs <=> interleaved column agreement downstairs, exactly
+      - route 📄 *Vandermonde on a fibre*
+    - ⬜ **L2 interleaving-freeness at the base** `X.architecture0810.L2` — chain: *partially proven*
+      Lambda(C^{=m}, delta) = Lambda(C, delta)
+      - route ⬜ *dim V = 1 reduction proved; max at dim 1 measured*: gap: the measured half
+      - ↔ same_role `X.ledger0820.C15` — interleaving-freeness
+    - ⬜ **L3 the alignment theorem (A1): large lists are crystals** `X.architecture0810.L3` — chain: *'the mountain'*
+      any f with a list > 2^{eps u} at a quantized radius is coset-aligned up to a suppressed defect
+      - route ⬜ *uncertainty equality cases (Donoho-Stark) + Lam-Leung*: Lean: `Proxigap/Domain/Uncertainty.lean::uncertainty_eq_of_addChar`; gap: the equality case is in Lean; its stability version is not
+      - route ⬜ *the all-or-nothing route*: gap: open
+      - route ⬜ *the projective / dihedral route*: gap: weakest as a proof
+    - ⬜ **L4 the finite base case** `X.architecture0810.L4` — chain: *open*
+      max over f of the codewords agreeing with f on >= 129 points of mu_256 is <= 2^128
+      - route ⬜ *no f zeroes more than 2^128 of the e_T*: gap: the C.7 construction gives 2^{123.17}; the product pin moved the target
+      - ↔ same_role `X.answers0816.list_safety` — the finite base case at u = 256
+    - ⬜ **L5 the step lemma** `X.architecture0810.L5` — chain: *open*
+      decide flat vs interpolating between rungs
+      - route ⬜ *measure at toy scale first*: gap: open
+    - ⬜ **L6 the MCA upper half** `X.architecture0810.L6` — chain: *open*
+      eps_mca(C, delta*) <= 2^-128: beyond-Johnson MCA for unfolded smooth RS
+      - route ⬜ *line-decoding descent*: gap: same alignment perimeter
+      - route ⬜ *L6' list => MCA without the square-root loss*: gap: open
+      - ↔ same_role `X.proof0825.list` — list => MCA without loss (L6') / MCA binds and the list follows (R536)
+    - 📄 **2 the MCA lower half** `X.architecture0810.mcalower` — chain: *'already provable'*
+      Lemma 4.20 [DG25] + the annealed volume + pair suppression: eps_ca > 2^-128 for delta > 1 - rho - H(rho)/log2|F|
+      - route 📄 *[DG25] Lemma 4.20*
+
+### `X.compression0810` — THE ELEMENTARY CHAIN (08-10): the upper half as squarefree divisors of z^u - 1 in affine subspaces (2026-08-10)
+
+*Target:* count squarefree divisors of z^u - 1 in affine subspaces of coefficient space; the budget 2^128 = sqrt(2^256)  
+*File:* `notes/ORCH_the_elementary_chain.md`  
+*Note:* the one-hyperplane bound was falsified the same hour (weight-1 errors), repaired as a stratified count; the toy anomaly was resolved the same day as the product-pin theorem, which killed the crystal-extremal clause
+
+- ⬜ **the upper half as a divisor count** `X.compression0810.bound` — chain: *open*
+  the stratified count fits the budget: level t lives on degree-(b+1-t) divisors in a codimension-t subspace
+  - route ⬜ *N(c) <= 2^128 on one hyperplane*: gap: FALSIFIED the same hour: a weight-1 error puts C(255,126) ~ 2^250 subsets on one hyperplane
+  - route ⬜ *the stratified count + the exact fold recursion N_u(c) = sum N_{u/2}(c(B_1))*: gap: the inductive dichotomy 'every functional is poor or near-parity'; the crystal-extremal clause killed by the product pin
+    - 📄 **1 the compression chain** `X.compression0810.count` — chain: *machine-verified at u = 8, p = 17*
+      agreement sets = squarefree degree-b divisors of z^u - 1 on an affine hyperplane H_c
+      - route 📄 *degree-drop, full-domain identity, syndromes, key equation, divisors in a hyperplane*
+      - ↔ same_role `X.elementary0813.T1` — agreement sets as squarefree divisors of z^u - 1
+
+### `X.fifth0809` — THE FIFTH-MOMENT ARCHITECTURE: Hoelder + a first moment over the prime family + cyclotomic gcd repulsion (2026-08-09)
+
+*Target:* for all but 2^-94.8 of p in P: Lambda_max(reduced instance (256, 129, 1), p) <= M_5(p)^{1/5} <= 2^128, assuming GCD repulsion  
+*File:* `notes/ORCH_the_fifth_moment_architecture.md`  
+*Note:* the reduced instance governs the coset-derived families only; non-class words are L2
+
+- ⬜ **the conditional theorem** `X.fifth0809.cond` — chain: *conditional on one lemma*
+  assume GCD repulsion: for all but 2^-94.8 of p, Lambda_max <= 2^128
+  - route ⬜ *Hoelder, collision expansion, divisor bound, pair term, GCD repulsion, Markov*
+    - 📄 **(1)-(3) Hoelder, collision expansion, the divisor bound** `X.fifth0809.holder` — chain: *[proved]*
+      Lambda_max(p) <= M_5(p)^{1/5}; M_5(p) = M_5(0) + excess(p); a nonzero difference is divisible by at most 4 primes of P
+      - route 📄 *elementary*
+    - 📄 **the pair term** `X.fifth0809.pair` — chain: *[P] unconditional*
+      E_p[excess on two-class patterns] <= 2^{545.2}, 86 bits below M_5(0)
+      - route 📄 *sum the divisor bound*
+    - ⬜ **GCD repulsion** `X.fifth0809.gcd` — chain: *open*
+      for r = 3, 4, 5 distinct classes, the gcd ideal admits a prime of P rarely enough: the (1^5) pattern's 2^{1031.8} improves to <= 2^620
+      - route ⬜ *the ideal-norm ledger at toy scale*: gap: open at scale
+  - ↔ same_role `X.tree0811.A` — averages over the prime family: the fifth moment (08-09) / the exceptional-set theorem (08-11)
+
+### `X.c1plan0724` — C1 completion plan: the roadmap to finish the proofs (July framing) (2026-07-24)
+
+*Target:* C1, arithmetic self-averaging: quenched worst-case = annealed up to the classified exceptional family {1217, 1249, 2113, 2273, 2657}  
+*File:* `notes/COMPLETION_PLAN_C1.md`  
+*Note:* the July framing (p ~ n^2, the Gauss-pair sheaf family); the moment/tensor route is a two-sided dead end; everything reduces to Missing Lemma X
+
+- ⬜ **C1 arithmetic self-averaging** `X.c1plan0724.C1` — chain: *[OPEN]; placed, not proved*
+  quenched worst-case N-bar equals annealed, up to the classified exceptional family
+  - route ⬜ *Target A: the period-comparison bound on |pQ_NP|*: gap: the main line
+  - route ⬜ *Target B: sign-definiteness as Hodge-index positivity*: gap: premise consistent, not established
+  - route ⬜ *Target D: the reduced Stepanov atom*: gap: the elementary fallback
+  - route ⬜ *the moment / tensor route*: gap: DEAD (two-sided): C = rank^2 = 4 sharp, forced by USp Sato-Tate
+  - route ⬜ *Missing Lemma X: a kappa/d-uniform sheaf-side Deshouillers-Iwaniec large sieve for the Gauss-pair family*: gap: open; decisive case w = 2, k = 3
+  - ↔ same_role `X.foldclock1019.H` — quenched = annealed at one prime: July's C1, October's (H)
+
+### `X.conditional0721` — The conditional chain: divisibility conjecture -> the ABF 2026/680 list challenge, and where it breaks (2026-07-21)
+
+*Target:* Lambda_max(m) <= n^{o(1)} for 1 - sqrt(rho) < delta < 1 - rho - C/log n (p ~ n^2), hence the list challenge in the interior band  
+*File:* `notes/conditional_chain.md`  
+*Note:* outcome (ii): the conjecture supplies step 3 only; the provisional conjecture is false as stated at list-face parameters (3.1)
+
+- ⬜ **the conditional theorem** `X.conditional0721.thm` — chain: *outcome (ii)*
+  (N1)-(N6) => Lambda_max(m) <= n^{o(1)} in the interior band
+  - route ⬜ *steps 1-7*
+    - 🔷 **1 the locator correspondence** `X.conditional0721.s1` — chain: *[THEOREM, Lean]*
+      Lambda_max(m) = max_z X_z and X_z = |Lambda(f_z, delta)| exactly
+      - route 🔷 *Proxigap/Locator.lean*: Lean: `Proxigap/Locator.lean::locator_agreement_eq`, `Proxigap/Locator.lean::locator_sub_degree_lt`, `Proxigap/Locator.lean::agreement_card_le`
+      - ↔ same_role `X.proof0825.bridge` — the list is a fibre count (07-21, list side) / the MCA bad set is a certificate image (08-25)
+    - ⬜ **3 the fibre second moment (N1, N2)** `X.conditional0721.s3` — chain: *the conjecture, restated*
+      Vinogradov restatement and the distinct-entry normalisation
+      - route ⬜ *the divisibility conjecture as given*: gap: FALSE at list-face parameters (3.1, 4/4 tested)
+      - route ⬜ *(N1) + (N2)*: gap: conjectural
+    - ⬜ **4 l2 -> l-infinity (N3, N4)** `X.conditional0721.s4` — chain: *BREAK (fundamental)*
+      uniformity in the moment order; an l-infinity statement (2r-fold matching or a tilted Halasz bound)
+      - route ⬜ *(N4a) or (N4b)*: gap: core_object rung 5, the open kernel
+      - ↔ same_role `X.book0811.bound` — second moments cannot reach the maximum
+    - ⬜ **5 the interleaving boundary term (N5)** `X.conditional0721.s5` — chain: *BREAK*
+      |S| <= n^{o(1)} (main term) in agr_n = 2 agr^(2) + S
+      - route ⬜ *signed collisions*: gap: a separate object
+    - ⬜ **6 degree-uniform applicability (N6)** `X.conditional0721.s6` — chain: *un-approached*
+      (N1) at degree floor(w/2) = Theta(n)
+      - route ⬜ *subgroup-sum technology*: gap: absent at degree Theta(n)
 
 ## Diagram
 
@@ -1510,6 +1796,23 @@ flowchart TD
     X_answers0816_mca_safety["⬜ MCA safety side"]
     X_answers0816_rsd["🟪 [RSD] the stable-lattice conjecture"]
   end
+  subgraph X_architecture0810["X.architecture0810 (2026-08-10)"]
+    X_architecture0810_L1["📄 L1 the fibre-Vandermonde lemma"]
+    X_architecture0810_L2["⬜ L2 interleaving-freeness at the base"]
+    X_architecture0810_L3["⬜ L3 the alignment theorem (A1): large lists are crystals"]
+    X_architecture0810_L4["⬜ L4 the finite base case"]
+    X_architecture0810_L5["⬜ L5 the step lemma"]
+    X_architecture0810_L6["⬜ L6 the MCA upper half"]
+    X_architecture0810_mcalower["📄 2 the MCA lower half"]
+    X_architecture0810_proof["⬜ 5 the shape of the finished proof"]
+  end
+  subgraph X_assembly0813["X.assembly0813 (2026-08-13)"]
+    X_assembly0813_P1["📄 P1 the freeze flank (Lemma F1)"]
+    X_assembly0813_P3["📄 P3 the pin"]
+    X_assembly0813_P4["📄 P4 irreducibility"]
+    X_assembly0813_attack["📄 the other flank"]
+    X_assembly0813_residue["⬜ 4 the exact residue"]
+  end
   subgraph X_beautiful0824["X.beautiful0824 (2026-08-24)"]
     X_beautiful0824_chain["⬜ 5 the chain, in ten lines"]
     X_beautiful0824_l1["📄 1 ONE LEMMA"]
@@ -1522,6 +1825,15 @@ flowchart TD
     X_beautiful0824_l7["📄 7 ONE IMPOSSIBILITY"]
     X_beautiful0824_l8["📄 8 ONE RECURSION"]
     X_beautiful0824_l9["⬜ 9 ONE SQUEEZE"]
+  end
+  subgraph X_book0811["X.book0811 (2026-08-11)"]
+    X_book0811_I["⬜ Lemma I the inverse theorem at the shell"]
+    X_book0811_II["⬜ Lemma II the fibre bound"]
+    X_book0811_bound["⬜ 2 the union over the extra point"]
+    X_book0811_vandermonde["📄 3 the Vandermonde is a unit away from 2"]
+  end
+  subgraph X_c1plan0724["X.c1plan0724 (2026-07-24)"]
+    X_c1plan0724_C1["⬜ C1 arithmetic self-averaging"]
   end
   subgraph X_closing["X.closing (2026-10-18)"]
     X_closing_L1["⬜ 4.1 (L1) structure over any field"]
@@ -1545,6 +1857,18 @@ flowchart TD
     X_complete0907_bridge["⬜ the general-line bridge (added by the audit)"]
     X_complete0907_gap["📄 2 (S) over Q-bar: piercing is a gap"]
     X_complete0907_theorem["⬜ 4 THEOREM (conditional)"]
+  end
+  subgraph X_compression0810["X.compression0810 (2026-08-10)"]
+    X_compression0810_bound["⬜ the upper half as a divisor count"]
+    X_compression0810_count["📄 1 the compression chain"]
+  end
+  subgraph X_conditional0721["X.conditional0721 (2026-07-21)"]
+    X_conditional0721_s1["🔷 1 the locator correspondence"]
+    X_conditional0721_s3["⬜ 3 the fibre second moment (N1, N2)"]
+    X_conditional0721_s4["⬜ 4 l2 -> l-infinity (N3, N4)"]
+    X_conditional0721_s5["⬜ 5 the interleaving boundary term (N5)"]
+    X_conditional0721_s6["⬜ 6 degree-uniform applicability (N6)"]
+    X_conditional0721_thm["⬜ the conditional theorem"]
   end
   subgraph X_crystalline0911["X.crystalline0911 (2026-09-11)"]
     X_crystalline0911_2D["⬜ (2D) two-digit binding"]
@@ -1574,11 +1898,25 @@ flowchart TD
     X_elementary0813_mixed["⬜ the last line: mixed at the first 2-collision"]
     X_elementary0813_pairs["📄 1 factor off pairs"]
   end
+  subgraph X_entropy0813["X.entropy0813 (2026-08-13)"]
+    X_entropy0813_FB["⬜ Lemma FB* no intermediate occupancy entropy"]
+    X_entropy0813_chain["⬜ 5 the two-case argument"]
+    X_entropy0813_crystal["📄 ker Phi = crystal over Q (Theorem A)"]
+    X_entropy0813_energy["🔷 the energy identity"]
+    X_entropy0813_high["⬜ case High: mixing"]
+    X_entropy0813_low["📄 case Low: defect + height"]
+  end
   subgraph X_exterior0916["X.exterior0916 (2026-09-16)"]
     X_exterior0916_E4["📄 E4 the descent theorem"]
     X_exterior0916_E6["📄 E6 the rate-1/2 census theorem"]
     X_exterior0916_coordinate["📄 the coordinate-line stratum at the prize"]
     X_exterior0916_middle["⬜ the middle window (general lines, S2)"]
+  end
+  subgraph X_fifth0809["X.fifth0809 (2026-08-09)"]
+    X_fifth0809_cond["⬜ the conditional theorem"]
+    X_fifth0809_gcd["⬜ GCD repulsion"]
+    X_fifth0809_holder["📄 (1)-(3) Hoelder, collision expansion, the divisor bound"]
+    X_fifth0809_pair["📄 the pair term"]
   end
   subgraph X_foldclock1019["X.foldclock1019 (2026-10-19)"]
     X_foldclock1019_A["🟪 (A_r) arithmetic transversality at the square-root scale"]
@@ -1758,6 +2096,12 @@ flowchart TD
     X_statement0918_SC["⬜ (S) + (C) via (E0)"]
     X_statement0918_rest["⬜ (K2), propagation, s' != 1, the general-line bridge"]
   end
+  subgraph X_summary0813["X.summary0813 (2026-08-13)"]
+    X_summary0813_D1["⬜ |D| = 1, |C| >= h+1"]
+    X_summary0813_Dbounded["⬜ |D| bounded"]
+    X_summary0813_Dlarge["⬜ |D| large"]
+    X_summary0813_mixed["⬜ 8 the last line, split"]
+  end
   subgraph X_symbolic0917["X.symbolic0917 (2026-09-17)"]
     X_symbolic0917_K1mid["⬜ (K1) at the middle layer"]
     X_symbolic0917_Y4["✅ Y4 the record is one real cosine mean"]
@@ -1771,6 +2115,15 @@ flowchart TD
     X_ternary0916_link4["📄 link 4 piercing is a window match"]
     X_ternary0916_link6["📄 link 6 a spectral hole forces a period"]
     X_ternary0916_link8["✅ link 8 the census of distinct values"]
+  end
+  subgraph X_tree0811["X.tree0811 (2026-08-11)"]
+    X_tree0811_A["📄 145 the exceptional-set theorem"]
+    X_tree0811_BOT["🟨 (BOT) the bottom strata"]
+    X_tree0811_BULK["⬜ (BULK) the typical strata"]
+    X_tree0811_L1["📄 (L1) the ledger reduction"]
+    X_tree0811_RIG["🟪 (RIG) ternary rigidity"]
+    X_tree0811_W["🟪 (W) Weber"]
+    X_tree0811_prize["⬜ 146 the proof tree"]
   end
   subgraph X_y0920["X.y0920 (2026-09-20)"]
     X_y0920_F["⬜ (star)/(F) the fold loses nothing"]
@@ -1806,6 +2159,15 @@ flowchart TD
   X_answers0816_mca --> X_answers0816_g1
   X_answers0816_mca --> X_answers0816_g2
   X_answers0816_mca_safety --> X_answers0816_rsd
+  X_architecture0810_proof --> X_architecture0810_L1
+  X_architecture0810_proof --> X_architecture0810_L2
+  X_architecture0810_proof --> X_architecture0810_L3
+  X_architecture0810_proof --> X_architecture0810_L4
+  X_architecture0810_proof --> X_architecture0810_L5
+  X_architecture0810_proof --> X_architecture0810_L6
+  X_architecture0810_proof --> X_architecture0810_mcalower
+  X_assembly0813_P3 --> X_assembly0813_P1
+  X_assembly0813_P3 --> X_assembly0813_attack
   X_beautiful0824_chain --> X_beautiful0824_l1
   X_beautiful0824_chain --> X_beautiful0824_l2
   X_beautiful0824_chain --> X_beautiful0824_l3
@@ -1816,6 +2178,9 @@ flowchart TD
   X_beautiful0824_chain --> X_beautiful0824_l8
   X_beautiful0824_chain --> X_beautiful0824_l9
   X_beautiful0824_chain --> X_beautiful0824_l10
+  X_book0811_bound --> X_book0811_I
+  X_book0811_bound --> X_book0811_II
+  X_book0811_bound --> X_book0811_vandermonde
   X_closing_RB --> X_closing_L1
   X_closing_RB --> X_closing_L2
   X_closing_RB --> X_closing_L3
@@ -1840,6 +2205,12 @@ flowchart TD
   X_complete0907_theorem --> X_complete0907_K1
   X_complete0907_theorem --> X_complete0907_K2
   X_complete0907_theorem --> X_complete0907_bridge
+  X_compression0810_bound --> X_compression0810_count
+  X_conditional0721_thm --> X_conditional0721_s1
+  X_conditional0721_thm --> X_conditional0721_s3
+  X_conditional0721_thm --> X_conditional0721_s4
+  X_conditional0721_thm --> X_conditional0721_s5
+  X_conditional0721_thm --> X_conditional0721_s6
   X_digital0825_answer --> X_digital0825_tree
   X_digital0825_answer --> X_digital0825_window
   X_digital0825_answer --> X_digital0825_split
@@ -1856,9 +2227,17 @@ flowchart TD
   X_elementary0813_bound --> X_elementary0813_minimals
   X_elementary0813_bound --> X_elementary0813_G
   X_elementary0813_bound --> X_elementary0813_mixed
+  X_entropy0813_chain --> X_entropy0813_crystal
+  X_entropy0813_chain --> X_entropy0813_energy
+  X_entropy0813_chain --> X_entropy0813_low
+  X_entropy0813_chain --> X_entropy0813_high
+  X_entropy0813_chain --> X_entropy0813_FB
   X_exterior0916_E6 --> X_exterior0916_E4
   X_exterior0916_coordinate --> X_exterior0916_E4
   X_exterior0916_coordinate --> X_exterior0916_E6
+  X_fifth0809_cond --> X_fifth0809_holder
+  X_fifth0809_cond --> X_fifth0809_pair
+  X_fifth0809_cond --> X_fifth0809_gcd
   X_foldclock1019_L1 --> X_foldclock1019_A
   X_foldclock1019_SR --> X_foldclock1019_A
   X_foldclock1019_above --> X_foldclock1019_A
@@ -1985,6 +2364,9 @@ flowchart TD
   X_statement0918_S --> X_statement0918_B
   X_statement0918_SC --> X_statement0918_C
   X_statement0918_SC --> X_statement0918_S
+  X_summary0813_mixed --> X_summary0813_D1
+  X_summary0813_mixed --> X_summary0813_Dbounded
+  X_summary0813_mixed --> X_summary0813_Dlarge
   X_symbolic0917_K1mid --> X_symbolic0917_Y4
   X_symbolic0917_K1mid --> X_symbolic0917_Y7
   X_symbolic0917_K1mid --> X_symbolic0917_Y5
@@ -1993,6 +2375,13 @@ flowchart TD
   X_ternary0916_chain --> X_ternary0916_link6
   X_ternary0916_chain --> X_ternary0916_link8
   X_ternary0916_chain --> X_ternary0916_R2
+  X_tree0811_BOT --> X_tree0811_W
+  X_tree0811_BOT --> X_tree0811_RIG
+  X_tree0811_prize --> X_tree0811_L1
+  X_tree0811_prize --> X_tree0811_BOT
+  X_tree0811_prize --> X_tree0811_BULK
+  X_tree0811_prize --> X_tree0811_L1
+  X_tree0811_prize --> X_tree0811_A
   X_y0920_F --> X_y0920_T3
   X_y0920_T1 --> X_y0920_M1
   X_y0920_T1 --> X_y0920_M2
@@ -2017,11 +2406,19 @@ flowchart TD
   X_answers0816_mca_safety -. same_role .- X_reduction0816_attack
   X_answers0816_rsd -. same_role .- X_parametric0820_K3
   X_answers0816_rsd -. same_role .- X_reduction0816_rsd
+  X_architecture0810_L2 -. same_role .- X_ledger0820_C15
+  X_architecture0810_L4 -. same_role .- X_answers0816_list_safety
+  X_architecture0810_L6 -. same_role .- X_proof0825_list
+  X_assembly0813_P1 -. same_role .- X_links0814_link2
+  X_assembly0813_residue -. same_role .- X_links0814_avg
   X_beautiful0824_l10 -. same_statement .- X_paper0823_clean
   X_beautiful0824_l3 -. same_role .- X_paper0823_thmA
   X_beautiful0824_l4 -. same_role .- X_paper0823_digital
   X_beautiful0824_l6 -. same_method .- X_proof0825_fold
   X_beautiful0824_l9 -. same_role .- X_paper0823_census
+  X_book0811_I -. same_role .- X_architecture0810_L3
+  X_book0811_II -. same_role .- X_architecture0810_L4
+  X_c1plan0724_C1 -. same_role .- X_foldclock1019_H
   X_closing_L1 -. same_statement .- X_master_s6
   X_closing_L2 -. splits_into .- X_master_s4
   X_closing_L2 -. splits_into .- X_master_s5
@@ -2032,16 +2429,25 @@ flowchart TD
   X_complete0907_K2 -. same_role .- X_general_tiv
   X_complete0907_bridge -. same_statement .- X_statement0918_rest
   X_complete0907_theorem -. same_role .- X_closing_theorem
+  X_compression0810_count -. same_role .- X_elementary0813_T1
+  X_conditional0721_s1 -. same_role .- X_proof0825_bridge
+  X_conditional0721_s4 -. same_role .- X_book0811_bound
   X_crystalline0911_2D -. same_statement .- X_general_mod4
   X_crystalline0911_NP -. same_statement .- X_general_tiv
   X_digital0825_bisim -. same_statement .- X_beautiful0824_l5
   X_digital0825_vacuity -. same_statement .- X_paper0823_vacuity
   X_elementary0813_T1 -. same_role .- X_complete0907_E0
   X_elementary0813_U -. same_role .- X_proof0825_pinpay
+  X_elementary0813_mixed -. splits_into .- X_summary0813_D1
+  X_elementary0813_mixed -. splits_into .- X_summary0813_Dbounded
+  X_elementary0813_mixed -. splits_into .- X_summary0813_Dlarge
   X_elementary0813_pairs -. same_role .- X_proof0825_pinpay
+  X_entropy0813_FB -. same_role .- X_elementary0813_mixed
+  X_entropy0813_crystal -. same_role .- X_ag0813_s2
   X_exterior0916_E4 -. same_method .- X_y0920_T1
   X_exterior0916_E4 -. same_method .- X_ternary0916_link6
   X_exterior0916_middle -. same_statement .- X_ternary0916_R1
+  X_fifth0809_cond -. same_role .- X_tree0811_A
   X_foldclock1019_H -. same_role .- X_closing_L3
   X_foldclock1019_H -. same_role .- X_proof0825_residue
   X_foldclock1019_L1 -. same_statement .- X_closing_L1
@@ -2132,7 +2538,11 @@ flowchart TD
   X_statement0918_C -. same_statement .- X_ternary0916_link8
   X_statement0918_K1 -. same_statement .- X_symbolic0917_K1mid
   X_statement0918_S -. same_role .- X_closing_RB
+  X_summary0813_mixed -. same_statement .- X_elementary0813_mixed
   X_symbolic0917_Y7 -. same_method .- X_y0920_M1
+  X_tree0811_A -. same_role .- X_foldclock1019_horizon
+  X_tree0811_BULK -. same_role .- X_answers0816_g1
+  X_tree0811_W -. same_role .- X_proof0825_star
   X_y0920_F -. same_statement .- X_closing_L2
   X_y0920_K -. same_statement .- X_closing_L3
   X_y0920_T2b -. same_statement .- X_closing_two_term_line

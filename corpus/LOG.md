@@ -8549,3 +8549,53 @@ THE_PROOF's fold step was UNBANKED with no corpus node; its statement is now mac
 SAFETY.md (09-05). The two are not linked.
 
 **Not ingested, by decision:** `LANDING.md` (a survey of the field, not a proof chain). Nothing banked; lint 0 problems.
+
+---
+
+## Batch 116 — 2026-10-20: the chain atlas, seventh sitting — the earliest chains (07-21 .. 08-13); the mapping is complete
+
+**Ingested, as written:**
+- `X.summary0813`: the 08-13 index. The elementary chain's last line `splits_into` its three chord cases, and the day's killed
+  claims are recorded as gap routes.
+- `X.assembly0813`: the unconditional pin δ* ∈ [0.40625, 0.496078] (P1, P3, P4), with its audit flag.
+- `X.entropy0813`: zero / low / high occupancy entropy, Lemma FB*.
+- `X.book0811`: the one-extra-point architecture, Lemmas I and II, five killed routes.
+- `X.tree0811`: Theorem 146. The ledger, Theorem 145, (BOT) = (W) + (RIG), (BULK).
+- `X.architecture0810`: six lemmas L1–L6.
+- `X.compression0810`: squarefree divisors of z^u − 1 on a hyperplane, falsified and repaired the same day.
+- `X.fifth0809`: Hölder, the pair term, GCD repulsion.
+- `X.conditional0721`: the July conditional chain, N1–N6.
+- `X.c1plan0724`: C1, Targets A–E, Missing Lemma X.
+
+47 steps. **Totals: 39 chains, 292 steps, 153 cross-chain links, 29 `same_statement` clusters.** Statuses:
+
+| status | steps |
+|---|---|
+| OPEN | 144 |
+| UNBANKED | 71 |
+| PROVED | 54 |
+| LEAN | 9 |
+| ASSUMED | 5 |
+| CONDITIONAL | 5 |
+| BROKEN | 4 |
+
+**Lean, built.** The main `Proxigap/` project was rebuilt from scratch in this container: **3939 jobs, success, no `sorry`**.
+Three steps now carry Lean routes into it:
+- the July locator correspondence (`Proxigap/Locator.lean`);
+- the 08-13 energy identity (`Proxigap/EnergyIdentity.lean`);
+- the uncertainty equality case on architecture L3 (`Proxigap/Domain/Uncertainty.lean`). This route states a gap: only the
+  equality case is formal, not its stability form.
+
+Together with batch 115's `terminal-lean` build, every LEAN status in the atlas rests on a build run on 2026-10-20.
+
+**Lineages the links now show:**
+- July's C1 (quenched = annealed at one prime) → 08-11's exceptional-set theorem (2^−39.6) → 10-19's mass theorem (2^−103.8) and (H).
+  The averaging road is visible end to end, and so is its end (P2).
+- The averaged-count residue of 08-13 → route (b) of 08-14.
+- The 08-10 architecture's L3 ("large lists are crystals") → 08-11's inverse theorem.
+
+**Recorded, not changed:** the 08-11 tree assumes Weber (h⁺(256) = 1). THE_PROOF later calls it a theorem (Miller). The corpus holds
+it only as bibliography (`L.spine_b_arithmetic`), so it stays ASSUMED with a note.
+
+**The mapping is complete.** Every chain-shaped document named in the plan is ingested. `LANDING.md` (a survey) and the ~200 other
+ORCH notes (rounds, not chains) are not. Nothing banked; lint 0 problems.
