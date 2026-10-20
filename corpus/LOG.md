@@ -9018,7 +9018,7 @@ Links worth knowing:
   - the agreement-side certificate and its units;
   - Conjecture I in inertia form, with tower invariance as a counting test.
 
-### Batch 141 — Lane C (arithmetic lane), C1–C23
+## Batch 141 — Lane C (arithmetic), C1–C23 (synthesis scan, 2026-10-20)
 
 Source: `notes/lanes/LANE_C_ARITHMETIC.md`, which was almost entirely uncited (116 of 117 sections). Added 17 formulas, 3 claims and 3 questions in the new shard `formulas/lane_c.json`.
 
@@ -9050,3 +9050,43 @@ Source: `notes/lanes/LANE_C_ARITHMETIC.md`, which was almost entirely uncited (1
   - Q.na2_smallest_alias_instance;
   - Q.step_b2_as_a_power_sum_statement;
   - Q.we_count_partial_design_rank.
+
+## Batch 142 — Lane C (arithmetic), C24–C42 (synthesis scan, 2026-10-20)
+
+Rounds 5–8 of `notes/lanes/LANE_C_ARITHMETIC.md`. Before this batch only C26.2 (the horizon lemma) was cited. Added 12 formulas, 3 claims and 3 questions; two updates.
+
+- **The minor ideal I_S and its three symmetries:**
+  - deck ⟨any⟩;
+  - Galois ⟨0⟩;
+  - mirror ⟨0⟩, with the accident floor q^{8/n};
+  - the barrier as a theorem, with one separating ideal 𝔑.
+- **The twist test is membership in the horizon prime 𝔭_h𝒪_0.**
+  - The chain of primes and its floors.
+  - Horizon accidents are invisible to the test.
+  - The caveat M² | 4n, which fails at the prize.
+- **The accident law on average over primes:** X log H / Q. At rung 2 it is the plain first moment.
+- **The final theorem over F_q:** #Bad ≤ B₀ + B₁, split into horizon and twist censuses.
+  - **[X] the finite-flat form of (GR_r) is withdrawn** (45 against 26 at q = 97). This is written into M.gr_r_stratified_and_rank_two_over_f_r.
+- **Uniform coordinates:** X = Φ⁻¹(Y_M) with dim Y_M = 2M. The descent gives equations, not a census.
+- **(H) on the sub-period shape.** An accident costs one or two conditions. Lemma U fails mod 𝔭 by pigeonhole (about 2^9300 equal-bulk pairs at the prize).
+- **The sheet form r_γ = ±c_R:**
+  - the three-term identity;
+  - sheet exchange;
+  - the inversion pairing of zeros;
+  - γ as a quotient of sheet sums.
+- **Sheet-exchange base case:**
+  - fibre coincidences are forced (at least 129 in one fibre at the prize);
+  - the Lemma U hypothesis comes from the certificate alone.
+- **Deck dividend:** (Core₂) ⟺ no free deck orbit, and 𝒩_odd ≤ ℒ_odd/M. Also (Core-count).
+- **Conic form [X]** as an equivalence. **6.3** is circular and blind on the classes of index ≡ 0 mod M/2.
+- **Dihedral inversions and the two classes of axes.** H¹(C₂, μ_M) = ℤ/2. (Axis) is recorded as refuted by the FINAL_IDEAS census.
+- **Fibre uncertainty:** the stated mechanism is reversed; (Minor) is a conjecture.
+- **Claims:**
+  - vanishing sums, irreducibility and Galois are one input;
+  - an accident is an event of the base;
+  - the twist defect has a depth.
+- **Questions:**
+  - Q.horizon_lemma_full_form;
+  - Q.sheet_exchange_base_case_forces_a_fibre;
+  - Q.mechanism_of_the_lost_bit_at_rate_one_quarter.
+- **Updates:** the squeezed-window node now carries the C24 narrowing.

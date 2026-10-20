@@ -1392,6 +1392,34 @@
    }
   ]
  },
+ "Q.horizon_lemma_full_form": {
+  "asks": "Horizon lemma, full form: for M >= 4, M' | M with 2 <= M' < M, rung a in {M, M+1}, carriers with or without roots, and S = pi_{M'}^-1(B) u K with |K| < M containing no mu_{M'}-coset, is rank m_S = rank m_B^flat over every field containing mu_n? Proved at M' = M/2, rung M; for M' < M/2 the kernel equation is a sum of two truncated products not yet reduced to a factor of P_K.",
+  "buys": "R's induction for (H), the reduction of E4 to sets with no periodic part, and the reduction of the accident census to bases",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.horizon_lemma_subperiod_shape"
+   },
+   {
+    "kind": "about",
+    "to": "M.h_on_the_sub_period_shape_and_the_cost_of_an_accident"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "### C27. Q2 — the route; Q3 — needs",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C32. To all, (iii): the joint chain I would sign",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ]
+ },
  "Q.ib_incidence_bound_at_conductor_256": {
   "asks": "(IB/IB') Do fewer than 2^128 - C(128,62) ~ 2^127.9 members of the attacker's pencil of hyperplanes through a codimension-2 K_phi in F_p^63 contain the even/odd plane Pi_{T''} of a twisted 124-subset T'' of the 256-gon (pair-free part of even size >= 2), beyond the incidences a quadratic pencil forces? Equivalently (S1) at rung 2 for decimated F_p-words at conductor 256. Sizes: 2^251.5 twisted sets, <= ~122 designable incidences, expected accidental incidences 2^251.5/p ~ 2^-3.5 at BLS12-381.",
   "buys": "the field side of the census-bearing free-row pencils at 8193 (round note 145's map)",
@@ -1671,6 +1699,34 @@
    }
   ],
   "settled_by": "a bound on the parity cascade of chord depths (the first radius a) and on the second Pell coordinate plus the carry-free depth of the fold-plane angle's cosine (the second radius b), M.lucas_order_is_gram_smith_form. STATUS 2026-10-14: open; the 31-point full house at level 128 has (a, b) = (124, 148) against E_min = 64, excess 208 = 13n/8."
+ },
+ "Q.mechanism_of_the_lost_bit_at_rate_one_quarter": {
+  "asks": "Which mechanism fixes the lost bit: the two square roots of the folded point (one bit on every line), or (Bit), the index of the stabiliser bounded by the order of the sheet character (two bits allowed at rate one quarter)? The two readings agree at rate one half; the statement at rate one quarter is the symbolic test. (Axis), the two classes of axes, is refuted.",
+  "buys": "the right uniform form of Conjecture I away from rate one half",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.symmetry_conjecture_I"
+   },
+   {
+    "kind": "about",
+    "to": "M.dihedral_inversions_two_classes_of_axes"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## Master plan, section 7 (2026-09-27) — C38",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "## Round 8 (2026-09-27) — C39–C42",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ]
  },
  "Q.mirror_4_the_one_equation_at_m4": {
   "asks": "(Mirror-4): at M = 4 and theta = 0, for every S = kappa/S in mu_n with |S| = N - 2, kappa^2 = -x and Q_3 != 0, is Q_0(x) l'(Q_3) != Q_3(x) l'(Q_0) in Z[zeta]? This is (Core_2) on the inversion-fixed codewords at the level where a single equation protects it. Predicted place of failure if (Core_2) fails: (64, 4), theta = 0, on a mirror-invariant set (2 binom(32,15) sets per line); also sets with Q_3 identically zero and Q_1 != 0.",
@@ -3044,6 +3100,34 @@
    }
   ],
   "settled_by": "open; the level-k unions show the conclusion cannot be mu_M-symmetry; random sets have rank q + 1; Lam-Leung applies coordinatewise once the dependency coefficients are known cyclotomic"
+ },
+ "Q.sheet_exchange_base_case_forces_a_fibre": {
+  "asks": "Base case d = 0 of the sheet-exchange induction: if E_+ (M points) equals its reflection in the bisector of every pair of fibre-mates of A_-, up to a set periodic under their quotient, is E_+ a full fibre? One set of M points; a core at (32,4) or (64,8) with M points on one sheet that are not a fibre refutes it.",
+  "buys": "the base case of a route to (Core_2) whose only characteristic-zero input is Lemma U",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.sheet_exchange_base_case_and_fibre_coincidences"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "### C36. An idea toward (Core₂): sheet exchange, fibre coincidences, Lemma U",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C42. Most promising ideas and directions",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ]
  },
  "Q.split_completely_split_members_of_a_two_generated_module": {
   "asks": "(SPLIT) For a two-generated module {A u_1 + B u_2} of degree-t polynomials with gcd(u_1, u_2) = 1, how many monic members split completely over mu_n with simple roots, counted by the predicted-slot functional? Is the extremal module {A(X^t - eps) + B X^{a-M}}? Equivalently (round note 122): which binary forms of degree t + a - 2 have more than 2^A cyclotomic Waring decompositions of length t?",

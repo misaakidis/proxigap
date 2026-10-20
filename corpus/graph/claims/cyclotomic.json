@@ -4876,6 +4876,46 @@
   "status": "PROVED",
   "verified_how": "The scan is exhaustive at h = 8 and sampled at 16, 32, 64: every uncertified cell has a = v_2(d) at least 4 and every certified one has a at most 3, with the h = 32 d = 16 and h = 64 d = 32, 16 middle layers uncertified and h = 64 d = 8 certified. The 2026-09-10 statement is banked separately as K.padic.depth_two_walls_are_closed_for_every_section, checked at h = 32 to 256 in experiments/ns1003cb_corner_law.py."
  },
+ "K.cyclotomic.vanishing_sums_irreducibility_and_galois_are_one_input": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.minor_ideal_of_a_set_and_its_three_symmetries"
+   },
+   {
+    "kind": "about",
+    "to": "K.cyclotomic.one_prime_offers_only_size_and_conjugates"
+   },
+   {
+    "kind": "about",
+    "to": "M.field_tags_of_the_safety_branch"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the vanishing-sum principle, the twist and Kronecker are one characteristic-zero input, not three, so the barrier needs exactly one",
+  "provenance": [
+   {
+    "anchor": "### C25. The barrier as a theorem; the three separators priced",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Three inputs are equivalent: the powers zeta^i (i < n/2) form a Z-basis of Z[zeta_n], X^{n/2} + 1 is irreducible over Q, and (Z/n)^x acts on Q(zeta_n). At a split prime all three fail together, since O/q is F_q^{n/2} and D(P) = 1. Size is the only one of the three with a meaning at P, and there it is a threshold.",
+  "status": "PROVED",
+  "verified_how": "proof on the page (C25.1(c))"
+ },
  "K.cyclotomic.wall_record_factors_along_the_tower": {
   "concepts": [
    "C.fold",
@@ -4956,6 +4996,53 @@
   "statement": "Every characteristic-0 argument, read over Z[zeta], produces an integer P_proof, the product of the norms of the cyclotomic integers it declares non-zero; it transfers to F_r iff r does not divide P_proof. Field-free degree counts have P = 1, M1 below the gate is prime to r, and a use of the twist, Kronecker, the mirror or Lucas on an unfolded object has no controllable P.",
   "status": "DERIV",
   "verified_how": "reading on the page (C8.3)"
+ },
+ "K.method.an_accident_is_an_event_of_the_base": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.accident_budget_conjecture_IV"
+   },
+   {
+    "kind": "about",
+    "to": "M.horizon_lemma_subperiod_shape"
+   },
+   {
+    "kind": "about",
+    "to": "M.deck_dividend_and_the_core_count"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "tells a census how to count accidents: per base orbit against sum q^{-s}, s the rank of the base matrix minus one",
+  "provenance": [
+   {
+    "anchor": "## Master plan, section 7 (2026-09-27) — C38",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C42. Most promising ideas and directions",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "An accident is an event of the base, not of the set: padding and rotation carry an accident of a base to every set over it with the same parameter, so accidents are counted per orbit of bases. The equations left after the symmetries are the draws, and equations tied by a symmetry are one draw (the prime and its mirror are). What is assumed is only the independence of the draws.",
+  "status": "DERIV",
+  "verified_how": "reading on the page (C38.1(b), C38.3, C42.3)"
  },
  "K.method.norm_residue_is_a_naming_collision": {
   "concepts": [
@@ -5084,6 +5171,49 @@
   "states": "M.mod4_law",
   "status": "PROVED",
   "verified_how": "Stated at source in the note and in the handoff: \"banked there and cited by no NS or O026 section until now; the corpus sweep that closed gap backfill 3 is what surfaced it\". The theorem is notes/ORCH_the_valuation_ladder.md Theorem 41, dated 2026-08-30; the law it drives is verified exhaustively at h = 8 and 16 and sampled at 32 and 64 in experiments/ns1003cn_ladder.py."
+ },
+ "K.method.the_twist_defect_has_a_depth": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.symmetry_conjecture_I"
+   },
+   {
+    "kind": "about",
+    "to": "M.conjecture_i_inertia_form_and_tower_invariance"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "names a hidden case distinction in every fold induction along the tower",
+  "provenance": [
+   {
+    "anchor": "## Master plan, section 7 (2026-09-27) — C38",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C42. Most promising ideas and directions",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The fold can be repeated with the same pencil only while the twist stays in the class of the next polygon. The 2-adic valuation of the twist defect theta is the number of fold steps the pencil survives; beyond it the tower continues over a pencil whose twist has higher order than its polygon. Every induction along the tower, Conjecture I included, should state this depth or it stops there.",
+  "status": "DERIV",
+  "verified_how": "reading on the page (C38.1(a))"
  },
  "K.method.three_things_are_called_crystal": {
   "concepts": [
