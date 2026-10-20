@@ -1,0 +1,10 @@
+N=16: 7712 nonzero minors, 10221 primes = 1 mod 16 up to 2^20, Mertens mean mu = n*sum 1/p = 1.5993
+  observed mean K = 0.5975, var = 0.3733; norm-wall mixture mean = 0.4225
+  K: observed / Poisson(mu) / norm-wall mixture: 0: 3616 / 1558.1 / 5385.3; 1: 3584 / 2491.9 / 1610.9; 2: 512 / 1992.7 / 543.0
+  2-adic part v_q(D) = v_2(N(D)): {3: 3136, 4: 1792, 5: 768, 6: 1056, 8: 576, 10: 192, 11: 128, 12: 64}
+  log2 of the odd part of |N(D)|: median 5, min 1, max 13
+N=32: 2000 nonzero minors, 5133 primes = 1 mod 32 up to 2^20, Mertens mean mu = n*sum 1/p = 1.1881
+  observed mean K = 1.1750, var = 1.1664; norm-wall mixture mean = 1.1805
+  K: observed / Poisson(mu) / norm-wall mixture: 0: 622 / 609.6 / 616.3; 1: 721 / 724.3 / 722.7; 2: 416 / 430.3 / 427.4; 3: 177 / 170.4 / 168.8; 4: 55 / 50.6 / 50.1; 5: 8 / 12.0 / 11.9; 6: 1 / 2.4 / 2.3
+  2-adic part v_q(D) = v_2(N(D)): {3: 566, 4: 514, 5: 258, 6: 221, 7: 97, 8: 159, 9: 75, 10: 47, 11: 10, 12: 23, 13: 6, 14: 11, 15: 1, 16: 7, 18: 2, 20: 1, 22: 1, 24: 1}
+  log2 of the odd part of |N(D)|: median 48, min 1, max 85

@@ -312,6 +312,19 @@ fails for short *differences* although it holds for the values, which is why zer
 `N = 256` (fold-clock §60), so this resonance does not reach `r`; it is the first measured resonance of the collision statistic and the
 regime any proof of the collision form of B must exclude explicitly.
 
+**Torsion configurations in growing fields: plots (2026-10-20 night, `[T]`/`[M]`; `notes/o026_scripts/torsion_plots_20261020/`).** Minor
+`D = e_je_{j′} − e_{j−1}e_{j′+1}`, `(j, j′) = (N/4 − 3, N/4)`, `t = N/2 − 2`, `N = 16 … 256`. *T1 height per degree:* the mean of `(1/n)log₂|N(D)|`
+grows from 1.13 to 23.8 bits (`≈ 2√N`), its standard deviation stays 0.5–0.9 bits, so it concentrates like `N^{−0.85}` — the Galois average
+concentrates better than independent embeddings (effective `1.6–1.8·n/2` samples). At `N = 256`, `log₂N(D) ≈ 3050` bits typically, against the
+`≈ 10^4` used in the proved bounds. *T2 protection crossover:* the median coefficient (`2^{0.85}` … `2^{45}`) crosses `p^{1/n}` at `p ≈ |X|` between
+`N = 16` and `32`, as predicted; at `p = 2^{255}` between 32 and 64; at the prize level the margin is `2^{45}` against `2^{2}`. *T4 prime factors
+(N = 32):* Poisson, mean 1.175, variance 1.166, Mertens prediction 1.188; `v_{(1−ζ)}(D) ≥ 3` always (the `(1 − ζ)³` content). *T3 associates
+(N = 32):* 93 coincidences modulo units across rotation orbits, all verified associates, none among generic sets; sources: shared `μ₂`
+and `μ₄` bulks, the `(1 − ζ)`-power class, and 79 reflection-symmetric groups. **G4 amended `[C]`:** characteristic-0 common factors come from
+a shared periodic bulk **or** from conjugation — `D(κ/T) = κ^{|λ|}·conj(D(T))`, so `T` and its mirror image have associate minors exactly
+when the ideal `(D(T))` is conjugation-stable (e.g. `D(T)` real up to a root of unity); such pairs are joint accidents at every prime ideal,
+and like rotation pairs they cost at most a first moment (`≤ N` mirror images per set).
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
