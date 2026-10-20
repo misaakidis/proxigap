@@ -107,6 +107,12 @@ Over 𝔽_r, the bad parameters on carrier lines that are not exact certificates
 within what L2 leaves. Sharpest form (H): at most √|X| = 2^125.8 hole sets T ⊂ μ_256 with the quadratic minor
 D(T) = e₂e₃ − e₁e₄ in the prime 𝔭_r.
 
+> *Correction (2026-10-20, later):* `e₂e₃ − e₁e₄` is the horizon **model** minor. The prize's true horizon minor is
+> `D_n = e_{2n}e_{2n−3} − e_{2n−4}e_{2n+1}` (framework §389 `[X]`, fold-clock §81), and at the deployed rung the statement is
+> rung three at level 256: two window minors on 125-subsets of μ_256 (spine §0, `K.coding.the_deployed_answer_rung_is_rung_three_at_level_256`).
+> Any (H)-statement, conditional theorem or computation targeted from this map must be on the true minor; the pairing lemma's
+> fence (`K.cyclotomic.the_pairing_lemma_closes_only_the_model_minor`) applies here too.
+
 - **Corpus:** `X.closing.L3`, `Q.reduction_adds_nothing_K`, `Q.no_resonance_at_the_horizon_H`,
   `Q.degree_one_prime_genericity`.
 - **Proved inputs:** `M.transfer_mass_floor`, `M.level128_prime_ideal_lambda1`, `M.mass_theorem_horizon_average`,
