@@ -507,3 +507,21 @@ prime above `2^{122.2}`, BLS12-381 and BN254 included, from characteristic zero 
   the reduction and the evidence, not the certificate.
 
 **The prize is not proved.**
+
+**13.5 Correction, same day `[X]` / `[D]`.** Two readings above are withdrawn; the reduction of 13.1 (first three bullets) and the
+numbers of 13.2 stand.
+- **[X] "Item 3 thereby moves from the field half to characteristic zero" (13.1, last paragraph).** `r ∤ c_L(D)` is still the statement
+  that one prime does not divide one integer, the same kind as §12.3's "a minor is nonzero mod `r`". The content divides every such
+  minor-type quantity, so the requirement is weaker (the best integer of its kind), but it is not a characteristic-zero statement.
+  Item 3 stays in the field half.
+- **[X] the toys as evidence for 13.3.** A weight-homogeneous form restricts to `L(j_1, j_2)` as `γ^{i_0}P(γ^m)`, `m = N/\gcd(j_2 − j_1, N)`,
+  with at most `⌊D/m⌋ + 1` terms. In every row of 13.2 that is at most two terms, so each restriction is a monomial or a binomial whose
+  ratio is a bad `γ^m`, rationality forces it to be `±1`, and the observed contents are gcds of very few small integers. The small
+  coefficients and the "products of `γ^m − κ`" shape are forced by the torus, and would look the same if 13.3 were false. The
+  non-forced regime needs `D ≥ 2m`; at the prize `D/m ≈ 2^{82}`, and the monomial line's characteristic-zero bad ratios include
+  record ratios that are not roots of unity (§389), so nothing in 13.2 extrapolates.
+- **What 13.3 rests on now `[D]`.** Only the random-integer heuristic that also underlies (A2). A proof would need the union of the
+  secant flats to be flat over `Z[ζ][1/(2·D!)]` in degree `D` (no extra forms modulo any prime above `D`), and that fails exactly at the
+  higher-order flat intersections, which are not spanned by common points and depend on the records: the field half again.
+
+The prize is not proved.

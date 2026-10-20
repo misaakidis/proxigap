@@ -24,7 +24,9 @@ Claims.
      (grid evaluation, exact by the combinatorial Nullstellensatz). Only the primes 2 and 3 (<= D) ever occur.
  [C] the content c_L(D) is supported on primes <= D and on 2. Under it, peel §12.3's base-locus statement holds at
      every prime above 2^{122.2} (BLS12-381 and BN254 included), from characteristic zero alone.
-Caveats: the toys with c = 5, 6 are far from the prize regime (c = 3 with h + 1 = 128); the regime analogue N = 16, c = 2
+Caveats (peel note 13.5): in every row above a weight-homogeneous restriction has at most two terms (m = N/gcd(j2-j1,N) > D/2),
+so the small contents are forced by the torus and are not evidence for [C]; and r not dividing c_L is a field-half statement like
+(A2), only weaker. Further caveats: the toys with c = 5, 6 are far from the prize regime (c = 3 with h + 1 = 128); the regime analogue N = 16, c = 2
 has I_D = 0 up to D = 8 (scratch run) and is out of reach of this method; the contents are gcds over a Q-basis (RREF,
 CRT over 12 primes, rational reconstruction), so the true lattice content divides the reported one.
 The prize is not proved.

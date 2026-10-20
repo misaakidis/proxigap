@@ -4,7 +4,9 @@ An integer form vanishing on all secant flats in characteristic zero vanishes on
 whenever `p` does not divide its restriction content `c_L(D)`, a char-0 integer (non-increasing in `D` under divisibility). Exact toys
 (`N = 8, 16`; forms verified on every flat modulo the BLS12-381 scalar) have contents in `{1, 2, 3}`, all primes `≤ D`. Conjecture: `c_L(D)` is
 supported on primes `≤ D` and 2, which would close item 3 at every prime above `2^{122.2}`. The toys are far from the prize regime (`c = 3`,
-`h + 1 = 128`). The prize is not proved.
+`h + 1 = 128`). **[X] Same day, peel §13.5:** the toys' restrictions are forced to
+at most two terms by the torus, so they are no evidence for the conjecture, and `r ∤ c_L` is a field-half statement like (A2), only
+weaker; item 3 stays open in the field half. The prize is not proved.
 
 ## 2026-10-17 CHECKPOINT 13 (2-adic lane, symbolic session, sole worker): framework §§363–380, harnesses o026tb–o026th; next free letter o026ti; user direction (after §379): no subfamily/stratum censuses, proofs general and elegant
 
