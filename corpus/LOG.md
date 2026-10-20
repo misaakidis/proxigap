@@ -9090,3 +9090,39 @@ Rounds 5–8 of `notes/lanes/LANE_C_ARITHMETIC.md`. Before this batch only C26.2
   - Q.sheet_exchange_base_case_forces_a_fibre;
   - Q.mechanism_of_the_lost_bit_at_rate_one_quarter.
 - **Updates:** the squeezed-window node now carries the C24 narrowing.
+
+## Batch 143 — Lane I (coding), I1–I19 (synthesis scan, 2026-10-20)
+
+Source: `notes/lanes/LANE_I_CODING.md`, which was entirely uncited (23 of 23 sections). Added 14 formulas, 4 claims and 2 questions in the new shard `formulas/lane_i.json`.
+
+**Formulas:**
+- **The coding dictionary.** Interleaved RS and burst. The full window is the Metzner–Kapturowski radius. The rung is the Singleton defect. Twisted RS and Roth–Lempel. Wei's generalized Singleton bounds for μ and k. Repeated-root cyclic codes for the depth law. Rows with no standard name are listed.
+- **Bases are constant-weight words of short interleaved RS[p, p−e−1].** Every classical radius theorem is vacuous on them.
+- **The GL_M no-go and the coset lemma.**
+  - The twist is the whole gain of the fold.
+  - The coset layers j = −1, 0, ≥ 1.
+  - The direction count: at least e + 1 locator directions.
+- **Collisions are secant-flat incidences, and the ideal-pencil character sum.** Subset-product fibres are exact when gcd(s, N) = 1, so (Step B-2)'s right-hand side is exact at the prize.
+- **The two-parameter layer weight** w(p,e) ≈ ρ^e σ^{p−e}. Lane A's w_j is its diagonal. The GGR frame cannot reach (Step B-2).
+- **(Match):**
+  - it is Rédei–de Bruijn–Schoenberg, not Lam–Leung;
+  - the rank identity ρ_π = K/2 − dim(W_π ∩ ker Aᵀ);
+  - [X] §232 table row 3.
+- **The invariance-group bound and the Smith profile.** No number of bounded-modulus conditions closes a family. The arc and depth laws are uncapped.
+- **(Rank-core) and (K) sit at opposite splitting types** (ramified at 2, split at r). The Bézout/Lang–Weil dichotomy.
+- **The Liouville gate** is the only effective Tate–Voloch. Dvornicich–Zannier is vacuous: 1 + i + i ≡ 0 mod (1+2i).
+- **The key-equation scroll has three names, and the gap alone is vacuous.**
+- **The fold descent is restriction of scalars.** Σε = N is conserved; splitness becomes a norm; the sheet group is the fibre.
+- **The excess is a Padé block.** The three ℤ/2s are an element, an automorphism and a torsor. The third carry is H².
+- **The shell identity:** MacWilliams, Pless and Delsarte are shell-blind.
+- **The Poonen–Rubinstein audit of Theorem O:** a₃ = ¼ Alt + ½ Mir, identically in n.
+
+**Claims:**
+- **The reduction dichotomy needs flatness.** This joins Lane I's I11.3 with Lane C's C26.4.
+- **Tate–Voloch names (K) but cannot close it.** This joins I12.4 with C16.3.
+- The programme advances on exact identities.
+- Circle codes are a customer, not a supplier.
+
+**Questions:**
+- Q.configurations_one_pencil_can_carry;
+- Q.pade_block_plus_defect_law.

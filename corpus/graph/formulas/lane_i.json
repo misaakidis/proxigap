@@ -1,0 +1,656 @@
+{
+ "M.bases_are_constant_weight_words_of_short_interleaved_rs": {
+  "area": "lane_i",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.coding_dictionary_of_the_prize"
+   },
+   {
+    "kind": "about",
+    "to": "M.layer_weights_and_the_two_step_b_mechanisms"
+   }
+  ],
+  "expr": "a base with (p, e) (comb line, monomial carrier, full window) is a word, all of whose columns are partial, of the M-interleaved RS[p, p - e - 1] on the p partial labels (shortening at fully agreeing labels, puncturing at full error labels): redundancy e + 1, MK radius e;  evaluator array E (rows in RS[p, p-e-1], d = e + 2, rank mu) and locator array R (rows in RS[p, e], d = p - e + 1, rank k) coupled by E_y R_y = (X^M - y) S_y, 2 <= mu <= p - e, 2 <= k <= e, mu + k <= p, mu, k <= M_1;  in the point (Fourier-twisted) metric ||E||_pt = eM, ||R||_pt = (p - e)M, sum pM (particle-hole duality): the twisted weight of a base is determined by (p, e), so Step B on short codes is a CONSTANT-WEIGHT COUNT, not a decoding radius;  every radius theorem is vacuous on bases: Metzner-Kapturowski by exactly two columns (p >= e + 2), Roth-Vontobel always (2p - mu >= p + e > e), product-code distance (e + 2 points against eM), Johnson (relative point error up to ~1), the flat count binom(n'-rho, m-rho) counts completions binom(n'-p, m-e) not bases, collaborative decoding is probabilistic",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field; at rate 1/2 puncturing and shortening are exchanged by duality",
+  "kind": "IDENTITY",
+  "payoff": "Step B restated as a count in short interleaved RS codes, with a table of why no classical list theorem applies",
+  "provenance": [
+   {
+    "anchor": "## I3. First results of the lane",
+    "commit": "554d3ef5",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e": {
+    "role": "m - |Y_f|"
+   },
+   "p": {
+    "role": "partial labels"
+   },
+   "||.||_pt": {
+    "role": "Fourier-twisted point weight"
+   }
+  },
+  "verified_how": "proofs on the page (I3.1, I3.5)"
+ },
+ "M.coding_dictionary_of_the_prize": {
+  "area": "lane_i",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "C.interleaved_code"
+   },
+   {
+    "fence": "the scroll in key-equation language",
+    "kind": "kin",
+    "to": "M.key_equation_module_is_the_kernel_scroll"
+   },
+   {
+    "kind": "about",
+    "to": "O.line"
+   }
+  ],
+  "expr": "code on mu_n folded by M = M-interleaved RS[n', k'] = product code F^M (x) RS[n', k']; clique = column, a periodic certificate = a BURST; full window a = M = burst weight m = d' - 2, the Metzner-Kapturowski radius (every octave, every rate); rho_L(gamma) = burst rank; carrier x envelope = rank-one burst (interleaving gains nothing); C_1 = list size of a rank-one burst with direction on the rational normal curve N in P^m, in general <= binom(n' - rho, m - rho), sharp; layer-one census = points of a line of P^m on the binom(n', m) secant hyperplanes of n' points of N;  rung a = Singleton defect >= a of the one-dimensional extension C + <u + gamma w> (rung one <=> not a deep hole); monomial line (X^N, X^{N+t}) = twisted RS code (hook N, twist t; t = 1 non-MDS iff gamma = -1/e_1(J), Roth-Lempel); ideal pencil = pencil of Cauchy-kernel deep holes, census = distinct subset-product ratios;  the ranks mu (evaluator subcode) and k (locator subcode): mu <= p - e and k <= e are Wei's generalized Singleton bounds on two MDS codes; depth law = binary repeated-root cyclic codes of length 2^kappa (d((u^j)) = 2^{min_{i>=j} s(i)} by Lucas); (Rank_2) = every clique profile lies in <(1+x)^{M-2}>; carry cocycle = a monomial automorphism of the chain-ring code; R^rel = Luroth with cyclic monodromy (an M-folded RS code is the interleaved RS on the quotient); flat set far from Sidon = failure of the B_j condition;  NO standard name: flatness, the even-arc lemma, the corner mu = k = 2, the j <-> M - j symmetry",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field containing mu_n; literature attributions [S] (Metzner-Kapturowski, Wei, twisted RS, Roth-Lempel confirmed at abstract level; Roth-Vontobel's inequality proved on the page instead)",
+  "kind": "IDENTITY",
+  "payoff": "every proved link has a standard coding name or an explicit 'no standard name', so a referee can place it",
+  "provenance": [
+   {
+    "anchor": "## I1. The dictionary",
+    "commit": "554d3ef5",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   },
+   {
+    "anchor": "## I9. Instantiation at the prize parameters",
+    "commit": "e1229a20",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N": {
+    "role": "rational normal curve in P^m"
+   },
+   "m": {
+    "role": "d' - 2 = n' - k' - 1"
+   }
+  },
+  "verified_how": "dictionary on the page, each row with its proof location"
+ },
+ "M.collisions_as_secant_flats_and_the_ideal_pencil_character_sum": {
+  "area": "lane_i",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.step_b2_gap_in_bits"
+   },
+   {
+    "fence": "hubs are the structured relations",
+    "kind": "kin",
+    "to": "M.ideal_pencils_mu_curve_and_hubs"
+   },
+   {
+    "kind": "about",
+    "to": "M.record_ratio_is_a_moebius_involution_and_incidences_are_lines"
+   }
+  ],
+  "expr": "for a rank-one line with syndrome direction [lambda_gamma] in P^m and H_S := span{h_y}_{y in S}: certificates S != S' share a parameter iff the line meets the codimension-2 flat H_S n H_S' (or a certificate is null), so layer-one census = binom(n', m) - (collisions) and distinctness <=> the line is skew to every H_S n H_S' (for |S n S'| = m - 1 the (m-1)-secant flats);  ideal pencil, lambda(y) = (z - y)/(z' - y), k = k' + 1: over F_q N(b) := #{J' : prod_{J'} lambda = b} = (1/(q-1)) sum_chi conj(chi)(b) e_k((chi(lambda(y)))_y) -- the elementary symmetric function does the inclusion-exclusion, no sieve -- and sum_b N(b)^2 = (1/(q-1)) sum_chi |e_k(chi o lambda)|^2 counts collisions;  in characteristic 0 the census is binom(n', k) iff the lambda(y) satisfy no relation prod lambda(y)^{m_y} = 1, m in {-1,0,1}^{n'} - 0, sum m_y = 0 (a unit equation; the structured relations are the hubs);  EXACT FIBRES: if gcd(s, N) = 1 the s-subset-sum map on Z/N (and the s-subset-product map on mu_N) is exactly equidistributed, every fibre binom(N, s)/N",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for the incidence and the fibre lemma; the census-iff-no-relation statement characteristic 0; the Li-Wan sieve is needed only for additive conditions on distinct coordinates (the ternary family, (star'))",
+  "kind": "IDENTITY",
+  "payoff": "(Step B-2)'s right-hand side (1/n') binom(n', r-2) is EXACT whenever gcd(r - 2, n') = 1, which holds at rate 1/2 on a 2-power polygon (r - 2 = 61, n' = 128 at the prize); what is open is only the upper bound for other functionals",
+  "provenance": [
+   {
+    "anchor": "## I3. First results of the lane",
+    "commit": "554d3ef5",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   },
+   {
+    "anchor": "## I7. The GGR frame put to work on (Step B-2)",
+    "commit": "8833598a",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "H_S": {
+    "role": "secant flat of the support S"
+   },
+   "N(b)": {
+    "role": "subset-product fibre count"
+   }
+  },
+  "verified_how": "proofs on the page (I3.2-I3.3, I7.2)"
+ },
+ "M.excess_is_a_pade_block_and_the_three_roles_of_z2": {
+  "area": "lane_i",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.depth_carries_too_few_bits_and_the_carry_is_the_channel"
+   },
+   {
+    "fence": "the spin picture, now with its correct name",
+    "kind": "kin",
+    "to": "B.coding.physics.lost_bit_is_a_spin_structure"
+   },
+   {
+    "fence": "the split-pair carry",
+    "kind": "kin",
+    "to": "C.carry_law"
+   }
+  ],
+  "expr": "a filter of degree q annihilating L consecutive coefficients of Lambda_T <=> a plateau of length e = L - q in the linear complexity profile <=> a non-normal Pade block of size >= e; the law reads (Pade block size of Lambda_T) + def_M(T) <= M - 1 [C] -- a split locator cannot be both far from periodic and low in linear complexity; equality cases check: a full coset (complexity 0, e = M - 1, def 0), a coset minus a hole (Lambda_j = x_0^j geometric, complexity 1, e = M - 2, def 1); scope: needs M the PRIMITIVE period (a mu_{2M}-periodic T gives e = 2M - 1, def_M = 0);  three Z/2s of different type: parity (an ELEMENT, the half-turn, quotient = the fold), mirror (an AUTOMORPHISM x -> x^-1, fixed points = self-inversive locators), sign/spin (a TORSOR, the sheet group of sections of x -> x^2); they coincide at depth 0 and separate one digit per level;  the sheet obstruction is the extension class of 1 -> mu_2 -> mu_n -> mu_{n/2} -> 1 in H^2(mu_{n/2}; mu_2) = Z/2, non-zero, with cocycle the binary carry c(b, b') = 2^{m-1}[b + b' >= 2^{m-1}] -- a THIRD carry (H^2), distinct from the Galois-position carry kappa_g (H^1) and NS1003's split-pair carry; 'spin' is a correct picture and an incorrect attribution;  e_1(T) = sum_{y in T^2} eps_y sqrt(y): Littlewood-Offord's signs ARE the sheet variables",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for the dictionary and the cohomology; the block + defect law is a conjecture, with the split q >= def_M and L <= M - 1 offered as two easier halves",
+  "kind": "IDENTITY",
+  "payoff": "names the three Z/2 symmetries and the three carries so they stop being confused, and turns the excess into a linear-complexity statement",
+  "provenance": [
+   {
+    "anchor": "## I16. The excess is a Padé block",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c(b,b')": {
+    "role": "extension carry cocycle"
+   },
+   "def_M(T)": {
+    "role": "periodicity defect"
+   }
+  },
+  "verified_how": "proofs on the page (I16)"
+ },
+ "M.fold_descent_is_restriction_of_scalars": {
+  "area": "lane_i",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.fold_descent_for_deconvolution_and_the_tower_filter_lemma"
+   },
+   {
+    "kind": "about",
+    "to": "M.key_equation_scroll_three_names_and_the_vacuous_gap"
+   },
+   {
+    "fence": "the octave split of a set",
+    "kind": "kin",
+    "to": "M.octave_decomposition_and_profiles"
+   }
+  ],
+  "expr": "with w = z^2, S = S_0(w) + zS_1(w) etc., S Lambda = Omega mod z^N becomes [[S_0, wS_1],[S_1, S_0]] (Lambda_0, Lambda_1) = (Omega_0, Omega_1) mod w^{N/2}: multiplication by S in the regular representation of F[z] over F[w] -- a 2 x 2 matrix key equation / vector Hermite-Pade problem solved by an order basis (Beckermann-Labahn), i.e. multisequence Berlekamp-Massey (folding IS interleaving);  DESCENT LAW: the rank doubles (2 -> 4, free module with a triangular basis of determinant w^N) and sum eps = N (the McMillan/Forney degree) is conserved -- after k levels 2^{k+1} minimal indices summing to N, min eps <= N/2^{k+1}; the invariant is the Hilbert function, leading term 2D - N;  splitness becomes a NORM: Lambda_0^2 - w Lambda_1^2 = Lambda_T(z) Lambda_{-T}(z) = Lambda_{T^2}(w), split over mu_{n/2} with multiplicities |T n {+-sqrt y}|, and the fibre of the descent is the sheet group (Z/2)^{|T^2|};  the excess 2t - N and the boundary 2t < N are exactly conserved: the descent is a relabelling, no linear gain toward uniqueness",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field (char != 2); the half-coset unions of O026 138(c) are admitted (nothing here asserts rigidity)",
+  "kind": "IDENTITY",
+  "payoff": "the fold tower carries a conserved quantity (sum eps = N) and puts the difficulty in one place: a norm equation and a sheet choice at every level",
+  "provenance": [
+   {
+    "anchor": "## I15. The scroll under the fold",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Lambda_0, Lambda_1": {
+    "role": "even and odd polyphase parts of the locator"
+   },
+   "eps": {
+    "role": "minimal indices"
+   }
+  },
+  "verified_how": "proofs on the page (I15)"
+ },
+ "M.gl_m_no_go_and_the_coset_lemma": {
+  "area": "lane_i",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.bases_are_constant_weight_words_of_short_interleaved_rs"
+   },
+   {
+    "kind": "about",
+    "to": "M.layer_weights_and_the_two_step_b_mechanisms"
+   },
+   {
+    "fence": "GGR: radius free under interleaving, size a low-rank count",
+    "kind": "kin",
+    "to": "L.ggr11_interleaved"
+   }
+  ],
+  "expr": "(a) the twist is the whole gain: in polyphase coordinates C = F^M (x) RS[n', k'] has untwisted distance n' - k' + 1 and twisted distance M(n' - k') + 1, so every full-window certificate (mM error points) sits at TWICE the point-metric unique-decoding radius of its own interleaved code;  (b) NO-GO: Metzner-Kapturowski, Roth-Vontobel and collaborative decoding are invariant under the global group GL_M(F) on rows, the point weight under the local group prod_y Mon(C_y); they meet essentially in the rotations mu_M, so no GL_M-equivariant theorem can bound a list defined by the clique profile -- the classical interleaved literature cannot contain Step B's bound ([NOT FOUND] with a reason);  (c) COSET LEMMA: for fixed gamma and column support S, the words supported in S congruent to f_gamma mod C form (if non-empty) a coset of C shortened at pi^-1(S), an MDS code of length M|S|, dimension Mj (|S| = m + 1 + j): j = -1 at most one certificate per support (= the layer-one census), j = 0 a single point and mu <= 1 (periodic only), j >= 1 words of prescribed twisted weight in an affine space of dimension Mj; for a base j = p - e - 1 and mu <= p - e reads mu <= j + 1;  (d) the key-equation pair at a partial clique is the splitting C_y = T_y u D_y; a base is a k-plane W_R, one point [R_y] in P^{k-1} per partial label and the incidence sum |Z(R_y) n C_y| = eM; DIRECTION COUNT: a base uses at least e + 1 distinct locator directions, and no direction is shared by more than (M - 1)/min m_y partial cliques",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field; the first non-trivial layer j = 1 (p = e + 2, mu = 2) is Theorem E's twisted sets, a coset of dimension M",
+  "kind": "IDENTITY",
+  "payoff": "names what Step B needs (a bound on configurations (W_R, ([R_y])) one pencil carries) and proves no decoding theorem can supply it",
+  "provenance": [
+   {
+    "anchor": "## I3. First results of the lane",
+    "commit": "554d3ef5",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "W_R": {
+    "role": "the k-plane of locator columns"
+   },
+   "j": {
+    "role": "coset index |S| - m - 1"
+   }
+  },
+  "verified_how": "proofs on the page (I3.6-I3.7)"
+ },
+ "M.invariance_group_bound_and_the_smith_profile": {
+  "area": "lane_i",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.depth_carries_too_few_bits_and_the_carry_is_the_channel"
+   },
+   {
+    "kind": "about",
+    "to": "M.arc_law_has_no_lift_and_unit_entry_minors"
+   }
+  ],
+  "expr": "LEMMA: for a finite abelian group M and any family of conditions with largest common invariance subgroup H, the survivors are a union of H-cosets, so if non-empty they number >= |H| and the cut is <= [M : H];  for congruences <v_i, b> = c_i mod 2^{j_i} on (Z/2^m)^d the cut is <= 2^{min(sum j_i, d j_max)}: closing a family needs both the budget sum j_i >= dm and the ceiling j_max >= m - O(1) -- NO NUMBER of bounded-modulus conditions can close a family of positive 2-adic dimension;  the exact count is the Smith profile 2^{sum min(a_i, m)} of the scaled system (Z/8: two congruences mod 4 leave 2 survivors, one mod 8 leaves 1), i.e. the TYPE of a code over a chain ring, and mixed moduli are Construction D';  but the arc and depth laws are not congruence-type (the 'mod 2' is in the coefficient ring; the exponents carry b in full), so they are uncapped and their obstruction is transversality: no budget argument closes or kills step 5",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any finite abelian group; the mirror and (Match) relations are full-modulus (j = m) and can close",
+  "kind": "INEQUALITY",
+  "payoff": "classifies every proposed closing condition by its invariance group: parity-type conditions of any number are the wrong kind",
+  "provenance": [
+   {
+    "anchor": "## I10. Cutting a family over `ℤ/2^m`",
+    "commit": "49af28c7",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "H": {
+    "role": "common invariance subgroup"
+   },
+   "j_i": {
+    "role": "2-adic modulus exponent of condition i"
+   }
+  },
+  "verified_how": "proofs on the page (I10.1-I10.5)"
+ },
+ "M.key_equation_scroll_three_names_and_the_vacuous_gap": {
+  "area": "lane_i",
+  "edges": [
+   {
+    "fence": "the same scroll",
+    "kind": "kin",
+    "to": "M.key_equation_module_is_the_kernel_scroll"
+   },
+   {
+    "fence": "Kronecker form of the pencil",
+    "kind": "kin",
+    "to": "M.kernel_scroll_singular_pencil"
+   },
+   {
+    "kind": "about",
+    "to": "M.pade_uniqueness_and_the_fibre_theorem"
+   }
+  ],
+  "expr": "the solutions of S Lambda = Omega mod z^N form Fitzpatrick's solution module (free of rank 2, a two-element Groebner basis, d_1 + d_2 = N); the admissible locators of degree <= t are {a Lambda_1 + b Lambda_2 : deg a <= t - d_1, deg b <= t - d_2}, a rational normal scroll S(t - d_1, t - d_2): kernel scroll = truncated solution module = kernel of the syndrome pencil in Kronecker form (minimal indices eps_i), and (Q) is 'the split points of this scroll are the periodic ones, up to bounded corrections';  uniqueness iff deg sigma + deg omega < N (the scroll is a point) -- the census lives just past it; Pade block structure names the non-integral case but every Pade/key-equation invariant is field-extension invariant and cannot see splitting;  LEMMA: for every Lambda with Lambda(0) != 0 and every Omega, S := Omega Lambda^-1 mod z^N solves the equation -- a long gap imposes NO condition on the unknown factor; all content is the pencil restriction on S and the split hypothesis on Lambda (blind deconvolution is unidentifiable without side information);  for self-inversive locators the all-pass ambiguity z_0 -> 1/conj(z_0) is a symmetry, which is why the mirror gives a second equation, not a second solution",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field; literature [S] (Fitzpatrick 1995, Fitzpatrick-Flynn, Farr-Gao; Tong-Liu-Soon-Huang, Li-Lee-Bresler)",
+  "kind": "IDENTITY",
+  "payoff": "locates all the content of deconvolution in two side constraints and gives the scroll its classical names",
+  "provenance": [
+   {
+    "anchor": "## I14. §244's product gap is the key equation",
+    "commit": "5375f68a",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "d_1, d_2": {
+    "role": "degrees of the Groebner basis"
+   },
+   "eps_i": {
+    "role": "Kronecker minimal indices"
+   }
+  },
+  "verified_how": "proofs on the page (I14)"
+ },
+ "M.liouville_gate_is_the_only_effective_tate_voloch": {
+  "area": "lane_i",
+  "edges": [
+   {
+    "fence": "the same gate in mass form",
+    "kind": "kin",
+    "to": "M.prize_prime_two_adicity_and_the_gate_table"
+   },
+   {
+    "fence": "the paper, read as vacuous",
+    "kind": "kin",
+    "to": "L.dvornicich_zannier"
+   },
+   {
+    "kind": "about",
+    "to": "K.alggeom.k_is_a_uniform_effective_tate_voloch_statement"
+   }
+  ],
+  "expr": "Liouville gate: for h | n, 0 != x in Z[zeta_h] with house B = max |sigma(x)| and P | r, r = 1 mod h: r^{v_P(x)} <= |N(x)| <= B^{phi(h)}, so v_P(x) <= phi(h) log B / log r and x != 0 mod P whenever B^{phi(h)} < r (a +-1 sum of K terms: phi(h) log2 K < log2 r) -- an effective Tate-Voloch, conductor-DEPENDENT: each doubling of the conductor halves the admissible log house; conductor-independence is exactly Tate-Voloch's ineffective content;  r = 1 mod n makes every zeta in mu_n Teichmuller, so the Frobenius mechanism of Tate-Voloch's effective step yields no equations (the FFT design condition disarms it); uniformity over families [NOT FOUND] (Voloch 2025 survey: uniform in the point, not the variety);  Dvornicich-Zannier 2002 is the vacuous Conway-Jones form: 1 + i + i = 1 + 2i is a MINIMAL vanishing sum mod the prime (1 + 2i) above 5, so 'k >= l' is false at Q = 2^m; 3-term aliases 1 + g^u + g^v = 0 number ~n^2/r, never zero structurally -- the mass gate is the only kind of tool there is, conductor by conductor",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "split prime; literature [S] (Tate-Voloch IMRN 1996, Scanlon, Voloch arXiv:2510.08786, Dvornicich-Zannier Arch. Math. 79), not load-bearing",
+  "kind": "INEQUALITY",
+  "payoff": "closes the literature search for an r-side tool: the corpus's mass gate is the effective Tate-Voloch, and nothing conductor-free exists",
+  "provenance": [
+   {
+    "anchor": "## I12. Effective Tate–Voloch for tori",
+    "commit": "e79f0e3c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   },
+   {
+    "anchor": "## I13. Dvornicich–Zannier 2002",
+    "commit": "4b9929ff",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B": {
+    "role": "house of x"
+   },
+   "v_P": {
+    "role": "P-adic valuation"
+   }
+  },
+  "verified_how": "proofs and counterexample on the page (I12.2, I13.2)"
+ },
+ "M.match_rank_identity_and_its_attribution": {
+  "area": "lane_i",
+  "edges": [
+   {
+    "fence": "(Match) itself",
+    "kind": "kin",
+    "to": "M.matching_lemma_for_vanishing_sums"
+   },
+   {
+    "fence": "the Lam-Leung attribution, corrected",
+    "kind": "kin",
+    "to": "K.combinatorics.416A_is_lam_leung"
+   },
+   {
+    "kind": "about",
+    "to": "K.cyclotomic.a_lam_leung_overstatement_corrected"
+   }
+  ],
+  "expr": "(Match)'s p = 2 structure statement (every vanishing +-1 sum of 2-power roots of unity matches into antipodal pairs) is TRUE and is Redei-de Bruijn-Schoenberg at p = 2 (or the four-line Phi_n | f proof of audit_refs_listdecoding 2.3), NOT Lam-Leung (whose Main Theorem is about the weight set and gives only 'K even' at 2^v; their Remark 5.3 declines the structural form);  (Match) is Laurent's theorem made explicit for this class, effective because at p = 2 there are no non-degenerate vanishing subsums of length > 2;  rank identity: with W_pi the span of {e_k - e_pi(k)} (dim K/2), rho_pi = K/2 - dim(W_pi n ker A^T) <= min(K/2, N), so K >= 2N is a free necessary condition (reproves 232 item 4 in one line: K/2 = 3 < 8 = N); the work is one fixed subspace ker A^T and the matchings meeting it in more than K/2 - N dimensions, not (K-1)!! rank computations;  [X] 232's table row 3 lists rho = 15 > N = 10, impossible (15 is the row count K/2);  Amoroso-Viada give torus bounds polynomial in the degree, so 'Laurent has no usable constants' (193) is out of date in dimension > 1",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0 for the structure statement; the rank identity is linear algebra; literature [S], not load-bearing",
+  "kind": "IDENTITY",
+  "payoff": "a citation fix, a one-line necessary condition, and the smaller computation (Match) really needs",
+  "provenance": [
+   {
+    "anchor": "## I8. (Match) checked against the literature",
+    "commit": "49af28c7",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "role": "exponent matrix"
+   },
+   "W_pi": {
+    "role": "span of the matching differences"
+   }
+  },
+  "verified_how": "proof and audit on the page (I8)"
+ },
+ "M.poonen_rubinstein_audit_of_theorem_o": {
+  "area": "lane_i",
+  "edges": [
+   {
+    "fence": "the census audited",
+    "kind": "kin",
+    "to": "M.theorem_O"
+   },
+   {
+    "fence": "the source, with its interior-only scope",
+    "kind": "kin",
+    "to": "L.poonen_rubinstein_polygon_diagonals"
+   },
+   {
+    "kind": "about",
+    "to": "M.inv_no_three_incidences"
+   }
+  ],
+  "expr": "Poonen-Rubinstein (SIAM J. Discrete Math. 11, 1998): for n > 4 at most 3 diagonals of the regular n-gon meet at a point other than the centre when n is even and 6 does not divide n (2 for n odd, 5 for 6 | n, 30 not dividing n, 7 for 30 | n) -- INTERIOR points only, by construction (positive solutions of the sine equation), so (Inv') at exterior points and at infinity rests on the note's 2 alone;  at 4 | n, 6 not dividing n: a_3(n) = n(n-4)(5n-28)/48 (8, 208, 2464 at n = 8, 16, 32); Theorem O's whole-plane census n(n-4)(n-8)/6 + n(n-4)^2/8; acute scalene triangles n(n-4)(n-8)/24 are exactly a quarter of the altitude census, and a_3(n) = (1/4) Alt + (1/2) Mir identically in n -- an external, computer-verified audit of Theorem O's census at every n = 2^m",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the identity is arithmetic; the 'half of the mirror census is interior' is offered as a consistency check, not derived; Poonen-Rubinstein read at source [S]",
+  "kind": "IDENTITY",
+  "payoff": "the best available external check of Theorem O's census passes exactly",
+  "provenance": [
+   {
+    "anchor": "## I19. Scout duty on G27",
+    "commit": "b6cf218b",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Alt, Mir": {
+    "role": "altitude and mirror censuses of Theorem O"
+   },
+   "a_3(n)": {
+    "role": "interior triple points of the n-gon"
+   }
+  },
+  "verified_how": "arithmetic on the page; source opened (arXiv math/9508209)"
+ },
+ "M.rank_core_and_k_at_opposite_splitting_types": {
+  "area": "lane_i",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.cyclotomic.rank_core_and_k_are_torsion_on_and_near_the_variety"
+   },
+   {
+    "kind": "about",
+    "to": "M.lifting_lemmas_semicontinuity_and_set_only_transfer"
+   },
+   {
+    "fence": "the ramification filtration at 2",
+    "kind": "kin",
+    "to": "M.shell_is_ramification_depth"
+   }
+  ],
+  "expr": "2 is totally ramified in Q(zeta_n): Z[zeta_n]/(2) = F_2[pi]/(pi^{n/2}), a chain ring of depth n/2 whose ramification filtration IS the fold tower (depth = fold); r = 1 mod n splits completely: Z[zeta_n]/P_r = F_r, depth 1, the uniformiser zeta - 1 becomes a unit;  so (Rank-core) is a filtration statement with an invariant (the chain-ring type) to induct on, and (K) is a finiteness statement with none -- the two extremes of the splitting type of one scheme; a proof of (Rank-core) cannot transfer to (K) because its inductive invariant is identically trivial at r;  dichotomy: a finite fibre of degree D has <= D points over any field (Bezout); a fibre of dimension d >= 1 has ~r^d points (Lang-Weil, uniform in the degree): the census adds 0 bits or >= log2|F| bits -- (K) is a switch, not a correction to the capacity law, and must be decided, not counted;  prediction [C]: an additive domain in characteristic 2 carries no (K)-type hypothesis, while every mu_n-domain protocol over F_p with p = 1 mod n must",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the chain-ring and splitting facts are proved; the dichotomy's 'at most the characteristic-0 degree' needs the special fibre to have the generic degree (flatness), see K.alggeom.the_reduction_dichotomy_needs_flatness; coding-theory analogues (Z_4-linearity, Hensel lifting) are names, never theorems; 'list size under reduction' [NOT FOUND] in coding",
+  "kind": "IDENTITY",
+  "payoff": "explains why the two halves of the safety chain need different kinds of proof: an induction at 2, a decision at r",
+  "provenance": [
+   {
+    "anchor": "## I11. (Rank-core) and (K): two reductions of one object",
+    "commit": "1d8c3b7f",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": {
+    "role": "degree of the fibre"
+   },
+   "pi": {
+    "role": "zeta - 1, the uniformiser at 2"
+   }
+  },
+  "verified_how": "argument on the page (I11)"
+ },
+ "M.shell_identity_and_shell_blind_macwilliams": {
+  "area": "lane_i",
+  "edges": [
+   {
+    "fence": "the total-distribution identity that is shell-blind",
+    "kind": "kin",
+    "to": "M.macwilliams_agreement_form"
+   },
+   {
+    "fence": "which Fourier coefficients can vanish at prime-power order",
+    "kind": "kin",
+    "to": "L.delvaux_vanbarel_fourier_prime_power"
+   },
+   {
+    "fence": "NS1003 65's shell closure, the same grading",
+    "kind": "kin",
+    "to": "M.window_gate_for_window_degenerate_sets"
+   }
+  ],
+  "expr": "e_j(T) = sum_v N_j(v) zeta^v = N_j^(chi_1): the record IS the Fourier coefficient of the j-subset-sum distribution at the primitive character, and e_j(T) = 0 <=> N_j(v) = N_j(v + n/2) for all v (the j-subset sums pair antipodally; Redei-de Bruijn-Schoenberg at 2) -- for exact vanishing no anticoncentration statement is missing;  SHELL IDENTITY: N_j(v) = (1/n) sum_{u in Z/n} zeta^{-uv} e_j(T^u), graded by v_2(u): odd u is the Galois orbit of e_j(T), u = 2u' is e_j((T^2)^{u'}) -- the shells of the coset weight distribution are the levels of the fold tower;  flatness of N_j for all j <= s is Delsarte's dual-distance condition; our hypothesis is ONE shell, strictly weaker, so MacWilliams, Pless and Delsarte (identities for the total distribution) are shell-blind -- the mechanism of the corpus's measured lossiness;  ||e_j||^2 = A_j(0) - A_j(n/2) = sum_{a < n/2} (N_j(a) - N_j(a + n/2))^2, the zero-lag minus half-period autocorrelation of the j-subset-sum mask; A_j(0) = binom(t, j) iff the exponents form a B_j (Sidon of order j) set; its expansion is the dual-cube second-moment identity",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0 for the vanishing equivalence (Z-basis); the shell inversion is exact over every field containing mu_n; the j <-> M - j symmetry has no classical name (closest: complementary pairs, an analogy)",
+  "kind": "IDENTITY",
+  "payoff": "explains why weight-enumerator machinery cannot bite (it sums the shells and the tower lives in the grading) and redirects inverse Littlewood-Offord to the counting branch only",
+  "provenance": [
+   {
+    "anchor": "## I3. First results of the lane",
+    "commit": "554d3ef5",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   },
+   {
+    "anchor": "## I17. Vanishing, not concentration",
+    "commit": "9ad3e52e",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A_j": {
+    "role": "j-subset-sum mask"
+   },
+   "N_j(v)": {
+    "role": "number of j-subsets with exponent sum v"
+   }
+  },
+  "verified_how": "proofs on the page (I3.4, I17)"
+ },
+ "M.two_parameter_layer_weight": {
+  "area": "lane_i",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.layer_weights_and_the_two_step_b_mechanisms"
+   },
+   {
+    "kind": "about",
+    "to": "M.gl_m_no_go_and_the_coset_lemma"
+   },
+   {
+    "fence": "the frame and its limit",
+    "kind": "kin",
+    "to": "L.ggr11_interleaved"
+   }
+  ],
+  "expr": "A's layer j_A at rung M_h + 1 (r - j antipodal pairs + a pair-free twist of 2j points) is, in the M = 2 fold, a core with e = j, p = 2j: the coset index j_I = p - e - 1 equals j_A - 1, so A's free base unit (j_A = 0, census >= C_0) IS the coset lemma at j_I = -1 (one statement, two proofs), and A's layer 2, where both Step B mechanisms live, is the first non-trivial coset layer j_I = 1 (dimension M);  the completion factor of a core with (p, e) is w(p, e) = binom(n' - p, m - e)/binom(n', m) ~ rho^e sigma^{p-e} (rho = m/n', sigma = 1 - rho), and A's w_j ~ (rho sigma)^j is its diagonal p = 2e;  since p >= e + 2 for every non-periodic core, every non-periodic layer carries at least sigma^2 -- the parametric reason the free base unit dominates;  the GGR frame does NOT reach (Step B-2): it bounds one received word (transverse to counting along a pencil), consumes generalized Hamming weights rather than producing them, and on MDS codes Wei's hierarchy is Singleton and nothing more (Step B-2 is the second GHW of the locator code, NP-hard in general)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field; the GGR frame is adopted with flags (F1) column vs twisted weight and (F2) binary linear vs RS",
+  "kind": "IDENTITY",
+  "payoff": "one two-parameter weight replaces two lanes' gradings and explains the dominance of the free base unit",
+  "provenance": [
+   {
+    "anchor": "## I7. The GGR frame put to work on (Step B-2)",
+    "commit": "8833598a",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "sigma": {
+    "role": "1 - rho"
+   },
+   "w(p,e)": {
+    "role": "completion weight of a core"
+   }
+  },
+  "verified_how": "proofs on the page (I7.1, I7.3-I7.4)"
+ }
+}

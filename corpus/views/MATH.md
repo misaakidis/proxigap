@@ -314,6 +314,17 @@ D(T) = sum_{j<N/2} c_j(T) zeta^j with c(T) in Z^{N/2} prime-free (the fold of E_
 - verified: identities on the page; c(T) computed by the harness genfermat/height_256.py
 - `9a3d9abc` notes/FOLD_CLOCK_FRAMING_20261018.md
 
+### `M.accident_law_on_average_over_primes`
+
+```
+for a finite A in O_0 - {0} with H = max |N(alpha)| and Q >= 2, the number of pairs (alpha, P) with P of degree one, N P in [Q, 2Q), alpha in P, is at most |A| log H / log Q <= |A| (n/4) log mu_max / log Q; with ~Q/log Q degree-one primes in the window the AVERAGE number of accidents of X candidate minors is <= X log H / Q -- the law X/q with an explicit constant;  data (rung 2, X = binom(31,14) = 2.65 10^8): q x accidents = 3.95, 3.35, 2.95, 2.25, 2.28, 2.10 (x 10^8) [T], within 1.5 of X: at rung 2 the accident census is the plain first moment X/q;  a set needing d >= 2 independent minors is NOT shown to cost q^-d
+```
+- INEQUALITY, PROVED
+- holds when: an average over the prime: proves nothing at a named prime; one condition only
+- regimes: G.smooth
+- verified: proof on the page (C25.5); the rung-2 data from image note 83.4
+- `cff6382e` notes/lanes/LANE_C_ARITHMETIC.md
+
 ### `M.accident_polynomial_coefficient_criterion`
 
 ```
@@ -383,6 +394,30 @@ at horizon 2n there are n/4 chiral classes mod n, each absent or one of two lift
 - regimes: G.smooth, G.prize
 - verified: on the page (counting)
 - `896b5595` notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md
+
+### `M.agreement_side_certificate_and_its_units`
+
+```
+with F := Den c - Num for a close codeword c (char not dividing 2n): F = P_A H on the agreement set A, deg H <= 2M - 1, and three conditions (0) F = gamma x mod z^M, (x) F = -2x mod (z^M - x), (infinity) F = -gamma zeta^j z^{N+2M} + lower;  then P_A(u_t) H(u_t) = -2x, so H(u_t) = (unit) pi^{n - |A|} at every deep hole: the cofactor takes {2}-unit values of one valuation on the whole fibre;  the odd part: F(z) - F(-z) = 2 Den c_o, so at order zero the units see nothing of it; the single points carry it: prod_{a in A_s}(u_t - a)/(u_t + a) = (-1)^sigma H(-u_t)/H(u_t);  symmetries of the list: a non-even close codeword has a free deck orbit; the mirror maps the list of gamma to that of gamma' over Q; on twist-condition lines the reflections act on every list over any field
+```
+- IDENTITY, PROVED
+- holds when: any field for (0), (x), (infinity) and the odd-part identity; characteristic 0 for the unit statement (chords are associates of pi = 1 - zeta_{2n}). (Three-place) [C]: such an F with |A| >= N + 1 forces c even at M >= 4 -- (Core_2) read at three places of the word
+- regimes: G.smooth
+- verified: proofs on the page (Lane A round 7)
+- `91475d19` notes/lanes/LANE_A_ALGEBRA.md
+- `91475d19` notes/lanes/LANE_A_ALGEBRA.md
+- `91475d19` notes/lanes/LANE_A_ALGEBRA.md
+
+### `M.alias_core_relations_are_products_of_records`
+
+```
+the alias residue of a comb line is graded by (M, e, k) and blind to the error rank: E_alias/line = 2^{Mn' H(e/n') - [(e-k+1)(M-k) + (k-1)] log2 q};  its defining equations are the k x k minors of the fast part = products of k records, of length L_k = k! prod binom(t, j_i) (t = eM), so every alias-core relation has L >= t^2 = (eM)^2 against a constant wall;  prize: wall 15, t^2 = 64, true minimum L_2 = e_2 e_5 - e_1 e_6 at 1792 terms against the floor 3.975 at conductor 512 -- out by 451x (113x even at 256);  the residue = window stratum (linear, in reach, closed at (4,2)) u rank drops proper (degree ~t in the points, permanently out of reach);  over F_r reduction mu_n(Z[zeta_n]) -> mu_n(F_q) is a group isomorphism and that is all that survives: the FOLD survives, the TWIST does not
+```
+- INEQUALITY, PROVED
+- holds when: split prime q = 1 mod n; the out-of-reach verdict is by the degree wall of C12.3, not a near miss
+- regimes: G.smooth
+- verified: counts on the page (C16.1-16.2)
+- `1d8c3b7f` notes/lanes/LANE_C_ARITHMETIC.md
 
 ### `M.almost_all_primes_is_per_pencil_at_level_256`
 
@@ -752,6 +787,17 @@ for the monomial pencil 1 - gamma X^{2^14} (one-class mod 2^14) at a = 8193, k =
 - `054ff23e` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `2aaf4a53` STATE.md
 
+### `M.anti_periodicity_of_rank_two_bases`
+
+```
+normal form (A7.1, char 0): a rank-two base V_T = G(X^M) + F(X) c(X^M) has E_T(z) = A(z^M) + Phi(z) C(z^M), i.e. e_{iM+j}(T) = C_i e_j(T) for 0 < j < M, 0 <= i < e (SEPARABLE RECORDS); the base is primitive iff e_1(T) != 0, its depth is min{j : e_j(T) != 0}, and T avoids the cliques over the roots of c;  anti-periodicity (A7.2): a rank-two base of depth M' contains at most M - M'' points in full cosets of mu_{M''} for every M' < M'' <= M (a primitive one has at most M - 2 points in antipodal pairs): the primitive form of a rank-two base is nearly coset-free at every scale;  window form (A7.3): with Xi the e - 1 virtual cliques over the roots of c, the signed multiset T - Xi has e_j = 0 for every j > M, M not dividing j: (Rank_2) is the window theorem at its boundary d = a' = M (T1 needs a' > 2d), repeated in every block
+```
+- IDENTITY, PROVED
+- holds when: characteristic 0. A7.2 is load-bearing at M = 4 (it gives p_a <= 1 in orthocentre 224.4). Lucas, the mirror, Kronecker and Lam-Leung were each checked against (Rank_2) and none decides it: the separability relations have unbounded length for a primitive base. Open (Rank_2-W): e_j(T - Xi) = 0 for all j > M, M not dividing j, forces e_j(T) = 0 for 0 < j < M/2
+- regimes: G.smooth
+- verified: proofs on the page
+- `2e1b9f55` notes/lanes/LANE_A_ALGEBRA.md
+
 ### `M.antipodal_carry_equation`
 
 ```
@@ -897,6 +943,29 @@ proximity gaps on the smooth domain are arc geometry, with a sharp gap at the op
 - regimes: G.smooth
 - verified: Theorem 171-A
 - `796fd739` notes/PRIZE_PROOF_ROUND171_20260817.md
+
+### `M.arc_law_has_no_lift_and_unit_entry_minors`
+
+```
+arc law: a real trigonometric polynomial R of degree D = t/2 taking one nonzero value at the M samples theta_j = tau + 2 pi j/M is, by the DFT in j (aliasing), EXACTLY e_{M+j} = kappa e_j (1 <= j <= M-1, at e = 2): the flatness relations, with no residue; the even-arc lemma is the root-side (Fourier-dual) shadow of the same identity, with only F_2-valued extra content -- parities cut cardinality by 2, never 2-adic dimension, so no number of arc laws closes a positive-dimensional family;  unit-entry minors: over a local ring of characteristic 2, a j x j matrix whose entries are all = 1 mod the maximal ideal (u) has v_u(det) >= j - 1 (add row 1 to the others); so every p x p minor of the carry-twisted relation matrix [z^{c_g(s)}] has v_u >= p - 1 whatever the unknown carry bits, and the criterion 'some p x p minor has v_u <= 2' is unsatisfiable on any non-periodic core (p >= 4);  the repaired question is the consecutive Fitting gap d_p = v_u(D_p) - v_u(D_{p-1}) <= 2
+```
+- IDENTITY, PROVED
+- holds when: characteristic 0 for the arc law, any local ring of characteristic 2 for the minor bound. The five relations (Match) needs are at orthocentre 224.4: the L^2 identity e_j conj(e_j) = e_{M-j} conj(e_{M-j}) is exact in Z[zeta] and forces >= 5 subset-sum coincidences among the 8 exponents at (M, e) = (4, 2); their independence on the family is an open rank computation over Z/n
+- regimes: G.smooth
+- verified: proofs on the page (Lane G rounds 6-7)
+- `49af28c7` notes/lanes/LANE_G_GEOMETRY.md
+- `49af28c7` notes/lanes/LANE_G_GEOMETRY.md
+
+### `M.arc_lemma_local_safety`
+
+```
+N >= 2, j >= 1, T a subset of Z/N of size >= j contained in an arc of length L < N/(2j): e_j(T) != 0 in Z[zeta_N];  proof: lifted to [0, L) every j-subset sum lies in [0, jL), the largest attained by exactly one subset; a vanishing sum of N-th roots of unity with nonnegative coefficients is a sum of q-gons (Redei, de Bruijn, Lam-Leung), and a q-gon spans an exponent range >= N/2 > jL;  dilation by a unit preserves exact zeros, so a silent set is never compressible into an arc < N/(2j) by any unit dilation: silent sets are spread at every scale
+```
+- INEQUALITY, PROVED
+- holds when: no smoothness, no fold-injectivity, no bound on |T|; composite N included (verified at N = 16 .. 90, rungs 2-4). Not a proof route: pigeonhole needs phi(N) > (2jp)^n, about 2^31 at rung 3 and mass 12, and empirically compressing units almost never exist at N ~ 2^11 .. 2^13 for mass >= 10. The Z/20 zero {2,5,7,8,9,16} has arc >= 14 > 20/6 under all eight units
+- regimes: G.smooth
+- verified: proof on the page (harness o026by)
+- `5f5cc89f` notes/PRIZE_PROOF_O026_20260902.md
 
 ### `M.arc_minor_is_deaf`
 
@@ -1927,6 +1996,17 @@ Theorem S (Lane G, G29): the certificate system of a line has generic rank 3 and
 - verified: Theorem S cited from Lane G; Lemma D and the terminal-stabiliser lemma proved; descent exhaustive at n = 16
 - `d88f5bea` notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md
 - `80e387aa` notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md
+
+### `M.census_by_generic_rank`
+
+```
+F any field, labels Omega (|Omega| = nu), K_m = F[Y]_{<=m}, P(gamma) = U^ + gamma W^ : K_m -> F^R; for Y in Omega, r(Y) = rank of P on H_Y over F(gamma) and d(Y) = dim H_Y - r(Y) (generic kernel dimension); r = r(empty), d = m + 1 - r:  THEOREM G37: #Bad <= r binom(nu, d) for every instance, and <= r binom(nu, m)/binom(nu - m + r - 1, r - 1) if every d-subset is general;  a flat with d(Y) = 0 carries at most dim H_Y parameters (a nonzero maximal minor); a primitive kernel curve v(gamma) of degree eps has at most eps(nu - m + 1) split specialisations (pseudo-division and Gauss's lemma -- the function-field principle); a flat of defect one carries at most r(Y)(nu - m + 2);  checks: r = 1 (a general carrier line) gives the trivial binom(nu, m), attained; higher rank costs the attacker: at (nu, m) = (128, 63) the bound drops below binom(128, 63) for r >= 13 and below C_1 for r >= 16, and in general position r = 2 already gives (2/66) binom(128, 63) = 0.062 C_1
+```
+- INEQUALITY, PROVED
+- holds when: any field; unreviewed when written (Lane G round 5). At level 1 (the whole problem) the bound a binom(n, t + 1 - a) is below trivial but far above the budget: the theorem bounds PERIODIC layers and not the non-periodic layer. What it supplies there is a field-free definition: a certificate has structure iff it contains Y with d(Y) > max(0, d - |Y|)
+- regimes: G.smooth
+- verified: proofs on the page
+- `cff6382e` notes/lanes/LANE_G_GEOMETRY.md
 
 ### `M.census_exponent`
 
@@ -3091,6 +3171,19 @@ at scale m | k a codeword is f = sum_{r < m} X^r f_r(X^m) with rows of degree < 
 - verified: harness experiments/o026tt_interleaved_strata.py (~4 s)
 - `054ff23e` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 
+### `M.conic_form_and_the_twist_blind_classes`
+
+```
+the conic (Y - C_e)^2 = w' g^2 of 6.2 is the push-forward of the line under z -> (z^2, c(z)) (norm of Y - c from F(z) to F(w')); 'irreducible over F(w')' is c_o != 0 and nothing else;  [X] as an equivalence it is false over every field: for M >= 4, n' >= 8 every set of T <= N - M points of mu_N lies on such an irreducible conic through the word (interpolate one point per class, perturb by the non-even locator), and N/2 + M/2 + 2 <= N - M;  corrected form: a non-even close codeword exists iff the word lies on (Y - C_e)^2 = w' g^2, g != 0, at sigma_1 points with g != 0 and p with g = 0, 2p + sigma_1 >= N + 1 (then sigma_1 >= M + 3);  6.3 (Galois transport (c, gamma, A) -> (c^sigma_k, sigma_k gamma, tau_k A)) is circular (it needs sigma gamma = gamma, i.e. (H), proved only where the codeword is already even), needs <= M moved single classes against sigma_1 >= M + 3, and is BLIND: tau_k sends index a to its antipode iff v_2(a) <= log2 M - 2, so the n' classes of index = 0 mod M/2 are never exchanged by any twist (at M = 4 half of all classes)
+```
+- IDENTITY, PROVED
+- holds when: any field for the conic statements; characteristic 0 for the Galois transport
+- regimes: G.smooth
+- verified: proofs on the page (C33-C34)
+- `91475d19` notes/lanes/LANE_C_ARITHMETIC.md
+- `91475d19` notes/lanes/LANE_C_ARITHMETIC.md
+- `91475d19` notes/lanes/LANE_C_ARITHMETIC.md
+
 ### `M.conic_peeling_two_completions`
 
 ```
@@ -3104,6 +3197,18 @@ for a base P (|P| = m - 1) the quotient of the dual by span{ev_s : s in P} is (V
   - [M.layer_one_piercing_is_support] via C.conic_peeling
 - `2f7fe175` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `2f7fe175` notes/CLOSING_PROOF_ASSEMBLY_20261018.md
+
+### `M.conjecture_i_inertia_form_and_tower_invariance`
+
+```
+Conjecture I, inertia form [C]: the symmetry group of the word acts on every list through its abelianisation -- every active phase of a close codeword has full inertia group, a close codeword has no induced constituent (Clifford's theorem for the rotations inside the dihedral group D: a constituent extends a rotation character or is induced from one; the claim is 'close => extended'); the lost bit is the rotation bit of the abelianisation, the unique non-trivial real character of the deck group, u_t -> u_t^{M/2}/sqrt x;  tower invariance [C], one direction [P]: Conjecture I <=> c' -> c'(z^{M/2}) is a bijection L_{(2n', 2)}(gamma) -> L_{(n, M)}(gamma): over a fixed horizon, folded point and twist, each gamma's list, its length and #Bad at rung M do not depend on the level M >= 2; test by counting only: the hole-free lists of (32, 4; x, zeta^j) against (16, 2; x, zeta^j), both over mu_8
+```
+- EQUATION, CONJ
+- holds when: injectivity and closeness of the lift are [P] by the fold lemma. Every list is a set with a four-group action of orbit sizes 1, 2, 4 given Conjecture I. One gamma with a longer list at (32, 4) refutes Conjecture I; one with a shorter list refutes the fold lemma or a harness. The published tables are for lines with holes, which break the deck symmetry
+- regimes: G.smooth
+- verified: conjecture and test design on the page (Lane A round 8)
+- `ed797774` notes/lanes/LANE_A_ALGEBRA.md
+- `ed797774` notes/lanes/LANE_A_ALGEBRA.md
 
 ### `M.conjugacy_lever_coordinate_line`
 
@@ -3905,6 +4010,17 @@ T = P (+) D with V_P = W(X^M):  C V_T = (C V_D) W(X^M) = sum_{r mod M} X^r (G_r 
 - `8fa195dc` notes/PRIZE_PROOF_O026_20260902.md
 - `a3ebd17d` notes/PRIZE_PROOF_O026_20260902.md
 
+### `M.deck_dividend_and_the_core_count`
+
+```
+the deck group mu_M acts on the list of close codewords by c -> c(eta .), freely on non-even codewords;  (Core_2) <=> the deck group has no free orbit on any list, so (Core_2) holds for every gamma whose list has fewer than M members (prize: any list bound < 8192 suffices);  deck dividend <any>: with N the number of gamma having a close codeword outside F[z^{M/2}] and L the number of such codewords, N <= L/4 and N_odd <= L_odd/M; over F_q the non-even accidents of one line carry at most 1/M as many parameters as codewords (13 bits at the prize);  (Core-count) [C]: the non-even close codewords of the pencil over all gamma number at most M B' (B' the non-periodic share of the budget) -- 0 in characteristic 0, within the accident budget over F_r; weaker than (Core_2) and than (O3)
+```
+- INEQUALITY, PROVED
+- holds when: any field for the action and the dividend; (Core-count) is the conjecture, its <0> part still needs Lemma U or the Z-basis
+- regimes: G.smooth
+- verified: proofs on the page (C37.1-37.3)
+- `91475d19` notes/lanes/LANE_C_ARITHMETIC.md
+
 ### `M.decode_ambiguity_floor`
 
 ```
@@ -4057,6 +4173,18 @@ either rho_6 reduces (horn A), OR the parity is captured below (horn B: the all-
 - regimes: G.smooth
 - verified: [M] 544/544, split 486/58 between the two horns
 - `c426586` SAFETY.md
+
+### `M.depth_carries_too_few_bits_and_the_carry_is_the_channel`
+
+```
+a depth statement has full modulus n but only on positions: the exponent set of T n C_s is invariant under b -> b + 2^j n' in Z/n;  (Depth-blind): sets with the same clique partition and the same profiles up to a permutation of occupied label values satisfy the same depth statements, so the family of all depth statements carries at most t log2 M bits about T and is constant on the ~p log2 n' bits of label freedom;  closing step 5 needs e M log2 M >= d(log2 M + log2 n');  prize (M,e) = (4,2), t = 8, d = 5, n' = 128: 16 bits against 45 (deficit 29), frontier n' <= 2.3;  at (8,2) 48 against 50;  every bit of label information a depth argument obtains passes through the carry cocycle kappa_g(s) = floor(gs/n'), which is Z/M-valued: one carry condition is worth log2 M bits (2 at the prize), a full-strength relation log2 n (9), exchange rate log2 n / log2 M;  the dictionary 'depth = fold level' (221.1) is set-only and transfers to F_r unconditionally
+```
+- INEQUALITY, PROVED
+- holds when: any field for the mechanism; a depth-based closure of (Rank-core) would be <any> in mechanism and <0> in input, so by C3.4 it covers non-alias objects and leaves (NA_2) where it stands
+- regimes: G.smooth
+- verified: counts on the page
+- `49af28c7` notes/lanes/LANE_C_ARITHMETIC.md
+- `49af28c7` notes/lanes/LANE_C_ARITHMETIC.md
 
 ### `M.depth_recursion`
 
@@ -4438,6 +4566,18 @@ under reflection the bands swap 0 <-> 2 off the DC class and TWIST 1 <-> 2 on it
 - verified: [T], 166/166 exact; the engine base is proved by complete enumeration at H = 4 and H = 8
 - `c426586` SAFETY.md
 
+### `M.dihedral_inversions_two_classes_of_axes`
+
+```
+for zeta^{2 theta} = 1 the inversions c -> c^{dagger kappa}(z) = -x^{-m'} z^{N-M} c(kappa/z), kappa^M = x^2, satisfy c^{dagger kappa dagger kappa'} = c((kappa/kappa')z): with the deck group they generate a dihedral group of order 2M;  the M inversions form TWO classes under the deck group by kappa^{M/2} = +-x (the two kinds of axes of an even polygon: through the deep holes = the poles of the word, or between them), H^1(C_2, mu_M) = mu_M/mu_M^2 = Z/2;  a codeword in F[z^P] sees an inversion only through kappa^P (pulled back from the horizon: one inversion; in F[z^{M/2}]: two, one per class);  (Class) 'fixed by one inversion => fixed by its class' implies (Refl), equals it at M = 4; fixed by one inversion of each class => pulled back;  (Axis) [C] the bit is lost only on a line with inversions, and then by a whole class -- [X] REFUTED by the n = 32 core census (FINAL_IDEAS: cores losing the bit occur on lines without inversions, and on the line with inversions some are fixed by no inversion); the Grunwald-Wang dictionary (place = vertex, m-th power = pulled back along z^M, the one-bit exception = the factor {+-1}) stays an analogy, used in no proof
+```
+- IDENTITY, PROVED
+- holds when: any field for (a)-(e); (Axis) retracted by measurement (later wins). What held on every computed core: it is a union of antipodal pairs
+- regimes: G.smooth
+- verified: proofs on the page (C39.2); refutation in FINAL_IDEAS
+- `ed797774` notes/lanes/LANE_C_ARITHMETIC.md
+- `ed797774` notes/lanes/LANE_C_ARITHMETIC.md
+
 ### `M.dihedral_stratum_outgrows_c1_in_certificates`
 
 ```
@@ -4777,6 +4917,17 @@ ends polynomial L(z) = P_low(z) + zeta^j P_top(z) (degree <= M - 1), its roots z
 - verified: proofs on the page; exact checks (harness o026ek)
 - `3582bce5` notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md
 
+### `M.energy_constant_twelve_is_rigid`
+
+```
+the energy step uses exactly |f|^3 <= 3|f||p_2| + 2|p_3| at every odd dilation c and the three sums sum_c |f|^2 = hn, sum_c |p_2|^2 <= hn, sum_c |p_3|^2 = hn; the flat aligned profile |f_c| = |p_2(c)| = |p_3(c)| = sqrt n satisfies all four iff n^{3/2} <= 3n + 2 sqrt n, i.e. n <= 12 (12: 41.57 <= 42.93; 13: 46.87 > 46.21) -- so no weighting, Holder exponent or rearrangement of these facts gives a constant below 12: it is the fixed point n = 2 + 3 sqrt n;  flat pair-free sets exist for n = 2, 3, 7 (all killed by the unit parity), none for n = 4, 5, 6, 8 (exhaustive, h <= 16);  alignment conjecture [M]: for pair-free T in Z/2h with |T| >= 6 SOME odd c has |f_c|^3 > 3|f_c||f_{2c}| + 2|f_{3c}| -- this would make the 2-power proof two steps with no split; least margin 0.734 on the 32-gon by {3,5,8,16,26,30}, growing with h; false for n = 4, 5
+```
+- INEQUALITY, PROVED
+- holds when: rigidity proved; the alignment conjecture exhaustive at h = 8 (n = 6, 7, 8) and h = 16 (n = 6, 7), sampled (10^5 per size) at h = 32, 64, never violated. [X] the first version said no pair-free set is flat; corrected the same day
+- regimes: G.smooth
+- verified: rigidity proved; alignment exhaustive/sampled (harness o026cg)
+- `537d7995` notes/PRIZE_PROOF_O026_20260902.md
+
 ### `M.energy_defect_theorem`
 
 ```
@@ -4787,6 +4938,17 @@ D := t - 2P (points of T outside antipodal pairs):  sum_{c odd} |p_1(cT)|^2 = (n
 - regimes: G.smooth
 - verified: proof on the page
 - `6d7e4ae1` notes/PRIZE_PROOF_O026_20260902.md
+
+### `M.energy_exemption_and_the_fold_identity`
+
+```
+for T in mu_n: E(T) = sum_s r(s)^2 <= |T|^3 with equality iff T is a coset of mu_{|T|};  FOLD IDENTITY: if T is a union of k cosets of mu_M with quotient set C then E(T) = M^3 E(C), so E(T)/|T|^3 = E(C)/k^3 -- the energy ratio is invariant under the fold, and a union of cosets is near-maximal only if its quotient is (the exemption list is 'cosets', applied recursively down the chain);  E(T)/(|T|^4/n) <= [mu_n : mu_{|T|}], attained exactly on cosets: Halasz's step 3 loses at most this index;  [X] (E-inv) 'large energy => all but f(K) points in a coset' is false (T = mu_M u R: K = (1+rho)^3, exceptional set rho M, a constant fraction); the correct form is Green-Ruzsa's large-piece form, and in Z/2^m the chain collapses its conclusion to a coset of some mu_{2^j} plus a GAP spanning another (it does not shorten the proof);  weighted energy R^(c)_w on the moment curve: tuples on k <= w distinct nodes are diagonal for ANY nowhere-zero weights (Vandermonde absorbs the weights), so the missing input is a NODE-COUNT hypothesis, not a weight hypothesis
+```
+- IDENTITY, PROVED
+- holds when: any field for the exemption, the fold identity and the Vandermonde absorption (statements about the group); the node-count hypothesis (WE) is [C] and its literal form is retracted in C22
+- regimes: G.smooth
+- verified: proofs on the page (C21.1-21.4)
+- `9ad3e52e` notes/lanes/LANE_C_ARITHMETIC.md
 
 ### `M.energy_is_the_multiplicity_of_one`
 
@@ -5354,6 +5516,17 @@ F_inf^(1) = 2 sigma^{-1} - (y + i z) = 0 identically;  v(F_inf^(2)(sigma_1, sigm
 - `3aa36714` notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md
 - `3aa36714` notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md
 
+### `M.f_t_dictionary_and_the_non_lacunarity_conjecture`
+
+```
+F_T(X) = prod_{t in T}(X - zeta^t) = sum_j (-1)^j e_j(T) X^{n-j}: power sums are the log-derivative at infinity (X F'/F = n + sum_k p_k X^{-k}); duality is analytic continuation across the circle; the fold is F_T(X) F_T(-X) = (-1)^n F_{2T}(X^2); pair-freeness is Res(F_T(X), F_T(-X)) != 0; Parseval sum_j |e_j|^2 = (1/2pi) int |F_T|^2 and sum_c |p_k(c)|^2 = hn; M(F_T) = 1 (a Kronecker polynomial); v_q(F_T(1)) = sum_{t in T} 2^{v_2(t)} (0 not in T); e_j(T) V(T) = det[zeta^{tm}]_{t in T, m in {0..n} \ {n-j}}: rung j is a DFT minor with rows T and columns an interval with one gap;  NON-LACUNARITY [C]: for N = p^a and T fold-injective, F_T has no zero coefficient (safety(j) for every j at once) -- Chebotarev's theorem on prime-order DFT minors moved to prime powers, with fold-injectivity replacing primality
+```
+- IDENTITY, PROVED
+- holds when: the table asserted numerically. [T-enum]: no lacunary F_T at N = 16, 32 (every n; all 3^16 pair-free sets at N = 32), 27, 25 (every n), 49 (n <= 7), and in 10^5-sample sweeps at N = 64, 81. Proved: the three top coefficients (j <= 3) and by reversal the three bottom. Sharp: at composite conductors F_T is lacunary (a coset of mu_3 in Z/12 gives X^3 - 1; a (3,3) set in Z/20 has e_3 = 0)
+- regimes: G.smooth
+- verified: dictionary asserted (harness o026ci); enumerations exact
+- `e83fddd0` notes/PRIZE_PROOF_O026_20260902.md
+
 ### `M.face_formula_and_quarter_turn_kill`
 
 ```
@@ -5459,6 +5632,19 @@ log2 p >= E + X_extremal + log2(1 + N_0) ~ 254.63 at N_0 = 3
   - [M.budget] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
+### `M.field_tags_of_the_safety_branch`
+
+```
+true field tags (<any> = every field containing mu_n, <0> = characteristic 0, <r> = the prize prime): C0/E0, monotonicity, M5, T2, T3(a-d), rung-period, Theorem C, spread inequality, pull-back, E_k, pair count, padding: <any>;  M2 (comb) is <any> (Fourier inversion on Z/n), mis-tagged <0>;  M1 (diameter) <0>, but <r> below the gate;  M3 (twist + Kronecker) <0> with no general substitute (D(P) = 1: sigma_g moves a relation mod P to one mod sigma_g P);  M4 (Lucas mod pi) <0>, substitute only for folded records below the gate;  T1, T3(e) (Theorems R, R', R+, F, G) <0>;  chain 219-224: the flat point V = -C = -e_{M+j}/e_j is field-free (rank two = separability e_{M+j} = C e_j); 'rank two => finite flat point' is <0> (M3); |V| = 1 has no F_r shadow; 224.1 e_j conj(e_j) = e_{M-j} conj(e_{M-j}) is formal <any> (mis-tagged <0>); 221.1 chain-ring dictionary is set-only and transfers unconditionally; the load-bearing <0> steps are exactly three: M3, conjugation as a field automorphism, the Z-basis (M1)
+```
+- IDENTITY, PROVED
+- holds when: audit of the chain note 1-4, note 204-206 and 219-224; caveats: T3(c) and the rank-one lemma need |F| larger than the degrees (true at r); 206.4's 'e <= 8 over every field' holds only for primitive period M >= 128 (e <= 26, 15, 11, 9, 9 at M_1 = 4..64)
+- regimes: G.smooth
+- verified: re-reading for hidden uses of characteristic 0 (Z-basis, Galois, Kronecker, conjugation, Lucas)
+- `2e1b9f55` notes/lanes/LANE_C_ARITHMETIC.md
+- `2e1b9f55` notes/lanes/LANE_C_ARITHMETIC.md
+- `e1229a20` notes/lanes/LANE_C_ARITHMETIC.md
+
 ### `M.fifth_moment_collision_expansion`
 
 ```
@@ -5480,6 +5666,18 @@ E_{p in P}[excess restricted to two-class patterns] <= 5 M_4(0) l^1 4/|P| + 10 M
 - regimes: G.prize
 - verified: one nonzero difference per tuple, summed against the divisor bound
 - `3cd45eec` notes/ORCH_the_fifth_moment_architecture.md
+
+### `M.final_theorem_over_f_q_with_an_accident_budget`
+
+```
+THEOREM: (Z; B_0) [every line over a characteristic-0 field has #Bad_a <= B_0] and (GR_q; B_1) [every F_q-line P lifts to P~ over a DVR finite over Z_q with #gamma(Cert_a(P) - Cert_a(P~)) <= B_1] imply #Bad_a(P) <= B_0 + B_1 for every line over F_q (proof: a certificate of both has integral gamma~ reducing to gamma);  on chain lines (coefficients in O_0, their own lifts) (GR_q; B_1) is polygon-only, and on twist-stable ones it splits by the twist test into (HC_q; B_h) horizon accidents (by the horizon lemma a census of accident BASES on the 2n'-gon) and (TC_q; B_t) the rest;  [T] (TC_q; 0) is false at q <= 577, n = 32 (300 of 322 extras fail at q = 97);  [X] C17.2's finite-flat form of (GR_r) is WITHDRAWN: it would give #Bad(F_q-line) <= #Bad(C-line), false wherever an accident adds a parameter (45 against 26 at q = 97; 24956 against 24843 at q = 1179649) and expected to fail at the prize on some line; (GR_q; 0) 'no accidents' is not the target -- the theorem must carry B_1 >= 1, paid from the slack;  prize: B_0 >= 3.97 C_1 known, room 9.31 C_1, so B_1 may be of order C_1 against a first moment ~2^-3.5 per pencil
+```
+- EQUATION, PROVED
+- holds when: conditional theorem; (Z) and (GR_q; B_1) are [C]. What survives of C17.2: the budget of (GR) and Step B's constant are one account, B = B_0 + B_1
+- regimes: G.smooth
+- verified: proof on the page (C26.1, C26.3-26.5)
+- `cff6382e` notes/lanes/LANE_C_ARITHMETIC.md
+- `cff6382e` notes/lanes/LANE_C_ARITHMETIC.md
 
 ### `M.finer_layer_closes_over_the_ring`
 
@@ -5848,6 +6046,17 @@ e_j(T) mod 2^{r+1} is a polynomial of degree at most r in the flip indicator f i
 - verified: F6 verifies level-1 affinity directly and checks h + i* against the exhaustive maxima. At h = 16, wall d = 8, layer j = 7 the exhaustive profile is exactly {22: 8192, 24: 8192} -- a single F_2 condition splitting the 2^14 sections in half, which is what an affine level-1 map predicts. Harness experiments/ns1003dg_fold.py, banked in the same commit.
 - `7f8c0684` THE_OCTAVE_CHAIN.md
 
+### `M.floor_audit_reach_index_and_the_degree_wall`
+
+```
+the floor bites iff rho := h log2 mu / (2|J| log2 q) < 1 (h the degree phi(N), |J| conjugate primes, mu the mass);  three free moves and no others: Newton (a full initial window e_1..e_L = 0 <=> p_1..p_L = 0, mass binom(t,j) -> t), Fold (p_{2^a}(T) = e_1(2^a T), h -> h/2^a at mass <= w_a t; NS1003 32(c)), Galois (sigma_b p_j = p_{bj}, a window of length L gives |J| = ceil(L/2));  for a window folding leaves rho unchanged, for a single condition it halves rho per fold;  a condition is within reach iff (i) it is LINEAR in the point multiset (some fold of it is e_1(2^a T) = 0) and (ii) its mass is below q^{2|J|/h} at the lowest conductor it descends to -- (i) is the wall: products of records, minors, incidence determinants and a single e_j (j >= 2) do not descend;  with the maximal Galois yield the wall is q^{2/n'}, and n' ~ log2 B pins it at q^{2/log2 B}, a CONSTANT in the field (~2^4 at a self-dual point);  (F_a): one condition p_{2^a}(T) = 0 is decided when n log2(2^a t) < 2^{a+2} log2 q -- at the prize (n = 512, t = 8) from a = 2 on, room 7.8;  prize verdicts: (W) reached, (R_2) out 7x, (NA_2) 395x, (E_2) 18x, (IB'') >= 10^4 x, (star') 20.9x, (Step B-2) out ~63x in the exponent
+```
+- INEQUALITY, PROVED
+- holds when: split prime; parametric, prize numbers in two lines. Consequence [D]: no choice of prime and no growth of the field moves the r-side gate; only the SHAPE of a condition does
+- regimes: G.smooth
+- verified: audit on the page (C12)
+- `4d67c722` notes/lanes/LANE_C_ARITHMETIC.md
+
 ### `M.fold_AIR`
 
 ```
@@ -5880,6 +6089,21 @@ pi_i = 1 - zeta^{2^i},  B_k = prod_{i in bits(k)} pi_i (v(B_k) = k, an integral 
 - `4bab4525` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `f8e06339` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `4bab4525` notes/PLACES_AND_TRANSFORMS_20261014.md
+
+### `M.fold_descent_for_deconvolution_and_the_tower_filter_lemma`
+
+```
+deconvolution (A21-A22): the lacunary literature bounds in terms of the number of terms with conclusion 'cyclotomic part x bounded degree' -- its conclusion is our hypothesis; the fold descent for a product A Lambda_T (T = P u Q, P the antipodal pairs) descends to (n/2, fold(P), (A Lambda_Q)_e or _o, floor(a/2)): the pair-free part ENLARGES the filter; the half-coset union is the descent's self-similar orbit; telescoped 2^j q_j <= q + def_{2^j}(T); (Deconv') [C]: a gap of length L in A Lambda_T with L >~ q + def_M(T) + M forces a full mu_M-coset and mu_M-periodicity up to the defect;  transport (A24): e_j(T) = 0 for 1 <= j <= e implies p_j(T) = 0 for 1 <= j <= e, so a window anchored at j = 1 upgrades to mu_M-periodicity (M >= (e+1)/2); a shifted window is the whole difficulty;  proper symmetric GAPs in Z/2^m have odd size, so are never subgroups: 2-group approximate-subgroup rigidity is not 'GAP = coset';  tower-filter lemma (A26): at n = 32 the 34042 filter-free gapped sets outside the periodic class are 33224 'a gapped set times a point' plus 818 in 10 affine orbits, each a two-scale product E_T(z) = A_B(z) E_{T'}(z), A_B = prod_{b in B}(1 - b^2 z^2) over non-squares b^2 of mu_N: a q = 0 gap at conductor 2N is a filtered gap at conductor N with q_ext = 2|B|
+```
+- IDENTITY, PROVED
+- holds when: the descent, the transport and the tower-filter lemma over any field (odd characteristic); the n = 32 genealogy exact; (Deconv') and the general tower-filter dichotomy (TF) conjectured. The tower-filter lemma is why 'filter-free' is not closed under the tower (image note 5) and is the dual of the transparent-filter descent
+- regimes: G.smooth
+- verified: proofs on the page; census exact at n = 32
+- `5375f68a` notes/lanes/LANE_A_ALGEBRA.md
+- `02508f7c` notes/lanes/LANE_A_ALGEBRA.md
+- `02508f7c` notes/lanes/LANE_A_ALGEBRA.md
+- `9ad3e52e` notes/lanes/LANE_A_ALGEBRA.md
+- `3f434c69` notes/lanes/LANE_A_ALGEBRA.md
 
 ### `M.fold_descent_is_tight`
 
@@ -6215,6 +6439,18 @@ R = F_2[eps]/eps^h, u_x = (1 + eps)^x:  layer one: the forces {u_x} are a basis 
 - `5a467fbb` notes/PLACES_AND_TRANSFORMS_20261014.md
 - `713b666f` notes/PLACES_AND_TRANSFORMS_20261014.md
 
+### `M.forced_twist_envelope_criterion_and_dichotomy`
+
+```
+one level down (M_2 = M/2, Z = X^{M_2}, n_2 = 2n', K_2 = F[Z]_{<=2m+1}, P_2(gamma) = (A + gamma B) o mu_2, e_2 = codim K_{2,0}): a twist c of size 2j has flat Lambda_c = W_c F[Z^2]_{<=2(m-j)}, and c is FORCED if P_2 is rank one on Lambda_c with gamma varying;  envelope criterion: c forced => dim mu_2(Lambda_c) <= 2; vacuous exactly at e_2 = 2 (comb lines), a Schubert condition of codimension (e_2 - 2)(m - j - 1) for e_2 >= 3;  dichotomy (3 x 3 minors are cubic forms in W, then G2.1 with D = 3): for every line and every j, either e_2 <= 4j + 3, or the forced twists of size 2j number at most binom(n_2, 2j) - binom(n_2 - 3, 2j) <= (6j/(n_2 - 2)) binom(n_2, 2j);  [X] 'forced twists non-increasing in e' is the wrong statement: Step B consumes Theta_j (parameters with a twisted certificate), not the forced count, and the junk line has e = 2 + |Y_0| with Theta_j unchanged off Y_0; corrected (D'2-dom') [C]: Theta_j(L) <= Theta_j^comb(n' - |Y_0|) with |Y_0| <= e*(L) - 2
+```
+- INEQUALITY, PROVED
+- holds when: any field; parametric (no prize constant). The e* >= 4 half of (D'2-dom') was then closed by Lane A's direction lemma (one pencil of directions per mechanism) with the entropy-free per-direction census: forced twists <= K_dir binom(n_2 - 1, 2j - 1) for e_2 >= 4. The e* = 2 half is the window/hub count
+- regimes: G.smooth
+- verified: proofs on the page (Lane G rounds 3-4)
+- `e1229a20` notes/lanes/LANE_G_GEOMETRY.md
+- `4d67c722` notes/lanes/LANE_G_GEOMETRY.md
+
 ### `M.forced_zero_dimension_count`
 
 ```
@@ -6496,6 +6732,17 @@ e_1^2 = 2 e_2   (a Pell locator);   e_3(F) = f^3/2 - w(f),  w the Frobenius carr
 - verified: sections 68-69; harness o026bg_deep_branch_carry3.py
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
 
+### `M.full_cosets_are_strippable_and_e3_is_an_antipodal_balance`
+
+```
+for a full mu_d-coset C = {xi : xi^d = c}: prod_{x in C}(1 + zeta^x t) = 1 - (-1)^d c t^d, so for d >= 4 there is no t, t^2, t^3 term and e_3(C u B) = e_3(B) exactly (full cosets are STRIPPABLE), and for d = 2 it is 1 - c t^2, even in t, so a union of antipodal pairs kills every odd e_k;  e_3(T) = 0 iff the multiset of triple-sums of T is antipodally balanced mod n;  [X] the octave relaxation 'T_m empty' of Z-safety(3) is false at the smallest conductor: T = {0,1,4,5} on mu_8 has T_2 empty and e_3(T) = 0 (4 such at n = 8, 200 at n = 16, exhaustive), since T_1 empty implies T_2 empty and relaxing m admits the antipodally closed sets
+```
+- IDENTITY, PROVED
+- holds when: any field for the coset product; characteristic 0 for the balance criterion. [T] at n = 16 only 1.41% of sets have e_3 = 0 against a hypothesis class of 9.8%; cosets and antipodal closures are two families that miss 35% of the locus at n = 16 -- the corrected open question is to characterise the antipodally balanced sets. Cotes on one full coset is this identity (image note 82)
+- regimes: G.smooth
+- verified: proofs on the page; exhaustive at n = 8, 16 (harness o026dg)
+- `b5b1883d` notes/lanes/LANE_G_GEOMETRY.md
+
 ### `M.fulllike_safety`
 
 ```
@@ -6524,6 +6771,21 @@ by inflation-restriction: the subgroup fixing the charge lies in the character's
   - [M.sampler_fixed_field] via C.the_comma → [M.tiv_is_chi_minus2] via C.character_panel → [M.panel_theorem] via C.character_panel
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.the_comma,C.ramification_breaks → [M.tiv_is_chi_minus2] via C.character_panel → [M.panel_theorem] via C.character_panel
 - `c426586` SAFETY.md
+
+### `M.fusion_lemma_and_the_inversion_row_count`
+
+```
+fusion (G41): m' odd, eta in mu_{2n'} \ mu_{n'}, sigma: G -> Y^{m'} G(eta^2/Y), mirror z -> -eta/z on mu_{2n'} (fixed-point-free): for ANY horizon pencil Lambda = <lambda_1, lambda_2> with lambda_i o sigma = eta^{m'} lambda_i, every mirror-invariant T_2 (|T_2| = 2m') is a certificate with gamma = -lambda_1(B)/lambda_2(B): a mirror layer has the size of the clique layer (binom(n', m') sets, C_1 through a half-label) for every pencil in the (m'+1)/2-dimensional eigenspace;  inversion symmetry of the pencil of words (G45): for kappa^M = x^2 and zeta^{2 theta} = 1, z^{N-M} r_gamma(kappa/z) = -x^{m'} r_{gamma'}(z), gamma' = zeta^theta gamma = +-gamma, so at theta = 0 a dihedral group of order 2M acts on the list of close codewords of every gamma over EVERY field (no conjugation needed);  row count (G46): a mirror-invariant set at rung M + 1 is a certificate iff M/2 + [s = +1] linear conditions on gamma hold, so after eliminating gamma M/2 - 1 equations remain (s = -1): none only at M = 2 (the reflection stratum), one at M = 4 (a minor that is not a binomial), >= 3 at M >= 8, against M - 1 for a set with no symmetry;  norm form: with P_e = U(w'), P_o = z V(w'), a set is a certificate iff U, V, w'V lie in the half-level kernel and U^2 - w'V^2 = prod_{s in S}(w' - s^2); (Core_2) is: for M >= 4 no such triple has V != 0
+```
+- IDENTITY, PROVED
+- holds when: any field (char != 2); unreviewed. [T] by hand: the extra quoted at q = 97, n = 32, M = 4, j = 6, rung 5 (indices 3,4,10,15,21,22,23,24,25,28,29, holes 0,1,2) is invariant under a -> 25 - a, the inversion z -> zeta^25/z, with exactly one equation left that vanishes mod the prime above 97 -- one set, not a census. [X] the conic form 'the word lies on Y^2 - 2Q_1 Y + Q_2' is empty as stated (every word lies on such conics through N/2 + M/2 + 2 points once n' >= 8); its content is the discriminant Q_1^2 - Q_2 = w' g^2, i.e. (Core_2) verbatim. Reading: the horizon pencil of an extremal line is spanned by evaluations at the fixed points of its own pointwise stabiliser
+- regimes: G.smooth
+- verified: proofs on the page (Lane G rounds 6-7)
+- `cff6382e` notes/lanes/LANE_G_GEOMETRY.md
+- `91475d19` notes/lanes/LANE_G_GEOMETRY.md
+- `91475d19` notes/lanes/LANE_G_GEOMETRY.md
+- `91475d19` notes/lanes/LANE_G_GEOMETRY.md
+- `91475d19` notes/lanes/LANE_G_GEOMETRY.md
 
 ### `M.galois_dilation_intertwines_with_the_power_map`
 
@@ -6557,6 +6819,17 @@ sum_{u in (Z/n)^*} |sigma_u(e_j(T))|^2 = (n/4) sum_v (N_j(v) - N_j(v+n/2))^2 = (
 - regimes: G.smooth
 - verified: proof on the page
 - `1861d640` notes/PRIZE_PROOF_O026_20260902.md
+
+### `M.galois_orbits_of_holes_over_the_horizon_field`
+
+```
+if u, w have coefficients in K' = Q(mu_{n'}) then a clique-union certificate (I, gamma) has gamma in K', so its error polynomial E_y^gamma is in K'[X] and its root set in C_y is stable under Gal(Q(mu_n)/K') = {g = 1 mod n'}: the orbit of x_0 = zeta_n^b is x_0 mu_{M/2^v}, v = min(v_2(b), log2 M), and E_y^gamma is divisible by X^{M/2^v} - x_0^{M/2^v};  a hole of position b brings M/2^{v_2(b)} holes with it (a hole of odd position fills its clique); a certificate with fewer than 2M/n' holes has every hole in the mu_M-clique over y = 1, so such certificates give at most C_1 parameters (at the prize: fewer than 128 holes, all in mu_8192)
+```
+- IDENTITY, PROVED
+- holds when: characteristic 0. Bounds the parameters whose clique-form certificates all have between 1 and 2M/n' - 1 holes (cores of rungs M+1 .. M+127 at the prize), not Bad(M+1) itself. By G4 this part exceeds 0.740 C_1 only if the line is carrier x envelope off the clique over 1
+- regimes: G.smooth
+- verified: proof on the page
+- `2e1b9f55` notes/lanes/LANE_G_GEOMETRY.md
 
 ### `M.gamma_collision_mechanisms_on_free_bases`
 
@@ -6679,6 +6952,17 @@ N(p; n, j, h) = #(L_h cap Z_n)(F_p):  L_h = V(e_1, ..., e_h), a linear subspace 
 - regimes: G.smooth
 - verified: Vieta, on the page
 - `a5bce214` notes/PROOFCHAIN_ag_20260813.md
+
+### `M.gate_and_halasz_are_one_method_at_two_dual_groups`
+
+```
+the shared object is the energy identity: the gate certifies ONE relation exactly and pays with integrality (it cannot count), Halasz bounds the WHOLE family's largest fibre and pays nothing arithmetic (it cannot certify one sum non-zero) -- the aggregate/pointwise wall;  NS1003 32(a)'s R_j - R'_j (equal-sum pairs beat antipodal-sum pairs) IS the multiplicative-side Halasz input, an additive energy of j-subset sums computed as a Galois average;  Halasz needs no gate, no conductor and no lift, so it survives at r unchanged;  fixed-size subsets cost a factor (s+1): Lambda_max <= rho_tilt binom(s,m)(s+1), needing m >~ 4 ln s -- at a core m = 8 against 4 ln 128 = 19.4, failed by 2.4x;  the census object #{T : |T| = m, sum (u_x + gamma w_x) = 0} is sweep #10's N(T, z) at z = 0 with LINE-CHOSEN atoms: no height (gate cannot weigh them), no energy bound (Halasz cannot average them) -- one obstruction, two vocabularies;  partition of obligations: (GR_r) after C17.2 is a count, so Halasz-shaped; (Inv), (NA_2) and the window stratum are pointwise, so gate-shaped
+```
+- IDENTITY, PROVED
+- holds when: any field for the Halasz machine; the m >~ 4 ln s hypothesis is the one the prize fails
+- regimes: G.smooth
+- verified: argument on the page (C20)
+- `02508f7c` notes/lanes/LANE_C_ARITHMETIC.md
 
 ### `M.gate_sign_law_and_carry_free_corners`
 
@@ -6817,6 +7101,19 @@ the discriminants have 2-POWER NORMS, so there is good reduction away from 2 and
   - [M.kappa_ladder_is_fermat_quotient] via C.fermat_quotient
 - `b116b21` notes/SYNTHESIS_THE_ODD_TOWER_20260827.md
 
+### `M.gr_r_stratified_and_rank_two_over_f_r`
+
+```
+(GR_r) [C]: the certificate scheme of C3 over Z[zeta_n] has no vertical component at P | r carrying more than B parameters gamma (B = eps|F|); on comb lines with monomial carrier it is the conjunction of (NA) (alias cores of one F_r comb line carry <= B; first case (NA_2) at (M_1, e) = (4, 2), deepest sub-stratum the window stratum), (IB'') (the attacker-free incidence count, the M_1 = 2 residue) and the attack half (star'); discharge symbolically below the gates, by finite polygon-only certificates where feasible, and with the first-moment margin above the last effective conductor;  (Rank_2)<0> + (NA_2) => (Rank_2) over F_r [P];  reformulation (C17.2) [C]: the Bad scheme is FINITE AND FLAT over the space of lines at every P | r (no vertical component of positive dimension, no multiplicity absorbed at P) -- one number for the programme, merging (GR_r)'s threshold with Step B's constant and removing the arbitrary 2^100;  (GR_r) => the deconvolution bound over F_r (pointwise failures are absorbed by Bezout), one obligation not two
+```
+- EQUATION, CONJ
+- holds when: the reduction (Rank_2)<0> + (NA_2) => (Rank_2)_r and (GR_r) => deconvolution are proved; (GR_r) itself is the hypothesis on the prime. The V = infinity branch is a sub-case of the alias alternative, not a third one  [X] Lane C C26.4 (round 5) withdraws the finite-flat reformulation: it would force #Bad over F_q <= #Bad over C, false wherever an accident adds a parameter (45 vs 26 at q = 97). The surviving form is counted: (GR_q; B_1) with B = B_0 + B_1 (M.final_theorem_over_f_q_with_an_accident_budget).
+- regimes: G.smooth
+- verified: statement and reductions on the page
+- `e1229a20` notes/lanes/LANE_C_ARITHMETIC.md
+- `936b62cd` notes/lanes/LANE_C_ARITHMETIC.md
+- `5375f68a` notes/lanes/LANE_C_ARITHMETIC.md
+
 ### `M.graeffe`
 
 ```
@@ -6936,6 +7233,19 @@ h_max = 3 at n = 1024, p = 1492993
 - regimes: G.smooth
 - verified: witness exhibited and verified
 - `9cfe1796` COORDINATION.md
+
+### `M.h_on_the_sub_period_shape_and_the_cost_of_an_accident`
+
+```
+on a twist-stable line, M >= 4, rung M, S = pi_{M/2}^-1(B) u K a certificate with |K| < M and no mu_{M/2}-coset in K: gamma lies in the horizon field F_h and v(G^e), v(G^o), v(yG^o) are collinear (C_K injective forces the kernel equation to vanish) -- (H) on this shape unconditionally, R's (H-fold) at M' = M/2, and mod P the parameter of an accident of this shape is the parameter of its base;  an accident on this shape costs the rank of the base matrix: ONE condition if |K| < M/2, TWO if M/2 <= |K| < M, whatever a - 1 -- why measured extras decay slower than binom(n,t) q^{-(a-1)};  Lemma U fails mod P by pigeonhole: if 2^{n/2} > q there is 0 != w in {0, +-1}^{n/2} with prod c_kappa^{w(kappa)} = 1 mod P (c_kappa the chords from one deep hole) -- the multiplicative twin of the pigeonhole on additive box vectors;  prize: log2 binom(n, n/2)^2 = 2097131 against M log2 r = 2087813, so ~2^9300 pairs of polygon sets have equal bulk vectors mod P: product-side rigidity has no analogue at the prize even heuristically, and the hypothesis must be stated on certificates, not sets
+```
+- IDENTITY, PROVED
+- holds when: (H) and the cost count: characteristic 0 and mod P (given C26.2); the pigeonhole: any prime with 2^{n/2} > q
+- regimes: G.smooth
+- verified: proofs on the page (C29.4, C31.1-31.2)
+- `cff6382e` notes/lanes/LANE_C_ARITHMETIC.md
+- `cff6382e` notes/lanes/LANE_C_ARITHMETIC.md
+- `cff6382e` notes/lanes/LANE_C_ARITHMETIC.md
 
 ### `M.hadamard_cascade` — **REFUTED**
 
@@ -7253,6 +7563,18 @@ PP := Pf_4(x^-2, x^2, y, w) = 2i [ s_21(X) s_21(X^-1) - (P_1 P_{-1} - 1)^2 ],  o
 - `aca11def` notes/DISCUSSION_core_readings_20261006.md
 - `3796a19e` notes/DISCUSSION_core_readings_20261006.md
 
+### `M.hole_lemma_and_window_lemma_for_comb_lines`
+
+```
+hole lemma (A1, any line): for l = V_Z l^0 (|Z| = s) and T disjoint from Z: T in Cert_gamma(l; RS_N, rung a + s) iff T u Z in Cert_gamma(l^0; RS_{N-s}, rung a + s) iff T u Z in Cert_gamma(l^0; RS_N, rung a) with an agreeing codeword of degree < N - s -- the chain note's two contractions ('N -> N-1 at fixed a' and 'multiply the syndrome series by (1 - x_0 z) at fixed N') are the two sides of one identity;  window lemma (A2): for a comb line u = c U(X^M), w = c W(X^M), deg c <= M - 1, rung a = M + s, put G := c V_T; then T is a certificate at gamma iff (I) lambda_gamma(G^{(rho)}) = 0 for 0 <= rho <= M-1 and (II) lambda_gamma(Y G^{(rho)}) = 0 for M - s <= rho <= M - 1 -- every polyphase component of G and of X^s G lies in the hyperplane H_gamma; equivalently sum_y beta_y R^G_y = 0 and deg sum_y y beta_y R^G_y < M - s
+```
+- IDENTITY, PROVED
+- holds when: any field. Unifies O026 143 (unaligned sets) and 150 (aligned sets) in position space with no alignment hypothesis, every s; (II) is 'the agreeing codeword has degree < N - s'. Hand check at (n, N, M, s) = (8, 4, 2, 1). Hole-blind certificates (a carrier root inside T) are an open sub-case; they do not occur in rank one
+- regimes: G.smooth
+- verified: proofs on the page (Lane A round 1)
+- `2e1b9f55` notes/lanes/LANE_A_ALGEBRA.md
+- `2e1b9f55` notes/lanes/LANE_A_ALGEBRA.md
+
 ### `M.hole_norm_is_the_floor`
 
 ```
@@ -7459,6 +7781,17 @@ v(G''(zeta_{2n})) = min_{0 <= j < n} ( j + n * v_2(c_j^red) ),  c_j^red = sum_{r
 - `5ed46228` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `4bab4525` notes/PLACES_AND_TRANSFORMS_20261014.md
 - `b25c2253` notes/FOLD_CALCULUS_20261009.md
+
+### `M.hub_rigidity_from_e4`
+
+```
+pair-free 5-subsets F, F' of mu_{2n'} with e_4(F) = e_4(F') satisfy F = omega F' with omega = e_5(F)/e_5(F'): for unimodular sets e_4 = e_5 conj(e_1), so e_1(F) = omega e_1(F') is a vanishing sum of 10 roots of unity of 2-power order, which pairs antipodally; if also e_2(F) = e_2(F') != 0 (two hubs on one ideal pencil) then omega^2 = 1, F' = +-F, the same certificate classes: HUB MULTIPLICITY IS 1;  the quantity e_4(F) - e_4(F') has mass 10, so the statement transfers to F_r through the mass gate
+```
+- IDENTITY, PROVED
+- holds when: characteristic 0 and F_r (the second closed instance of (K)). Closes the two-hub question that A12.4(ii) and A13.4 had left open, so the hub mechanism's Theta(1) C_0 census stands at multiplicity one
+- regimes: G.smooth
+- verified: proof on the page
+- `4b9929ff` notes/lanes/LANE_A_ALGEBRA.md
 
 ### `M.hull_defect_strata`
 
@@ -7762,6 +8095,18 @@ lambda . sigma_3 = lambda . (y^{-2/3} *)   -- the Nakayama twist of the sampler 
 - verified: [T] at 5 conductors. An earlier y^2 guess is OWNED as its mod-8 truncation -- right to three digits and wrong beyond, which is why it survived the small conductors
 - `c426586` SAFETY.md
 
+### `M.jet_principle_and_frobenius_descent_of_silence`
+
+```
+N = p^a, G_m = Z/p^m, F_p[G_m] = F_p[lambda]/(lambda^{p^m}), lambda = 1 - x: for m <= a - 1, Phi_{p^a}(x) = p = 0 in F_p[G_m], so zeta -> x is a ring map Z[zeta_{p^a}] -> F_p[G_m] and  e_3(T) = 0 in Z[zeta]  =>  e_3(T mod p^m) = 0 in F_p[G_m] for every 1 <= m <= a - 1; for fold-injective T the shadow T mod p^{a-1} is a SET;  for p >= 5, 6 e_3 = Phi(f) := f^3 - 3 f sigma_2(f) + 2 sigma_3(f), f = e_1: silence is a property of f alone, and Phi commutes with Frobenius F(g) = g^p (p_{pk} = p_k^p), so a silent f has a silent fold;  if p | n the three terms have valuations 3v, 2v, v, so a silent multiset has n = 1 or 2 (mod p), and at n = 2 (mod p) the first three digits vanish identically (the odd-p analogue of the 2-adic mass law n = 2 mod 4)
+```
+- IDENTITY, PROVED
+- holds when: closed forms asserted at p = 5, 7, 11. At p = 3 Newton is silent (3 e_3 = 0) and multiplicity beyond mod 3 matters: e_3(multiset) = e_3(a mod 3) + sum_u floor(a_u/3) x^{3u} in F_3[G], the whole mechanism of the (3,3,4) survivors mod 9
+- regimes: G.smooth
+- verified: proofs on the page (harnesses o026bx, o026bz)
+- `863f83b7` notes/PRIZE_PROOF_O026_20260902.md
+- `790612e6` notes/PRIZE_PROOF_O026_20260902.md
+
 ### `M.johnson_nonvacuous`
 
 ```
@@ -7860,6 +8205,18 @@ the kernel classes are exactly  rho = 3*beta  mod 2^a  -- the ternary shadow of 
 - derivations: 1 path(s), **1 independent**
   - [M.psi_canonical] via C.coinvariants
 - `c426586` SAFETY.md
+
+### `M.key_equation_module_is_the_kernel_scroll`
+
+```
+syndromes are linear in the word, so the gap conditions of the key equation S_gamma Lambda_T = Omega mod z^N (deg Lambda_T = t, conditions in degrees [t, N), a' := N - t of them) are a pencil of Hankel matrices:  K_gamma := {Lambda : [z^j](S_gamma Lambda) = 0, t <= j < N} = ker(M_u + gamma M_w), and the union of P(K_gamma) is the kernel scroll of chain note T3(c) -- the Berlekamp-Massey solution module IS the scroll, with G3's Kronecker reading and G6's transversal flats as its rulings;  G2.2 gives, over every field, #{certificates of one gamma} <= binom(n - a', t - a'), with equality iff K_gamma is a coordinate flat H_{X_0}, iff the syndrome is a sum of a' geometric sequences (Vandermonde factorisation), iff f_gamma is within distance a' of the code -- a gamma counted at a far higher rung: per-parameter extremality and census extremality are different phenomena
+```
+- IDENTITY, PROVED
+- holds when: any field. The gap alone forces nothing on Lambda (S := Omega Lambda^{-1} mod z^N exists for every Lambda with Lambda(0) != 0, so the gap hypothesis is empty); what forces structure is gap PLUS splitness, which is what the flat census measures. Two-term lines escape (Loc) because their flat IS a coordinate flat: they are its equality case
+- regimes: G.smooth
+- verified: proofs on the page (Lane G round 9)
+- `02508f7c` notes/lanes/LANE_G_GEOMETRY.md
+- `02508f7c` notes/lanes/LANE_G_GEOMETRY.md
 
 ### `M.keystone_bound`
 
@@ -8296,6 +8653,19 @@ e_2(T_s) = (e_1(T_s)^2 - p_2)/2 with p_2 = sum_v x_v^2 a fold invariant, so S_2(
 - `b040e9ef` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `b040e9ef` notes/PLACES_AND_TRANSFORMS_20261014.md
 
+### `M.layer_weights_and_the_two_step_b_mechanisms`
+
+```
+at rung M_h + 1 (s = 1, carrier rooted in every clique), a certificate is a pair part of r - j antipodal pairs plus a pair-free twist of 2j points: census(P)/C_0 = sum_j w_j N_j(P), C_0 = binom(n', r), w_j = binom(n' - 2j, r - j)/binom(n', r) = (r)_j (n' - r)_j/(n')_{2j} ~ (rho sigma)^j (= 4^{-j} at rate 1/2, maximal there), N_0 = 1 for every line;  two mechanisms: the HUB pencil (K = q F[Y]_{<=r-2} an ideal, q = B_F, minimal hub 2 codim K + 1 = 5 points by a degree count) gives census (2h + 1) w_h + v_{h+1} ~ (2h + 3/2) 4^{-h} = Theta(1) C_0 (0.3485 at h = 2); the CONSTANT-TERM (pi-) pencil gives ~ n' rho^3 sigma^2/4 = Theta(n') C_0 (0.9527 at the prize); they cross at n'_x = 44.6 -- so O026's exhaustive checks at n' = 16, 32, 64 sit on the wrong side of the crossover, which is why 'five-set extremal' was carried to the prize;  exclusivity (any field): an ideal pencil with separable q (r >= 4) carries no functional of coefficient support <= 2, so the two mechanisms cannot share a pencil; on an ideal pencil the Theta(n'^2) linear-type fibre is structurally unavailable; direction lemma: all forced directions of one mechanism contain one common vector (g = B_F for a hub, g = Y + tau_S for the constant-term family)
+```
+- EQUATION, PROVED
+- holds when: weights and exclusivity any field; the hub criterion 'exists x with q | (A_c - x B_c)' proved conductor-free; only the ENUMERATION of polygon hubs is [T] at n' <= 32. Corrections owned: the chain's 2.62 C_1 for the five-set pencil was a unit conversion that never placed the hole's clique (1.348 / 1.643 / 2.740 C_1 by carrier); the pi-pencil, not the five-set pencil, is the known extremal line (about 1.95 C_0 = 3.97 C_1)
+- regimes: G.smooth
+- verified: proofs on the page (Lane A rounds 1-3)
+- `2e1b9f55` notes/lanes/LANE_A_ALGEBRA.md
+- `e1229a20` notes/lanes/LANE_A_ALGEBRA.md
+- `4d67c722` notes/lanes/LANE_A_ALGEBRA.md
+
 ### `M.leading_term_lemma`
 
 ```
@@ -8442,6 +8812,18 @@ chi_k = |1 - theta^k| = 2|sin(pi k / 2n)| for odd k mod 2n, indexed by classes k
 - `35ede86b` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `015e443b` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `ad9c0a44` notes/RADIX2_DFT_FRAMEWORK_20261009.md
+
+### `M.lemma_m_and_the_crossing_lemma`
+
+```
+Lemma M (A30.2, char 0, from Lemma U): for a signed polygon multiset f and M >= 2, |P_f(u_t)| = |P_f(u_0)| for all deep holes u_t of one fibre iff (i) f is mu_{M/2}-periodic and (ii) f-hat(k) = -zeta^{-kd} f-hat(-k) for k = M/2 mod M (the antipodally odd part of the folded f is symmetric in the diameter perpendicular to the one through +-u^{M/2});  consequences: transparent sets are classified; a certificate is determined modulo mu_{M/2}-periodic signed sets by its M ends values; E4 holds where the ends split;  crossing lemma (A35, any field): on a one-parameter torsion coset C = {(s_i lambda^{w_i})} inside the certificate variety X, not null, gamma(lambda) = -P(u_t)/L(u_t) is one rational function and div_lambda P_{s(lambda)}(u_t) - div_lambda L_{s(lambda)}(u_t) is independent of t: whenever a moving point crosses a deep hole, with frozen ends every deep hole of the fibre is crossed with the same multiplicity, and with Lemma M the moving set is mu_{M/2}-periodic -- a family of certificates that leaves the ends alone moves only periodic material
+```
+- IDENTITY, PROVED
+- holds when: Lemma M characteristic 0 (it rests on Lemma U, archimedean, false over every finite field); the crossing lemma any field. Not proved: the crossing lemma without frozen ends ((Toric-cross) [C]: every moving point but boundedly many is periodic)
+- regimes: G.smooth
+- verified: proofs on the page (Lane A rounds 5-6)
+- `cff6382e` notes/lanes/LANE_A_ALGEBRA.md
+- `cff6382e` notes/lanes/LANE_A_ALGEBRA.md
 
 ### `M.level128_prime_ideal_lambda1`
 
@@ -8758,6 +9140,19 @@ both odd-odd halves lifts of the same parity  =>  mass 2
 - regimes: G.smooth
 - verified: section 30, proved; harness o026z_lift_subcase.py
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.lifting_lemmas_semicontinuity_and_set_only_transfer`
+
+```
+for every certificate matrix R_T: 1 = rank_pi R_T <= rank_P R_T <= rank_0 R_T (semicontinuity: reduction only ADDS certificates);  (C3.2) transverse/proper configurations lift by Hensel and Serre's inequality -- |F|(a - 1) <= 2(N - 2) certificates in proper position, <= 127 at the prize; a non-liftable line lies on a vertical component of X_F;  (C3.3) constructions lift: layer 1 of an F_r comb line is never larger than in characteristic 0, along every lift;  (C3.4) a NON-ALIAS base or core over F_r (its identity holds in Z[zeta], not only mod P) is a characteristic-0 base or core, so every set-only characteristic-0 theorem transfers to it with no lift of the line;  (C3.5) independent non-alias bases lift together when sum(k_i - 1) <= 2(rho + 1);  (C3.6) for comb lines Bad = periodic u non-alias cores u alias cores, so (K) reduces to (NA) + (IB'')
+```
+- IDENTITY, PROVED
+- holds when: any split prime; what is NOT lifted: alias objects and the joint position of many certificates (excess intersections, where Hensel is silent). The scheme X_F depends on the family F alone, so (K) is attacker-free
+- regimes: G.smooth
+- verified: proofs on the page (Lane C rounds 1-3)
+- `2e1b9f55` notes/lanes/LANE_C_ARITHMETIC.md
+- `2e1b9f55` notes/lanes/LANE_C_ARITHMETIC.md
+- `e1229a20` notes/lanes/LANE_C_ARITHMETIC.md
 
 ### `M.line_laws`
 
@@ -9178,6 +9573,19 @@ query complexity  =  lambda / (-log(1 - delta^2))      (TensorSwitch)
 - verified: [L] read from the commitment-layer entry
 - `0f40e9f` refs/lit/README.md
 
+### `M.loc_inverse_flat_census_first_cases`
+
+```
+(Loc) [C]: a flat of codimension c in F[Y]_{<=m} holding more than (1 - delta) binom(nu - c, m - c) split locators is H_{Y_0} up to a bounded correction -- the inverse theorem for the flat census, the same statement as (MC-sharp) and the stability of G2.1;  c = 1 [P]: with the derived functional phi^{(y)}(G) := phi((Y - y)G) and m Z(phi) = sum_y Z(phi^{(y)}), a functional proportional to no evaluation has Z(phi) <= (1 - (nu - m)/(m(nu - 1))) binom(nu - 1, m - 1), so above that it IS an evaluation, exactly; iterated: Z > (1 - delta) binom forces phi Omega-apolar (Prony/Hankel) of rank r <~ delta m(nu - 1)/(nu - m);  general invariant eps(Sigma) := #{y : ev_y in Sigma^perp} <= c with equality iff Sigma = H_{Y_0}, so (Loc) reads 'Z near-maximal => eps >= c - O(1)';  test families far below the threshold: half-coset/twist flats by a factor <= (2/3)^{m-j}; moment flats (first c coefficients prescribed: Halasz with w = c, tilted decoupling to constant weight) Z = O(binom(nu, m)/nu^{c-1}), a factor ~ (nu/2)^{c-1} below
+```
+- INEQUALITY, PROVED
+- holds when: any field for c = 1 and the half-cosets; the moment-flat bound over F_p from the Lean-checked Halasz input (notes/halasz_w2_proof.md). The proved c = 1 window is narrow (delta_0 ~ 2/nu); the sharp form (Loc-1 sharp) Z(phi) <= binom(nu-2, m-2) + E needs the d-point Littlewood-Offord bound of O026 169 -- the single bottleneck of (Loc), (MC-sharp) and (Deconv'). Correctly posed, (Loc) is a dichotomy: every condition is linear in the subset-products prod_{y in I}(u - y), a multiplicative walk whose only degeneracy is a node on the polygon (the coordinate flat); non-degenerate walks are a factor of the group size below. d (points per functional) and c (number of conditions) are the two axes; Halasz runs along c at d = 1, O026 169 along d at c = 1
+- regimes: G.smooth
+- verified: proofs on the page (Lane G rounds 9-11)
+- `02508f7c` notes/lanes/LANE_G_GEOMETRY.md
+- `02508f7c` notes/lanes/LANE_G_GEOMETRY.md
+- `02508f7c` notes/lanes/LANE_G_GEOMETRY.md
+
 ### `M.localization_theorem`
 
 ```
@@ -9590,6 +9998,18 @@ u(1 + u^2 + e_2 U + e_2 C) + gamma * e_2 U + e_3(C) = 0
   - [M.ruler_identity] via C.pair_free
 - `c426586` SAFETY.md
 
+### `M.matching_lemma_for_vanishing_sums`
+
+```
+(Match): finitely many points of mu_n (n = 2^m) with exponent vectors A_k (entries bounded by D) and signs eps_k: sum_{k <= K} eps_k zeta^{<A_k, b>} = 0 iff there is a fixed-point-free involution pi of the K monomials with <A_k - A_{pi(k)}, b> = (n/2) [eps_k = eps_{pi(k)}] mod n for every k;  the solution set is a union of at most (K - 1)!! cosets of ker_{Z/n} L_pi (L_pi the integer matrix of rows A_k - A_{pi(k)}, ||L_pi|| <= 2D);  m-free stabilisation: |ker L_pi| = n^{N - rho_pi} prod gcd(n, d_i) and by Hadamard sum log2 d_i <= rho_pi log2(2D sqrt(rho_pi)), so above m_0 = rho log2(2D sqrt rho) the whole solution structure is independent of m; dichotomy rho_pi >= N => sporadic, at most (2D sqrt N)^N solutions
+```
+- IDENTITY, PROVED
+- holds when: characteristic 0 (the {zeta^a}_{a < n/2} are a Z-basis of Z[zeta]; Lam-Leung at p = 2). One lemma behind four statements: (Inv), the two-hub question, hub multiplicity and (Rank_2-flat) at M = 4, each reduced to a finite, conductor-free matching in Z/n. Over F_r with n | r - 1 the relation module is everything (cosets are singletons): no analogue at the prize
+- regimes: G.smooth
+- verified: proof on the page (Lane A round 4)
+- `4d67c722` notes/lanes/LANE_A_ALGEBRA.md
+- `1d8c3b7f` notes/lanes/LANE_A_ALGEBRA.md
+
 ### `M.max_class_law`
 
 ```
@@ -9857,6 +10277,18 @@ L_cert(p) = largest 2-power rank with p^{2/L} > L:  8 (BabyBear, KoalaBear), 16 
 - regimes: G.smooth
 - verified: retraction on the page (ratio note 8); the Jensen remark of the same section survives in fold-clock 58.5
 - `285748c4` notes/RATIO_FUNCTION_20261018.md
+
+### `M.minor_ideal_of_a_set_and_its_three_symmetries`
+
+```
+for a hole-completed set S on a chain line (x, j) and rung a <= M, m_S in O_0^{a x 2} has rows (R_q, L_q) (R_q = sum_i x^i P_{q+Mi}, L_q = P_q + zeta^j P_{q+Mm'}, P_k the locator coefficients) and I_S is the ideal of its 2 x 2 minors; for rho : O_0 -> F, S is a certificate with parameter gamma iff rho(I_S) = 0 and rho(L) != 0 (gamma = -rho(R_q)/rho(L_q)); at P: structural iff I_S = 0, accident iff 0 != I_S in P;  symmetries: deck <any> I_{omega S} = I_S (omega in mu_M); Galois <0> sigma_k I_S(x, j) = I_{S^k}(x^k, kj); mirror <0> conj(I_S) = I_S (rung <= M);  at a split prime rho_P o sigma_k = rho_{sigma_k^-1 P}, so every accident has I_S in P n conj(P), q^2 | N(alpha) and floor mu(alpha) >= q^{8/n} (the square of q^{4/n}; toy (32, 1179649): 5.74 -> 32.96, smallest accident mass 132 [T]);  the barrier as a theorem: a statement about chain-line certificates proved from the field axioms and zeta^{n/2} = -1 holds in every field containing mu_n, and E4 fails in F_97, so E4 has no such proof; the separating datum is ONE ideal N := prod_{S in NP} I_S != 0 (NP = sets with no periodic part): P not dividing N => E4 over O_0/P; (O3) on chain lines is 'P does not divide N' or its counted weakening
+```
+- IDENTITY, PROVED
+- holds when: deck any field; Galois and mirror characteristic 0 (mirror given image note 84.2, read not re-derived; above rung M not checked). The bad primes of E4 are finitely many (q <= max mu(alpha_S)^{n/4}), a bound far above any prime of interest
+- regimes: G.smooth
+- verified: proofs on the page (Lane C round 5)
+- `cff6382e` notes/lanes/LANE_C_ARITHMETIC.md
+- `cff6382e` notes/lanes/LANE_C_ARITHMETIC.md
 
 ### `M.minor_is_a_polynomial_in_four_power_sums`
 
@@ -10164,6 +10596,18 @@ a in T movable <=> e_{j-1}(T \ a) = 0
 - verified: verified at n = 16
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.multi_form_census_and_transverse_twist_flats`
+
+```
+multi-form census: a cone Z in K = F[Y]_{<=m} cut by forms of degree <= D with sigma^{-1}(Z) of codimension >= c in A^m (sigma: labels -> split locator, multi-affine) holds at most (Dm)^c nu^{m-c}/m! = (Dm/nu)^c E(m, nu) binom(nu, m) split locators, E(m, nu) = prod_{i<m}(1 - i/nu)^{-1} <= exp(m^2/(2(nu - m))) (Bezout plus Schwartz-Zippel for varieties): exact for small subsets (the twisted layer), VACUOUS for m ~ nu/2 (the clique layer, so it does not sharpen G3/G4);  per direction, entropy-free: forced twists with plane Pi number <= binom(n_2 - c_Pi, 2j - c_Pi), and e_2 >= 4 forces c_Pi >= 1;  twist flats are pairwise transverse: for distinct pair-free twists of one size, Lambda_c n Lambda_{c'} = 0 (and a twist flat meets the pure-clique flat only in 0), so no two forced twists share a certificate -- the G5-gluing route for twists is dead;  at e_2 = 2 there is exactly one direction and it exists only if the line is globally rank one at period M/2;  a coarse comb line has e_2 <= 4, with e_2 = 2 exactly when its carrier lies in one half-window (otherwise it wraps)
+```
+- INEQUALITY, PROVED
+- holds when: any field; parametric. Bezout/Schwartz-Zippel was not found elsewhere in the corpus (swept). Open (MC-sharp): the multi-form census without E(m, nu), proved at c = 1 (G2.1) and D = 1 (G2.2) -- the only thing that would sharpen G3/G4. Constants ledger: (6j)^{2j}/(2j)! at full codimension is polygon-independent but conditional on the expected codimension
+- regimes: G.smooth
+- verified: proofs on the page (Lane G round 3)
+- `8833598a` notes/lanes/LANE_G_GEOMETRY.md
+- `4d67c722` notes/lanes/LANE_G_GEOMETRY.md
+
 ### `M.multi_pair_newborn_gap`
 
 ```
@@ -10377,6 +10821,17 @@ R/2 = F_2[t]/(t^h) as a RING:  a node is h bits per layer, the merge is a carry-
 - verified: Proved from R/2 = F_2[t]/(t^h) as a ring; N7 verifies all three assertions (h bits, carry-free convolution, lowest set bit) on the balanced tree, 264 cells. Harness experiments/ns1003dn_node.py, banked in the same commit.
 - `1e3a8270` THE_OCTAVE_CHAIN.md
 
+### `M.non_clique_is_an_octave_condition`
+
+```
+with the octave fold T_{s+1} := {x^2 : x, -x in T_s}: T contains a full mu_{2^s}-coset iff T_s is nonempty, so at rung M + 1 (M = 2^m) T is non-clique iff T_m is empty iff the octave profile vanishes from level m on;  free recursion F_m(x; n) = (1 + 2x)^{n/2} F_{m-1}(x^2/(1 + 2x); n/2) = prod_{s<m}(1 + 2 x_s)^{n/2^{s+1}}, x_{s+1} = x_s^2/(1 + 2 x_s) -- the octave map on the describing variable;  on a mirror-family certificate T = pi^{-1}(T_2) \ {x_0}: T non-clique iff T_2 is pair-free, so layer one is the maximally CLIQUE stratum; non-clique census N(n') = 2^{m'} binom(h, m') = n' 2^{n'/2 - 2} at rate 1/2, with N(n') = 16 N(n'/2)^2/n' (it squares each octave from a base 2^{-h} lower): at n' = 128, N = 2^69, 14 N = 2^72.81 against B = 2^126.86 and C_1 = 2^123.13
+```
+- EQUATION, PROVED
+- holds when: any field for the octave condition and the recursion; exhaustive checks at n = 4, 8, 16 (harness experiments/o026df_nonclique_octaves.py). Verdict: every certificate on a clique pencil contains a full coset, so the side T3(e) bounds (non-clique directrix lines) carries 2^{-73.9} of the mirror family's mass, and the scroll reduction #Bad <= 14 #(non-clique lines) + #(clique parameters) cannot reach the mirror twists; the live quantity is the number of split members on CLIQUE pencils. Corroboration: at n' = 256 the non-clique side alone breaks rung 4096, already banked false through the two-term lines
+- regimes: G.smooth
+- verified: proofs on the page; exhaustive at n <= 16 (o026df)
+- `c5597412` notes/lanes/LANE_G_GEOMETRY.md
+
 ### `M.non_periodic_certificates_are_one_mirror_identity`
 
 ```
@@ -10427,6 +10882,18 @@ e(x) e(-x) = P(x^2)
 - derivations: 1 path(s), **1 independent**
   - [M.peeling] via C.peeling,C.pair_free
 - `09185e28` notes/PRIZE_PROOF_ROUND402_20260820.md
+
+### `M.null_clique_unions_and_the_monodromy`
+
+```
+null clique unions (G7): if V_I in K_0 (both words codewords p_u, p_w on pi^{-1}(J')), then pi^{-1}(J') u {x} is a non-correlated agreement set for every x with ((u - p_u)(x), (w - p_w)(x)) != (0,0), giving gamma(x) = -(u - p_u)(x)/(w - p_w)(x) bad at rung M + 1: the index-0 block is NOT discardable once there is a hole; per null J' at most n - N - M parameters, number of null J' <= binom(n'-e, m-e); structured null families give at most M |Y_0| parameters;  monodromy (G8): along the n'-gon the evaluation frame has holonomy D(omega), omega a generator of mu_M, whose eigen-lines (the modes) multiply by e_k e_l = Y^{floor((k+l)/M)} e_{k+l mod M}: the monodromy of the fold is the CARRY COCYCLE of 0 -> Z -> Z -> Z/M -> 0; carrier x envelope is a carry-free diagonal gauge; the hole structure reduces the gauge group GL_M to F^x D(mu_M), exactly the holonomy group;  a setwise mu_M-invariant line is a comb line with monomial carrier, or its whole clique layer is null
+```
+- IDENTITY, PROVED
+- holds when: any field (setwise invariance: odd or zero characteristic). Precision on chain note T3(c): its 'the index-0 block is discarded' is right at rung M and needs the null-plus-hole certificates at M + 1. (D') on the bundle [C]: for every line and rung M + s, all but E_{D'} clique-form parameters come from a label set Y_0 and a constant c with Im P(gamma)|_{H_{Y_0}} = <c> for every gamma -- proved above 1.512 C_1 (G3), 0.740 C_1 at a hole (G4), and for two rich holes (G5)
+- regimes: G.smooth
+- verified: proofs on the page
+- `2e1b9f55` notes/lanes/LANE_G_GEOMETRY.md
+- `2e1b9f55` notes/lanes/LANE_G_GEOMETRY.md
 
 ### `M.octagon_dictionary_for_the_stars`
 
@@ -11083,6 +11550,18 @@ d* <= 5 on every padding,  with the rule d* = 0/3/5 (4 for mono-parity Bbar) fro
   - [M.halves_classification] via C.coinvariants
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.pade_uniqueness_and_the_fibre_theorem`
+
+```
+(Pade uniqueness) <any>: if S Lambda_i = Omega_i mod z^N (i = 1,2) with deg Lambda_i + deg Omega_i < N then Lambda_1 Omega_2 = Lambda_2 Omega_1 (the difference is 0 mod z^N and of degree < N) -- the core/padding dichotomy, no field;  the gap conditions of deconvolution carry NO mass (line-chosen coefficients have no height), so the arithmetic half of deconvolution mod r is empty and only the degree half survives;  (Fib) <any>: fix S; if T in mu_n satisfies S Lambda_T = Omega mod z^N, deg Omega < t, and the parts T n C_y are p full polygon fibres of one rational function psi of degree m = M/k, each inside a fibre of X^M, and p >= 2k, then T is a union of p cosets of mu_{M/k};  proof = R^rel iterated on the quotient; the gap is INERT ([X] on the 'deconvolution theorem' framing); O026 138(c) is the EQUALITY case at k = 2 (half-coset unions), so fibres buy mu_{M/k}-periodicity, weaker than the ruler's mu_{M/2^{floor log2 a}} whenever k > 2^{floor log2 a};  NS1002 27's fold descent is a field-free machine with a <0> base (O026 99); the gate replaces the base wherever (n/2^{j+1}) log2(|S|/2^j) < 2 log2 q
+```
+- IDENTITY, PROVED
+- holds when: any field containing mu_n (char != 2) for Pade, (Fib) and the descent machine; the gate substitute needs a split prime and the stated inequality
+- regimes: G.smooth
+- verified: proofs on the page
+- `5375f68a` notes/lanes/LANE_C_ARITHMETIC.md
+- `02508f7c` notes/lanes/LANE_C_ARITHMETIC.md
+
 ### `M.pair_equations`
 
 ```
@@ -11313,6 +11792,18 @@ the engine at Z   <=>   there exists mu* in ker Psi^T with R^T mu* = all-ones  m
 - derivations: 1 path(s), **1 independent**
   - [M.carry_law_opened] via C.carry_law → [M.engine_lemma] via C.representer_transport
 - `c426586` SAFETY.md
+
+### `M.parity_sieve_and_the_geometric_kit`
+
+```
+every pair equation (E_j), (O_j): sum_r y^{shift(r)} e_r(A) e_{j-r}(B) = 0 is a vanishing sum of K = sum_r C(p_1, r) C(p_2, j - r) roots of unity of 2-power order with coefficients +1, so its exponents pair antipodally and, for h >= 4, (a) K is even, (b) the exponent total sum_r [shift(r) C(p_1,r) C(p_2,j-r) + C(p_1-1,r-1) C(p_2,j-r) sum A + C(p_1,r) C(p_2-1,j-r-1) sum B] is even -- conditions on the split (p_1, p_2) and the parities of sum A, sum B only, uniform in rung and conductor;  rung 3 kit: energy (n <= 12), Kummer (n != 3 mod 4), the sieve (kills every (3, m)), unit vectors (kills (4,4), (4,5), (4,8)), the symmetric hexagon (4,6), Pell (5,5): exactly one split survives, (6,6), killed by the 2-adic mass law -- the only non-geometric input of the 2-power proof
+```
+- EQUATION, PROVED
+- holds when: term-count and exponent-total formulas asserted against enumeration at rungs 3 and 4; (3, m) killed for m = 3 .. 39. At rung 4 the sieve leaves 233 splits below the crude mass bound 57: a first uniform constraint above rung 3, not a closure
+- regimes: G.smooth
+- verified: proofs on the page (harnesses o026cd, o026ce)
+- `b7b2acf2` notes/PRIZE_PROOF_O026_20260902.md
+- `9be3ec0b` notes/PRIZE_PROOF_O026_20260902.md
 
 ### `M.parseval_bound`
 
@@ -11928,6 +12419,28 @@ the two-rung survivors at v = 8 are exactly the Frobenius-lifted R; primitive R 
   - [M.chebyshev_failure] via C.chebyshev_failure → [M.rung_law_linear] via C.frobenius
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.principality_near_the_gate`
+
+```
+the smallest odd ideal norm > 1 of O_7 and O_8 is 257 (an odd p < 257 has residue degree f >= 2 and 3, 5, 7, 11, 13 have order >= 16 mod 2^v, so p^f >= 3^16);  hence if alpha in P_v - 0 has mu(alpha)^{h_v/2} < 257 r then N(alpha) = +-2^i r and (alpha) = pi^i P_v: P_v is principal;  thresholds mu < 297.0 on the 128-gon, mu < 17.2 on the 256-gon;  so if P_7 is not principal every non-zero vector of P_7 has mass >= 297 > 256 (the corner of note 188.4 is empty and e_1 is injective mod r on the trit vectors of the 128-gon); if P_8 is not principal the 256-gon gate rises from 16 to 18
+```
+- INEQUALITY, PROVED
+- holds when: conditional on non-principality, which is a class-group computation not run (h^-(Q(zeta_128)) = 359057 quoted from memory); the gain on the 256-gon is marginal
+- regimes: G.smooth
+- verified: proof on the page (C1.4)
+- `2e1b9f55` notes/lanes/LANE_C_ARITHMETIC.md
+
+### `M.prize_prime_two_adicity_and_the_gate_table`
+
+```
+r = x^4 - x^2 + 1 (x = -0xd201000000010000 = -2^16 x_0, x_0 odd), so r - 1 = x^2 (x-1)(x+1) and v_2(r - 1) = 32 exactly; log2 r = 254.857;  r splits completely in every K_v = Q(zeta_{2^v}), v <= 32 (e = f = 1, D(P) = 1, completion Z_r, zeta -> Teichmuller lift of g): Q_r is a characteristic-0 field containing the polygon;  gate: on O_v = Z[zeta_{2^v}] (degree h_v = 2^{v-1}, mass mu(alpha) = ||c||_2^2 in the power basis) sum_sigma |sigma alpha|^2 = h_v mu(alpha) exactly, so |N(alpha)| <= mu^{h_v/2} and 0 != alpha in P_v forces mu(alpha) >= G_v := r^{2/h_v}: G_7 = 249.74, G_8 = 15.80, G_9 = 3.975, G_10 = 1.994, G_20 = 1.0007 (least integer masses 250, 16, 4, 2, 2);  multi-prime gate: alpha != 0 in the intersection of |J| conjugate primes has mu(alpha) >= r^{2|J|/h_v} (the floor 'about 16 at every level' of O026 125(d))
+```
+- INEQUALITY, PROVED
+- holds when: the prize prime r (BLS12-381 scalar field) for the numbers; the gate holds for every split prime q with r replaced by q. Above the base level the BCH bound (weight >= |J| + 1) is the stronger one
+- regimes: G.smooth
+- verified: hand arithmetic on the page (Lane C round 1)
+- `2e1b9f55` notes/lanes/LANE_C_ARITHMETIC.md
+
 ### `M.product_difference_telescope`
 
 ```
@@ -12081,6 +12594,18 @@ hole-completed structured line: rows Theta_gamma(z^k P_S) are the functional of 
 - `934623fe` notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md
 - `61373eef` notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md
 
+### `M.punctured_window_lemma`
+
+```
+for distinct x_1 .. x_w in mu_{2^infinity}, w < M = 2^j, and 0 <= i_0 <= M - 1: if sum_l g_l x_l^i = 0 for every i in [0, M-1] \ {i_0}, then g = 0 (characteristic 0); over an arbitrary field only w >= max(M - i_0, i_0 + 1) follows (two BCH runs);  proof: a nonzero g means delta = M - w consecutive vanishing records of a w-set, and by Lucas (e_q(W) = binom(M - delta, q) mod pi, odd iff bits(q) n bits(delta - 1) = empty) every delta consecutive integers contain a q with e_q(W) a pi-adic unit -- a run of vanishing records of an (M - delta)-set has length <= delta - 1 (M4 of the chain at scale M);  consequence: for carrier c = V_Z X^{e_0} the spread inequality holds on T u Z in characteristic 0; over F_r only (k - 1/2)M - 1
+```
+- INEQUALITY, PROVED
+- holds when: characteristic 0 for the full lemma; any field for the weak form. [X] correction to orthocentre 205.3: its 'it holds over F_r' is proved only for e_0 in {0, M-1}; for the other residues it is characteristic 0. Open: non-monomial reduced carriers in characteristic 0
+- regimes: G.smooth
+- verified: proof on the page
+- `2e1b9f55` notes/lanes/LANE_A_ALGEBRA.md
+- `2e1b9f55` notes/lanes/LANE_A_ALGEBRA.md
+
 ### `M.pure_fibre_dichotomy`
 
 ```
@@ -12179,6 +12704,19 @@ a 60-set S not pierced at layer 1: the pencil-induced quadratic q_S has roots {u
 - regimes: G.prize_deployed
 - verified: harness experiments/o026ud_finite_checks_at_r.py (~2 min; mu_64 histograms identical at r and a 61-bit prime) and scratch iota.c
 - `c1286262` notes/PEEL_TO_PENCIL_FREE_20261018.md
+
+### `M.quantitative_rank_one_lemma`
+
+```
+G3: for any line (u, w), if more than binom(n', m) - binom(n' - 2, m) m-subsets I have U^ V_I || W^ V_I (1.512 C_1 at the prize, of a possible 2.032 C_1), then either U^ = mu W^ or W^ = 0 (at most one bad gamma in this layer), or U^ = c (x) lambda_1, W^ = c (x) lambda_2: modulo one codeword each, u = c(X) U(X^M), w = c(X) W(X^M), deg c < M (carrier x envelope);  Kronecker reading: with column indices eps_i of P on K/K_0, the scroll S = union_gamma P ker P(gamma) is a cone over a rational normal scroll, codim(S in P K_gen) = sum eps_i - 1: linear iff P is rank one on K_gen, a hypersurface iff (eps) = (2) (cone over a conic) or (1,1) (a rank-4 Segre quadric);  G4 (at a hole x_0 over y_0): more than binom(n'-1, k'+1) - binom(n'-3, k'-1) = (1 - (k'+1)k'/((n'-1)(n'-2))) C_1 (0.740 C_1) parameters through certificates pi^{-1}(J') u {x_0}, J' not containing y_0, force c with c(x_0) = 0 and u = c U(X^M), w = c W(X^M) off C_{y_0} \ x_0, u(x_0) = w(x_0) = 0;  G5: two rich holes in distinct cliques force the carrier globally
+```
+- EQUATION, PROVED
+- holds when: any field (F_r included). Proof: the 2x2 minors of [U^V | W^V] are quadrics on K vanishing on the certificates, so by G2.1 they vanish identically; then O026 124(a). The junk example fixes G4's statement: change both words arbitrarily on C_{y_0} \ x_0 and all C_1 certificates survive while P is rank one only on H_{y_0} -- rank one can be forced only on the span of the certificate locators. Not reached: lines all of whose holes are poor (<= 0.740 C_1) with total <= 1.512 C_1
+- regimes: G.smooth
+- verified: proofs on the page; toy (16,8,2): 11 of 21
+- `2e1b9f55` notes/lanes/LANE_G_GEOMETRY.md
+- `2e1b9f55` notes/lanes/LANE_G_GEOMETRY.md
+- `2e1b9f55` notes/lanes/LANE_G_GEOMETRY.md
 
 ### `M.quarter_fold`
 
@@ -12308,6 +12846,18 @@ for every wall pair, every section, every conductor and every INTERIOR Toeplitz 
 - regimes: G.smooth
 - verified: Proved by Lucas in three lines; verified on 9900 interior windows at h = 8, 16, 32 with q at most 6, every wall, sampled sections. Harness experiments/ns1003cp_assignment.py, banked in the same commit. This makes section 29(e)'s "the mod-2 shadow is strictly weaker than the truth" exact and quantitative: the shadow carries two bits and no more.
 - `b3855b8a` THE_OCTAVE_CHAIN.md
+
+### `M.rank_core_over_f_r_factorises_and_the_mass_gate`
+
+```
+reduction is a bijection mu_n(Z[zeta]) -> mu_n(F_r) (smoothness), so with an ALIAS core = a core over F_r whose identity holds mod P but not in Z[zeta]: (Rank-core)_r <=> (Rank-core)_0 restricted to the stratum AND no alias cores there; strictly stronger than (Rank-core)_0|stratum and strictly weaker than (K);  the mass gate: an alias needs alpha != 0 in P with |N(alpha)| <= mu^{phi(h)/2} (mu the coefficient mass at conductor h), so there are no aliases if mu < mu*(h) := r^{2/phi(h)}: mu* = 2^{31.9} at h = 64, 249.3 at h = 128, 15.80 at h = 256 = 2n', about 1.0007 at h = n = 2^20 (nothing transfers at the bottom of the tower)
+```
+- INEQUALITY, PROVED
+- holds when: any field for the factorisation; [X] the first (norm) gate of A17.3, K < r^{1/phi(h)}, was a square too weak and is replaced by the mass gate. Two closed instances of (K) via the gate: the hub rigidity of A19 and (Inv) over F_r (Lane G G22)
+- regimes: G.smooth
+- verified: proofs on the page
+- `1d8c3b7f` notes/lanes/LANE_A_ALGEBRA.md
+- `936b62cd` notes/lanes/LANE_A_ALGEBRA.md
 
 ### `M.rank_one_forces_carrier_times_envelope`
 
@@ -12468,6 +13018,18 @@ e_j(T) = beta + zeta.alpha,  v(e_j(T)) = 2 v_h(beta);  on the tower v_h(beta) = 
 - regimes: G.smooth
 - verified: experiments/ns1003fv_derivation.py (PASS V9, part of V1-V10, 150 s, stdlib, exact integer arithmetic): v(T) = 2 min(v_h alpha, v_h beta) at every conductor tested; v_h(alpha) = 15h/8 - 5 exact at h = 64, 128, 256, 512, 1024; v_h(beta) = 13h/8 - 6 exact at h = 256, 512, 1024; beta binding at all five.
 - `f7308741` notes/DERIVING_THE_TOWER_LAW_20260918.md
+
+### `M.record_ratio_is_a_moebius_involution_and_incidences_are_lines`
+
+```
+record point alpha(S'') = (a_0 : a_1 : a_2), a_i = phi(Y^i W~_{S''}): the record ratio M_{S''}(x) = (a_2 - x a_1)/(a_1 - x a_0) has matrix [[-a_1, a_2], [-a_0, a_1]] of TRACE ZERO -- always a Moebius involution, and the involutions are exactly the P^2 of record points; an involution is fixed by two incidences, so a third is one condition;  each incidence M(x) = y is the LINE x y a_0 - (x + y) a_1 + a_2 = 0 of the record plane, so the three-incidence loci are the >= 3-fold points of an arrangement of <= 2n'^2 lines: O(n'^4), not 8n'^6; dually, a pencil of binary quadratics with three members split between Omega and Omega_2, i.e. secant lines of the Veronese conic -- the census picture at m = 2, and R^rel at degree two;  concurrency of three incidences is a determinant = a twelve-term signed sum of 2-power roots of unity, which over Q must cancel in antipodal pairs: a finite matching problem; the conductor is n_2 = 2n' (x a label, y a twist point), and the sum splits by sheet parity into 6+6, 8+4 or 12+0 (the last one level down, where the floor is squared), so the mass to gate is <= 8, not 12
+```
+- IDENTITY, PROVED
+- holds when: any field for the involution and the arrangement; the antipodal pairing over Q. (Inv) 'only dihedral triples up to O(1)' was conjectured here and RETRACTED in G27: over Q the classification is Theorem O (centre, parallel, altitudes, mirror) with Theta(n'^3) non-dihedral loci; what is true is multiplicity <= 3 (Inv'), so R_2 <= 10 nu^2 off (E1). (C-res) answered in G22: same-sign multiplicity is capped at 3, so mass <= 20, and every merge pattern clears the gate -- (Inv) holds over F_r
+- regimes: G.smooth
+- verified: proofs on the page (Lane G rounds 4-5); retraction in G27
+- `4d67c722` notes/lanes/LANE_G_GEOMETRY.md
+- `49af28c7` notes/lanes/LANE_G_GEOMETRY.md
 
 ### `M.record_tangent_is_an_einstein_sum`
 
@@ -13593,6 +14155,29 @@ E_s[ prod_{i=1}^{k} Lambda^rev_{E_s}(X_i) ] = prod_{y in Y} (1/2)[ prod_i (1 + a
 - `6caf3659` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `6caf3659` notes/PLACES_AND_TRANSFORMS_20261014.md
 
+### `M.sheet_exchange_base_case_and_fibre_coincidences`
+
+```
+induct on d := deg g_+ = |E_+| - M (minority sheet);  fibre coincidences are forced <any>: a_- >= M + 1 points in the n'/2 fibres of the odd sheet put ceil(2(M+1)/n') in one fibre when M >= n'/2 (prize: >= 129 in one fibre); on fibre-mates the word has one value, so at d = 0 V_{E+}(s) = V_{E+}(s'): two equal chord products from two points of one fibre to one set of M points -- the hypothesis of Lemma U obtained from the certificate alone;  base case: (a) <any> if A_- contains a whole fibre then E_+ is a fibre and c in F[z^M]; (b) <0> given Lemma U, if s, s' = eta s in A_- then 1_{E+} - 1_{E+*} is invariant under rotation by eta (E_+* the reflection in the bisector of s, s');  on this route the barrier sits in ONE named lemma (Lemma U mod P: a multiplicative chord relation that is not a multiset equality), and good reduction at the base case is a short-vector statement in the chord relation lattice at length 2M (instead of 82 for (star'));  for d >= 1, d + 2 mates give a vanishing sum of d + 2 chord products
+```
+- IDENTITY, PROVED
+- holds when: the pigeonhole needs M >= n'/2 (true at the prize and at (32,4), (64,8); false for n' > 2M, where (64,4) is the first test); NOT proved: that several reflections force E_+ = -E_+, and the induction step
+- regimes: G.smooth
+- verified: proofs on the page (C36.1-36.2)
+- `91475d19` notes/lanes/LANE_C_ARITHMETIC.md
+
+### `M.sheet_form_of_the_word_and_the_three_term_identity`
+
+```
+r_gamma(z) = z^N R_gamma(z^M) and c_R := R_gamma(z^M) is a codeword: r_gamma = +c_R on the even sheet mu_N and -c_R on the odd sheet;  for any close codeword c - c_R = V_{A+} g_+, c + c_R = V_{A-} g_-, deg g_+- <= |E_+-| - M, so |E_+-| >= M for every close codeword other than +-c_R and V_{A-} g_- - V_{A+} g_+ = 2 R_gamma(z^M) (a three-term identity between split factors of z^N + 1 and z^N - 1);  SHEET EXCHANGE: g_+(s) = V_{E+}(s) R_gamma(s^M) for every s in A_-, a_- >= |E_+| + 1;  with denominators Pi_- - Pi_+ = 2 gamma zeta^j z^M (z^M - w*), Pi_+-(u_t) = -(1 -+ iota)x at the deep holes, so V_{A+-}G_+- is constant on the deep-hole fibre;  the zeros of the word on each sheet are paired by the inversion w -> -chi x zeta^{-j}/w (a_chi b_chi a root of unity);  sheet sums D_k, E_k over the minority sheet: the certificate is (1 + iota) E_k = gamma (zeta^j D_k - D_{k-1}), gamma(B) = (1 + iota)E_0/(zeta^j D_0 - D_{-1}); the accident ideal of a base is generated by the 2 x 2 determinants of sheet sums (in F_h on twist-stable lines); a certificate is binomial when the minority part is one point, and the number of terms is the size of the minority sheet;  given (Core_2): no close codeword has agreement exactly N + 1
+```
+- IDENTITY, PROVED
+- holds when: any field (char not 2); the sheet sums do not reach the floor: a term is a quotient of chord products, not a root of unity
+- regimes: G.smooth
+- verified: proofs on the page (C35.1-35.4), checked by hand on the base case
+- `91475d19` notes/lanes/LANE_C_ARITHMETIC.md
+- `91475d19` notes/lanes/LANE_C_ARITHMETIC.md
+
 ### `M.shell_is_ramification_depth`
 
 ```
@@ -13663,6 +14248,17 @@ shift-window interpolation certifies an agreement set E at rung a only if |E_sho
 - verified: harness experiments/o026tq_kummer_shift_dichotomy.py (~3 s; arc formula against direct window counts, an n = 64, k = 16, s = 3 interpolation check)
 - `7b0dfdd3` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `054ff23e` notes/RADIX2_DFT_FRAMEWORK_20261009.md
+
+### `M.short_and_long_vanishing_sums_over_f_r`
+
+```
+a certificate condition (phi_u + gamma phi_w)(X^j V_T) = 0 of a general F_r-line is an F_r-linear form with coefficients of no size -- not a vanishing sum; vanishing sums appear only for lines with coefficients in {0, +-1} mu_n (two-term lines, T2b, Theorem A, O026 139) or after eliminating the line, as minors;  SHORT (gated, M-free): folded first records e_1(Y), Y in mu_128 (mass <= 64), their differences except the corner; on the 256-gon any sum of <= 15 points with multiplicity; minors within the Hadamard gate |N(D)| <= (prod mu_i)^{h_v/2};  LONG: every e_j, j >= 2, of more than a handful of points (e_2 of 6 points, 15 terms, is the last short one), every unfolded record, every rank condition on R_T, every (IB'') determinant (row mass >= 36, |N(D)| ~ 2^1400);  O026 139 over F_r for twists |c| <= 4: (A') e_1(c) + e_1(c') = 0 holds in Z[zeta_256] (mu <= 4|c| - 2 < 15.80), (B) holds for |c| <= 7, so layers |c| = 2, 4 of the class-0 two-term line add nothing over F_r
+```
+- IDENTITY, PROVED
+- holds when: the gates of C1; it does not touch census-bearing pencils, whose conditions are not termwise. (K-a) needs a third filter beyond exact vanishing and the norm (the 2^32-adicity, r = Phi_12(x), relative norms and principality were looked at and found empty)
+- regimes: G.smooth
+- verified: classification and proof on the page
+- `2e1b9f55` notes/lanes/LANE_C_ARITHMETIC.md
 
 ### `M.sigma_n_plus_1_is_diagonal`
 
@@ -13744,6 +14340,18 @@ lambda(s) = (y_1 - s)/(y_2 - s), s in mu_128: a random point has R_2, R_3, R_4 a
 - verified: moment inequality proved (round note 164); relation counts measured (round note 171)
 - `0fa3de2f` notes/PRIZE_PROOF_O026_20260902.md
 - `c0c186a8` notes/PRIZE_PROOF_O026_20260902.md
+
+### `M.silence_digit_system`
+
+```
+R = F_p[mu]/(mu^K), K = p^m, mu = 1 - x, p >= 5, f = n + sum_{k>=1} g_k mu^k: the coefficient of mu^k in Phi(f) is L_n(k) g_k + R_k(g_1, .., g_{k-1}) with  L_n(k) = 3n(n-1) - 3n 2^k + 2 3^k (mod p)  (the linear part is triangular on mu^k since sigma_j(mu^k) = j^k mu^k + O(mu^{k+1}));  a silent f is forced at every digit with L_n(k) != 0 and free at the zeros K_n (n = 1: (3/2)^{k-1} = 1; n = 2: 3^k - 3 2^k + 3 = 0), subject to consistency;  at rung j the multiplier is an exponential polynomial sum_{l<=j} c_l(n) l^k: the spectrum of silence is a sum of geometric sequences mod p and silent records are Hensel-lifted from its kernel;  level 1 is unobstructed: #silent f = p^{|K_1|} + p^{|K_2|} (50, 56, 1342, 2366 at p = 5, 7, 11, 13); level 2 at p = 5 and 7, every size: the only 0/1-valued silent functions are singletons and pairs -- no set of size >= 3 in Z/25 or Z/49 is silent
+```
+- EQUATION, PROVED
+- holds when: the digit system proved and asserted by perturbation at p = 5, 7, 11; level counts and the level-2 classifications finite (3125 + 46875 silent functions on Z/25; 343 + 67228 on Z/49). Level 1, classified: p = 5 has the extra multisets f = 1 + mu^3 - mu^4 and one with n = 2; p = 7 one with n = 2; no set lies over them at level 2
+- regimes: G.smooth
+- verified: digit system proved; counts and level-2 classification exact (harnesses o026bz, o026ca, o026ca_level2_dfs)
+- `790612e6` notes/PRIZE_PROOF_O026_20260902.md
+- `884e57b1` notes/PRIZE_PROOF_O026_20260902.md
 
 ### `M.sine_calculus`
 
@@ -14157,6 +14765,28 @@ e_3(S) = 0  <=>  c(a) = a*Etilde  AND  y*c(b) = b*Etilde,   A = S_even/2,  B = (
   - [M.newton_for_the_core] via C.angular_radial
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
 
+### `M.split_locator_census_on_hypersurfaces_and_flats`
+
+```
+labels Omega, |Omega| = n' (no group structure used):  G2.1 (hypersurface): a nonzero form Q of degree D on K = F[Y]_{<=m} is nonzero on at least binom(n' - D, m) split locators, i.e. contains at most binom(n', m) - binom(n' - D, m) of them, with equality for a product of D evaluations;  G2.2 (flat): a linear subspace of codimension c contains at most binom(n' - c, m - c) split locators, equality for H_{Y_0} (|Y_0| = c) -- the list-size theorem of interleaved decoding, binom(n' - rho_L, m - rho_L), with C_1 the list size of a rank-one burst;  units at the prize (n' = 128, m = 63): hyperplane C_1; quadric C_1(1 + 65/127) = 1.512 C_1; all m-subsets 2.032 C_1; codimension c: < 2^{1-c} 1.02 C_1; a quadric inside H_{y_0}: 0.740 C_1
+```
+- INEQUALITY, PROVED
+- holds when: ANY field. Proof of G2.1: Q(V_{y_1..y_m}) has degree <= D in each label, and a nonzero such polynomial is nonzero on at least prod_{i<m}(n' - D - i) ordered tuples of distinct labels (induction on m); G2.2 by a star recursion over labels, at most c labels having ev_y in the annihilator. Consequence: O026 147(a)'s vanishing statement (no nonzero form of degree D vanishes on all m-subset locators of an (m + D)-set) holds in EVERY characteristic; its basis statement still needs D! invertible
+- regimes: G.smooth
+- verified: proofs on the page
+- `2e1b9f55` notes/lanes/LANE_G_GEOMETRY.md
+
+### `M.split_locator_dictionary_and_the_hole_lemma`
+
+```
+Q := F^{mu_{n'}}/F[Y]_{<k'} (envelopes modulo the folded code), nu = n' - k', m = nu - 1; for V in K := F[Y]_{<=m}, phi_V(g) = (1/n') sum_y g(y) y V(y) kills the folded code and V -> phi_V is an isomorphism K = Q^*; for a (k'+1)-set J' with complement I, the divided difference delta_{J'} = phi_{V_I}: clique-layer certificates are indexed by the m-subsets I (the disagreeing cliques) through their split locators V_I;  trivial bound for EVERY line: the bad gamma at any rung >= M with a certificate containing k'+1 full cliques and a non-null clique part number <= binom(n', k'+1) = (n'/m) C_1 (2.03 C_1 at the prize);  hole lemma: E_y^gamma(X) = V_{J'}(y) sum_{k<M} X^k (P(gamma) V_{I \ y})_k, so x_0 in C_y is a hole iff ev_{x_0} . P(gamma) V_{I \ y} = 0, and the span of the error polynomials of a certificate is P(gamma) K^{(1)};  C_1 = binom(n'-1, m-1) = binom(n'-1, k'+1), the number of split locators on an evaluation hyperplane; the corpus's binom(n'-1, k'-2) is the same number ONLY at rate 1/2
+```
+- IDENTITY, PROVED
+- holds when: any field. Corpus inputs: orthocentre note 199.3-4, chain note T3 (kernel scroll), M5 (divided differences), NS1001 11-13. In rank one (U = c (x) lambda_1, W = c (x) lambda_2) every error polynomial is proportional to c: the holes are the polygon roots of the carrier
+- regimes: G.smooth
+- verified: proofs on the page (Lane G, round 1)
+- `2e1b9f55` notes/lanes/LANE_G_GEOMETRY.md
+
 ### `M.split_prime_kills_a_three_term_sum_at_mu16`
 
 ```
@@ -14337,6 +14967,17 @@ at stable levels n > j_B:  u(n) = d(J) = j_B - j_S - (4N - 20) = w(A_B) - w(A_S)
 - `964f599f` notes/KUMMER_TRACE_POINT_FORM_20261011.md
 - `d3b781e7` notes/KUMMER_TRACE_POINT_FORM_20261011.md
 
+### `M.squeezed_window_toy_k_l_and_two_kinds_of_accident`
+
+```
+exact BAD(u, w; a) for lines on mu_n, n <= 32 (every t-set enumerated): worst toy K_L = max BAD/C_1 is 1.238 at (16,8,3), 2.19 at (32,16,5), 1.253 at (32,16,3), all below the prize slack 13.28 (exceeded at slack 1.05 in all three, at 1.5 and 2 only at (32,16,5));  layer 1 matches K_1(rho) = [binom(n', k'-1) - binom(n'-rho, k'-1)]/C_1 exactly at rho = 1, 2, 3; the twist part is +5/21 = 0.238 at n' = 8 and +1266/5005 = 0.253 at n' = 16, stable in n';  twists are paid for by merges (every twist-bearing line has a collapsed layer 1: 26 = 16 + 10, 21 = 9 + 12, 6271 = 2030 + 4241);  accidents: SHORT-SUM (two-term lines; minors of mass 4 or 6; a finite prime set, the same at n = 16 and 32; switched off exactly once q^{4/c} > mass) and PENCIL (carrier lines; masses 8 .. 10^8, the floor never bites at toy primes; each accident set at (32,16,5) is mu_2-periodic minus the hole with exactly one non-zero minor, law ~X/q with X ~ 1-2 10^3, beating the naive first moment by 10^2 - 10^4);  the prime's commonest effect at small q is to REMOVE bad gamma (merges pull the carrier line to 16-20 below its characteristic-0 value 21); the Proth direction is not monotone (241, 257, 337 clean; 353, 577 not)
+```
+- INEQUALITY, MEASURED
+- holds when: a maximum over the families F1-F5 of C23.2, not over lines; n = 64 not covered; hub lines with three or more functionals, Theorem-O, altitude and reflection families not covered; toy checks, never a proof step  [X] Lane C C24: the sentence 'every accident set at (32,16,5) is mu_2-periodic minus the hole' stands only for the line and primes measured; image note finding 1 has accident sets with no antipodal pair on a level-4 line at q = 97.
+- regimes: G.smooth
+- verified: exact enumeration (harness experiments/ns1011_squeezed_window.py, T0-T3 ALL PASS, 9 s; --n32 43 s)
+- `a1d2f51f` notes/lanes/LANE_C_ARITHMETIC.md
+
 ### `M.sr_measured_in_the_level256_model`
 
 ```
@@ -14414,6 +15055,17 @@ per octave M = 2^j three levels L1(M) = K_L C_1(M) on rungs [M+1, 2M-1], L2(M) a
 - `c845895d` notes/CLOSING_PROOF_ASSEMBLY_20261018.md
 - `e584b91e` notes/PRIZE_PROOF_O026_20260902.md
 
+### `M.star_prime_is_an_ideal_lattice_emptiness`
+
+```
+(star') = L_A n ({-2..2}^{A_0} x {-1,0,1}^2) = {0} for the coordinate section L_A = r_g n Z^A of the ideal (r, zeta - g) of Z[zeta_256], |A| = 84, det r;  box 5^82 * 9 = 2^193.6 points, maximal mass 330 = 20.9 x the gate 15.80, typical mass ~164 (|N| ~ 2^418): the norm filter removes only vectors of mass <~ 28;  one phase class is empty: every non-zero box vector has non-zero coordinates of BOTH parities (a single class mod 2^j lives in a prime of Z[zeta_{2^{8-j}}], mass >= 249.74 > 249);  the tower of gates is one inequality |N(d)| >= r;  every certificate of type lambda_1 >= min||b_i*|| or 1/lambda_n(L*) is capped by r^{1/84} = 8.19 < 18.17 = sqrt 330: no Minkowski/transference argument can prove (star'); meet-in-the-middle costs 2^98 (worse than enumeration); Galois only relabels instances ((g^k, A) ~ (g, kA mod 128)), so no averaging over primitive roots is a proof; dropping the parity gadget gives a rank-82 lattice of determinant 4r with expected count 2^-66.5
+```
+- INEQUALITY, PROVED
+- holds when: the attack half of (GR_r) at the prize prime; (star') itself stays a computation (~2^55 nodes) to be run only on request
+- regimes: G.smooth
+- verified: proofs and counts on the page (C5)
+- `2e1b9f55` notes/lanes/LANE_C_ARITHMETIC.md
+
 ### `M.state_degree_correspondence`
 
 ```
@@ -14450,6 +15102,18 @@ the stationary states are the Kummer kernels:  sigma_3 v = E_2 v  -- the eigenva
 - `a8984c66` notes/lanes/drafts/DRAFT_refl4_20261002.md
 - `43eee969` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
 - `2304c962` notes/lanes/drafts/REFL4_WHAT_TO_PROVE_20261004.md
+
+### `M.step_b2_gap_in_bits`
+
+```
+(Step B-2), corrected: the pi-pencil's captured fraction is f_pi = (r - 2)/n'^2 ~ rho/n' (2^{-8.07} at the prize: y_3 in S AND pi_S = pi_0, two conditions); safety at layer 2 needs f <= 2^{-5.54} (mean multiplier) or 2^{-7.40} (maximum multiplier); O026 169 gives f <= 2/(n' - r + 3) = 2^{-5.09} unconditionally;  so the gap is 0.45 bits for safety at the mean, 2.32 bits at the maximum, and 2.98 bits (= log2 of 2/(rho sigma) = 7.900) to prove the pi-pencil extremal; it closes if the quadratic Q_{S''} of O026 169 has on average at most one polygon root (then f halves to 2^{-6.09});  obstruction: Moebius record maps with >= 3 polygon incidences that are not dihedral -- an accident count (two conditions per locus, 8n'^6 loci, heuristically 2^{-470}), the same species as (star')
+```
+- INEQUALITY, PROVED
+- holds when: the arithmetic proved; the statement conditional on O026 170's characteristic-0 rigidity lemma (stated, not proved there) and on the F_r count. Parametrically safety needs a factor rho^2 sigma n'/(2 beta) (1.44, growing like n') and sharpness needs 2/(rho sigma). Later (Lane G G27) the (Inv) step became Theorem O with Theta(n'^3) non-dihedral loci
+- regimes: G.smooth
+- verified: arithmetic on the page; review corrections A15
+- `4d67c722` notes/lanes/LANE_A_ALGEBRA.md
+- `49af28c7` notes/lanes/LANE_A_ALGEBRA.md
 
 ### `M.step_theorem`
 
@@ -15058,6 +15722,18 @@ a degree-M rational function rho with k full polygon fibres has k <= 14 (1 - |Ga
 - `acc20e94` notes/THE_ORTHOCENTRE_THEOREM_20260918.md
 - `c845895d` notes/CLOSING_PROOF_ASSEMBLY_20261018.md
 
+### `M.theorem_c_plus_rank_one_and_the_depth_filter`
+
+```
+rank one (A3): rank R_G = 1 iff T = (pi^{-1}(Y_1) \ Z_1) u I with |Y_1| = r, Z_1 inside the carrier's roots, |I| = |Z_1| - s islands; then the conditions are lambda_gamma(V_{Y_1}) = 0 -- islands are slack, and with exactly s polygon roots no hole-blind certificate has rank one;  Theorem C+ (A4.1, any field): there is no base with e = 1, and a certificate with r - 1 cliques full up to holes that is not of rank one has gamma in Bad(2M) with the periodic certificate pi^{-1}(Y_f): it is a PADDING, never a core;  depth filter (A4.5): if the polyphase span of G lies in F[X^{M'}] and s < M', condition (II) is empty -- HOLES ARE FREE BELOW THE DEPTH of the base (a mu_{M'}-periodic certificate with M' > s only needs the hole to sit in it), and T u Z is a pull-back of a full-window certificate at period M/M';  rank two (A4.6): a rank-two base at rung M + s is a full-window rank-two base of depth M' > s, or of kind (B), which needs e >= 3 and costs 3 conditions
+```
+- IDENTITY, PROVED
+- holds when: any field for rank one, Theorem C+ and the depth filter; the rank-two dichotomy's periodicity step is characteristic 0 (the mirror). At the prize (s = 1) the depth filter covers every non-primitive base, in particular all level-k unions with k <= 12; only primitive bases are constrained by (II)
+- regimes: G.smooth
+- verified: proofs on the page
+- `2e1b9f55` notes/lanes/LANE_A_ALGEBRA.md
+- `2e1b9f55` notes/lanes/LANE_A_ALGEBRA.md
+
 ### `M.theorem_l_octave_inequality_for_every_line`
 
 ```
@@ -15068,6 +15744,17 @@ fold the AGREEMENT set: a certificate with v_0 unpaired points is a certificate 
 - regimes: G.smooth
 - verified: proof on the page (image note 19)
 - `d91e92f7` notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md
+
+### `M.theorem_r_rel_degree_count_and_descent`
+
+```
+R^rel: psi rational of degree m = M/k with p full polygon fibres, each inside a fibre of X^M: if p >= 2k then psi(omega x) = psi(x) for some omega in mu_M \ 1, and by descent every fibre is a coset of mu_m;  the count: N_omega(x) := A(omega x)B(x) - A(x)B(omega x) = (omega - 1) x Delta(x, omega x) with deg_x Delta(x, omega x) <= 2m - 2 (the correspondence divided by (y - x): the diagonal removed), and p m(m-1) <= (M-1)(2m-2) gives p < 2k;  descent: psi = chi(x^d), d = ord omega, d | m, with the same k and p at (M/d, m/d), by Artin (char F not dividing d) and terminating at m = 1;  the dual containment (coset inside fibre): f(omega x) - f(x) has degree <= eM - 1, so p >= e flat cosets force f in F[x^M]
+```
+- IDENTITY, PROVED
+- holds when: any field with char F not dividing M (characteristic 2 with M a 2-power is vacuous, not false); separability is a consequence of one full fibre. Audit findings: [X] the restatement in orthocentre 222.1 drops the factor x and writes degree <= 2m - 2 for N_omega itself, which is off by one and with 2m - 1 the threshold fails for every k >= 2; 206.3 has it right. The proof never uses the polygon: R^rel applies verbatim to fibres inside VIRTUAL cliques v mu_M, v not in mu_n
+- regimes: G.smooth
+- verified: audit of orthocentre 206.3 / 222.1 (Lane G, round 2)
+- `e1229a20` notes/lanes/LANE_G_GEOMETRY.md
 
 ### `M.theorem_u_distinct_bad_parameters_by_counting`
 
@@ -15328,6 +16015,21 @@ E(v, m) = min_j [ E(l, j) + E(r, m - j) + 2^s j (m - j) ],  N(v, m) = sum_{minim
 - verified: brute force on all 11,440 level-64 sets (scratch treeadd.py 5.4 s); harness experiments/o026lk_tree_adder.py (about 1 s, 200 sets)
 - `61346d12` notes/MOD_FOLD_PLANE_20261011.md
 - `adc03d2b` notes/RADIX2_DFT_FRAMEWORK_20261009.md
+
+### `M.time_reversal_fixes_every_close_codeword`
+
+```
+with (Tc)(z) := z^d conj(c(z)) on the unit circle (the mirror on codewords, d = N - M): T r_gamma = x^{-m'} r_gamma iff gamma/conj(gamma) = zeta^{-theta} (the phase law), so on a certificate c = x^{m'} T c for every close codeword: C := e^{-i phi_0} z^{-d/2} c and R := e^{-i phi_0} z^{-d/2} c_R are REAL trigonometric polynomials of degree <= d/2, |c^{(q)}| = |c^{(-q)}| at every point, and R(omega z) = -R(z) (the real word is antiperiodic along the fibre);  runs: #runs(A) >= |A| - d - Z_A(R) >= M + 1 - Z_A(R), Z_A(R) the sign changes of R inside the runs of the agreement set (a band-limited real field pays one node per step of a staggered pattern);  (No doublet) [C]: the symmetry group mu_M x {1, T} is magnetic, its corepresentations are one-dimensional on the real characters q = 0, M/2 and doublets {q, -q} otherwise; a close codeword has no component in a doublet -- c = c^{(0)} + c^{(M/2)}, Conjecture I verbatim
+```
+- IDENTITY, PROVED
+- holds when: the time-reversal identity and the runs bound over Q (archimedean); (No doublet) conjectured. T is antilinear and absent over F_r, and over F_97 doublets occur, so if symmetry is to carry a proof of (Core_2) it must be T: every remaining equation is real and could be definite in sign (not computed). [C] predictions at n = 32 (P1: a phase M/2 is active only on lines with zeta^{2 theta} = 1; P4: over F_q non-even extras of one gamma come in multiples of M). [P] The uncertainty principle on one fibre is inverted (|errors| |phases| >= M bounds codewords with FEW phases); its content is between fibres, a phase having at most m' zeros on the horizon
+- regimes: G.smooth
+- verified: identities proved on the page; the conjecture and predictions [C] (Lane G round 8)
+- `ed797774` notes/lanes/LANE_G_GEOMETRY.md
+- `ed797774` notes/lanes/LANE_G_GEOMETRY.md
+- `ed797774` notes/lanes/LANE_G_GEOMETRY.md
+- `ed797774` notes/lanes/LANE_G_GEOMETRY.md
+- `ed797774` notes/lanes/LANE_G_GEOMETRY.md
 
 ### `M.tiv_answer`
 
@@ -15606,6 +16308,17 @@ alpha = sum_{i<h} c_i zeta^i != 0 in the intersection of |J| degree-one primes a
 - `244c32f1` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `c9082360` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 
+### `M.transfer_technique_counting_primes_by_the_product_formula`
+
+```
+p = 1 mod 2h, P a degree-1 prime above p, T_n the pair-free n-sets (dilation-invariant): the primes above p are P_c = sigma_c(P) and P_c | e_3(T) iff P | e_3(cT), so exactly  #{T : P | e_3(T)}/|T_n| = (1/h) avg_T #{P' | p : P' | e_3(T)} -- counting configurations silent at one prime is counting primes silent for one configuration;  by Z-safety(3), N(e_3(T)) = prod_c |e_3(cT)| is a positive integer, so #{P' | e_3(T)} <= log_p N(e_3(T)), and AM-GM plus Jensen give  fraction of P-silent T <= (1/2) log_p(avg_T mean_c |e_3(T)_c|^2) <= (5/2) log_p n;  in the prize regime n <= 2h <= p^{1/32} this is <= 5/64: at most 8% of pair-free configurations are silent at the deployed prime, unconditionally
+```
+- INEQUALITY, PROVED
+- holds when: all three inequalities asserted at N = 16 (exhaustive) and N = 32 (sampled); the transfer identity exactly at N = 16, p = 17, 97, 257. TIV in this language [C]: avg_T v_p(N(T)) ~ h/p (measured fraction ~ 1/p at N = 16, 32, p = 17 .. 353). General recipe: an algebraic-integer invariant, a theorem that it is nonzero, an archimedean energy bound, and a symmetry acting transitively on the primes above p -- energy bounds the norm, the norm bounds the bad primes, symmetry transfers the count
+- regimes: G.smooth
+- verified: proofs on the page (harness o026cj)
+- `bed97241` notes/PRIZE_PROOF_O026_20260902.md
+
 ### `M.transparency`
 
 ```
@@ -15641,6 +16354,17 @@ the certificate map is an ISOMETRY -- up to grain, strata, and one h-shifted sig
 - regimes: G.smooth
 - verified: [P] R499, from the product-difference telescope; the exceptions (grain, strata, the sign sheet) are enumerated
 - `9642137` notes/PRIZE_PROOF_ROUND499_20260825.md
+
+### `M.transversal_flats_and_the_envelope_rank`
+
+```
+for a certificate I, c_I := [W^ V_I] and Sigma_c := {V : U^V, W^V in <c>} contains K_0 with dim Sigma_c/K_0 <= 2; every split point of Sigma_c \ K_0 is a certificate, gamma varies on Sigma_c iff the dimension is 2 (then P|_{Sigma_c} = c (x) lambda_gamma), distinct directions meet in K_0;  envelope rank e := codim K_0 = dim span{u^_k, w^_k}: u = sum_{i<=e} a_i(X) U_i(X^M), w = sum b_i(X) U_i(X^M) and P(gamma) = (A + gamma B) o mu, so the folded problem factors through the M x e CARRIER PENCIL A + gamma B; I is a certificate iff [U_1[J'] : .. : U_e[J']] lies on its kernel scroll;  one direction carries at most binom(n' - e + 2, m - e + 2) <= (m/n')^{e-2} binom(n', m) parameters (< 2^{3-e} 1.02 C_1 at the prize), so a rich direction forces few envelopes; a block L_2 (carrier of degree in [M, 2M)) is rung two on the quotient polygon (the conic mu_1 mu_3 = mu_2^2); the case (1,1) is the Segre quadric of O026 (IB')
+```
+- INEQUALITY, PROVED
+- holds when: any field. The same dichotomy for a twist (2j half-cliques in distinct cliques): if more than binom(n'-2j, m-j) - binom(n'-2j-2, m-j) pair parts are certificates or null, the twist pencil P_c is rank one or carries <= 1 parameter -- the general-line, counted form of O026 147(b). (D-fold) [C]: all but E_D clique-layer parameters lie on at most K_D transversal flats of dimension 2, each H_{Y_0} n Sigma_c up to E_D split points
+- regimes: G.smooth
+- verified: proofs on the page
+- `2e1b9f55` notes/lanes/LANE_G_GEOMETRY.md
 
 ### `M.transverse_bound_and_the_first_moment_of_bad_lines`
 
@@ -15802,6 +16526,30 @@ reduced record R = P mod (t^h + 1) even, P = P0 + 2 P1, Q0 = P0/(t^h + 1) over F
 - `ef35d989` notes/PLACES_AND_TRANSFORMS_20261014.md
 - `ef35d989` notes/PLACES_AND_TRANSFORMS_20261014.md
 
+### `M.twelve_term_concurrence_transfers_at_the_quotient_conductor`
+
+```
+three layer-2 incidences are concurrent iff D := det[x_i y_i, x_i + y_i, 1] = 0, D = sum_{k<=12} eps_k m_k (twelve degree-3 monomials); if mu(D) < q^{4/N} = q^{2|J|/phi(N)} then D = 0 in Z[zeta_N] and Lam-Leung at 2 makes it the six-antipodal-pair matching;  with folded-distinct monomials at conductor 2n' the condition is n' < 2 log2 q / log2 12;  any residue that reduces to a vanishing sum of at most floor(q^{2/n'}) terms at the quotient conductor is decided by the gate (prize cut: 15 terms; twelve clears by 15.80/12 = 1.32x);  one conductor down (h = 64, floor 249.74) Lane G's masses 20, 18, 72 clear by 12.5x, 13.9x, 3.5x (>= 6.9x with multiplicity cap 3);  READING (C22 addendum, later wins): this is a TRANSFER, not non-existence -- {concurrences over F_r} = reduction of {concurrences over Q}: no new concurrence mod r, which is what (K) asks; (Inv) over Q is a separate statement and (Inv') transfers verbatim
+```
+- INEQUALITY, PROVED
+- holds when: the normalisation h := phi(N) = N/2 (the degree, never the conductor) is adjudicated; the conductor descent (sheet-parity split) is Lane G's and was not verified here. (C-res) [C]: no concurrence has two independent equal-sign merges among the twelve monomials -- linear algebra over Z/2n', no prime
+- regimes: G.smooth
+- verified: proof on the page; the reading corrected in the C22 addendum
+- `4d67c722` notes/lanes/LANE_C_ARITHMETIC.md
+- `936b62cd` notes/lanes/LANE_C_ARITHMETIC.md
+- `b6cf218b` notes/lanes/LANE_C_ARITHMETIC.md
+
+### `M.twist_acts_on_words_not_on_lines_modulo_the_code`
+
+```
+tau_k: s -> s^k, k = 1 + 2n'i: (a) preserves every fibre of z -> z^{M/2} (on the fibre s -> s chi(s)^i); (b) fixes exactly the frequencies j = 0 mod M/2; (c) for 2 <= N <= n/2 and k != 1 mod n, tau_k^* C != C for C = RS[mu_n, N]: the twist is an operation on words (full spectra), not on lines modulo the code;  over K = Q(zeta_{2n}) the semilinear transport (Tw_k w)(s^k) := sigma_k(w(s)) preserves C (x) K and acts on every line; over F_r (no automorphisms) only the bare permutation is left;  the grading is field-free: e_k^{(rho)}(S) (sum over k-subsets with chi(prod A) = varpi^rho) are the isotypic components of (V_{tau S})_tau, e_k^{(rho)}(S) = (2/M) sum_i varpi^{-i rho} e_k(tau_{k_i} S) when char F does not divide M; what characteristic 0 adds is only that Z[zeta_n] = (+) zeta^rho Z[zeta_{2n/M}] is direct;  what acts on EVERY line over every field: the rotations f -> f(omega .) and the inversion with multiplier f -> s^{N-1} f(1/s) -- a dihedral group
+```
+- IDENTITY, PROVED
+- holds when: (a)-(c) and the dihedral action over any field; the semilinear transport over Q(zeta_{2n}). Consequence for step 0: neither the twist nor the Kummer grading acts on a general line; they are available after the reduction to carrier lines, not for it. The mirror of image note 84 is the inversion composed with complex conjugation
+- regimes: G.smooth
+- verified: proofs on the page (Lane G round 5)
+- `cff6382e` notes/lanes/LANE_G_GEOMETRY.md
+
 ### `M.twist_condition_is_a_wronskian_degree`
 
 ```
@@ -15904,6 +16652,18 @@ level-M line (32,16,M+1), all 32 twists j:  M = 4: j odd -> free only (613, gamm
 - regimes: G.smooth
 - verified: census by sweep (harness o026ej); laws proved
 - `fa7cb3c1` notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md
+
+### `M.twist_test_is_membership_in_the_horizon_prime`
+
+```
+THEOREM: for k in Gamma_M = Gal(K_0/F_h) (order M/2), tau_k S satisfies the certificate equation of the line (x, kj) mod P iff I_S(x, j) in sigma_k^-1 P (and L does not vanish there); on a twist-stable line (j = 0 mod M/2) the whole twist orbit of S is certificates mod P iff I_S in n_k sigma_k P = P_h O_0 = (+)_{r < M/2} zeta^r P_h, i.e. every O_h-coordinate of every minor lies in P_h;  corollaries: (a) a structural certificate passes at every split prime, twisted parameter rho_P(sigma_k gamma), so finding 2's first half is (H) read mod P; (b) horizon floor: a set whose twist orbit passes has every non-zero O_h-coordinate of a minor of mass >= q^{4/n'}; (c) passing all n/2 conjugate tests puts I_S in qO_0 (a coefficient >= q); (d) HORIZON ACCIDENTS (I_S extended from O_h, e.g. Gamma_M-stable ideals, tau_k S in mu_M S, sub-period shape) pass the whole twist test unseen;  chain of primes P in P conj(P) in (P_h conj(P_h)) O_0 in qO_0 with floors q^{4/n}, q^{8/n}, q^{4/n'}, ||.||_inf >= q: reached by the mirror (free), the twist orbit (a testable hypothesis on the set), the full Galois orbit;  caveat (C25.4): the summands zeta^r O_h are twist eigenspaces only when M^2 | 4n -- in range at (32,4), (32,8); OUT of range at the prize (M = 2^13, n = 2^20), where the twist permutes the summands and C25.3 still holds in coordinates
+```
+- IDENTITY, PROVED
+- holds when: split prime q = 1 mod n, chain lines; prize floors r^{4/n} = 2^0.00097 and r^{8/n} trivial, horizon r^{4/n'} = 249.7, full orbit 2^254.86 (above the coefficients there)
+- regimes: G.smooth
+- verified: proof on the page (C25.3-25.6)
+- `cff6382e` notes/lanes/LANE_C_ARITHMETIC.md
+- `cff6382e` notes/lanes/LANE_C_ARITHMETIC.md
 
 ### `M.twist_theorem`
 
@@ -16291,6 +17051,17 @@ Donoho-Stark on Z/N: |supp f| . |supp f^| >= N, with equality for single points 
 - `a6bbacde` notes/ORCH_the_proof_architecture.md
 - `9d72a24f` Proxigap/Domain/Uncertainty.lean
 
+### `M.uncertainty_on_a_fibre_is_reversed_and_the_fourier_minor`
+
+```
+with at most two active phases the uncertainty principle gives at least M/2 errors in a fibre: agreement on MORE than half a fibre needs at least three active phases (or none), and a fibre with M - 1 agreements is a point mass with all M phases active -- the sentence of 8.3 had the mechanism reversed;  on a generic codeword it is 90.3 (one error per fibre off <= m' - 1 points, m' + 3 fibres);  |supp| |supp^| >= M is attained on every subgroup of a 2-group: the weakest principle, in the group where it is sharp, and <any>, so it stops where counting stops;  (Minor) [C]: an accident on a fibre is a minor of the Fourier matrix of mu_M that vanishes mod P and not in Z[zeta] (in Z[zeta] the singular minors of a 2-group Fourier matrix are those forced by antipodal structure) -- an uncertainty principle of size <= M that separates the ring from the field
+```
+- INEQUALITY, PROVED
+- holds when: any field for (1)-(3); (Minor) is a conjecture: the fibres are coupled through the phases and no reduction of a line's accidents to it was proved
+- regimes: G.smooth
+- verified: argument on the page (C40)
+- `ed797774` notes/lanes/LANE_C_ARITHMETIC.md
+
 ### `M.uncertainty_relation`
 
 ```
@@ -16342,6 +17113,19 @@ E(X) = P(X^2) + X R(X^2):  the fold N(X^2) = E(X)E(-X) = P^2 - X^2 R^2 (Graeffe)
 - `05e9117d` notes/PLACES_AND_TRANSFORMS_20261014.md
 - `4bab4525` notes/PLACES_AND_TRANSFORMS_20261014.md
 
+### `M.uniform_coordinates_through_the_moment_bulk_map`
+
+```
+rung a = M, |S| = Mm' + M - 1: Phi = (beta, m) : G_m^{|S|} -> G_m^M x A^{2M-1}, beta_t(s) = prod_i (u_t - s_i) (the bulk at the M deep holes), m = (e_1..e_{M-1}, e'_1..e'_{M-1}, omega) (e'_k = e_k(s^-1), omega = prod s_i); then X = Phi^-1(Y_M), Y_M = {rank [b_t | Lambda_t(m)] <= 1}, dim Y_M = 2M, depending on (M, zeta^j, (u_t)) and not on n, m', |S|: the uniform statement lives in 3M - 1 coordinates;  the points are NOT torsion points: the bulk lies in the chord group (rank n/2), so the frame is a unit equation in the chord group, whose content is (Ends) through Lemma M;  [X] the torsion-coset descent cannot COUNT: effective Laurent / unit-equation bounds are at least exponential in the dimension and c^N > B for M >= 4, n >= 64 (N >= n/2 - M, B <= 2^{n'+4}); it gives equations, not a census;  the Galois equations exist on EVERY chain line: S in X_(x,j) => tau_k S in X_(x,kj), censuses of the lines (x, kj) in bijection by (S, gamma) -> (tau_k S, sigma_k gamma); the rotation invariant of a line is j mod gcd(Mm', n), so odd-j lines are not rotations of twist-stable ones;  the descent has only (M/2)(M-1) equations: at (32,4) it ends in dimension 15 - 6 = 9 > 0 while E4 holds -- E4 does not hold because the dimension dropped
+```
+- IDENTITY, PROVED
+- holds when: any field for the factorisation through Phi; characteristic 0 for the chord-group reading; the literature bounds are [S] from memory
+- regimes: G.smooth
+- verified: proofs on the page (C29.1-29.3, C30.4)
+- `cff6382e` notes/lanes/LANE_C_ARITHMETIC.md
+- `cff6382e` notes/lanes/LANE_C_ARITHMETIC.md
+- `cff6382e` notes/lanes/LANE_C_ARITHMETIC.md
+
 ### `M.uniform_law_W_even`
 
 ```
@@ -16374,6 +17158,17 @@ max_{a != 0} |Phi(a)| <= 2^128 for Phi(a) = sum_{E in S} psi(a D(E)) over the 12
 - `0442205e` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `422db9fc` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `285748c4` notes/PER_PRIME_PASCAL_FOLD_20261018.md
+
+### `M.unit_criterion_at_rung_three`
+
+```
+on the 2^m-gon p_3 = sigma_3(e_1), so Newton reads  e_3(T) = 0  <=>  sigma_3(f) = f (p_2 - e_2), f = e_1(T);  since f != 0 (pair-free, Lam-Leung) and N(sigma_3 f) = N(f), u := p_2 - e_2 = sigma_3(f)/f is a UNIT of Z[zeta_{2h}] of relative norm 1 down to Q(sqrt(-2)): the doubled points minus the pair-sums is the 3-cocycle of the resultant;  a unit has odd augmentation, eps(u) = n - C(n,2) = n(3 - n)/2, odd iff n = 1, 2 (mod 4): Kummer (n != 3) and the 2-adic mass law (n != 0 mod 4) are ONE parity; second digit: a silent set has (n - 1) sum T = v(e_1) (mod 2);  at N = p^a, p >= 5, rung 3 is a functional equation on the resultant alone, 2 sigma_3(f) + f^3 = 3 f sigma_2(f)
+```
+- IDENTITY, PROVED
+- holds when: asserted at h = 16, 32 and N = 25, 49; second digit on all 7168 sets with f | sigma_3(f) at h = 16, n = 6. For n >= 4 the unit has infinite order, so the finite step is that this specific unit is never p_2 - e_2. Simplified 2-power proof: energy (n <= 12) -> parity of the unit (n in {6, 9, 10}) -> splits by the sieve and unit vectors -> the symmetric hexagon (4,6) -> Pell (5,5)
+- regimes: G.smooth
+- verified: proofs on the page (harness o026ch)
+- `ad4a6c6c` notes/PRIZE_PROOF_O026_20260902.md
 
 ### `M.unit_dft_kernel_is_the_accident_space`
 
@@ -16654,6 +17449,17 @@ the cells escaping all four mechanisms (Lucas even j; a+b &lt; k; ground under o
 - verified: L5 verifies the escape characterisation at k = 5, 6, 7: the escaping classes are (4,4) at conductor 64 covering 25 of 26 corner cells, (4,5) and (5,5) at 128 covering 55 of 57, and (4,6), (5,6), (6,6) at 256 covering 117 of 120. Conductors 16 and 32 are closed by exhaustion -- 3 689 536 pairs, 0 vanishings. Harness experiments/ns1003dj_cornerlaw.py (24 s), banked in the same commit.
 - `29fcb9a9` THE_OCTAVE_CHAIN.md
 
+### `M.we_count_pencil_prony_and_harmonic_quadruples`
+
+```
+the census relation in three forms (node: sum phi_gamma(x) V_T(x) x^j = 0, j < a, weight = line-chosen phi_gamma x set-forced V_T; coefficient: the a gap conditions of S_gamma Lambda_T = Omega mod z^{n-N}; flat: V_T in ker(L_u + gamma L_d), gamma_T = -L_u V_T / L_d V_T);  literal (WE) is false and harmless; the needed input is (WE-count): #non-diagonal relation tuples <= C_w n^w outside an exempt coset family;  the pencil gives 0 / 1 / all gamma, and Gamma = F iff the line is carrier x envelope on the node set Y;  Prony makes every relation on <= 3w/2 nodes free: R^(c)_w <= diag + C_w n^{ceil(3w/2)} for every nowhere-zero c;  threshold regime: after eliminating the weights a rational cross-ratio of four points of mu_{2^m} is harmonic (x in {-1, 2, 1/2}), so for w >= 3 no two distinct threshold relations share w nodes; the harmonic quadruples of the 2^m-gon are exactly 'a diameter plus a chord perpendicular to it' (80, 416, 1856 ordered at n = 8, 16, 32 [T]) -- A25's smallest accident and G's mirror family;  open range 3w/2 < k <= 2w: a partial-design (rank) question on mu_n, where psi(z) = q psi(z') is a (D,D) correspondence, not an involution
+```
+- INEQUALITY, PROVED
+- holds when: characteristic 0 for the cross-ratio valuation step (it weighs what the gate cannot only after the line weights are eliminated); (WE-count) for zeta-entangled weights in 3w/2 < k <= 2w is [C]; none of 205.3, 212.4, E_k implies it (all are the absorption side)
+- regimes: G.smooth
+- verified: proofs on the page; the harmonic count matches C22's toy totals
+- `b6cf218b` notes/lanes/LANE_C_ARITHMETIC.md
+
 ### `M.weight_floor`
 
 ```
@@ -16783,6 +17589,17 @@ m = (2/3)[(v + 1)(u^3 - U) + (u + 1)(v^3 - V) + 3(uv - 1)(u + v + 2)],  u = P_1/
 - verified: proof on the page (Newton identities plus grid evaluation 5^4 x 2 x 2); the trace identity by four numbered steps; harness experiments/o026qa_kummer_trace_point_form.py (about 5 s)
 - `51dfe8c7` notes/KUMMER_TRACE_POINT_FORM_20261011.md
 - `51dfe8c7` notes/KUMMER_TRACE_POINT_FORM_20261011.md
+
+### `M.window_gate_for_window_degenerate_sets`
+
+```
+T in mu_n (n = M n', M = 2^m, |T| = t) is window-degenerate if e_j(T) = 0 for 0 < j < M; five equivalent readings (char > M): records, power sums p_j = 0, 1_T a word of the BCH code of designed distance M, every fast polyphase block drops degree, the flat point escapes (V = infinity); over Q-bar such T is a union of mu_M-cosets, over F_r not;  THEOREM: with w_a := max over cosets C of mu_{2^a} of |T n C| and w = max_{a<m} w_a <= M/2, if w t < q^{2/n'} then T is a union of mu_M-cosets (level-wise: mu(alpha_a) < q^{2/n'} for each a, mu(alpha_a) <= w_a t, w_0 = 1); proof: alpha_a = p_{2^a}(T~) lives in a ring of degree n/2^{a+1} and lies in M/2^{a+1} conjugate primes, exponent 2|J_a|/h_a = 2/n' independent of a;  T = -T descends (n, M, t) -> (n/2, M/2, t/2) with n' and the floor unchanged;  first moment binom(Mn', eM) q^{-(M-1)}: one factor q rarer than the alias locus containing it;  prize (n' = 128, floor r^{1/64} = 15.80): the window stratum is EMPTY at (M, e) = (4, 2) (level 0 mass 8, level 1 <= 14 or descent); (4,3) open on the alias side ([X] the draft claimed it); (8,2) open
+```
+- INEQUALITY, PROVED
+- holds when: split prime q = 1 mod n; the gate depends on n' alone, not on M (the quotient polygon prices the stratum). The object is not new: it is NS1003 65(c)'s shell-closure failure / L(n,a) / (C_p) seen in position space; at a completely split prime 66(ii) closes no shell
+- regimes: G.smooth
+- verified: proof on the page with errata C11.9 (w indexed by mu_{2^a}; (4,3) retracted)
+- `e1229a20` notes/lanes/LANE_C_ARITHMETIC.md
 
 ### `M.window_minor_is_schur_221`
 

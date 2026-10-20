@@ -1320,6 +1320,44 @@
   "status": "PROVED",
   "verified_how": "the canonical document states the identification in place and cites the S-lane theorem it re-derives"
  },
+ "K.coding.circle_codes_are_a_customer_not_a_supplier": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "the circle STARK paper",
+    "kind": "kin",
+    "to": "L.hlp24_circle_starks"
+   },
+   {
+    "fence": "the fold as the logistic map",
+    "kind": "kin",
+    "to": "M.logistic_chord_doubling"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "closes one literature direction and notes that a prize theorem would also cover circle codes",
+  "provenance": [
+   {
+    "anchor": "## I18. The fold as logistic/Chebyshev map",
+    "commit": "b6cf218b",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "No proximity-gap, correlated-agreement or list-decoding result for circle or Chebyshev-folded domains goes beyond the domain-agnostic RS results up to Johnson: Circle STARKs prove an isomorphism to RS and carry BCIKS20 over verbatim. Through z = x + iy the circle domain is mu_{2^m} inside F_{p^2}, so a theorem on mu_{2^m} would export to circle codes and nothing pulls back.",
+  "status": "DERIV",
+  "verified_how": "Haboeck-Levit-Papini ePrint 2024/278 opened; search-level negative elsewhere"
+ },
  "K.coding.citation_hazard_split_credit": {
   "concepts": [
    "C.naming_guard"
@@ -8497,6 +8535,46 @@
   "statement": "Reed-Solomon self-similarity makes the prize the RENORMALIZATION-GROUP FIXED POINT of the protocol's own step: the fold is the step, and the question is what survives iterating it. That is why one eigenvalue, 1/2, governs the whole telescope.",
   "status": "DERIV",
   "verified_how": "[P] the self-similarity is exact; the RG reading is an identification"
+ },
+ "K.coding.the_programme_advances_on_exact_identities": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.shell_identity_and_shell_blind_macwilliams"
+   },
+   {
+    "kind": "about",
+    "to": "M.gate_and_halasz_are_one_method_at_two_dual_groups"
+   },
+   {
+    "kind": "about",
+    "to": "M.fold_descent_is_restriction_of_scalars"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a working rule for choosing the next attack: look for the exact identity, not a sharper bound",
+  "provenance": [
+   {
+    "anchor": "## I17. Vanishing, not concentration",
+    "commit": "9ad3e52e",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every load-bearing step found so far is an exact identity: the mirror law, Theorem E_k's equality case, the McMillan relation sum eps = N, the norm identity of the fold descent, the L^2 symmetry of 224, the exact subset-product fibre and the shell identity. The gate and Halasz bound; the identities decompose, and only the shell-graded identity shows the fold tower at all.",
+  "status": "DERIV",
+  "verified_how": "reading on the page (I17.4)"
  },
  "K.coding.the_proof_has_no_bibliography": {
   "concepts": [

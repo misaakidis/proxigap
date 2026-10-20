@@ -590,6 +590,34 @@
   ],
   "settled_by": "Head form of the energy chain (fold-clock 43.2 -> 52.1 [X] -> 67.1). Coll is the accident count of D(T) - D(T') on 2^491 ordered pairs, below the pair family's own square root 2^245.5; at the model the Weyl energy is within 1e-5 of random where 12x is allowed. The core-singles factorisation reduces it to square-root cancellation of 2^150 pair-free singles phases against Gauss-averaged moment-curve products (69.3, a reading). Every known method loses p^gamma (BGK, fold-clock 57); the identity dilation class is not excluded by counting."
  },
+ "Q.configurations_one_pencil_can_carry": {
+  "asks": "Step B's missing input in coding form: how many configurations (W_R, ([R_y])_y) -- a k-plane of locator polynomials of degree < M with one projective point per partial label, at least e + 1 distinct directions, incidence sum |Z(R_y) n C_y| = eM, and y -> R_y a word of the punctured locator code RS[p, e] -- can one pencil carry? No decoding theorem can bound it (GL_M no-go); it is the moving-base question of 217.IV with no constant in it.",
+  "buys": "the constant of Step B, the one place the conjectured answer can fail",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.gl_m_no_go_and_the_coset_lemma"
+   },
+   {
+    "kind": "about",
+    "to": "M.layer_weights_and_the_two_step_b_mechanisms"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## I3. First results of the lane",
+    "commit": "554d3ef5",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   },
+   {
+    "anchor": "## I5. Open targets for the agent taking over",
+    "commit": "554d3ef5",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ]
+ },
  "Q.core2": {
   "about": [
    "O.close_codeword",
@@ -2190,6 +2218,28 @@
   "standing": "SUPERSEDED",
   "superseded_by": "K.crystalline.the_locus_generation_conjecture_is_false_at_32",
   "why_closed": "ANSWERED 2026-09-12, commit 00ab2219. |L_32| = 656 in 16 affine orbits, and 11 of the 16 are neither an antipodal wall pair nor a decimation of L_16. The question named its own criterion and both halves fail: the orbit count GREW (1, 4, 16 at h = 8, 16, 32, i.e. 4^(k-3)) and the new orbits are the majority. So the generation conjecture is refuted and (2D) is a CENSUS, conductor by conductor, not a theorem. (2D) itself still holds at h = 32, by sixteen orbit checks. Method used: exhaustive Gray-code walk over all 2^32 subsets with an O(1) update of (e_1,e_2,e_3) in C, then re-verified in stdlib Python by experiments/ns1003ds_locus32.py."
+ },
+ "Q.pade_block_plus_defect_law": {
+  "asks": "For M the primitive period of a split locator Lambda_T on mu_n, is (Pade block size of Lambda_T) + def_M(T) <= M - 1? Suggested split: a filter of degree q annihilating a window must have q >= def_M(T), and no gap is longer than M - 1. Both equality cases (full coset; coset minus a hole) are tight.",
+  "buys": "a linear-complexity form of the excess law that an induction down the fold tower can carry",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.excess_is_a_pade_block_and_the_three_roles_of_z2"
+   },
+   {
+    "kind": "about",
+    "to": "M.pade_uniqueness_and_the_fibre_theorem"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## I16. The excess is a Padé block",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ]
  },
  "Q.pair_statement_above_the_horizon": {
   "about": [
