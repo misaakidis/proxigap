@@ -1,3 +1,12 @@
+## 2026-10-20 (night, session f8) — Conjectures A and B strategy note; §179 banked; owed items
+
+**Read first:** `notes/CONJECTURES_A_B_STRATEGY_20261020.md` (B with the random term `|X|/p^{a−1} + C√|X|`, six forms, refutation regimes,
+proof levels, the aliasing idea; A split A_pos / A_spor′ with the initial-form theorem of round note §179 / harness `o026un` proved and
+(M2) the one exactly stated missing lemma). **Owed:** §178 (Markov transfer for ratio families, harness `o026um`, lane B draft in session
+f8's scratchpad `…/c8845839-…/scratchpad/lanes/B/`); comparison of B's closed-form sharing `s(N)` with the ended peer session's exact
+distinct count at `(64, 32, 3)` (`…/f1c64680-…/scratchpad/lanes/X/`); lane M's collision statistic `K(p)` and small-ω primes at conductors
+16/32 (`…/lanes/M/DRAFT_collision_check.md`). Next free: round note §180, harness letter `uo`. The prize is not proved.
+
 ## 2026-10-20 CHECKPOINT (orchestrator session proxigap-05 + eight standing lanes; peer session proxigap-f8 collaborating by cross-session messages, user-authorised): the chain restated as five parametric statements in standard terminology; `a^* = 8193` under challenge; three of the day's own `[P]` claims retracted by review
 
 **Read first:** `notes/DIRECTION_FIVE_STATEMENTS_20261020.md` (statement of record: §0 parameters and short names, §1 the five statements,
