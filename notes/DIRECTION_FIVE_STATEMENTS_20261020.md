@@ -342,6 +342,12 @@ ratio of two `e_m(T^M)`, the margin-2 value `γ = ∓1/(εe₁(T))` and the Klei
 earlier consequence "(b): mixed types never raise the challenge count above the pure types" is withdrawn: it applied only to product cosets of
 shape (α), and read on the Klein-four-group family (shape β) it would cap the challenges near `2^{N/2}` against the computed `2^{0.56N}`.
 
+*Free-fermion form (round note §186, harness `o026uu`, `notes/CONJECTURE_A_PHYSICS_20261020.md`).* Statement 3 is Pauli blocking: `T` is bad iff the
+two-fermion probe `c†_{s(u)}c†_{s(w)}` cannot be added to the Slater determinant of the band-projected position orbitals of `T`. Proved
+there: the padding lemma (a core plus free points is bad iff the core is, so free coordinates are spectators and every
+positive-dimensional family is determined by its core) and the Bloch-sector rank formula for coset cores (the universal mechanism). M1
+and M2 read as completeness of selection rules. Random-wave statistics fail on the descent targets, which are chiral-odd (`[T]` at `N = 32`).
+
 **Programme for Statement 4, restated (2026-10-20, night; round note §185, harness `o026ut`).** Conjecture A is Manin–Mumford for the
 incidence varieties `V_ℓ ⊂ G_m^t` of a line with the torsion secant flats of the rational normal curve, **uniform in `t` and for every
 line**. Two line-free engines, in this order. *Torus engine* (positive-dimensional part): Laurent's maximal torsion cosets; the
