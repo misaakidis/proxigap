@@ -99,6 +99,21 @@ frontier; `θ = 0.1` gives `δ ≈ 0.461`; `θ = 0.05` gives `δ ≈ 0.423`, aga
 4 of slack in the exponent: what is needed is a **power saving per condition** at one field, the shape of BGK-type theorems, not
 square-root cancellation with constant 2. (Field-free iterated rigidity saves at most `≈ 2^{0.13N}` in total, `θ → 0` — the no-go again.)
 
+**Small-field laboratory (2026-10-21, `[T]`; lane F, `…/c8845839-…/scratchpad/lanes/F/DRAFT_lab.md`).** At the horizon `N = 32`, rate ½, margins
+2–5, primes `p ≡ 1 (mod 64)` at `2^{30}` and `2^{24}`: **AB holds with empirical `K ≤ 0.0017`.** On the structured lines (two-term `M = 1, 2`, the level-2
+line, the coordinate lines) every bad set at margins 3–5 lies on a local torsion coset; the only off-family sets are 37 characteristic-0 sporadic
+zeros of the level-2 line at `(32, 2)`, plus, at `p ≈ 2^{24}`, two rotation orbits of 32 accidents (random expectation `C/p ≈ 28`); 30 random lines
+gave 8 bad sets, all at margin 2 (expected 13.2). AB_θ: no off-family sets at `a ≥ 3`, so measured lower bounds `θ ≥ 0.47, 0.31` (`p ≈ 2^{30}`),
+`≥ 0.59, 0.39, 0.28` (`p ≈ 2^{24}`); no counterexample. Measured exponents `c = 2.81, 2.37, 2.20, 2.31` against the parametric `3.17, 3.48, 3.17, 3.96`
+(polynomial prefactors dominate at `N = 32`). **Three corrections to AB_θ:** (i) it needs an additive polynomial floor — a pencil built by
+Gaussian elimination forces `⌊14/(a − 1)⌋ = 3` bad sets at `(32, 5)` and would read `θ = 0.21` (the dimension count `≈ 2(n − k)/a` of a single
+line): read the bound as `C(N, t)|F|^{−θ(a−1)}N^{O(1)} + N^{O(1)}`; (ii) families must be counted in distinct *values* for `Λ_mca`, not in divisors
+(the weight-one pencil has `C(N − 1, t − 1)` divisors and one value), and the family list must include padding and families that exist only
+modulo `𝔭` (6 sets on `RC₂` cosets at `p ≈ 2^{24}`); (iii) the families' own savings at `N = 32` are `0.16–0.21`, so AB_θ is exactly as strong as its
+definition of "family". *Peer idea:* the square-root term is the `L²` (far-pair) term — by the one-point lemma the window prefix is affine in an
+added point, so after removing the constant core lines there are no distance-1 collisions, and collisions at distance `m < a` need a
+rank-deficient core Hankel window: an induction on the margin, with the far-pair energy as the one open piece.
+
 ## 4. What is proved, in this language
 
 | piece | statement | status |
