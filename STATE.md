@@ -3,13 +3,13 @@
 **Read first:** the direction note's Statement 4 paragraphs "The equivariant count" and "Programme for Statement 4, restated", then round
 note §§187–196 in order. **Proved, line-free:** polyphase reduction (§187: invariant sets on a line in one polyphase class are the quotient
 problem at codimension = rows in the class); effective margin `a_eff(L)` = joint Hankel image dimension, bad iff `≤ 1` (§188); Schur-lemma
-bound for every subgroup of `D_N`, attained for generic syndromes (§194); existence for monomial lines at every margin: bad sets exist iff
+bound for every subgroup of `D_N` `[P]`, attained for generic syndromes `[T]` (§194); existence for monomial lines at every margin: bad sets exist iff
 the band minus the frequencies has no `t`-subset balanced at every 2-adic scale, the first `t` van der Corput points then bad (§193, lane G);
-structured count in closed form, translation part exact, variational exponents at all four rates (§189, lane A). **Measured at
+structured count (§189, lane A): the translation formula is a proved lower bound with exact small entries, its equality with the count `[C]`; the variational exponents at all four rates `[D]`. **Measured at
 `N = 32` (§191, §196):** the equivariant count explains 77 % of minimal supports of margin-2 monomial lines; the residue concentrates on
 lines whose condition is one `e_j = 0`; on the dominant line (`e₇` of 14 points) product closure, a new recursive mechanism (exotic core with
 `e₆ = 0` plus a mirror pair of fixed product) and 13 affine orbits of candidate isolated zeros, not built from the 16-point zoo.
-**Dead ends recorded:** the 2-adic leading-term (Lucas) filter (§195); the Galois-stabiliser prediction for unexplained zeros (§191, `[X]`).
+**Gate (lane R, night; addenda in §§187–196):** the chain step "torsion coset ⟹ `a_eff ≤ 1`" is `[D]` (rank on the coset's variety does not pass to its span in general; `\lemBilinear` covers two factors); census counts are rank-`≤ 1` counts including correlated agreement and `γ = ∞`; the `N = 32` data fit "completeness of selection rules plus rarity of accidents" only after two amendments to the mechanism list (product closure, the recursive mirror-pair entry), so rarity is neither supported nor refuted. **Lane advice (G, S, R, T):** iterate the §196(c) recursion symbolically, via the coproduct of symmetric functions and Littlewood's GL→Sp branching (S), to decide whether it closes into finitely many pattern types or generates exponentially many non-symmetric families (R); make `Z(N′, t′, j) = #{t′-subsets of μ_{N′} with e_j = 0}` the single counting target (G); search for a three-point tie at `N = 64` (G); the cheap `N = 64` slice test of the five-term condition (T); and the field half at `r` remains the prize's weakest link (G). **Dead ends recorded:** the 2-adic leading-term (Lucas) filter (§195); the Galois-stabiliser prediction for unexplained zeros (§191, `[X]`).
 **Open:** M1/M2 (completeness of selection rules, now including support-based reductions of special lines); `A_spor′` = growth of the
 isolated `e_j` zeros and of the recursive layer with `N`. **Next:** the recursive mechanism as a lemma across degrees; isolated `e₇` zeros vs
 `N = 64` sampling; binomial-line existence (only the safe direction holds). Two sessions write sections concurrently: check the last
