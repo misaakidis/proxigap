@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""o026uh -- the list follows MCA one rung later after all: product words attack the list through rung a*_MCA - 1.
+"""o026uj -- the list follows MCA one rung later after all: product words attack the list through rung a*_MCA - 1.
 
 Round note: notes/PRIZE_PROOF_O026_20260902.md section 175 (retracts section 174(d)'s inference and 174(e)).
 Runtime: about 2 s, stdlib only.

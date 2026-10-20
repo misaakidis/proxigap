@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""o026ug -- the list challenge redone at a* = 8193, and interleaving is free in the prize range.
+"""o026ui -- the list challenge redone at a* = 8193, and interleaving is free in the prize range.
 
 Round note: notes/PRIZE_PROOF_O026_20260902.md section 174.  Runtime: about 20 s, stdlib only.
 
@@ -39,7 +39,7 @@ at 256-bit fields) coincided with the old staircase answer; at 8193 it is [X] fo
 attacked at every rung <= a_cnt - 1 (counting), safe at rung 8192 if CA of RS[n/2 - 1] is safe at 8193 ([CS25] Thm 2
 with (b)), and [C] its answer is the counting threshold.  The prize is not proved.
 
-[X] (section 175, o026uh): the conclusion paragraph above is withdrawn.  Product words attack the list through rung
+[X] (section 175, o026uj): the conclusion paragraph above is withdrawn.  Product words attack the list through rung
 8191, so R536 stands; the asserts of this harness (a)-(e) are unaffected.
 """
 import itertools

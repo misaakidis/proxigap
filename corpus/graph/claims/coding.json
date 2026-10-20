@@ -3594,7 +3594,7 @@
   "standing": "LIVE",
   "statement": "A random combination of the m rows keeps L0 interleaved list members distinct unless it hits one of C(L0,2) hyperplanes, so whenever eps*^2|F| < 1 (exactly |F| < 2^256 at eps* = 2^-128) the list challenge has the same answer for every interleaving degree m, for every F-linear code.",
   "status": "PROVED",
-  "verified_how": "[P] three-line proof (linearity, agreement sets preserved, collision probability <= 1/|F| per pair); [T] o026ug(a): 594 words, 171072 projections over F_17"
+  "verified_how": "[P] three-line proof (linearity, agreement sets preserved, collision probability <= 1/|F| per pair); [T] o026ui(a): 594 words, 171072 projections over F_17"
  },
  "K.coding.jlr26_is_withdrawn": {
   "concepts": [
@@ -4973,7 +4973,7 @@
   "standing": "LIVE",
   "statement": "A word on one residue class mod B (B <= a < 2B) whose single remaining window row is a product condition has a list of at least C(n/B-b,h)/(n/B) codewords in every field; at n=2^20 this attacks the list through rung a*_MCA-2 at every rate (8191; 4095 at rate 1/16), so the list follows MCA one rung later.",
   "status": "PROVED",
-  "verified_how": "[P] construction, distinctness by inverse-Vandermonde coefficients, pigeonhole over the target sum; [T] o026uh: exhaustive at n=16 and (scratch C, notes/o026_scripts/list_exhaustive.c) n=32 list = family; n=64,128 family = exact subset-sum count; prize lists >= 2^242.65 / 2^196.71 / 2^129.98 / 2^163.68"
+  "verified_how": "[P] construction, distinctness by inverse-Vandermonde coefficients, pigeonhole over the target sum; [T] o026uj: exhaustive at n=16 and (scratch C, notes/o026_scripts/list_exhaustive.c) n=32 list = family; n=64,128 family = exact subset-sum count; prize lists >= 2^242.65 / 2^196.71 / 2^129.98 / 2^163.68"
  },
  "K.coding.prony_rank_conjecture_refuted": {
   "concepts": [],
@@ -7421,7 +7421,7 @@
   "statement": "At 8193 the list does not follow MCA one rung later: the two-term bracket is bought by the free certificate, which a list pays (e_M(T)=0, at most C(128,63)=2^124.15 at rung 8192), and counting attacks the list only at rungs <= 4113 (BLS12-381, rate 1/2). List safety at rung a follows from CA safety of RS[n/2-1] at a+1; the answer rung lies in [4114, 8192] given that.",
   "status": "PROVED",
   "superseded_by": "K.coding.product_words_attack_the_list_through_a_star_minus_two",
-  "verified_how": "[P] monomial identity + [CS25] Thm 2 + exact average list; [T] o026ug(b)-(e): identity over F_17, average over F_5, two-term word lists at n=64 mod 998244353 (497 pierced, 7 listed), odd dimension k'=31. The conjecture that the answer is the counting threshold 4114 is [C] and not part of this claim.",
+  "verified_how": "[P] monomial identity + [CS25] Thm 2 + exact average list; [T] o026ui(b)-(e): identity over F_17, average over F_5, two-term word lists at n=64 mod 998244353 (497 pierced, 7 listed), odd dimension k'=31. The conjecture that the answer is the counting threshold 4114 is [C] and not part of this claim.",
   "why_closed": "Its attack-direction conclusion was drawn from the two-term word only. Product words attack the list through rung 8191 (a*_MCA - 2) at every rate, so the list follows MCA one rung later and R536 stands. Its true parts (monomial identity, safety partner RS[n/2-1], counting thresholds as counting thresholds) live in round note §174(b),(c)."
  },
  "K.coding.the_list_half_is_not_optional": {
