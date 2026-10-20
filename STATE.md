@@ -5,6 +5,22 @@
 ## 2026-10-20 — the list challenge at 8193 (round note §174, harness o026ui)
 
 **O6 closed in the prize range:** for `ε^{*2}|𝔽| < 1` (`|𝔽| < 2^{256}` at `ε^* = 2^{−128}`) a random projection reduces every interleaving degree `m` to `m = 1`. **R536 `[X]` at 8193:** the list does not follow MCA one rung later — counting attacks the list at every rung `≤ 4113` (BLS12-381, rate ½), the two-term bracket does not transfer (the list pays the certificate), and list safety at rung `a` ⟸ CA safety of `RS[n/2−1]` at `a+1`. The list answer is rung `∈ [4114, 8192]` given that, `[C]` `4114`. **Next action for the list:** a list bound for smooth RS between the counting threshold `4114` and `8191`, or a structured word beating the count there. The prize is not proved.
+## 2026-10-20 framework §403 (o026uh): the level-256 window minor is 2^37-2^79, not 2^117 [X on §376.4/§367]; Euclidean repulsion and short-basis progressions give nothing; next free letter o026ui
+
+Exact samples on every stratum of 126-subsets of mu_256: records 2^19-2^28 (not the CLT 2^57), minor medians 2^42-2^55 in the bulk, max 2^79;
+checked against the complex embeddings. Accidents at one prime ideal are p^{1/phi}-separated (about 4-11), but the family is sparse at that
+scale in every stratum but the exact zero one (expected neighbours < 2^-1900), and it is isotropic and Sidon-like with no short-basis
+progression, so neither separation nor spreading modulo r saves anything. The prize is not proved.
+
+## 2026-10-20 peel note §13 (o026ug): the base-locus statement (§12.3, item 3 of §12.5) is a characteristic-zero content statement; next free letter o026uh
+
+An integer form vanishing on all secant flats in characteristic zero vanishes on them modulo every prime, so the monomial line leaves `Bs_p`
+whenever `p` does not divide its restriction content `c_L(D)`, a char-0 integer (non-increasing in `D` under divisibility). Exact toys
+(`N = 8, 16`; forms verified on every flat modulo the BLS12-381 scalar) have contents in `{1, 2, 3}`, all primes `≤ D`. Conjecture: `c_L(D)` is
+supported on primes `≤ D` and 2, which would close item 3 at every prime above `2^{122.2}`. The toys are far from the prize regime (`c = 3`,
+`h + 1 = 128`). **[X] Same day, peel §13.5:** the toys' restrictions are forced to
+at most two terms by the torus, so they are no evidence for the conjecture, and `r ∤ c_L` is a field-half statement like (A2), only
+weaker; item 3 stays open in the field half. The prize is not proved.
 
 ## 2026-10-17 CHECKPOINT 13 (2-adic lane, symbolic session, sole worker): framework §§363–380, harnesses o026tb–o026th; next free letter o026ti; user direction (after §379): no subfamily/stratum censuses, proofs general and elegant
 
