@@ -23,7 +23,10 @@ derived reading, `[X]` retracted. **The prize is not proved.**
 > (alphabet) replaced by it. *Evening 7:* step (ii) corrected (it is Conjecture A's inductive step, not Schwartz–Zippel); the
 > row-killing identities classified as anti-symmetric components of symmetric words (one reflection or one translation per line) `[D]`.
 > *Evening 8:* the slice lemma (no low-degree identities on the torsion slice, `N′ ≥ t′ + d + 1`) and the Flanders–Atkinson derivation of
-> the strong clause in the subgroup case (a line pierced by all coset unions is a carrier line).
+> the strong clause in the subgroup case (a line pierced by all coset unions is a carrier line). *Evening 9 (reviewer):* rank-zero and
+> second-row-nonzero caveats written in; Statement 3 needs all `C(a,2)` minors; the fully degenerate locus is at most one coset; the subgroup
+> lemma's window and nonvanishing hypotheses and the `a > M` case (§392.3); the reach conclusion and the window retagged `[D]`/`[C]`; the
+> subgroup single-row kill added to the classification; freeness hypothesis stated once.
 
 ---
 
@@ -94,8 +97,9 @@ Error set `T ⊆ μ_N` (complement of the agreement set, `|T| = N − k − a`),
 two syndromes multiplied by `σ_T` and read in the top `a` positions has rank **exactly one** (rank zero = correlated agreement).
 
 * *Pull-back lines:* the syndromes reduce to elementary symmetric polynomials of `T` (complement identity `σ_Tσ_{T^c} = 1 − x^N`), so the
-  condition is the vanishing of `a − 1` fixed `2 × 2` minors in consecutive `e_j(T)`: **margin 2 — one minor; margin `a` — a `2 × a` window,
-  `a − 1` independent minors.** Each minor is a Schur polynomial `s_λ(T)` (dual Jacobi–Trudi), and `s_λ(T)·V(T) = det F_N[T, K]`, a minor of
+  condition is rank exactly one of a `2 × a` window of consecutive `e_j(T)`: **margin 2 — one minor; margin `a` — all `C(a, 2)` minors of the
+  window vanish** (the `a − 1` consecutive minors alone do not suffice when an interior column vanishes: rows `(1,0,0), (0,0,1)` have rank 2),
+  **and the second row is nonzero.** Each minor is a Schur polynomial `s_λ(T)` (dual Jacobi–Trudi), and `s_λ(T)·V(T) = det F_N[T, K]`, a minor of
   the `N`-point DFT matrix with a fixed column set `K` (an interval with holes whose positions are set by `(ρ, a)` and the window). The
   challenge value is a ratio of two such minors.
 * *General lines:* the conditions read `Σ_{i<j} p_{ij}M_{ij}(T) = 0` with `M_{ij}` the `2 × 2` minors of the `a × (N − k)` matrix "multiply by
@@ -113,14 +117,17 @@ Alexeev–Cahill–Mixon 2012 Thm 9 `[D]` — and the shapes of margins `≥ 2` 
 **For any line** (symbolic check 2026-10-20 evening, `[P]`, two lines): the window entries of `T₀ ∪ {x}` are `c_j(T₀) − x·c_{j−1}(T₀)`
 (multiplying the syndromes by one more locator factor), so every `2 × 2` minor of the `2 × a` window is a **quadratic in `x`** whose
 `x²`-coefficient is the same minor **one position down** and whose `x`-coefficient is the mixed minor. Hence a core `T₀` has **at most
-two** extensions to a certificate, or **all** of them; and all of them vanish identically iff the extended `2 × (a+1)` window of `T₀` has
-rank `≤ 1` — i.e. **iff `T₀` is itself a certificate one margin up** (rank 0 = correlated agreement). *Rigidity: a core with three
-extensions is a higher-margin certificate.* For pull-back lines this is explicit: `D(T₀ ∪ {x}) = D(T₀) + x·A(T₀) + x²·B(T₀)` with `B`
+two** points `x` for which the extended window has rank `≤ 1` (a certificate needs in addition rank exactly one with the second row
+nonzero, which only lowers the count), or **all** of them; and all `C(a,2)` quadratics vanish identically iff the extended `2 × (a+1)` window of
+`T₀` has rank `≤ 1` — i.e. **iff `T₀` is itself a certificate one margin up, or in correlated agreement (rank 0)**. *Rigidity: a core with
+three extensions has an extended window of rank `≤ 1`.* For pull-back lines this is explicit: `D(T₀ ∪ {x}) = D(T₀) + x·A(T₀) + x²·B(T₀)` with `B`
 the minor one position down and `A` the third minor of the `2 × 3` window (for the horizon window `A = e₂² − e₄`, `B = e₁e₂ − e₃`,
 fold-clock §76). Iterating degeneracy down to position `0` forces the top gap `e₁ = … = e_{δ−1} = 0`, which Lam–Leung classifies
-(`M.top_gap_forces_coset_union`) together with the geometric relation `e_{j+δ} = e_δ·e_j` above the gap: the fully degenerate locus of the
-true minor (`δ = 4`) is **contained in** the `μ₄`-coset unions of §389 (a proper subfamily; the exponential families are degenerate only to
-bounded depth) — **the base of Conjecture A's induction is proved.** Counting the zero set at size `t` over cores of size `t − 1`:
+(`M.top_gap_forces_coset_union`) together with the geometric relation `e_{δj+r} = e_δ^j e_r` above the gap; the relations `e_{t+1} = e_{t+2} = e_{t+3} = 0` then force `δ | t`
+(otherwise the locus is empty) and `e_{δj} = e_δ^j`, i.e. a quotient locator `(1 − e_δx)^{t/δ}` with distinct roots only for `t = δ`: the fully
+degenerate locus is **at most a single coset**. The exponential families are degenerate only to bounded depth; what the gap theorem
+supplies is the base case of the depth recursion — **the base of Conjecture A's induction is proved**, and its content is the bounded-depth
+structure. Counting the zero set at size `t` over cores of size `t − 1`:
 
 > `|Z₀(a)|_t ≤ 2·#{non-degenerate cores} + N·|Z₀(a+1)|_{t−1}`: the degenerate cores at margin `a` **are** the certificates at margin
 > `a + 1`, so the recursion in the number of points and the recursion in the margin are the same recursion, and exponentially many
@@ -149,18 +156,22 @@ antipodal pair / full orbit, charge the signed-offset sum mod `N`; generating fu
 *The two generators of `Dih_N` as mechanisms.* **Subgroup mechanism `[P]`:** if `T` is a union of `μ_M`-cosets then `σ_T(x) = Π_c(1 − c^Mx^M)`
 is a polynomial in `x^M`, so `e_j(T) = 0` unless `M | j` and `e_{Mm}(T) = e_m(T^M)`, the symmetric functions of the quotient set on
 `μ_{N/M}`. For a window of width `a ≤ M` at row positions `p` and `p + δ`: if `δ ≢ 0 (mod M)` the two rows have disjoint supports and
-coset unions give at most the single challenge `γ = 0`; if `δ ≡ 0 (mod M)` each row has exactly one nonzero entry, in the same column,
-so **every** coset union is a certificate with value a ratio of two `e_m(T^M)` — the problem transported to the quotient circle. This is
-the banked carrier characterisation (lines whose ratio is constant on `μ_M`-cosets, spine item 18), the clique layer `C(N/M, t/M)` is its
-count, and the fold calculus and the pull-back lemma are the same recursion seen from its two ends (the `μ₂`-invariant stratum of the
-pull-back is the fold). **Reflection mechanism:** if `T = κ/T` then `e_{t−j}(T) = e_t(T)·κ^{−j}·e_j(T)` (mirror law `[P]`), a palindromic
+coset unions give at most the single challenge `γ = 0`; if `δ ≡ 0 (mod M)` and the window contains a multiple of `M` (for `a ≤ M` at most one per row), each row has one
+nonzero entry, in the same column, so **every coset union whose second-row entry `e_m(T^M)` is nonzero** is a certificate, with value a
+ratio of two `e_m(T^M)` — the problem transported to the quotient circle; for `a > M` the aligned rows carry `⌈a/M⌉` entries each and the
+condition is the quotient problem at margin `⌈a/M⌉` (framework §392.3). This is a consequence, for pull-back lines, of the banked
+`M.carrier_line_ratio_characterisation` (spine item 18) and consistent with `M.rank_one_forces_carrier_times_envelope`; the clique layer
+`C(N/M, t/M)` is its count, and the fold calculus and the pull-back lemma are the same recursion seen from its two ends (the
+`μ₂`-invariant stratum of the pull-back is the fold). **Reflection mechanism:** if `T = κ/T` then `e_{t−j}(T) = e_t(T)·κ^{−j}·e_j(T)` (mirror law `[P]`), a palindromic
 `e`-sequence up to a geometric factor; it does not by itself make a general window rank-one, but it kills one polyphase row of a line
 that evaluates at a fixed point (round note §177.1, `A′(y) = 0` or `B′(y) = 0`), which is why reflection families are line-specific while
 coset families are universal `[D]`. With a class congruence (the charge) these are, so far, the only sources of exponential families;
 Conjecture A says they are the only ones.
 
-*The reach lemma (why the exponents are bounded) `[P]`/`[D]`.* On a patterned family the rank-one condition must hold identically in the
-free pattern choices; a condition on the **interior** coefficients `e_i(T)` is a genuine equation and cuts the family exponentially, while a
+*The reach lemma (why the exponents are bounded): two-position lemma `[P]`, reach `[D]`.* Standing hypothesis for this paragraph and the
+classification below: the interior coefficients `e_i(T)` (resp. the half-coefficients on a κ-symmetric family) are algebraically free on the
+family, so that "depends on `T` only through the end coefficients" has no cancellations — this freeness is part of step (i). On a patterned
+family the rank-one condition must hold identically in the free pattern choices; a condition on the **interior** coefficients `e_i(T)` is a genuine equation and cuts the family exponentially, while a
 condition on the **end** coefficients `e₀ = 1`, `e_t = ζ^{ΣT}`, `e₁`, `e_{t−1} = e_t·ē₁` is met by one congruence (the charge). **Two-position
 lemma `[P]`:** for any word `w` and window of width `a ≤ t − 2`, at most two window positions `j` have `R(w;T)_j = Σ_i(−1)^ie_i(T)w̃_{j−i}`
 depending on `T` only through the end coefficients (the dependence runs over `i ∈ {j − c : c ∈ supp w̃}`; confinement to `{0, 1, t−1, t}`
@@ -169,8 +180,8 @@ all but every other position (the reflection identity on a polyphase-evaluation 
 `⌊a/2⌋ ≤ 2`, i.e. **`a ≤ 5`**, with alphabet the κ-symmetric and antipodally closed patterns at `a = 3` (six, five effective:
 `P₃ = 1 + 3Y + Y²`) and the antipodally closed ones at `a = 5` (`B′ ≡ 0` forced: `P₅ = 1 + Y + Y²`), and nothing at `a = 4` beyond a bounded
 zoo (the two controlled positions `{c, c+1}` have opposite parity) — round note §177's observations derived. The subgroup mechanism reaches
-`a ≤ M` with two patterns per coset, `c ≤ 2`; pull-backs preserve `c`. Therefore
-**`c(a) ≤ max(2, 2·3·log₂6/4, 2·5·log₂3/4) = 3.96` for every margin**, the hypothesis of the frontier window, provided `[D]`: (i) the only
+`a ≤ M` with two patterns per coset, `c ≤ 2`; pull-backs preserve `c`. Therefore, conditionally,
+`c(a) ≤ max(2, 2·3·log₂6/4, 2·5·log₂3/4) = 3.96` for every margin — the hypothesis of the frontier window, which thereby stays `[C]` — provided `[D]`: (i) the only
 row-killing identities a two-row line can carry are of this polyphase-reflection type, and (ii) the subfamily on which an extra interior
 equation holds identically has a smaller alphabet. *(Correction, same evening: (ii) is not "one equation cuts exponentially" — by
 Schwartz–Zippel one equation on a product family may cut only a constant fraction, and the value `0` can be popular, e.g. `e₁ ≡ 0` on
@@ -195,7 +206,8 @@ the family the row vanishes identically iff every bracket does: **the syndrome `
 class `e_t` as twist** — the word carries the reflection, and the class enters (the charge). A second killed row needs a second centre,
 and self-reciprocity about two centres is a translation symmetry — the subgroup mechanism. So the row-killing identities are the
 anti-symmetric components of words symmetric under the group that patterns the family: *the symmetry of a certificate family is the
-symmetry of its line*, and two rows admit one reflection or one translation, not two independent reflections. Proving this (the
+symmetry of its line*, and two rows admit one reflection or one translation, not two independent reflections; the third way to kill a row is the subgroup
+mechanism on that row alone (its window positions avoiding the multiples of `M`, the `δ ≢ 0` case of the subgroup lemma). Proving this (the
 freeness of the half-coefficients on the family, and that no other identity type exists) is step (i).
 
 *Proof engine (one induction) `[D]`.* Frenkel's proof of Chebotarev reduces modulo the ramified prime `(1 − ζ)` and descends
