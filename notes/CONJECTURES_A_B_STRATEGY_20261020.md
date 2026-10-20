@@ -223,6 +223,12 @@ no Gauss-sum gain (the small-subgroup barrier). (iv) Gallagher's larger sieve (h
 the `≲ 10×` (C12) needs. (v) For squares the class-0 count is trivial (`p | n² ⟺ p | n`); our analogue holds only where `D` factorizes —
 the orbit families with unit or product values (B′).
 
+**Banked: round note §183 (harness `o026ur`), 2026-10-20 night.** The adjacency inequality, its `d`-point form, the orbit pairs and the
+phase-matching dichotomy are proved; Chebyshev over the octave gives at most `2^{18.91}` / `2^{30.87}` / `2^{41.71}` possibly bad primes for
+`D = 1, 2, 3` (Markov: `2^{131.72}`), given the one open input **`Ξ_ind,>D ≤ s²` — far pairs with non-associate minors** (random size
+`2^{233.79}` vs `s² = 2^{253.71}`). Two corrections from the lane: reflections are not in the coordinate line's stabiliser (rotations only);
+and the hypothesis must exclude associate pairs — the antipodal families alone carry `≈ 2^{315.75}` far-pair mass in the random model.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma

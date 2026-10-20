@@ -29,7 +29,7 @@ exceptional primes exactly the norm divisors (lane C); `(64, 32, 3)`: certificat
 `[2^{29.6}, 2^{31.85}]`, final count still running (lane X); `f₂(32, ½) = 5 992 353` per class. **Withdrawn:** my "mixed types add no
 challenges" and the homogeneity argument for frozen cosets (both in the note with `[X]`). **Next:** read lane X's count and settle `8193`;
 general lines: Conjecture A′ (peer's (M1), (M2), sporadic count) — the mechanism to generalise is `\lemScalar` (which syndrome shapes make a
-subgroup part act by scalars); Lean agreement-131 arm. Lane B's closed-form sharing predicts, for the peer's exact count at `(64, 32, 3)`: `s_cross(64) = 1.055 [1.045, 1.10]`, i.e. about `1.73·10^9 [1.66, 1.76]` distinct values in the mixed stratum (refuted if `s_cross(64) ≫ 1.1`); at `(256, 3)` it gives `|V| ≈ 2^{144.0}`. The Markov transfer lemma is banked as §180 (`o026uo`; §178/`um` were taken concurrently by the other session). Next free: round note §181, harness letter `up`. The prize is not proved.
+subgroup part act by scalars); Lean agreement-131 arm. Lane B's closed-form sharing predicts, for the peer's exact count at `(64, 32, 3)`: `s_cross(64) = 1.055 [1.045, 1.10]`, i.e. about `1.73·10^9 [1.66, 1.76]` distinct values in the mixed stratum (refuted if `s_cross(64) ≫ 1.1`); at `(256, 3)` it gives `|V| ≈ 2^{144.0}`. The Markov transfer lemma is banked as §180 (`o026uo`; §178/`um` were taken concurrently by the other session). Second moment over primes banked as §183 (`o026ur`; §181/§182 taken concurrently). Next free: check main (≥ §184, letter ≥ `us`). The prize is not proved.
 
 ## 2026-10-20 (night, session f8) — Conjectures A and B strategy note; §179 banked; owed items
 
