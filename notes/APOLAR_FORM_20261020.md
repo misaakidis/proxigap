@@ -43,7 +43,15 @@ coordinate-free one-point lemma (round note §183(a), proved from the parity-che
 
 ## 3. What the problem reduces to — two statements, not one
 
-> **Statement S (strong clause, structure).** Every pencil over `F` at the deployed length `n` with more than `2^{b−λ}` bad challenges at
+> **`[X]` Statement S as first written (review, same night):** perturbing the pull-back of the `(256, 2)` line on `≤ 2048` positions leaves
+> `≥ 3^{82} > 2^{126.86}` bad challenges at margin `6144` (no correlated agreement can appear, since `w = x^k`) while the pencil is no longer a
+> pull-back. The robust form replaces it:
+>
+> **Statement S (robust strong clause, structure) `[C]`.** Every pencil over `F` at the deployed length `n` with more than `2^{b−λ}` bad challenges
+> at margin `A` agrees, up to a cofactor of degree `< n/N`, with the pull-back of a pencil on a subgroup domain `μ_N` outside at most `e` positions,
+> where that horizon pencil has more than `2^{b−λ}` bad challenges at margin `⌈(A + e)N/n⌉`.
+>
+> *As first written (retracted):* Every pencil over `F` at the deployed length `n` with more than `2^{b−λ}` bad challenges at
 > margin `a·n/N` is, up to a cofactor of degree `< n/N`, the pull-back of a pencil on a subgroup domain `μ_N` (the horizon).
 >
 > **Conjecture AB (count at the horizon).** There is an absolute constant `K` such that for every `N = 2^k`, every finite field `F ⊇ μ_N`,
@@ -51,6 +59,8 @@ coordinate-free one-point lemma (round note §183(a), proved from the parity-che
 > `#{degree-t divisors of z^N − 1 on S(u, w), off the base locus} ≤ Σ_𝓕 |𝓕| + C(N, t)·|F|^{−(a−1)} + K·C(N, t)^{1/2}`,
 > the sum over the maximal torsion-coset families `𝓕 ⊆ S(u, w)` of pair or coset type.
 
+*Not equivalent (peer review):* the far-pair input `Ξ_ind ≤ s²` (§183) is averaged over primes, G4′ (§190) is a characteristic-0
+statement implying it, and Conjecture LD (round note §192) is a statement at one prime, the analogue of AB; none of the first two reaches `r`.
 *Scope (as reviewed).* AB is stronger than Conjecture B (it has no exceptional set of primes). It does **not** contain Conjecture A: over
 `Q(ζ_N)` the square-root term remains, while A asserts `|Z₀| ≤ N^{c}·max|𝓕|` with no square-root term. It does not contain the strong clause:
 applied at the deployed length it is vacuous (`C(n, t)^{1/2} ≈ 2^{2^{19}}` at `n = 2^{20}`), so the reduction to the horizon is Statement S,
