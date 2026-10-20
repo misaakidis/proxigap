@@ -289,6 +289,18 @@ multiset with no factorization law, so the octave carries only pair-rich configu
 operator of the doubling map (spectral gap on analytic functions, Ruelle) for correlations between levels — to show that pairs correlated
 through their squared images are controlled, leaving pairs independent at every octave.
 
+**The structural features of `r` (2026-10-20 night) `[T]` facts, `[D]` plan.** (i) `2^{32} | r − 1`: every 2-power level up to `2^{32}`
+lives in `F_r`, so cells `(512, a)`, `(1024, a)` are cells of the prize field. (ii) **`r − 1` is `2^{28}`-smooth**
+(`2^{32}·3·11·19·10177·125527·859267·906349²·2508409·2529403·52437899·254760293²`), so discrete logarithms in `F_r^×` are easy (Pohlig–Hellman):
+with `g = 7`, `ω = g^{(r−1)/512}`, the 127 units `(1 − ω^a)/(1 − ω)` (`a` odd) have their logs in 17 s and generate `F_r^×/μ_{512}` (order
+`2^{245.86}`). Consequence: **distinctness of unit-type challenge values at `r` is a lattice problem** — `γ_k/γ_{k′} ∈ μ_{512}` mod `𝔭_r` iff
+`k − k′` lies in the kernel lattice of `v ↦ Πε_O^{v_O}`, of determinant `2^{245.86}`. The margin-5 even family at `N = 512` (unit values,
+`≈ 2^{187}` sets) restricted to `m ≈ 84` varying Klein orbits has `≥ 2^{127}` multiplicity vectors and difference box `{−2..2}^{84}` with
+expected lattice count `≈ 2^{−51}`: a box-emptiness certificate of the same size as the existing `(256, 2)` one (rank 84). If it holds,
+**`δ* < 1/2 − 5/512 = 0.490234` at `r` `[P]`**, improving the proved bound `0.4922`. General-first form: the certificate is computable at every
+prime with `p − 1` smooth; for the others §180 gives almost all primes. It does not reach `(256, 3)` (ratio values: one CVP per pair of
+denominator classes) and gives nothing on the safety side. Lane M running.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
