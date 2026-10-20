@@ -1904,6 +1904,44 @@
   ],
   "settled_by": "a proof that the 4.(...) terms of the true lift correct the naive lift's carries exactly off antipodal and three-pair configurations (framework section 194, 'what it gives'). STATUS 2026-10-14 (framework sections 194-205, 222): margins v(2 deltaPsi) - 2 v(Psi) >= 48 at 64 and >= 16 at 128 on every collision-free fold tested; the exception list is explicit (section 199); the route 'every zero at a level at most the finest chord' (conjecture H) is refuted (M.zero_confinement_conjecture_H); no zero between the circles was found in any datum."
  },
+ "Q.odd_phase_termination": {
+  "asks": "For an odd prime p, is there no set S of Z/p^m with |S| >= 3 and e_3(S) = 0 in F_p[Z/p^m]? With the jet principle this gives a four-line proof of safety(3) on cyclic p-groups (and the same two lines at every rung and every abelian p-group). Exhaustive at N = 9, 27 (|S| <= 8), 25 (<= 7), 49 (<= 5), 13000 random sets to size 30; proved at level 1 (all p) and level 2 (p = 5, 7) by the digit system. At p = 2 silent sets exist at every rung.",
+  "buys": "safety(j) at every rung on odd prime-power conductors without energy bounds or pattern lists, and a precise reason why 2 is the hard prime",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.jet_principle_and_frobenius_descent_of_silence"
+   },
+   {
+    "kind": "about",
+    "to": "M.silence_digit_system"
+   },
+   {
+    "kind": "about",
+    "to": "Q.safety_j"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 87. THE SELF-SIMILARITY LEMMA, IN ITS TRUE FORM",
+    "commit": "863f83b7",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 90. SILENCE IS A DIGIT SYSTEM",
+    "commit": "884e57b1",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 93. SILENCE AT `p = 2` EXISTS AT EVERY RUNG",
+    "commit": "86df7e95",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ]
+ },
  "Q.odd_run_square_root_cancellation": {
   "about": [
    "M.odd_run_character_sum",

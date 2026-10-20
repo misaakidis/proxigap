@@ -218,6 +218,47 @@
   },
   "verified_how": "section 42, proved; the decomposition into pair and pair+quarter is [M]. Harness o026al_antipodal_kernel.py"
  },
+ "M.arc_lemma_local_safety": {
+  "area": "safety",
+  "edges": [
+   {
+    "fence": "Lam-Leung on vanishing sums of roots of unity",
+    "kind": "kin",
+    "to": "K.combinatorics.416A_is_lam_leung"
+   },
+   {
+    "kind": "about",
+    "to": "Q.safety_j"
+   }
+  ],
+  "expr": "N >= 2, j >= 1, T a subset of Z/N of size >= j contained in an arc of length L < N/(2j): e_j(T) != 0 in Z[zeta_N];  proof: lifted to [0, L) every j-subset sum lies in [0, jL), the largest attained by exactly one subset; a vanishing sum of N-th roots of unity with nonnegative coefficients is a sum of q-gons (Redei, de Bruijn, Lam-Leung), and a q-gon spans an exponent range >= N/2 > jL;  dilation by a unit preserves exact zeros, so a silent set is never compressible into an arc < N/(2j) by any unit dilation: silent sets are spread at every scale",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "no smoothness, no fold-injectivity, no bound on |T|; composite N included (verified at N = 16 .. 90, rungs 2-4). Not a proof route: pigeonhole needs phi(N) > (2jp)^n, about 2^31 at rung 3 and mass 12, and empirically compressing units almost never exist at N ~ 2^11 .. 2^13 for mass >= 10. The Z/20 zero {2,5,7,8,9,16} has arc >= 14 > 20/6 under all eight units",
+  "kind": "INEQUALITY",
+  "payoff": "the elementary form of flatness: safety is equidistribution under dilation",
+  "provenance": [
+   {
+    "anchor": "## 88. THE ARC LEMMA",
+    "commit": "5f5cc89f",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "role": "arc length"
+   },
+   "j": {
+    "role": "rung"
+   }
+  },
+  "verified_how": "proof on the page (harness o026by)"
+ },
  "M.binomial_ladder": {
   "area": "safety",
   "expr": "#terms(odd-r equation) = min(ceil(p/2), ceil(j/2)),   #terms(even-r equation) = min(floor(p/2)+1, floor(j/2)+1),   p = |A|",
@@ -652,6 +693,47 @@
   },
   "verified_how": "section 17, proved; harness o026l_digit_law.py"
  },
+ "M.energy_constant_twelve_is_rigid": {
+  "area": "safety",
+  "edges": [
+   {
+    "fence": "the circle bound u <= 12 at j = 3",
+    "kind": "kin",
+    "to": "M.records_are_fourier_coefficients_of_the_chord_product"
+   },
+   {
+    "kind": "about",
+    "to": "M.unit_criterion_at_rung_three"
+   }
+  ],
+  "expr": "the energy step uses exactly |f|^3 <= 3|f||p_2| + 2|p_3| at every odd dilation c and the three sums sum_c |f|^2 = hn, sum_c |p_2|^2 <= hn, sum_c |p_3|^2 = hn; the flat aligned profile |f_c| = |p_2(c)| = |p_3(c)| = sqrt n satisfies all four iff n^{3/2} <= 3n + 2 sqrt n, i.e. n <= 12 (12: 41.57 <= 42.93; 13: 46.87 > 46.21) -- so no weighting, Holder exponent or rearrangement of these facts gives a constant below 12: it is the fixed point n = 2 + 3 sqrt n;  flat pair-free sets exist for n = 2, 3, 7 (all killed by the unit parity), none for n = 4, 5, 6, 8 (exhaustive, h <= 16);  alignment conjecture [M]: for pair-free T in Z/2h with |T| >= 6 SOME odd c has |f_c|^3 > 3|f_c||f_{2c}| + 2|f_{3c}| -- this would make the 2-power proof two steps with no split; least margin 0.734 on the 32-gon by {3,5,8,16,26,30}, growing with h; false for n = 4, 5",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "rigidity proved; the alignment conjecture exhaustive at h = 8 (n = 6, 7, 8) and h = 16 (n = 6, 7), sampled (10^5 per size) at h = 32, 64, never violated. [X] the first version said no pair-free set is flat; corrected the same day",
+  "kind": "INEQUALITY",
+  "payoff": "explains why the 2-power proof needs splits below mass 12, and names the one-dilation statement that would remove them",
+  "provenance": [
+   {
+    "anchor": "## 97. THE CONSTANT `12` IS RIGID",
+    "commit": "537d7995",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "f_c": {
+    "role": "e_1 at dilation c"
+   },
+   "p_k(c)": {
+    "role": "power sums at dilation c"
+   }
+  },
+  "verified_how": "rigidity proved; alignment exhaustive/sampled (harness o026cg)"
+ },
  "M.escape_digit_law": {
   "area": "safety",
   "canonical": true,
@@ -728,6 +810,52 @@
    "e_1": "O.e_j"
   },
   "verified_how": "exhaustive at h <= 32; max matching depth 13 < 16 in the sample. Harness o026q_odd_depth_law.py"
+ },
+ "M.f_t_dictionary_and_the_non_lacunarity_conjecture": {
+  "area": "safety",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.safety_j"
+   },
+   {
+    "fence": "a record minor as a Schur function",
+    "kind": "kin",
+    "to": "M.window_minor_is_schur_221"
+   },
+   {
+    "fence": "records as Fourier coefficients on the circle",
+    "kind": "kin",
+    "to": "M.records_are_fourier_coefficients_of_the_chord_product"
+   }
+  ],
+  "expr": "F_T(X) = prod_{t in T}(X - zeta^t) = sum_j (-1)^j e_j(T) X^{n-j}: power sums are the log-derivative at infinity (X F'/F = n + sum_k p_k X^{-k}); duality is analytic continuation across the circle; the fold is F_T(X) F_T(-X) = (-1)^n F_{2T}(X^2); pair-freeness is Res(F_T(X), F_T(-X)) != 0; Parseval sum_j |e_j|^2 = (1/2pi) int |F_T|^2 and sum_c |p_k(c)|^2 = hn; M(F_T) = 1 (a Kronecker polynomial); v_q(F_T(1)) = sum_{t in T} 2^{v_2(t)} (0 not in T); e_j(T) V(T) = det[zeta^{tm}]_{t in T, m in {0..n} \\ {n-j}}: rung j is a DFT minor with rows T and columns an interval with one gap;  NON-LACUNARITY [C]: for N = p^a and T fold-injective, F_T has no zero coefficient (safety(j) for every j at once) -- Chebotarev's theorem on prime-order DFT minors moved to prime powers, with fold-injectivity replacing primality",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the table asserted numerically. [T-enum]: no lacunary F_T at N = 16, 32 (every n; all 3^16 pair-free sets at N = 32), 27, 25 (every n), 49 (n <= 7), and in 10^5-sample sweeps at N = 64, 81. Proved: the three top coefficients (j <= 3) and by reversal the three bottom. Sharp: at composite conductors F_T is lacunary (a coset of mu_3 in Z/12 gives X^3 - 1; a (3,3) set in Z/20 has e_3 = 0)",
+  "kind": "IDENTITY",
+  "payoff": "one polynomial carries every tool of the 2-adic arc, and safety at all rungs is one non-lacunarity statement about it",
+  "provenance": [
+   {
+    "anchor": "## 99. THE POLYNOMIAL `F_T`",
+    "commit": "e83fddd0",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_T": {
+    "role": "the locator polynomial"
+   },
+   "V(T)": {
+    "role": "Vandermonde"
+   }
+  },
+  "verified_how": "dictionary asserted (harness o026ci); enumerations exact"
  },
  "M.five_five_relation": {
   "area": "safety",
@@ -1183,6 +1311,54 @@
    "e_3": "O.e_j"
   },
   "verified_how": "section 38, proved; harness o026af_escape_digit_law.py"
+ },
+ "M.jet_principle_and_frobenius_descent_of_silence": {
+  "area": "safety",
+  "edges": [
+   {
+    "fence": "the same Newton identity for e_3 at 2-power conductor",
+    "kind": "kin",
+    "to": "M.newton_e3_criterion"
+   },
+   {
+    "fence": "the 2-adic mass law, here its odd-p analogue",
+    "kind": "kin",
+    "to": "M.mass_law_mod4"
+   }
+  ],
+  "expr": "N = p^a, G_m = Z/p^m, F_p[G_m] = F_p[lambda]/(lambda^{p^m}), lambda = 1 - x: for m <= a - 1, Phi_{p^a}(x) = p = 0 in F_p[G_m], so zeta -> x is a ring map Z[zeta_{p^a}] -> F_p[G_m] and  e_3(T) = 0 in Z[zeta]  =>  e_3(T mod p^m) = 0 in F_p[G_m] for every 1 <= m <= a - 1; for fold-injective T the shadow T mod p^{a-1} is a SET;  for p >= 5, 6 e_3 = Phi(f) := f^3 - 3 f sigma_2(f) + 2 sigma_3(f), f = e_1: silence is a property of f alone, and Phi commutes with Frobenius F(g) = g^p (p_{pk} = p_k^p), so a silent f has a silent fold;  if p | n the three terms have valuations 3v, 2v, v, so a silent multiset has n = 1 or 2 (mod p), and at n = 2 (mod p) the first three digits vanish identically (the odd-p analogue of the 2-adic mass law n = 2 mod 4)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "closed forms asserted at p = 5, 7, 11. At p = 3 Newton is silent (3 e_3 = 0) and multiplicity beyond mod 3 matters: e_3(multiset) = e_3(a mod 3) + sum_u floor(a_u/3) x^{3u} in F_3[G], the whole mechanism of the (3,3,4) survivors mod 9",
+  "kind": "IDENTITY",
+  "payoff": "reduces safety at an odd prime power to one statement about the top level of the tower, with silence propagating down by Frobenius",
+  "provenance": [
+   {
+    "anchor": "## 87. THE SELF-SIMILARITY LEMMA, IN ITS TRUE FORM",
+    "commit": "863f83b7",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 89. THE STRUCTURE OF SILENCE AT AN ODD PRIME",
+    "commit": "790612e6",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_p[G_m]": {
+    "role": "modular group ring"
+   },
+   "Phi(f)": {
+    "role": "6 e_3 in terms of e_1 and its dilates"
+   }
+  },
+  "verified_how": "proofs on the page (harnesses o026bx, o026bz)"
  },
  "M.kernel_generators": {
   "area": "safety",
@@ -2108,6 +2284,57 @@
   },
   "verified_how": "sections 48, 50; harness o026as_pair_quarter_affine.py"
  },
+ "M.parity_sieve_and_the_geometric_kit": {
+  "area": "safety",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.unit_criterion_at_rung_three"
+   },
+   {
+    "kind": "about",
+    "to": "Q.safety_j"
+   },
+   {
+    "fence": "the Pell step",
+    "kind": "kin",
+    "to": "M.surviving_mass_must_be_a_pell_number"
+   }
+  ],
+  "expr": "every pair equation (E_j), (O_j): sum_r y^{shift(r)} e_r(A) e_{j-r}(B) = 0 is a vanishing sum of K = sum_r C(p_1, r) C(p_2, j - r) roots of unity of 2-power order with coefficients +1, so its exponents pair antipodally and, for h >= 4, (a) K is even, (b) the exponent total sum_r [shift(r) C(p_1,r) C(p_2,j-r) + C(p_1-1,r-1) C(p_2,j-r) sum A + C(p_1,r) C(p_2-1,j-r-1) sum B] is even -- conditions on the split (p_1, p_2) and the parities of sum A, sum B only, uniform in rung and conductor;  rung 3 kit: energy (n <= 12), Kummer (n != 3 mod 4), the sieve (kills every (3, m)), unit vectors (kills (4,4), (4,5), (4,8)), the symmetric hexagon (4,6), Pell (5,5): exactly one split survives, (6,6), killed by the 2-adic mass law -- the only non-geometric input of the 2-power proof",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "term-count and exponent-total formulas asserted against enumeration at rungs 3 and 4; (3, m) killed for m = 3 .. 39. At rung 4 the sieve leaves 233 splits below the crude mass bound 57: a first uniform constraint above rung 3, not a closure",
+  "kind": "EQUATION",
+  "payoff": "the parts of the rung-3 proof that are uniform in the rung (sieve, unit vectors, Pell, energy) and the one that is not (the collapse)",
+  "provenance": [
+   {
+    "anchor": "## 94. THE PARITY SIEVE",
+    "commit": "b7b2acf2",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 95. THE GEOMETRIC PROOF AT 2-POWER CONDUCTORS",
+    "commit": "9be3ec0b",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "(p_1, p_2)": {
+    "role": "split of T into halves A, B"
+   },
+   "K": {
+    "role": "number of terms"
+   }
+  },
+  "verified_how": "proofs on the page (harnesses o026cd, o026ce)"
+ },
  "M.parseval_hierarchy": {
   "area": "safety",
   "expr": "sum_{c odd mod 2h} |p_{2^a}(c)|^2 = (h/2)*D_a,   D_a = sum_u (m_a(u) - m_a(u + N_a/2))^2,  N_a = 2h/2^a;   D_0 = 2n,  D_1 = 2*delta",
@@ -2534,6 +2761,52 @@
   },
   "verified_how": "section 24, proved and checked 696/696; harness o026u_sign_operator.py"
  },
+ "M.silence_digit_system": {
+  "area": "safety",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.jet_principle_and_frobenius_descent_of_silence"
+   },
+   {
+    "kind": "about",
+    "to": "Q.odd_phase_termination"
+   }
+  ],
+  "expr": "R = F_p[mu]/(mu^K), K = p^m, mu = 1 - x, p >= 5, f = n + sum_{k>=1} g_k mu^k: the coefficient of mu^k in Phi(f) is L_n(k) g_k + R_k(g_1, .., g_{k-1}) with  L_n(k) = 3n(n-1) - 3n 2^k + 2 3^k (mod p)  (the linear part is triangular on mu^k since sigma_j(mu^k) = j^k mu^k + O(mu^{k+1}));  a silent f is forced at every digit with L_n(k) != 0 and free at the zeros K_n (n = 1: (3/2)^{k-1} = 1; n = 2: 3^k - 3 2^k + 3 = 0), subject to consistency;  at rung j the multiplier is an exponential polynomial sum_{l<=j} c_l(n) l^k: the spectrum of silence is a sum of geometric sequences mod p and silent records are Hensel-lifted from its kernel;  level 1 is unobstructed: #silent f = p^{|K_1|} + p^{|K_2|} (50, 56, 1342, 2366 at p = 5, 7, 11, 13); level 2 at p = 5 and 7, every size: the only 0/1-valued silent functions are singletons and pairs -- no set of size >= 3 in Z/25 or Z/49 is silent",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the digit system proved and asserted by perturbation at p = 5, 7, 11; level counts and the level-2 classifications finite (3125 + 46875 silent functions on Z/25; 343 + 67228 on Z/49). Level 1, classified: p = 5 has the extra multisets f = 1 + mu^3 - mu^4 and one with n = 2; p = 7 one with n = 2; no set lies over them at level 2",
+  "kind": "EQUATION",
+  "payoff": "silence at an odd prime as triangular linear algebra with geometric-sequence multipliers; the missing piece is the uniform statement across levels",
+  "provenance": [
+   {
+    "anchor": "## 89. THE STRUCTURE OF SILENCE AT AN ODD PRIME",
+    "commit": "790612e6",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 90. SILENCE IS A DIGIT SYSTEM",
+    "commit": "884e57b1",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "K_n": {
+    "role": "free digits"
+   },
+   "L_n(k)": {
+    "role": "digit multiplier"
+   }
+  },
+  "verified_how": "digit system proved; counts and level-2 classification exact (harnesses o026bz, o026ca, o026ca_level2_dfs)"
+ },
  "M.skeleton_identity": {
   "area": "safety",
   "expr": "e_3(S_0) = z^2 * y * V^3 * (1 + z^2)      -- the six-point skeleton",
@@ -2915,6 +3188,52 @@
   },
   "verified_how": "section 38, proved; harness o026af_escape_digit_law.py"
  },
+ "M.transfer_technique_counting_primes_by_the_product_formula": {
+  "area": "safety",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   },
+   {
+    "fence": "counting accidents through one congruence",
+    "kind": "kin",
+    "to": "M.accident_count_fermat_congruence"
+   },
+   {
+    "fence": "a single prime offers only size and conjugates; this uses both",
+    "kind": "kin",
+    "to": "K.cyclotomic.one_prime_offers_only_size_and_conjugates"
+   }
+  ],
+  "expr": "p = 1 mod 2h, P a degree-1 prime above p, T_n the pair-free n-sets (dilation-invariant): the primes above p are P_c = sigma_c(P) and P_c | e_3(T) iff P | e_3(cT), so exactly  #{T : P | e_3(T)}/|T_n| = (1/h) avg_T #{P' | p : P' | e_3(T)} -- counting configurations silent at one prime is counting primes silent for one configuration;  by Z-safety(3), N(e_3(T)) = prod_c |e_3(cT)| is a positive integer, so #{P' | e_3(T)} <= log_p N(e_3(T)), and AM-GM plus Jensen give  fraction of P-silent T <= (1/2) log_p(avg_T mean_c |e_3(T)_c|^2) <= (5/2) log_p n;  in the prize regime n <= 2h <= p^{1/32} this is <= 5/64: at most 8% of pair-free configurations are silent at the deployed prime, unconditionally",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "all three inequalities asserted at N = 16 (exhaustive) and N = 32 (sampled); the transfer identity exactly at N = 16, p = 17, 97, 257. TIV in this language [C]: avg_T v_p(N(T)) ~ h/p (measured fraction ~ 1/p at N = 16, 32, p = 17 .. 353). General recipe: an algebraic-integer invariant, a theorem that it is nonzero, an archimedean energy bound, and a symmetry acting transitively on the primes above p -- energy bounds the norm, the norm bounds the bad primes, symmetry transfers the count",
+  "kind": "INEQUALITY",
+  "payoff": "the first proved statement on the modular half: Z-safety(3) implies TIV with constant 5/64, by a method that applies to any DFT minor, discriminant or resultant of a symmetric family",
+  "provenance": [
+   {
+    "anchor": "## 100. THE TRANSFER TECHNIQUE",
+    "commit": "bed97241",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N(T)": {
+    "role": "norm of e_3(T)"
+   },
+   "P_c": {
+    "role": "Galois conjugate primes"
+   }
+  },
+  "verified_how": "proofs on the page (harness o026cj)"
+ },
  "M.triple_angle": {
   "area": "safety",
   "expr": "e_3 = (1 - i) * (sigma_3(mu) - mu^3) / 3",
@@ -2981,6 +3300,53 @@
    }
   },
   "verified_how": "elementary from the order of 3 mod 2h"
+ },
+ "M.unit_criterion_at_rung_three": {
+  "area": "safety",
+  "edges": [
+   {
+    "fence": "the same Newton criterion",
+    "kind": "kin",
+    "to": "M.newton_e3_criterion"
+   },
+   {
+    "fence": "TIV as the trace of a cyclotomic unit sigma_3(eta)/eta",
+    "kind": "kin",
+    "to": "M.tiv_count_is_the_trace_of_one_unit"
+   },
+   {
+    "fence": "the Pell step is this unit's cocycle on a half",
+    "kind": "kin",
+    "to": "M.surviving_mass_must_be_a_pell_number"
+   }
+  ],
+  "expr": "on the 2^m-gon p_3 = sigma_3(e_1), so Newton reads  e_3(T) = 0  <=>  sigma_3(f) = f (p_2 - e_2), f = e_1(T);  since f != 0 (pair-free, Lam-Leung) and N(sigma_3 f) = N(f), u := p_2 - e_2 = sigma_3(f)/f is a UNIT of Z[zeta_{2h}] of relative norm 1 down to Q(sqrt(-2)): the doubled points minus the pair-sums is the 3-cocycle of the resultant;  a unit has odd augmentation, eps(u) = n - C(n,2) = n(3 - n)/2, odd iff n = 1, 2 (mod 4): Kummer (n != 3) and the 2-adic mass law (n != 0 mod 4) are ONE parity; second digit: a silent set has (n - 1) sum T = v(e_1) (mod 2);  at N = p^a, p >= 5, rung 3 is a functional equation on the resultant alone, 2 sigma_3(f) + f^3 = 3 f sigma_2(f)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "asserted at h = 16, 32 and N = 25, 49; second digit on all 7168 sets with f | sigma_3(f) at h = 16, n = 6. For n >= 4 the unit has infinite order, so the finite step is that this specific unit is never p_2 - e_2. Simplified 2-power proof: energy (n <= 12) -> parity of the unit (n in {6, 9, 10}) -> splits by the sieve and unit vectors -> the symmetric hexagon (4,6) -> Pell (5,5)",
+  "kind": "IDENTITY",
+  "payoff": "rung 3 as a statement about rungs 1, 2 and one Galois element; two parity kills as one augmentation parity",
+  "provenance": [
+   {
+    "anchor": "## 98. THE UNIT CRITERION",
+    "commit": "ad4a6c6c",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "f": {
+    "role": "e_1(T)"
+   },
+   "u": {
+    "role": "p_2 - e_2, a unit"
+   }
+  },
+  "verified_how": "proofs on the page (harness o026ch)"
  },
  "M.unreachable_digits": {
   "area": "safety",

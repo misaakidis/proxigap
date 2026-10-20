@@ -7,13 +7,13 @@
 
 curves, divisors, Riemann-Roch, Brill-Noether, Prym varieties, isogenies and torsion points on subvarieties of tori (Manin-Mumford / Lang-Laurent). Reached for from 2026-09-20 when the census was read as speciality of a divisor and certificates as torsion points on a hypersurface.
 
-- 9 claim(s)
+- 11 claim(s)
 
 ## `D.coding` — coding theory
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 360 claim(s)
+- 379 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -31,7 +31,7 @@ NP membership, decidability, genericity-vs-hardness.
 
 Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric the program actually lives in.
 
-- 185 claim(s)
+- 196 claim(s)
 
 ## `D.dynamics` — dynamical systems / arithmetic chaos
 
@@ -49,7 +49,7 @@ Sperner layers, antichains, orbit structure on the cell lattice.
 
 ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
-- 51 claim(s)
+- 57 claim(s)
 
 ## `D.padic` — p-adic / ultrametric analysis
 
@@ -73,7 +73,7 @@ QFT, Shor, bond dimension, tensor-network states. Reached for in rounds 306-316 
 
 Nyquist sampling, mutual coherence, RIP, sparse recovery. Reached for when asking what an arithmetic accident looks like as a measurement failure.
 
-- 18 claim(s)
+- 19 claim(s)
 
 ## Regimes
 

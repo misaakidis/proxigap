@@ -8929,3 +8929,21 @@ Already in the corpus: the 16385 candidate's tombstone, the leading-exponent cro
   - three claims: (INT) factors but the collapse can carry at most 1.68 of the 3.73 bits; (O2Z) has two gaps and a field-free spectral route; the 16385 candidate failed three independent ways.
 
 With batches 126–132, every section of `notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md` (§§1–91) is now cited by the corpus.
+
+## Batch 133 — the round note's §§87–100: gaps in the closed safety(3) arc (synthesis scan, 2026-10-20)
+
+Most of the 2-adic arc (§§0–86) is in the corpus under other names, cited through other files: the L1/L2 laws, the E and N laws, the structure theorem, the cocycle ratio, the antipodal law, the born bounds, the Pell mass. What was missing:
+
+- **the jet principle**: ℤ[ζ_{p^a}] → F_p[ℤ/p^m] is a ring map, and silence descends by Frobenius;
+- the odd-phase termination conjecture, as a question (it gives a four-line proof of safety(3) on cyclic p-groups);
+- **the silence digit system**: multiplier L_n(k) = 3n(n−1) − 3n·2^k + 2·3^k; termination at level 2 for p = 5, 7;
+- the arc lemma (local safety at every conductor);
+- the energy constant 12 is rigid, with the one-dilation alignment conjecture;
+- **the unit criterion** σ₃(f) = f(p₂ − e₂): Kummer and the 2-adic mass law are one augmentation parity;
+- the parity sieve and the geometric kit;
+- **the F_T dictionary and the non-lacunarity conjecture** (safety at every rung as Chebotarev for prime-power DFT minors);
+- **the transfer technique**: count primes by the product formula; ℤ-safety(3) ⟹ at most 5/64 of configurations are silent at the deployed prime.
+
+The transfer technique is the one general method in this batch. It works for any symmetric family's minor, discriminant or resultant: energy bounds the norm, the norm bounds the bad primes, and symmetry transfers the count.
+
+The views were rebuilt after batch 132: 0 problems. README counts updated to 533 claims, 1349 formulas, 88 questions and 118 closed.
