@@ -1,0 +1,920 @@
+{
+ "M.dark_phases_are_progressions_and_gaps_do_not_descend": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.gap_theorem_for_augmented_multisets"
+   },
+   {
+    "fence": "the gap side: four equivalent forms of a gap; here the gap against the progression",
+    "kind": "kin",
+    "to": "K.combinatorics.a_gap_has_four_equivalent_forms_and_none_counts"
+   }
+  ],
+  "expr": "on the records e_k(S) (the Fourier coefficients of the chord-product wave): a GAP is an interval of zeros, a PROGRESSION a residue class of zeros (a dark phase: phase p dark iff e_k(S) = 0 for all k = deg P - p mod M, a rotation statement), a PALINDROME F_{2p-k} = zeta^{c(k-p)} F_k (a reflection statement);  under the fold P_{S^2}(w) = (-1)^t (A(w)^2 - w B(w)^2): progressions refine, a palindrome about an axis through the folded point descends, a gap does NOT descend (the quadratures keep half-length gaps and their squares and cross term fill the interval);  the gap -> progression conversion is exact only where a vanishing sum of 2-power roots of unity is available: p_k(T) = 0 for odd k forces T antipodal (281-A), p_{2k'}(T) = 2 p_{k'}(T') hands the rest to the fold, so a gap [1, a-1] at D empty forces mu_M-periodicity, M = 2^{ceil(log2 a)}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any 2-power conductor in characteristic zero for the conversion; with a head d > 0 the odd conditions read p_k(T) = p_k(Xi) for d virtual points (the stability of 281-A, the window theorem's content), and with the line's factor D they are no longer vanishing-sum statements. The line reads progressions; (O2Z) asks about gaps; the certificate never sees the set's Gram matrix, only the line's Hankel matrix",
+  "kind": "IDENTITY",
+  "payoff": "names the distinction (gap vs progression vs palindrome) that separates what (O2Z) asks from what the line's equations read, and says where the conversion is a theorem",
+  "provenance": [
+   {
+    "anchor": "## 58. The matrices and their equations in trigonometric form",
+    "commit": "5e27ac03",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 59. The progression/gap distinction for (O2Z)",
+    "commit": "3a746cbd",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M": {
+    "role": "period"
+   },
+   "e_k(S)": {
+    "role": "records"
+   }
+  },
+  "verified_how": "proof on the page; norm identity on every gapped set of mu_16; conversion by enumeration (harness o026ds)"
+ },
+ "M.dihedral_stratum_outgrows_c1_in_certificates": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.gap_theorem_for_augmented_multisets"
+   },
+   {
+    "kind": "about",
+    "to": "Q.mixed_stratum_reopens_the_answer_point"
+   },
+   {
+    "fence": "the same per-Klein-orbit option count, there weighted by size",
+    "kind": "kin",
+    "to": "M.mixed_stratum_skeleton_generating_function"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "3a746cbd",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md",
+    "kind": "COMPUTATION",
+    "measures": "certificate-set censuses of the dihedral and pinned periodic strata on the level-2 structured line",
+    "null": "C_1 = binom(n'-1, m'-1), the census unit",
+    "scale": "n = 16 .. 512 by transfer matrix; equal to the engine's certificate sets at n = 16, 32",
+    "verdict": "dihedral certificate census has a strictly larger exponent than C_1; pinned periodic is (n/4) C_1"
+   }
+  ],
+  "expr": "the deck involution and the mirror s -> -x/s generate a Klein four-group acting freely on mu_n (n/4 orbits {s, -s, -x/s, x/s}); a set of the dihedral family takes from each orbit nothing, one antipodal pair, one mirror pair, or the whole orbit (six options per four points);  exact transfer-matrix censuses (bits): n = 16: dihedral 3.58, pinned periodic 6.49, C_1 4.39;  32: 12.55, 15.28, 12.29;  64: 31.61, 31.98, 27.98;  128: 71.57, 64.58, 59.58;  256: 152.85, 129.13, 123.13;  512: 316.81, 257.65, 250.65;  dihedral/C_1 = 0.57, 1.20, 12.3, 4.1e3, 8.9e8, 8.3e19 (about 0.62 against 0.49 bits per point), pinned periodic = (n/4) C_1 exactly",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "level-2 structured line, rung 3, one hole. The certificate census, not the gamma census: (O2Z) read on SETS fails on this line ((32,16,3): 5992 = 1.20 C_1 non-periodic certificate sets carrying 4241 of the 6271 bad gamma). For the gamma census to stay near C_1 the dihedral certificate -> gamma collapse would have to grow like 2^4, 2^12, 2^30 at n = 64, 128, 256. The dihedral stratum has been seen only at M = 2",
+  "kind": "EQUATION",
+  "payoff": "the open question about layer two is not its size but whether it exists at the prize rung: in certificates it outgrows C_1 at M = 2",
+  "provenance": [
+   {
+    "anchor": "## 59. The progression/gap distinction for (O2Z)",
+    "commit": "3a746cbd",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "C_1": {
+    "role": "binom(n'-1, m'-1)"
+   }
+  },
+  "verified_how": "transfer matrices equal to the certificate sets at n = 16, 32 (harness o026ds); n = 256, 512 from the scratch run of the same matrices"
+ },
+ "M.emergent_symmetry_theorem_for_the_remainder_form": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.remainder_form_of_the_certificate"
+   },
+   {
+    "kind": "about",
+    "to": "M.gap_theorem_for_augmented_multisets"
+   },
+   {
+    "fence": "the sub-period strata Rot_{M'} with M' | M",
+    "kind": "kin",
+    "to": "M.horizon_lemma_subperiod_shape"
+   }
+  ],
+  "expr": "n = 2^m, F containing mu_{2n}, M = 2^k, 2 <= M <= n/4, x = zeta^{e'} a half-point: the deep-hole fibre Lambda = {u : u^M = x} is a mu_M-coset off the polygon, with stabiliser Gamma_M(x) = {s -> omega s : omega in mu_M} u {s -> c/s : c^M = x^2}, dihedral of order 2M;  (i) sufficiency [P]: S in Rot_M (S = pi^{-1}(B) u K, |K| = M - 2 free, or |K| = 2M - 2 with (P_B)_0 = zeta^{j-e'} pinned) is a certificate with gamma = -G(x)/(G_0 + zeta^j G_{m'}) iff G_0 + zeta^j G_{m'} != 0; the free denominator can vanish only if j = 0 mod M, the pinned stratum exists only if j = M/2 mod M; S in Ref_2 (M = 2) is a certificate with the sine-ratio gamma;  (ii) necessity [C]: every certificate at rung M + 1 lies in Rot_{M'} for some 2 <= M' | M with |K_{M'}| <= 2M' - 2, or M = 2 and S in Ref_2;  (iii) field-freeness [P] given (ii)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "structured line family. (i) on 3000 sampled Rot_M sets per line at M = 2, 4, 8; the iff exhaustively at (32,16,5), j = 4: 613 free sets = 565 certificates + 48 with zero ends. (ii) with no exception on seven lines at rung M + 1: (32,16,3) 5005 + 43785 + 6520 = 55310; (16,8,3) 21 + 105 + 12; (32,16,5) j = 6: 613 + 82061 + 188 + 9; (32,16,9) 79; (16,8,5) 3, 3 + 557. Rung M + 2: pure rotation with |K_{M'}| = M' - 3 mod M', <= 2M' - 3; no reflection. Same certificate sets at q = 1179649 and 268435649",
+  "kind": "EQUATION",
+  "payoff": "(O2Z) on the line as one precise statement with two proved endpoints (empty defect, round note 99; the singularity, image note 62)",
+  "provenance": [
+   {
+    "anchor": "## 69. The emergent-symmetry theorem for the remainder form",
+    "commit": "aa9d8654",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "CONJ",
+  "symbols": {
+   "Gamma_M(x)": {
+    "role": "stabiliser of the deep-hole fibre"
+   },
+   "Ref_2": {
+    "role": "reflection stratum"
+   },
+   "Rot_M": {
+    "role": "rotation strata"
+   }
+  },
+  "verified_how": "(i) proved; (ii) exact census at n = 16, 32 (harness o026ec)"
+ },
+ "M.fold_of_the_two_polygons": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.folded_hankel_pencil_degree_rule"
+   },
+   {
+    "fence": "the round note's decimation; here both polygons at once",
+    "kind": "kin",
+    "to": "M.decimation_lemma"
+   },
+   {
+    "fence": "the FRI fold as a line through the two quadratures",
+    "kind": "kin",
+    "to": "M.fri_fold_zero_survives_one_challenge"
+   }
+  ],
+  "expr": "dihedral polygon: the fold theta -> 2 theta gives D_n -> D_{n/2}, onto, kernel {1, R_pi} (the deck involution); antipodal vertices merge, perpendicular axes merge, half-points go to half-points, and a horizon reflection through the folded point has M lifts kappa_t = e + t n/M at level M (one per deck character);  Reed-Solomon polygon: RS[mu_n, N] = pi^* RS[mu_{n/2}, N/2] (+) z pi^* RS[mu_{n/2}, N/2];  for any word c, s_{2i}(c) = s_i(c^+), c^+(w) = c(sqrt w) + c(-sqrt w), and s_{2i+1}(c) = s_i(c^x), c^x(w) = sqrt w (c(sqrt w) - c(-sqrt w)): the syndromes interleave the fibre-sum and the twisted fibre-difference;  a line u + gamma w folds to the two horizon lines u^+ + gamma w^+ and u^x + gamma w^x with the SAME gamma",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field containing mu_n, char != 2. FRI's fold f_e + beta f_o is a random line through the two quadratures; the prize's line is the same object with gamma in the role of beta. The chord-product wave folds by P_S(phi) P_S(phi + pi) = P_{S^2}(2 phi); every symmetry of D_n descends because the half-turn is central",
+  "kind": "IDENTITY",
+  "payoff": "the one statement §53-§60 use silently: why the line's Hankel matrix is one folded Hankel matrix per phase, and why a line descends with its gamma",
+  "provenance": [
+   {
+    "anchor": "## 60. The dihedral induction from the horizon, in trigonometric form",
+    "commit": "16e82ad1",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 61. How the fold folds the two polygons",
+    "commit": "10e026b6",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c^+": {
+    "role": "fibre-sum word"
+   },
+   "c^x": {
+    "role": "twisted fibre-difference word"
+   },
+   "kappa_t": {
+    "role": "lifts of the horizon reflection"
+   }
+  },
+  "verified_how": "elementary, checked (harness o026du)"
+ },
+ "M.folded_hankel_pencil_degree_rule": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.structured_line_polyphase_criterion"
+   },
+   {
+    "fence": "the Hankel kernel form of the round note",
+    "kind": "kin",
+    "to": "M.piercing_is_a_linear_recurrence"
+   }
+  ],
+  "expr": "certificate <=> (H_u + gamma H_w) v_T = 0 (a polygon locator in the kernel of the line's Hankel pencil); on a carrier line (H_sigma v_T)_j = (H_s Q_p)_alpha, j = M alpha + (M-1-p): one folded Hankel matrix per phase on the diagonal cells of the checkerboard;  on the horizon the line is h(gamma)_i = x^i + gamma([i = 0] + zeta^{m'}[i = m']) (a geometric sequence with two end spikes); no Q of degree <= m' - 2 annihilates it, so every phase of a certificate is dark, or of degree m' (one condition), or m' - 1 (base point plus end-proportionality);  within one hole period the census is a staircase of dark phases (M = 4: rungs 5, 6, 7, 8 carry 613, 38, 1, 0 certificates)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "structured line family; degree rule checked on every certificate at seven rungs, n = 32. The set's own Hankel matrix H_T[i,j] = p_{i+j}(T) has the locator in its kernel and the folded power sums on its diagonal",
+  "kind": "EQUATION",
+  "payoff": "every phase of a certificate is dark or critical; the census within a hole period is a staircase",
+  "provenance": [
+   {
+    "anchor": "## 55. The equations on the matrix and its diagonal",
+    "commit": "3246f3c7",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 56. The folded pencil explored",
+    "commit": "f87b618e",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Q_p": {
+    "role": "phase p"
+   },
+   "h(gamma)": {
+    "role": "the folded line sequence"
+   }
+  },
+  "verified_how": "proofs on the page; exact checks (harnesses o026do, o026dp)"
+ },
+ "M.m2_extra_row_is_281a_and_the_rank_condition_is_tanh_additive": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.emergent_symmetry_theorem_for_the_remainder_form"
+   },
+   {
+    "fence": "tanh of a sum of artanh over the set, the same addition law",
+    "kind": "kin",
+    "to": "M.record_tangent_is_an_einstein_sum"
+   },
+   {
+    "fence": "the same Cayley ratio prod (h - sigma)/(h + sigma) of a product read from a deep hole and its negative",
+    "kind": "kin",
+    "to": "M.four_hole_law"
+   }
+  ],
+  "expr": "rung 3, M = 2, P = A(z^2) + z B(z^2): certificate iff (1) A(x) P_1 = B(x)(P_0 + zeta^j) and (2) x P_1 = zeta^j P_{2m'-1};  (2) is sum_s (zeta^j s - x omega s^{-1}) = 0, a signed vanishing sum, so with c := x omega zeta^{-j}: S = A u R', A antipodal, R' pair-free and phi_c-symmetric (phi_c(s) = c/s);  with F = prod_i (z^2 - w_i z + c), w_i = r_i + c/r_i, alpha = x + c, s_i = w_i u/alpha: (1) is  prod_i (alpha - w_i u)/(alpha + w_i u) = (alpha - (sum w_i) u)/(alpha + (sum w_i) u),  i.e. tanh(sum_i artanh s_i) = sum_i s_i;  the s_i are real, s_i = cos(theta_i - psi/2)/cos(psi/2) (c = x e^{i psi});  two orbits (p' = 2) impossible; at the pole c = -x every factor is -1 and the condition is p' odd (the reflection stratum)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "structured line at M = 2. The block is transparent (E_0 and F_0 cancel; it enters only through c). p' = 1 is the pinned stratum. Checked on every certificate of (32,16,3) and (16,8,3); 0 of 2000 two-orbit sets satisfy (1). At n = 16, (2) follows from (1) exhaustively (138 of 4368 satisfy (1), 170 satisfy (2), 138 both)",
+  "kind": "IDENTITY",
+  "payoff": "(ii) at M = 2 reduced to one statement about real numbers attached to one reflection of the polygon",
+  "provenance": [
+   {
+    "anchor": "## 70. Clause (ii) at `M = 2` in closed form",
+    "commit": "d8fdd917",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c": {
+    "role": "x omega zeta^{-j}"
+   },
+   "p'": {
+    "role": "number of phi_c-orbits in R'"
+   },
+   "s_i": {
+    "role": "real orbit invariant"
+   }
+  },
+  "verified_how": "proof on the page; exact checks (harness o026ed)"
+ },
+ "M.non_periodic_certificates_are_one_mirror_identity": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.only_symmetries_are_deck_and_one_mirror"
+   },
+   {
+    "kind": "about",
+    "to": "M.structured_line_row_parity_trichotomy_and_horizon_pin"
+   }
+  ],
+  "expr": "S = T u {r} = (antipodal block A) u (residual R): the non-periodic certificates are exactly the sets whose residual is a union of an ODD number p of mirror pairs {s, zeta^c/s} about c = e' + n/2 (the antipode of the folded point), with the horizon pin omega(S) = m' + n/2;  F_{2p-k} = zeta^{c(k-p)} F_k for the residual; the hidden phase vanishes iff p is odd; end-proportionality is automatic; gamma = -zeta^{cp - m' - n/2} E(x) F_o(x)/F_1;  the mirror pairs are the odd lift (with the sheet flip) of the horizon reflection w -> x^2/w; the even lift gives no certificate",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "structured line family; exact set equality on eight lines at (32,16,3) and (16,8,3) (5992, 3048, 3292, 3048, ...). The census is a product: blocks satisfying the pin x odd mirror residuals. Cayley atoms at u^2 = x: lambda_u(s) lambda_u(-s) = 1, lambda_u(s) lambda_u(-x/s) = -1",
+  "kind": "IDENTITY",
+  "payoff": "the non-periodic certificates in closed form: blocks satisfying the pin times odd mirror residuals",
+  "provenance": [
+   {
+    "anchor": "## 52. The identity behind the non-periodic certificates",
+    "commit": "1614d929",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 53. The geometric induction from the horizon, made exact",
+    "commit": "a4a0368c",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c": {
+    "role": "mirror centre e' + n/2"
+   },
+   "p": {
+    "role": "number of mirror pairs"
+   }
+  },
+  "verified_how": "identity proved; set equality exact (harnesses o026dl, o026dm)"
+ },
+ "M.paired_phase_identity_and_reflection_closes_only_at_m2": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.non_periodic_certificates_are_one_mirror_identity"
+   },
+   {
+    "kind": "about",
+    "to": "M.twist_phase_selection_rule"
+   },
+   {
+    "fence": "the condition zeta^j = x^{m'} is theta = 0",
+    "kind": "kin",
+    "to": "M.twist_defect_is_the_phase_angle"
+   }
+  ],
+  "expr": "F mirror about kappa with p pairs (F_{2p-k} = zeta^{kappa(k-p)} F_k): phase q pairs with phase 2p - q mod M, and when zeta^{kappa M} = x^2 (exactly the lifts kappa_t) Q_{2p-q}(x) = zeta^{kappa(q-p)} x^I Q_q(x), I = (2p - 2q)/M, with reversed ends;  two swapped phases share the base point automatically iff zeta^j = x^{m'} (j = m'e' mod n); at M >= 4, e' is even, so the standard line (j = m', odd) never satisfies it;  the mirror identity leaves M/2 - 1 agreements between swapped pairs and live self-paired phases: at M = 2 none (the certificate closes for free), at M = 4 one, satisfied on the mirror family only by periodic sets -- every M = 4 mirror certificate is periodic-plus-defect",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "structured line family. (32,16,5), carrier {0,1,2}, lines j = m'e': the 75 mirror certificates about the odd lifts are 67 two-coset pinned sets with a mirror-symmetric defect plus 8 sets of six antipodal pairs and one mirror pair; none with fewer than four antipodal pairs. [X] image note 60.3 'the reflection stratum at M = 4 is real' withdrawn by 63.3",
+  "kind": "IDENTITY",
+  "payoff": "reflection is a stratum of its own only at the first level above the horizon; everywhere else it is a symmetry of the defect of a periodic set",
+  "provenance": [
+   {
+    "anchor": "## 60. The dihedral induction from the horizon, in trigonometric form",
+    "commit": "16e82ad1",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 63. The open piece closes, negatively",
+    "commit": "d0e3cd20",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "I": {
+    "role": "(2p - 2q)/M"
+   },
+   "kappa": {
+    "role": "mirror axis exponent"
+   }
+  },
+  "verified_how": "identities proved; M = 4 census exact (harnesses o026dt, o026dw)"
+ },
+ "M.rectangle_table_and_horizon_split": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.non_periodic_certificates_are_one_mirror_identity"
+   },
+   {
+    "kind": "about",
+    "to": "M.dihedral_stratum_outgrows_c1_in_certificates"
+   }
+  ],
+  "expr": "antipodal pair: resultant 0, product -v^2 (a block enters only through E_0 = e^{2i sum theta}: the pin is the sum of the diameters' angles mod pi);  odd-lift mirror pair {s, -x/s}: s - x/s = 2i e^{i vartheta/2} sin(theta_s - vartheta/2), collinear along the odd axis, product zeta^c;  even-lift side: perpendicular, product -zeta^c;  full rectangle: sum 0, product zeta^{2c};  the ends see the residual's SUM and the evaluation its PRODUCT: F_1 = -(-x)^{p-1} sum_j w_j, F_o(x) = -x^{(p-1)/2} prod_j w_j;  each mirror pair flips the sign of the chord product between the deep holes, (u - s)(u + x/s) = -(-u - s)(-u + x/s), so P(u) = (-1)^p P(-u);  horizon split omega(S) = omega(block) + p c, so the pin omega(S) = m' + n/2 selects which (block, residual) splits occur",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "(32,16,3), e = 1, odd axis c = 17. Split verified on all 5992 dihedral certificates; it explains why the pure 7-pair mirror set exists at e = 1 (7*17 = 119 = 23 = m' + n/2 mod 32) and not at e = 3. The residual's magnetisation sum_j w_j is never 0 over all odd-p residuals about c = 17 (0 of 16368)",
+  "kind": "IDENTITY",
+  "payoff": "the dihedral gamma as a product over a sum of collinear vectors; the two lifts are told apart by the direction of the resultant",
+  "provenance": [
+   {
+    "anchor": "## 64. The vector / vertex reading",
+    "commit": "ce70309a",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c": {
+    "role": "odd axis exponent"
+   },
+   "w_j": {
+    "role": "s_j - x/s_j, the pair resultant"
+   }
+  },
+  "verified_how": "identities proved; split exact (harness o026dx)"
+ },
+ "M.remainder_form_of_the_certificate": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "fence": "the phase-matrix form of the same rank condition",
+    "kind": "kin",
+    "to": "M.phase_matrix_certificate_equation"
+   },
+   {
+    "fence": "the round note's rank-one window form for a general pencil",
+    "kind": "kin",
+    "to": "M.pencil_is_its_bezoutian"
+   },
+   {
+    "kind": "about",
+    "to": "M.structured_line_polyphase_criterion"
+   }
+  ],
+  "expr": "on a carrier line (folded point x, twist zeta^j, level M) gamma is bad at rung M + 1 iff some S (|S| = D - 2, D = M(m'+1)) has  P_S mod (z^M - x) = -gamma (P_low + zeta^j P_top)  and  x Q_{M-1}(x) = -gamma zeta^j P_{Mm'-1}, the two sides not both zero;  i.e. the 2 x (M+1) matrix with rows (rho, rho'), (eps, eps') has rank one, rho = P_S mod (z^M - x) = (Q_q(x))_q the locator at the M deep holes, eps = (P_q + zeta^j P_{Mm'+q})_q the ends;  rung M + k reads rows 0..k-1 of z P mod (z^M - x);  rotation: P = G(z^M) K, deg K < M gives rho = G(x) K, eps = (G_0 + zeta^j G_{m'}) K, proportional for every K",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "structured line family; verified on every certificate of (32,16,3), (32,16,4), (32,16,5), (32,16,9). In words: the values of the locator at the deep holes are proportional to its ends. Its M minors are elements of Z[zeta], each a signed sum of products of points of S",
+  "kind": "EQUATION",
+  "payoff": "the hard core of the safety half as one statement about one object: which sets have their locator's values at the deep holes proportional to its ends",
+  "provenance": [
+   {
+    "anchor": "## 66. The remainder form",
+    "commit": "237f167f",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 69. The emergent-symmetry theorem for the remainder form",
+    "commit": "aa9d8654",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": {
+    "role": "M(m'+1)"
+   },
+   "eps": {
+    "role": "ends vector"
+   },
+   "rho": {
+    "role": "remainder vector"
+   }
+  },
+  "verified_how": "proof on the page; exact checks (harness o026dz)"
+ },
+ "M.singularity_end_one_coset_plus_free_points": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "fence": "the same singularity, there on the error side (every close codeword even)",
+    "kind": "kin",
+    "to": "M.singularity_tower"
+   },
+   {
+    "kind": "about",
+    "to": "M.answer_point_leading_exponent_crossing"
+   },
+   {
+    "kind": "about",
+    "to": "M.structured_line_polyphase_criterion"
+   }
+  ],
+  "expr": "at M = n/4 (m' = 1, horizon mu_4) on a genuine line the top phase is dark and every live phase has base point rho = -(gamma zeta^j + x)/(1 + gamma), so P = (z^M + rho) B(z), deg B = M - 2: one full mu_M-coset plus M - 2 free points, and gamma_omega = -(x - omega)/(zeta^j - omega), one bad parameter per horizon point omega whose coset meets the holes;  unfold M -> M/2: m' -> 2m' + 1, Q'_q(y') = Q_q(y'^2) + y' Q_{q+M/2}(y'^2), the free stratum's base grows from one point to |G| = m' = n'/2 - 1, and its base census with one hole is C_1 = binom(n'-1, m'-1) at every level;  a level-M carrier line is the unfold of a level-M/2 line iff its carrier is self-similar, c(x) = c_low(x)(1 + lambda x^{M/2})",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "structured line family. Checked: (32,16,9), M = 8, holes {0..6}: #Bad 4 = |mu_4|, 79 certificates, each one coset plus six free points; (16,8,5): #Bad 3. Gamma-collapse of the free stratum 5005 -> 2030 (x2.47) at n' = 16 and 21 -> 16 (x1.31) at n' = 8, the corpus's layer-one counts; at (32,16,5) 46 bases give 46 distinct gamma. A full carrier such as {0,1,2} is not self-similar",
+  "kind": "EQUATION",
+  "payoff": "the base case of the leading-exponent crossing: four parameters at the top, the exponent of C_1 doubling per unfold against a fixed budget, the layer-one collapse as the correction",
+  "provenance": [
+   {
+    "anchor": "## 62. The unfold, with induction from the singularity",
+    "commit": "8d558f01",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B": {
+    "role": "free part"
+   },
+   "lambda": {
+    "role": "self-similarity ratio"
+   },
+   "omega": {
+    "role": "horizon point"
+   }
+  },
+  "verified_how": "proof on the page; exact checks (harness o026dv)"
+ },
+ "M.structured_line_census_is_characteristic_zero": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "fence": "the same characteristic-zero verdict at rung 2",
+    "kind": "kin",
+    "to": "K.cyclotomic.rung2_census_is_the_characteristic_zero_census"
+   },
+   {
+    "fence": "over F_97, F_193 E4 fails; here the structured line is char-0 at every q >= 97",
+    "kind": "kin",
+    "to": "K.coding.e4_needs_a_characteristic_zero_input"
+   }
+  ],
+  "expr": "strata with deg K <= 2M - 2 compare only single roots of unity (G_0 != -zeta^{m'}, or the pin G_0 = zeta^{m'-e'}), and roots of unity of order n | r - 1 are distinct mod r: those strata have the same census over Qbar and over every admissible F_r, with no accident;  every non-periodic certificate measured is structural (all minors vanish in Z[zeta]): 12/12 at (16,8,3), 6520/6520 at (32,16,3); a second prime gives the same certificate sets; at (16,8,3) the certificate set is the char-0 set at every q = 1 mod 16 with q >= 97, and the one genuine accident is at q = 17 (F_17^x = mu_16)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "structured line family, conductors 16, 32; 24 lines at two primes all identical certificate sets (8 with gamma-collisions at the smaller prime, the safe direction); all 60 random general lines carry 0 certificates. Field-free mechanism: a stratum whose only non-automatic condition compares single roots of unity is decided identically in every field",
+  "kind": "EQUATION",
+  "payoff": "the structured line is field-free: its strata compare single roots of unity",
+  "provenance": [
+   {
+    "anchor": "## 51. (K) in polyphase form",
+    "commit": "6c8bb2e0",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 57. The twist-phase selection rule, (Dark) retracted",
+    "commit": "2c9cf35e",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "K": {
+    "role": "defect"
+   },
+   "M": {
+    "role": "clique size"
+   }
+  },
+  "verified_how": "exact Z[zeta_32] arithmetic and survey (harness o026dk; data/o026_survey_20260925.jsonl)"
+ },
+ "M.structured_line_gamma_is_a_chord_product_wave": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.structured_line_polyphase_criterion"
+   },
+   {
+    "kind": "about",
+    "to": "M.non_periodic_certificates_are_one_mirror_identity"
+   },
+   {
+    "fence": "products of tangents from one point over the set; here the hidden-phase parity",
+    "kind": "kin",
+    "to": "M.record_tangent_is_an_einstein_sum"
+   }
+  ],
+  "expr": "angles theta_s = 2 pi s/n, folded point x = zeta^{e'} at angle vartheta, deep hole u = sqrt x at vartheta/2:  pinned stratum gamma = -G(x)/G_0 = -prod_i (1 - x/y_i), |gamma| = prod_i 2|sin((vartheta - theta_i)/2)| (log|gamma| = the logarithmic potential of the clique base at the folded point);  free stratum |gamma| = prod_i 2|sin((vartheta - theta_i)/2)| / 2|cos((theta_G - 2 pi m'/n)/2)|;  the pin G_0 = zeta^{j-e'} reads sum_i theta_i = 2 pi (j - e')/n + pi deg G (mod 2 pi): an angular centroid;  hidden phase: prod_{s in residual} tan((vartheta/2 - theta_s)/2) = (-1)^{p+1};  dihedral stratum gamma = (root of unity) E(x) prod_j sin(theta_j - vartheta/2) / sum_j sin(theta_j - vartheta/2), one angle per mirror pair",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "structured line family; exact in Z[zeta] on all 43785 + 5005 (rung 3) and 613 (rung 5) periodic certificates and all 6520 non-periodic ones. The sheet flip theta_j -> theta_j + pi negates every sine and leaves the ratio invariant for p odd; the second gamma-collapse is the coincidence of this ratio between different triples of angles",
+  "kind": "IDENTITY",
+  "payoff": "every bad gamma of the structured line as a trigonometric product: the two mechanisms differ only in the residual factor (a chord, or prod sin / sum sin)",
+  "provenance": [
+   {
+    "anchor": "## 58. The matrices and their equations in trigonometric form",
+    "commit": "5e27ac03",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "p": {
+    "role": "number of mirror pairs"
+   },
+   "theta_i": {
+    "role": "angles of the clique base"
+   },
+   "vartheta": {
+    "role": "angle of the folded point"
+   }
+  },
+  "verified_how": "identities on the page; exact mod q and numerically (harness o026dr)"
+ },
+ "M.structured_line_polyphase_criterion": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "fence": "the phase-matrix note's form of the same isotypic decomposition",
+    "kind": "kin",
+    "to": "M.phase_matrix_certificate_equation"
+   },
+   {
+    "fence": "the round note's decimation of the line, here on the structured line",
+    "kind": "kin",
+    "to": "M.decimation_lemma"
+   },
+   {
+    "fence": "one added point moves one phase",
+    "kind": "kin",
+    "to": "M.rung_is_one_phase"
+   }
+  ],
+  "expr": "rung a = M + 1, P := c V_T the hole-completed locator: W_j = P_{M-1-j} + zeta^{m'} P_{D-1-j}, U_j = sum_i zeta^{e'i} P_{Mi+M-1-j} (the (M-1-j)-th polyphase component at the folded point, paired with the two ends);  (T, gamma) is a certificate iff every phase Q_p of P has pt(Q_p) := [Q(x) : Q_0 + zeta^{m'} Q_{m'}] = [-gamma : 1] or is hidden, plus end-proportionality of the top phase;  with P = G(z^M) K(z) (G the clique base, K the defect) every phase is G times a phase of K, so for deg K < M the certificate is a condition on G alone, gamma = -G(x)/(G_0 + zeta^{m'} G_{m'}), and the defect is census-free;  phases are the isotypic components of the deck group: z^p Q_p(z^M) = (1/M) sum_{omega^M = 1} omega^{-p} P(omega z)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "structured line family of the image note (2026-09-25); verified on every certificate of five lines and on all 55310 + 613 certificates of the two main lines. Rung 2 (M = 1) is one horizon fibre (P_0 = zeta^{m'-e'}). At rung 5 ((32,16,5), carrier {0,1,2}) the census is closed form: three full mu_4-cosets plus <= 2 loose points containing the holes, 613 exactly",
+  "kind": "IDENTITY",
+  "payoff": "the certificate as a condition on the clique base alone, phase by phase; the defect is census-free",
+  "provenance": [
+   {
+    "anchor": "## 49. The rows of the structured line are polyphase components",
+    "commit": "399c090c",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 50. The induction across octaves on the structured line",
+    "commit": "5ab06ccc",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 53. The geometric induction from the horizon, made exact",
+    "commit": "a4a0368c",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": {
+    "role": "clique base locator"
+   },
+   "K": {
+    "role": "defect"
+   },
+   "P": {
+    "role": "hole-completed locator c V_T"
+   }
+  },
+  "verified_how": "proofs on the page; exact checks (harnesses o026di, o026dj, o026dm)"
+ },
+ "M.structured_line_row_parity_trichotomy_and_horizon_pin": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "fence": "the same level-2 structured line and its twist stratum",
+    "kind": "kin",
+    "to": "M.mixed_stratum_twist_decomposition"
+   },
+   {
+    "kind": "about",
+    "to": "Q.mixed_stratum_reopens_the_answer_point"
+   }
+  ],
+  "expr": "structured one-hole line at rung 3 (carrier x - zeta^r, s^u = evaluation at zeta^e, s^w = e_0 + zeta^{m'} e_{m'}): every certificate has pattern A (all rows live), B (only the odd row: exactly the antipodal family) or C (only even rows); every twist certificate is type C;  the odd row is one binomial W_1 = -zeta^r v_0 + zeta^{m'} v_t, so hiding it pins the locator's constant term: omega(T u {r}) = m' + n/2 = 3n/4 - 1 (one horizon);  for t odd the t-subsets are exactly equidistributed over the horizon, so the pin costs exactly 1/n",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "(16,8,3): A 96, B 21, C 21; (32,16,3): A 42324, B 5005, C 7981 (exact). [X] the orbifold S-relation (twisted census = DFT of the signed untwisted census) is false; [X] the (Pin) conjecture does not lift to rung 5 (round note 49 of this file)",
+  "kind": "EQUATION",
+  "payoff": "the first structural fact about the twist stratum: hiding the odd row pins one horizon and costs exactly 1/n",
+  "provenance": [
+   {
+    "anchor": "## 48. The twist stratum hides the odd window row",
+    "commit": "5626e7af",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 49. The rows of the structured line are polyphase components",
+    "commit": "399c090c",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "m'": {
+    "role": "n/4 - 1"
+   },
+   "omega(T)": {
+    "role": "the horizon: sum of log x mod n"
+   }
+  },
+  "verified_how": "pin proved; trichotomy exact at two conductors (harnesses o026dh, o026di)"
+ },
+ "M.superposition_pin_equation": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.superpositions_break_field_freeness"
+   },
+   {
+    "fence": "an accident of the superposition pin is a cancellation that exists only on the long circle F_r^x",
+    "kind": "kin",
+    "to": "C.aliasing"
+   }
+  ],
+  "expr": "remainder form summed over atoms: sum_k w_k (P mod (z^M - x_k)) = -gamma (P_low + zeta^j P_top);  free stratum (deg K < M): unconditional, gamma = -sum_k w_k G(x_k)/(G_0 + zeta^j G_{m'});  pinned stratum (M = 2, K = (z-s)(z-s'), s' != -s): sum_k w_k (x_k - zeta^j/G_0) G(x_k) = 0 -- the G-weighted centroid of the atoms must be the root of unity zeta^j/G_0 -- and gamma = -sum_k w_k G(x_k)/G_0;  reflection: two half-point atoms have two mirror axes and no set satisfies both;  a polygon-point (vertex) atom is killed by the locator: every T containing its two lifts is a certificate for gamma = 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "(32,16,3), M = 2, hole 0, ends word e_0 + zeta^7 e_7, q = 1179649 and q' = 786433. For one atom the pin is G_0 = zeta^{j-e'} (single roots of unity, field-free); for several it compares sums of roots of unity and has F_q accidents at about the generic rate (trials)/q: line zeta^15 + zeta^29 has 5024 certificates at q (a pinned block {1,4,6,10,11,14}, no identity over C) and 5005 at q'. Vertex atom zeta^2: 54630303 certificates, #Bad 2180",
+  "kind": "EQUATION",
+  "payoff": "the excess over the free stratum on a general line is a count of F_q-solutions of one generic equation per block: Step B in its original form",
+  "provenance": [
+   {
+    "anchor": "## 68. The superposition test",
+    "commit": "aa9d8654",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "w_k": {
+    "role": "atom weights"
+   },
+   "x_k": {
+    "role": "atom points"
+   }
+  },
+  "verified_how": "algebra proved; censuses exact at two primes (harness o026eb)"
+ },
+ "M.ternary_is_the_sheet_channel_and_the_wrap": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "fence": "the unpaired part of a configuration is its ternary (sheet) word",
+    "kind": "kin",
+    "to": "K.coding.three_names_for_the_unpaired_part"
+   },
+   {
+    "kind": "about",
+    "to": "M.fold_of_the_two_polygons"
+   },
+   {
+    "kind": "about",
+    "to": "M.folded_hankel_pencil_degree_rule"
+   }
+  ],
+  "expr": "one diameter {sqrt w, -sqrt w} carries the binary occupancy c^+(w) in {0,1,2} (read by the even syndromes) and the ternary content c^x(w) = sqrt w (c(sqrt w) - c(-sqrt w)) in {0, +-sqrt w} (read by the odd syndromes): 0 when the diameter is empty or full, the sign the sheet;  the wrap: at rung a the window has rows(q) = floor((a + q)/M) on phase q, so at a = M + 1 it reads the top phase twice (a periodic boundary condition pairing its ends: palindrome, end-proportionality, pin); at a = M + k phases M-1..M-k are read twice; at a = 2M every phase is, and the line is empty;  for n = 2^m a signed sum sum_s v_s zeta^s, v_s in {0, +-1}, vanishes iff v_s = v_{s+n/2} for all s (every vector cancelled by a same-sign partner on its diameter)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the half-polygon is a Q-basis of Q(zeta_n) (281-A in signed form; exhaustive at n = 8, sampled at 16). The fold creates the ternary; full diameters are 0 in the ternary channel, which is the block's transparency. An accident (K) would be a signed cancellation that holds in F_r without a same-angle partner in C",
+  "kind": "IDENTITY",
+  "payoff": "one statement behind the trit of a diameter, Littlewood-Offord signs as sheet variables, and the block's transparency; and §56's staircase as the wrap advancing one phase per rung",
+  "provenance": [
+   {
+    "anchor": "## 65. The ternary and the wrap",
+    "commit": "8c888af3",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c^x": {
+    "role": "ternary (sheet) word"
+   },
+   "rows(q)": {
+    "role": "window rows on phase q"
+   }
+  },
+  "verified_how": "proof on the page; checks (harness o026dy)"
+ },
+ "M.twist_phase_selection_rule": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.structured_line_polyphase_criterion"
+   },
+   {
+    "fence": "theta = j - m'e', the same twist-phase parameter",
+    "kind": "kin",
+    "to": "M.twist_defect_is_the_phase_angle"
+   }
+  ],
+  "expr": "with s^w = e_0 + zeta^j e_{m'}, the pinned stratum (deg K = 2M - 2) needs G_0 = zeta^{j - e'}, a point of mu_{n/M} up to sign, so it is non-empty only if j = e' mod M;  the dihedral (twist) stratum needs the END-TO-END functional (i = m'): with i < m' there is no twist stratum at all",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "structured line family. The corpus's rung-5 line (j = m' = 3, e' = 14) sits on the bad residue mod 4; j = 2, 6 at (32,16,5) give 27225, 82061 certificates but only 31-46 bad gamma (gamma depends on the periodic part alone): the census in certificates and the census in gamma are different objects; the prize counts gamma. [X] (Dark) 'off the clique family every certificate has a dark phase' is false (the pinned strata have every phase live). At M = 4 the strata are indexed by the periodicity lattice of the block (mu_4, mu_2, none). No dihedral stratum at M = 4 on 212 survey lines",
+  "kind": "EQUATION",
+  "payoff": "which strata a line can carry is decided by the twist phase mod M; certificate census and gamma census differ",
+  "provenance": [
+   {
+    "anchor": "## 57. The twist-phase selection rule, (Dark) retracted",
+    "commit": "2c9cf35e",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 54. The symmetry census",
+    "commit": "005fbf3b",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e'": {
+    "role": "folded evaluation exponent"
+   },
+   "j": {
+    "role": "twist phase"
+   }
+  },
+  "verified_how": "rule proved; counts exact (harness o026dq, survey)"
+ },
+ "M.weighted_wave_harmonics_certificate": {
+  "area": "structured_line",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.remainder_form_of_the_certificate"
+   },
+   {
+    "fence": "what happens to the strata when atoms are superposed",
+    "kind": "kin",
+    "to": "K.coding.superpositions_break_field_freeness"
+   }
+  ],
+  "expr": "for EVERY line u + gamma w on mu_n: (H_u v_T)_j = sum_x u(x) V_T(x) x^j, so gamma is bad at rung a iff some t-set T makes the first a harmonics of the weighted wave f_gamma = (u + gamma w) V_T vanish;  fold: F_{2k}[f] = F_k[f^+], F_{2k+1}[f] = F_k[f^x], so a gap of length a in f becomes gaps of ceil(a/2), floor(a/2) in the two horizon waves (the fold halves position and length);  atoms: sum_l s_l(u) z^{-l-1} = sum_x u(x)/(z - x), every word is a superposition of evaluation atoms; the structured line is one evaluation atom at the folded point (poles at its M lifts, the deep holes) plus the ends atom (poles at 0, infinity)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field containing mu_n. Verified on 400 certificates of the structured line, 2000 of a generic carrier line, 2000 of a two-atom line. [Qualified by image note 71.1: the atom reading is true of the functional (linear in the word) and false of the strata (solutions of a rank condition, which do not superpose)]",
+  "kind": "IDENTITY",
+  "payoff": "records, syndromes and chord products are one object, the harmonics of f_gamma; the induction from the horizon for an arbitrary line",
+  "provenance": [
+   {
+    "anchor": "## 67. The elementary object, for any line",
+    "commit": "a6a91c41",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "V_T": {
+    "role": "chord-product wave with phase"
+   },
+   "f_gamma": {
+    "role": "weighted wave"
+   }
+  },
+  "verified_how": "identity on the page; checks (harness o026ea)"
+ }
+}

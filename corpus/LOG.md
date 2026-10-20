@@ -8805,3 +8805,38 @@ All read in the note and anchored to section headings. 39 formulas, 6 claims, 2 
   - signed relation counts with the Halász moment inequality.
 
 With batches 120–121, the pencil arc (§§103–171) is now in the corpus. What remains unbanked in the round note is the 2-adic arc §§0–45 (O1, closed in Z-form).
+
+## Batches 126–127 — the image note's structured line, §§48–70 (synthesis scan, 2026-10-20)
+
+Before these batches, only 19 corpus nodes cited `notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md`, and none cited §§48–70. The new formulas live in a new shard, `formulas/structured_line.json`.
+
+- **126 (§§48–57):**
+  - the row-parity trichotomy and the horizon pin;
+  - **the polyphase criterion** (a certificate is a condition on the clique base alone; the defect is census-free);
+  - the structured line's census is the characteristic-zero census;
+  - the non-periodic certificates are one mirror identity (odd number of pairs about the antipode of the folded point);
+  - the folded-Hankel degree rule (the staircase 613, 38, 1, 0);
+  - the twist-phase selection rule (j ≡ e′ mod M), with (Dark) marked [X].
+- **127 (§§58–70):**
+  - γ as a chord-product wave (the pin is an angular centroid; dihedral γ = ∏sin/Σsin);
+  - progression vs gap vs palindrome (gaps do not descend under the fold; the gap→progression conversion needs 281-A);
+  - the dihedral stratum outgrows C₁ in certificates (exact to n = 512);
+  - the fold of the two polygons (D_n → D_{n/2}; the RS code splits into quadratures; a line folds to two lines with the same γ);
+  - the paired-phase identity, and the result that pure reflection closes a certificate only at M = 2 (§60.3 [X]);
+  - the singularity end (one coset plus free points; γ_ω = −(x−ω)/(ζ^j−ω));
+  - the rectangle table and the horizon split;
+  - the ternary as the sheet channel, and the wrap;
+  - **the remainder form**: the locator at the deep holes is proportional to its ends;
+  - the weighted-wave form for any line;
+  - the superposition pin;
+  - **the emergent-symmetry theorem** ((i) and (iii) proved, (ii) a conjecture);
+  - at M = 2, the extra row is 281-A and the rank condition is tanh-additivity.
+  - Questions: `Q.emergent_symmetry_necessity` ((O2Z) on the line) and `Q.tanh_additivity_has_no_off_pole_solution` (image note 70.6).
+  - Claims: the twist stratum is an M = 2 mechanism; strata, not lines, are related across octaves; the remainder-form chain has two open steps.
+- **Links found:**
+  - §59.5's six options per Klein orbit is `M.mixed_stratum_skeleton_generating_function`'s count;
+  - §70's ratio ∏(α − w_i u)/(α + w_i u) is `M.four_hole_law`'s Cayley ratio ρ(h);
+  - the tanh-additivity is the addition law of `M.record_tangent_is_an_einstein_sum`;
+  - the FRI fold is a line through the two quadratures (`M.fri_fold_zero_survives_one_challenge`).
+- **Update:** `M.gap_theorem_for_augmented_multisets` ((O2Z)) now records that its set-level reading fails on the level-2 structured line (image note 59.4); the census-in-γ reading is untouched.
+- **Payoffs:** the six batch-126 formulas now have them.

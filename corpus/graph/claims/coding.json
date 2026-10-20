@@ -5898,6 +5898,42 @@
   "status": "DERIV",
   "verified_how": "The statement is isolated with its sizes: about 2^251.5 twisted sets, roughly 122 designable incidences, and an expected accident rate of about 2^-3.5. Each of the six techniques is followed to where it stops rather than merely listed."
  },
+ "K.coding.strata_not_lines_are_related_across_octaves": {
+  "concepts": [
+   "C.induction_over_octaves"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.singularity_end_one_coset_plus_free_points"
+   },
+   {
+    "kind": "about",
+    "to": "M.emergent_symmetry_theorem_for_the_remainder_form"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "an induction across octaves must carry strata, not lines",
+  "provenance": [
+   {
+    "anchor": "## 62. The unfold, with induction from the singularity",
+    "commit": "8d558f01",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A level-M carrier line unfolds from a level-M/2 line only if its carrier is self-similar, c(x) = c_low(x)(1 + lambda x^{M/2}); a full carrier such as {0,1,2} is not. So the tower of structured lines is not a tower of unfolds: what is related across octaves are the strata (free, pinned, dihedral), not the lines. This is why the old lift of the (16,8,3) line to (32,16,5) could not be reconstructed.",
+  "status": "PROVED",
+  "verified_how": "proof on the page (harness o026dv)"
+ },
  "K.coding.stwo_conjectures_prime_fields_are_different": {
   "concepts": [
    "C.adversarial_judging"
@@ -8262,6 +8298,52 @@
   "status": "PROVED",
   "verified_how": "[L] a one-page table, each row checked against the standard source's own definition"
  },
+ "K.coding.the_remainder_form_chain_has_two_open_steps": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.remainder_form_of_the_certificate"
+   },
+   {
+    "kind": "about",
+    "to": "Q.emergent_symmetry_necessity"
+   },
+   {
+    "kind": "about",
+    "to": "M.superposition_pin_equation"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the image note's map of what is open on the safety side, against the corpus's four open nodes",
+  "provenance": [
+   {
+    "anchor": "## 66. The remainder form",
+    "commit": "237f167f",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 68. The superposition test",
+    "commit": "aa9d8654",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "In the remainder-form chain the degree rule, the census given the classification, field-freeness given it, and the leading-exponent crossing are proved; two steps are open: reduce to carrier lines with a two-term twist ((R)/(star)), and necessity of the rotation/reflection classification. Step B and (K) become consequences of the second. Superpositions show step 0 cannot be 'reduce to one atom'.",
+  "status": "DERIV",
+  "verified_how": "the chain on the page"
+ },
  "K.coding.the_route_is_assumption_free_by_repeated_choice": {
   "concepts": [
    "C.certify_absence",
@@ -8740,6 +8822,53 @@
   "statement": "Round note 155's chain: certificates, periodic classes, twists, descent to conductor 256, unaligned sets, forcing, local accident structure and the characteristic-0 count are theorems; the answer point 8193 then rests on two properties of the ideal (r, zeta_256 - g): a short-vector count for the attack and a generalized-weight bound for the safety. The budget is r/2^128 = 2^126.857, not 2^128.",
   "status": "PROVED",
   "verified_how": "assembled on the page from round notes 109-154"
+ },
+ "K.coding.the_twist_stratum_is_an_m_equals_two_mechanism": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.paired_phase_identity_and_reflection_closes_only_at_m2"
+   },
+   {
+    "kind": "about",
+    "to": "Q.mixed_stratum_reopens_the_answer_point"
+   },
+   {
+    "kind": "about",
+    "to": "M.dihedral_stratum_outgrows_c1_in_certificates"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the toy lines at (n', m') = (8,3), (16,7) are M = 2 objects; their twist stratum need not exist at the prize rung",
+  "provenance": [
+   {
+    "anchor": "## 63. The open piece closes, negatively",
+    "commit": "d0e3cd20",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 59. The progression/gap distinction for (O2Z)",
+    "commit": "3a746cbd",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Pure reflection closes a certificate only at M = 2: at M >= 4 the mirror identity leaves M/2 - 1 phase agreements met only by periodic sets; reflection survives only as a symmetry of a periodic defect. On carrier lines the twist stratum (layer two) is an M = 2 object, and non-clique certificates at the prize rung would be periodic-plus-defect, C_1-shaped. Proved at n = 32; conjecture beyond.",
+  "status": "DERIV",
+  "verified_how": "M = 4 mirror census exact (harness o026dw); the reason proved on the page"
  },
  "K.coding.the_two_challenges_are_different_questions": {
   "concepts": [

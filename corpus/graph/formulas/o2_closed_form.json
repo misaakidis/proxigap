@@ -787,7 +787,7 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "evidence: D empty (round note 99, exhaustive N <= 32); D a coset of mu_t (115-116, exact); D = {n/2} (117(b)-(c)); every <= 3-term ternary line at n = 32; all lines at (16, 8, 4) over F_17. Round note 119(a): the naive 2-gap lemma is false with defects, so the statement is about census, not sets. Superseded as the operative target by the pencil statements of 123-124 (lines with second word x^k only)",
+  "holds_when": "evidence: D empty (round note 99, exhaustive N <= 32); D a coset of mu_t (115-116, exact); D = {n/2} (117(b)-(c)); every <= 3-term ternary line at n = 32; all lines at (16, 8, 4) over F_17. Round note 119(a): the naive 2-gap lemma is false with defects, so the statement is about census, not sets. Superseded as the operative target by the pencil statements of 123-124 (lines with second word x^k only)  Image note 59.4 (2026-09-25): read on SETS, (O2Z) fails on the level-2 structured line -- at (32,16,3) the 5992 = 1.20 C_1 non-periodic certificates are neither periodic nor a small defect; what holds there is periodic OR mirror about the antipode of the folded point with an odd number of pairs (M.dihedral_stratum_outgrows_c1_in_certificates). The census-in-gamma reading is untouched.",
   "kind": "INEQUALITY",
   "provenance": [
    {
@@ -795,6 +795,12 @@
     "commit": "adb7ba51",
     "date": "2026-09-05",
     "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 59. The progression/gap distinction for (O2Z)",
+    "commit": "3a746cbd",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
    }
   ],
   "read_depth": "NOTE",

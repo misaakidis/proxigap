@@ -946,6 +946,38 @@
   ],
   "settled_by": "one lemma. The 364-389 synthesis compresses the entire residue to this plus one integer N_0(p), plus T5 and the kernel certificate."
  },
+ "Q.emergent_symmetry_necessity": {
+  "asks": "Clause (ii) of the emergent-symmetry theorem ((O2Z) on the line): is every certificate of a carrier line (x, j) at rung M + 1 in a rotation stratum Rot_{M'} (2 <= M' | M, defect <= 2M' - 2), or at M = 2 in the reflection stratum Ref_2 -- i.e. does a nontrivial element of the deep-hole stabiliser Gamma_M(x) stabilise the part of S that carries the certificate?",
+  "buys": "steps 2-4 of the remainder-form chain: the census (C_1-shaped plus the M = 2 dihedral count) and field-freeness on carrier lines; Step B and (K) become consequences",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.emergent_symmetry_theorem_for_the_remainder_form"
+   },
+   {
+    "kind": "about",
+    "to": "M.gap_theorem_for_augmented_multisets"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 69. The emergent-symmetry theorem for the remainder form",
+    "commit": "aa9d8654",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 66. The remainder form",
+    "commit": "237f167f",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ]
+ },
  "Q.eq_sparse_odd_polynomials_equidistribute_on_mu_n": {
   "about": [
    "M.free_layer_partition_function_is_a_unit",
@@ -2917,6 +2949,28 @@
    }
   ],
   "settled_by": "a mechanism for the one bit. Two competing proposals, both unproved: the mirror pairs character k with -k and a deep-hole modulus sees only self-paired characters (Lane A, proved for constant bulk modulus by Lemma M); or the index is bounded by the number of centres of the word (Lane C, (Bit)). They agree at rate 1/2 and differ at rate 1/4 -- a test between them. No lane explains why index 4 never occurs."
+ },
+ "Q.tanh_additivity_has_no_off_pole_solution": {
+  "asks": "For p' >= 3, does the tanh-additivity tanh(sum artanh s_i) = sum s_i with s_i = cos(theta_i - psi/2)/cos(psi/2), over a pair-free phi_c-symmetric subset of mu_n (theta_i odd multiples of pi/n), have no solution with cos(psi/2) != 0? Exact at n = 16, 32: every certificate with p' >= 3 has c = -x (7981 of 55310; 21 of 138).",
+  "buys": "clause (ii) at M = 2: (2) splits S, two orbits are impossible, the pole is the reflection stratum",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.m2_extra_row_is_281a_and_the_rank_condition_is_tanh_additive"
+   },
+   {
+    "kind": "about",
+    "to": "Q.emergent_symmetry_necessity"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 70. Clause (ii) at `M = 2` in closed form",
+    "commit": "d8fdd917",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ]
  },
  "Q.the_corner_diagonal_clause": {
   "about": [
