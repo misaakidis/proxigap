@@ -22,6 +22,8 @@ derived reading, `[X]` retracted. **The prize is not proved.**
 > an exponential family only up to margin 5, and `c(a) ≤ 3.96` for all `a` follows modulo two linear-algebra statements; Conjecture C
 > (alphabet) replaced by it. *Evening 7:* step (ii) corrected (it is Conjecture A's inductive step, not Schwartz–Zippel); the
 > row-killing identities classified as anti-symmetric components of symmetric words (one reflection or one translation per line) `[D]`.
+> *Evening 8:* the slice lemma (no low-degree identities on the torsion slice, `N′ ≥ t′ + d + 1`) and the Flanders–Atkinson derivation of
+> the strong clause in the subgroup case (a line pierced by all coset unions is a carrier line).
 
 ---
 
@@ -174,6 +176,18 @@ equation holds identically has a smaller alphabet. *(Correction, same evening: (
 Schwartz–Zippel one equation on a product family may cut only a constant fraction, and the value `0` can be popular, e.g. `e₁ ≡ 0` on
 antipodal unions; (ii) is Conjecture A's inductive step one level down. So the reach lemma proves that beyond margin 5 a further interior
 equation is required on the family, and the exponent drop is the induction.)*
+
+*The strong clause in the subgroup case, by deduction `[P]` modulo one standard theorem.* **Slice lemma `[P]`:** a polynomial in `e₀, …, e_{t′}`
+of degree `≤ d` in each root (a quadratic form in the `e`'s has `d = 2`) that vanishes on all `t′`-subsets of `μ_{N′}` vanishes identically,
+provided `N′ ≥ t′ + d + 1` (fix all roots but one; the univariate polynomial of degree `≤ d` has `≥ N′ − t′ + 1 ≥ d + 1` admissible zeros;
+induct; numerically: no quadratic identity for any `N′ ≥ t′ + 2` tested up to `N′ = 16`, one for `N′ = 2, t′ = 1`). Now let a 2-plane of words
+`Π` be pierced by every union of `μ_M`-cosets of size `Mt′` with `N/M ≥ t′ + 2`. For coset unions the window map is `L_T = Σ_{m′} ±e_{m′}(T^M)·S_{Mm′}`
+(window shifts by multiples of `M`), so the rank conditions are quadratic forms in `λ = e(T^M)`; by the slice lemma they vanish identically in
+`λ`, so the **linear space** `{Σ_{m′}λ_{m′}S_{Mm′}|_Π}` consists of maps `Π → F^a` of rank `≤ 1`, and by Flanders–Atkinson (a linear space of
+rank-`≤ 1` maps has a common image line or a common kernel) either a member of `Π` is killed by every shift — the `γ = 0` case, no family —
+or every `v ∈ Π` restricted to each residue class mod `M` is a multiple of one pattern `ℓ` of length `a ≤ M`: **`Π = ℓ(x)·(pull-back of a 2-plane
+along x ↦ x^M)`, a carrier line with carrier of degree `< a`.** This re-proves `M.rank_one_forces_carrier_times_envelope` parametrically and
+shows the shape of the strong clause in general: a family whose parameters are Zariski-dense in a linear space, plus the rank-one-pencil theorem.
 
 *Classification of row-killing identities `[D]`.* On a κ-symmetric set the mirror law pairs `e_i` with `e_{t−i} = e_t κ^{−i} e_i`, so a
 window row reads `R(u)_j = Σ_{i<t/2} e_i·[(−1)^i ũ_{j−i} + (−1)^{t−i} e_t κ^{−i} ũ_{j−t+i}]` + middle term; with the half-coefficients free on
