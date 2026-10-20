@@ -349,8 +349,10 @@ number of Hankel rows in that class; `a′ ≤ 1` is the subgroup mechanism, `a�
 family, and the attack exponent is a pull-back invariant. **Existence `[P]`** (Alexeev–Cahill–Mixon, Thm 9): a margin-2 monomial line has
 bad sets iff its two frequencies leave a polyphase class mod some `2^i` short. **Conjecture A, equivariant form `[C]`:** every exponential
 family of bad sets of a line is, up to free single points and `2^{o(N)}` exceptions, the family of `H`-invariant sets for a subgroup
-`H ≤ D_N` preserving the line, at effective agreement margin `a_eff ≤ 2` (`a_eff ≤ 1`: all invariant sets; `a_eff = 2`: one quadric of the
-quotient). Translations are proved; reflections are being computed (lane G); the converse is the open content.
+`H ≤ D_N` preserving the line, cut by class congruences to a locator span `L` with **`a_eff(L) = dim(R_u(L) + R_w(L)) ≤ 1`** (round note §188;
+translations: rows in the polyphase class; reflections: `⌈a/2⌉` or `⌊a/2⌋` by the central sign; congruences count only when they remove an
+escaping direction). Translations and reflections are proved; the converse is the open content, and every zero of a margin-2 monomial
+line is unbalanced at some 2-adic scale (Alexeev–Cahill–Mixon). Open on the characteristic-zero side: `A_spor′` and M1/M2.
 
 *Free-fermion form (round note §186, harness `o026uu`, `notes/CONJECTURE_A_PHYSICS_20261020.md`).* Statement 3 is Pauli blocking: `T` is bad iff the
 two-fermion probe `c†_{s(u)}c†_{s(w)}` cannot be added to the Slater determinant of the band-projected position orbitals of `T`. Proved

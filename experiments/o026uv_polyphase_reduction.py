@@ -4,7 +4,7 @@ o026uv — the polyphase reduction: for a translation-invariant error set and a 
 problem is the same problem for the quotient set and the quotient line, at codimension equal to the number of Hankel rows in that
 component (round note §187).
 
-Runtime: about 30 s.  numpy only, complex arithmetic with rank tolerances.
+Runtime: about 40 s.  numpy only, complex arithmetic with rank tolerances.
 
 Conventions.  RS[mu_N, k]; syndromes s_r, r in [k, N) (DFT coefficients outside the code's frequencies); an error set T of size t has
 error locator Lambda_T(z) = prod_{x in T} (z - x^{-1}) = sum_i lambda_i z^i and the a = N - k - t Hankel rows
@@ -33,6 +33,9 @@ Claims.
     monomial line x^{k+c1}, x^{k+c2} has a bad error set of size t iff the momentum set [0, t+2) minus {c1, c2} is unbalanced modulo
     some 2^i, i.e. iff the line's two frequencies leave a Bloch sector short.  Checked against the exact zero sets at N = 16, every
     t and every (c1, c2).
+(5) [P] given the same theorem, by the symmetry of the DFT matrix (rows and columns exchange): an error set that meets every residue
+    class modulo every 2^i in floor or ceil of t/2^i points is a zero of no margin-2 monomial line.  Checked at N = 16: 85 498 (set,
+    line) zero pairs, none on such an evenly spread set.
 
 The prize is not proved.
 """
@@ -203,6 +206,42 @@ def acm_check():
     return n
 
 
+def acm_columns():
+    import importlib.util, os
+    spec = importlib.util.spec_from_file_location("ut", os.path.join(os.path.dirname(os.path.abspath(__file__)), "o026ut_descent_branches.py"))
+    ut = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ut)
+    N, h = 16, 8
+    bits, E = ut.all_subsets_e(N)
+    size = bits.sum(1)
+
+    def balanced(ex):
+        d = 2
+        while d <= N:
+            cnt = np.bincount(np.array(ex, dtype=int) % d, minlength=d)
+            lo, hi = len(ex) // d, -(-len(ex) // d)
+            if any(c not in (lo, hi) for c in cnt):
+                return False
+            d *= 2
+        return True
+
+    bal = np.array([balanced([a for a in range(N) if i >> a & 1]) for i in range(1 << N)])
+    tot = onbal = 0
+    for t in range(2, N - 2):
+        sel = np.nonzero(size == t)[0]
+        D = t + 2
+        for c1 in range(D):
+            for c2 in range(c1 + 1, D):
+                j, jp = t + 1 - c2, t - c1
+                Ej, Ejp = E[sel, j], E[sel, jp]
+                Ejm = E[sel, j - 1] if j >= 1 else np.zeros_like(Ej)
+                Ejp1 = E[sel, jp + 1] if jp + 1 <= t else np.zeros_like(Ej)
+                z = ~np.any(ut.bmul(Ej, Ejp, h) - ut.bmul(Ejm, Ejp1, h), axis=1)
+                tot += int(z.sum())
+                onbal += int((z & bal[sel]).sum())
+    return tot, onbal
+
+
 def main():
     print("(0) Hankel form = incidence form: %d random cases" % check_convention(32, 16, 200))
     print("(1) a' = number of rows in the residue class: %d parameter tuples at N=32" % check_aprime(32))
@@ -215,6 +254,9 @@ def main():
     assert abs(2 * math.log2(3) - 3.17) < 0.01
     print("(3) pull-back invariance of the exponent: c(2) = c(4) = c(8) = 2 log2 3 = %.2f" % (2 * math.log2(3)))
     print("(4) margin-2 monomial lines at N=16: a bad set exists iff the momentum set is unbalanced mod a power of two: %d lines" % acm_check())
+    tot, onbal = acm_columns()
+    assert (tot, onbal) == (85498, 0), (tot, onbal)
+    print("(5) evenly spread error sets are zeros of no margin-2 monomial line: %d zero pairs at N=16, %d on such sets" % (tot, onbal))
     print("The prize is not proved.")
 
 
