@@ -246,9 +246,16 @@ product variety `{p ⋆ q}`, not its linear span, and a quadric vanishing on a v
 `p ↦ L_{p⋆q}|_Π` is linear), apply the rank-`≤ 1` theorem for each `q` to get `ℓ_q` or a kernel `v_q`, and control the dependence of `ℓ_q` on `q`
 over the Zariski-dense set of `q` — where the step-2 geometric law should enter; **a lemma to prove, `[D]`**. Hence
 **strong clause ⟸ Laurent + `A_pos` + `A_spor′` + span lemma + the rank-`≤ 1` space theorem (+ the frozen-factor lemma for mixed types)**:
-the "exponentially many but sparse" gap is closed by the dimension count, and the old L1 is no longer a separate statement. Checks owed (lane G): the λ-images of κ-symmetric
-sets span the κ-palindromic space at `N = 16, 32`, and the Klein-four-group line satisfies (5) with `ℓ = R(w)`'s direction on the span,
-not only on the torsion points.
+the "exponentially many but sparse" gap is closed by the dimension count, and the old L1 is no longer a separate statement. **Checks done
+(lane G) `[T]`:** at `N = 16, 32`, for `κ ∈ {ζ, ζ²}` and `t ∈ {6, 8, 10}`, three primes `≡ 1 (mod N)`, the λ-images of the κ-symmetric sets span
+exactly `V_{κ,μ}` per class (dimensions `t/2 + 1` and `t/2`; one class when κ is not a square, two classes with `V₊ ⊕ V₋ = F^{t+1}` when it is),
+with no rank deficiency at any prime, so the span lemma is a characteristic-zero statement; and on the Klein-four-group line (`κ = −ζ`,
+hole pair `{1, −ζ}`, 21 sets at `(16, 8, 3)`, 5005 at `(32, 16, 3)`) every κ-symmetric set is a genuine rank-one certificate — `R(u;T)` and
+`R(w;T)` are exactly proportional in `Z[ζ]`, both non-zero — with **one common image direction `ℓ ∝ (1, 0, y)`, `y = ζ`**, the middle window
+row identically zero, for all sets and both conductors; and the rank-one identity holds for `Φ_u`, `Φ_w` on a basis of the **full** `V_{κ,μ}`,
+not only at the torsion points. So on this line (5) is the first Flanders alternative with a field-free `ℓ`, and the row identity is a property
+of the syndrome of `u` alone (`\lemRowId`), independent of the hole. Spanning is not Zariski density; density follows from the triangularity
+`λ_i = (−1)^i e_i(s) + lower` in the trace variables with the slice lemma, `N/2 ≥ t/2 + 2`.
 
 *`\lemRowId` — row identities are symmetries of the word's syndrome (A2); two cases proved, one family complete.* With `û` the DFT of `u`
 and `σ_T = Σ_i λ_ix^i`, the key equation gives the rows `R_j(u;T) = Σ_{i=0}^{t} λ_i(T)·û_{j+i}`, `j = k, …, k + a − 1`; a row is **killed on a family
