@@ -166,7 +166,7 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "any field for the dictionary and the cohomology; the block + defect law is a conjecture, with the split q >= def_M and L <= M - 1 offered as two easier halves",
+  "holds_when": "any field for the dictionary and the cohomology; the block + defect law is a conjecture, with the split q >= def_M and L <= M - 1 offered as two easier halves  Attribution (Lane S S15.2): three carry types, seven names -- the H^2 extension carry is O026 38's wrap and NS1003 51(e)'s q = floor(sum/h); the H^1 Galois carry is O026 39's cocycle ratio and 56's sampler coboundary; what is new is only the identification with the extension class of 1 -> mu_2 -> mu_n -> mu_{n/2} -> 1 and its non-vanishing.",
   "kind": "IDENTITY",
   "payoff": "names the three Z/2 symmetries and the three carries so they stop being confused, and turns the excess into a linear-complexity statement",
   "provenance": [
@@ -211,7 +211,7 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "any field (char != 2); the half-coset unions of O026 138(c) are admitted (nothing here asserts rigidity)",
+  "holds_when": "any field (char != 2); the half-coset unions of O026 138(c) are admitted (nothing here asserts rigidity)  Attribution (Lane S S15.1): the norm descent ('splitness descends as a norm') is R21's U1-U3 (2026-08-15, SESSION_SYNTHESIS_20260815); Kronecker minimal indices and their sum are banked in R21, SYSTEMATIZATION_410_430 and NS1001 8. New in I15/247 is the exact conservation law sum eps = N at every level with the rank doubling.",
   "kind": "IDENTITY",
   "payoff": "the fold tower carries a conserved quantity (sum eps = N) and puts the difficulty in one place: a norm equation and a sheet choice at every level",
   "provenance": [

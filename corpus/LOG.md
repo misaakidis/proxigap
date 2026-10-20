@@ -9163,3 +9163,30 @@ Source: `notes/lanes/LANE_R_REVIEW.md`, which was not cited before (67 sections)
 - M.pade_uniqueness_and_the_fibre_theorem: the cross-degree bounds.
 - M.twelve_term_concurrence_transfers_at_the_quotient_conductor: the conductor descent is invalid, so 20/18/72 must not be quoted. The correct form is M.transfer_mass_floor.
 - M.record_ratio_is_a_moebius_involution_and_incidences_are_lines: G22.4(b)'s "(C-res) negative" is retracted.
+
+## Batch 145 — Lane S (scout), S0–S16 (synthesis scan, 2026-10-20)
+
+Source: `notes/lanes/LANE_S_SCOUT.md`, which was not cited before. It is a concordance, so this batch banks its method, its findings about what the corpus already holds, and its attributions. 6 claims, 1 question, 1 attestation and 2 attribution updates.
+
+**Claims:**
+- **The fold test, run twice:** once through the fold and once at the archimedean place. Lane files come first, and "not found" in a sampled stretch means unsearched.
+- **Five census constants are suspect by scaling.** They were verified below the crossover at n' = 44.6 and used at n' = 128. The precedent is O026 §120(b).
+- **Seven vocabularies for the degeneration at r:**
+  - shell closure;
+  - aliases;
+  - accidents;
+  - cleanness/TIV;
+  - the (IB′) rank drop;
+  - (GR_r);
+  - the ineffective P₀.
+- **(K) was once stated as a rank drop** (O026 §153/§161: wedge-lattice cleanness, the second GHW) and never extended.
+- **The gapped-multiple question was asked, refuted once, and dropped.** §109(e) asked it; §138(c)'s half-cosets refuted Claim A. The lacunary literature has not been searched.
+- **The d = 3 conic residue of O026 §169 is the w = 2 Halász problem.** It was proved in July and never cited (w = c = d − 1).
+
+**Question:** Q.gap_to_coset_bridge_for_loc (inverse LO gives a GAP; ORTH §194 packing gives a coset).
+
+**Attestation:** the census-scaling rule now cites S7/S9.
+
+**Attribution updates:**
+- The fold descent's norm is R21 U1–U3; new in it is the conservation law Σε = N.
+- The three carries have seven names; the H² carry is O026 §38's wrap.

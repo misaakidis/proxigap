@@ -13,7 +13,7 @@ curves, divisors, Riemann-Roch, Brill-Noether, Prym varieties, isogenies and tor
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 385 claim(s)
+- 389 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -31,7 +31,7 @@ NP membership, decidability, genericity-vs-hardness.
 
 Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric the program actually lives in.
 
-- 203 claim(s)
+- 204 claim(s)
 
 ## `D.dynamics` — dynamical systems / arithmetic chaos
 

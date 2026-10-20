@@ -1424,6 +1424,28 @@
    }
   ]
  },
+ "Q.gap_to_coset_bridge_for_loc": {
+  "asks": "Inverse Littlewood-Offord gives 'all but few coordinates lie in a bounded-rank symmetric GAP', weaker than (Loc)'s coordinate flat: in Z/2^m a coset of mu_M is a rank-1 GAP of 2-power step, but an interval is a rank-1 GAP that is no coset (and no proper symmetric GAP is a subgroup, its size being odd). Does ORTH 194's packing lemma (an interval tiles only with a sublattice) supply GAP => coset under a hypothesis the census provides?",
+  "buys": "the inverse half of (Loc) as a transfer with one in-house lemma rather than a new theorem",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.loc_inverse_theorem_for_the_flat_census"
+   },
+   {
+    "kind": "about",
+    "to": "K.combinatorics.the_d3_conic_residue_is_the_w2_halasz_problem"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## S14. The July Littlewood–Offord / Halász machinery against (Loc)",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   }
+  ]
+ },
  "Q.gdl_bounded_cases_and_the_free_zone": {
   "asks": "For the generalised diameter lemma: are the bounded exceptional cases d >= 2 (an overfull window with 4 <= a' <= u <= 7 at d = 2, 5 <= a' <= u <= 19 at d = 3) empty, and how many certificates live in the free zone a' <= d + 1, where nothing is forced and the accidents must be counted?",
   "buys": "the record window theorem for every head degree outside the free zone, and a count for the zone itself",

@@ -7755,6 +7755,46 @@
   "status": "PROVED",
   "verified_how": "[L] Def C.3 read at source, and the moment-subset-sum paper identified on the undigested shelf"
  },
+ "K.coding.the_gapped_multiple_question_was_asked_refuted_once_and_dropped": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.minimal_filter_lemma_and_the_cross_degree_bound"
+   },
+   {
+    "kind": "about",
+    "to": "M.fold_descent_for_deconvolution_and_the_tower_filter_lemma"
+   },
+   {
+    "kind": "about",
+    "to": "M.pade_uniqueness_and_the_fibre_theorem"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "any deconvolution theorem must admit half-coset unions as exceptions, and a literature remains unsearched",
+  "provenance": [
+   {
+    "anchor": "## S12. Deconvolution / the gapped multiple (§244)",
+    "commit": "5375f68a",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "O026 109(e) named a bound on gapped multiples of a fixed polynomial by cyclotomic locators as the one theorem the safety side needs; 137(c) restated it with roles reversed (Claim A), and 138(c) refuted that with unions of half-cosets. The general question was never resumed. The lacunary-polynomial literature (Filaseta, Schinzel, Zannier on lacunary factors) is neither cited nor rejected.",
+  "status": "PROVED",
+  "verified_how": "concordance (S12.1-S12.6)"
+ },
  "K.coding.the_inductive_invariant_is_the_phase_not_the_atom": {
   "concepts": [
    "C.induction_over_octaves"
@@ -11127,6 +11167,18 @@
     "commit": "49af28c7",
     "date": "2026-09-20",
     "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## S7. Small-conductor extremality: the scaling audit",
+    "commit": "8833598a",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   },
+   {
+    "anchor": "## S9. STANDING ENTRIES (inherit these)",
+    "commit": "4d67c722",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
    }
   ],
   "read_depth": "NOTE",
@@ -11433,6 +11485,49 @@
   "status": "PROVED",
   "verified_how": "Judges A-E on the FRI benchmark, the Diamantane note, the transformations survey, the circle transfer and the open-attack bundle; one MAJOR finding (a regime conflation) and errors clustering in the HARSH direction"
  },
+ "K.method.five_census_constants_are_suspect_by_scaling": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "the rule this list applies",
+    "kind": "kin",
+    "to": "K.method.a_census_constant_needs_its_power_of_n_prime"
+   },
+   {
+    "kind": "about",
+    "to": "M.layer_weights_and_the_two_step_b_mechanisms"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the list of constants to re-derive parametrically before any use",
+  "provenance": [
+   {
+    "anchor": "## S7. Small-conductor extremality: the scaling audit",
+    "commit": "8833598a",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   },
+   {
+    "anchor": "## S9. STANDING ENTRIES (inherit these)",
+    "commit": "4d67c722",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Five load-bearing census constants were verified only below the hub/constant-term crossover n' = 44.6 and quoted at n' = 128: the five-set extremal pencil, the pi-pencil, hub completeness, layer-3 hubs and the layer-1 fibres. Hub minimality is a degree count and survives; completeness does not. The model error is O026 120(b): 3^{N/4} = 2^{0.396N} against the true 2^{0.52N}, caught only at N = 64.",
+  "status": "DERIV",
+  "verified_how": "scaling audit (S7.1-S7.3, S9.2)"
+ },
  "K.method.identities_survive_mechanisms_die": {
   "concepts": [
    "C.retraction_ledger"
@@ -11717,6 +11812,48 @@
   "statement": "Lane I's rule that the programme advances on exact identities is half fair. Fair: the mass gate and Halasz closed nothing alone, for two diagnosed reasons (degree, not size; a missing node count). Unfair: G2.1 and G2.2 are inequalities and carry the geometry lane, and the identity list omits identities that led nowhere (the arc law, the 224 reflection), which is survivorship.",
   "status": "DERIV",
   "verified_how": "review of the cross-cutting question (R12)"
+ },
+ "K.method.the_fold_test_run_twice": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.method.recurring_slips_the_gate_catches"
+   },
+   {
+    "kind": "about",
+    "to": "K.method.a_census_constant_needs_its_power_of_n_prime"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the cheapest check against re-deriving a banked result",
+  "provenance": [
+   {
+    "anchor": "## S0. The method: the fold test, run twice",
+    "commit": "08031065",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   },
+   {
+    "anchor": "## S9. STANDING ENTRIES (inherit these)",
+    "commit": "4d67c722",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Before proving, ask which banked object the statement becomes, twice: through the fold (row space, blocks, conductor h, records) and at the archimedean place (sine products, L^2 norms, Galois averages). Four of the first five re-derivations it caught were banked one lane over, so lane files are searched first; in a sampled corpus stretch 'not found' means unsearched.",
+  "status": "PROVED",
+  "verified_how": "the scout's method and its record (S0, S9.3)"
  },
  "K.method.the_framework_reuses_theorem_letters": {
   "concepts": [

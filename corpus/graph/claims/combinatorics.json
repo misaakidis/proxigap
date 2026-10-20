@@ -731,6 +731,48 @@
   "status": "MEASURED",
   "verified_how": "[M]; and the same test at j = 5 shows the window tracks the carry-state count rather than the sieve"
  },
+ "K.combinatorics.the_d3_conic_residue_is_the_w2_halasz_problem": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "the w = 2 theorem",
+    "kind": "kin",
+    "to": "M.halasz_w2_bound"
+   },
+   {
+    "kind": "about",
+    "to": "Q.loc_inverse_theorem_for_the_flat_census"
+   },
+   {
+    "kind": "about",
+    "to": "M.gate_and_halasz_are_one_method_at_two_dual_groups"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "an unused in-house supply line for the direct half of (Loc)'s d = 3 residue",
+  "provenance": [
+   {
+    "anchor": "## S14. The July Littlewood–Offord / Halász machinery against (Loc)",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The Halasz parameter w (target dimension), G2.2's codimension c and O026 169's evaluation count d satisfy w = c = d - 1. So 169's open d = 3 conic residue is exactly the w = 2 problem proved in halasz_w2_proof.md on 2026-07-19, which the orthocentre programme never cited. Halasz is a direct bound; the inverse half of (Loc) meets the one real July wall, the poly-count of sign condensates.",
+  "status": "DERIV",
+  "verified_how": "concordance (S14.1-S14.4)"
+ },
  "K.combinatorics.the_depth_two_sections_form_a_linear_subspace": {
   "concepts": [
    "C.anf_transform",

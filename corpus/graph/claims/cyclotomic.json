@@ -1676,6 +1676,47 @@
   "status": "DERIV",
   "verified_how": "reading on the page (C8.1-8.2)"
  },
+ "K.cyclotomic.k_was_once_stated_as_a_rank_drop": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.gr_r_stratified_and_rank_two_over_f_r"
+   },
+   {
+    "kind": "about",
+    "to": "M.rank_core_and_k_at_opposite_splitting_types"
+   },
+   {
+    "kind": "about",
+    "to": "Q.reduction_adds_nothing_K"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "an unexploited form of (K): rigidity over Z[zeta] degenerating into a divisibility threshold at one prime",
+  "provenance": [
+   {
+    "anchor": "## S11. (Rank-core) vs (K)",
+    "commit": "1d8c3b7f",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "O026 153 and 161 already turned the F_r side from a count into a rank drop: the wedge lattice spanned by E_T'' ^ O_T'' has full rank mod P iff p does not divide the gcd of the norms of its maximal minors, and (IB') is a statement on the second generalized Hamming weight of the locator code. This framing was reached once, for (IB') only, and never extended to (K) or connected to (Rank-core).",
+  "status": "DERIV",
+  "verified_how": "concordance (S11.2)"
+ },
  "K.cyclotomic.kink_accidents_are_confined_and_odd_attainment_births_are_closed": {
   "concepts": [
    "C.newton_polygon",
@@ -2842,6 +2883,49 @@
   "statement": "The fold gives no recursion at a seed: the octave identity is empty there because a seed folds to an exact zero, and +-i is not a Teichmuller point, so no Frobenius lift fixes its right angles. Where the twist-free transfer holds the fold conserves the excess, so only seeds new at their level need a direct bound: B(n) <= max(2B(n/2) + 4, B_new(n)).",
   "status": "DERIV",
   "verified_how": "the octave identity and the dilation image are [P] on the page; the excess conservation rests on the twist-free transfer, [T] on two-pair seeds (o026ne); per-seed eps_D <= 0 is false (M25) but the max form survives on the data"
+ },
+ "K.cyclotomic.seven_vocabularies_for_the_degeneration_at_r": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.alggeom"
+  ],
+  "edges": [
+   {
+    "fence": "the P_0 vocabulary",
+    "kind": "kin",
+    "to": "K.complexity.the_safety_half_transfers_from_characteristic_zero_but_ineffectively"
+   },
+   {
+    "kind": "about",
+    "to": "M.gr_r_stratified_and_rank_two_over_f_r"
+   },
+   {
+    "fence": "the same many-names pattern for the characteristic-0 wall",
+    "kind": "kin",
+    "to": "K.alggeom.six_vocabularies_for_one_wall"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a search key: a result in any one vocabulary is a result about (K)",
+  "provenance": [
+   {
+    "anchor": "## S11. (Rank-core) vs (K)",
+    "commit": "1d8c3b7f",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "One phenomenon, the loss of characteristic-zero rigidity at a completely split prime, carries seven names: shell closure failing (N3 65-66), aliases (Lane C), accidents (O026), cleanness/TIV, the (IB') rank drop (O026 153, 161), good reduction (GR_r), and the ineffective threshold P_0 of NS1001 9. The prize prime lies below every known bound on P_0.",
+  "status": "DERIV",
+  "verified_how": "concordance (S11.1, S11.3)"
  },
  "K.cyclotomic.smoothness_is_what_kills_transfer": {
   "concepts": [

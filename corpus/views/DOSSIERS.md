@@ -1316,7 +1316,7 @@
 - **NOT** NOT the codewords of the prize code RS[F, mu_n, kappa] in the census sense (O.code); NOT a witness set (O.witness) -- the agreement set of a close codeword is an error-support complement, and the certificates of one parameter are the stars over the error supports of a short list of close codewords
 - definition: `FORMAL` at `70905ece` notes/MASTER_PLAN_20260927.md
 - kin: O.code, O.line, O.witness, O.T, O.deck_group, O.refl_configuration
-- **14 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 6 question(s)**
+- **16 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 6 question(s)**
 
 **Live**
 
@@ -1325,11 +1325,13 @@
 | K.coding.e4_needs_a_characteristic_zero_input | The structure theorem E4 is false over F_97 and F_193: there the census contains the characteristic-zero one plus extra certificates, some with no antipodal pair. So no argument valid over every field containing mu_{2n} -- no linear algebra or Fourier analysis over a field -- can prove it; a proof must use an input true in Z[zeta] and false modulo small primes. | MEASURED | LIVE | NOTE |
 | K.coding.horizon_to_infinity_is_the_hard_direction | Along the tower (fibre to infinity, horizon fixed) every tool strengthens: the free orbit has M members and the octave group has order M/2. Horizon to infinity at fixed level is the hard direction: the excess is the bounded M while the density tends to 1/2, the Nyquist threshold, so no argument that sees densities sees the statement. | DERIV | LIVE | NOTE |
 | K.coding.only_symmetries_are_deck_and_one_mirror | Exhaustively over the dihedral group D_32 and the Galois group, the certificates of the structured line at (32,16,3) carry only the deck involution and one productive reflection axis -- the one through the antipode of the folded point, c = e' + n/2, met by 5992 of 5992 -- and nothing else; the other fifteen odd axes and all even axes give nothing. | MEASURED | LIVE | NOTE |
+| K.coding.symmetry_and_induction_explain_families_not_dense_cores | Every family with no equation left is explained by a symmetry and an induction: the free stratum by rotation, the reflection stratum and its lifts by reflection with rotation, the singularity by a count. The dense cores of level 2 hold in Z[zeta] with one equation left and no known symmetry of the set, and every sub-period stratum without a reflection is a lift of them. | DERIV | LIVE | NOTE |
 | K.coding.the_lost_bit_is_not_tied_to_reflections | Cores that lose the one bit (no full period, six or seven antipodal pairs) occur on lines WITHOUT inversions, and on the line with inversions some are fixed by no inversion -- so Lane C's 'two kinds of axes' (the bit is lost only on lines with inversions) is refuted. What held on every core computed: it is a union of antipodal pairs. | MEASURED | LIVE | NOTE |
 | K.coding.time_reversal_is_the_only_symmetry_that_can_carry_core2 | Every linear symmetry of the word (rotations, reflections) survives over F_97, where (Core_2) is false and doublets occur. The mirror T (inversion with complex conjugation) fixes every close codeword in characteristic zero and is the one symmetry a finite field lacks. So if symmetry carries a proof of (Core_2), T must: the equations left are real, and the claim is that they do not change sign. | DERIV | LIVE | NOTE |
 | K.coding.tower_invariance_refutable_half_holds | Over a fixed horizon, folded point and twist, every bad parameter found at level 4 on the 32-gon (rungs 4, 5) is a bad parameter of level 2 on the 16-gon at rung 2, on three twists; on the twist-condition line the two sets are equal. The refutable half of tower invariance -- the list of every gamma is the same at every level -- holds where tested. | MEASURED | LIVE | NOTE |
 | K.cyclotomic.refl_holds_at_64_4_and_64_8 | An exhaustive search of every reflection-invariant agreement set at n = 64 finds no non-even close codeword fixed by a reflection at levels 4 and 8 (theta = 0) in characteristic zero; the single non-even hit at one prime is an accident of that prime, absent at six further primes. | MEASURED | LIVE | NOTE |
 | K.cyclotomic.rung2_census_is_the_characteristic_zero_census | On the level-2 line at rung 2 every one of the 543,512 certificates was decided exactly in Z[zeta_32]: 543,321 are identities in characteristic zero and 191 are accidents, so the census at the prime 268435649 is exactly the characteristic-zero census. That accidents stop at larger primes is a reading, not evidence: the law predicts about 0.8 at that prime. | MEASURED | LIVE | NOTE |
+| K.method.where_the_ground_is_firm | Trusted most: the error side (support stable under rotations iff the codeword is a polynomial in the power), the two-sheet form and the singularity, and the mirror (phase law, extra row, the prime pair). Trusted least: the accident rate q^-s (measured q^-2 where q^-3 was predicted, on sets), (H) and what rests on it, and (Core) at every conductor (its evidence is one conductor, (32, 4)). | DERIV | LIVE | NOTE |
 | M.deck_dividend_and_the_core_count | the deck group mu_M acts on the list of close codewords by c -> c(eta .), freely on non-even codewords;  (Core_2) <=> the deck group has no free orbit on any list, so (Core_2) holds for every gamma whose list has fewer than M members (prize: any list bound < 8192 suffices);  deck dividend <any>: with N the number of gamma having a close codeword outside F[z^{M/2}] and L the number of such codewords, N <= L/4 and N_odd <= L_odd/M; over F_q the non-even accidents of one line carry at most 1/M as many parameters as codewords (13 bits at the prize);  (Core-count) [C]: the non-even close codewords of the pencil over all gamma number at most M B' (B' the non-periodic share of the budget) -- 0 in characteristic 0, within the accident budget over F_r; weaker than (Core_2) and than (O3) | PROVED | LIVE | NOTE |
 | M.fold_on_the_error_side | P \\| M, deg c <= N - M, error support E of c against r_gamma = pi^* rho_gamma with \\|E\\| <= N - 1:   E is a union of cosets of mu_P  <=>  c in F[z^P];  then c = c'(z^P) with c' a close codeword at (n/P, M/P) against the same horizon pencil, error support E^P | PROVED | LIVE | NOTE |
 | M.orbit_principle | c close and not even  =>  Stab(c) trivial and c(eta z), eta in mu_M, are M distinct close codewords of the same word;  (Core_2) <=> the deck group has no free orbit on any list;  a list bound Lambda gives c in F[z^P] with P >= M/Lambda | PROVED | LIVE | NOTE |
@@ -1354,11 +1356,10 @@
 | Q.rich_lines_conjecture_III | Conjecture III: is a line with many bad parameters a pull-back (proved above the count thresholds G3_Omega, G4, G5), and does its horizon pencil lie in an eigenspace of its linear stabiliser? Lane G's form: a line is rich only by symmetry; its bad parameters come in layers, one per polygon symmetry mapping the pencil to itself by a scalar; rotations give the pull-back, each reflection adds an equal layer. | step 6 of the chain (all lines), so the structure theorem on structured lines covers every rich line, including the non-carrier lines that the budget B_1 must count. |
 | Q.symmetry_conjecture_I | Conjecture I (symmetry), characteristic zero: does the stabiliser of a close codeword meet the rotations of the word in index at most two -- equivalently (Lane A), does a close codeword carry only the real characters of the rotation group (trivial and sign)? Says nothing where the deck group has order 2; one level up it is (Core_2); with the fold it is E4 at every level. Lane R: 'index <= 2 in the larger group' is false (mu_{M/2} of index 4 occurs), the rotation form is the right one. | the structure theorem uniformly in the level; with Conjectures III-V the counted budget. |
 
-**Not read yet** — 67 mention(s) of 'close codeword of a structured line', 'close codeword', 'close_codeword' across 18 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 51 mention(s) of 'close codeword of a structured line', 'close codeword', 'close_codeword' across 17 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
-| 16 | notes/lanes/LANE_R_REVIEW.md |
 | 10 | notes/lanes/drafts/DRAFT_sec91.md |
 | 9 | notes/lanes/DISCUSSION_ROUND6_20260927.md |
 | 6 | notes/lanes/LANE_A_ALGEBRA.md |
@@ -1370,6 +1371,7 @@
 | 2 | line_decoding_lens.md |
 | 1 | notes/target_A_is_not_enough.md |
 | 1 | notes/lanes/drafts/REFL4_WHAT_TO_PROVE_20261004.md |
+| 1 | notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md |
 
 ## `O.code` — the code C = RS[F, mu_n, kappa]
 
@@ -3715,7 +3717,7 @@
 
 - **of** ['u', 'v'] → a one-parameter family of words
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **63 live · 1 closed · 6 step(s) · 0 bridge(s) · 0 review(s) · 6 question(s)**
+- **65 live · 1 closed · 6 step(s) · 0 bridge(s) · 0 review(s) · 6 question(s)**
 
 **Live**
 
@@ -3761,6 +3763,8 @@
 | K.method.a_census_constant_needs_its_power_of_n_prime | A census constant measured at n'_0 and quoted at n' is safe only if its power of n' is derived. The crossover between the hub (Theta(1)) and constant-term (Theta(n')) mechanisms is n'_x = 44.6, between the campaign's conductors 16, 32, 64 and the prize's 128, so measurements there misled. Two of six census constants were n'^0 by assumption; the prize conductor later settled both. | PROVED | LIVE | NOTE |
 | K.method.a_characteristic_zero_proof_transfers_iff_r_misses_its_norm_product | Every characteristic-0 argument, read over Z[zeta], produces an integer P_proof, the product of the norms of the cyclotomic integers it declares non-zero; it transfers to F_r iff r does not divide P_proof. Field-free degree counts have P = 1, M1 below the gate is prime to r, and a use of the twist, Kronecker, the mirror or Lucas on an unfolded object has no controllable P. | DERIV | LIVE | NOTE |
 | K.method.an_accident_is_an_event_of_the_base | An accident is an event of the base, not of the set: padding and rotation carry an accident of a base to every set over it with the same parameter, so accidents are counted per orbit of bases. The equations left after the symmetries are the draws, and equations tied by a symmetry are one draw (the prime and its mirror are). What is assumed is only the independence of the draws. | DERIV | LIVE | NOTE |
+| K.method.recurring_slips_the_gate_catches | The gate's recurring catches: the hypothesis n = 2^m dropped in transit (three times); a field tag <any> on a step that secretly uses conjugation, Galois, Lucas or Kronecker; ordered against unordered counts; and a 'new' result banked one lane over (four times). The reviewer's own error (a constant back-solved from the draft) gave the rule: anchor every constant in the corpus, never in the draft. | PROVED | LIVE | NOTE |
+| K.method.the_exact_identities_pattern_is_half_fair | Lane I's rule that the programme advances on exact identities is half fair. Fair: the mass gate and Halasz closed nothing alone, for two diagnosed reasons (degree, not size; a missing node count). Unfair: G2.1 and G2.2 are inequalities and carry the geometry lane, and the identity list omits identities that led nowhere (the arc law, the 224 reflection), which is survivorship. | DERIV | LIVE | NOTE |
 | K.method.the_twist_defect_has_a_depth | The fold can be repeated with the same pencil only while the twist stays in the class of the next polygon. The 2-adic valuation of the twist defect theta is the number of fold steps the pencil survives; beyond it the tower continues over a pencil whose twist has higher order than its polygon. Every induction along the tower, Conjecture I included, should state this depth or it stops there. | DERIV | LIVE | NOTE |
 | K.padic.blocks_are_equipotential_sets | Collinear locators force the differences of the ultrametric potential to be constant on each block: the blocks are EQUIPOTENTIAL sets, the p-adic shadow of the blocks being level sets of a rational map. It holds in both branches with no tiling hypothesis and is selective, admitting only about a tenth of disjoint triples while keeping all collinear ones. | PROVED | LIVE | COMMIT |
 | K.padic.the_two_adic_place_alone_cannot_finish | Tree-uniformity is satisfied by EVERY orbit partition of the binary tree, so the 2-adic place alone cannot finish block rigidity -- no condition read off the tree distinguishes the intended partitions from the rest. Galois covers are cyclic or dihedral by Klein, and rotation against elliptic is a torsion-point question, so the finishing input has to come from elsewhere. | PROVED | LIVE | COMMIT |
@@ -3813,14 +3817,13 @@
 | Q.reduction_adds_nothing_K | (K) over F_r: does reduction modulo the named prime add no certificates at the worst line -- every certificate of an F_r-line lifts to characteristic 0? Sub-goal (K-a): any bound <= 2^100 on certificates of an F_r-line that do not lift together (first moment ~257). | the field half of the prize: with the junction and (star'), the prize. Same family as Q.K3_cleanness and Q.tiv (a structured element of small mass lying in a prime above r). |
 | Q.rich_lines_conjecture_III | Conjecture III: is a line with many bad parameters a pull-back (proved above the count thresholds G3_Omega, G4, G5), and does its horizon pencil lie in an eigenspace of its linear stabiliser? Lane G's form: a line is rich only by symmetry; its bad parameters come in layers, one per polygon symmetry mapping the pencil to itself by a scalar; rotations give the pull-back, each reflection adds an equal layer. | step 6 of the chain (all lines), so the structure theorem on structured lines covers every rich line, including the non-carrier lines that the budget B_1 must count. |
 
-**Not read yet** — 6897 mention(s) of 'line {u + gamma v}', 'line' across 1661 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 6789 mention(s) of 'line {u + gamma v}', 'line' across 1660 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 494 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 184 | 2026-09-19-114156-chat-log.txt |
 | 145 | refs/cho26_universal_caps_v12.txt |
-| 108 | notes/lanes/LANE_R_REVIEW.md |
 | 96 | notes/THE_SECTION_FREE_FRAME_20260918.md |
 | 89 | Proxigap/Domain/DEEP.md |
 | 68 | CHAIN.md |
@@ -3829,6 +3832,7 @@
 | 54 | lines_above_johnson.md |
 | 51 | notes/proximity-visual.html |
 | 48 | bridging_lemma.md |
+| 46 | notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md |
 
 ## `O.lucas_order` — the Lucas order j_0 of the reflection certificate (its carry-free order)
 
@@ -6502,7 +6506,7 @@ an exhaustive census is evidence for a conjecture only up to the mass it can hol
 
 the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box
 
-- **52 live · 2 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **56 live · 2 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -6521,6 +6525,7 @@ the shape every register of the field question shares: not proving hardness, but
 | K.coding.safety3_and_tiv_are_one_integer | Safety(3) and TIV are the same integer read at two primes: safety is a condition on the Witt components at 2, TIV the same object at an odd prime, and the certificate is the per-shape, per-conductor check that p does not divide N(e_3(T)/2). | DERIV | LIVE | NOTE |
 | K.coding.safety3_bypasses_the_open_links | Safety(3) is proved, and G1, G2, the completeness link and (MK) on mixed members are not solved but BYPASSED: the mass bound leaves them only finitely many masses to defend and they have none. | PROVED | LIVE | NOTE |
 | K.coding.safety_cannot_be_domain_only_for_all_primes | Safety cannot be proved from the domain alone for all primes, and the reason is structural: q is the prime above 2 and every admissible p is odd, so p = 1 mod q -- MODULO THE PLACE WHERE THE ENTIRE DIGITAL MACHINERY LIVES, ALL ADMISSIBLE PRIMES ARE THE SAME ELEMENT. Dirty admissible primes exist, about 2^175 of them. | PROVED | LIVE | NOTE |
+| K.coding.symmetry_and_induction_explain_families_not_dense_cores | Every family with no equation left is explained by a symmetry and an induction: the free stratum by rotation, the reflection stratum and its lifts by reflection with rotation, the singularity by a count. The dense cores of level 2 hold in Z[zeta] with one equation left and no known symmetry of the set, and every sub-period stratum without a reflection is a lift of them. | DERIV | LIVE | NOTE |
 | K.coding.the_16385_candidate_failed_three_independent_ways | The candidate refutation a* -> 16385 failed three ways: G28 shipped no harness; its archimedean injectivity evidence bounds the characteristic-0 count from above, while a refutation needs a lower bound over F_r; and its closed form over-counts ground truth (16 against 10 twists at n' = 8, 15968 against 4241 at n' = 16, growing). The mirror stratum is real; only the closed form was wrong. | PROVED | LIVE | NOTE |
 | K.coding.the_carry_of_the_sum_escapes_the_span | The mechanism, stated generally: an operator built from a set cannot have its own Euler-carry inside the image of its sub-words. Safety(3) is exactly that, as one congruence mod 4 -- the no-self-halving law. | DERIV | LIVE | NOTE |
 | K.coding.the_census_is_tight_not_a_bound | The crystal is not a bound to be improved: it is an EXACTLY REALISED count, because that many configurations genuinely de-cohere. So no argument can reduce the census, and the entire remaining question is the multiplicative excess over stratum zero. | PROVED | LIVE | NOTE |
@@ -6558,7 +6563,10 @@ the shape every register of the field question shares: not proving hardness, but
 | K.method.a_census_constant_needs_its_power_of_n_prime | A census constant measured at n'_0 and quoted at n' is safe only if its power of n' is derived. The crossover between the hub (Theta(1)) and constant-term (Theta(n')) mechanisms is n'_x = 44.6, between the campaign's conductors 16, 32, 64 and the prize's 128, so measurements there misled. Two of six census constants were n'^0 by assumption; the prize conductor later settled both. | PROVED | LIVE | NOTE |
 | K.method.a_characteristic_zero_proof_transfers_iff_r_misses_its_norm_product | Every characteristic-0 argument, read over Z[zeta], produces an integer P_proof, the product of the norms of the cyclotomic integers it declares non-zero; it transfers to F_r iff r does not divide P_proof. Field-free degree counts have P = 1, M1 below the gate is prime to r, and a use of the twist, Kronecker, the mirror or Lucas on an unfolded object has no controllable P. | DERIV | LIVE | NOTE |
 | K.method.an_accident_is_an_event_of_the_base | An accident is an event of the base, not of the set: padding and rotation carry an accident of a base to every set over it with the same parameter, so accidents are counted per orbit of bases. The equations left after the symmetries are the draws, and equations tied by a symmetry are one draw (the prime and its mirror are). What is assumed is only the independence of the draws. | DERIV | LIVE | NOTE |
+| K.method.recurring_slips_the_gate_catches | The gate's recurring catches: the hypothesis n = 2^m dropped in transit (three times); a field tag <any> on a step that secretly uses conjugation, Galois, Lucas or Kronecker; ordered against unordered counts; and a 'new' result banked one lane over (four times). The reviewer's own error (a constant back-solved from the draft) gave the rule: anchor every constant in the corpus, never in the draft. | PROVED | LIVE | NOTE |
+| K.method.the_exact_identities_pattern_is_half_fair | Lane I's rule that the programme advances on exact identities is half fair. Fair: the mass gate and Halasz closed nothing alone, for two diagnosed reasons (degree, not size; a missing node count). Unfair: G2.1 and G2.2 are inequalities and carry the geometry lane, and the identity list omits identities that led nowhere (the arc law, the 224 reflection), which is survivorship. | DERIV | LIVE | NOTE |
 | K.method.the_twist_defect_has_a_depth | The fold can be repeated with the same pencil only while the twist stays in the class of the next polygon. The 2-adic valuation of the twist defect theta is the number of fold steps the pencil survives; beyond it the tower continues over a pencil whose twist has higher order than its polygon. Every induction along the tower, Conjecture I included, should state this depth or it stops there. | DERIV | LIVE | NOTE |
+| K.method.where_the_ground_is_firm | Trusted most: the error side (support stable under rotations iff the codeword is a polynomial in the power), the two-sheet form and the singularity, and the mirror (phase law, extra row, the prime pair). Trusted least: the accident rate q^-s (measured q^-2 where q^-3 was predicted, on sets), (H) and what rests on it, and (Core) at every conductor (its evidence is one conductor, (32, 4)). | DERIV | LIVE | NOTE |
 | K.quantum.soundness_is_emptiness_so_no_find_hardness | The structural layer has no find-hardness anywhere: soundness is a statement that a set is EMPTY, and quantum computation accelerates finding, not existence. So the quantum delta is identically zero and what remains conditional is classical. | DERIV | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
