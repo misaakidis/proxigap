@@ -1,0 +1,111 @@
+# Conjectures A and B: statements, equivalent forms, refutation regimes, intuition, proof routes (2026-10-20)
+
+Companion to `notes/DIRECTION_FIVE_STATEMENTS_20261020.md` (Statements 4 and 5). Standard terminology; parameters `(N, a, ρ, b, λ)`
+throughout, the prize instance in §6 only. Tags as in `AGENTS.md`. Owner of Conjecture B: session proxigap-f8. **The prize is not proved.**
+
+## 0. Objects
+
+`C = RS[F, μ_N, ρN]`, margin `a`, error sets `T ⊂ μ_N`, `|T| = t = (1−ρ)N − a`, `X` = all of them (`|X| = C(N, t)`). Parity-check columns are
+the points `ν(x)` of the rational normal curve; `col(H_T)` is the `t`-secant flat at `T`; a line with syndrome plane `Π` has `T` as a bad
+error set iff `dim(Π ∩ col(H_T)) = 1` with `w̄ ≠ 0` (Statement 3). For a line spanned by two frequencies the condition is the vanishing of
+`a − 1` window minors `D(T)`, two-column Schur polynomials `s_λ(T) ∈ Z[ζ_N]`; for a general line, an `(a−1)`-dimensional space `Q` of such
+quadrics in `e(T)` with the syndromes as coefficients. `Z₀` = zeros in `Z[ζ_N]`; zeros over `F_p` are zeros modulo `𝔭_p = (p, ζ_N − ω)`.
+
+## 1. Conjecture A (characteristic zero), state after 2026-10-20
+
+**One statement.** For every space `Q` of window quadrics, the `t`-subsets of `μ_N` whose `e`-vectors lie on `Q` number at most
+`N^{c(a,ρ)}·max|𝓕|`, the maximum over torsion-coset families inside `Q`. Split: **A_pos** — every positive-dimensional maximal torsion
+coset of the incidence variety is of pair or coset type (relations `x_i x_{i′} = ζ x_e²` about a centre `e`, `x_i = −x_{i′}`, `x_i^M = x_{i′}^M`), up
+to `O(1)` coordinates; **A_spor′** — the maximal torsion cosets of dimension below `d₀` number `2^{o(N)}` (this, not "isolated points are
+few", is what the reduction of the strong clause consumes).
+
+**Proved today `[P]`** (round note §179, harness `o026un`): the initial-form theorem — on a torsion coset the top-degree part of `s_λ`
+factors over the tied groups (branching rule) — hence *ties are necessary* (a coset with pairwise independent coordinates is never in the
+variety; isolated zeros are the only untied ones), the antipodal criterion (`j + j′` odd), the coset-union criterion (`(j, j′) mod M ∉
+{(0,0),(1,M−1)}`), the Δ-cone (relations are homogeneous: mirror pairs have a centre), the block lemma (separable blocks split the
+condition into shifted windows; inseparable = mirror configurations). Also: the one-point lemma for every linear code with
+`d(C) ≥ t + 3` (Statement 3½); the density-one case of the strong clause (slice lemma + rank-≤1 subspaces) on the visible residue classes
+(no gap at rate ½).
+
+**Open, exactly stated.** (M2) an affinely inseparable character configuration in the variety is a mirror configuration about one
+centre; (M1) fold-clock §85.2; the sporadic count (A_spor′). The strong clause reduces to A_pos + A_spor′ + a *frozen-factor lemma*
+(the rank-≤1 subspace theorem needs a linear space; for mixed-type cosets the locator image is a product variety, so apply it with one
+factor frozen and control how the image line moves — owed).
+
+**Strategy.** Prove (M2) symbolically by the same initial-form method (vertices of the projected Newton polytope; the six-term mirror
+expansion gives the three conditions `s⁰, s¹, s²`); do not census. For A_spor′ no tool exists; the only use of computation is a
+refutation attempt at `N = 32, 64` (sporadic zeros growing exponentially would kill the first clause).
+
+## 2. Conjecture B (reduction modulo the prime) — the statement with the random term
+
+> **B(N, a, p):** `#{T ∈ X : D(T) ≡ 0 (mod 𝔭_p)} ≤ |Z₀| + |X|/p^{a−1} + C·√|X|`.
+
+The earlier "`≤ √|X|`" is the horizon case `p ≈ |X|`, `a = 2` and is false at small `p` without the random term.
+
+**Equivalent and neighbouring forms.**
+1. Exponential sums: `#zeros = |X|/p + p^{−1}Σ_{ψ≠1} S(ψ)`, `S(ψ) = Σ_T ψ(D(T))`; B ⟸ `|S(ψ)| ≤ √|X|·N^{O(1)}` (sufficient).
+2. Collisions: `#{D = v}² ≤ Coll := #{(T,T′): D(T) ≡ D(T′)}`; B ⟸ `Coll ≤ K(|X|²/p + |X|)`. Information-theoretically: the pushforward of
+   uniform(`X`) under `D mod p` has min-entropy `≥ ½log₂|X|` — the window minor is a deterministic condenser losing at most `b/2` bits.
+3. Prime divisors: no degree-one prime of norm `≥ 2^b` divides more than `√|X|` of the nonzero algebraic integers `{D(T)}`.
+4. Equidistribution: the `F_p`-points of `{D = 0} ⊂ G_m^t` (`≈ p^{t−1}`, Lang–Weil) are equidistributed in the cosets of `μ_N^t`. The
+   subgroup has index `(p−1)/N ≫ √p` per coordinate: **Weil–Deligne is vacuous; only sum-product (Bourgain–Glibichuk–Konyagin)
+   applies, with `p^{−ε}` savings against the `2^{−(b−λ)}` needed.** This is the cleanest statement of the difficulty.
+5. Coding: the `(k+2)`-dimensional code `C + ⟨u, w⟩` has no more weight-`t` words than the structured ones plus `C(N,t)/p^{a−1}`
+   (cosets of RS along a line are "almost MDS"); via MacWilliams, a statement on codimension-2 subcodes of the dual RS code.
+6. Poisson (campaign): over admissible primes the accident count per rotation orbit is Poisson with mean `|X|/(N p^{a−1})`.
+
+**What is proved.** Level 1: for a fixed line, all primes but a density set (Markov on the height lemma: fraction `2^{−(b−λ)+O(log)}`;
+the Markov form for bounded-house *ratio* families gives the (N, 3) family at all but `2^{−81}` of admissible primes given its
+characteristic-zero count — lane B, §178 owed). Level 2 (B′, multiplicativity on orbit families): on the attack-carrying families the
+values are unit products (margin 5), algebraic integers (margins `≥ 4`), or chord-product/dipole-sum ratios (margin 3 pinned class);
+non-vanishing modulo `𝔭_p` is free for units, **distinctness is not** (the unit group reduces into `F_p^×` with a large kernel). Crystal
+primes `p = y^{N/2}+1`, `y >` height: accidents = exact zeros `[P]`; none exist at 255 bits.
+
+**Refutation regimes.** Testable only at small conductor; at `N = 32` the accident counts over admissible primes are Poisson with
+dispersion one (framework §370/§373). Untested and cheap (lane M running): the collision statistic `K(p) = Coll·p/|X|²` over all
+admissible `p` at `N = 16` (and a sample at 32), and the small-`ω` primes `p | Φ_N(y)`, `y <` height — the digital regime below the crystal
+threshold. At the horizon no search is possible (expected accidents at the prize prime `1/8`; a violation is structural). A counterexample
+must be a prime where the Schur polynomials at torsion points vanish on an exponential family beyond characteristic zero; every known
+structured prime (crystal, resonant short vectors at layer one, rotation/Galois symmetry) goes the other way or is confined to a thin layer.
+
+**Why it should hold.** The averaged theorem has enormous room; a failing prime needs a conspiracy between `𝔭_p` and the Schur structure
+at torsion points, and in form 4 "aliasing" of a hypersurface against a tiny subgroup happens only along symmetries the hypersurface has.
+Counter-weight: the horizon is exactly `|X| ≈ p`, where `b/2` bits of cancellation are needed in a sum over a product of tiny
+multiplicative subgroups — no single-prime theorem of that strength exists for any natural family (Gauss periods of a 256-element
+subgroup included).
+
+**Proof routes, in order.** (i) Bank level 1 as the theorem with its density (done in part; §178 owed). (ii) B′ symbolically on orbit
+families for non-vanishing; distinctness only by the Markov transfer. (iii) The single-prime core: must beat Weil in the small-subgroup
+regime. The one mechanism-level idea (unproved): an **aliasing lemma for the second moment** — for the linear statistic `e₁(T)` the only
+large Fourier coefficients are Dirichlet approximations `a` with all phases `aω^i/p` aligned (short vectors of the dual lattice, `O(1)` of
+them, each divided by `p`, hence harmless); the quadratic analogue would bound the number of characters `a` for which `a·D` is well
+approximated by a function constant on cosets of a sublattice of `Z[ζ_N]`, by geometry of numbers. (iv) If (iii) fails, the honest
+parametric theorem is the random-prime form: with probability `1 − 2^{−(b−λ)+O(log)}` over an admissible prime, the field half holds; for a
+named field B stays the campaign's one named conjecture, in the class of single-prime equidistribution over small subgroups.
+
+## 3. What A without B gives, and what B is worth
+
+Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
+and the lattice certificate at the named prime. A alone pins the characteristic-zero threshold `δ*₀ ≈ 1 − ρ − c/b`, `c ∈ [3.17, 3.96]`
+(conditional), but raises no lower bound: every safety statement at a named prime *is* B, because an arbitrary line over `F_p` lifts to
+height `≈ p` and the height lemma controls only averages over primes. B is the whole safety half above Johnson/first-order.
+
+## 4. Next actions (owner f8 → next session)
+
+1. Bank §178 (Markov transfer for ratio families, harness `o026um`) when lane B delivers; compare B's closed-form sharing `s(N)` with the
+   ended peer session's exact distinct count at `(64, 32, 3)` (`…/f1c64680-…/scratchpad/lanes/X/`).
+2. Read lane M's `DRAFT_collision_check.md`; any prime with `K(p)` or dispersion `> 3σ` is the first lead on a mechanism — then look for
+   its short-vector/aliasing cause, not for more primes.
+3. Prove (M2) by initial forms; then the frozen-factor lemma; A_pos follows, the strong clause reduces to A_spor′.
+4. B: attempt the aliasing lemma on the linear statistic first (a theorem there is cheap and new), then on `D`.
+
+## 5. Terminology used
+
+secant flat, syndrome quotient, Schur polynomial / Plücker coordinates, torsion coset, initial form / Newton polytope, height
+(house), degree-one prime, Markov bound, min-entropy / condenser, Lang–Weil, sum-product.
+
+## 6. The prize instance (only numbers)
+
+`ρ = ½`, `n = 2^{20}`, `b = 254.857`, `λ = 128`, `N* = 256`: `δ* < 0.4922` `[P]`; `(256, 3)` attacked at all but `2^{−81}` of admissible
+primes given the characteristic-zero count `[P | count]`, `[D]` at `r`; expected accidents at `r` on the margin-2 cell `1/8`;
+no crystal prime at 255 bits. Safety: `0.2929` (Johnson) `[P]`, `≈ 0.31` (first order, large characteristic) `[D]`. **The prize is not proved.**
