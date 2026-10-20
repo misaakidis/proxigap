@@ -16892,3 +16892,45 @@ The prize is not proved.
 
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
+
+## 403. The level-256 window minor is 2^{37}–2^{79}, not 2^{117}; repulsion in the ideal lattice and short-basis progressions give nothing (harness o026uh)
+
+**Summary.** Two Euclidean routes to "spread out modulo `r`" were tested at prize scale, and both fail. Along the way the heights of
+the window minor were found to be about 60 bits below the value the framework has used since §367 `[X]`.
+
+**1. Heights `[T]`, `[X]` on §376.4 and §367.** The minor `D(E) = e_{64}e_{61} − e_{60}e_{65}` on `126`-subsets of `μ_{256}` was sampled
+exactly on every stratum `u = 0, 2, …, 126` (`u` singles, `(126 − u)/2` antipodal pairs).
+- `u = 0`, the exact attack family: `D = 0`.
+- Every other sample is nonzero, with `log_2` coefficient norm from `19.7` (`u = 2`) to `78.6`. The bulk strata `u = 48 … 80`
+  (sizes `2^{243}`–`2^{249}`) have medians `42`–`55`.
+- One record of a random `126`-set has coefficient norm `2^{19}`–`2^{28}`, against the central-limit value `√(C(126,64)/256) = 2^{57.1}`
+  that §376.4 used. The coefficient norm agrees exactly with `√(Σ_σ|σ(D)|²/φ)` computed from the `128` complex embeddings.
+- **[X]** §376.4's "`2^{57}` for one record, about `2^{117}` for the rung-two minor", and §367's "height-`2^{122}` coefficient vector".
+  Subset sums of a large subset of a `2`-power polygon are far more equidistributed than independent sums. At an embedding,
+  `|L_E(y)|` is a product of chord lengths whose logarithm has mean `0` (Jensen) and fluctuations `O(√t)`, so records are
+  `2^{O(√t)}` `[D]`.
+- **What changes.** Readings that quote these heights (the spare archimedean mass of §§371, 375, and the conjugacy lever's place
+  count) shrink proportionally: `log_2|N(D)| ≈ 128 × 50 ≈ 6 400` bits, not `≈ 15 000`. No conclusion changes, because every one of them
+  needed heights below `p^{1/φ} ≈ 4`.
+
+**2. Repulsion `[P]+[T]`.** Two accidents at one prime ideal `𝔭` differ by a nonzero element of `𝔭`, so they are at coefficient
+distance at least `p^{1/φ} ≈ 4` (about `11` at the Gaussian heuristic for `λ_1`). So the accidents form a separated subset of the family.
+- At prize scale the expected number of family points within distance `11` of a stratum-`u` value is at most
+  `|stratum|·(11/2^{h_u})^{128} < 2^{−1900}` for every `u ≥ 2`. Only the exact-zero stratum is crowded, and the exact half covers it.
+- In the toy (`μ_{32}`, `φ = 16`, `6`-sets, `p ≈ 2^{32}`, the same separation scale) the family is crowded near zero (median length
+  `10`). There separation halves to quarters the candidates, still far from the square root needed. With `13`-sets (median length `60`)
+  the crowding thins out. Scratch `repel*.py`.
+
+**3. Short-basis structure `[T]` toys, `[D]` prize** (scratch `gap_test.py`).
+- **Span.** In the toys the integer span of the values is `Z[ζ]` or the ideal `(1 − ζ)` (`6`-sets: `π`-adic valuation at least `1`,
+  geometric tail to `12`; `13`-sets: always a `π`-unit, the first-turn unit law). The coefficient variance is isotropic: rotation acts by
+  an orthogonal signed shift.
+- **Doubling.** Additive energy is indistinguishable from a Sidon set (`24` sum collisions against `21` trivial in `4·10^6` pairs).
+- **What a proof would need at the prize.** "At most `2^{128}` accidents from spread modulo `p`" needs a progression of size at most
+  `2^{383}` containing the family. With near-maximal doubling that is a full-rank box of side about `8`, against values of length `2^{50}`,
+  so no such progression exists. The `2`-adic factor removes at most a few hundred bits of the `≈ 6 400` (§367.4's three turns).
+
+**4. Reading `[D]`.** The Euclidean shape of the family is isotropic, Sidon-like and sparse at the scale `p^{1/φ}` that a degree-one prime
+can see. Separation and short-basis spreading therefore give no saving. Both join the list in §371.
+
+The prize is not proved.

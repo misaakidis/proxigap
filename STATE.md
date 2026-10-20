@@ -1,3 +1,10 @@
+## 2026-10-20 framework §403 (o026uh): the level-256 window minor is 2^37-2^79, not 2^117 [X on §376.4/§367]; Euclidean repulsion and short-basis progressions give nothing; next free letter o026ui
+
+Exact samples on every stratum of 126-subsets of mu_256: records 2^19-2^28 (not the CLT 2^57), minor medians 2^42-2^55 in the bulk, max 2^79;
+checked against the complex embeddings. Accidents at one prime ideal are p^{1/phi}-separated (about 4-11), but the family is sparse at that
+scale in every stratum but the exact zero one (expected neighbours < 2^-1900), and it is isotropic and Sidon-like with no short-basis
+progression, so neither separation nor spreading modulo r saves anything. The prize is not proved.
+
 ## 2026-10-20 peel note §13 (o026ug): the base-locus statement (§12.3, item 3 of §12.5) is a characteristic-zero content statement; next free letter o026uh
 
 An integer form vanishing on all secant flats in characteristic zero vanishes on them modulo every prime, so the monomial line leaves `Bs_p`
