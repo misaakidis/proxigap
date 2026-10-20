@@ -12,17 +12,49 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 |---|---|---|---|---|
 | `X.closing` | 2026-10-18 | `notes/CLOSING_PROOF_ASSEMBLY_20261018.md` | delta*_C = 1/2 - 8193/2^20 at BLS12-381: the attack half is a theorem there, the safety half reduces by proved links to (RB) | ⬜ `X.closing.theorem` |
 | `X.master` | 2026-09-27 | `notes/MASTER_PLAN_20260927.md` | the safety half through the core problem: which codewords of degree <= N - M agree with the pulled-back word r_gamma on N + 1 points | ⬜ `X.master.chain` |
+| `X.y0920` | 2026-09-20 | `notes/THE_PROOF_CHAIN_20260920.md` | the prize = an attack branch and a safety branch meeting at the staircase; open: (star)/(F), Step B, (K), (star') | ✅ `X.y0920.T1`, ⬜ `X.y0920.prize`, ✅ `X.y0920.thmA`, ⬜ `X.y0920.thmB` |
+| `X.statement0918` | 2026-09-18 | `notes/THE_STATEMENT_20260918.md` | by (E0) the prize is the census of one linear form on the pierced family: (C) how many distinct certificates is proved; (S) which T pierce is the whole remaining content | ⬜ `X.statement0918.SC` |
+| `X.symbolic0917` | 2026-09-17 | `notes/THE_SYMBOLIC_CHAIN_20260917.md` | (K1) at the middle layer reformulated: one real number M(T) is nonzero (not closed) | ⬜ `X.symbolic0917.K1mid` |
+| `X.exterior0916` | 2026-09-16 | `notes/THE_EXTERIOR_CHAIN_20260916.md` | on the coordinate line the census is (3^{n/2a} - 1)/2 at a power of two and 0 otherwise; at the prize a* = 8193 nothing pierces the coordinate line | 📄 `X.exterior0916.coordinate`, ⬜ `X.exterior0916.middle` |
+| `X.ternary0916` | 2026-09-16 | `notes/THE_TERNARY_CHAIN_20260916.md` | a ternary vector whose spectrum has a hole of length L is periodic; so the certificate count is the census of a tiny family and delta* is where it crosses the budget | ⬜ `X.ternary0916.chain` |
 | `X.general` | 2026-09-05 | `THE_GENERAL_CHAIN.md` | the safety side is Z-safety(3) (links 1-4, proved) plus TIV, the count of p-silent records against the budget (open) | ⬜ `X.general.mod4`, ⬜ `X.general.safety`, ⬜ `X.general.zsafety_j` |
+| `X.reduction0816` | 2026-08-16 | `THE_REDUCTION.md` | (old target n = 256, delta* = 1 - rho - 2/n) the attack half reduced to one number rho_sigma(p minus 0) <= 6.2147, closed by semistability + the RSD conjecture; the safety half untouched | ⬜ `X.reduction0816.attack`, ⬜ `X.reduction0816.safety` |
 
 ## Clusters — the same statement in several chains
 
 **Cluster 1.**
-- ⬜ `X.closing.L1` — *4.1 (L1) structure over any field* (2026-10-18; chain says: [C]<any>) — every line over F_r with more than T_1 non-clique bad parameters at rung 8193 is a carrier line (a pull-back of a horizon pencil)
-- ⬜ `X.master.s6` — *step 6 all lines* (2026-09-27; chain says: first half [P]<any> above the count thresholds; second half [C], a reading) — a rich line is a general carrier line, and the sub-period layer of a general horizon pencil is within budget unless the pencil is in an eigenspace of its linear stabiliser
+- ⬜ `X.closing.L2` — *4.2 (L2) Step B, characteristic zero* (2026-10-18; chain says: [C]<0>) — for carrier lines over a number field, the non-clique exact certificates number at most (K_L - 2.03) C_1 with K_L C_1 + E_F <= B
+- ⬜ `X.y0920.F` — *(star)/(F) the fold loses nothing* (2026-09-20; chain says: [C]<0>) — for every line, the bad gamma without a certificate of the fold's shape (cliques of mu_{M_h} or a dihedral quotient, minus error-polynomial roots, with a bounded pair-free twist) number at most E_F
+- ⬜ `X.y0920.stepB` — *Step B the exact maximum of the folded problem* (2026-09-20; chain says: [C]<0>) — layer 1 (pure clique unions) + layer 2 (twists): K_L <= 13.28 - E_F/C_1; known 2.74, then 3.97 C_1 (pi-pencil)
 
 **Cluster 2.**
 - ⬜ `X.closing.L3` — *4.3 (L3) the field lemma at the named prime* (2026-10-18; chain says: [C]<r>) — for carrier lines over F_r, the non-clique bad parameters that are not exact certificates of a characteristic-zero lift, plus those of lines with no structured lift, stay within what (L2) leaves
 - ⬜ `X.master.s7` — *step 7 field and assembly* (2026-09-27; chain says: [P] assembly; [C]<r> the budget) — #Bad <= B_0 + B_1 (C26.1); B_1 the accident budget, sorted by stabiliser, non-carrier lines included; then n' = 128
+- ⬜ `X.y0920.K` — *(K) reduction mod r adds nothing* (2026-09-20; chain says: <r> open) — reduction mod r adds nothing at the worst line; sub-goal (K-a): <= 2^100 certificates of an F_r-line that do not lift together
+
+**Cluster 3.**
+- ⬜ `X.closing.L1` — *4.1 (L1) structure over any field* (2026-10-18; chain says: [C]<any>) — every line over F_r with more than T_1 non-clique bad parameters at rung 8193 is a carrier line (a pull-back of a horizon pencil)
+- ⬜ `X.master.s6` — *step 6 all lines* (2026-09-27; chain says: first half [P]<any> above the count thresholds; second half [C], a reading) — a rich line is a general carrier line, and the sub-period layer of a general horizon pencil is within budget unless the pencil is in an eigenspace of its linear stabiliser
+
+**Cluster 4.**
+- ✅ `X.closing.star_prime` — *2.4 (star')* (2026-10-18; chain says: [T]<r>) — the 3^82 certificates are pairwise distinct mod r (no lattice vector in the box)
+- ✅ `X.y0920.star_prime` — *(star')* (2026-09-20; chain says: <r> open, one enumeration of ~2^55 nodes, not run) — the rank-84 lattice has no nonzero vector in the box {-2..2}^82 x {-1,0,1}^2
+
+**Cluster 5.**
+- ✅ `X.closing.two_term_line` — *2.3 the two-term line* (2026-10-18; chain says: [P]<any>) — the line (e_0, e_4096) at rung 8192 has 3^82 ternary certificates (unions of diameters of the 256-gon), no correlated agreement
+- ✅ `X.y0920.T2b` — *T2b rung two on the quotient* (2026-09-20; chain says: construction [P]<any>, distinctness [P]<0>, <r> open) — at a = 2M the two-term line (e_0, e_M) has the unions of N/2M - 1 diameters of the (n/M)-gon as certificates (the ternary family)
+
+**Cluster 6.**
+- ⬜ `X.exterior0916.middle` — *the middle window (general lines, S2)* (2026-09-16; chain says: [P] sufficiency; [X] exhaustiveness; S2 unowned) — e_{t/2}(T) = 0: three families proved sufficient (antipodal, coset, reflective = (RSC)); exhaustiveness REFUTED at (32, 8): 384 unexplained
+- ⬜ `X.ternary0916.R1` — *R1 the free points (link 5)* (2026-09-16; chain says: residue, untested) — the hole needs the two free parts to cancel; at r = 0 the chain closes outright: this is S2, general lines, a rank question
+
+**Cluster 7.**
+- ✅ `X.statement0918.C` — *(C) the count over Q-bar* (2026-09-18; chain says: PROVED) — the number of distinct certificates in closed form (NS1003 31, Lam-Leung)
+- ✅ `X.ternary0916.link8` — *link 8 the census of distinct values* (2026-09-16; chain says: [P] NS1003 31(b)) — #{distinct values} = cen(h, s) = sum_{u >= d} C(h, u) 2^{h-u}
+
+**Cluster 8.**
+- ⬜ `X.statement0918.K1` — *(K1) parametric form* (2026-09-18; chain says: Z/p PROVED (Chebotarev); Z/2^m OPEN) — G a finite abelian p-group, T fold-injective at p, |T| >= 3: the level-j subset-sum count has no nontrivial period; the open case is Z/2^m. Independent below => unmatchable above
+- ⬜ `X.symbolic0917.K1mid` — *(K1) at the middle layer* (2026-09-17; chain says: not closed) — e_J(T) != 0 for fold-injective T, |T| = 2J
 
 ## Cross-chain links
 
@@ -32,11 +64,29 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 | `X.closing.L2` | splits_into | `X.master.s4` | (L2) / Step B contains the characteristic-zero structure the master plan builds in steps 3-5; the assembly lists (Core_2) among (L2)'s proved sub-cases |
 | `X.closing.L2` | splits_into | `X.master.s5` | the base-of-the-tower census is the level-2 part of the characteristic-zero census |
 | `X.closing.L3` | same_statement | `X.master.s7` | the assembly identifies (L3) with the chain's (K) and the master plan's Conjecture IV |
+| `X.exterior0916.E4` | same_method | `X.y0920.T1` | descent from a vanishing window to coset unions: the exterior chain's prefix descent and the window theorem |
+| `X.exterior0916.E4` | same_method | `X.ternary0916.link6` | a hole (window of vanishing) forces periodicity |
+| `X.exterior0916.middle` | same_statement | `X.ternary0916.R1` | both name general lines (S2) as the residue the coordinate/star case misses |
 | `X.general.link0` | same_method | `X.master.s4` | the additive input of the smooth domain (sums vanish only by antipodal pairs) is one of (Core_2)'s three <0> inputs (master plan 3.3) |
 | `X.general.safety` | same_role | `X.closing.safety` | the safety half; the general chain argues it before the answer point moved (a* from THE_PROOF.md), through the records e_3 of pair-free sets |
 | `X.general.tiv` | same_role | `X.closing.L3` | the field half at the named prime in two eras: p-silent records of pair-free sets (wall-pair era, 09-05) vs non-lifting bad parameters of lines (10-18) |
 | `X.general.tiv` | same_role | `X.master.s7` | the per-prime budget of the chain in the wall-pair era vs the master plan's accident budget |
+| `X.general.tiv` | same_role | `X.y0920.K` | the per-prime field half in two vocabularies: p-silent records (09-05) vs reduction adds nothing at the worst line (09-20) |
 | `X.general.zsafety3` | same_role | `X.closing.L2` | the characteristic-zero (exact) half in two eras: Z-safety(3) of records vs Step B for lines |
+| `X.general.zsafety3` | weaker_than | `X.statement0918.K1` | Z-safety(3) is (K1) at rung 3 |
+| `X.reduction0816.attack` | same_role | `X.closing.attack` | the attack half at the old target (whether d = 2 attacks) vs at the deployed target (rung 8192 attacked) |
+| `X.reduction0816.residual` | same_method | `X.y0920.star_prime` | both are short-vector statements about the prime ideal lattice at r |
+| `X.statement0918.B` | same_role | `X.closing.L2` | a section-free census bound in characteristic zero is the role (L2) plays |
+| `X.statement0918.C` | same_statement | `X.ternary0916.link8` | both cite NS1003 31 |
+| `X.statement0918.K1` | same_statement | `X.symbolic0917.K1mid` | the middle-layer case of the same keystone |
+| `X.statement0918.S` | same_role | `X.closing.RB` | the whole remaining content in two eras: which configurations pierce (09-18) vs the non-clique bad parameters (10-18) |
+| `X.symbolic0917.Y7` | same_method | `X.y0920.M1` | Lam-Leung at p = 2 in trigonometric form vs the diameter matching |
+| `X.y0920.F` | same_statement | `X.closing.L2` | the closing assembly's (L2) is 'the chain's Step B and (star)/(F)' (4.2) |
+| `X.y0920.K` | same_statement | `X.closing.L3` | the assembly identifies (L3) with this chain's (K) |
+| `X.y0920.T2b` | same_statement | `X.closing.two_term_line` | the same two-term line and ternary family |
+| `X.y0920.junction` | stronger_than | `X.closing.safety` | the junction gives a* = 8193 iff Step B; the assembly's safety half is the same reduction with the clique layer counted separately |
+| `X.y0920.star_prime` | same_statement | `X.closing.star_prime` | the same lattice statement; the enumeration finished 2026-09-24 |
+| `X.y0920.stepB` | same_statement | `X.closing.L2` | Step B is the census half of (L2) |
 
 ## The chains, step by step
 
@@ -154,6 +204,181 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
       - asked as `Q.accident_budget_conjecture_IV`
       - route ⬜ *the counted budget GR_r / B_1*: gap: (O3) is its instance at the named prime
 
+### `X.y0920` — THE PROOF CHAIN: from five elementary mechanisms to the prize (the Y) (2026-09-20)
+
+*Target:* the prize = an attack branch and a safety branch meeting at the staircase; open: (star)/(F), Step B, (K), (star')  
+*File:* `notes/THE_PROOF_CHAIN_20260920.md`  
+*Note:* sources: the orthocentre note, O026, NS1001, PRIZE_GRAPH; corrected in place by Lane A and orthocentre 225.10 (the pi-pencil is the extremal)
+
+- ✅ **T1 the window theorem** `X.y0920.T1` — chain: *[P]<0>*
+  e_d(T) != 0, e_i(T) = 0 for d < i < d + a', a' > 2d => T = D u P, P a union of mu_M-cosets
+  - route ✅ *M-steps: M3, M4, M2*: proved by `M.orthocentre_window_theorem` (PROVED/LIVE)
+    - ✅ **M1 the diameter** `X.y0920.M1` — chain: *[P]<0>*
+      sum_b m_b zeta^b = 0 iff m_b = m_{b+n/2}: a polynomial vanishes at a polygon point iff its support has a signed perfect matching by diameters
+      - route ✅ *Lam-Leung*: proved by `K.combinatorics.416A_is_lam_leung` (PROVED/LIVE)
+    - 📄 **M2 the comb** `X.y0920.M2` — chain: *[P]<any>*
+      p_k(f) = 0 for all M not dividing k iff f is constant on the cosets of mu_M iff f in (nu_M): Poisson summation on Z/n
+      - route 📄 *Fourier inversion on Z/n*: gap: no corpus node for the comb lemma as stated
+    - 📄 **M3 the twist, and rigidity** `X.y0920.M3` — chain: *[P]<0>*
+      p_{gk}(T) = s_g p_k(T) for odd g; the 3-twist and the mirror generate; equivariance + integrality give roots of unity (Kronecker)
+      - route 📄 *Galois + Kronecker*: gap: not banked as one node (orthocentre 193, 196.1)
+    - ✅ **M4 parity** `X.y0920.M4` — chain: *[P]<0>*
+      e_j(T) = C(t, j) mod pi, and t is the bitwise complement of a - 1: a run of a - 1 vanishing records is pinned in a block of M_i cells
+      - route ✅ *Lucas mod pi*: proved by `M.digital_theorem` (PROVED/LIVE), `M.lucas_gap_theorem` (PROVED/LIVE)
+- ⬜ **the prize (3, junction)** `X.y0920.prize` — chain: *not proved*
+  junction + (K) + (star'), the last two over F_r
+  - route ⬜ *attack branch + safety branch*
+    - 📄 **attack branch** `X.y0920.attack` — chain: *(star') finite, not run (at this date)*
+      M5 -> T2 -> T2b -> (star'): the two-term line with M = 4096 at a = 8192, 3^82 ternary vectors, distinct mod r
+      - route 📄 *M5 -> T2 -> T2b -> (star')*
+        - 📄 **M5 rung one is free** `X.y0920.M5` — chain: *[P]<any>*
+          at a = 1 every (N+1)-set J is an agreement set for exactly one parameter gamma_J = -u[J]/w[J]
+          - route 📄 *divided differences*: gap: not banked (orthocentre 199.1)
+        - 📄 **T2 transport** `X.y0920.T2` — chain: *[P]<any>*
+          carrier lines u = c U(X^M), w = c W(X^M): gamma_J' = -U[J']/W[J'] is bad at rung M + #holes; holes are the polygon roots of the carrier; a <= 2M - 1
+          - route 📄 *pull back along X^M*: partial: `M.carrier_line_ratio_characterisation` (PROVED/LIVE); gap: transport itself has no node; the ratio characterisation is its line-side form
+        - ✅ **T2b rung two on the quotient** `X.y0920.T2b` — chain: *construction [P]<any>, distinctness [P]<0>, <r> open*
+          at a = 2M the two-term line (e_0, e_M) has the unions of N/2M - 1 diameters of the (n/M)-gon as certificates (the ternary family)
+          - route ✅ *O026 115-116, 157*: proved by `M.monomial_attack` (PROVED/LIVE), `M.ca_fails_by_degree_count` (PROVED/LIVE)
+          - ↔ same_statement `X.closing.two_term_line` — the same two-term line and ternary family
+        - ✅ **(star')** `X.y0920.star_prime` — chain: *<r> open, one enumeration of ~2^55 nodes, not run*
+          the rank-84 lattice has no nonzero vector in the box {-2..2}^82 x {-1,0,1}^2
+          - route ✅ *exact enumeration*: proved by `M.star_prime_distinctness_at_bls12_381` (PROVED/LIVE)
+          - ↔ same_statement `X.closing.star_prime` — the same lattice statement; the enumeration finished 2026-09-24
+    - ⬜ **junction: the staircase** `X.y0920.junction` — chain: *[P]<0> given (star)/(F) and Step B*
+      a*(B) = M + 1 iff L1(M) <= B < L2(M/2); at the prize a* = 8193 iff Step B holds with K_L C_1 + E_F <= B
+      - route ⬜ *staircase given (F), Step B*: partial: `M.staircase_junction` (PROVED/LIVE)
+        - ⬜ **(star)/(F) the fold loses nothing** `X.y0920.F` — chain: *[C]<0>*
+          for every line, the bad gamma without a certificate of the fold's shape (cliques of mu_{M_h} or a dihedral quotient, minus error-polynomial roots, with a bounded pair-free twist) number at most E_F
+          - asked as `Q.fold_loses_nothing_and_step_B`
+          - route ⬜ *C0 -> T3*: partial: `M.contracted_two_term_lines` (PROVED/LIVE), `M.orthocentre_window_theorem` (PROVED/LIVE); gap: a mechanism for lines whose certificate conditions are not termwise; (S1-rec) for a non-empty pair-free twist
+            - 📄 **T3 the folded problem** `X.y0920.T3` — chain: *(a)-(d) [P]<any>, (e) [P]<0>*
+              (a) interleaving, (b) bridge lemma, (c) kernel scroll with holes, (d) rank-one lemma, (e) rich pencils are folds
+              - route 📄 *a-e*: partial: `M.confinement_lemma_interleaved` (PROVED/LIVE), `M.theorem_R_rich_pencils_are_folds` (PROVED/LIVE); gap: the bridge lemma, the kernel scroll and the rank-one lemma have no corpus node
+          - route ⬜ *Theorems C, D, E, E_k, spread inequality (orthocentre 204-206)*: gap: proved for comb lines with monomial carrier only (no corpus node); (Rank_2) / (Rank-core) open
+          - ↔ same_statement `X.closing.L2` — the closing assembly's (L2) is 'the chain's Step B and (star)/(F)' (4.2)
+        - ⬜ **Step B the exact maximum of the folded problem** `X.y0920.stepB` — chain: *[C]<0>*
+          layer 1 (pure clique unions) + layer 2 (twists): K_L <= 13.28 - E_F/C_1; known 2.74, then 3.97 C_1 (pi-pencil)
+          - asked as `Q.fold_loses_nothing_and_step_B`
+          - route ⬜ *five-set / pi-pencil censuses*: partial: `M.answer_point_margin_pi_pencil` (MEASURED/LIVE); gap: the maximum over all lines
+          - ↔ same_statement `X.closing.L2` — Step B is the census half of (L2)
+      - ↔ stronger_than `X.closing.safety` — the junction gives a* = 8193 iff Step B; the assembly's safety half is the same reduction with the clique layer counted separately
+    - ⬜ **(K) reduction mod r adds nothing** `X.y0920.K` — chain: *<r> open*
+      reduction mod r adds nothing at the worst line; sub-goal (K-a): <= 2^100 certificates of an F_r-line that do not lift together
+      - asked as `Q.reduction_adds_nothing_K`
+      - route ⬜ *gates and units*: partial: `M.transfer_mass_floor` (PROVED/LIVE); gap: proved below the gates ||c||^2 < r^{2/h_v}; for p > P_0 ineffective
+      - ↔ same_statement `X.closing.L3` — the assembly identifies (L3) with this chain's (K)
+- ✅ **Theorem A contracted two-term lines** `X.y0920.thmA` — chain: *[P]<0>*
+  line l_D, |D| = s <= M - 1: at rung M + s its certificates are exactly pi^{-1}(Y) minus D -- (F) with equality at every rung M < a <= 2M - 1, including 8193
+  - route ✅ *termwise conditions + M2 + M3*: proved by `M.contracted_two_term_lines` (PROVED/LIVE)
+- ⬜ **Theorem B a Pade window (attempted)** `X.y0920.thmB` — chain: *[D] attempted, not proved*
+  Lambda_T = P/Q mod z^L with 3(deg P + deg Q) < L => T = islands u (cosets minus roots of Q)
+  - route ⬜ *M2 verbatim; M3 fails*: gap: the Pade pair of an integral series need not be integral; the twist allows cross-cancellations in mu_15
+
+### `X.statement0918` — The statement: what the open problem is, in one page (2026-09-18)
+
+*Target:* by (E0) the prize is the census of one linear form on the pierced family: (C) how many distinct certificates is proved; (S) which T pierce is the whole remaining content  
+*File:* `notes/THE_STATEMENT_20260918.md`
+
+- ⬜ **(S) + (C) via (E0)** `X.statement0918.SC` — chain: *(E0) proved; (C) proved; (S) open*
+  eps_mca = max_l |Cert_a(l)|/|F| exactly; determine which T pierce and how many distinct certificates
+  - route ⬜ *(E0) + (C) + (S)*
+    - ✅ **(C) the count over Q-bar** `X.statement0918.C` — chain: *PROVED*
+      the number of distinct certificates in closed form (NS1003 31, Lam-Leung)
+      - route ✅ *NS1003 31*: proved by `K.coding.both_halves_of_the_prize_are_one_count` (PROVED/LIVE)
+      - ↔ same_statement `X.ternary0916.link8` — both cite NS1003 31
+    - ⬜ **(S) which configurations pierce** `X.statement0918.S` — chain: *OPEN*
+      the whole remaining content
+      - route ⬜ *route 1: the cyclotomic-line route*
+        - ⬜ **(K1) parametric form** `X.statement0918.K1` — chain: *Z/p PROVED (Chebotarev); Z/2^m OPEN*
+          G a finite abelian p-group, T fold-injective at p, |T| >= 3: the level-j subset-sum count has no nontrivial period; the open case is Z/2^m. Independent below => unmatchable above
+          - asked as `Q.keystone.K1`
+          - route ⬜ *the g-expansion route*: asked as `Q.valuation_of_e_r_of_g`; gap: compute v(e_r(g)) for g = {1 - zeta^c}; uniqueness of the minimum holds on 99.1% of layers
+          - route ⬜ *the energy gate (one layer left)*: partial: `K.cyclotomic.the_energy_gate_closes_every_layer_but_one` (PROVED/LIVE); gap: |T| even at J = |T|/2
+          - route ⬜ *the tower depth law*: partial: `M.antipodal_tower_depth_law` (MEASURED/LIVE); asked as `Q.cascade_residue_lands_one_eighth_above`
+          - tried ✗ `K.padic.the_record_is_set_by_cancellation_not_domination` (MEASURED/LIVE), `K.padic.the_parity_engine_cannot_fire_at_the_self_dual_layer` (PROVED/LIVE), `K.cyclotomic.the_conductor_acceptance_test_screens_every_import` (MEASURED/LIVE), `K.graph.the_matching_graph_carries_no_clique_or_colouring_invariant` (PROVED/LIVE), `K.cyclotomic.no_positive_kernel_can_certify_the_middle_record` (PROVED/LIVE), `K.cyclotomic.the_peel_moves_the_problem_onto_reflection_symmetry` (PROVED/LIVE)
+          - costumes: `K.combinatorics.safety_is_chebotarev_at_prime_power_order` (DERIV/LIVE), `M.vanishing_equivalence_chain` (PROVED/LIVE)
+          - ↔ same_statement `X.symbolic0917.K1mid` — the middle-layer case of the same keystone
+        - ⬜ **(K2), propagation, s' != 1, the general-line bridge** `X.statement0918.rest` — chain: *open*
+          the other inputs of the cyclotomic-line route (audit 2026-09-11 (f)); (A) extremality retracted on measurement
+          - asked as `Q.keystone.K2`
+          - route ⬜ *open*: gap: the general-line bridge is unowned; (A) extremality has counterexamples at (16,4,4), (32,25,3)
+      - route ⬜ *route 2: a section-free uniform bound (B)*
+        - ⬜ **(B) a section-free uniform bound** `X.statement0918.B` — chain: *named 'the right target' (THE_PROOF.md 405-417); undeveloped*
+          how many configurations can satisfy a - 1 independent conditions at all, regardless of which coordinates express them; would make (K1) unnecessary
+          - route ⬜ *open*: gap: far less developed than (K1)
+          - ↔ same_role `X.closing.L2` — a section-free census bound in characteristic zero is the role (L2) plays
+      - ↔ same_role `X.closing.RB` — the whole remaining content in two eras: which configurations pierce (09-18) vs the non-clique bad parameters (10-18)
+
+### `X.symbolic0917` — The symbolic chain: the middle record is one real cosine mean (2026-09-17)
+
+*Target:* (K1) at the middle layer reformulated: one real number M(T) is nonzero (not closed)  
+*File:* `notes/THE_SYMBOLIC_CHAIN_20260917.md`
+
+- ⬜ **(K1) at the middle layer** `X.symbolic0917.K1mid` — chain: *not closed*
+  e_J(T) != 0 for fold-injective T, |T| = 2J
+  - asked as `Q.keystone.K1`
+  - route ⬜ *a positive kernel isolating N(e_J)*: gap: no candidate kernel; tried: `K.cyclotomic.no_positive_kernel_can_certify_the_middle_record` (PROVED/LIVE)
+  - route ⬜ *classify zero-mean cosine products with phases in (pi/H)Z*: gap: Lam-Leung's converse at p = 2 -- the open keystone
+    - ✅ **Y4 the record is one real cosine mean** `X.symbolic0917.Y4` — chain: *[P]*
+      e_J(T) = 2^{2J} zeta_{2H}^{sigma(T)} M(T), M(T) = mean_psi prod_t cos(psi + pi t/H); fold-injectivity = no two cosine factors in quadrature
+      - route ✅ *half-angle factorisation*: proved by `M.middle_record_is_one_real_cosine_mean` (PROVED/LIVE)
+    - 📄 **Y7 coset collapse** `X.symbolic0917.Y7` — chain: *[P]*
+      prod_{r<m} 2cos(psi + r pi/m) = 2cos(m psi + (m-1)pi/2): a coset's cosine product is one sinusoid, mean zero; at H = 2^k every collapsing family contains a quadrature pair
+      - route 📄 *trigonometric Lam-Leung*: partial: `M.vanishing_elementary_functions_of_polygon_sets` (PROVED/LIVE)
+      - ↔ same_method `X.y0920.M1` — Lam-Leung at p = 2 in trigonometric form vs the diameter matching
+  - route ⬜ *sign-definite alternating sum of norms (Y5)*: gap: Y5 is not sign-definite; the alternation is forced
+    - 📄 **Y5 Frobenius identity as alternating norms** `X.symbolic0917.Y5` — chain: *[P]*
+      sum_p (-1)^p N(e_p(T)) = (-1)^J zeta^{-sigma} e_J(V)
+      - route 📄 *palindromy*: gap: M.frobenius_identity is cited by the note but not a corpus node
+
+### `X.exterior0916` — The exterior-algebra chain, and the rate-1/2 census in closed form (2026-09-16)
+
+*Target:* on the coordinate line the census is (3^{n/2a} - 1)/2 at a power of two and 0 otherwise; at the prize a* = 8193 nothing pierces the coordinate line  
+*File:* `notes/THE_EXTERIOR_CHAIN_20260916.md`
+
+- 📄 **the coordinate-line stratum at the prize** `X.exterior0916.coordinate` — chain: *[P] (a narrow piece of O2)*
+  census(2^20, 8193) = 0: a* odd => t* odd => e_1(T) = 0 impossible
+  - route 📄 *E1-E6*
+    - 📄 **E4 the descent theorem** `X.exterior0916.E4` — chain: *[P] [T]*
+      e_1 = ... = e_{a-1} = 0 iff T is a disjoint union of mu_{2^L}-cosets, L = ceil(log2 a)
+      - route 📄 *E1 multiplicativity + E2 antipodal balance + E3 descent*: partial: `M.fold_descent_is_tight` (MEASURED/LIVE), `M.vanishing_elementary_functions_of_polygon_sets` (PROVED/LIVE)
+      - ↔ same_method `X.y0920.T1` — descent from a vanishing window to coset unions: the exterior chain's prefix descent and the window theorem
+      - ↔ same_method `X.ternary0916.link6` — a hole (window of vanishing) forces periodicity
+    - 📄 **E6 the rate-1/2 census theorem** `X.exterior0916.E6` — chain: *[P] [T]*
+      census(n, a) = (3^{n/(2a)} - 1)/2 if a is a power of two, else 0
+      - route 📄 *three states per antipodal pair*: partial: `M.ladder_count` (PROVED/LIVE)
+        - 📄 **E4 the descent theorem** `X.exterior0916.E4` — chain: *[P] [T]* *(see above)*
+- ⬜ **the middle window (general lines, S2)** `X.exterior0916.middle` — chain: *[P] sufficiency; [X] exhaustiveness; S2 unowned*
+  e_{t/2}(T) = 0: three families proved sufficient (antipodal, coset, reflective = (RSC)); exhaustiveness REFUTED at (32, 8): 384 unexplained
+  - route ⬜ *classify the middle window*: gap: a fourth unidentified stratum at (32, 8); the locus is a census, not a theorem
+  - ↔ same_statement `X.ternary0916.R1` — both name general lines (S2) as the residue the coordinate/star case misses
+
+### `X.ternary0916` — The chain in one object: a ternary vector with a spectral hole (2026-09-16)
+
+*Target:* a ternary vector whose spectrum has a hole of length L is periodic; so the certificate count is the census of a tiny family and delta* is where it crosses the budget  
+*File:* `notes/THE_TERNARY_CHAIN_20260916.md`  
+*Note:* same-day [X]: wrong citations (the content is NS1003 31) and overstated novelty; only links 4-6 are the note's own
+
+- ⬜ **links 1-9** `X.ternary0916.chain` — chain: *links 1,3,6-9 [P]/definitional; 2 [D]; 4 star only; 5 residue*
+  safety <=> census <= budget (E0) ... attacked <=> cen(n/a, ...) > eps*|F|; both halves the same count
+  - route ⬜ *links 1-9*
+    - 📄 **link 4 piercing is a window match** `X.ternary0916.link4` — chain: *[P] O026 133(a), star through x^k only*
+      T pierced iff the transform of 1_T matches a prescribed function on a window of L = d - 1 frequencies, modulo r <= d - a free points
+      - route 📄 *O026 133(a)*: gap: proved only for the star of lines through x^k
+    - ⬜ **R1 the free points (link 5)** `X.ternary0916.R1` — chain: *residue, untested*
+      the hole needs the two free parts to cancel; at r = 0 the chain closes outright: this is S2, general lines, a rank question
+      - route ⬜ *test r = 0, 1, 2 at small conductors*: gap: never tested
+    - 📄 **link 6 a spectral hole forces a period** `X.ternary0916.link6` — chain: *[P] NS1003 65*
+      a spectral hole of length L => period n/2^{floor log2 L}
+      - route 📄 *five-line Galois argument*: partial: `M.fold_descent_is_tight` (MEASURED/LIVE)
+    - ✅ **link 8 the census of distinct values** `X.ternary0916.link8` — chain: *[P] NS1003 31(b)*
+      #{distinct values} = cen(h, s) = sum_{u >= d} C(h, u) 2^{h-u}
+      - route ✅ *NS1003 31*: proved by `K.coding.both_halves_of_the_prize_are_one_count` (PROVED/LIVE)
+    - ✅ **R2 the named prime (link 9)** `X.ternary0916.R2` — chain: *[P mod (Cp)]*
+      modulo p two values can merge: (Cp), the 128-dimensional lattice count, landed on the attack side
+      - route ✅ *lattice count*: proved by `M.star_prime_distinctness_at_bls12_381` (PROVED/LIVE); gap: on the attack side; for safety the count is TIV
+
 ### `X.general` — THE GENERAL CHAIN: one proof chain for the smooth domain (2026-09-05)
 
 *Target:* the safety side is Z-safety(3) (links 1-4, proved) plus TIV, the count of p-silent records against the budget (open)  
@@ -187,6 +412,7 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
                   - route 📄 *Newton-Girard*: gap: not banked as a node (O026 60, 80(a), 81(d))
           - route ⬜ *at every prime p (84-86)*: partial: `M.prime_choice_principle` (PROVED/LIVE); gap: fold-injective safety(3) at p = 3, 5, 7, 11 exhaustive only at small N
       - ↔ same_role `X.closing.L2` — the characteristic-zero (exact) half in two eras: Z-safety(3) of records vs Step B for lines
+      - ↔ weaker_than `X.statement0918.K1` — Z-safety(3) is (K1) at rung 3
     - ⬜ **TIV, quantitative** `X.general.tiv` — chain: *main term [P as marked]; error term [C]*
       the count of p-silent pair-free configurations is within the budget eps*|F| (main term 3^L/p)
       - asked as `Q.tiv`
@@ -196,11 +422,45 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
       - costumes: `Q.K3_cleanness`
       - ↔ same_role `X.closing.L3` — the field half at the named prime in two eras: p-silent records of pair-free sets (wall-pair era, 09-05) vs non-lifting bad parameters of lines (10-18)
       - ↔ same_role `X.master.s7` — the per-prime budget of the chain in the wall-pair era vs the master plan's accident budget
+      - ↔ same_role `X.y0920.K` — the per-prime field half in two vocabularies: p-silent records (09-05) vs reduction adds nothing at the worst line (09-20)
   - ↔ same_role `X.closing.safety` — the safety half; the general chain argues it before the answer point moved (a* from THE_PROOF.md), through the records e_3 of pair-free sets
 - ⬜ **Z-safety(j), j >= 4** `X.general.zsafety_j` — chain: *[C]*
   no pair-free T with |T| >= j has e_j(T) = 0
   - asked as `Q.safety_j`
   - route ⬜ *uniform Galois descent at rung j*: gap: the finite step is open past a half of size 3 (the binomial wall, O026 80(e')); link 3 inside a half does not work
+
+### `X.reduction0816` — THE REDUCTION: from the Proximity Prize to a single lattice theta inequality (2026-08-16)
+
+*Target:* (old target n = 256, delta* = 1 - rho - 2/n) the attack half reduced to one number rho_sigma(p minus 0) <= 6.2147, closed by semistability + the RSD conjecture; the safety half untouched  
+*File:* `THE_REDUCTION.md`  
+*Note:* written before the answer point moved (09-02) and before SPINE-REVISION 2; 'attack half' here means: does rung d = 2 carry an attack; a 09-25 Narain reading appended
+
+- ⬜ **the attack half (old target)** `X.reduction0816.attack` — chain: *reduced to a named external conjecture*
+  the ladder terminates at d = 1: max_lambda N(lambda) <= 2^127 at d = 2
+  - route ⬜ *Theorems A, B, residual, semistability + RSD*
+    - 📄 **Theorem A (R111-A)** `X.reduction0816.thmA` — chain: *proved*
+      N(lambda) = sum over ternary u in L + t_lambda with k(u) = s mod 2 of W(k(u))
+      - route 📄 *R111*: gap: verified class by class at 44 primes; no corpus node
+    - 📄 **Theorem B (R111-B)** `X.reduction0816.thmB` — chain: *proved*
+      max_lambda N(lambda) <= C(h, s/2) rho_sigma(L) by Banaszczyk
+      - route 📄 *Banaszczyk*
+    - ⬜ **the residual is one number** `X.reduction0816.residual` — chain: *exact restatement*
+      rho_sigma(p minus 0) <= 6.2147 at q = 0.5052, sigma = 2.1450
+      - route ⬜ *restatement*: partial: `K.lattice.residual_is_a_single_number` (DERIV/LIVE), `M.residual_is_one_number` (DERIV/LIVE); gap: best unconditional 2^{102.46} vs 2^{2.64} needed
+      - ↔ same_method `X.y0920.star_prime` — both are short-vector statements about the prime ideal lattice at r
+    - ⬜ **semistability + RSD/Dadush** `X.reduction0816.rsd` — chain: *132-A proved; RSD conjectured, external*
+      p^{-1/128} p is a stable lattice (Theorem 132-A, proved); the RSD conjecture then gives rho_sigma <= 0.0052, 10.22 bits of slack
+      - route ⬜ *132-A + RSD*: partial: `M.semistable` (PROVED/LIVE); gap: the Regev-Stephens-Davidowitz Gaussian-mass conjecture, proved to rank 32 (unimodular)
+  - route ⬜ *Conjecture 126-A (C = 2^{0.9h})*
+    - 📄 **Theorem A (R111-A)** `X.reduction0816.thmA` — chain: *proved* *(see above)*
+    - 📄 **Theorem B (R111-B)** `X.reduction0816.thmB` — chain: *proved* *(see above)*
+    - ⬜ **Conjecture 126-A** `X.reduction0816.c126` — chain: *conjectured; superseded on the critical path*
+      for integral balanced L of rank h: det(L) rho_q(L minus 0) <= C (theta(q)^h - 1); any C <= 2^{0.912h} closes
+      - route ⬜ *open*: gap: needs a 139.8-bit gain over the trivial bound
+  - ↔ same_role `X.closing.attack` — the attack half at the old target (whether d = 2 attacks) vs at the deployed target (rung 8192 attacked)
+- ⬜ **the safety half (old target)** `X.reduction0816.safety` — chain: *open; incidence route closed (R133)*
+  no theorem above 1 - sqrt(rho); safety is a max-to-mean bound, 2^{385.37} at rung 2
+  - route ⬜ *a past-Johnson list bound for smooth domains*: gap: R125's incidence criterion is an upper bound attained on the code: closed unless w not in C is imposed
 
 ## Diagram
 
@@ -219,6 +479,12 @@ flowchart TD
     X_closing_star_prime["✅ 2.4 (star')"]
     X_closing_theorem["⬜ the theorem (1)"]
     X_closing_two_term_line["✅ 2.3 the two-term line"]
+  end
+  subgraph X_exterior0916["X.exterior0916 (2026-09-16)"]
+    X_exterior0916_E4["📄 E4 the descent theorem"]
+    X_exterior0916_E6["📄 E6 the rate-1/2 census theorem"]
+    X_exterior0916_coordinate["📄 the coordinate-line stratum at the prize"]
+    X_exterior0916_middle["⬜ the middle window (general lines, S2)"]
   end
   subgraph X_general["X.general (2026-09-05)"]
     X_general_link0["✅ 0 the only cancellation is the fibre"]
@@ -246,6 +512,57 @@ flowchart TD
     X_master_s6["⬜ step 6 all lines"]
     X_master_s7["⬜ step 7 field and assembly"]
   end
+  subgraph X_reduction0816["X.reduction0816 (2026-08-16)"]
+    X_reduction0816_attack["⬜ the attack half (old target)"]
+    X_reduction0816_c126["⬜ Conjecture 126-A"]
+    X_reduction0816_residual["⬜ the residual is one number"]
+    X_reduction0816_rsd["⬜ semistability + RSD/Dadush"]
+    X_reduction0816_safety["⬜ the safety half (old target)"]
+    X_reduction0816_thmA["📄 Theorem A (R111-A)"]
+    X_reduction0816_thmB["📄 Theorem B (R111-B)"]
+  end
+  subgraph X_statement0918["X.statement0918 (2026-09-18)"]
+    X_statement0918_B["⬜ (B) a section-free uniform bound"]
+    X_statement0918_C["✅ (C) the count over Q-bar"]
+    X_statement0918_K1["⬜ (K1) parametric form"]
+    X_statement0918_S["⬜ (S) which configurations pierce"]
+    X_statement0918_SC["⬜ (S) + (C) via (E0)"]
+    X_statement0918_rest["⬜ (K2), propagation, s' != 1, the general-line bridge"]
+  end
+  subgraph X_symbolic0917["X.symbolic0917 (2026-09-17)"]
+    X_symbolic0917_K1mid["⬜ (K1) at the middle layer"]
+    X_symbolic0917_Y4["✅ Y4 the record is one real cosine mean"]
+    X_symbolic0917_Y5["📄 Y5 Frobenius identity as alternating norms"]
+    X_symbolic0917_Y7["📄 Y7 coset collapse"]
+  end
+  subgraph X_ternary0916["X.ternary0916 (2026-09-16)"]
+    X_ternary0916_R1["⬜ R1 the free points (link 5)"]
+    X_ternary0916_R2["✅ R2 the named prime (link 9)"]
+    X_ternary0916_chain["⬜ links 1-9"]
+    X_ternary0916_link4["📄 link 4 piercing is a window match"]
+    X_ternary0916_link6["📄 link 6 a spectral hole forces a period"]
+    X_ternary0916_link8["✅ link 8 the census of distinct values"]
+  end
+  subgraph X_y0920["X.y0920 (2026-09-20)"]
+    X_y0920_F["⬜ (star)/(F) the fold loses nothing"]
+    X_y0920_K["⬜ (K) reduction mod r adds nothing"]
+    X_y0920_M1["✅ M1 the diameter"]
+    X_y0920_M2["📄 M2 the comb"]
+    X_y0920_M3["📄 M3 the twist, and rigidity"]
+    X_y0920_M4["✅ M4 parity"]
+    X_y0920_M5["📄 M5 rung one is free"]
+    X_y0920_T1["✅ T1 the window theorem"]
+    X_y0920_T2["📄 T2 transport"]
+    X_y0920_T2b["✅ T2b rung two on the quotient"]
+    X_y0920_T3["📄 T3 the folded problem"]
+    X_y0920_attack["📄 attack branch"]
+    X_y0920_junction["⬜ junction: the staircase"]
+    X_y0920_prize["⬜ the prize (3, junction)"]
+    X_y0920_star_prime["✅ (star')"]
+    X_y0920_stepB["⬜ Step B the exact maximum of the folded problem"]
+    X_y0920_thmA["✅ Theorem A contracted two-term lines"]
+    X_y0920_thmB["⬜ Theorem B a Pade window (attempted)"]
+  end
   X_closing_RB --> X_closing_L1
   X_closing_RB --> X_closing_L2
   X_closing_RB --> X_closing_L3
@@ -259,6 +576,9 @@ flowchart TD
   X_closing_safety --> X_closing_RB
   X_closing_theorem --> X_closing_attack
   X_closing_theorem --> X_closing_safety
+  X_exterior0916_E6 --> X_exterior0916_E4
+  X_exterior0916_coordinate --> X_exterior0916_E4
+  X_exterior0916_coordinate --> X_exterior0916_E6
   X_general_link3 --> X_general_link1
   X_general_link3 --> X_general_link2
   X_general_link4 --> X_general_link3
@@ -277,13 +597,65 @@ flowchart TD
   X_master_s3 --> X_master_s3_twist
   X_master_s4 --> X_master_refl
   X_master_s4 --> X_master_free
+  X_reduction0816_attack --> X_reduction0816_thmA
+  X_reduction0816_attack --> X_reduction0816_thmB
+  X_reduction0816_attack --> X_reduction0816_residual
+  X_reduction0816_attack --> X_reduction0816_rsd
+  X_reduction0816_attack --> X_reduction0816_thmA
+  X_reduction0816_attack --> X_reduction0816_thmB
+  X_reduction0816_attack --> X_reduction0816_c126
+  X_statement0918_S --> X_statement0918_K1
+  X_statement0918_S --> X_statement0918_rest
+  X_statement0918_S --> X_statement0918_B
+  X_statement0918_SC --> X_statement0918_C
+  X_statement0918_SC --> X_statement0918_S
+  X_symbolic0917_K1mid --> X_symbolic0917_Y4
+  X_symbolic0917_K1mid --> X_symbolic0917_Y7
+  X_symbolic0917_K1mid --> X_symbolic0917_Y5
+  X_ternary0916_chain --> X_ternary0916_link4
+  X_ternary0916_chain --> X_ternary0916_R1
+  X_ternary0916_chain --> X_ternary0916_link6
+  X_ternary0916_chain --> X_ternary0916_link8
+  X_ternary0916_chain --> X_ternary0916_R2
+  X_y0920_F --> X_y0920_T3
+  X_y0920_T1 --> X_y0920_M1
+  X_y0920_T1 --> X_y0920_M2
+  X_y0920_T1 --> X_y0920_M3
+  X_y0920_T1 --> X_y0920_M4
+  X_y0920_attack --> X_y0920_M5
+  X_y0920_attack --> X_y0920_T2
+  X_y0920_attack --> X_y0920_T2b
+  X_y0920_attack --> X_y0920_star_prime
+  X_y0920_junction --> X_y0920_F
+  X_y0920_junction --> X_y0920_stepB
+  X_y0920_prize --> X_y0920_attack
+  X_y0920_prize --> X_y0920_junction
+  X_y0920_prize --> X_y0920_K
   X_closing_L1 -. same_statement .- X_master_s6
   X_closing_L2 -. splits_into .- X_master_s4
   X_closing_L2 -. splits_into .- X_master_s5
   X_closing_L3 -. same_statement .- X_master_s7
+  X_exterior0916_E4 -. same_method .- X_y0920_T1
+  X_exterior0916_E4 -. same_method .- X_ternary0916_link6
+  X_exterior0916_middle -. same_statement .- X_ternary0916_R1
   X_general_link0 -. same_method .- X_master_s4
   X_general_safety -. same_role .- X_closing_safety
   X_general_tiv -. same_role .- X_closing_L3
   X_general_tiv -. same_role .- X_master_s7
+  X_general_tiv -. same_role .- X_y0920_K
   X_general_zsafety3 -. same_role .- X_closing_L2
+  X_general_zsafety3 -. weaker_than .- X_statement0918_K1
+  X_reduction0816_attack -. same_role .- X_closing_attack
+  X_reduction0816_residual -. same_method .- X_y0920_star_prime
+  X_statement0918_B -. same_role .- X_closing_L2
+  X_statement0918_C -. same_statement .- X_ternary0916_link8
+  X_statement0918_K1 -. same_statement .- X_symbolic0917_K1mid
+  X_statement0918_S -. same_role .- X_closing_RB
+  X_symbolic0917_Y7 -. same_method .- X_y0920_M1
+  X_y0920_F -. same_statement .- X_closing_L2
+  X_y0920_K -. same_statement .- X_closing_L3
+  X_y0920_T2b -. same_statement .- X_closing_two_term_line
+  X_y0920_junction -. stronger_than .- X_closing_safety
+  X_y0920_star_prime -. same_statement .- X_closing_star_prime
+  X_y0920_stepB -. same_statement .- X_closing_L2
 ```

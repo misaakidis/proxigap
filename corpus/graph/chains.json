@@ -20,6 +20,20 @@
   "target": "delta*_C = 1/2 - 8193/2^20 at BLS12-381: the attack half is a theorem there, the safety half reduces by proved links to (RB)",
   "title": "The closing proof, assembled from the repository"
  },
+ "X.exterior0916": {
+  "date": "2026-09-16",
+  "file": "notes/THE_EXTERIOR_CHAIN_20260916.md",
+  "source": [
+   {
+    "anchor": "**(E6) THE RATE-1/2 CENSUS THEOREM.**",
+    "commit": "c5fe874a",
+    "date": "2026-09-16",
+    "file": "notes/THE_EXTERIOR_CHAIN_20260916.md"
+   }
+  ],
+  "target": "on the coordinate line the census is (3^{n/2a} - 1)/2 at a power of two and 0 otherwise; at the prize a* = 8193 nothing pierces the coordinate line",
+  "title": "The exterior-algebra chain, and the rate-1/2 census in closed form"
+ },
  "X.general": {
   "date": "2026-09-05",
   "file": "THE_GENERAL_CHAIN.md",
@@ -49,5 +63,81 @@
   ],
   "target": "the safety half through the core problem: which codewords of degree <= N - M agree with the pulled-back word r_gamma on N + 1 points",
   "title": "Master plan: one parametric chain, built from the core problem"
+ },
+ "X.reduction0816": {
+  "date": "2026-08-16",
+  "file": "THE_REDUCTION.md",
+  "note": "written before the answer point moved (09-02) and before SPINE-REVISION 2; 'attack half' here means: does rung d = 2 carry an attack; a 09-25 Narain reading appended",
+  "source": [
+   {
+    "anchor": "### `ρ_σ(𝔭∖0) = Σ_{r ∈ 𝔭∖0} q^{‖r‖²} > 6.2147`",
+    "commit": "8b697e12",
+    "date": "2026-08-16",
+    "file": "THE_REDUCTION.md"
+   }
+  ],
+  "target": "(old target n = 256, delta* = 1 - rho - 2/n) the attack half reduced to one number rho_sigma(p minus 0) <= 6.2147, closed by semistability + the RSD conjecture; the safety half untouched",
+  "title": "THE REDUCTION: from the Proximity Prize to a single lattice theta inequality"
+ },
+ "X.statement0918": {
+  "date": "2026-09-18",
+  "file": "notes/THE_STATEMENT_20260918.md",
+  "source": [
+   {
+    "anchor": "### `(S)` which `T` pierce the line · `(C)` how many distinct certificates",
+    "commit": "3dc32659",
+    "date": "2026-09-18",
+    "file": "notes/THE_STATEMENT_20260918.md"
+   }
+  ],
+  "target": "by (E0) the prize is the census of one linear form on the pierced family: (C) how many distinct certificates is proved; (S) which T pierce is the whole remaining content",
+  "title": "The statement: what the open problem is, in one page"
+ },
+ "X.symbolic0917": {
+  "date": "2026-09-17",
+  "file": "notes/THE_SYMBOLIC_CHAIN_20260917.md",
+  "source": [
+   {
+    "anchor": "> ### `(K1)` at the middle layer is: **one real number `M(T)` is nonzero.**",
+    "commit": "61a9e11e",
+    "date": "2026-09-17",
+    "file": "notes/THE_SYMBOLIC_CHAIN_20260917.md"
+   }
+  ],
+  "target": "(K1) at the middle layer reformulated: one real number M(T) is nonzero (not closed)",
+  "title": "The symbolic chain: the middle record is one real cosine mean"
+ },
+ "X.ternary0916": {
+  "date": "2026-09-16",
+  "file": "notes/THE_TERNARY_CHAIN_20260916.md",
+  "note": "same-day [X]: wrong citations (the content is NS1003 31) and overstated novelty; only links 4-6 are the note's own",
+  "source": [
+   {
+    "anchor": "> **A ternary vector whose spectrum has a hole of length `L` must be periodic",
+    "commit": "a553f689",
+    "date": "2026-09-16",
+    "file": "notes/THE_TERNARY_CHAIN_20260916.md"
+   }
+  ],
+  "target": "a ternary vector whose spectrum has a hole of length L is periodic; so the certificate count is the census of a tiny family and delta* is where it crosses the budget",
+  "title": "The chain in one object: a ternary vector with a spectral hole"
+ },
+ "X.y0920": {
+  "date": "2026-09-20",
+  "file": "notes/THE_PROOF_CHAIN_20260920.md",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "note": "sources: the orthocentre note, O026, NS1001, PRIZE_GRAPH; corrected in place by Lane A and orthocentre 225.10 (the pi-pencil is the extremal)",
+  "source": [
+   {
+    "anchor": "**The prize is not proved.** The chain is a **Y**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "target": "the prize = an attack branch and a safety branch meeting at the staircase; open: (star)/(F), Step B, (K), (star')",
+  "title": "THE PROOF CHAIN: from five elementary mechanisms to the prize (the Y)"
  }
 }

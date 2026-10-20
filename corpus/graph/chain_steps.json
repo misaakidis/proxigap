@@ -414,6 +414,122 @@
   "statement": "the line (e_0, e_4096) at rung 8192 has 3^82 ternary certificates (unions of diameters of the 256-gon), no correlated agreement",
   "tag": "[P]<any>"
  },
+ "X.exterior0916.E4": {
+  "chain": "X.exterior0916",
+  "kind": "LEMMA",
+  "label": "E4 the descent theorem",
+  "links": [
+   {
+    "note": "descent from a vanishing window to coset unions: the exterior chain's prefix descent and the window theorem",
+    "rel": "same_method",
+    "to": "X.y0920.T1"
+   },
+   {
+    "note": "a hole (window of vanishing) forces periodicity",
+    "rel": "same_method",
+    "to": "X.ternary0916.link6"
+   }
+  ],
+  "routes": [
+   {
+    "name": "E1 multiplicativity + E2 antipodal balance + E3 descent",
+    "partial": [
+     "M.fold_descent_is_tight",
+     "M.vanishing_elementary_functions_of_polygon_sets"
+    ],
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**(E4) THE DESCENT THEOREM.**",
+    "commit": "c5fe874a",
+    "date": "2026-09-16",
+    "file": "notes/THE_EXTERIOR_CHAIN_20260916.md"
+   }
+  ],
+  "statement": "e_1 = ... = e_{a-1} = 0 iff T is a disjoint union of mu_{2^L}-cosets, L = ceil(log2 a)",
+  "tag": "[P] [T]"
+ },
+ "X.exterior0916.E6": {
+  "chain": "X.exterior0916",
+  "kind": "LEMMA",
+  "label": "E6 the rate-1/2 census theorem",
+  "routes": [
+   {
+    "children": [
+     "X.exterior0916.E4"
+    ],
+    "name": "three states per antipodal pair",
+    "partial": [
+     "M.ladder_count"
+    ],
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**(E6) THE RATE-1/2 CENSUS THEOREM.**",
+    "commit": "c5fe874a",
+    "date": "2026-09-16",
+    "file": "notes/THE_EXTERIOR_CHAIN_20260916.md"
+   }
+  ],
+  "statement": "census(n, a) = (3^{n/(2a)} - 1)/2 if a is a power of two, else 0",
+  "tag": "[P] [T]"
+ },
+ "X.exterior0916.coordinate": {
+  "chain": "X.exterior0916",
+  "kind": "THEOREM",
+  "label": "the coordinate-line stratum at the prize",
+  "routes": [
+   {
+    "children": [
+     "X.exterior0916.E4",
+     "X.exterior0916.E6"
+    ],
+    "name": "E1-E6"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **`a*` is not a power of two, so `census(2^20, 8193) = 0`",
+    "commit": "c5fe874a",
+    "date": "2026-09-16",
+    "file": "notes/THE_EXTERIOR_CHAIN_20260916.md"
+   }
+  ],
+  "statement": "census(2^20, 8193) = 0: a* odd => t* odd => e_1(T) = 0 impossible",
+  "tag": "[P] (a narrow piece of O2)"
+ },
+ "X.exterior0916.middle": {
+  "chain": "X.exterior0916",
+  "kind": "LEMMA",
+  "label": "the middle window (general lines, S2)",
+  "links": [
+   {
+    "note": "both name general lines (S2) as the residue the coordinate/star case misses",
+    "rel": "same_statement",
+    "to": "X.ternary0916.R1"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "a fourth unidentified stratum at (32, 8); the locus is a census, not a theorem",
+    "name": "classify the middle window"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "### `[X]` Exhaustiveness is REFUTED",
+    "commit": "4a6e0292",
+    "date": "2026-09-16",
+    "file": "notes/THE_EXTERIOR_CHAIN_20260916.md"
+   }
+  ],
+  "statement": "e_{t/2}(T) = 0: three families proved sufficient (antipodal, coset, reflective = (RSC)); exhaustiveness REFUTED at (32, 8): 384 unexplained",
+  "tag": "[P] sufficiency; [X] exhaustiveness; S2 unowned"
+ },
  "X.general.link0": {
   "chain": "X.general",
   "kind": "LEMMA",
@@ -627,6 +743,11 @@
     "note": "the per-prime budget of the chain in the wall-pair era vs the master plan's accident budget",
     "rel": "same_role",
     "to": "X.master.s7"
+   },
+   {
+    "note": "the per-prime field half in two vocabularies: p-silent records (09-05) vs reduction adds nothing at the worst line (09-20)",
+    "rel": "same_role",
+    "to": "X.y0920.K"
    }
   ],
   "note": "7 [X->P]: the exact per-prime certificate p does not divide N(e_3(T)) is FALSE at deployment size; TIV is a count",
@@ -671,6 +792,11 @@
     "note": "the characteristic-zero (exact) half in two eras: Z-safety(3) of records vs Step B for lines",
     "rel": "same_role",
     "to": "X.closing.L2"
+   },
+   {
+    "note": "Z-safety(3) is (K1) at rung 3",
+    "rel": "weaker_than",
+    "to": "X.statement0918.K1"
    }
   ],
   "routes": [
@@ -1034,5 +1160,1144 @@
   ],
   "statement": "#Bad <= B_0 + B_1 (C26.1); B_1 the accident budget, sorted by stabiliser, non-carrier lines included; then n' = 128",
   "tag": "[P] assembly; [C]<r> the budget"
+ },
+ "X.reduction0816.attack": {
+  "chain": "X.reduction0816",
+  "kind": "THEOREM",
+  "label": "the attack half (old target)",
+  "links": [
+   {
+    "note": "the attack half at the old target (whether d = 2 attacks) vs at the deployed target (rung 8192 attacked)",
+    "rel": "same_role",
+    "to": "X.closing.attack"
+   }
+  ],
+  "routes": [
+   {
+    "children": [
+     "X.reduction0816.thmA",
+     "X.reduction0816.thmB",
+     "X.reduction0816.residual",
+     "X.reduction0816.rsd"
+    ],
+    "name": "Theorems A, B, residual, semistability + RSD"
+   },
+   {
+    "children": [
+     "X.reduction0816.thmA",
+     "X.reduction0816.thmB",
+     "X.reduction0816.c126"
+    ],
+    "name": "Conjecture 126-A (C = 2^{0.9h})"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 5. Step 3 — the residual is one number [proved]",
+    "commit": "8b697e12",
+    "date": "2026-08-16",
+    "file": "THE_REDUCTION.md"
+   }
+  ],
+  "statement": "the ladder terminates at d = 1: max_lambda N(lambda) <= 2^127 at d = 2",
+  "tag": "reduced to a named external conjecture"
+ },
+ "X.reduction0816.c126": {
+  "chain": "X.reduction0816",
+  "kind": "LEMMA",
+  "label": "Conjecture 126-A",
+  "routes": [
+   {
+    "gap": "needs a 139.8-bit gain over the trivial bound",
+    "name": "open"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **Conjecture 126-A.**",
+    "commit": "8b697e12",
+    "date": "2026-08-16",
+    "file": "THE_REDUCTION.md"
+   }
+  ],
+  "statement": "for integral balanced L of rank h: det(L) rho_q(L minus 0) <= C (theta(q)^h - 1); any C <= 2^{0.912h} closes",
+  "tag": "conjectured; superseded on the critical path"
+ },
+ "X.reduction0816.residual": {
+  "chain": "X.reduction0816",
+  "kind": "LEMMA",
+  "label": "the residual is one number",
+  "links": [
+   {
+    "note": "both are short-vector statements about the prime ideal lattice at r",
+    "rel": "same_method",
+    "to": "X.y0920.star_prime"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "best unconditional 2^{102.46} vs 2^{2.64} needed",
+    "name": "restatement",
+    "partial": [
+     "K.lattice.residual_is_a_single_number",
+     "M.residual_is_one_number"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 5. Step 3 — the residual is one number [proved]",
+    "commit": "8b697e12",
+    "date": "2026-08-16",
+    "file": "THE_REDUCTION.md"
+   }
+  ],
+  "statement": "rho_sigma(p minus 0) <= 6.2147 at q = 0.5052, sigma = 2.1450",
+  "tag": "exact restatement"
+ },
+ "X.reduction0816.rsd": {
+  "chain": "X.reduction0816",
+  "kind": "LEMMA",
+  "label": "semistability + RSD/Dadush",
+  "routes": [
+   {
+    "gap": "the Regev-Stephens-Davidowitz Gaussian-mass conjecture, proved to rank 32 (unimodular)",
+    "name": "132-A + RSD",
+    "partial": [
+     "M.semistable"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **Theorem 132-A (proved).**",
+    "commit": "e7bbaf84",
+    "date": "2026-08-16",
+    "file": "THE_REDUCTION.md"
+   }
+  ],
+  "statement": "p^{-1/128} p is a stable lattice (Theorem 132-A, proved); the RSD conjecture then gives rho_sigma <= 0.0052, 10.22 bits of slack",
+  "tag": "132-A proved; RSD conjectured, external"
+ },
+ "X.reduction0816.safety": {
+  "chain": "X.reduction0816",
+  "kind": "THEOREM",
+  "label": "the safety half (old target)",
+  "routes": [
+   {
+    "gap": "R125's incidence criterion is an upper bound attained on the code: closed unless w not in C is imposed",
+    "name": "a past-Johnson list bound for smooth domains"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 8. The safety half — what is missing",
+    "commit": "8b697e12",
+    "date": "2026-08-16",
+    "file": "THE_REDUCTION.md"
+   }
+  ],
+  "statement": "no theorem above 1 - sqrt(rho); safety is a max-to-mean bound, 2^{385.37} at rung 2",
+  "tag": "open; incidence route closed (R133)"
+ },
+ "X.reduction0816.thmA": {
+  "chain": "X.reduction0816",
+  "kind": "LEMMA",
+  "label": "Theorem A (R111-A)",
+  "routes": [
+   {
+    "gap": "verified class by class at 44 primes; no corpus node",
+    "name": "R111",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **Theorem A (R111-A).**",
+    "commit": "8b697e12",
+    "date": "2026-08-16",
+    "file": "THE_REDUCTION.md"
+   }
+  ],
+  "statement": "N(lambda) = sum over ternary u in L + t_lambda with k(u) = s mod 2 of W(k(u))",
+  "tag": "proved"
+ },
+ "X.reduction0816.thmB": {
+  "chain": "X.reduction0816",
+  "kind": "LEMMA",
+  "label": "Theorem B (R111-B)",
+  "routes": [
+   {
+    "name": "Banaszczyk",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **Theorem B (R111-B).**",
+    "commit": "8b697e12",
+    "date": "2026-08-16",
+    "file": "THE_REDUCTION.md"
+   }
+  ],
+  "statement": "max_lambda N(lambda) <= C(h, s/2) rho_sigma(L) by Banaszczyk",
+  "tag": "proved"
+ },
+ "X.statement0918.B": {
+  "chain": "X.statement0918",
+  "kind": "LEMMA",
+  "label": "(B) a section-free uniform bound",
+  "links": [
+   {
+    "note": "a section-free census bound in characteristic zero is the role (L2) plays",
+    "rel": "same_role",
+    "to": "X.closing.L2"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "far less developed than (K1)",
+    "name": "open"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "- **(B)** a **section-free uniform bound**",
+    "commit": "3dc32659",
+    "date": "2026-09-18",
+    "file": "notes/THE_STATEMENT_20260918.md"
+   }
+  ],
+  "statement": "how many configurations can satisfy a - 1 independent conditions at all, regardless of which coordinates express them; would make (K1) unnecessary",
+  "tag": "named 'the right target' (THE_PROOF.md 405-417); undeveloped"
+ },
+ "X.statement0918.C": {
+  "chain": "X.statement0918",
+  "kind": "LEMMA",
+  "label": "(C) the count over Q-bar",
+  "links": [
+   {
+    "note": "both cite NS1003 31",
+    "rel": "same_statement",
+    "to": "X.ternary0916.link8"
+   }
+  ],
+  "routes": [
+   {
+    "discharged_by": [
+     "K.coding.both_halves_of_the_prize_are_one_count"
+    ],
+    "name": "NS1003 31"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| `(C)` over `ℚ̄`, closed form | **PROVED**",
+    "commit": "3dc32659",
+    "date": "2026-09-18",
+    "file": "notes/THE_STATEMENT_20260918.md"
+   }
+  ],
+  "statement": "the number of distinct certificates in closed form (NS1003 31, Lam-Leung)",
+  "tag": "PROVED"
+ },
+ "X.statement0918.K1": {
+  "chain": "X.statement0918",
+  "costumes": [
+   "K.combinatorics.safety_is_chebotarev_at_prime_power_order",
+   "M.vanishing_equivalence_chain"
+  ],
+  "kind": "LEMMA",
+  "label": "(K1) parametric form",
+  "links": [
+   {
+    "note": "the middle-layer case of the same keystone",
+    "rel": "same_statement",
+    "to": "X.symbolic0917.K1mid"
+   }
+  ],
+  "open_as": "Q.keystone.K1",
+  "routes": [
+   {
+    "gap": "compute v(e_r(g)) for g = {1 - zeta^c}; uniqueness of the minimum holds on 99.1% of layers",
+    "name": "the g-expansion route",
+    "open_as": "Q.valuation_of_e_r_of_g"
+   },
+   {
+    "gap": "|T| even at J = |T|/2",
+    "name": "the energy gate (one layer left)",
+    "partial": [
+     "K.cyclotomic.the_energy_gate_closes_every_layer_but_one"
+    ]
+   },
+   {
+    "name": "the tower depth law",
+    "open_as": "Q.cascade_residue_lands_one_eighth_above",
+    "partial": [
+     "M.antipodal_tower_depth_law"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> ### (K1) — the parametric form",
+    "commit": "9299541a",
+    "date": "2026-09-18",
+    "file": "notes/THE_STATEMENT_20260918.md"
+   }
+  ],
+  "statement": "G a finite abelian p-group, T fold-injective at p, |T| >= 3: the level-j subset-sum count has no nontrivial period; the open case is Z/2^m. Independent below => unmatchable above",
+  "tag": "Z/p PROVED (Chebotarev); Z/2^m OPEN",
+  "tried": [
+   "K.padic.the_record_is_set_by_cancellation_not_domination",
+   "K.padic.the_parity_engine_cannot_fire_at_the_self_dual_layer",
+   "K.cyclotomic.the_conductor_acceptance_test_screens_every_import",
+   "K.graph.the_matching_graph_carries_no_clique_or_colouring_invariant",
+   "K.cyclotomic.no_positive_kernel_can_certify_the_middle_record",
+   "K.cyclotomic.the_peel_moves_the_problem_onto_reflection_symmetry"
+  ]
+ },
+ "X.statement0918.S": {
+  "chain": "X.statement0918",
+  "kind": "LEMMA",
+  "label": "(S) which configurations pierce",
+  "links": [
+   {
+    "note": "the whole remaining content in two eras: which configurations pierce (09-18) vs the non-clique bad parameters (10-18)",
+    "rel": "same_role",
+    "to": "X.closing.RB"
+   }
+  ],
+  "routes": [
+   {
+    "children": [
+     "X.statement0918.K1",
+     "X.statement0918.rest"
+    ],
+    "name": "route 1: the cyclotomic-line route"
+   },
+   {
+    "children": [
+     "X.statement0918.B"
+    ],
+    "name": "route 2: a section-free uniform bound (B)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| `(S)` — which configurations pierce | **OPEN. This is the whole remaining content.** |",
+    "commit": "3dc32659",
+    "date": "2026-09-18",
+    "file": "notes/THE_STATEMENT_20260918.md"
+   }
+  ],
+  "statement": "the whole remaining content",
+  "tag": "OPEN"
+ },
+ "X.statement0918.SC": {
+  "chain": "X.statement0918",
+  "kind": "THEOREM",
+  "label": "(S) + (C) via (E0)",
+  "routes": [
+   {
+    "children": [
+     "X.statement0918.C",
+     "X.statement0918.S"
+    ],
+    "discharged_by": [],
+    "name": "(E0) + (C) + (S)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "### `(S)` which `T` pierce the line · `(C)` how many distinct certificates",
+    "commit": "3dc32659",
+    "date": "2026-09-18",
+    "file": "notes/THE_STATEMENT_20260918.md"
+   }
+  ],
+  "statement": "eps_mca = max_l |Cert_a(l)|/|F| exactly; determine which T pierce and how many distinct certificates",
+  "tag": "(E0) proved; (C) proved; (S) open"
+ },
+ "X.statement0918.rest": {
+  "chain": "X.statement0918",
+  "kind": "LEMMA",
+  "label": "(K2), propagation, s' != 1, the general-line bridge",
+  "open_as": "Q.keystone.K2",
+  "routes": [
+   {
+    "gap": "the general-line bridge is unowned; (A) extremality has counterexamples at (16,4,4), (32,25,3)",
+    "name": "open"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> `(K1)` · `(K2)` · propagation · `s' ≠ 1` · **the general-line bridge**",
+    "commit": "3dc32659",
+    "date": "2026-09-18",
+    "file": "notes/THE_STATEMENT_20260918.md"
+   }
+  ],
+  "statement": "the other inputs of the cyclotomic-line route (audit 2026-09-11 (f)); (A) extremality retracted on measurement",
+  "tag": "open"
+ },
+ "X.symbolic0917.K1mid": {
+  "chain": "X.symbolic0917",
+  "kind": "THEOREM",
+  "label": "(K1) at the middle layer",
+  "open_as": "Q.keystone.K1",
+  "routes": [
+   {
+    "gap": "no candidate kernel",
+    "name": "a positive kernel isolating N(e_J)",
+    "tried": [
+     "K.cyclotomic.no_positive_kernel_can_certify_the_middle_record"
+    ]
+   },
+   {
+    "children": [
+     "X.symbolic0917.Y4",
+     "X.symbolic0917.Y7"
+    ],
+    "gap": "Lam-Leung's converse at p = 2 -- the open keystone",
+    "name": "classify zero-mean cosine products with phases in (pi/H)Z"
+   },
+   {
+    "children": [
+     "X.symbolic0917.Y5"
+    ],
+    "gap": "Y5 is not sign-definite; the alternation is forced",
+    "name": "sign-definite alternating sum of norms (Y5)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> ### `(K1)` at the middle layer is: **one real number `M(T)` is nonzero.**",
+    "commit": "61a9e11e",
+    "date": "2026-09-17",
+    "file": "notes/THE_SYMBOLIC_CHAIN_20260917.md"
+   }
+  ],
+  "statement": "e_J(T) != 0 for fold-injective T, |T| = 2J",
+  "tag": "not closed"
+ },
+ "X.symbolic0917.Y4": {
+  "chain": "X.symbolic0917",
+  "kind": "LEMMA",
+  "label": "Y4 the record is one real cosine mean",
+  "note": "the half-angle step is the two-beam interference factor 1 + e^{i theta} = 2 cos(theta/2) e^{i theta/2}; its 2-adic reading is M.interference_rule (v(1 + zeta^m) = 2^{v_2(m+n)}), its archimedean reading this cosine mean",
+  "routes": [
+   {
+    "discharged_by": [
+     "M.middle_record_is_one_real_cosine_mean"
+    ],
+    "name": "half-angle factorisation"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## Y4 — and the record itself is one real cosine mean `[P]`",
+    "commit": "61a9e11e",
+    "date": "2026-09-17",
+    "file": "notes/THE_SYMBOLIC_CHAIN_20260917.md"
+   }
+  ],
+  "statement": "e_J(T) = 2^{2J} zeta_{2H}^{sigma(T)} M(T), M(T) = mean_psi prod_t cos(psi + pi t/H); fold-injectivity = no two cosine factors in quadrature",
+  "tag": "[P]"
+ },
+ "X.symbolic0917.Y5": {
+  "chain": "X.symbolic0917",
+  "kind": "LEMMA",
+  "label": "Y5 Frobenius identity as alternating norms",
+  "routes": [
+   {
+    "gap": "M.frobenius_identity is cited by the note but not a corpus node",
+    "name": "palindromy",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## Y5 — the Frobenius identity is an alternating sum of norms `[P]`",
+    "commit": "61a9e11e",
+    "date": "2026-09-17",
+    "file": "notes/THE_SYMBOLIC_CHAIN_20260917.md"
+   }
+  ],
+  "statement": "sum_p (-1)^p N(e_p(T)) = (-1)^J zeta^{-sigma} e_J(V)",
+  "tag": "[P]"
+ },
+ "X.symbolic0917.Y7": {
+  "chain": "X.symbolic0917",
+  "kind": "LEMMA",
+  "label": "Y7 coset collapse",
+  "links": [
+   {
+    "note": "Lam-Leung at p = 2 in trigonometric form vs the diameter matching",
+    "rel": "same_method",
+    "to": "X.y0920.M1"
+   }
+  ],
+  "routes": [
+   {
+    "name": "trigonometric Lam-Leung",
+    "partial": [
+     "M.vanishing_elementary_functions_of_polygon_sets"
+    ],
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## Y7 — the coset collapse, and why it has no input at a two-power conductor `[P]`",
+    "commit": "61a9e11e",
+    "date": "2026-09-17",
+    "file": "notes/THE_SYMBOLIC_CHAIN_20260917.md"
+   }
+  ],
+  "statement": "prod_{r<m} 2cos(psi + r pi/m) = 2cos(m psi + (m-1)pi/2): a coset's cosine product is one sinusoid, mean zero; at H = 2^k every collapsing family contains a quadrature pair",
+  "tag": "[P]"
+ },
+ "X.ternary0916.R1": {
+  "chain": "X.ternary0916",
+  "kind": "LEMMA",
+  "label": "R1 the free points (link 5)",
+  "routes": [
+   {
+    "gap": "never tested",
+    "name": "test r = 0, 1, 2 at small conductors"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **R1 — the free points** (link 5).",
+    "commit": "a553f689",
+    "date": "2026-09-16",
+    "file": "notes/THE_TERNARY_CHAIN_20260916.md"
+   }
+  ],
+  "statement": "the hole needs the two free parts to cancel; at r = 0 the chain closes outright: this is S2, general lines, a rank question",
+  "tag": "residue, untested"
+ },
+ "X.ternary0916.R2": {
+  "chain": "X.ternary0916",
+  "kind": "LEMMA",
+  "label": "R2 the named prime (link 9)",
+  "routes": [
+   {
+    "discharged_by": [
+     "M.star_prime_distinctness_at_bls12_381"
+    ],
+    "gap": "on the attack side; for safety the count is TIV",
+    "name": "lattice count"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **R2 — the named prime** (link 9).",
+    "commit": "a553f689",
+    "date": "2026-09-16",
+    "file": "notes/THE_TERNARY_CHAIN_20260916.md"
+   }
+  ],
+  "statement": "modulo p two values can merge: (Cp), the 128-dimensional lattice count, landed on the attack side",
+  "tag": "[P mod (Cp)]"
+ },
+ "X.ternary0916.chain": {
+  "chain": "X.ternary0916",
+  "kind": "THEOREM",
+  "label": "links 1-9",
+  "routes": [
+   {
+    "children": [
+     "X.ternary0916.link4",
+     "X.ternary0916.R1",
+     "X.ternary0916.link6",
+     "X.ternary0916.link8",
+     "X.ternary0916.R2"
+    ],
+    "name": "links 1-9"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| 1 | safety at rung `a` ⟺",
+    "commit": "a553f689",
+    "date": "2026-09-16",
+    "file": "notes/THE_TERNARY_CHAIN_20260916.md"
+   }
+  ],
+  "statement": "safety <=> census <= budget (E0) ... attacked <=> cen(n/a, ...) > eps*|F|; both halves the same count",
+  "tag": "links 1,3,6-9 [P]/definitional; 2 [D]; 4 star only; 5 residue"
+ },
+ "X.ternary0916.link4": {
+  "chain": "X.ternary0916",
+  "kind": "LEMMA",
+  "label": "link 4 piercing is a window match",
+  "routes": [
+   {
+    "gap": "proved only for the star of lines through x^k",
+    "name": "O026 133(a)",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| 4 | `T` pierced ⟺",
+    "commit": "a553f689",
+    "date": "2026-09-16",
+    "file": "notes/THE_TERNARY_CHAIN_20260916.md"
+   }
+  ],
+  "statement": "T pierced iff the transform of 1_T matches a prescribed function on a window of L = d - 1 frequencies, modulo r <= d - a free points",
+  "tag": "[P] O026 133(a), star through x^k only"
+ },
+ "X.ternary0916.link6": {
+  "chain": "X.ternary0916",
+  "kind": "LEMMA",
+  "label": "link 6 a spectral hole forces a period",
+  "routes": [
+   {
+    "name": "five-line Galois argument",
+    "partial": [
+     "M.fold_descent_is_tight"
+    ],
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| 6 | spectral hole of length `L` ⟹",
+    "commit": "a553f689",
+    "date": "2026-09-16",
+    "file": "notes/THE_TERNARY_CHAIN_20260916.md"
+   }
+  ],
+  "statement": "a spectral hole of length L => period n/2^{floor log2 L}",
+  "tag": "[P] NS1003 65"
+ },
+ "X.ternary0916.link8": {
+  "chain": "X.ternary0916",
+  "kind": "LEMMA",
+  "label": "link 8 the census of distinct values",
+  "routes": [
+   {
+    "discharged_by": [
+     "K.coding.both_halves_of_the_prize_are_one_count"
+    ],
+    "name": "NS1003 31"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| 8 | `\\#\\{`distinct values`\\} = \\mathrm{cen}(h,s)",
+    "commit": "a553f689",
+    "date": "2026-09-16",
+    "file": "notes/THE_TERNARY_CHAIN_20260916.md"
+   }
+  ],
+  "statement": "#{distinct values} = cen(h, s) = sum_{u >= d} C(h, u) 2^{h-u}",
+  "tag": "[P] NS1003 31(b)"
+ },
+ "X.y0920.F": {
+  "chain": "X.y0920",
+  "kind": "LEMMA",
+  "label": "(star)/(F) the fold loses nothing",
+  "links": [
+   {
+    "note": "the closing assembly's (L2) is 'the chain's Step B and (star)/(F)' (4.2)",
+    "rel": "same_statement",
+    "to": "X.closing.L2"
+   }
+  ],
+  "open_as": "Q.fold_loses_nothing_and_step_B",
+  "routes": [
+   {
+    "children": [
+     "X.y0920.T3"
+    ],
+    "gap": "a mechanism for lines whose certificate conditions are not termwise; (S1-rec) for a non-empty pair-free twist",
+    "name": "C0 -> T3",
+    "partial": [
+     "M.contracted_two_term_lines",
+     "M.orthocentre_window_theorem"
+    ]
+   },
+   {
+    "gap": "proved for comb lines with monomial carrier only (no corpus node); (Rank_2) / (Rank-core) open",
+    "name": "Theorems C, D, E, E_k, spread inequality (orthocentre 204-206)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **(★)/(F)** `⟨0⟩` `[C]`",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "statement": "for every line, the bad gamma without a certificate of the fold's shape (cliques of mu_{M_h} or a dihedral quotient, minus error-polynomial roots, with a bounded pair-free twist) number at most E_F",
+  "tag": "[C]<0>"
+ },
+ "X.y0920.K": {
+  "chain": "X.y0920",
+  "kind": "LEMMA",
+  "label": "(K) reduction mod r adds nothing",
+  "links": [
+   {
+    "note": "the assembly identifies (L3) with this chain's (K)",
+    "rel": "same_statement",
+    "source": [
+     {
+      "anchor": "This is the chain's (K), the master plan's Conjecture IV",
+      "commit": "c845895d",
+      "date": "2026-10-18",
+      "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+     }
+    ],
+    "to": "X.closing.L3"
+   }
+  ],
+  "open_as": "Q.reduction_adds_nothing_K",
+  "routes": [
+   {
+    "gap": "proved below the gates ||c||^2 < r^{2/h_v}; for p > P_0 ineffective",
+    "name": "gates and units",
+    "partial": [
+     "M.transfer_mass_floor"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **(K)** `⟨r⟩` open",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "statement": "reduction mod r adds nothing at the worst line; sub-goal (K-a): <= 2^100 certificates of an F_r-line that do not lift together",
+  "tag": "<r> open"
+ },
+ "X.y0920.M1": {
+  "chain": "X.y0920",
+  "kind": "LEMMA",
+  "label": "M1 the diameter",
+  "routes": [
+   {
+    "discharged_by": [
+     "K.combinatorics.416A_is_lam_leung"
+    ],
+    "mechanisms": [
+     "C.vanishing_sums"
+    ],
+    "name": "Lam-Leung"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**M1 — the diameter**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "statement": "sum_b m_b zeta^b = 0 iff m_b = m_{b+n/2}: a polynomial vanishes at a polygon point iff its support has a signed perfect matching by diameters",
+  "tag": "[P]<0>"
+ },
+ "X.y0920.M2": {
+  "chain": "X.y0920",
+  "kind": "LEMMA",
+  "label": "M2 the comb",
+  "routes": [
+   {
+    "gap": "no corpus node for the comb lemma as stated",
+    "name": "Fourier inversion on Z/n",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**M2 — the comb**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "statement": "p_k(f) = 0 for all M not dividing k iff f is constant on the cosets of mu_M iff f in (nu_M): Poisson summation on Z/n",
+  "tag": "[P]<any>"
+ },
+ "X.y0920.M3": {
+  "chain": "X.y0920",
+  "kind": "LEMMA",
+  "label": "M3 the twist, and rigidity",
+  "routes": [
+   {
+    "gap": "not banked as one node (orthocentre 193, 196.1)",
+    "name": "Galois + Kronecker",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**M3 — the twist, and rigidity**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "statement": "p_{gk}(T) = s_g p_k(T) for odd g; the 3-twist and the mirror generate; equivariance + integrality give roots of unity (Kronecker)",
+  "tag": "[P]<0>"
+ },
+ "X.y0920.M4": {
+  "chain": "X.y0920",
+  "kind": "LEMMA",
+  "label": "M4 parity",
+  "routes": [
+   {
+    "discharged_by": [
+     "M.digital_theorem",
+     "M.lucas_gap_theorem"
+    ],
+    "mechanisms": [
+     "C.lucas"
+    ],
+    "name": "Lucas mod pi"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**M4 — parity**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "statement": "e_j(T) = C(t, j) mod pi, and t is the bitwise complement of a - 1: a run of a - 1 vanishing records is pinned in a block of M_i cells",
+  "tag": "[P]<0>"
+ },
+ "X.y0920.M5": {
+  "chain": "X.y0920",
+  "kind": "LEMMA",
+  "label": "M5 rung one is free",
+  "routes": [
+   {
+    "gap": "not banked (orthocentre 199.1)",
+    "name": "divided differences",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**M5 — rung one is free**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "statement": "at a = 1 every (N+1)-set J is an agreement set for exactly one parameter gamma_J = -u[J]/w[J]",
+  "tag": "[P]<any>"
+ },
+ "X.y0920.T1": {
+  "chain": "X.y0920",
+  "kind": "LEMMA",
+  "label": "T1 the window theorem",
+  "routes": [
+   {
+    "children": [
+     "X.y0920.M1",
+     "X.y0920.M2",
+     "X.y0920.M3",
+     "X.y0920.M4"
+    ],
+    "discharged_by": [
+     "M.orthocentre_window_theorem"
+    ],
+    "name": "M-steps: M3, M4, M2"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**T1 — the window theorem**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "statement": "e_d(T) != 0, e_i(T) = 0 for d < i < d + a', a' > 2d => T = D u P, P a union of mu_M-cosets",
+  "tag": "[P]<0>"
+ },
+ "X.y0920.T2": {
+  "chain": "X.y0920",
+  "kind": "LEMMA",
+  "label": "T2 transport",
+  "routes": [
+   {
+    "gap": "transport itself has no node; the ratio characterisation is its line-side form",
+    "name": "pull back along X^M",
+    "partial": [
+     "M.carrier_line_ratio_characterisation"
+    ],
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**T2 — transport**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "statement": "carrier lines u = c U(X^M), w = c W(X^M): gamma_J' = -U[J']/W[J'] is bad at rung M + #holes; holes are the polygon roots of the carrier; a <= 2M - 1",
+  "tag": "[P]<any>"
+ },
+ "X.y0920.T2b": {
+  "chain": "X.y0920",
+  "kind": "LEMMA",
+  "label": "T2b rung two on the quotient",
+  "links": [
+   {
+    "note": "the same two-term line and ternary family",
+    "rel": "same_statement",
+    "to": "X.closing.two_term_line"
+   }
+  ],
+  "routes": [
+   {
+    "discharged_by": [
+     "M.monomial_attack",
+     "M.ca_fails_by_degree_count"
+    ],
+    "name": "O026 115-116, 157"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**T2b — rung two on the quotient**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "statement": "at a = 2M the two-term line (e_0, e_M) has the unions of N/2M - 1 diameters of the (n/M)-gon as certificates (the ternary family)",
+  "tag": "construction [P]<any>, distinctness [P]<0>, <r> open"
+ },
+ "X.y0920.T3": {
+  "chain": "X.y0920",
+  "kind": "LEMMA",
+  "label": "T3 the folded problem",
+  "routes": [
+   {
+    "gap": "the bridge lemma, the kernel scroll and the rank-one lemma have no corpus node",
+    "name": "a-e",
+    "partial": [
+     "M.confinement_lemma_interleaved",
+     "M.theorem_R_rich_pencils_are_folds"
+    ],
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**T3 — the folded problem**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "statement": "(a) interleaving, (b) bridge lemma, (c) kernel scroll with holes, (d) rank-one lemma, (e) rich pencils are folds",
+  "tag": "(a)-(d) [P]<any>, (e) [P]<0>"
+ },
+ "X.y0920.attack": {
+  "chain": "X.y0920",
+  "kind": "LEMMA",
+  "label": "attack branch",
+  "routes": [
+   {
+    "children": [
+     "X.y0920.M5",
+     "X.y0920.T2",
+     "X.y0920.T2b",
+     "X.y0920.star_prime"
+    ],
+    "name": "M5 -> T2 -> T2b -> (star')"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Attack branch** (rung `a^* − 1 = 2M_h^-`",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "statement": "M5 -> T2 -> T2b -> (star'): the two-term line with M = 4096 at a = 8192, 3^82 ternary vectors, distinct mod r",
+  "tag": "(star') finite, not run (at this date)"
+ },
+ "X.y0920.junction": {
+  "chain": "X.y0920",
+  "kind": "LEMMA",
+  "label": "junction: the staircase",
+  "links": [
+   {
+    "note": "the junction gives a* = 8193 iff Step B; the assembly's safety half is the same reduction with the clique layer counted separately",
+    "rel": "stronger_than",
+    "to": "X.closing.safety"
+   }
+  ],
+  "routes": [
+   {
+    "children": [
+     "X.y0920.F",
+     "X.y0920.stepB"
+    ],
+    "name": "staircase given (F), Step B",
+    "partial": [
+     "M.staircase_junction"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Junction — the staircase**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "statement": "a*(B) = M + 1 iff L1(M) <= B < L2(M/2); at the prize a* = 8193 iff Step B holds with K_L C_1 + E_F <= B",
+  "tag": "[P]<0> given (star)/(F) and Step B"
+ },
+ "X.y0920.prize": {
+  "chain": "X.y0920",
+  "kind": "THEOREM",
+  "label": "the prize (3, junction)",
+  "routes": [
+   {
+    "children": [
+     "X.y0920.attack",
+     "X.y0920.junction",
+     "X.y0920.K"
+    ],
+    "name": "attack branch + safety branch"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**The prize** `=` junction `+` (K) `+` (★′), the last two over `𝔽_r`.",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "statement": "junction + (K) + (star'), the last two over F_r",
+  "tag": "not proved"
+ },
+ "X.y0920.star_prime": {
+  "chain": "X.y0920",
+  "kind": "LEMMA",
+  "label": "(star')",
+  "links": [
+   {
+    "note": "the same lattice statement; the enumeration finished 2026-09-24",
+    "rel": "same_statement",
+    "to": "X.closing.star_prime"
+   }
+  ],
+  "routes": [
+   {
+    "discharged_by": [
+     "M.star_prime_distinctness_at_bls12_381"
+    ],
+    "name": "exact enumeration"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **(★′)** `⟨r⟩`",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "statement": "the rank-84 lattice has no nonzero vector in the box {-2..2}^82 x {-1,0,1}^2",
+  "tag": "<r> open, one enumeration of ~2^55 nodes, not run"
+ },
+ "X.y0920.stepB": {
+  "chain": "X.y0920",
+  "kind": "LEMMA",
+  "label": "Step B the exact maximum of the folded problem",
+  "links": [
+   {
+    "note": "Step B is the census half of (L2)",
+    "rel": "same_statement",
+    "to": "X.closing.L2"
+   }
+  ],
+  "open_as": "Q.fold_loses_nothing_and_step_B",
+  "routes": [
+   {
+    "gap": "the maximum over all lines",
+    "name": "five-set / pi-pencil censuses",
+    "partial": [
+     "M.answer_point_margin_pi_pencil"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **Step B** `⟨0⟩` `[C]`",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "statement": "layer 1 (pure clique unions) + layer 2 (twists): K_L <= 13.28 - E_F/C_1; known 2.74, then 3.97 C_1 (pi-pencil)",
+  "tag": "[C]<0>"
+ },
+ "X.y0920.thmA": {
+  "chain": "X.y0920",
+  "kind": "LEMMA",
+  "label": "Theorem A contracted two-term lines",
+  "routes": [
+   {
+    "discharged_by": [
+     "M.contracted_two_term_lines"
+    ],
+    "name": "termwise conditions + M2 + M3"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Theorem A — contracted two-term lines**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "statement": "line l_D, |D| = s <= M - 1: at rung M + s its certificates are exactly pi^{-1}(Y) minus D -- (F) with equality at every rung M < a <= 2M - 1, including 8193",
+  "tag": "[P]<0>"
+ },
+ "X.y0920.thmB": {
+  "chain": "X.y0920",
+  "kind": "LEMMA",
+  "label": "Theorem B a Pade window (attempted)",
+  "routes": [
+   {
+    "gap": "the Pade pair of an integral series need not be integral; the twist allows cross-cancellations in mu_15",
+    "name": "M2 verbatim; M3 fails"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Theorem B — what a Padé window would need**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "statement": "Lambda_T = P/Q mod z^L with 3(deg P + deg Q) < L => T = islands u (cosets minus roots of Q)",
+  "tag": "[D] attempted, not proved"
  }
 }

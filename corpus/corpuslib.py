@@ -1180,11 +1180,16 @@ def compile_chains(g):
         d = disch(r.get("discharged_by"))
         if d == "PROVED":
             return dict(empty(), status="PROVED")
+        tag = f"{sid}#{i}"
         if r.get("children"):
             subs = [step(c, stack) for c in r["children"]]
             worst = max(subs, key=lambda x: CHAIN_SEVERITY[x["status"]])["status"]
-            return dict(merge(subs), status="CONDITIONAL" if worst == "ASSUMED" else worst)
-        tag = f"{sid}#{i}"
+            v = dict(merge(subs), status="CONDITIONAL" if worst == "ASSUMED" else worst)
+            # a stated gap means the children are steps toward the goal, not a proof of it
+            if r.get("gap") and not r.get("unbanked") and CHAIN_SEVERITY[v["status"]] < CHAIN_SEVERITY["OPEN"]:
+                v["status"] = "OPEN"
+                v["open"] = v["open"] | {tag}
+            return v
         if r.get("unbanked"):
             return dict(empty(), status="UNBANKED", unbanked={tag})
         if d == "BROKEN":

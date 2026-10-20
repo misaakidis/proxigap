@@ -8393,3 +8393,25 @@ master plan's step 2 — the corpus never banked them as nodes. `X.general`'s Z-
 **Views and tools.** `views/CHAIN_ATLAS.md` (chains, clusters, cross-chain links, each chain's step tree with routes, a Mermaid
 diagram); MCP `chains` (atlas or one chain's tree) and `chain_step` (one step as a card: routes, tried, costumes, links to other chains
 with their status, and everything else in the corpus linked to it). Lint 0 problems.
+
+---
+
+## Batch 111 — 2026-10-20: the chain atlas, second sitting — six September chains (09-16 .. 09-20) and THE_REDUCTION
+
+**Ingested, as written:** `X.y0920` (`THE_PROOF_CHAIN_20260920.md`, the "Y": five mechanisms M1–M5, theorems T1/T2/T2b/T3, Theorem A,
+the attempted Theorem B, both branches, the staircase junction; 18 steps), `X.statement0918` (`THE_STATEMENT_20260918.md`: (E0) → (S)+(C);
+two routes for (S) — the cyclotomic-line route through (K1) and a section-free bound (B); its "what a proof cannot be" table entered as
+`tried`), `X.symbolic0917` (the middle record as one real cosine mean, Y1–Y7), `X.exterior0916` (the descent theorem E4, the census
+theorem E6, the refuted exhaustiveness of the middle window), `X.ternary0916` (links 1–9 and residues R1, R2, with its same-day [X] on
+citations and novelty), `X.reduction0816` (`THE_REDUCTION.md`, 2026-08-16 with a 09-25 reading: the old target, reduced to one theta
+inequality, closable by semistability + the external RSD conjecture). 45 steps; 18 new cross-chain links.
+
+**Schema fix found by the data.** A route with children *and* a stated gap is a set of steps toward the goal, not a proof of it; the
+compiler now keeps such a route OPEN (it had shown (★)/(F) as UNBANKED).
+
+**What the atlas now shows.** Eight `same_statement` clusters, the largest two being the field half ((L3) = master step 7 = the Y's
+(K)) and the characteristic-zero census ((L2) = the Y's (★)/(F) and Step B). The Y's (★′) — "not run" on 2026-09-20 — compiles PROVED
+today through the enumeration that finished four days later. Many proved mechanisms of the September chains are UNBANKED: M2 the comb,
+M3 the twist, M5 rung one, T2 transport, T3's bridge lemma / kernel scroll / rank-one lemma, the exterior chain's E4 and E6, the
+ternary chain's link 4 and link 6, THE_REDUCTION's Theorems A and B. The cosine-mean step carries a note tying it to
+`M.interference_rule` (the same two-beam factor, read at the archimedean and the 2-adic place).
