@@ -15,6 +15,9 @@ derived reading, `[X]` retracted. **The prize is not proved.**
 > *Evening 4:* the one-point step proved for every line (rigidity: three extensions make a higher-margin certificate; the base is
 > Lam–Leung); `c := 2a·h` restored; the known row mechanisms, their rate-free pattern lists, the even family at `a = 5` with cyclotomic-unit
 > values, and the bounded exponents `c(a) ∈ [2.8, 4]` (lane A); the instance frontier window `[0.4843, 0.4883]`.
+> *Evening 5:* the subgroup mechanism as a general lemma (coset unions are certificates iff the window offset is `≡ 0 mod M`; the
+> problem transports to the quotient circle; carrier lines, clique layer and fold recovered) and the reflection mechanism (mirror law);
+> the fully degenerate locus corrected to "contained in" the coset unions.
 
 ---
 
@@ -109,8 +112,9 @@ rank `≤ 1` — i.e. **iff `T₀` is itself a certificate one margin up** (rank
 extensions is a higher-margin certificate.* For pull-back lines this is explicit: `D(T₀ ∪ {x}) = D(T₀) + x·A(T₀) + x²·B(T₀)` with `B`
 the minor one position down and `A` the third minor of the `2 × 3` window (for the horizon window `A = e₂² − e₄`, `B = e₁e₂ − e₃`,
 fold-clock §76). Iterating degeneracy down to position `0` forces the top gap `e₁ = … = e_{δ−1} = 0`, which Lam–Leung classifies
-(`M.top_gap_forces_coset_union`): the fully degenerate locus of the true minor (`δ = 4`) is the `μ₄`-coset unions of §389 — **the base
-of Conjecture A's induction is proved.** Counting the zero set at size `t` over cores of size `t − 1`:
+(`M.top_gap_forces_coset_union`) together with the geometric relation `e_{j+δ} = e_δ·e_j` above the gap: the fully degenerate locus of the
+true minor (`δ = 4`) is **contained in** the `μ₄`-coset unions of §389 (a proper subfamily; the exponential families are degenerate only to
+bounded depth) — **the base of Conjecture A's induction is proved.** Counting the zero set at size `t` over cores of size `t − 1`:
 
 > `|Z₀(a)|_t ≤ 2·#{non-degenerate cores} + N·|Z₀(a+1)|_{t−1}`: the degenerate cores at margin `a` **are** the certificates at margin
 > `a + 1`, so the recursion in the number of points and the recursion in the margin are the same recursion, and exponentially many
@@ -135,6 +139,19 @@ antipodal pair / full orbit, charge the signed-offset sum mod `N`; generating fu
 > over `Q(ζ_N)`, `|Z₀(line)| ≤ N^{c(a,ρ)}·max |𝓕|`, the maximum over patterned families inside `Z₀` of some pull-back line; and (strong form)
 > every line with `|Z₀(line)| ≥ N^{−c(a,ρ)}·Λ_mca(N, a; ρ, Q(ζ_N))` is, up to a carrier factor, a pull-back line whose zero set is a union of
 > patterned families. A refutation is one line at one `N` violating the inequality.
+
+*The two generators of `Dih_N` as mechanisms.* **Subgroup mechanism `[P]`:** if `T` is a union of `μ_M`-cosets then `σ_T(x) = Π_c(1 − c^Mx^M)`
+is a polynomial in `x^M`, so `e_j(T) = 0` unless `M | j` and `e_{Mm}(T) = e_m(T^M)`, the symmetric functions of the quotient set on
+`μ_{N/M}`. For a window of width `a ≤ M` at row positions `p` and `p + δ`: if `δ ≢ 0 (mod M)` the two rows have disjoint supports and
+coset unions give at most the single challenge `γ = 0`; if `δ ≡ 0 (mod M)` each row has exactly one nonzero entry, in the same column,
+so **every** coset union is a certificate with value a ratio of two `e_m(T^M)` — the problem transported to the quotient circle. This is
+the banked carrier characterisation (lines whose ratio is constant on `μ_M`-cosets, spine item 18), the clique layer `C(N/M, t/M)` is its
+count, and the fold calculus and the pull-back lemma are the same recursion seen from its two ends (the `μ₂`-invariant stratum of the
+pull-back is the fold). **Reflection mechanism:** if `T = κ/T` then `e_{t−j}(T) = e_t(T)·κ^{−j}·e_j(T)` (mirror law `[P]`), a palindromic
+`e`-sequence up to a geometric factor; it does not by itself make a general window rank-one, but it kills one polyphase row of a line
+that evaluates at a fixed point (round note §177.1, `A′(y) = 0` or `B′(y) = 0`), which is why reflection families are line-specific while
+coset families are universal `[D]`. With a class congruence (the charge) these are, so far, the only sources of exponential families;
+Conjecture A says they are the only ones.
 
 *Proof engine (one induction) `[D]`.* Frenkel's proof of Chebotarev reduces modulo the ramified prime `(1 − ζ)` and descends
 `(1 − ζ)`-adically, using that a polynomial of degree `< N` over the residue field has fewer roots at a nonzero point than nonzero
