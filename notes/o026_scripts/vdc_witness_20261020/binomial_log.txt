@@ -1,0 +1,3 @@
+N=16 a=3 binomial lines: {'lines': 260, 'bad': 50, 'bad_but_mono_balanced': 13, 'mono_unbal_but_nobad': 74, 'vdc_detects': 35, 'bad_not_vdc': 15, 'safe_violated': 0, 'safe': 0}
+N=16 a=4 binomial lines: {'lines': 260, 'bad': 26, 'bad_but_mono_balanced': 11, 'mono_unbal_but_nobad': 44, 'vdc_detects': 14, 'bad_not_vdc': 12, 'safe_violated': 0, 'safe': 66}
+done; the prize is not proved

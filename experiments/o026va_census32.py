@@ -73,7 +73,7 @@ def parse_x(N=32, nt=5):
 
 
 def parse_t():
-    log = open(os.path.join(D, 'ms32_analysis.log')).read()
+    log = open(os.path.join(D, 'ms32_analysis.txt')).read()
     get = lambda pat: int(re.search(pat, log).group(1))
     out = {
         'minimal': get(r'minimal supports \(all rotations\) (\d+)'),

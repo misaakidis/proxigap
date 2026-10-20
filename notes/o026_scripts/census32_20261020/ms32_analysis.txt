@@ -1,0 +1,59 @@
+canonical representatives: 24936
+N=32 a=2 monomial lines (64 reversal classes = all 120 lines): minimal supports (all rotations) 486800
+   dihedral-trivial (u = +-1 part trivial)       94080
+   stabilised with rotations: rho<=1             309712
+   stabilised with rotations: rho>1              192
+   stabilised: NOT free                          48960
+   stabilised: free                              376912
+   trivial stabiliser                            60928
+   trivial stabiliser by size: {14: 60928}
+   trivial stabiliser parity (even closed, odd closed, one class empty): {(False, False, False): 60928}
+   stabiliser types (|H|, rotation order, reflection, other Galois): {(2, 1, False, True): 29440, (2, 1, True, False): 69632, (4, 1, False, True): 3712, (4, 1, True, True): 12416, (4, 2, False, True): 258560, (8, 1, True, True): 768, (8, 2, False, True): 31872, (8, 2, True, True): 12416, (16, 2, False, True): 3840, (16, 2, True, True): 2368, (32, 2, True, True): 256, (32, 4, False, True): 320, (32, 4, True, True): 192, (64, 4, True, True): 64, (128, 8, True, True): 16}
+   per line (i,j): minimal, trivial-stabiliser, distinct gamma:
+      [1, 3] 11440 0 3280
+      [1, 5] 17464 2048 5208
+      [1, 7] 11440 0 8016
+      [1, 9] 151492 50688 15900
+      [1, 11] 11440 0 8496
+      [1, 13] 17464 2048 1832
+      [1, 15] 11440 0 16
+      [2, 4] 11440 0 3280
+      [2, 6] 11448 0 4280
+      [2, 8] 11440 0 8016
+      [2, 10] 9412 0 2004
+      [2, 12] 11440 0 8496
+      [2, 14] 11576 0 1640
+      [3, 5] 11440 0 9584
+      [3, 7] 11320 0 5272
+      [3, 9] 11440 0 10128
+      [3, 11] 11172 0 2380
+      [3, 13] 11440 0 1968
+      [4, 6] 11440 0 9584
+      [4, 8] 17464 2048 6424
+      [4, 10] 11440 0 10128
+      [4, 12] 16292 2048 2940
+      [5, 7] 11440 0 10288
+      [5, 9] 17464 2048 6536
+      [5, 11] 11440 0 4144
+      [6, 8] 11440 0 10288
+      [6, 10] 11192 0 5224
+      [7, 9] 11440 0 4656
+   dihedral-trivial by size: {13: 512, 14: 93568}  parity (even closed, odd closed, one empty): {(False, False, False): 62464, (False, True, False): 14720, (True, False, False): 16896}
+   (i) NOT-free stabilised supports by stabiliser type (weighted): {'+parity-closure': 27904, '+refl+parity-closure+otherGal': 10880, '+parity-closure+otherGal': 3712, '+refl': 4864, 'rot2+refl+parity-closure+otherGal': 64, '+otherGal': 1536}  by size: {12: 64, 13: 512, 14: 48384}
+   (i) failures (canonical reps): 1532
+       (['mono', 1, 5], [0, 1, 2, 4, 7, 8, 9, 10, 12, 16, 17, 23, 24, 25], 2, '+parity-closure', None, (0, 1))
+       (['mono', 1, 5], [0, 1, 2, 8, 9, 13, 15, 16, 17, 18, 21, 23, 24, 25], 2, '+parity-closure', None, (0, 1))
+       (['mono', 1, 5], [0, 1, 2, 3, 4, 5, 7, 8, 10, 16, 18, 20, 24, 26], 2, '+parity-closure', None, (0, 1))
+       (['mono', 1, 5], [0, 1, 2, 3, 4, 8, 9, 12, 16, 17, 19, 24, 25, 26], 2, '+parity-closure', None, (0, 1))
+       (['mono', 1, 5], [0, 1, 2, 3, 5, 7, 8, 9, 10, 16, 18, 21, 24, 26], 4, '+refl+parity-closure+otherGal', None, (2, 3))
+       (['mono', 1, 5], [0, 1, 2, 3, 5, 8, 10, 13, 16, 18, 19, 24, 25, 26], 4, '+parity-closure+otherGal', None, (0, 1))
+       (['mono', 1, 5], [0, 1, 2, 3, 5, 8, 10, 15, 16, 18, 19, 23, 24, 26], 2, '+parity-closure', None, (0, 1))
+       (['mono', 1, 5], [0, 1, 2, 3, 6, 8, 9, 10, 11, 16, 18, 22, 24, 26], 2, '+parity-closure', None, (0, 1))
+       (['mono', 1, 5], [0, 1, 2, 3, 6, 9, 10, 14, 17, 18, 19, 24, 25, 26], 2, '+parity-closure', None, (0, 1))
+       (['mono', 1, 5], [0, 1, 2, 3, 7, 8, 10, 11, 13, 16, 18, 23, 24, 26], 2, '+parity-closure', None, (0, 1))
+       (['mono', 1, 5], [0, 1, 2, 4, 5, 6, 8, 9, 10, 16, 18, 21, 24, 26], 2, '+refl', None, (0, 1))
+       (['mono', 1, 5], [0, 1, 2, 4, 6, 8, 9, 10, 12, 17, 18, 22, 25, 26], 4, '+parity-closure+otherGal', None, (0, 1))
+       (['mono', 1, 5], [0, 1, 2, 4, 6, 8, 9, 14, 16, 17, 20, 24, 25, 26], 4, '+parity-closure+otherGal', None, (0, 1))
+       (['mono', 1, 5], [0, 1, 2, 4, 7, 8, 10, 15, 16, 18, 20, 24, 25, 26], 2, '+parity-closure', None, (0, 1))
+       (['mono', 1, 5], [0, 1, 2, 4, 7, 8, 10, 16, 18, 19, 20, 21, 24, 26], 2, '+parity-closure', None, (0, 1))
+542.59 s

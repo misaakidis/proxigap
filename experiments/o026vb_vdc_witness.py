@@ -4,7 +4,7 @@ o026vb — the van der Corput set is a universal witness for rank drops of DFT s
 error sets for monomial lines at every agreement margin (round note §193; theorem and checks by lane G).
 
 Runtime: about 2 min (N = 16 every margin, N = 32 margins 2-4, random row sets; ranks modulo q = 7*2^20 + 1).  The scratch run
-notes/o026_scripts/vdc_witness_20261020/vdc.log also covers N = 32 at a = 5, 8 and an 8 % sample at N = 64 (a = 3, 5), 0 disagreements.
+notes/o026_scripts/vdc_witness_20261020/vdc_log.txt also covers N = 32 at a = 5, 8 and an 8 % sample at N = 64 (a = 3, 5), 0 disagreements.
 
 Definitions.  N = 2^K; S_n := bitrev_K([0, n)), the first n points of the van der Corput order.  A set is balanced at every 2-adic scale
 if each residue class mod 2^i holds floor or ceil of (size)/2^i of its points, for every i (equivalently, recursively: the parity
@@ -25,7 +25,7 @@ Claims.
 (3) [P]+[T] Binomial lines (s_u = e_{c1} + alpha e_{c3}, s_w = e_{c2} + beta e_{c4}): if [0, D) minus {c1, c2, c3, c4} has a balanced t-subset there
     is no bad set (drop the two binomial rows, apply (1); needs a >= 4); the full criterion does not close: at N = 16 on 260 random lines per
     margin, a = 3: 50 lines with bad sets, 13 of them with a balanced leading-term set, 35 detected by S_t; a = 4: 26, 11, 14
-    (scratch log notes/o026_scripts/vdc_witness_20261020/binomial.log).
+    (scratch log notes/o026_scripts/vdc_witness_20261020/binomial_log.txt).
 
 The prize is not proved.
 """
@@ -92,7 +92,7 @@ def main():
     assert not full_rank(R, vdc(6, 4), 16, root(16))
     assert sorted(vdc(6, 4)) == [0, 2, 4, 8, 10, 12]
     print("N=16 a=3 t=6 line (2,4): no balanced 6-subset, S_6 = {0,2,4,8,10,12} is bad")
-    log = open(os.path.join(SRC, 'binomial.log')).read()
+    log = open(os.path.join(SRC, 'binomial_log.txt')).read()
     for a, vals in ((3, (260, 50, 13, 35)), (4, (260, 26, 11, 14))):
         m = re.search(r"N=16 a=%d binomial lines: \{'lines': (\d+), 'bad': (\d+), 'bad_but_mono_balanced': (\d+), 'mono_unbal_but_nobad': \d+, 'vdc_detects': (\d+)" % a, log)
         assert tuple(map(int, m.groups())) == vals, (a, m.groups())

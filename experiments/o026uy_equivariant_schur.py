@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-o026uy — the equivariant count for every subgroup of the dihedral group, by Schur's lemma (round note §190; computation by lane S).
+o026uy — the equivariant count for every subgroup of the dihedral group, by Schur's lemma (round note §194; computation by lane S).
 
 Runtime: about 2 min.  Pure Python, ranks modulo q = 7*2^20 + 1.
 
