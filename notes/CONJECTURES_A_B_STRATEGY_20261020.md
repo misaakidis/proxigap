@@ -372,6 +372,21 @@ same difficulty. (iv) **The small-field laboratory:** at `b ≈ 30–64` the hor
 constant `K` and the exponents `c(a, ρ)` are exactly computable; the parametric formulas carry them to `b = 255` as a derived reading, not a
 proof.
 
+**The one transfer that simplifies: MCA from a list bound (2026-10-20 night; lane S, `…/lanes/S/DRAFT_analogues.md`).** Goyal–Guruswami
+(ECCC TR25-166): for **random** evaluation points RS has perfect line MCA at `1 − R − 2ε` with `Λ_mca ≤ (n(1 − R) + O(ε^{−4}))/ε` (Thm 5.14) — so
+every exponential count on `μ_N` is a structure phenomenon of the subgroup. Their route is **deterministic** (Thm 3.4): list-decodability at
+radius `δ(1 + ℓ/t₁)` with list size `L`, plus *curve (line) decodability* (Def 3.1: if `≥ a` points of the line are `δ`-close to codewords, then
+`≥ b` of those codewords lie on one codeword line), gives MCA with error `((t₂ − 1)L + a)/q`; by their Lemma 3.2 bad challenges with collinear
+decoded codewords force correlated agreement and are harmless. In the apolar language this moves the problem **from a quadric to a linear
+space**: the list of one word is the set of degree-`t` divisors of `z^N − 1` in the fixed linear space `ker Cat(F_u)` (codimension = margin),
+instead of on the pencil's scroll. What it leaves: a list bound on `μ_N` one notch up (the list column of the count table, §174–§175: the list
+follows MCA one rung later, so no loss in the threshold) and line decodability outside the torsion-coset families. Other items: GM-MDS
+(Lovett) proves generic non-vanishing — the opposite direction; its merge step corresponds to the fold on `μ_N`, and its multiplicity vectors
+suggest stating A/AB for error sets with multiplicity. Li–Wan Thm 1.3, `|N_m(k, b) − C(q, k)/q^m| ≤ C(q/p + (m − 1)√q + k − 1, k)`, is AB's shape for
+`D = F_q`; every version needs `|D| ≳ √q`. Finite-field Chebotarev for `p ≡ 1 mod q` holds for all but finitely many `p` (Malavolta–Rosen); the
+height lemma makes that set explicit. Garcia–Voloch / Heath-Brown–Konyagin / Corvaja–Zannier are the only small-subgroup bounds, for curves;
+fibred they give `N^{t − 4/3}` against AB's `N^{t/2}`, so AB is beyond every published bound once `t ≥ 3`.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
