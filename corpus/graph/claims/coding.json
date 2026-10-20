@@ -12259,6 +12259,56 @@
   "status": "DERIV",
   "verified_how": "rule adopted in image note 26.1(i) after the net excess (#Bad - C_1)/C_1 was read as the twist term (10/21 = 0.476 and 4241/5005 = 0.847 at n' = 8, 16 while layer one fell 0.762 -> 0.406); applied against the conjecture's own side in 42.3 (two-point extrapolation is not evidence for n' = 128)."
  },
+ "K.method.what_to_do_first_if_the_work_restarts": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   },
+   {
+    "kind": "about",
+    "to": "Q.sheet_exchange_base_case_forces_a_fibre"
+   },
+   {
+    "kind": "about",
+    "to": "Q.stab_every_certificate_is_a_fixed_point"
+   },
+   {
+    "kind": "about",
+    "to": "K.cyclotomic.refl_holds_at_64_4_and_64_8"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.close_codeword",
+  "payoff": "a ready priority list for the agent continuing the (Core_2) work",
+  "provenance": [
+   {
+    "anchor": "## 4. What to do first, if the work restarts",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/FINAL_IDEAS_20260927.md"
+   },
+   {
+    "anchor": "## 1. The ranked lists",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/FINAL_IDEAS_20260927.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The closing round's order: (1) the reflection case in real form (one real equation, silent where rotations have order two); (2) the base case of the sheet exchange with the sub-fibre Lemma M; (3) classify cores, not sets, on existing dumps; (4) the first conductor that can refute the plan is n = 64. Every mechanism explains why one bit can be lost; none, why two cannot.",
+  "status": "DERIV",
+  "verified_how": "the closing round's compiled list"
+ },
  "K.method.where_the_ground_is_firm": {
   "concepts": [
    "C.certify_absence"

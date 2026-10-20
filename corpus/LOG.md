@@ -9190,3 +9190,26 @@ Source: `notes/lanes/LANE_S_SCOUT.md`, which was not cited before. It is a conco
 **Attribution updates:**
 - The fold descent's norm is R21 U1–U3; new in it is the conservation law Σε = N.
 - The three carries have seven names; the H² carry is O026 §38's wrap.
+
+## Batch 146 — Kummer trace note gaps, and the restart list (synthesis scan, 2026-10-20)
+
+Source: `notes/KUMMER_TRACE_POINT_FORM_20261011.md`, the sections not yet in the shard `formulas/kummer.json`. Plus the closing round's list in `notes/lanes/FINAL_IDEAS_20260927.md`. The discussion note, the final-ideas tests and the phase-matrix note were checked and found already banked.
+
+**Formulas:**
+- **The θ-calculus and the fold cascade:**
+  - Frobenius halves never cancel;
+  - the pair rule o(k+1) = 2o(k) + 1;
+  - def R(f) = 2^a − 1;
+  - the parallelogram rule;
+  - the quad lemma, where the odd half starts exactly at 2^{a+1} − 1.
+- **The generic order of the committee sum, and twin products.**
+  - Skeleton ≤ W − 1 on generic (GP) configurations.
+  - The bare realisation violates the law on 12 of 19, so the code alone cannot prove it.
+  - M² = S·M.
+- **The fold of a committee sum, the tie lemma and the area form:**
+  - one fold is one square root;
+  - the residue mass of points on the circle;
+  - σ₅ = V·h², with h a sum of dipole × dipole × squared distance.
+- **The Klein cross-ratio and the tensor-tie law.** Independent ties add their crossing digits. [X] W − 1 fails at N = 17, repaired by W_even.
+
+**Claim:** what to do first if the work restarts — reflection in real form; the sheet-exchange base case; classify cores; n = 64.

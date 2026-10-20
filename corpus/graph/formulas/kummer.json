@@ -1120,6 +1120,66 @@
   },
   "verified_how": "proof on the page (point form plus residues at 0, infinity and the holes; binary reduction to ord_{s=1} N_a = 5); harness experiments/o026qb_five_point_binary.py (about 10 s)"
  },
+ "M.fold_of_a_committee_sum_tie_lemma_and_area_form": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the fold as parent square plus sine",
+    "kind": "kin",
+    "to": "M.fold_parent_square_plus_sine"
+   },
+   {
+    "kind": "about",
+    "to": "M.skeleton_dilation_law"
+   },
+   {
+    "kind": "about",
+    "to": "M.cherry_closed_floor"
+   }
+  ],
+  "expr": "FOLD: in F_2((t)), t^2 = T, sqrt(sigma_r(K)) = sum_{|B| = r} prod_{a<b in B} [(y(pa) + y(pb)) + t (D_a + D_b)/T] (p the parent map) -- one fold is one square root and moves every class to its parent; inside a ball (D_a + D_b)/T = (y(pa) + y(pb)) D_{(a+b)/2}/(T C_{pa+pb}), so one fold multiplies each chord by 1 + t (relative twist) of t-order 2^{v_2(a+b)} - 1 (the induction unit is the SINGLE fold: [T] on 600 sets, skeleton(R) = 2^d skeleton(R') or 2^d skeleton(R') + 2^d - 1);  TIE LEMMA: for distinct s_1..s_k (k even), m_i = 2s_i + 1, sum phi(m_i) = sum 1/Y_i is the residue mass of k points on the unit circle, of T-order >= 2^{D*} - 1 where D* is the shallowest split bit of the 2-adic tree of {s_i} separating its points into two ODD groups, with coefficient the number of such nodes mod 2 ([X] 'distinct half-sums give a unique minimal defect' is false; the right hypothesis is an odd number of minimal odd/odd splits);  AREA FORM (nine points): sigma_5 = V(J) h^2, h = Delta_0 Delta_2 + Delta_1^2 = sum_{i<j} lambda_i lambda_j sqrt(y_i y_j)(y_i + y_j)^2 = sum_{v,w} sqrt(delta_v delta_w) H(R_v, R_w): dipole x dipole x squared distance",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 2; harness experiments/o026qh_nine_point_fold.py (about 3 min) for the sanity checks",
+  "kind": "IDENTITY",
+  "payoff": "the nine-point picture: a cherry is a dipole, the committee sum an area, and ties stop at one angle level",
+  "provenance": [
+   {
+    "anchor": "### 27.1 The fold of a committee sum",
+    "commit": "d846cb86",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "### 27.2 The tie lemma",
+    "commit": "d846cb86",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "### 27.3 Nine points as areas",
+    "commit": "d846cb86",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D*": {
+    "role": "shallowest odd/odd split bit"
+   },
+   "delta_v": {
+    "role": "dipole moment of trie node v"
+   },
+   "p": {
+    "role": "parent map on classes"
+   }
+  },
+  "verified_how": "proofs on the page (Lemmas 27.1-27.2, area form)"
+ },
  "M.fold_parent_square_plus_sine": {
   "area": "kummer",
   "edges": [
@@ -1252,6 +1312,60 @@
    }
   },
   "verified_how": "proofs on the page (Newton form, Theorem A); harness experiments/o026qo_lift_depth.py claims 24, 33 (about 40 s): over all 128 integer lifts of the seven-point set the excess at 128 equals that at 256; 17 collision-free off-kink folds all non-increasing"
+ },
+ "M.generic_order_of_the_committee_sum_and_twin_products": {
+  "area": "kummer",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.square_wave_law_seven_points"
+   },
+   {
+    "fence": "the valuated code the generic order reads",
+    "kind": "kin",
+    "to": "M.valuated_code_weight"
+   },
+   {
+    "kind": "about",
+    "to": "M.theta_calculus_and_the_fold_cascade"
+   }
+  ],
+  "expr": "GENERIC ORDER: with an orthogonal basis u_1..u_6 (distinct orders t_1 < ... < t_6) of the F_2-span of the differences y_a - y_0 and P_M = s_4321(0, MX), g = min <alpha, t> over the support: ord S >= g with equality iff the minimal face has odd size (GP); g and the face depend only on the valuated code; collapsing a pair gives g <= B_pq = sum max(w(ab), w(abpq)); tree lemmas give B_u <= e_min + W - 1, so on every GP configuration skeleton <= W - 1 for every F_2[[T]]-realisation of the code;  [T] GP holds on about 93% of deep configurations and every equality case found is non-GP; the bare realisation (1 + T)^j with the same code and face VIOLATES the law on 12 of 19 non-GP configurations -- the code alone cannot prove the law; the boxcar digits (the odd halves) are what stop the cancellation at W - 1;  TWIN PRODUCTS (N = 7): S V(J - {x,y}) = sum_{z not in {x,y}} V(J - {x,z}) V(J - {y,z}), i.e. M^2 = S M for M_ab = V(J - {a,b}); with Psi(z) = 2 deg z + c(x,y) - c(x,z) - c(y,z), an odd number of maximisers gives ord S = e(J) - Psi_max exactly, and on non-accidental configurations (x, y in a cheapest committee, Psi with a unique maximiser) skeleton = kappa_max - Psi_max <= 2^{b_max} - 1 <= W - 1 (86% of deep configurations)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 2; tree lemma (ii), (iv) harness-checked on every 7-leaf trie with depths < 7 (scratch: depths < 10, 37374 tries); the 93% and 86% coverages are [T]",
+  "kind": "INEQUALITY",
+  "payoff": "two independent proofs of the seven-point bound on 93% and 86% of configurations, and the proof that the code alone cannot do it",
+  "provenance": [
+   {
+    "anchor": "## 21. The generic order",
+    "commit": "c7f0f0e8",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "## 22. Twin products and two certificates",
+    "commit": "c7f0f0e8",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M_ab": {
+    "role": "V(J - {a,b})"
+   },
+   "W": {
+    "role": "largest order of a sum of 2 or 4 points"
+   },
+   "g": {
+    "role": "generic order of the minimal face"
+   }
+  },
+  "verified_how": "proofs on the page (Lemmas 21.1-21.3, Theorem 21.4, Lemma 22.1, Theorem 22.2)"
  },
  "M.half_turn_parity_lemma": {
   "area": "kummer",
@@ -1534,6 +1648,51 @@
    }
   },
   "verified_how": "proofs on the page; polygons and cluster distances exact (harness experiments/o026qo_lift_depth.py claims 26, 42, 57)"
+ },
+ "M.klein_cross_ratio_and_the_tensor_tie_law": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the repair",
+    "kind": "kin",
+    "to": "M.uniform_law_W_even"
+   },
+   {
+    "kind": "about",
+    "to": "M.square_wave_law_seven_points"
+   },
+   {
+    "kind": "about",
+    "to": "M.valuated_code_weight"
+   }
+  ],
+  "expr": "Klein cross-ratio: for two separated complete quads with crossings a_1, a_2 and chi the cross-ratio of their four cherries, ord(1 + chi) >= 2^{a_1+1} + 2^{a_2+1}, so the Klein sum has order exactly e + ord s_1 + ord s_2;  TENSOR-TIE LAW (separated quads): for a minimal face of k independent binary choices, V(c)/V(0) = prod r_i^{c_i} prod chi_ij^{c_i c_j} (no triple terms), and with even and odd digits eps_i, o_i = 2^{a_i+1} - 1: ord(face) = e + sum_i min(eps_i, o_i) (excess ADDS); the face is odd-led iff #{i : o_i < eps_i} is odd; generic faces give the sum of the crossing digits plus a run of ones under the smallest;  [X] hence the cherry-floor law with W - 1 FAILS at N = 17: J = {0, 2, ..., 30} u {1} has e_C = 44, W = 24 and ord sigma_5 = 68 = e_C + W (two engines, 20 fillings); a second failure {0,4,...,28} u {3,7,...,31} u {1} has excess 26 = W + 2; [T] W - 1 holds on every trie with depths <= 5 at N = 11, 13, 15 and fails on 2 of 2546 at N = 17 -- [P] a pure two-slot face needs at least eight cherries plus a point, so N >= 17; repaired by W_even (the uniform law)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 2; the N = 17 failure is [T] (harness) and the repair is the conjecture M.uniform_law_W_even",
+  "kind": "IDENTITY",
+  "payoff": "explains exactly why W - 1 fails at seventeen points: independent ties add their crossing digits",
+  "provenance": [
+   {
+    "anchor": "### 27.5d Independent ties add",
+    "commit": "e5d7715b",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "chi": {
+    "role": "Klein cross-ratio of four cherries"
+   },
+   "eps_i, o_i": {
+    "role": "even and odd digits of a tie factor"
+   }
+  },
+  "verified_how": "proofs on the page (27.5d) with harness confirmation"
  },
  "M.lemma_F_for_odd_attainment_seed_births": {
   "area": "kummer",
@@ -2766,6 +2925,61 @@
    }
   },
   "verified_how": "proofs on the page (continuants, generating-function kernel); exact computer algebra at N = 7, 9, 11 (13 in scratch); harness experiments/o026qp_no_carry.py claims 105-122 (about 13 s base)"
+ },
+ "M.theta_calculus_and_the_fold_cascade": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the law whose '-1' this explains",
+    "kind": "kin",
+    "to": "M.square_wave_law_seven_points"
+   },
+   {
+    "fence": "theta as the Euler derivative",
+    "kind": "kin",
+    "to": "M.twist_is_the_euler_derivative"
+   },
+   {
+    "kind": "about",
+    "to": "M.skeleton_dilation_law"
+   }
+  ],
+  "expr": "on F_2((T)) the Euler operator theta = x d/dx = T d/dT kills squares: for f = A^2 + T B^2, theta f = T B^2 (the odd half), and with def f := ord theta f, ord f = min(2 ord A, def f) -- the two Frobenius halves never cancel; theta log is additive;  chord angles: theta log(y_a + y_b) = phi(2(a+b)+1) + phi(1), phi(m) = x^m/(1 + x^m);  PAIR RULE: for odd m != m', phi(m) + phi(m') has order o(k) = 2^k - 1, k = v_2((m - m')/2), so o(k+1) = 2 o(k) + 1;  FOLD CASCADE: R(f) = C_{m+f}/C_m satisfies R(f) = 1 + D_{f/2} R(f/2), so def R(f) = 2^a - 1 for v_2 f = a -- each fold doubles the defect (Frobenius) and adds one (the new sqrt T): the binary all-ones string behind every '-1' of the square-wave law;  PARALLELOGRAM: f(X) + f(Xu) + f(Xv) + f(Xuv) = X(1+u)(1+v)(1+X^2uv)/prod(1 + X..) for f = X/(1+X), so a four-angle sum has order c(x,y) + c(z_1,z) + 2^{v_2(x+y+z_1+z+1)} - 2;  QUAD LEMMA: for a complete quad with v_2 e = b > v_2 eps = a >= 1, Omega = V(y_p', y_q, y_q')/sigma_Q has order 2^a and its odd half starts exactly at 2^{a+1} - 1 -- a single point at the midpoint depth cancels the quad's even half and can never touch the odd half",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 2 (F_2((T)), the residue picture of the 2-adic circle); the quad lemma's f != 0 case moves Omega only at orders >= 2^b",
+  "kind": "IDENTITY",
+  "payoff": "the mechanism of equality in the square-wave law: the '-1' is the odd half of a crossing, which no square can cancel",
+  "provenance": [
+   {
+    "anchor": "## 19. The Frobenius halves and the θ-calculus",
+    "commit": "c7f0f0e8",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "## 20. Where the \"−1\" comes from",
+    "commit": "c7f0f0e8",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "def f": {
+    "role": "Frobenius defect ord theta f"
+   },
+   "phi(m)": {
+    "role": "x^m/(1 + x^m)"
+   },
+   "theta": {
+    "role": "Euler operator x d/dx"
+   }
+  },
+  "verified_how": "proofs on the page (Lemmas 19.1-19.3, 20.1)"
  },
  "M.tropical_committee_gluing": {
   "area": "kummer",
