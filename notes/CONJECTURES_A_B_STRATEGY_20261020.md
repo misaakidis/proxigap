@@ -92,6 +92,20 @@ dangerous ones; the digital regime proper needs larger `N`. Height: at `p ≈ |X
 such minor in at most one prime of that size). Two conjugate prime ideals: uniform Poisson scatter at 97, 113, 193, 241, no structure; the
 only over-dispersion is value sharing within rotation orbits (113: 80 accidents = 5 orbits, Poisson 68).
 
+**Second batch at `N = 16` (same directory, `Q2`–`Q4`) `[T]`, and one retraction.** (i) **Lattice-rule identity.** With `c(T) ∈ Z^{N/2}` the
+coefficient vector of `D(T)` and `θ(a) = a(1, ω, …, ω^{N/2−1})/p mod 1`: `S_D(a) = Σ_T e(⟨c(T), θ(a)⟩)` and `Coll(p) = Σ_{m ∈ 𝔭_p} r(m)`,
+`r(m) = #{(T,T′): c(T) − c(T′) = m}` — the spectrum is the Fourier transform of the fixed characteristic-zero set `C` sampled on a rank-one
+lattice whose dual is `𝔭_p`; B says `𝔭_p` captures no more of the difference mass than a random index-`p` lattice. (ii) **The difference
+lattice is 2-adic:** `Λ_C = (1 − ζ)³Z[ζ]` for the minor (`[Z⁸ : Λ_C] = 8`, the three mod-2 characters `D(1) ≡ D′(1) ≡ D″(1)/2 ≡ 0`), `(1 − ζ)Z[ζ]`
+for the linear statistic. (iii) **Spike geometry confirmed:** 112 of the 128 quadratic spikes at `p = 10177` lie in the 5 % of frequencies
+nearest `Λ_C^*`, three orbits on the trivial coset (the ones shared with `e₁`) and five on half-integer cosets of `Λ_C^*/Z⁸` — aliasing
+through the 2-adic congruences; nearness is necessary, not sufficient. This is the aliasing lemma in the right coordinates: large
+`|S_D(a)|` only near the dual of the `(1 − ζ)`-adic difference lattice. (iv) **`[X]` the "small-`ω` primes are crystal-like" reading above:**
+at `N = 16` the norms satisfy `|N(D(T))| ≤ 2^{16}` (median 544), so only the seven split primes dividing some norm (17, 113, 353, 433, 1009,
+1777, 4513) can have accidents at all — 257 and 193 divide none; the zero counts are the norm wall, not a crystal phenomenon, and the lattice
+`𝔭_p ∩ Λ_C ∩ Box(2H)` does not distinguish them (≈ 17–19k vectors at every prime). A Poisson test of B needs `log|N(D)| ≫ log p`, i.e.
+conductor 32 (lane M's run, interrupted by the usage limit; partial output in its lane directory).
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
