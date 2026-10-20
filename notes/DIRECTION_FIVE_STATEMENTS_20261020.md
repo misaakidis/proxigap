@@ -12,6 +12,9 @@ derived reading, `[X]` retracted. **The prize is not proved.**
 > owed (marked ⟦owed⟧): the size of the margin-2 pairing family at general rate, and the Klein generating function at general rate.
 > *Evening 3:* canonical target `λ = b/2` and the two length regimes (§0); the maximal margin `a_max` (Statement 1); **Statement 3½**,
 > the one-point step (quadratic extension, degenerate locus, the inductive form of Conjecture A); the reach at `λ = b/2`.
+> *Evening 4:* the one-point step proved for every line (rigidity: three extensions make a higher-margin certificate; the base is
+> Lam–Leung); `c := 2a·h` restored; the known row mechanisms, their rate-free pattern lists, the even family at `a = 5` with cyclotomic-unit
+> values, and the bounded exponents `c(a) ∈ [2.8, 4]` (lane A); the instance frontier window `[0.4843, 0.4883]`.
 
 ---
 
@@ -98,15 +101,20 @@ Alexeev–Cahill–Mixon 2012 Thm 9 `[D]` — and the shapes of margins `≥ 2` 
 
 ### Statement 3½ — the one-point step: the induction on the number of error points `[P]` for pull-back lines, `[D]` in general ⟨any field with `μ_N ⊂ F`⟩
 
-Adding one point `x` to an error set changes every elementary symmetric polynomial by `e_j(T₀ ∪ {x}) = e_j(T₀) + x·e_{j−1}(T₀)`, so each
-`2 × 2` minor of the window is a **quadratic in `x`**: `D(T₀ ∪ {x}) = D(T₀) + x·A(T₀) + x²·B(T₀)` with `A, B` minors of the core `T₀` one
-position over (fold-clock §76 `[P]`, e.g. `A = e₂² − e₄`, `B = e₁e₂ − e₃` for the horizon window). Hence, for a fixed core, either **at most two**
-points `x` extend it to a certificate, or `A(T₀) = B(T₀) = 0` and **every** point does — the **degenerate** cores. Counting the zero set at
-size `t` over cores of size `t − 1`:
+**For any line** (symbolic check 2026-10-20 evening, `[P]`, two lines): the window entries of `T₀ ∪ {x}` are `c_j(T₀) − x·c_{j−1}(T₀)`
+(multiplying the syndromes by one more locator factor), so every `2 × 2` minor of the `2 × a` window is a **quadratic in `x`** whose
+`x²`-coefficient is the same minor **one position down** and whose `x`-coefficient is the mixed minor. Hence a core `T₀` has **at most
+two** extensions to a certificate, or **all** of them; and all of them vanish identically iff the extended `2 × (a+1)` window of `T₀` has
+rank `≤ 1` — i.e. **iff `T₀` is itself a certificate one margin up** (rank 0 = correlated agreement). *Rigidity: a core with three
+extensions is a higher-margin certificate.* For pull-back lines this is explicit: `D(T₀ ∪ {x}) = D(T₀) + x·A(T₀) + x²·B(T₀)` with `B`
+the minor one position down and `A` the third minor of the `2 × 3` window (for the horizon window `A = e₂² − e₄`, `B = e₁e₂ − e₃`,
+fold-clock §76). Iterating degeneracy down to position `0` forces the top gap `e₁ = … = e_{δ−1} = 0`, which Lam–Leung classifies
+(`M.top_gap_forces_coset_union`): the fully degenerate locus of the true minor (`δ = 4`) is the `μ₄`-coset unions of §389 — **the base
+of Conjecture A's induction is proved.** Counting the zero set at size `t` over cores of size `t − 1`:
 
-> `|Z₀|_t ≤ 2·#{non-degenerate cores} + N·#{degenerate cores}`, and the degeneracy conditions `A = B = 0` are conditions of the same
-> type on the core — so the recursion closes on itself: exponentially many certificates at size `t` require exponentially many
-> degenerate cores at size `t − 1`, and so on down.
+> `|Z₀(a)|_t ≤ 2·#{non-degenerate cores} + N·|Z₀(a+1)|_{t−1}`: the degenerate cores at margin `a` **are** the certificates at margin
+> `a + 1`, so the recursion in the number of points and the recursion in the margin are the same recursion, and exponentially many
+> certificates at `(a, t)` require exponentially many at `(a + 1, t − 1)` or an exponential sporadic part of degree `≤ 2` over its cores.
 
 This is the induction that connects the margin to Statement 4: the degenerate locus is where the next equation holds identically,
 which is what a symmetry provides (§80: the antipodal unions are the degenerate locus of the pair step `D(T ∪ {x, −x}) = D(T) − x²e₃ + x⁴e₁`).
@@ -169,8 +177,25 @@ primes in a window bounds the excess zeros for all but a fraction `≈ 2^{−(b�
 limit exists; Conjecture A says it is a growth constant of an orbit generating function). It crosses the allowance at
 `N* = (b − λ)/h(a, ρ)`, rounded **up to a power of two**, and by Statement 2 attacks the deployed code at margin `a·n/N*`, i.e. radius
 
-> `δ_attack(a) = 1 − ρ − a/N*`, `N* = 2^{⌈log₂((b−λ)/h(a,ρ))⌉}`; without the rounding, `δ_attack(a) = 1 − ρ − c(a, ρ)/(b − λ)` with
-> **`c(a, ρ) := a·h(a, ρ)`**; at the canonical target `λ = b/2`: **`δ_attack(a) = 1 − ρ − 2c(a, ρ)/b`**.
+> `δ_attack(a) = 1 − ρ − a/N*`, `N* = 2^{⌈log₂((b−λ)/h(a,ρ))⌉}`; without the rounding, `δ_attack(a) = 1 − ρ − c(a, ρ)/(2(b − λ))` with
+> **`c(a, ρ) := 2a·h(a, ρ)`**; at the canonical target `λ = b/2`: **`δ_attack(a) = 1 − ρ − c(a, ρ)/b`**.
+
+**The known mechanisms and their exponents (lane A, 2026-10-20 evening; formulas `[P]` as row algebra, counts `[T]` at `N = 16, 32, 64`
+at two primes, growth constants `[D]`).** On the subgroup domain the families come from identities between the rows of the
+syndrome window: *record rows* (two-term lines: a top gap plus one class congruence; certificates are the `μ_M`-periodic sets of a
+class, `γ = ±e_M(T)`, at rate ½ only at `a = 2M`) and *polyphase rows* (the level-2 line: reflection `T = κ/T`, the antipodal scalar
+`(y − x²)`, evenness; what survives is one class congruence — the charge). The pattern lists are **rate-free**; `ρ` enters only through
+the extracted degree: `h(a, ρ) = ¼·log₂ min_{Y>0} P_a(Y)/Y^{2(1−ρ)}`. Per-orbit polynomials: `a = 2`: `3^{N/2}` per class (`h = ½log₂3`
+for `ρ ∈ [⅓, ⅔]`); `a = 3`: `P₃ = 1 + 3Y + Y²` with the charge; `a = 5` (new, the *even family*: antipodally closed sets containing the hole
+pair, with the class congruence): `P₅ = 1 + Y + Y²`, and its challenge value is a **product of cyclotomic units** `(1 − ζ^{odd})` up to a
+root of unity — norm a power of two — so Conjecture B′ holds on it with no exceptional prime; `a = 4`: a bounded zoo plus the
+pull-back of `a = 2`; `a = 6`: the pull-back of `a = 3`. Exponents `c = 2a·h` at rate ½: `c(2) = 3.17` (the characteristic-zero family is
+`3^{128}/class ≈ 2^{194.9}` at `N = 256`; the banked `3^{82}` is the mod-`r`-certified subfamily), `c(3) = 3.48`, `c(4) = 3.17`,
+**`c(5) = 3.96`**, `c(6) ≥ 3.48`, `c(7) = 2.77`, `c(8) = 3.17`: **`c(a)` does not grow with `a`**, it sits in `[2.8, 4]` for every known
+mechanism. The even family survives at margins 3 and 5 only, by a row-position count — the first indication of a proof that the
+polyphase mechanism caps. The open attack-side question is now precise: *is there a row mechanism with `c(a) ≥ 0.991·a` for some
+`a ≥ 4`?* With `c ≤ 4`, no structured attack reaches below `1 − ρ − 4/b` (unrounded): the threshold is confined to a window of width
+`≈ 4/b` above that.
 
 The size-only (Elias) attack has `c = ρ`-independent `1·(…)`: it reaches margin `n/b` at `λ = b/2`, i.e. `c_Elias = ½` in this normalisation.
 The threshold is `δ* ≤ min_a δ_attack(a)`; whether `c(a, ρ)` grows with `a`, peaks, or saturates is the open parametric question.
@@ -260,8 +285,12 @@ challenge is `m`-free. Regime (I). Units: `C₁ = C(127, 62) = 2^{123.13}`.
 | `δ ≤ 0.2929` | Johnson | — | — | field-free | — | **safe** `[P]` |
 | `δ ≤ ≈ 0.31` | DKT first order | — | — | `a₁(½) = 0.6899`; scaled certificate: error `≈ 2^{−193}`, list `2^{30}` (lane I `[D]`) | — | **safe** (external) |
 
-Reach of structured attacks at this instance: `c(2) ≈ 2.03 → 8192`; `c(3) ≈ 3.35 → 12 288` if the Klein count holds; `c(1) = 1 → 4112`
-(Elias, size only) and `2048` after power-of-two rounding (KKH at `N = 512`). Brackets today: `0.2929 ≤ δ*_mca < 0.4922` proved,
+Reach of structured attacks at this instance (`c = 2a·h`, crossing with power-of-two rounding): `a = 2`: `N* = 256`, `+76` bits, margin
+`8192`; `a = 3`: `N* = 256`, `+16.2` bits, margin `12 288` (if the Klein count holds); `a = 4`: `N* = 512`, margin `8192`; `a = 5`: `N* = 512`
+(at `256` the even family is `≈ 2^{98}`, 29 bits short), margin `10 240`, `δ = 0.4902`; `a = 6`: `512`, `12 288`; `a = 7, 8`: `1024`. The
+structured frontier is `(256, 3)`; deeper needs `Λ(256, a) ≥ 2^{126.86}` for some `a ≥ 4`, and every known family is `≈ 30` bits short
+there. With `c ≤ 4` the attack side cannot reach below `≈ 0.4843` (margin `16 384`): **the threshold lies in `[0.4843, 0.4883]` unless a
+new row mechanism exists** (and `(256, 3)` holds). Elias, size only: margin `4112`; KKH's list family after rounding: `2048`. Brackets today: `0.2929 ≤ δ*_mca < 0.4922` proved,
 `≤ 0.4883` if `(256, 3)` holds; `0.2929 ≤ δ*_list < 0.4922 + 2^{−20}` for every `m`. Toy-protocol reading (ABF26 §6): at `δ = 0.4922`,
 `t = 131` queries and `≈ 90 KiB`; at Johnson `t = 257`, `≈ 177 KiB`.
 
