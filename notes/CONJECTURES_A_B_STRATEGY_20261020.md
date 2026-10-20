@@ -270,6 +270,19 @@ non-crossing rule — accidental degeneracies have codimension `≥ 2` and do no
 structural part, (iii) says only subgroups are structural in fixed fields, and (iv) gives the random rate for dense parameters; the gap is
 the torsion-point, growing-field regime.
 
+**The octaves as a symmetry (2026-10-20 night) `[D]`.** The conductor tower `μ_{2^k}` with the squaring map `π : μ_{2N} → μ_N` is the
+backward tree of the fixed point 1 under the doubling map `θ ↦ 2θ`; in the limit its Galois group is `Z_2^×` and the tower is the
+cyclotomic `Z_2`-extension (Iwasawa theory; the cyclotomic units `1 − ζ_{2^k}` are its norm-compatible system, Coleman). What it organizes:
+the pull-back lemma (Statement 2) is monotonicity along `π`; Littlewood's theorem is the transition map on the periodic stratum (a shape
+goes to its 2-quotient, after `k` octaves to its `2^k`-abacus); the relative Galois element `σ_{N+1}` (flip the sign of the points outside
+`μ_N`) is an octave selection rule (G1 with `s = N + 1`); G4 says structural common factors are shared octave-periodic bulk. So the count
+table and B should be read as one object over the tower, with a "new" (primitive) part at each octave, as in Zsigmondy and in Iwasawa's
+growth formulas. What it does not do: on a generic error set (about `t²/2N` antipodal pairs, the rest singles) `π` is 2-to-1 onto a
+multiset with no factorization law, so the octave carries only pair-rich configurations — the known limit of fold induction
+(`K.coding.fold_induction_carries_only_pair_rich_witnesses`); the far pairs are new at every octave. One untried use: the transfer
+operator of the doubling map (spectral gap on analytic functions, Ruelle) for correlations between levels — to show that pairs correlated
+through their squared images are controlled, leaving pairs independent at every octave.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
