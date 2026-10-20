@@ -187,6 +187,24 @@ across a family ridge (lane B, conductor 32).
   off-diagonal is `Σ_{T≠T′}#{p : D(T), D(T′) ∈ 𝔭_p}` — two-minor coprimality (fold-clock §54). If the off-diagonal is random-sized, the
   averaged exceptional density improves by the factor `s = 2^{b−λ}`.
 
+**Known theorems with the shape of the long-range input `Ξ_ind` (2026-10-20 night) `[D]`.** (1) *Arithmetic large sieve* (Montgomery;
+dual of Turán–Kubilius): `Σ_{p≤Q} p Σ_{a mod p}(|𝒜_{p,a}| − |𝒜|/p)² ≤ (X + Q²)|𝒜|` — the same second moment over primes of residue-class counts;
+for number fields (Huxley) `X` is the volume of the box holding the values, `≈ W^n ≫ |X|` here, so it is vacuous: our set is *sparse*.
+The sparse-set version is a known open problem (large sieve for squares, Baier–Zhao: `X` replaced by the set size) — `Ξ_ind ≲ s²` is the
+large sieve for one sparse polynomial image. (2) *Rogers' second-moment formula* for random lattices and Poisson statistics in high
+dimension (Södergren, Strömbergsson): independent pairs count like independent points; for ideal lattices the extra terms come from
+field-dependent pairs `y = αx` — here the dihedral orbits, already split off as `Ξ_orb`. `Ξ_ind` is the off-diagonal Rogers term for the
+thin family of degree-one prime ideals in an octave. (3) *Hardy–Littlewood / Bateman–Horn, Green–Tao–Ziegler:* main term = singular
+series (our major arcs) × volume, proved for linear systems via the Gowers-norm inverse theorem; ours is the `U²` inverse theorem for a
+degree-`≈t` map. (4) *Silverman's generalized gcd (Vojta), Corvaja–Zannier gcd bounds at S-unit points:* small gcd outside a proper
+closed subset — the frame for same-set two-minor coprimality, with the closed subset = the degenerate loci; torsion points have height 0,
+so these give no numbers. (5) *Quantum cat maps* (Kurlberg–Rudnick Hecke QUE via Weil bounds; Bourgain's sums over small subgroups for short
+periods; Faure–Nonnenmacher–De Bièvre scars at logarithmic periods): the warning analogue — when the symmetry group has size `≈ log p`
+(our `μ_N`, `N ≈ b`) equidistribution can fail by explicit symmetric scars carrying up to half the mass; our scars are the orbit families,
+of size `2^{143} ≪ |X| = 2^{252}`. *Consistency check:* the protection inequality `σ ≫ p^{1/n}` fails for the linear statistic
+(`σ ≈ 1 < p^{1/n} ≈ 4`) and holds for the quadratic minor (`σ ≈ 2^{40}`) — which is exactly why layer one is lattice-driven with resonant
+primes and the bulk is Poisson (framework §370/§373).
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
