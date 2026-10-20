@@ -20,7 +20,8 @@ derived reading, `[X]` retracted. **The prize is not proved.**
 > the fully degenerate locus corrected to "contained in" the coset unions.
 > *Evening 6:* the reach lemma — a congruence controls at most two window positions of the second row, so a row-killing identity sustains
 > an exponential family only up to margin 5, and `c(a) ≤ 3.96` for all `a` follows modulo two linear-algebra statements; Conjecture C
-> (alphabet) replaced by it.
+> (alphabet) replaced by it. *Evening 7:* step (ii) corrected (it is Conjecture A's inductive step, not Schwartz–Zippel); the
+> row-killing identities classified as anti-symmetric components of symmetric words (one reflection or one translation per line) `[D]`.
 
 ---
 
@@ -168,8 +169,20 @@ all but every other position (the reflection identity on a polyphase-evaluation 
 zoo (the two controlled positions `{c, c+1}` have opposite parity) — round note §177's observations derived. The subgroup mechanism reaches
 `a ≤ M` with two patterns per coset, `c ≤ 2`; pull-backs preserve `c`. Therefore
 **`c(a) ≤ max(2, 2·3·log₂6/4, 2·5·log₂3/4) = 3.96` for every margin**, the hypothesis of the frontier window, provided `[D]`: (i) the only
-row-killing identities a two-row line can carry are of this polyphase-reflection type, and (ii) an interior equation cuts a patterned
-family exponentially. Both are statements about two rows and one window, not about families.
+row-killing identities a two-row line can carry are of this polyphase-reflection type, and (ii) the subfamily on which an extra interior
+equation holds identically has a smaller alphabet. *(Correction, same evening: (ii) is not "one equation cuts exponentially" — by
+Schwartz–Zippel one equation on a product family may cut only a constant fraction, and the value `0` can be popular, e.g. `e₁ ≡ 0` on
+antipodal unions; (ii) is Conjecture A's inductive step one level down. So the reach lemma proves that beyond margin 5 a further interior
+equation is required on the family, and the exponent drop is the induction.)*
+
+*Classification of row-killing identities `[D]`.* On a κ-symmetric set the mirror law pairs `e_i` with `e_{t−i} = e_t κ^{−i} e_i`, so a
+window row reads `R(u)_j = Σ_{i<t/2} e_i·[(−1)^i ũ_{j−i} + (−1)^{t−i} e_t κ^{−i} ũ_{j−t+i}]` + middle term; with the half-coefficients free on
+the family the row vanishes identically iff every bracket does: **the syndrome `ũ` is self-reciprocal about the centre `j − t/2` with the
+class `e_t` as twist** — the word carries the reflection, and the class enters (the charge). A second killed row needs a second centre,
+and self-reciprocity about two centres is a translation symmetry — the subgroup mechanism. So the row-killing identities are the
+anti-symmetric components of words symmetric under the group that patterns the family: *the symmetry of a certificate family is the
+symmetry of its line*, and two rows admit one reflection or one translation, not two independent reflections. Proving this (the
+freeness of the half-coefficients on the family, and that no other identity type exists) is step (i).
 
 *Proof engine (one induction) `[D]`.* Frenkel's proof of Chebotarev reduces modulo the ramified prime `(1 − ζ)` and descends
 `(1 − ζ)`-adically, using that a polynomial of degree `< N` over the residue field has fewer roots at a nonzero point than nonzero
