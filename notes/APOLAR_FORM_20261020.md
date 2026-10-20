@@ -68,6 +68,26 @@ separately. The constant must be absolute and small: at the instance cell `(256,
 1.04 bits, so `K ≤ 2` (a factor `N^{c}` fits only for `c ≤ 0.13`). With S and AB, `δ*` at the instance is set by the largest torsion-coset
 family at the horizon, i.e. by the attack exponents of Statement 5.
 
+## 3½. The power-saving form: the knife-edge is avoidable `[D]` (formula), `[C]` (conjecture)
+
+Peer review objected that AB needs `K ≤ 2` at 1.04 bits of slack. That slack belongs to margin 2 only, and margin-2 cells are attacked
+anyway. Measure every family of bad error sets by its **saving per window condition**: a family at margin `a` (`a − 1` conditions) with
+`C(N, t)·|F|^{−θ(a−1)}` members has saving `θ`; random error sets have `θ = 1`. Safety at radius `δ` at the deployed length `n` needs
+`C(n, δn)·|F|^{−θ(A−1)} ≤ 2^{b−λ}` with `A = (1 − ρ − δ)n`, i.e. as `n → ∞`
+
+> **`θ*(δ) = H(δ) / ((1 − ρ − δ)·b)`** (`H` the binary entropy) — the per-condition saving any non-structured family must have.
+
+A structured family with attack exponent `c` (Statement 5) has `θ = 1/c` (up to `H ≈ 1`): the pairing family `0.32`, Klein `0.29`, the even family
+`0.25`. So structure and randomness sit on one scale, and **`δ* = 1 − ρ − H(δ*)/(θ_min·b)`** with `θ_min` the smallest saving of any family.
+
+> **Conjecture AB_θ.** For every field `F ⊇ μ_N`, every level and every pencil, the bad error sets off the torsion-coset families number
+> at most `C(N, t)·|F|^{−θ(a−1)}·N^{O(1)}` for a fixed `θ > 0`.
+
+With S, AB_θ gives safety at every `δ` with `θ*(δ) < θ`. At the instance (`b = 254.857`): `θ = 1/4` reaches `δ ≈ 0.4843` — the whole structured
+frontier; `θ = 0.1` gives `δ ≈ 0.461`; `θ = 0.05` gives `δ ≈ 0.423`, against the proved `≈ 0.31`. The random model has `θ = 1`, so `θ = 1/4` has a factor
+4 of slack in the exponent: what is needed is a **power saving per condition** at one field, the shape of BGK-type theorems, not
+square-root cancellation with constant 2. (Field-free iterated rigidity saves at most `≈ 2^{0.13N}` in total, `θ → 0` — the no-go again.)
+
 ## 4. What is proved, in this language
 
 | piece | statement | status |
