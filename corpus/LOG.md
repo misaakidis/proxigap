@@ -8915,3 +8915,17 @@ None of §§1–25 had a corpus node. The new formulas live in a new shard, `for
   - Theorem U ↔ `M.carrier_transport_of_bad_parameters` and `M.free_row_pencil_distinct_ratios`;
   - the scroll ↔ `M.rank_one_incidence_for_mca` and `M.link_dichotomy_segre`;
   - the two push-downs ↔ `M.two_functors` and `C.manin_mumford`.
+
+## Batch 132 — the image note's §§26–47: ground truth, the stabiliser census, the collapse (synthesis scan, 2026-10-20)
+
+Already in the corpus: the 16385 candidate's tombstone, the leading-exponent crossing with (H-unif)/(H-few), the six vocabularies, and the core being arithmetic.
+
+- **New entries:**
+  - **the census as a sum over the pointwise stabiliser** (Lane G's Theorem S, Lemma D, reflections descend cleanly, and a horizon-trivial line acquires no symmetry);
+  - the transverse bound #Bad ≤ 2(n−N)/a ≈ n′, with the first moment 2^−3127750;
+  - the specialization ordering, keys ≥ γ over ℂ ≥ γ over F_r (reduction merges and never splits);
+  - **the ground-truth twist γ** at (16,8,3) (the ten values, a validation gate) and at (32,16,3) (2030 + 4241);
+  - the sheet collapse of twist certificates (structural at two primes; the sheet ℤ/2 explains 1049 of 1421; a second non-group collapse is open as a question);
+  - three claims: (INT) factors but the collapse can carry at most 1.68 of the 3.73 bits; (O2Z) has two gaps and a field-free spectral route; the 16385 candidate failed three independent ways.
+
+With batches 126–132, every section of `notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md` (§§1–91) is now cited by the corpus.

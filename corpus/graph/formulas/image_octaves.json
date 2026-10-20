@@ -45,6 +45,57 @@
   },
   "verified_how": "proof on the page (image note 8.3)"
  },
+ "M.census_as_a_sum_over_the_pointwise_stabiliser": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.twists_are_mirror_certificates_and_symmetries_descend"
+   },
+   {
+    "fence": "Lane G's 'a line is rich only by symmetry'",
+    "kind": "kin",
+    "to": "Q.rich_lines_conjecture_III"
+   },
+   {
+    "kind": "about",
+    "to": "K.alggeom.six_vocabularies_for_one_wall"
+   }
+  ],
+  "expr": "Theorem S (Lane G, G29): the certificate system of a line has generic rank 3 and each rank drop to 1 is forced by an element of the pointwise stabiliser Stab_pt(l) (dihedral g fixing the pencil up to a scalar), so #Bad(l) = sum_{g in Stab_pt(l)} N_g(l): N_1 layer one (the antipodal rotation every pencil carries), N_refl the mirror family, N_rot the comb, and no fourth term (g contributes iff it has a >= 2-dimensional eigenspace on F[Y]_{<=m'}, which forces a reflection or ord <= (m'+1)/2); the set-stabiliser modulo the point-stabiliser acts by gamma -> -gamma and only halves;  Lemma D: p: D_{n'} -> D_{n'/2} has kernel the antipodal rotation (what the fold kills) and preserves reflection type, so Stab_pt(l_1) contains p(Stab_pt(l));  reflections descend cleanly (0 failures over all 65535 sets at n = 16) while odd rotations have no coherent fold (254 naive failures);  hence a line whose HORIZON stabiliser is trivial carries no reflection at any octave: classified by the terminal (horizon) stabiliser, no line acquires a symmetry lower down",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Theorem S and the forced trichotomy are Lane G's (G29 items 0-3), key-free and untouched by the withdrawal of G28's counts (image note 39.3); Lemma D re-checked on the numbers; the reflection descent [T] at n = 16 (set-level proxy for the pencil stabiliser); horizon-trivial => reflection-free [P]. The partition (a) trivial, (b) reflection, (c) comb by the horizon line's stabiliser is stable under the whole tower",
+  "kind": "IDENTITY",
+  "payoff": "the census of every symmetric line is accounted for by its stabiliser, and the open stratum is exactly the horizon-trivial lines, with no hidden acquired symmetry",
+  "provenance": [
+   {
+    "anchor": "## 27. The induction, continued with G28 accepted",
+    "commit": "d88f5bea",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 28. (Gen) advanced: classify by the *terminal* stabiliser",
+    "commit": "80e387aa",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "N_g": {
+    "role": "certificates forced by g"
+   },
+   "Stab_pt(l)": {
+    "role": "pointwise stabiliser of the line"
+   }
+  },
+  "verified_how": "Theorem S cited from Lane G; Lemma D and the terminal-stabiliser lemma proved; descent exhaustive at n = 16"
+ },
  "M.certificate_scroll_directrix_lemma": {
   "area": "image_octaves",
   "edges": [
@@ -309,6 +360,71 @@
   },
   "verified_how": "proof on the page; R_2 by hand, R_3 by elimination"
  },
+ "M.ground_truth_twist_gammas_and_multiplicities": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.answer_point_16385_candidate"
+   },
+   {
+    "kind": "about",
+    "to": "M.mixed_stratum_twist_decomposition"
+   },
+   {
+    "fence": "the rule adopted after the 0.25 retraction",
+    "kind": "kin",
+    "to": "K.method.two_sizes_are_not_a_trend"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "e84d4ea3",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md",
+    "kind": "COMPUTATION",
+    "measures": "bad gamma of the structured line split into layer one and twists, with certificate multiplicities",
+    "null": "G28's closed form K: 16 twists at n' = 8, 15968 at n' = 16",
+    "scale": "(16,8,3) and (32,16,3), one prime, exhaustive",
+    "verdict": "16 + 10 and 2030 + 4241 exactly; the closed form over-counts by x1.60 then x3.77"
+   }
+  ],
+  "expr": "(16,8,3) structured line (phi_1 = evaluation at an odd point of the 2n'-gon, phi_2 = e_0 + zeta^3 e_3, carrier x - 1), q = 1179649: (26 bad gamma, 138 certificates) = 16 layer one + 10 twists (layer one iff T u {hole} is antipodally closed); the ten twist gamma are 178651, 228143, 525090, 559945, 654559, 800419, 848099, 887138, 1050771, 1091420;  multiplicities: twists 10 certificates -> 10 gamma, every multiplicity 1 (no collapse); layer one 128 certificates -> 16 gamma with multiplicities {1 x 10, 2 x 2, 12 x 3, 78 x 1};  (32,16,3): (6271, 55310) = 2030 + 4241, exactly G28 item 3;  twists/C_1 = 0.476 -> 0.847 (x1.78 per octave) while layer one/C_1 falls 0.762 -> 0.406",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "reproduced independently by two sessions from ns1011. The validation gate for any twist family: it must emit exactly these ten gamma at (16,8,3) and 4241 at (32,16,3). (32,16,5) is a different line also with 26 bad gamma (18746 certificates on 15599 directrix lines); both fold to (n', m') = (8, 3). A two-point extrapolation (x1.78) gives 4.8 C_1 at n' = 128, under 13.28 C_1 and beside the pi-pencil's 3.97 C_1 -- explicitly not evidence (G28's own 0.25 retraction was this failure mode)",
+  "kind": "EQUATION",
+  "payoff": "the only exact anchors for the twist stratum; any closed form must reproduce four numbers (certificates 10, 5662; gamma 10, 4241)",
+  "provenance": [
+   {
+    "anchor": "## 40. Ground truth pinned",
+    "commit": "e84d4ea3",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 41. Correction: the twists do NOT collapse",
+    "commit": "d3b31934",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 42. Reversal: ground truth at two conductors supports",
+    "commit": "1fd0baae",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "C_1": {
+    "role": "binom(n'-1, m'-1)"
+   }
+  },
+  "verified_how": "exact (ns1011), two sessions"
+ },
  "M.layer_one_count_of_a_carrier_line": {
   "area": "image_octaves",
   "edges": [
@@ -559,6 +675,106 @@
   },
   "verified_how": "proofs on the page; exhaustive check at n = 16; mixed descent checked at n = 64, M = 16"
  },
+ "M.sheet_collapse_of_twist_certificates": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.ground_truth_twist_gammas_and_multiplicities"
+   },
+   {
+    "fence": "the sheet flip negates every sine and leaves prod/sum invariant for p odd",
+    "kind": "kin",
+    "to": "M.structured_line_gamma_is_a_chord_product_wave"
+   },
+   {
+    "kind": "about",
+    "to": "M.dihedral_stratum_outgrows_c1_in_certificates"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "a71531e8",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md",
+    "kind": "COMPUTATION",
+    "measures": "the certificate-to-gamma partition of the twist stratum at two primes",
+    "null": "an accidental (mod-q) collapse would differ between primes",
+    "scale": "(32,16,3), q = 1179649 and 2013265921",
+    "verdict": "identical partitions: structural; sheet flip explains 1049 of 1421 excess"
+   }
+  ],
+  "expr": "twist certificates -> gamma: 10 -> 10 (multiplicity 1.000, n' = 8); 5662 -> 4241 (1.335, n' = 16), histogram {1: 2971, 2: 1175, 3: 61, 4: 21, 5: 8, 6: 2, 7: 2, 8: 1}: certificates grow x2.376 per octave, gamma x1.779, multiplicity x1.335;  the gamma-partition is IDENTICAL at q_1 = 1179649 and q_2 = 2013265921 (4241 classes, same histogram): the collapse is structural (characteristic 0) and the F_r count equals the char-0 count;  primary term, the sheet Z/2: flipping every mirror pair z_j -> -z_j fixes gamma = -eta^{(k-1)/2} prod_Y(eta - y) prod_j w_j/(eta^{m'-1} sum_j w_j) (k odd); on T_2 = T u {hole} it is the shift T_2 -> T_2 + n/2, gamma-preserving 2098/2098 where defined (37%, no fixed points), pairing 2098 certificates -> 1049 gamma of the 1421 excess;  a second structural collapse, not a 2-group (odd multiplicities 3, 5, 7), accounts for the rest",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "(32,16,3) structured line, two primes. The sheet Z/2 alone caps multiplicity at 2. The whole margin between 'a* = 8193 safe' (gamma -> 4.8 C_1) and 'broken' (certificates -> 15.2 C_1) on the two-point trend is this collapse, which G28 item 8 assumed ~ 1. Two-point in n'; not evidence for n' = 128",
+  "kind": "EQUATION",
+  "payoff": "the safety margin at rung 8193 on the measured trend is a structural collapse, half of it named (the sheet) and half not",
+  "provenance": [
+   {
+    "anchor": "## 43. The certificate→γ collapse is the sheet (spin)",
+    "commit": "66100157",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 44. The cert→γ collapse is STRUCTURAL",
+    "commit": "a71531e8",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "T_2": {
+    "role": "T u {hole}"
+   },
+   "w_j": {
+    "role": "mirror-pair resultants"
+   }
+  },
+  "verified_how": "exact at two primes (ns1011); the symbolic invariance proved"
+ },
+ "M.specialization_ordering_of_gamma_counts": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.answer_point_16385_candidate"
+   },
+   {
+    "fence": "semicontinuity of the census under specialisation",
+    "kind": "kin",
+    "to": "K.complexity.the_safety_half_transfers_from_characteristic_zero_but_ineffectively"
+   }
+  ],
+  "expr": "reduction Z[zeta] -> F_r is a ring homomorphism: it merges values and never splits them, so for one family  #keys >= #{gamma distinct over C} >= #{gamma distinct over F_r};  #Bad(l) is upper-semicontinuous on line space ({l : #Bad >= k} closed, the generic value the minimum, jumps on the closed symmetric strata) -- the failure of uniform continuity is the census excess;  consequence: archimedean injectivity evidence (|gamma| a monomial in real cyclotomic units) bounds the characteristic-0 count from ABOVE, while the prize's attack needs a LOWER bound on the F_r count, the smallest of the three",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "elementary (a homomorphism cannot split values). It disqualified the archimedean evidence for the 16385 candidate refutation and the 'mod-q over-counts' diagnosis of image note 37 ([X] 38.3): 16 > 10 at n' = 8 cannot be a reduction of a char-0 count of 10, so it was over-generation by the family. At (32,16,3) the ordering is an equality (image note 44.1)",
+  "kind": "INEQUALITY",
+  "payoff": "names which direction each kind of evidence bounds; a refutation needs F_r values, a safety proof needs an upper bound on them",
+  "provenance": [
+   {
+    "anchor": "## 38. Compactness and uniform continuity",
+    "commit": "774eb112",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "keys": {
+    "role": "certificate sets of a family"
+   }
+  },
+  "verified_how": "elementary; applied in image notes 38-39"
+ },
  "M.supercharge_and_the_dirichlet_kernel_of_a_holed_clique": {
   "area": "image_octaves",
   "edges": [
@@ -795,6 +1011,57 @@
    }
   },
   "verified_how": "arithmetic on the page"
+ },
+ "M.transverse_bound_and_the_first_moment_of_bad_lines": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.census_as_a_sum_over_the_pointwise_stabiliser"
+   },
+   {
+    "fence": "the dimension-count vocabulary of the same wall",
+    "kind": "kin",
+    "to": "K.alggeom.six_vocabularies_for_one_wall"
+   },
+   {
+    "kind": "about",
+    "to": "M.certificate_scroll_directrix_lemma"
+   }
+  ],
+  "expr": "each distinct bad gamma_i with certificate T_i imposes (A_u + gamma_i A_w) V_{T_i} = 0, a scalar equations on the line (a point of the 2(n - N)-dimensional syndrome space); if the conditions of m distinct bad parameters are independent then m a <= 2(n - N):  #Bad(l) <= 2(n - N)/a ~ n' for a line with TRANSVERSE certificate conditions;  the bad lines of one certificate form a locus of codimension a - 1, so the union over all binom(n, t) certificates has relative measure <= binom(n, t)/q^{a-1} = 2^{-3127750} at the prize;  (Trans) [C]: a line with trivial pointwise stabiliser has transverse certificate conditions;  the Jacobian of roots -> records is the Vandermonde, disc(x^n - 1) = +-n^n, a product of chords, a unit at r: the polygon is etale over F_r",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the bound is proved for transverse lines; (Trans) is the open core in dimension-count words. [T] (16,8,3), bound n' = 8: 40 random lines 0 bad (0 <= 8), carrier 21 > 8, twist-rich 26 > 8; (32,16,5), bound 8: carriers 20, 36, 44. The whole budget 13.28 C_1 is spent only by massively non-transverse lines; eps_mca being a maximum over a compact (finite) line space, a measure-zero stratum is attained",
+  "kind": "INEQUALITY",
+  "payoff": "a line can exceed n' bad parameters only by a rank drop, i.e. a non-transverse (symmetric) configuration",
+  "provenance": [
+   {
+    "anchor": "## 31. The Jacobian determinant",
+    "commit": "1664c7d0",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 32. (Inc′) by dimension count",
+    "commit": "bfcfc12f",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": {
+    "role": "rung"
+   },
+   "n'": {
+    "role": "horizon polygon"
+   }
+  },
+  "verified_how": "bound proved; toy separation exact (ns1011)"
  },
  "M.twists_are_mirror_certificates_and_symmetries_descend": {
   "area": "image_octaves",

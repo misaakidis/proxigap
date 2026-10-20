@@ -3697,6 +3697,46 @@
   "status": "PROVED",
   "verified_how": "explains rather than extends: the classical bounds extract everything the place infinity contains"
  },
+ "K.coding.int_factors_but_the_collapse_cannot_carry_the_proof": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.sheet_collapse_of_twist_certificates"
+   },
+   {
+    "kind": "about",
+    "to": "M.answer_point_leading_exponent_crossing"
+   },
+   {
+    "kind": "about",
+    "to": "M.gap_theorem_for_augmented_multisets"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "tells a safety proof which half to attack: an upper bound on realizing certificates, not a lower bound on coincidences",
+  "provenance": [
+   {
+    "anchor": "## 46. The whole chain as one object",
+    "commit": "e2e42805",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Interference gamma = (realizing-certificate count)/(collapse multiplicity), exactly; the count needs an upper bound, the collapse a lower bound (strictly harder: certificates must be shown to coincide). Extrapolated to about 3.2 at n' = 128 the collapse absorbs at most log2 3.2 = 1.68 of the 3.73-bit margin, so the count must carry at least 2.05 bits however the collapse turns out.",
+  "status": "DERIV",
+  "verified_how": "the factorisation and arithmetic on the page; reviewed by the parallel session"
+ },
  "K.coding.interleaving_is_free_for_the_list_in_the_prize_range": {
   "concepts": [
    "C.interleaved_code",
@@ -4431,6 +4471,47 @@
   "statement": "Three separate numbering traps are now recorded where they would trigger: '[BCIKS20] Conjecture 1' is Conjecture 8.4 and there is no 'Lemma 3'; '[ABF26] item 4.7' names different statements in different versions; and [Sta25]'s published Theorem 22 is the BCS transform, not a correlated-agreement statement.",
   "status": "PROVED",
   "verified_how": "[L] each verified against the specific version consulted, including 2026-680.pdf for [ABF26]"
+ },
+ "K.coding.o2z_has_two_gaps_and_a_field_free_spectral_route": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.signal"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.gap_theorem_for_augmented_multisets"
+   },
+   {
+    "kind": "about",
+    "to": "M.window_spectrum_plateau_and_defect_levels"
+   },
+   {
+    "kind": "about",
+    "to": "M.sharp_descent_and_the_pade_dichotomy"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the one open node of the image note's chain, with its two gaps named and a candidate field-free mechanism for the harder one",
+  "provenance": [
+   {
+    "anchor": "## 47. The two open nodes collapse to one",
+    "commit": "9b8533bb",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "(L2b-hi) and (INT) are one statement, (O2Z): a long gap forces periodicity up to a census-free defect. Octave descent proves it only at D empty under (U), leaving two gaps: the overfull case, and E_T -> E_T E_D for a general filtered line. A spectral route may cross the second: cliques are an orthogonal basis of the M-window, so cancelling a plateau M t' needs about t' defects, field-free.",
+  "status": "DERIV",
+  "verified_how": "reviewed by the parallel session (commit with fixes); the route is [C]"
  },
  "K.coding.octave_explains_the_parameters": {
   "concepts": [
@@ -6241,6 +6322,58 @@
   "statement": "A self-contained Lean development covers the terminal chain: the prize definitions, T1-T5, 331-A1, the O1/O2 leaves and their compositions into T1/T2, with the Definition-2.8 bridge proved rather than assumed.",
   "status": "THM",
   "verified_how": "terminal-lean, across five review rounds; MuCard/MuSmooth give |mu_256| = 256 and the smoothness witness, Pencil.lean machine-checks T2's engine"
+ },
+ "K.coding.the_16385_candidate_failed_three_independent_ways": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.answer_point_16385_candidate"
+   },
+   {
+    "kind": "about",
+    "to": "M.specialization_ordering_of_gamma_counts"
+   },
+   {
+    "kind": "about",
+    "to": "M.ground_truth_twist_gammas_and_multiplicities"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a worked example of the corpus's failure modes: an unharnessed closed form, evidence bounding the wrong side, and a leading-term change passed off as a bounded correction",
+  "provenance": [
+   {
+    "anchor": "## 38. Compactness and uniform continuity",
+    "commit": "774eb112",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 39. The candidate refutation is unsupported three ways",
+    "commit": "45a3c370",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 42. Reversal: ground truth at two conductors supports",
+    "commit": "1fd0baae",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The candidate refutation a* -> 16385 failed three ways: G28 shipped no harness; its archimedean injectivity evidence bounds the characteristic-0 count from above, while a refutation needs a lower bound over F_r; and its closed form over-counts ground truth (16 against 10 twists at n' = 8, 15968 against 4241 at n' = 16, growing). The mirror stratum is real; only the closed form was wrong.",
+  "status": "PROVED",
+  "verified_how": "ground truth from ns1011 at two conductors, reproduced by two sessions"
  },
  "K.coding.the_answer_point_has_3_8_bits_of_margin_not_33": {
   "concepts": [

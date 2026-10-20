@@ -2750,6 +2750,28 @@
   "settled_by": "STATUS 2026-10-16 (framework §272, §279, §305): for pair-free E in mu_{2^K} the four extreme records e_1, e_2, e_{e-2}, e_{e-1} are nonzero at every conductor (M.pair_free_extreme_layers_nonvanishing); exhaustively no record vanishes for pair-free |E| <= 8 at conductor 32 (M.no_pair_free_zero_record_at_conductor_32, o026sx); e_3 is a pi-unit when |E| = 3 mod 4 and a zero of e_3 descends to a ratio of records, not a smaller zero (M.third_record_unit_and_zero_descent; its conductor <= 32 census o026sy is not in the repository). Middle layers 3 <= j <= e - 3 remain open.  STATUS 2026-10-12 (ANTIPODAL_POSITIVITY, 1e5d4b63; its '(K1)' is this question, not Q.keystone.K1): the radix one-tick law (M.one_tick_law); exhaustive non-vanishing at h = 8 with cancellations only inside 3-term radix expansions (M.pair_free_record_cancellation_census); routes ranked: positivity of the butterfly pair (P, Q) by induction across folds (template: the sigma-convexity proof), the exchange lemma (Q.exchange_lemma_shortest_swap), reflection inheritance on the middle layer, and a Cartwright-type sampling bound combined with the fold's arithmetic (archimedean input alone fails: K.cyclotomic.archimedean_positivity_cannot_prove_record_nonvanishing). Field form at a prize prime: Q.asymmetric_gauge_odd_window.",
   "what_would_settle_it": "an endgame at |A| >= 5, where both equations of the split are trinomials. The mass bound generalises (|T| <= C(j) with C(j) independent of h, empirically about 8, 24, 45, 80 at j = 3,4,5,6); for j = 4 the ground left is (4,4) at mass 8 -- nothing at h = 16 by exhaustive search -- and masses 10, 11, 16 up to C(4)"
  },
+ "Q.second_structural_collapse_of_twist_gamma": {
+  "asks": "On the level-2 structured line the twist certificate-to-gamma collapse is structural and its primary term is the sheet Z/2 (shift by n/2 on T u {hole}), which caps multiplicity at 2; a second structural collapse, not a 2-group, produces the odd multiplicities 3, 5, 7 at (32,16,3). What is it, and how does the multiplicity grow with n' (1.000, 1.335 at n' = 8, 16)?",
+  "buys": "the twist gamma-count at n' = 128 from the certificate count, which on the two-point trend decides whether rung 8193 is safe",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.sheet_collapse_of_twist_certificates"
+   },
+   {
+    "kind": "about",
+    "to": "Q.gamma_collision_residue"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 44. The cert→γ collapse is STRUCTURAL",
+    "commit": "a71531e8",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ]
+ },
  "Q.seed_excess_bound": {
   "about": [
    "O.refl_seed",
