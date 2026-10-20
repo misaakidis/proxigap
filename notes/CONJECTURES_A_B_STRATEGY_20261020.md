@@ -229,6 +229,25 @@ phase-matching dichotomy are proved; Chebyshev over the octave gives at most `2^
 `2^{233.79}` vs `s² = 2^{253.71}`). Two corrections from the lane: reflections are not in the coordinate line's stabiliser (rotations only);
 and the hypothesis must exclude associate pairs — the antipodal families alone carry `≈ 2^{315.75}` far-pair mass in the random model.
 
+**Characteristic-zero gcd structure of the minor map (2026-10-20 night, symbolic) — which pairs are tied.** `D = e_je_{j′} − e_{j−1}e_{j′+1}`.
+*(G1) Selection rule `[P]`.* `D(κT^s) = κ^{|λ|}σ_s(D(T))` (`κ ∈ μ_N`, `s` odd, `σ_s : ζ ↦ ζ^s`). Rotations (`s = 1`) correlate accidents in one
+prime ideal (the orbit term of §183). Galois maps and reflections (`s ≠ 1`) move `𝔭_p` to another prime above `p` (the Galois group acts
+simply transitively on the `n` primes above a split `p`), so `T`, `T^s` are joint accidents at one ideal only if `p² | N(D(T))`. If `T` is
+fixed by `κ·(x ↦ x^s)` then `(D(T))` is `σ_s`-stable and an accident at one prime forces all `ord(s)` conjugates: **`p^{ord(s)} | N(D(T))`**.
+Reflection-symmetric families (`κ/T = T`) have accident rate `≈ |𝓕|/p²`; at the prize the Klein family expects `2^{143 − 510}` accidents. A
+polarization selection rule: symmetric configurations respond only to probes matched in every conjugate channel.
+*(G2) Fold factorization `[P]`.* `T = A ∪ S`, `A` antipodally closed, `E_T(z) = F_A(z²)E_S(z)`, `E_S = E⁺(z²) + zE⁻(z²)`; in
+`D = [z^jw^{j′+1}](w − z)E_T(z)E_T(w)` the parity class of `(j, j′+1)` selects `(e,e)`: `w²E⁺_zE⁻_w − z²E⁻_zE⁺_w`; `(o,o)`: `zw(E⁻_zE⁺_w − E⁺_zE⁻_w)`;
+`(e,o)`: `w(E⁺_zE⁺_w − z²E⁻_zE⁻_w)`; `(o,e)`: `z(w²E⁻_zE⁻_w − E⁺_zE⁺_w)`. For `S = {x, y}` and `j + j′` odd the `xy`-terms cancel:
+**`D(A ∪ {x,y}) = (x + y)·D′(A²)` or `(x + y)xy·D″(A²)`**, `D′, D″` window minors at level `N/2` (framework §374 derived for both odd classes);
+`x + y = x(1 − ζ^r)` has 2-power norm. For `S = ∅`, `j + j′` even: `D = ±f_α(A²)f_β(A²)`.
+*(G3) Consequence `[P]` on these families.* Non-torsion associates = same bulk `A`, different defects (ratio `(x + y)/(x′ + y′)` a cyclotomic
+unit), `≈ N²` per bulk; structural common factors = the shared quotient minor; at an octave prime they contribute
+`≤ (#defect choices) × (first moment of D′ at level N/2)` — a first moment one level down the pull-back tower.
+*(G4) Conjecture `[C]` (gcd form of B′).* Every characteristic-0 common factor of two minors is, up to `(1 − ζ)`-adic factors and units, a
+quotient factor of a shared `μ_M`-periodic bulk. Then the structural pairs are handled level by level down the tower and the open input is
+only: coprime far pairs share an octave prime at random rate.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
