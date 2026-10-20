@@ -25,6 +25,15 @@
     "fence": "item (3), d = v_2((F^k Q)(0)) = v_2 Res(phi^k, Q), is the orbit formula read as an iterated norm",
     "kind": "kin",
     "to": "M.orbit_formula_depth_is_a_resultant"
+   },
+   {
+    "fence": "the tower parameter of Coleman's operator is the Lucas-Lehmer coordinate c (c_{n} = c_{2n}^2 - 2), so (FQ)(c^2 - 2) = Q(c)Q(-c) is the relative norm along the fold the refl4 lane wrote as P_k(T(c)); places 3.2 states it for the certificate, Lucas L-notes for the level polynomial",
+    "kind": "kin",
+    "to": "M.lucas_lehmer_fold_law"
+   },
+   {
+    "kind": "uses",
+    "to": "C.lucas_lehmer_fold"
    }
   ],
   "expr": "(F Q)(c^2 - 2) = Q(c) Q(-c), i.e. (F Q)(y) = Q_e(y + 2)^2 - (y + 2) Q_o(y + 2)^2 for Q = Q_e(c^2) + c Q_o(c^2):  F is the relative norm, N_{Q(c_{2n})/Q(c_n)} Q(c_{2n}) = (F Q)(c_n);  (1) d_{2n}(Q) = d_n(F Q);  (2) F Q = Q mod 2 (the Lucas order is a tower invariant);  (3) d_{8*2^k}(Q) = v_2((F^k Q)(0)) = v_2 Res(phi^k, Q);  (Q(c_n))_n is Coleman's power series f(T) = Q(2 + T^2/(1 + T)), T = zeta_{n/2} - 1, for G^_m modulo +-1 with [2](T) = (1 + T)^2 - 1 the fold",
@@ -151,6 +160,11 @@
     "fence": "same shape: a square at level n equals a phase times the fold",
     "kind": "kin",
     "to": "M.alternating_energy_is_the_folded_middle_record"
+   },
+   {
+    "fence": "Davenport-Hasse duplication g(chi)^2 = J(chi,chi) g(chi^2) is the fold chi -> chi^2 at the field prime, as Graeffe root-squaring is the fold on locators; same shape, different objects (characters vs roots)",
+    "kind": "kin",
+    "to": "M.graeffe"
    }
   ],
   "expr": "g(chi) g(chi rho) = conj(chi)(4) g(rho) g(chi^2), equivalently g(chi)^2 = J(chi, chi) g(chi^2) (Davenport-Hasse duplication):  chi and chi rho are the two sheets over chi^2, the fold is chi -> chi^2, g(rho) = sqrt(+-p) is the half turn at p, conj(chi)(4) = conj(chi)(2)^2 is the antipodal chord 2;  the Jacobi sums J(chi_{2^k}, chi_{2^k}) lie in Z[zeta_{2^k}], have |J| = sqrt p, and generate the primes above p with Stickelberger digit-sum exponents (p = J Jbar at k = 2)",
@@ -207,6 +221,11 @@
    {
     "kind": "uses",
     "to": "C.spin_form"
+   },
+   {
+    "fence": "places 60-65: content-r counts are Gauss sums of degree r - 1; layer two is the degree-one case, a Gauss sum of the pushforward of e_1 (framework 280s, places)",
+    "kind": "kin",
+    "to": "M.layer_two_is_a_gauss_sum"
    }
   ],
   "expr": "fold pi: G_m^N -> G_m^N, x -> x^2, finite etale Galois with group the sheet cube C = mu_2^N:  S_j(lambda) = sum_{s in C} psi(lambda e_j(s.x)) = Tr(Frob | pi_* L_psi(lambda e_j))_V, and the orphan count is the trivial-Walsh (gauge-invariant) projection;  e_j(s.x) = sum_J c_J b_J with c_J = (-2)^{|J|} x_J e_{j-|J|}(V minus J) (a Z/2 spin system with |J|-body couplings);  #{b : H(b) = 0 mod 2^r} = 2^{-r} sum_{lambda in Z/2^r} sum_b e(lambda H_r(b)/2^r) with H_r of Boolean degree r - 1: r = 2 affine (2^{N - rank} or 0), r = 3 a Z/4 quadratic form (Brown's Gauss sum, a Pin^- invariant), r >= 4 no closed form",

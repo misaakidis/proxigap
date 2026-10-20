@@ -1,18 +1,24 @@
 # corpus — the Proxigap knowledge base
 
-A queryable synthesis of 3669 commits, built by walking the repository backwards
-from HEAD to genesis so that **every correction was read before the thing it
-corrects**.
+A queryable synthesis of the repository's history (6477 commits to `5df40359`, 2026-10-20),
+built by walking it backwards from HEAD so that **every correction was read before the
+thing it corrects**. Six backfills; the latest (gap backfill 6, batches 98–109) banked the
+October notes: the radix-2 framework, places, Kummer, fold-clock and closing-proof notes.
 
 | | |
 |---|---|
-| **claims** | 91 — one per *finding*, ≤3 sentences |
-| **formulas** | 133 identities, equations and relations, fine-grained |
-| **derivation steps** | 91, each with its own provenance and standing |
-| **objects / concepts / domains / regimes** | 27 / 78 / 11 / 4 |
-| **bridges** | 27 cross-domain links, 9 of them fenced |
-| **literature** | 14 reviews, indexed by subject |
-| **closed** | 20 refuted / superseded / terminal, each with its killing commit |
+| **claims** | 502 — one per *finding*, ≤3 sentences |
+| **formulas** | 1148 identities, equations and relations, fine-grained |
+| **derivation steps** | 473, each with its own provenance and standing |
+| **objects / concepts / domains / regimes** | 71 / 162 / 12 / 5 |
+| **bridges** | 46 cross-domain links |
+| **questions** | 76 open obligations, each with what would settle it |
+| **literature** | 100 reviews, indexed by subject |
+| **closed** | 114 refuted / superseded / terminal, each with its killing commit |
+| **quarantined** | 8 items awaiting adjudication (one is a live challenge to the answer point) |
+
+**Start at `HINTS_FOR_THE_PROVER.md` § "Read first — 2026-10-20"** for where the prize stands
+and the ranked frontier.
 
 ## Use it
 
@@ -75,3 +81,10 @@ are a **second backfill**, walked newest-first for the same reason as the first:
 every correction is read before the thing it corrects. Forward is safe only when
 the increment is short enough that a retraction and its victim are read in the same
 sitting — under about 50 commits. `STATE.json` carries the rule and the cursor.
+
+For a gap of hundreds of commits, gap backfill 6 (977 commits) used a reader/banker
+split: reader agents digest one note-chunk each with verified anchors and the standing
+at HEAD; banker agents stage one lane each against the live graph (`mint` refuses
+occupied ids, `add_claim`'s near-duplicate check refuses copies); the coordinator merges
+newest-first where possible, applies the cross-lane links each banker deferred, and
+logs every merge decision in `LOG.md`.

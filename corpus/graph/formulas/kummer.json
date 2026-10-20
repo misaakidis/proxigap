@@ -2154,6 +2154,18 @@
     "commit": "40919076",
     "date": "2026-10-11",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "4. *Quarter-turn pair* `[P]` for the trichotomy (§222)",
+    "commit": "dd7c8929",
+    "date": "2026-10-13",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
+   },
+   {
+    "anchor": "The fold relation `Ψ(S²) = Ψ(S)² + δ` gives three cases",
+    "commit": "dd7c8929",
+    "date": "2026-10-13",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
    }
   ],
   "read_depth": "NOTE",

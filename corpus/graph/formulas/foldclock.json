@@ -418,6 +418,16 @@
    {
     "kind": "uses",
     "to": "C.pair_free"
+   },
+   {
+    "fence": "two pair-free singles u, v over an antipodal core factor the minor as (u + v) x (a function of the core): fold-clock D = (u + v) h_2(B) for the window minor, framework 389 D_n = (u + v) uv (w_{n-1}w_{n-2} - w_n w_{n-3}) for the true minor; different minors",
+    "kind": "kin",
+    "to": "M.true_minor_special_subtori"
+   },
+   {
+    "fence": "framework 378 (model minor, two singles: (u + v)(p_n p_{n-4} - p_{n-2}^2)) is the same factorisation for the model minor",
+    "kind": "kin",
+    "to": "M.bezoutian_pairing_minor"
    }
   ],
   "expr": "T = A ⊔ U (A = -A the core of a antipodal pairs, U the pair-free singles, B = A^2 in mu_{N/2}):  D(T) = D(U) + e_1(U) h_2(B) - e_1(B) e_3(U),  h_2(B) = e_1(B)^2 - e_2(B);  |U| = 0: D = 0 (exact zeros);  |U| = 2: D = (u + v) h_2(B), a product (the clump);  |U| >= 3: no factorisation",
@@ -672,7 +682,13 @@
  },
  "M.exact_rank_one_locus_is_antipodal": {
   "area": "foldclock",
-  "edges": [],
+  "edges": [
+   {
+    "fence": "exact zero sets of horizon window minors are the antipodal unions: fold-clock for the pair D_1, D_2 = e_2e_3 - e_1e_4, e_3e_4 - e_2e_5, framework 383 for the model minor e_n e_{n-3} - e_{n-2} e_{n-1}; different windows, the same conclusion by different proofs",
+    "kind": "kin",
+    "to": "M.pairing_lemma_model_minor"
+   }
+  ],
   "expr": "Z(D_1, D_2) = Z(D_1) = {antipodal unions} on the horizon slice (D_1 = e_2e_3 - e_1e_4, D_2 = e_3e_4 - e_2e_5: the rank-one locus of [[e_1,e_2,e_3],[e_3,e_4,e_5]]);  syzygy e_3 D_1 + e_1 D_2 = -e_2(e_1e_5 - e_3^2);  small-element criterion: if I_T = (D_1(T), D_2(T)) contains a nonzero element of norm < P_0 no prime of norm >= P_0 divides I_T",
   "holds_in": [
    "G.smooth"
@@ -1362,6 +1378,16 @@
    {
     "kind": "uses",
     "to": "C.peeling"
+   },
+   {
+    "fence": "the minor is quadratic in one moving point, so at most two accidental extensions per core (fold-clock) / per one-point family (framework 369) unless the three coefficients vanish mod p",
+    "kind": "kin",
+    "to": "M.accident_polynomial_coefficient_criterion"
+   },
+   {
+    "fence": "the census-layer form of the same fact: completions of a base are the points of the conic [1:x:x^2] on a line, at most two in every field (framework 398); a different determinant, the same degree-two count",
+    "kind": "kin",
+    "to": "M.conic_peeling_two_completions"
    }
   ],
   "evidence": [
@@ -1610,6 +1636,11 @@
    {
     "kind": "uses",
     "to": "C.peeling"
+   },
+   {
+    "fence": "skew Schur expansion of the horizon window minor over an antipodal part (fold-clock) and two-column skew Schur minors of a monomial pencil (framework 291): the same skew expansion, different minors",
+    "kind": "kin",
+    "to": "M.configuration_torsion_is_skew_schur"
    }
   ],
   "evidence": [
@@ -1734,6 +1765,11 @@
    {
     "kind": "uses",
     "to": "C.markov_prime_counting"
+   },
+   {
+    "fence": "the linear part of the field half on the 2-power subgroup of F_p^x: the strong linear theorem (fold-clock) excludes ternary half-system vectors for all but 2^-24.7 of primes; the coset-deficit separation (independent session) would bound the subset-sum count of the whole 2^20-subgroup at one prime; average versus instance",
+    "kind": "kin",
+    "to": "Q.coset_deficit_separation"
    }
   ],
   "evidence": [

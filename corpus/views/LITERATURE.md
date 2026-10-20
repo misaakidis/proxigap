@@ -11,6 +11,8 @@
 | L.aggz25_linear_alphabets | C.local_property, O.domain, M.lit.aggz25_linear_alphabet | What evidence sits under the S-two capacity conjecture, and over how large an alphabet? | FOUND | 2026-08-26 |
 | L.ahiv17_ligero | C.correlated_agreement | What is the final step of most correlated-agreement theorems? | FOUND | 2026-08-26 |
 | L.algebraic_fs_hashes | C.fiat_shamir | Is the algebraic Fiat-Shamir mechanism the round proposes reported anywhere in the literature? | FOUND | 2026-08-26 |
+| L.aliev_smyth_torsion_coset_count | C.manin_mumford, O.refl_certificate, Q.core2 | Does an effective Laurent / Manin-Mumford theorem bound the ORDER of an isolated torsion zero of the universal reflection certificate Phi_N, i.e. give a computable level beyond which every torsion zero lies on a positive-dimensional (antipodal) coset? | PARTIAL | 2026-10-10 |
+| L.artin_hasse_dwork_fold_integrality | C.witt_cocycle, C.frobenius, M.halved_certificate_fold_agreement | Which classical 2-adic exponential and integrality criterion make 'replace e by 2 and time by the fold' exact? | PARTIAL | 2026-10-10 |
 | L.aubry_langevin_stickelberger_p2 | O.e_j, C.kummer, C.lucas, C.total_ramification | Do Stickelberger/Gross-Koblitz/Ax-Katz give the valuation of sums of 2-power roots of unity, and in which direction? | PARTIAL | 2026-09-08 |
 | L.bad_words_structured_rs | C.two_monomial_witness, O.witness | What did the pre-2026 negative results already reach, and what gap did [KKH26] close? | FOUND | 2026-08-26 |
 | L.bbhr18_query_conjecture | O.eps_star, C.fiat_shamir | Where does the FRI query conjecture come from, and which [BBHR18] is which? | FOUND | 2026-08-26 |
@@ -18,7 +20,11 @@
 | L.bcgm25_generators | C.list_decoding, C.correlated_agreement | Which generators give MCA, and what does the field say limits every known analysis? | FOUND | 2026-08-26 |
 | L.bchks25_improved_gaps | O.eps_mca, C.list_decoding, M.lit.bchks25_conjecture_112, M.lit.bchks25_two_monomial_pairs, M.lit.bchks25_weighted_ca, M.lit.bchks25_error_is_tight_at_johnson | What is the sharpest published proximity-gap error, and does list decoding remain necessary past Johnson? | FOUND | 2026-08-26 |
 | L.bciks20_proximity_gaps | C.correlated_agreement, O.eps_ca | What is the foundational positive result for proximity gaps on RS codes, and how is it proved? | FOUND | 2026-08-26 |
+| L.bgk_subgroup_sums_at_the_prize | M.subgroup_below_gauss_range, C.large_values, O.horizon_window_minor | Do Bourgain-Glibichuk-Konyagin subgroup exponential-sum bounds (and the Stepanov / Heath-Brown-Konyagin / Shparlinski power savings) reach the field half at the prize's subgroups mu_{2^20} and mu_256 of F_r^x? | PARTIAL | 2026-10-19 |
 | L.bgks20_deep_fri | C.correlated_agreement, C.list_decoding | Where does DEEP quotienting come from, and where is CA separated from list decoding? | FOUND | 2026-08-26 |
+| L.bounded_complexity_equidistribution_at_one_prime | O.horizon_window_minor, C.equidistribution | Do bias/regularity/Weil-Deligne theorems (Green-Tao and Kaufman-Lovett on the distribution of polynomials over finite fields, Tao's algebraic regularity lemma, Katz-Sarnak, Deligne) give square-root equidistribution of the horizon minor on the slice at one prime? | NOT-FOUND | 2026-10-19 |
+| L.buium_simanca_arithmetic_pde | M.frobenius_lift_on_the_ramified_ring, M.descent_equations | Do Buium-Simanca's arithmetic PDEs (a prime as space, a formal variable as time) give an operator calculus for the fold of the 2-power polygon? | PARTIAL | 2026-10-15 |
+| L.buzzard_calegari_u2_slopes | M.carries_jump_a_turn, M.arc_records_are_gaussian_binomials | Is the lane's turn theory the spectral theory of U_2 on 2-adic overconvergent weight-0 forms (Buzzard-Calegari slopes)? | MIXED | 2026-10-16 |
 | L.cghll26_stwo | O.delta_star, O.r_E, C.exposure_tier, M.lit.stwo_bits_per_query | What does the deployed system actually assume, and does the vendor state a prime-field conjecture? | FOUND | 2026-08-26 |
 | L.classical_decoding_dictionary | O.e_j, O.T, C.incidence, M.lit.grs_dual_multipliers | Do the objects THE_PROOF builds already have classical names? | FOUND | 2026-08-26 |
 | L.classical_rate_distance_bounds | O.r_E, C.gv | Which classical bound is 'the Elias bound', and where does RS actually sit among them? | FOUND | 2026-08-26 |
@@ -27,10 +33,11 @@
 | L.coven_meyerowitz_tiling | O.e_j, O.crystal, C.vanishing_sums, C.fold | Is the campaign's vanishing condition an instance of the integer-tiling literature's cyclotomic-divisibility bookkeeping? | FOUND | 2026-09-08 |
 | L.cs25_crites_stewart | O.delta_star, C.entropy_census, M.lit.cs25_entropy_ceiling | What did Crites-Stewart refute, and what closed form do they put in its place? | FOUND | 2026-08-26 |
 | L.cyclic_bounds | O.e_j, C.lucas, M.lit.ht_stride_dyadic | Is a run of consecutive vanishing coefficients a known hypothesis? | PARTIAL | 2026-08-26 |
+| L.davis_webb_pascal_mod4 | C.lucas, C.kummer, M.kummer_mask | Is the mod-4 rule for binomial coefficients -- for k a bitwise submask of n, C(n,k) = (-1)^N mod 4 with N counted on adjacent digit windows; one carry gives 2 mod 4 -- known? | FOUND | 2026-10-10 |
 | L.delvaux_vanbarel_fourier_prime_power | O.e_j, C.vanishing_sums, Q.keystone.K1 | Is there a known characterisation of singular submatrices of the DFT matrix of prime-power order that settles (K1_p)? | FOUND | 2026-09-08 |
 | L.dg25_random_words | O.delta_star, C.prime_selection, M.lit.dg25_deficit | What is the second refutation of the capacity conjecture, and how far does its mechanism reach? | FOUND | 2026-08-26 |
 | L.dougherty_bliss_elizalde_necklaces | O.e_j, C.vanishing_sums, C.lucas | Is there a closed form or a 2-adically graded recursion for the subset-sum counts N_j(u)? | FOUND | 2026-09-08 |
-| L.dvornicich_zannier | C.vanishing_sums, O.TIV, O.K_kernel, C.manin_mumford | Is the ternary criterion a known problem? | PARTIAL | 2026-09-20 |
+| L.dvornicich_zannier | C.vanishing_sums, O.TIV, O.K_kernel, C.manin_mumford | Is the ternary criterion a known problem? | FOUND | 2026-10-04 |
 | L.effective_manin_mumford_for_the_prize | O.delta_star, O.family, C.manin_mumford, O.refl_certificate | Is effective Manin-Mumford on Sym^m(G_m) strong enough to bound the certificate count at the prize's parameters? Asked because a revival of that route turned on the literature status of the effective bound, which had been recollection rather than verified. | NOT-FOUND | 2026-09-16 |
 | L.extreme_values_resonance | O.harith, C.almost_periodic | Do extreme-value / resonance methods reach the wall? | NOT-FOUND | 2026-08-03 |
 | L.fast_decoding_smooth | O.domain, M.lit.smooth_is_fft_friendly | What does 'smooth' mean in the decoding literature, and what does char 2 buy? | FOUND | 2026-08-26 |
@@ -38,6 +45,7 @@
 | L.fri18_protocol | C.fold, O.domain | Why must the evaluation domain be smooth? | FOUND | 2026-08-26 |
 | L.fs25_small_field_snargs | O.r_E, O.eps_star | Is the base-field effect on the Elias ceiling stated by a third party, at deployed parameters? | FOUND | 2026-08-26 |
 | L.fs_defences | C.fiat_shamir | What defences exist against the Fiat-Shamir attack line, and which of them reach FRI-family systems? | PARTIAL | 2026-08-26 |
+| L.furstenberg_blmv_times_two_times_three | M.burnside_census_of_symmetric_pencils, K.cyclotomic.odd_torsion_lives_in_the_pencil_not_the_configuration | Does Furstenberg's x2 x3 rigidity, made effective on Z/N by Bourgain-Lindenstrauss-Michel-Venkatesh, give an equidistribution route for the field half on the 2-power polygon? | NOT-FOUND | 2026-10-16 |
 | L.gauss_periods_units | O.harith, C.vanishing_sums | Do Gauss periods / cyclotomic unit traces give the accident count? | FOUND | 2026-08-03 |
 | L.gcxk25_ld_to_gaps | C.list_decoding, O.eps_mca, M.lit.gcxk25_sqrt_loss | Can list-decodability be converted to MCA black-box, and at what price? | PARTIAL | 2026-08-26 |
 | L.gg25_optimal_gaps | O.delta_star, C.local_property | Does the optimal-proximity-gaps line reach the prize's code, and does its local-property obstruction stand? | PARTIAL | 2026-08-26 |
@@ -52,6 +60,7 @@
 | L.hash_safety_smooth_domain | O.e_j, C.vanishing_sums, O.TIV, C.fold | Is there a cryptographic paper proving the SAFETY (non-existence of a vanishing record / of collisions) of a hash function on the 2-power smooth domain, i.e. on Z[x]/(x^h+1), and what transfers? | MIXED | 2026-09-07 |
 | L.hlp24_circle_starks | O.domain, C.correlated_agreement | Does correlated agreement transfer to circle codes, and at what cost? | FOUND | 2026-08-26 |
 | L.information_theory_capacity | C.list_decoding, C.entropy_census | What is the right information-theoretic frame for the capacity question, and is Shannon the right citation? | FOUND | 2026-08-26 |
+| L.iwasawa_tools_for_forbidden_rotations_recollection | O.iwasawa_element, M.forbidden_rotation_hypothesis, C.siegel_units | Do Iwasawa-theoretic tools (Coleman power series, the main conjecture for cyclotomic units, Ferrero-Washington mu = 0, Sinnott, Kubota-Leopoldt, Baker-Yu linear forms in 2-adic logarithms) bound uniformly how close products of boundedly many chord ratios come to -1, or the order lambda of the certificate's Iwasawa element? | PARTIAL | 2026-10-10 |
 | L.jlr26_withdrawn | C.retraction_ledger, O.eps_mca | Is [JLR26] citable? | NOT-FOUND | 2026-08-26 |
 | L.jo26_interleaving | O.eps_mca, O.code | Does interleaving change the right object for a proximity statement? | FOUND | 2026-08-26 |
 | L.kam26_constants | O.delta_star | What are the explicit constants for the KKH route, and what is their scope? | PARTIAL | 2026-08-26 |
@@ -60,6 +69,7 @@
 | L.kmm_exact_synthesis_valuation | O.e_j, C.total_ramification, C.ultrametric | Does any literature bound a p-adic valuation of a SUM from above -- the direction (T4) needs? | FOUND | 2026-09-08 |
 | L.korobov_power_generator | O.harith | Does the power-generator / Korobov lattice literature bound N(p, omega)? | PARTIAL | 2026-08-03 |
 | L.kr26_survey | C.list_decoding | Is there a single citation that discharges the list-decoding background? | FOUND | 2026-08-26 |
+| L.krawtchouk_integral_zeros | M.krawtchouk_jet_one_vertex, M.krawtchouk_root_families | Are the integer zeros of binary Krawtchouk polynomials K_j(b; t) classified -- the one-vertex accidents of the exact half? | PARTIAL | 2026-10-17 |
 | L.krs25_fs_attack | C.fiat_shamir | Has Fiat-Shamir been broken for a protocol not designed to fail? | FOUND | 2026-08-26 |
 | L.li_wan_sieve | C.second_moment, O.family | Does the Li-Wan sieve give the sparse cancellation in the mean-one regime? | FOUND | 2026-08-17 |
 | L.list_recovery_ring | C.list_decoding | Where does 'constant list size' come from, and does any of it apply to plain RS on a smooth domain? | PARTIAL | 2026-08-26 |
@@ -70,7 +80,11 @@
 | L.mason_abc | C.vanishing_sums, O.K_kernel | Does Mason/abc bound the torsion support in the Ritt program? | NOT-FOUND | 2026-08-19 |
 | L.massey_costello_justesen_weights | O.e_j, C.lucas, C.carry_law | What is the minimum weight of the radical power (z^i) in F_2[z]/(z^{2^a}) -- does a specific word lie in a specific power? | FOUND | 2026-09-08 |
 | L.meshulam_uncertainty_abelian | O.e_j, C.vanishing_sums | What is the best published support/uncertainty inequality on Z/2^m, and is it coset-free? | FOUND | 2026-09-08 |
+| L.mestre_two_adic_agm | M.unfold_is_the_quadratic_formula, K.padic.no_digit_step_between_two_and_p | Does a cross-place AGM (Mestre's 2-adic AGM: Landen on a canonical lift) transport the fold calculus from the prime 2 to the field prime p? | NOT-FOUND | 2026-10-15 |
 | L.mmp_singularities | O.crystal, C.semistability | Do MMP / minimal-model singularities bear on the prize? | NOT-FOUND | 2026-08-16 |
+| L.myerson_gauss_periods_fixed_order | M.sheet_cube_replica_identity, M.subgroup_below_gauss_range | Which Gauss-period / subgroup-sum theorems control the field half at fixed level, and where do they stop short of the prize? | PARTIAL | 2026-10-15 |
+| L.named_unlikely_intersection_frames_recollection | Q.core2, C.manin_mumford, C.lee_yang | Is (Core_2) an open case of a named conjecture: dynamical Manin-Mumford for squaring (Zhang, Baker-DeMarco), cyclotomic factors of sparse integer polynomials (Schinzel, Filaseta, Mann), Lee-Yang / Heilmann-Lieb / Borcea-Branden zero-free regions, or height repulsion (Liouville, Bogomolov-Zhang, Bilu)? | PARTIAL | 2026-10-10 |
+| L.okada_generalised_schur_p_function | O.refl_certificate, M.pfaffian_form_of_the_reflection_certificate | Is the Pfaffian form of the reflection certificate a known symmetric function, and does the fold have a classical symmetric-function form? | PARTIAL | 2026-10-08 |
 | L.padic_newton_polygon_sweep | C.total_ramification, O.Exc | Does a p-adic Newton-polygon method apply to the excess? | NOT-FOUND | 2026-07-25 |
 | L.pcs_ring | C.exposure_tier, O.code, M.lit.query_floor, M.lit.tensorswitch_query | Which deployed commitment schemes actually depend on a past-Johnson proximity statement? | FOUND | 2026-08-26 |
 | L.poonen_rubinstein_polygon_diagonals | O.domain, C.incidence | Is the classification and census of concurrent chords of the 2^m-gon (Theorem O) known, and does the literature prove the multiplicity bound (Inv')? | PARTIAL | 2026-09-20 |
@@ -83,8 +97,11 @@
 | L.st20_singleton | C.list_decoding, O.code, M.lit.generalized_singleton | What is the generalized Singleton bound and what does attaining it cost? | FOUND | 2026-08-26 |
 | L.sta21_ethstark | O.eps_star, M.lit.ethstark_security | What baseline security does the reference documentation state? | FOUND | 2026-08-26 |
 | L.stir24_rate_shifting | O.eps_star | Is there a lever on argument size other than the proximity radius? | FOUND | 2026-08-26 |
+| L.super_resolution_rayleigh_limit_recollection | Q.core2, C.spectral_gap, O.refl_configuration | Does archimedean super-resolution (Moitra's Vandermonde conditioning, Beurling-Selberg extremal functions, the Rayleigh limit) have a 2-adic analogue in which a window of 2^s + 1 modes resolves any number of sources as long as no two are antipodal? | PARTIAL | 2026-10-10 |
 | L.tao_uncertainty_chebotarev | O.e_j, C.vanishing_sums, C.fold | Is there a physics phenomenon with a theorem behind it that matches (K1) = Chebotarev at prime-power order, and does the theorem's proof transfer? | FOUND | 2026-09-07 |
 | L.transform_layer | C.fiat_shamir, O.eps_star | What does the IOP-to-argument transform cost, and where are the round-by-round errors defined? | FOUND | 2026-08-26 |
+| L.two_adic_depth_of_cyclotomic_sums_frames | Q.refl_depth_bound, C.newton_polygon, O.vandermonde_skeleton | Which classical theories describe the 2-adic depth of a signed sum of cyclotomic sine products (the skeleton of lemma (S), the certificate's turns), and in which direction do they bound it? | PARTIAL | 2026-10-13 |
+| L.valuation_theorems_transplanted_to_the_reflection_certificate | O.refl_certificate, C.newton_polygon, M.content_law_over_gaussian_integers | Do Stickelberger / Gross-Koblitz, McEliece / Ax-Katz and Adolphson-Sperber transplant to the reflection certificate G'' = Phi/2 at an admissible point, and what does each give? | PARTIAL | 2026-10-04 |
 | L.voloch_corvaja_zannier_osv | O.Exc, C.incidence | What is the published record for the excess bound, and can we beat it? | FOUND | 2026-07-25 |
 | L.wagon_wilf_subset_sums | O.e_j, C.vanishing_sums, C.equidistribution | Is there an iff criterion for the subset-sum counts N_j(u) to be balanced modulo m? | FOUND | 2026-09-08 |
 | L.yz26_syndrome_space | C.list_decoding, C.incidence, M.lit.slack_is_necessary, M.lit.syndrome_ball | Does one actually need list-decoding theory to prove a proximity gap? | FOUND | 2026-08-26 |

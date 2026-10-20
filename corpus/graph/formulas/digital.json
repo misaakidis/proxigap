@@ -614,6 +614,12 @@
     "commit": "ec4ff88f",
     "date": "2026-10-09",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**Statement.** A vanishing integer combination of roots of unity of power-of-two order",
+    "commit": "b25c2253",
+    "date": "2026-10-09",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
    }
   ],
   "read_depth": "COMMIT",

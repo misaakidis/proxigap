@@ -8199,3 +8199,166 @@ My copies were dropped. The staging key `_deferred_after_B4` (ignored by the app
 8. **The residue (§94):** the points of a degree-8193 scroll among the squarefree divisors of X^n − 1. No theorem relates a degree to a torus.
 
 **The prize is not proved.**
+
+---
+
+## Batch 109 — 2026-10-20: GAP BACKFILL 6 COMPLETE — the cross-lane synthesis (S1)
+
+
+Source: the live graph after batch 108 (`2698bcee`), the eleven banker logs `SCRATCH/staging/B1…B11.log.md`, LOG.md batches 97–108,
+and the notes at the anchors cited below. Nothing is minted except bridges. The pass adds edges, attestations and two text updates.
+Builder: `SCRATCH/s1work/build_s1.py`; query helper `s1work/q.py`; the isolation scan `s1work/iso.py` (it diffs the graph at
+`ef36bdc7^` against the live graph). The builder checks every candidate edge against the live graph and skips any pair already linked
+in either direction (2 skipped). It re-resolves every new anchor (0 failures). Dry run `apply_staging.py S1.json --anchors`: exit 0,
+no REPORT, no LINT.
+
+**Counts.** 62 edges (45 `kin` with fences, 16 `about`, 1 `uses`), 18 provenance tuples attested onto 15 existing nodes, 2 updates,
+4 bridges. No node minted, closed or quarantined.
+
+### 1. Deferred wiring
+
+**B1 (fold-clock) → framework sections.** Each section's node was found by its commit in `maps/RADIX2_DFT_FRAMEWORK_20261009.log`.
+
+| request | framework node found | wired |
+|---|---|---|
+| §344 / §344.4 rigidity "rank-one window ⇒ comb" | **none**: B3 logged §344 as framing and did not bank it | the §344 sentence (`fc533ce7`) attested onto `Q.rigidity_rank_one_window_implies_comb`, the node that states it |
+| §345 hole calculus ↔ shift lemma | `M.hole_calculus` (`306c0748`) | `kin` → `M.shift_lemma_with_mixed_conditions`; the fence records the §85.1 correction (mixed conditions not implied, so the identification covers the pure conditions only) |
+| §382.3 first-turn unit ↔ subtorus criterion | no §382 node; the unit `C(2ν−1,ν)² ≡ 1` sits in `M.first_turn_unit_law_model_minor` (B2) | `kin` → `M.subtorus_criterion` |
+| §374 parity / integral (E) ↔ subtorus criterion | `M.exact_half_histogram_balance` | `kin` → `M.subtorus_criterion` |
+| §366.2 second turn ↔ rigidity | `M.second_turn_sheet_formula` | `Q.rigidity_… —about→` it (the sporadic zeros need the second turn) |
+| §288(i) coprimality (F) ↔ pair statement | `M.prime_averaged_accident_budget` (`842d3758`) | `Q.pair_statement_above_the_horizon —about→` it, and `kin` → `Q.prime_does_not_divide_the_resonance_integer` |
+
+**B6: FOLD_CALCULUS §§III–XVI onto the RX-B / SD nodes (B10), using the anchors in `work_B6/dig.json`.**
+
+| FOLD_CALCULUS | anchor id | attested onto |
+|---|---|---|
+| §III relation theorem | f3 | `M.radical_law` |
+| §IV helix | f4 | `M.horizon_valuation_reduced` |
+| §V energy | f5 | `M.energy_is_the_multiplicity_of_one` |
+| §VII infinite level | f7 | `M.iwasawa_weierstrass_depth_law` |
+| §VIII parity, §XV floor 64 + 20 | f8, f15 | `M.committee_parity_law` |
+| §IX fold-trace | f9 | `M.certificate_norm_times_trace` |
+| §X budget | f10 | `M.budget_theorem_depth_plus_vanishing_phases` |
+| §XII subtorus theorem (anchor found at `b25c2253`) | — | `M.core2_torsion_coset_form` |
+| §XIII [X] absolute c refuted | f13 | tombstone `M.excess_at_most_one_turn_plus_a_constant` (its killing text) |
+| §XIII-bis missing theorem and its correction | f14 ×2 | tombstone `M.excess_at_most_one_carry_over_the_floor` |
+| §XVI committee theorem | f16 | `M.committee_expansion_with_spectator_weights` |
+| §XXIII step 4 | `dd7c8929`, two anchors | `M.quarter_turn_pair_trichotomy` |
+
+The §XXIII mapping was checked. Step 4 cites framework §222 as "the trichotomy" and states it through the fold relation
+`Ψ(S²) = Ψ(S)² + δ`. B7's node states the same three regimes through the pair polynomial `P(u₀)`. The attestation holds, though the
+parameterisations differ.
+
+Not attested: §VI (duality) and §XI (snapshot). They are classical, with no RX-B node and no anchor in the B6 digest. §XIX (D) is
+the even-tier descent, which B10 holds only as a costume in a question STATUS.
+
+### 2. The same mechanism under several names — the links this pass adds
+
+Each cluster was checked as a full pairwise matrix against the live graph. Most links inside one lane already existed; what was
+missing were the costumes in different lanes. The table lists only the edges added here.
+
+| mechanism | costumes (lane, date) | added |
+|---|---|---|
+| the tie-free valuation `min(k + n·v₂c_k)` | NS1003 (Sept); safety lane's escape digit law (Aug/Sept); framework §21 / FOLD_CALCULUS §II fold basis; framework §322 / TRIANGLE / places §16; Theorem C (refl4 L11, framework §2, places §3.5) | `kin` claim ↔ fold basis, claim ↔ Theorem C, escape law ↔ claim; **bridge** `B.padic.cyclotomic.tie_free_valuation_staircase` |
+| a fixed integer polynomial does not vanish at a root of unity | CORE2 resultant `(z^{n/2} − i) ∤ g_K` (10-08); Lucas–Lehmer `V_{n/8} ∤ P_k` (10-04); Kummer `s^{n/4}+1 ∤ Φ_a` (10-11); Θ115's three faces | `kin` resultant ↔ Lucas–Lehmer; three-faces claim ↔ Kummer form ("a fourth face") |
+| the field half as one equation on a thin set at one prime | (H), (C12) (fold-clock); (SR) (framework §394); Conjecture IV / (L3), (K); §288 resonance integer; §369 accident polynomial; (EQ) (framework/places); genericity of a degree-one prime; odd-run square root and coset deficit (independent session); the strong linear theorem as its linear case | `kin` resonance integer ↔ accident polynomial, resonance integer ↔ (H), (EQ) ↔ genericity, odd-run √ ↔ (SR), strong linear theorem ↔ coset-deficit separation |
+| the fold is root squaring / Coleman's norm | Graeffe (Aug); Lucas–Lehmer fold law (10-04); Pell fold; descent equations; Coleman norm operator (places §3.2); Davenport–Hasse (places §46); logistic chord (independent) | `kin` Coleman ↔ Lucas–Lehmer law (+ `uses C.lucas_lehmer_fold`), Davenport–Hasse ↔ Graeffe; **bridge** `B.padic.cyclotomic.fold_is_colemans_norm_operator` |
+| piercing = antipodal balance (Lam–Leung) | 416-A (Aug); NS1003 records; framework §374 histogram; places §74 imbalance; fold-clock exact rank-one locus; framework §383 pairing lemma | `kin` §374 ↔ places §74, §374 ↔ 416-A, fold-clock locus ↔ pairing lemma |
+| exact zeros as structured subtori | rigidity question (fold-clock); (Z)/(MR) (discussion lane); virtual pairing (framework §391) | `kin` (Z) ↔ rigidity, rigidity `about` virtual pairing |
+| two singles factor out a pair sum | framework §340 two-singles law, §378 model minor, §389 true minor; fold-clock core–singles decomposition | `kin` ×3 |
+| one moving point gives a quadratic | framework §369 (≤ 2 accidents per one-point family); fold-clock extension quadratic; framework §398 conic peeling | `kin` ×2; **bridge** `B.coding.alggeom.one_moving_point_is_a_conic` |
+| Schur functions of the configuration | NS1003 rectangular minors; framework §291 skew Schur, §154 staircase; fold-clock `s_(2,2,1)`; theorems-lane receded face | `kin` ×2; **bridge** `B.combinatorics.cyclotomic.certificates_are_schur_functions` |
+| structure only at 2 | reflection lane (10-04); framework/places digit calculus; DFT unipotent at 2 (framework §16) | `kin` ×2 |
+| Gauss sums of the pushforward | layer two (framework/places); content-r counts (places §60–65); Davenport–Hasse; Stickelberger question | `kin`, `about` the transplanted-valuation literature record |
+| per-prime routes closed, and why | size and conjugates (framework §§371–386); amplitude methods (fold-clock); five mechanisms at r; low-complexity probes (framework §§138–248); soft coset-deficit routes (independent); sign-layer anti-concentration; √|F| barrier | 7 `kin` edges, joining what had been seven separate closed-route nodes |
+| (G1): the Gram radii | FOLD_CALCULUS §XXV first Gram radius `t* ≤ n/4`; framework §208 radius sum `a + b` of the Lucas order | `kin` between the two questions and between the two formulas |
+| the excess chain | (R) → (R′) → `n + c` → content bound / `2n − 16` → `αn + c` (B10's chain) | `Q.refl_depth_bound` `about` the content-bound tombstone; `Q.seed_excess_bound` `about` `M.W_star_seed_cap` (the rest was already linked) |
+
+**Bridges (4)**, each with provenance reused from its member nodes, `via` concepts, and a fence where the identification is partial:
+- **`B.padic.cyclotomic.tie_free_valuation_staircase`** (SHARED-MECHANISM). The fence: the lemma gives the depth once the
+  coordinates are known, and says nothing about whether a coordinate is odd.
+- **`B.padic.cyclotomic.fold_is_colemans_norm_operator`** (ISOMORPHISM, per places §3.2 and the Coleman record's answered
+  STATUS). It also states that units and bounded depth along the tower do not follow.
+- **`B.combinatorics.cyclotomic.certificates_are_schur_functions`** (SHARED-MECHANISM). The fence: each identification is proved
+  separately.
+- **`B.coding.alggeom.one_moving_point_is_a_conic`** (SHARED-MECHANISM). The fence: a constant-factor saving per peeled point, never
+  the square-root saving.
+
+### 3. Stale naming claims (updated, nothing minted)
+
+- **`K.method.two_results_are_called_the_window_theorem`**:
+  - `statement` is rewritten to name three results; the third is framework §390's shift-window theorem (`7b0dfdd3`, attested).
+  - `payoff` gets an UPDATE line.
+  - The `about` link to `M.shift_window_certifies_no_coset_union` already existed (B2's `kin`), so none was added.
+- **`K.method.two_results_are_called_theorem_A`**:
+  - `statement` is rewritten to list O026's Theorem A, the chain's Theorem A, the framework's §273 / §336 Theorems A and §397.4's
+    Theorem A′ (`a0595263`, attested).
+  - It gains an `about` link to `Q.chord_lemma`. Its `kin` link to `K.method.the_framework_reuses_theorem_letters` already existed.
+
+The ids still say "two". Ids are permanent, and each payoff says so. Both new statements are under 400 characters and two sentences.
+
+### 4. The open challenge to the answer point
+
+`Q.mixed_stratum_reopens_the_answer_point` was already linked `kin` to `K.coding.the_live_risk_is_that_safety_at_8193_may_be_false`.
+This pass adds three links:
+- `kin` → `Q.rb_non_clique_bad_parameters`. The fence: the stratum's bad γ would be non-clique bad parameters, so the conjecture
+  would refute (RB). The draft rests on sampled admissibility and an unproved level transfer, so neither node is evidence against the
+  other yet.
+- `about` → `K.coding.the_deployed_answer_rung_is_rung_three_at_level_256`.
+- `kin` → `Q.bn254_rung_8193_attack_candidate`. These are the two open attack candidates at rung 8193.
+
+### 5. Isolation in batches 98–108
+
+637 nodes were minted in the backfill (472 formulas, 77 claims, 38 questions, 21 objects, 17 literature, 12 concepts). By
+`corpuslib.connectivity`, 10 had no edge in or out:
+- the claim `K.coding.free_twist_points_add_witnesses_not_ratios`;
+- the question `Q.archimedean_replacement_for_descartes`;
+- 8 literature records.
+
+All 10 are now wired:
+- the claim `kin` → `M.tuned_pencil_ratio_collapse` (the same lesson: count ratios, not witnesses);
+- the question `kin` → `Q.archimedean_positivity_route`;
+- each literature record gets an `about` edge from the node whose open step it searched.
+
+A stricter scan (no edge at all, field references ignored) also finds two formulas, `M.single_twist_law` and
+`M.witnesses_are_divisor_points_on_pencil_quadrics`, now `kin` to the twist theorem and to the matrix-pencil formula. It also finds
+17 objects and 4 concepts. Those are referenced by symbol bindings and step `via` fields by design, so they were not given edges.
+Graph-wide isolation goes from 80 → 79 claims, 42 formulas (unchanged) and 5 → 4 questions. Every remaining isolated node predates
+the gap.
+
+### For the coordinator
+
+1. **(G1) is held by two questions.** `Q.first_gram_radius_bound` (B6, FOLD_CALCULUS) and `Q.lucas_order_radii_bound` (B4,
+   framework) are now `kin`. They are one open statement in two costumes: the first radius, and the radius sum. Merging them into
+   the second, with the first's text in its settled_by, is defensible; I left both.
+2. **Bridges add to the expected-leaf count.** The four new bridges are retrieved by `bridges` / `domain_map`, which is why bridge
+   isolation rises from 28 to 32.
+3. **Kept out on purpose.** The two quarantine items bearing on the margin are left as they are: the mixed-stratum draft (B8), and
+   the π-pencil twisted layer, 1.94 vs 1.8147 C₁ (B2). Nothing in this pass settles them.
+
+---
+
+## THE FRONTIER AFTER GAP BACKFILL 6
+
+Ranked by how much each changes the answer, with ties broken by how cheap the decisive step is. The attack half is closed at
+BLS12-381 (`M.star_prime_distinctness_at_bls12_381`). The safety half is (RB). The margin at the answer point is about 1.74 bits;
+on the linear-type layer it is 0.18 bit (census ≤ 11.72 C₁), and the peel note's 11.42 C₁ makes it 0.22 bit.
+
+| # | open statement | corpus id | status | cheapest decisive next action (as the notes name it) | what it buys |
+|---|---|---|---|---|---|
+| 1 | The mixed stratum reopens a* = 8193 | `Q.mixed_stratum_reopens_the_answer_point` | OPEN challenge, [C]; quarantined; sampled LB 2^143.08 against 2^126.857 | The draft's own direct check at n = 256: sample pin-admissible configurations, confirm each is a certificate, count collisions for distinctness. Then decide whether the §392/§394 fold telescope covers the ns1011 T2 line | Either the answer point moves to ≥ 16385 (rate ½), or the only live challenge to 8193 is removed |
+| 2 | (RB): ≤ 2^126.62 non-clique bad parameters on every line over F_r at 8193 | `Q.rb_non_clique_bad_parameters` | OPEN [C]; linear-type layer 2 closed (≤ 11.42 C₁) | Finish layer 2 at r: the seven-lines-in-a-plane finite check and the ideal-type quadratic nets (~0.59 C₁, framework §§400, 402). Then layers ≥ 3 | The safety half at BLS12-381, hence the prize there |
+| 3 | (SR): one square root per window minor, every level, one-class lines | `Q.sr_square_root_lemma` | OPEN [C]; measured with room in the conductor-32 model (nonzero fibres < 0.06·√\|Z\|) | Level 256: the second minor's accidents on the exact virtual-pairing family (one equation on ~2^243 sets, needs c ≤ 4.4), plus the conductor-64/128 models (not run) | The field half of every one-class line; (L3) for the monomial pencil |
+| 4 | (H) at r, via (C12) | `Q.no_resonance_at_the_horizon_H`, `Q.collision_statement_C12` | OPEN [C]; belief: zero accidents at r | (C12): the collision count of D(T) − D(T′) at r within 12× random. This is an additive-energy statement, the sum-product literature's shape, and every known method loses p^γ | The horizon closed with 1.8 bits of room; with its polynomial forms, everything arithmetic in the chain |
+| 5 | (L1): many non-clique bad parameters ⇒ carrier line | `Q.rich_lines_conjecture_III` | OPEN [C]; proved from many clique certificates | The same conclusion from many twisted certificates; the fold-clock form (L1)₀ is a characteristic-0 structure theorem plus elimination constants prime to r | Step 6 of the chain: every rich line is covered |
+| 6 | (L2) Step B, with the chord lemma on the census layer | `Q.fold_loses_nothing_and_step_B`, `Q.chord_lemma` | OPEN [C]; the unweighted chord bound is field-free (peel §4) | The Newton-polygon count of chords for tangent and degenerate pencils, the case the tangency dichotomy leaves (framework §399, "not yet carried out") | Twisted layer ≤ 7.18 C₁ with its field half included; Step B for general carrier lines |
+| 7 | Rigidity: rank-one window ⇒ comb (exact half of the true minor) | `Q.rigidity_rank_one_window_implies_comb` | OPEN; positive-dimensional part sketched (fold-clock §85) | Write the induction on patterns ("mechanical"). Report the prize-size coset table at t = 126, started and never reported. The sporadic zeros need the 2-adic second turn | The exact half for every Hurwitz-type minor, with no census and no prime |
+| 8 | BN254: the attack at 8193 and its own (★′) | `Q.bn254_rung_8193_attack_candidate` (and `Q.star_prime_ternary_lattice` for BN254) | OPEN both directions | The BN254 (★′) enumeration (same code, ~4 days at 5 threads), and write down a carrier line that realises the bare-evaluation pencil | The answer point at BN254 (8193 or 8194) |
+| 9 | O3 / TIV at BLS12-381 (the linear shadow at r) | `Q.tiv` | OPEN; settled on average (strong linear theorem) | Run the 2^84-node enumeration with the Hölder cut and a BKZ-60 basis, which cut (★′)'s tree by ~2^15 (assembly §5.2). A G6K sieve can exhibit a vector but cannot certify absence | The base term at conductor 256; no ternary half-system vector in 𝔭_r |
+| 10 | (Core₂) via the deep face forms | `Q.core2`, `Q.deep_face_forms_nonvanish` | OPEN; closed on five infinite classes (Θ115) | F_∞ at admissible triples, where the leading digit cancels universally (the first case named) | (Core₂) above the Laurent threshold: the reflection-case core (master-plan step 4) |
+| 11 | The uniform excess bound, through (G1) and (G2) | `Q.refl_depth_bound`, `Q.lucas_order_radii_bound` / `Q.first_gram_radius_bound`, `Q.seed_excess_bound` | OPEN; four constants refuted (excess linear in n) | (G1): bound the first Gram radius beyond the level-64 census (max 16, so radius ≤ 60). (W\*): its root-approximation base at the seed level | excess ≤ αn + c, hence (Core₂) at every level |
+| 12 | A Stickelberger formula for Boolean layers ≥ 3 | `Q.stickelberger_for_boolean_layers` | OPEN; layer 2 is a Gauss sum | "The first new theorem to aim for" (places §46/§51): the valuation of layer sums at p through Jacobi sums of 2-power order | A per-prime handle beyond size and conjugates, the one kind the closed-routes cluster says is missing |
+
+**The prize is not proved.**
+
+**GAP BACKFILL 6 COMPLETE.** 12 batches (98–109) over the 977 commits from `c7b29765` (2026-10-04) to `5df40359` (2026-10-20). Totals moved from `{claims 425, formulas 676, steps 345, questions 38, bridges 42, objects 50, concepts 150, literature 83, closed 76}` to the counts in `STATE.json`. `STATE.json` → mode incremental, watermark `5df40359`; the open contradiction on the answer point is recorded there.

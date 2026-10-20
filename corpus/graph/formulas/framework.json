@@ -1171,6 +1171,10 @@
     "fence": "the uniformiser bookkeeping 2 = unit * pi^e in both: squaring moves digit j to min(2j, e + j) there (reflection lane, framework §§66-134); here an added carry jumps a full turn",
     "kind": "kin",
     "to": "M.squaring_carry_one_turn"
+   },
+   {
+    "kind": "about",
+    "to": "L.buzzard_calegari_u2_slopes"
    }
   ],
   "expr": "in O_pi (residue field F_2) 2 = eps pi^h, so a carry moves up a full turn; zeta^a = (1 + pi)^a = sum_k C(a, k) pi^k (the digits of a vertex are Lucas); every vertex is 1 mod pi, so e_j(E) = C(t, j) mod pi (the first digit of every record is independent of the configuration);  two-term tie: v_pi(zeta^a + zeta^{a'}) = 2^{v_2(a - a' - h)};  v_pi(e_j) = V_min iff the number of minimal arc splittings N(j) is odd;  second digit (C(t, j) even, V_min = 0): an affine function of the arc starts s_i mod 2",
@@ -2255,6 +2259,12 @@
     "commit": "78fcfced",
     "date": "2026-10-10",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the five-point certificate of `S` times the spectator weight `∏_{k∉S}(x_k^{−2} − x_k²)`",
+    "commit": "78fcfced",
+    "date": "2026-10-10",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3283,6 +3293,11 @@
     "fence": "Hadamard rank one mod 2 is the length-2 case",
     "kind": "kin",
     "to": "M.anf_is_the_transform"
+   },
+   {
+    "fence": "the DFT is unipotent (rank one mod pi) at 2 and semisimple at a split p: the matrix form of why the 2-adic calculus has no analogue at the field prime",
+    "kind": "kin",
+    "to": "K.padic.the_two_adic_calculus_has_no_analogue_at_the_field_prime"
    }
   ],
   "expr": "the length-2n DFT matrix F (FF* = 2n I): over Z_2[zeta] every root of unity is 1 mod pi, so F = J (all ones) mod pi, rank one, UNIPOTENT; v(det F) = n^2(M+1) with symmetric Smith form d_i + d_{2n+1-i} = n(M+1); every eigenvalue +-sqrt(2n), +-i sqrt(2n) and every Gauss sum has the same valuation (n(M+1)/2, nM/2);  over F_p, p = 1 mod 2n, F is the NTT, semisimple and nonsingular on the primitive part, and an accident is one linear condition mod p (heuristically 1/p)",
@@ -3772,6 +3787,12 @@
     "commit": "32ed0de9",
     "date": "2026-10-09",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`v(ζ^m − 1) = 2^{v_2 m} = 1/|m|_2`",
+    "commit": "b25c2253",
+    "date": "2026-10-09",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3912,6 +3933,21 @@
     "fence": "same group-ring kernel (y^h + 1)",
     "kind": "kin",
     "to": "M.vanishing_equivalence_chain"
+   },
+   {
+    "fence": "framework 374's integral form of (E) and its parity rule (a minor vanishes on the paired stratum iff each product carries an odd index) are what the subtorus criterion's coset-assembly coefficients reproduce for the pairing family; the histogram form is general, the criterion is restricted to coset assemblies",
+    "kind": "kin",
+    "to": "M.subtorus_criterion"
+   },
+   {
+    "fence": "framework 374 (exact zero of the rung-two minor iff its group-ring histogram is N/2-periodic) and places 74/76 (exact piercing iff the window imbalances Delta_i vanish): one Lam-Leung statement, written for the minor and for the window strings",
+    "kind": "kin",
+    "to": "M.piercing_is_imbalance_vanishing_at_the_base"
+   },
+   {
+    "fence": "the October group-ring form of the August Lam-Leung reading",
+    "kind": "kin",
+    "to": "K.combinatorics.416A_is_lam_leung"
    }
   ],
   "evidence": [
@@ -4002,6 +4038,18 @@
     "commit": "ce7382a5",
     "date": "2026-10-09",
     "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "corrected 2026-10-10: not exactly one carry.",
+    "commit": "896b5595",
+    "date": "2026-10-10",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
+   },
+   {
+    "anchor": "The certificate function of an admissible configuration vanishes near the collapse point",
+    "commit": "1ecb02c1",
+    "date": "2026-10-09",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -4058,6 +4106,12 @@
     "commit": "198b43c5",
     "date": "2026-10-10",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "an absolute constant `c` is refuted",
+    "commit": "fe9ac92a",
+    "date": "2026-10-11",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -4598,6 +4652,11 @@
     "fence": "the unit law is the digit-zero criterion on the model minor -- wired at merge (B2 x B3); no deduction asserted",
     "kind": "kin",
     "to": "M.first_turn_digit_zero_criterion"
+   },
+   {
+    "fence": "framework 382.3's first-turn unit C(2nu-1, nu)^2 = 1 mod eps is the example fold-clock 83 gives for the subtorus criterion's extended-Pascal coefficients on the pairing family; the unit law is a 2-adic first-turn statement about the MODEL minor, the criterion a characteristic-zero torus statement about any Hurwitz-type minor",
+    "kind": "kin",
+    "to": "M.subtorus_criterion"
    }
   ],
   "evidence": [
@@ -5512,6 +5571,13 @@
  },
  "M.hole_calculus": {
   "area": "framework",
+  "edges": [
+   {
+    "fence": "fold-clock 84.5 reads framework 345's hole calculus (adding a point erodes a hole by one cell from its left edge) as the shift lemma 'in other words'; fold-clock 85.1 then corrected the shift lemma: the mixed half-weight conditions Delta_sigma at intermediate degrees are NOT implied by the pure window and shifted-window ones, so the identification holds for the pure conditions only",
+    "kind": "kin",
+    "to": "M.shift_lemma_with_mixed_conditions"
+   }
+  ],
   "expr": "adding a point: r'_j = r_j + x r_{j-1}, so every hole [w, w + g) of a record row is eroded by one cell from its LEFT edge (r'_w = x r_{w-1}); removing a point turns a hole into a geometric stretch of ratio -x; a complete sub-polygon of order d multiplies the row by 1 - c X^d (holes of width d - 1 at spacing d);  E = G minus {x}, xi = x^{l0}: q_{k l0 + i} = (-x)^i C_k, C_k = sum_{k' <= k} c_{k'} xi^{k - k'} = c_k + xi C_{k-1}",
   "holds_in": [
    "G.smooth"
@@ -5963,6 +6029,12 @@
     "commit": "6cc085ea",
     "date": "2026-10-10",
     "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "`v(G_n) = μ n + λ` exactly for every level large",
+    "commit": "b25c2253",
+    "date": "2026-10-09",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -6008,6 +6080,10 @@
     "fence": "j odd => d = 0 is a root (that node: f = m/2); here the forced zero is the paired family and the low-layer sporadic zeros are integer points on plane curves",
     "kind": "kin",
     "to": "M.krawtchouk_root_families"
+   },
+   {
+    "kind": "about",
+    "to": "L.krawtchouk_integral_zeros"
    }
   ],
   "expr": "one vertex u, a points at u and b at -u, t = a + b, d = a - b: e_j(E) = u^j K_j(b; t), K_j(b; t) = [X^j](1 + X)^{t-b}(1 - X)^b = sum_{k >= 0} (-2)^k C(b, k) C(t - k, j - k);  force of one sign flip K_j(b+1; t) - K_j(b; t) = -2 K_{j-1}(b; t-1);  K_2 = (d^2 - t)/2, K_3 = d (d^2 - (3t - 2))/6",
@@ -10750,6 +10826,13 @@
  },
  "M.single_twist_law": {
   "area": "framework",
+  "edges": [
+   {
+    "fence": "the single-twist law (one point added to a paired part) is the u = 1 case of the twist theorem's condition for u twist points; both framework, read at different sections",
+    "kind": "kin",
+    "to": "M.twist_theorem"
+   }
+  ],
   "expr": "s_lambda(P cup {x}) = x [ s_{(A-1,B)'}(P) + s_{(A,B-1)'}(P) ]  (P paired, lambda' = (A, B)): identically 0 iff A is even, so then every single twist of every paired part is a witness, with the closure's ratio gamma(P cup {x}) = gamma(P); if A is odd the twist costs one condition e_{A-1} e_B - e_{A+1} e_{B-2} = 0",
   "holds_in": [
    "G.smooth"
@@ -12300,6 +12383,11 @@
     "fence": "the unpaired 62-sets passing the bottom-stratum minor with two singles are exactly the two-singles law's virtual point q* in mu_64",
     "kind": "kin",
     "to": "M.monomial_bottom_stratum_census"
+   },
+   {
+    "fence": "framework 340's two-singles law (one virtual point q*(P_0) per 62-set) and 389's two-singles subtorus are the rung-two and the true-minor readings of the two-singles stratum",
+    "kind": "kin",
+    "to": "M.true_minor_special_subtori"
    }
   ],
   "expr": "k = 62, U = {u1, u2}, u1 + u2 != 0, q = -u1 u2 (V_A = P_0 cup {q}, e_i := e_i(P_0)):  q [e_{n_A + 1} e_{n_B} - e_{n_A - 1} e_{n_B + 2}] = e_{n_A} e_{n_B + 2} - e_{n_A + 2} e_{n_B}: each 62-set P_0 determines one virtual point q*(P_0), and the family is a witness family only where q*(P_0) is in mu_128;  random model: <= C(128, 62) 128/p ~ 2^-124.6 accidental ratios",
@@ -12695,6 +12783,13 @@
  },
  "M.witnesses_are_divisor_points_on_pencil_quadrics": {
   "area": "framework",
+  "edges": [
+   {
+    "fence": "witnesses as divisor points on the pencil quadrics (framework 334 / places 133-134) and as divisor points in the kernels of a matrix pencil on a one-point family (framework 360): the same incidence, global vs per family",
+    "kind": "kin",
+    "to": "M.one_point_family_matrix_pencil"
+   }
+  ],
   "expr": "two-word pencil over F_p with c classes, class-wise syndromes A_i(e) + gamma B_i(e): E is a witness iff A_i(e(E)) B_j(e(E)) - A_j(e(E)) B_i(e(E)) = 0 for all i, j (quadrics of rank <= 4 at the point e(E) of V_N); one-class pencil: zero quadric, every point of V_N is a witness;  random model: E#{quadrics vanishing on k points} < p^{4 t_N} |V_N|^k p^{-k}, below 1 at k ~ 4 t_N 256/(256 - log2 |V_N|): ~2^9 points per quadric at level 128, ~2^13 at level 256",
   "holds_in": [
    "G.smooth",

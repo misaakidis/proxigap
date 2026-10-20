@@ -655,6 +655,13 @@
  "M.escape_digit_law": {
   "area": "safety",
   "canonical": true,
+  "edges": [
+   {
+    "fence": "the safety lane (Aug/Sept) used the same staircase for e_3(T) in Z[x]/(x^h + 1) with w = x - 1; identical lemma, earlier costume, different record",
+    "kind": "kin",
+    "to": "K.padic.the_valuation_is_tie_free_hence_exact"
+   }
+  ],
   "expr": "in Z[x]/(x^h + 1) with w = x - 1:  e_3(T) = sum_k a_k w^k has v_pi = min_k (k + h * v_2(a_k));   w^h = 2(1 + w^{h/2}) mod 4;   a_k = m_k + 2 m_{k+h}",
   "holds_in": [
    "G.smooth"

@@ -3041,6 +3041,13 @@
    "D.coding",
    "D.combinatorics"
   ],
+  "edges": [
+   {
+    "fence": "the same lesson in two sections: large witness families can carry few ratios (framework 311: free twist points; 374: the tuned (a+b)(b+c)(c+a) family, 266 witnesses with 11 ratios), so a census must count ratios",
+    "kind": "kin",
+    "to": "M.tuned_pencil_ratio_collapse"
+   }
+  ],
   "holds_in": [
    "G.prize_deployed"
   ],
@@ -5682,6 +5689,11 @@
     "fence": "the moment method closed by Theorem P-M1 earlier; here the same wall appears as the diagonal term of every fibre moment",
     "kind": "kin",
     "to": "K.coding.moment_method_closed_with_an_exact_criterion"
+   },
+   {
+    "fence": "moment and anti-concentration bounds stop at the diagonal |Z|^{1/2} (framework 394.5) as amplitude bounds stop at sqrt|X| (fold-clock): the same wall for (SR) and for (H)",
+    "kind": "kin",
+    "to": "K.cyclotomic.amplitude_methods_cannot_reach_the_horizon"
    }
   ],
   "holds_in": [
@@ -10691,7 +10703,7 @@
    "G.smooth"
   ],
   "object": "O.e_j",
-  "payoff": "One more instance of the programme's signature error (two objects, one name), caught mechanically rather than by a reader -- the third such registry ('weight floor', 'N', now 'window theorem').",
+  "payoff": "One more instance of the programme's signature error (two objects, one name), caught mechanically rather than by a reader -- the third such registry ('weight floor', 'N', now 'window theorem'). UPDATE 2026-10-20 (synthesis S1): a third result, framework 390 (M.shift_window_certifies_no_coset_union), uses the name; the id keeps its original 'two'.",
   "provenance": [
    {
     "anchor": "**Window theorem**: the Boolean phase is the pair mod 2, one object",
@@ -10703,11 +10715,17 @@
     "commit": "ba0fc231",
     "date": "2026-09-19",
     "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   },
+   {
+    "anchor": "no union of cosets of `μ_m` with `m ≥ 64`, with or without one extra point, is certified at the answer rung",
+    "commit": "7b0dfdd3",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
   "standing": "LIVE",
-  "statement": "'The window theorem' names two different results two weeks apart: SAFETY.md's (2026-09-05) says the Boolean phase is the pair mod 2, one object; the orthocentre note's (2026-09-19) says a run of vanishing records longer than twice its head forces islands plus cosets. A citation of 'the window theorem' must say which.",
+  "statement": "'The window theorem' names three different results: SAFETY.md's (2026-09-05), the Boolean phase is the pair mod 2; the orthocentre note's (2026-09-19), a run of vanishing records longer than twice its head forces islands plus cosets; and framework 390's (2026-10-18), shift-window interpolation certifies no union of cosets of mu_m (m >= 64) at the answer rung. A citation must say which.",
   "states": "M.orthocentre_window_theorem",
   "status": "PROVED",
   "verified_how": "found by the corpus's id-collision refusal on 2026-10-04 (batch 94): minting the September theorem under M.window_theorem was refused because SAFETY.md's statement already held the id; both texts read."
@@ -10724,13 +10742,17 @@
    {
     "kind": "about",
     "to": "M.theorem_A_halves"
+   },
+   {
+    "kind": "about",
+    "to": "Q.chord_lemma"
    }
   ],
   "holds_in": [
    "G.smooth"
   ],
   "object": "O.e_j",
-  "payoff": "Fourth overloaded name in the corpus this backfill ('window theorem', 'horizon', 'Theorem A'); each corpus node now carries the disambiguation in its NOT/holds_when.",
+  "payoff": "Fourth overloaded name in the corpus this backfill ('window theorem', 'horizon', 'Theorem A'); each corpus node now carries the disambiguation in its NOT/holds_when. UPDATE 2026-10-20 (synthesis S1): the framework adds two lettered sets (K.method.the_framework_reuses_theorem_letters) and a Theorem A' (framework 397.4, held inside Q.chord_lemma); the id keeps its original 'two'.",
   "provenance": [
    {
     "anchor": "safety(`j−1`) holds, then `|A|, |B| ≥ 3`",
@@ -10743,11 +10765,17 @@
     "commit": "7523d387",
     "date": "2026-09-20",
     "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   },
+   {
+    "anchor": "If a pencil `P` contains no fixed functional of support `≤ 60` (no evaluation capture)",
+    "commit": "a0595263",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
   "standing": "LIVE",
-  "statement": "'Theorem A' names two unrelated results: O026's (2026-09-05), that at a rung j with safety(j-1) both halves of a minimal-conductor zero have at least three points, and the proof chain's (2026-09-20), that contracted two-term lines have exactly the fold-shaped certificates at every rung M < a <= 2M - 1. Both are cited bare in later sections.",
+  "statement": "'Theorem A' names unrelated results: O026's (2026-09-05) on the halves of a minimal-conductor zero; the proof chain's (2026-09-20) on contracted two-term lines; the framework note's 273 and 336 Theorems A; and 397.4's Theorem A' (the chord lemma's characteristic-zero route). All are cited bare in later sections.",
   "states": "M.contracted_two_term_lines",
   "status": "PROVED",
   "verified_how": "both statements read at source (O026 via M.theorem_A_halves's anchor; the proof chain note section 4); found while linking orthocentre 51 to O026's Theorem A in batch 97."

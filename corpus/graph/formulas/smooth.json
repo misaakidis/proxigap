@@ -136,6 +136,12 @@
     "commit": "6e8cabdd",
     "date": "2026-10-09",
     "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "a snapshot vanishing modulo `p` at a phase contributes a factor `p` to the odd part",
+    "commit": "b25c2253",
+    "date": "2026-10-09",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -372,6 +378,10 @@
     "fence": "the fold agreement and the Witt split of the committee sum -- wired at merge (gap backfill 6)",
     "kind": "kin",
     "to": "M.witt_split_of_the_committee_sum"
+   },
+   {
+    "kind": "about",
+    "to": "L.artin_hasse_dwork_fold_integrality"
    }
   ],
   "evidence": [

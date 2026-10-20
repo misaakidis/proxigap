@@ -273,6 +273,13 @@
   ],
   "asks": "For a configuration with several folded vertices (locator roots on the unit circle, where Descartes' rule does not apply), is the zero run of (1 - gamma' X^l) F_E bounded by the number of distinct folded vertices plus the offset l? Proposed route: a Turan- or Bombieri-Vaaler-type lower bound on the Fourier coefficients of prod_v (1 + e^{i(theta + theta_v)}) over a window of g frequencies (the argument principle replacing sign changes).",
   "buys": "an archimedean window bound beyond one antipodal pair -- the multi-vertex replacement of M.descartes_window_bound_one_vertex, which is strictly a one-vertex statement",
+  "edges": [
+   {
+    "fence": "two archimedean routes to nonvanishing: a multi-vertex lower bound on Fourier coefficients (TRIANGLE) and a dominant corner of the four-hole sum (discussion lane, Route B); different certificates",
+    "kind": "kin",
+    "to": "Q.archimedean_positivity_route"
+   }
+  ],
   "provenance": [
    {
     "anchor": "`[C]` that the run length is bounded by the number of distinct folded vertices plus the offset",
@@ -802,6 +809,10 @@
     "fence": "(K) asks that reduction adds NO certificate at the worst line; this conjecture allows Poisson noise at rate 1/p",
     "kind": "kin",
     "to": "Q.reduction_adds_nothing_K"
+   },
+   {
+    "kind": "about",
+    "to": "L.furstenberg_blmv_times_two_times_three"
    }
   ],
   "provenance": [
@@ -951,6 +962,15 @@
    {
     "kind": "about",
     "to": "L.korobov_power_generator"
+   },
+   {
+    "fence": "both ask equidistribution of algebraic values on a multiplicative 2-power subgroup at ONE prime: (EQ) for sparse odd polynomials (framework, places), genericity of a degree-one prime for symmetric integer polynomials on h-subsets (fold-clock); neither implies the other",
+    "kind": "kin",
+    "to": "Q.degree_one_prime_genericity"
+   },
+   {
+    "kind": "about",
+    "to": "L.myerson_gauss_periods_fixed_order"
    }
   ],
   "provenance": [
@@ -998,6 +1018,11 @@
     "fence": "the lattice-side form: every vanishing pattern of Phi_7 is degenerate",
     "kind": "kin",
     "to": "Q.vanishing_patterns_of_phi7"
+   },
+   {
+    "fence": "every exact zero is structural: (Z)/(MR) for the reflection certificate (axis and mirror pairings), the rigidity theorem for the horizon window minor (combs, two singles, the reflection smear); two certificates, one shape of question",
+    "kind": "kin",
+    "to": "Q.rigidity_rank_one_window_implies_comb"
    }
   ],
   "provenance": [
@@ -1076,6 +1101,11 @@
     "fence": "this is the (G1) input of that question's octagon-induction form",
     "kind": "kin",
     "to": "Q.refl_depth_bound"
+   },
+   {
+    "fence": "(G1) in two lanes: FOLD_CALCULUS XXIII step 6 / XXV bounds the first Gram radius t* <= n/4 of a live seven-set; framework 208's (G1) asks the radius sum a + b of the Lucas order j_0 = 4N + a + b to be linear in n; the first radius is a, so a bound on both radii answers both",
+    "kind": "kin",
+    "to": "Q.lucas_order_radii_bound"
    }
   ],
   "provenance": [
@@ -1455,6 +1485,20 @@
     "fence": "the one-step level inclusion (level 2 inside level 4) the transfer would have to iterate",
     "kind": "kin",
     "to": "K.coding.tower_invariance_refutable_half_holds"
+   },
+   {
+    "fence": "the mixed stratum's bad gamma at rung 8193 would be non-clique bad parameters of the ns1011 T2 line; if the draft's conjecture held, (RB) would be false. (RB) is stated over F_r for every line; the draft's numbers rest on sampled admissibility and an unproved level transfer, so neither node is evidence against the other yet",
+    "kind": "kin",
+    "to": "Q.rb_non_clique_bad_parameters"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.the_deployed_answer_rung_is_rung_three_at_level_256"
+   },
+   {
+    "fence": "the two open attack candidates at rung 8193: the mixed stratum of a level-2 structured line (both 254-bit fields, sampled) and the bare-evaluation pencil (BN254 only, 0.09 bit over budget, realising line not written)",
+    "kind": "kin",
+    "to": "Q.bn254_rung_8193_attack_candidate"
    }
   ],
   "provenance": [
@@ -1718,6 +1762,11 @@
     "fence": "an accident-budget statement at a named prime, here on the odd tape of a sheet",
     "kind": "kin",
     "to": "Q.accident_budget_conjecture_IV"
+   },
+   {
+    "fence": "square-root cancellation of a zero count at one 256-bit prime, needed once per condition: the independent session counts odd-run sheets of the power-sum tape (budget reached at L = 4097), (SR) counts fibres of window minors on pair-poor sets; different objects, the same missing kind of statement",
+    "kind": "kin",
+    "to": "Q.sr_square_root_lemma"
    }
   ],
   "provenance": [
@@ -1780,6 +1829,15 @@
    {
     "kind": "kin",
     "to": "M.answer_rung_level_ladder"
+   },
+   {
+    "kind": "about",
+    "to": "M.prime_averaged_accident_budget"
+   },
+   {
+    "fence": "framework 288 names the one-level field half as 'the prime does not divide the resonance integer' and the obstruction beyond level 256 as the gcd of two minors; the pair statement asks that two-minor coprimality on average over primes -- one source, two forms, no implication between them",
+    "kind": "kin",
+    "to": "Q.prime_does_not_divide_the_resonance_integer"
    }
   ],
   "provenance": [
@@ -1953,6 +2011,16 @@
     "fence": "both ask whether the named prime is clean; K3 at layer one (short ternary vectors of the prime ideal), this one for a pencil's window minors at a level",
     "kind": "kin",
     "to": "Q.K3_cleanness"
+   },
+   {
+    "fence": "the constant term c_0 of the accident polynomial P_D has norm the resonance integer (framework 369); the criterion asks that p not divide all of the first 2^128 coefficients, this question the single sufficient condition p does not divide R_N",
+    "kind": "kin",
+    "to": "M.accident_polynomial_coefficient_criterion"
+   },
+   {
+    "fence": "zero accidents (p does not divide R) versus at most sqrt|X| accidents ((H)) for the same horizon minor at the same prime: the places/framework form and the fold-clock form of the level-256 field half",
+    "kind": "kin",
+    "to": "Q.no_resonance_at_the_horizon_H"
    }
   ],
   "provenance": [
@@ -2252,6 +2320,10 @@
    {
     "kind": "about",
     "to": "M.first_gram_radius_is_a_difference_correlation"
+   },
+   {
+    "kind": "about",
+    "to": "M.content_bound_one_turn_above_floor"
    }
   ],
   "provenance": [
@@ -2370,6 +2442,14 @@
     "fence": "merge rigidity for Phi_7 is the reflection lane's finite instance of 'only degenerate torsion cosets'",
     "kind": "kin",
     "to": "Q.vanishing_patterns_of_phi7"
+   },
+   {
+    "kind": "about",
+    "to": "M.second_turn_sheet_formula"
+   },
+   {
+    "kind": "about",
+    "to": "M.virtual_pairing_descent"
    }
   ],
   "provenance": [
@@ -2390,6 +2470,12 @@
     "commit": "5df40359",
     "date": "2026-10-20",
     "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "a closing proof is a rigidity theorem \"rank-one window ⇒ comb up to a small smear, or an accident below the margin\"",
+    "commit": "fc533ce7",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "settled_by": "Status 2026-10-20: the subtorus criterion, leading-term lemma, corrected shift lemma and test vectors are proved; the coset assemblies at the model are exactly the pairing and two-singles families; positive-dimensional part 'yes, by induction on the number of patterns, mechanical' (sketched, not written: the conditions Delta_sigma = 0 are linear in the pattern's self-convolution coefficients and force periodicity, hence coset structure, except the reflection smear when the rest pins offsets mod 4); the non-coset bound |P| <= 6 (three-window argument) is stated, not proved; sporadic exact zeros are not reachable by the torus criterion and need the 2-adic second turn (framework 366.2, the campaign's own open item) or an archimedean argument. None at conductor 16 (exhaustive, framework 389); open at 32 above four singles. The prize-size coset table (t = 126) was started and never reported."
@@ -2500,6 +2586,10 @@
    {
     "kind": "about",
     "to": "M.lift_part_linear_birth_bound"
+   },
+   {
+    "kind": "about",
+    "to": "M.W_star_seed_cap"
    }
   ],
   "provenance": [
@@ -2652,6 +2742,10 @@
    {
     "kind": "about",
     "to": "L.aubry_langevin_stickelberger_p2"
+   },
+   {
+    "kind": "about",
+    "to": "L.valuation_theorems_transplanted_to_the_reflection_certificate"
    }
   ],
   "provenance": [

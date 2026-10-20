@@ -814,6 +814,10 @@
     "fence": "the total length that ties the two primary parts is the chord mass",
     "kind": "kin",
     "to": "M.product_formula_at_the_torsion_point"
+   },
+   {
+    "kind": "about",
+    "to": "L.mestre_two_adic_agm"
    }
   ],
   "holds_in": [
@@ -868,6 +872,11 @@
     "fence": "the same digit / up-set parity calculus at 2 (Lucas in F_2[Z]/(Z^N)); this claim says why it exists only at 2",
     "kind": "kin",
     "to": "M.depth_theorem"
+   },
+   {
+    "fence": "framework/places (zeta = 1 + pi gives the digit calculus) and the reflection lane (the fold is the Frobenius only in characteristic 2): one diagnosis, two certificates",
+    "kind": "kin",
+    "to": "K.cyclotomic.two_is_the_only_prime_with_structure"
    }
   ],
   "holds_in": [
@@ -1930,6 +1939,18 @@
    "D.padic",
    "D.combinatorics",
    "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "the same staircase v = min_k(k + n v_2(c_k)) with no interference between depths: NS1003 (records, Sept), TRIANGLE 1 and framework 322 in the binomial basis; the fold basis (framework 21, FOLD_CALCULUS II) in chord products -- the two bases differ by a unitriangular matrix = I mod 2, so the statement is one lemma, not two theorems",
+    "kind": "kin",
+    "to": "M.fold_basis_depth_frame"
+   },
+   {
+    "fence": "Theorem C (refl4 Lucas L11, framework 2, places 3.5) is the staircase applied to the reflection certificate's reduced coefficients: content s(k) = the n-multiple, omega = the first index of minimal 2-adic valuation",
+    "kind": "kin",
+    "to": "M.horizon_valuation_reduced"
+   }
   ],
   "holds_in": [
    "G.smooth"

@@ -900,6 +900,13 @@
  },
  "M.sqrt_barrier": {
   "area": "core",
+  "edges": [
+   {
+    "fence": "the prize's threshold sits 0.5 bit below sqrt|F| (Weil error 2^128 = eps*|F|), the reason square-root methods land exactly at the budget",
+    "kind": "kin",
+    "to": "K.cyclotomic.amplitude_methods_cannot_reach_the_horizon"
+   }
+  ],
   "expr": "the prize's threshold sits 0.50 bits BELOW sqrt|F|",
   "holds_in": [
    "G.prize"

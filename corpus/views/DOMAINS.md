@@ -7,31 +7,31 @@
 
 curves, divisors, Riemann-Roch, Brill-Noether, Prym varieties, isogenies and torsion points on subvarieties of tori (Manin-Mumford / Lang-Laurent). Reached for from 2026-09-20 when the census was read as speciality of a divisor and certificates as torsion points on a hypersurface.
 
-- 2 claim(s)
+- 9 claim(s)
 
 ## `D.coding` — coding theory
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 331 claim(s)
+- 355 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
 binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of unity, subset counting.
 
-- 84 claim(s)
+- 101 claim(s)
 
 ## `D.complexity` — computational complexity
 
 NP membership, decidability, genericity-vs-hardness.
 
-- 34 claim(s)
+- 35 claim(s)
 
 ## `D.cyclotomic` — cyclotomic arithmetic
 
 Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric the program actually lives in.
 
-- 126 claim(s)
+- 183 claim(s)
 
 ## `D.dynamics` — dynamical systems / arithmetic chaos
 
@@ -49,13 +49,13 @@ Sperner layers, antichains, orbit structure on the cell lattice.
 
 ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
-- 47 claim(s)
+- 51 claim(s)
 
 ## `D.padic` — p-adic / ultrametric analysis
 
 q-adic valuation, the ultrametric, digit expansions, the tree.
 
-- 106 claim(s)
+- 137 claim(s)
 
 ## `D.physics` — statistical physics
 
@@ -73,7 +73,7 @@ QFT, Shor, bond dimension, tensor-network states. Reached for in rounds 306-316 
 
 Nyquist sampling, mutual coherence, RIP, sparse recovery. Reached for when asking what an arithmetic accident looks like as a measurement failure.
 
-- 15 claim(s)
+- 18 claim(s)
 
 ## Regimes
 
@@ -90,6 +90,7 @@ Nyquist sampling, mutual coherence, RIP, sparse recovery. Reached for when askin
 | id | type | domains | what crosses | fence |
 |---|---|---|---|---|
 | B.alggeom.coding.code_is_a_riemann_roch_space | ISOMORPHISM | D.alggeom ↔ D.coding | RS[mu_n, N] = L((N-1) inf) on P^1, so Riemann-Roch gives the dimension N; a certificate is a divisor condition whose transverse count is the Euler characteristic chi = h^0 - h^1 (exact on the genus-0 polygon), and the census excess over the transverse count ~n' is the speciality h^1. The fold z -> z^2 is the isogeny [2] on G_m with kernel mu_2; on certificate incidence curves it is a double cover splitting H^1 into base plus Prym, the Prym being the mirror eigenspace. Clifford's special divisors are exactly the symmetric strata (fold/mirror hyperelliptic, comb degenerate). |  |
+| B.coding.alggeom.one_moving_point_is_a_conic | SHARED-MECHANISM | D.coding ↔ D.alggeom | A window minor is quadratic in any single moving point, so the completions of a fixed core/base form the intersection of a line with the rational normal conic [1 : x : x^2]: at most two in every field, accidents included, unless the core is degenerate. Three lanes use it -- the accident polynomial on one-point families (framework 369), the one-point extension quadratic over cores (fold-clock), conic peeling of pierced pair parts (framework 398) -- and peeling two points gives the degree-3 map of the pointed-base cap. | a factor-two (constant) saving per peeled point; it never supplies the square-root saving the pair-poor bulk needs |
 | B.coding.combinatorics.ekr_anchor | SHARED-MECHANISM | D.coding ↔ D.combinatorics | the alive lines live on an induced Kneser subgraph of the shadow's disjointness relation, so join confinement's extreme case is the shadow being an intersecting family -- Erdos-Ko-Rado territory, whose canonical maximal form is the star. The star's centre is the programme's own anchor, so the anchor law is the EKR-extremal face of join confinement | a frame that opens a toolbox, not an imported theorem: EKR has not been applied to close anything here, and the identification of the star's centre with the anchor is stated at the level of shape. The EKR step is named as an owed theorem |
 | B.coding.combinatorics.escape_is_coset_leader | SHARED-MECHANISM | D.coding ↔ D.combinatorics | the escape depth is a coset-leader depth against the rank-2 code V_6; a dark member would be a codeword, and the odd circles are never in the code. The configurations are Prouhet-Tarry-Escott-like antichains under negation, and the Frobenius doubles depth | a reading of the same algebra in coding language; it is what makes the born bound look like a covering-radius statement, but no coding theorem is imported to prove it |
 | B.coding.graph.matching_parity | SHARED-MECHANISM | D.coding ↔ D.graph | mod 2 the determinant is matching parity, the ultrametric echelon is the greedy leading matching and the isosceles law is its uniqueness; so a unique matching gives an odd permanent and the certificate exists. Safety becomes: some gap minor has odd matching parity, and the sporadics are the double-matching locus | Lindstrom-Gessel-Viennot mod 2 is used as a dictionary; the identification of the double-matching locus with the collision locus is derived, but no graph-theoretic theorem is invoked to prove safety, and the criterion remains an equivalent restatement |
@@ -125,9 +126,12 @@ Nyquist sampling, mutual coherence, RIP, sparse recovery. Reached for when askin
 | B.coding_quantum.fri_is_qft | ANALOGY | D.coding ↔ D.quantum | The code is a one-qubit projector and FRI is the de-entangled QFT. | EXPLORATORY. The reading is exact enough to compute bond dimensions, but the divergence it opened returned one channel and a mis-aimed flagship (K.quantum.divergence_returned_almost_nothing). Not a proof route. |
 | B.coding_signal.aliasing | SHARED-MECHANISM | D.coding ↔ D.signal | Mutual coherence is zero and Nyquist is exact, so an arithmetic accident is ALIASING rather than noise -- and accidents read as undetected errors. |  |
 | B.coding_signal.rip | ANALOGY | D.coding ↔ D.signal | Sparse recovery (JL / RIP) should bound the sparse arithmetic object. | WRONG AXIS. JL and RIP constrain the geometry of the measurement matrix; the difficulty here is arithmetic, on an axis they do not address. Ruled out explicitly rather than left as a plausible import. |
+| B.combinatorics.cyclotomic.certificates_are_schur_functions | SHARED-MECHANISM | D.combinatorics ↔ D.cyclotomic | Every certificate the programme decides is a Schur or skew Schur function of the configuration evaluated at 2-power roots of unity: the wall-pair minors are rectangular Schur functions (NS1003), the monomial pencil minors two-column skew Schur functions (framework 291), the horizon window minor s_(2,2,1) (fold-clock), the committee sum the staircase s_4321 (framework 154) and the receded face of the reflection certificate one GL_n character (theorems lane). Littlewood's core theorem then makes subgroup configurations accident-free, and skew expansions over an antipodal part give the two-singles factorisations. | each identification is proved separately; no single theorem about Schur functions at roots of unity decides any of the open statements |
 | B.combinatorics.signal.sheet_signs_are_littlewood_offord_signs | SHARED-MECHANISM | D.combinatorics ↔ D.signal | The central-limit reading of the orthocentre lane: the Littlewood-Offord signs of the anticoncentration problem ARE the sheet variables of the fold (which of +-sqrt(y) lies in the set over each horizon point), and the mass gate (norm floor) and the Halasz sum are one moment method at two dual groups that partition the obligations. The obstruction in both vocabularies is one: line-dependent coefficients have no height for the gate and no energy for Halasz -- later resolved into a node count (WE), not an energy. Ties C.littlewood_offord and C.esseen to the sheet of K.coding.fold_is_faithful_on_locators_and_lossy_on_sets. |  |
 | B.cyclotomic.combinatorics.certificate_is_a_matching | ISOMORPHISM | D.cyclotomic ↔ D.combinatorics | At 2-power conductor a torsion zero of the universal reflection certificate is exactly an antipodal matching of its monomials (Lam-Leung at prime-power order, K.combinatorics.416A_is_lam_leung, applied to the certificate's monomials), and the matching writes down the torsion coset on which it vanishes -- Lang-Laurent with no finiteness theorem. Over Z[zeta] every cancellation is symmetric (the user's thesis 'no non-symmetric coincidences in characteristic zero' is the basis statement verbatim); over F_p the powers of zeta are dependent and non-symmetric cancellations occur at rate n/p^f -- the accidents. The same Lam-Leung step closed the even pencils (416-A, R426) and gave the wall-pair criterion N_a = N_{a+h} (NS1003 section 124): three uses, one theorem. |  |
 | B.cyclotomic_dynamics.equidistribution | SHARED-MECHANISM | D.cyclotomic ↔ D.dynamics | Both completions of the Siegel-unit group are the Chambert-Loir adelic equidistribution setting, so the arithmetic chain terminates in a dynamical statement. |  |
 | B.dynamics.cyclotomic.lucas_lehmer_fold | ISOMORPHISM | D.dynamics ↔ D.cyclotomic | On the real horizon coordinate c = t^4 + t^-4 = 2cos 4phi the fold t -> t^2 IS the Lucas-Lehmer / Chebyshev map T(c) = c^2 - 2 (2cos a -> 2cos 2a): the squaring map of B.coding_dynamics.power_map seen through the Joukowski quotient (C.joukowski). The tower of rungs is the backward orbit 2 <- 2 <- -2 <- 0 <- sqrt2 <- ... <- c_n of the fixed point 2, the horizon field is the field of Viete's nested radical, the minimal polynomial of c_n is the iterate T^{log2 n - 3} (Eisenstein at 2), and the certificate's rung values are one integer polynomial P_k along that orbit. Mod 2, T is the Frobenius (C.frobenius: the fold law Z' = Z^2); mod 4 its deviation from Frobenius is the derivative; at an odd prime the orbit is a finite dyadic tree with m/8 points per rung. |  |
 | B.lattice_factoring.nfs | ISOMORPHISM | D.lattice ↔ D.complexity | The seam's lattice IS the NFS polynomial-selection lattice -- the adjustment for factoring is exact, not an analogy. |  |
+| B.padic.cyclotomic.fold_is_colemans_norm_operator | ISOMORPHISM | D.padic ↔ D.cyclotomic | The certificate's fold along the 2-power tower is Coleman's norm operator in the tower parameter: with c_n = 2cos(2pi/n) and c_n = c_{2n}^2 - 2, (FQ)(c^2 - 2) = Q(c)Q(-c) is the relative norm N_{Q(c_{2n})/Q(c_n)}, -c_{2n} being the Galois conjugate of c_{2n}; (Q(c_n))_n is Coleman's power series for the multiplicative formal group. So the depth folds (d_{2n}(Q) = d_n(FQ)) and the Lucas order is a tower invariant (FQ = Q mod 2). The earlier literature record had found the formula but withdrawn the setting; places 3.2 restores it for the certificate. Units and bounded depth along the tower do not follow. |  |
+| B.padic.cyclotomic.tie_free_valuation_staircase | SHARED-MECHANISM | D.padic ↔ D.cyclotomic | In a basis of Z[zeta_{2n}] whose elements have distinct pi-adic valuations 0, 1, ..., n-1 (the binomial basis (zeta - 1)^k, or the chord products B_k = prod_{i in bits k}(1 - zeta^{2^i})), an element with integer coordinates c_k has v_pi = min_k(k + n v_2(c_k)) exactly: two terms can never tie because k < n. This one ultrametric lemma is the depth of the reflection certificate (Theorem C: content plus Lucas order), the turn recursion of the records, the escape digit law of the safety lane and the fold-basis frame -- four costumes in five notes, one mechanism. | the lemma gives the depth exactly once the coordinates are known; it says nothing about whether a coordinate is odd, which is where every open statement of the exact half lives |
 | B.signal.cyclotomic.galois_trace_is_decimation | ISOMORPHISM | D.signal ↔ D.cyclotomic | The Galois trace from Q(zeta_{2n}) to a lower rung is the sum over the fibre of the fold, which in exponents keeps only e = 0 mod 2n/2^j: Galois trace = decimation of the coefficient sequence = aliasing of the values, the Fourier dual of the fold. For the reflection certificate the horizon value is the Nyquist aliasing of its sine series sampled at phi = pi/n, the sign (-1)^q of sin((r + qn)pi/n) being exactly the reduced imbalance D_r = sum_q (-1)^q g_{r+qn}; (Core_2) says the odd samples of the certificate's sine spectrum on the 2n-gon are not all zero. This makes B.coding_signal.aliasing (accident as aliasing, a shared mechanism) an identity for the certificate. |  |

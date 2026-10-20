@@ -21,6 +21,33 @@
   "type": "ISOMORPHISM",
   "what": "RS[mu_n, N] = L((N-1) inf) on P^1, so Riemann-Roch gives the dimension N; a certificate is a divisor condition whose transverse count is the Euler characteristic chi = h^0 - h^1 (exact on the genus-0 polygon), and the census excess over the transverse count ~n' is the speciality h^1. The fold z -> z^2 is the isogeny [2] on G_m with kernel mu_2; on certificate incidence curves it is a double cover splitting H^1 into base plus Prym, the Prym being the mirror eigenspace. Clifford's special divisors are exactly the symmetric strata (fold/mirror hyperelliptic, comb degenerate)."
  },
+ "B.coding.alggeom.one_moving_point_is_a_conic": {
+  "domains": [
+   "D.coding",
+   "D.alggeom"
+  ],
+  "fence": "a factor-two (constant) saving per peeled point; it never supplies the square-root saving the pair-poor bulk needs",
+  "provenance": [
+   {
+    "anchor": "at most two, in every field, accidents included",
+    "commit": "2f7fe175",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "> **`D(T_0 ∪ x) = D(T_0) + x·A(T_0) + x^2·B(T_0)`**, `A = e_2^2 − e_4`, `B = e_1e_2 − e_3`",
+    "commit": "93349016",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "via": [
+   "C.conic_peeling",
+   "C.peeling"
+  ],
+  "what": "A window minor is quadratic in any single moving point, so the completions of a fixed core/base form the intersection of a line with the rational normal conic [1 : x : x^2]: at most two in every field, accidents included, unless the core is degenerate. Three lanes use it -- the accident polynomial on one-point families (framework 369), the one-point extension quadratic over cores (fold-clock), conic peeling of pierced pair parts (framework 398) -- and peeling two points gives the degree-3 map of the pointed-base cap."
+ },
  "B.coding.combinatorics.ekr_anchor": {
   "domains": [
    "D.coding",
@@ -624,6 +651,33 @@
   "type": "ANALOGY",
   "what": "Sparse recovery (JL / RIP) should bound the sparse arithmetic object."
  },
+ "B.combinatorics.cyclotomic.certificates_are_schur_functions": {
+  "domains": [
+   "D.combinatorics",
+   "D.cyclotomic"
+  ],
+  "fence": "each identification is proved separately; no single theorem about Schur functions at roots of unity decides any of the open statements",
+  "provenance": [
+   {
+    "anchor": "i.e. **`D(T) = s_{(2,2,1)}(T)`**, the Schur polynomial of the partition `(2,2,1)` evaluated at the hole set",
+    "commit": "198b649d",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "**the configuration torsion of a monomial pencil is the ideal of two-column skew Schur values of `E`**",
+    "commit": "fd45bed7",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "via": [
+   "C.lucas",
+   "C.vanishing_sums"
+  ],
+  "what": "Every certificate the programme decides is a Schur or skew Schur function of the configuration evaluated at 2-power roots of unity: the wall-pair minors are rectangular Schur functions (NS1003), the monomial pencil minors two-column skew Schur functions (framework 291), the horizon window minor s_(2,2,1) (fold-clock), the committee sum the staircase s_4321 (framework 154) and the receded face of the reflection certificate one GL_n character (theorems lane). Littlewood's core theorem then makes subgroup configurations accident-free, and skew expansions over an antipodal part give the two-singles factorisations."
+ },
  "B.combinatorics.signal.sheet_signs_are_littlewood_offord_signs": {
   "domains": [
    "D.combinatorics",
@@ -719,6 +773,54 @@
   ],
   "type": "ISOMORPHISM",
   "what": "The seam's lattice IS the NFS polynomial-selection lattice -- the adjustment for factoring is exact, not an analogy."
+ },
+ "B.padic.cyclotomic.fold_is_colemans_norm_operator": {
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "provenance": [
+   {
+    "anchor": "`(F Q)(c² − 2) = Q(c) Q(−c)`",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "type": "ISOMORPHISM",
+  "via": [
+   "C.lucas_lehmer_fold",
+   "C.graeffe",
+   "C.fold"
+  ],
+  "what": "The certificate's fold along the 2-power tower is Coleman's norm operator in the tower parameter: with c_n = 2cos(2pi/n) and c_n = c_{2n}^2 - 2, (FQ)(c^2 - 2) = Q(c)Q(-c) is the relative norm N_{Q(c_{2n})/Q(c_n)}, -c_{2n} being the Galois conjugate of c_{2n}; (Q(c_n))_n is Coleman's power series for the multiplicative formal group. So the depth folds (d_{2n}(Q) = d_n(FQ)) and the Lucas order is a tower invariant (FQ = Q mod 2). The earlier literature record had found the formula but withdrawn the setting; places 3.2 restores it for the certificate. Units and bounded depth along the tower do not follow."
+ },
+ "B.padic.cyclotomic.tie_free_valuation_staircase": {
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "fence": "the lemma gives the depth exactly once the coordinates are known; it says nothing about whether a coordinate is odd, which is where every open statement of the exact half lives",
+  "provenance": [
+   {
+    "commit": "40b87098",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "anchor": "`v(G) = min_k ( k + n·v_2(s_k) )`, exactly, with no interference between depths.",
+    "commit": "b25c2253",
+    "date": "2026-10-09",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "via": [
+   "C.ultrametric",
+   "C.lucas",
+   "C.total_ramification"
+  ],
+  "what": "In a basis of Z[zeta_{2n}] whose elements have distinct pi-adic valuations 0, 1, ..., n-1 (the binomial basis (zeta - 1)^k, or the chord products B_k = prod_{i in bits k}(1 - zeta^{2^i})), an element with integer coordinates c_k has v_pi = min_k(k + n v_2(c_k)) exactly: two terms can never tie because k < n. This one ultrametric lemma is the depth of the reflection certificate (Theorem C: content plus Lucas order), the turn recursion of the records, the escape digit law of the safety lane and the fold-basis frame -- four costumes in five notes, one mechanism."
  },
  "B.signal.cyclotomic.galois_trace_is_decimation": {
   "domains": [

@@ -167,6 +167,11 @@
     "fence": "depth as the lowest odd up-set parity; here applied to the pair-difference multiset",
     "kind": "kin",
     "to": "M.depth_theorem"
+   },
+   {
+    "fence": "the two Gram radii a, b of the Lucas order (framework, Smith form of the 5x5 Gram matrix) and the first Gram radius as the first unbalanced pattern of the pair-difference multiset (FOLD_CALCULUS XXV): one quantity, two computations",
+    "kind": "kin",
+    "to": "M.lucas_order_is_gram_smith_form"
    }
   ],
   "expr": "x_k = x u^{j_k}, u = 1 + T^4:  E = sum_t c_t T^{4t}, c_t = #{i : t subset j_i} mod 2 (the superset-sum / zeta transform of S on the cube of exponent bits, an involution mod 2; subcubes = coset unions have weight 2^s);  for odd N: q1bar = e_N R_2, R_2 = sum_{i != j} eta_i/eta_j, and q2bar = e_N T^4 R_4, R_4 = sum_{a<b<c, i not in abc} omega_a omega_b omega_c / omega_i (mod 2);  A_2 = sum_{i != j} u^{j_j - j_i}: ord A_2 = 4 t*, t* = min{t : sum_{i<j} s_t(j_i - j_j) odd} >= 4, s_t(d) = C(d, t) + (-1)^t C(d + t - 1, t) mod 2, and t* = 4 iff sum_c C(n_c, 2) is even over the class counts mod 4;  first Gram radius a = 4 t* - 4 up to unit corrections; Lucas order j_0 = 4N + 4 + ord A_2 + ord A_4 + e_cf",

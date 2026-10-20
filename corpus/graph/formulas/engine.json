@@ -842,6 +842,10 @@
     "standing": "LIVE",
     "to": "M.sextic_kill_target",
     "verified_how": "D_3 mod 2 IS the sextic: the norm equation and the descent equations are one system"
+   },
+   {
+    "kind": "about",
+    "to": "L.buium_simanca_arithmetic_pde"
    }
   ],
   "expr": "Ebar_j = e_j^2 - 2 D_j,   D_j = sum_{i>=1} (-1)^{i+1} e_{j-i} e_{j+i};   so Ebar_3 = e_3^2 - 2(e_2 e_4 - e_1 e_5 + e_6)",

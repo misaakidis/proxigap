@@ -6,6 +6,99 @@ not a source. Where this file and the graph disagree, the graph wins.*
 
 ---
 
+## Read first — 2026-10-20, after gap backfill 6 (the corpus now reaches `5df40359`)
+
+The sections below §00 were written on 2026-09-06. Where they disagree with this section, this section
+wins. In particular §1's "the whole open problem is `(256, ½)`" predates SPINE-REVISIONS 2 and 3 (`STATE.json`).
+
+### 00.1 Where the prize stands
+
+- **The answer point.** `δ*_C = 1/2 − 8193/2^{20}` at BLS12-381 (`M.answer_point_corrected`). In rungs, the attack is at
+  `8192` and safety is claimed at `8193`. Units: `C_1 = C(127,62) = 2^{123.13}`, budget `B = 2^{126.857} = 13.28·C_1`.
+- **The attack half is closed at BLS12-381.** (★′)'s exact enumeration finished on 2026-09-24 and was banked on 2026-10-18.
+  The record is `Q.star_prime_ternary_lattice`, answered by `M.star_prime_distinctness_at_bls12_381`. BN254 needs its own run.
+- **The safety half is one statement, (RB)** (`Q.rb_non_clique_bad_parameters`): at most `2^{126.62}` non-clique bad
+  parameters on every line over `F_r`.
+  - The clique layer is counted for every line (`M.clique_layer_count`, two independent derivations).
+  - (RB) splits into three lemmas:
+    - (L1) structure over any field: `Q.rich_lines_conjecture_III`;
+    - (L2) Step B in characteristic 0: `Q.fold_loses_nothing_and_step_B`;
+    - (L3) the field lemma at r: `Q.accident_budget_conjecture_IV`.
+  - Each lemma is proved on sub-classes; none is proved in general.
+- **The deployed answer rung is rung three at level 256**, with two minors
+  (`K.coding.the_deployed_answer_rung_is_rung_three_at_level_256`). The one-minor rung-two statement is the rung-8192 bracket.
+- **The margin is thin.**
+  - About 1.74 bits overall (`M.answer_point_margin_pi_pencil`).
+  - The bare-evaluation pencil `5.903·C_1` (`M.answer_point_margin_bare_evaluation`) would cut it to about 1.17 bits at
+    BLS12-381. It would also exceed the BN254 budget, but only once a realising line, distinct certificates and `λ₂` are
+    shown (`Q.bn254_rung_8193_attack_candidate`).
+  - On the census-bearing linear-type layer the bound is `11.42·C_1 = 2^{126.64}` against `2^{126.857}`
+    (`M.census_linear_type_layer_bound`, `M.linear_type_twisted_layer_cap`).
+
+### 00.2 The one live challenge to the answer point — settle it before building on 8193
+
+`Q.mixed_stratum_reopens_the_answer_point`, quarantined both ways (`STATE.json` `open_contradictions`).
+
+- **The challenge.** An ungated draft of 2026-10-05 (`notes/lanes/drafts/DRAFT_mixed_stratum_20261004.md`, harness `o026gb`) sums an
+  exact per-skeleton law to `≥ 2^{143.08}/s` bad `γ` on the level-2 structured line at `n' = 128`. That is the same
+  `n = 256`, rung-three setting as framework §392, and against the budget it says rung 8193 is unsafe.
+- **What it rests on.** The bound holds only if four things do: pin sufficiency, per-skeleton distinctness, a sharing bound
+  `s < 2^{16}`, and the level transfer `M = 2 → 8192`.
+- **What answered it.** No later note does. The closing-proof assembly of 2026-10-18 does not mention it.
+- **The cheapest decisive check** is named in the draft: sample pin-admissible configurations at `n = 256`, confirm each is a
+  certificate, and count collisions. Then decide whether the §392/§394 fold telescope covers this line.
+
+### 00.3 The frontier, ranked (synthesis pass S1; LOG.md batch 109)
+
+1. **The mixed-stratum challenge** above.
+2. **(RB) at layer 2 at r.** Next: the seven-lines-in-a-plane finite check and the ideal-type quadratic nets (about `0.59·C_1`),
+   then layers `≥ 3`.
+3. **(SR), the square-root lemma** (`Q.sr_square_root_lemma`). Next: the second minor's accidents on the exact virtual-pairing
+   family at level 256 (about `2^{243}` sets; needs `c ≤ 4.4`), and the conductor-64/128 models, which have not been run.
+4. **(H) via (C12)** (`Q.no_resonance_at_the_horizon_H`, `Q.collision_statement_C12`): off-diagonal collisions of the window
+   minor at r within 12× of random. The energy route is alive in its head form (`M.offdiagonal_energy_bound`); §52.1's "dead"
+   is superseded.
+5. **(L1) from twisted certificates**, and **(L2) with the chord lemma** (`Q.chord_lemma`). Next for the chord lemma: the
+   Newton-polygon count of chords for tangent and degenerate pencils (framework §399, "not yet carried out").
+6. **Rigidity: a rank-one window implies a comb** (`Q.rigidity_rank_one_window_implies_comb`). Next: write the induction on
+   patterns and report the `t = 126` coset table.
+7. **BN254.** Its own (★′) run (about 4 days, same code), and the realising carrier line for the attack pencil.
+8. **TIV at r** (`Q.tiv`). It is settled on average by the strong linear theorem (`M.strong_linear_theorem`: zero odd-moment
+   accidents at all but `2^{−24.7}` of admissible primes) and undecided at r. Next: the `2^{84}`-node enumeration with the
+   Hölder cut and a BKZ-60 basis.
+9. **(Core₂)**, the reflection core. It is proved on five infinite classes
+   (`K.cyclotomic.core2_is_proved_on_five_infinite_classes`). The residue is one statement with three faces
+   (`K.cyclotomic.refl4_residue_is_one_statement_with_three_faces`) and the missing theorem is `Q.deep_face_forms_nonvanish`.
+   Next: `F_∞` at three admissible points.
+10. **A uniform excess bound `αn + c`** (`Q.refl_depth_bound`, `Q.seed_excess_bound`, `Q.lucas_order_radii_bound`).
+    Four constant bounds are already refuted (`M.excess_at_most_one_carry_over_the_floor` and its successors), so do not
+    propose a fifth.
+
+### 00.4 New things not to repeat (each is a banked tombstone or quarantine entry)
+
+- **A constant excess bound** of any form. It has been refuted four times: one carry, `n + c`, the content bound, and
+  `2n − 16`.
+- **`u ≤ n + 4` uniformly** (`M.lift_part_order_bound`). It was refuted inside this backfill, at N ≥ 11.
+- **Amplitude, Weyl-maximum or Fourier methods at the horizon**
+  (`K.cyclotomic.amplitude_methods_cannot_reach_the_horizon`). A proof must be about signs or counts.
+  - Fold-clock §26.3's "Dirichlet frequency lemma" is **false as stated** (quarantined: `|H| = 1, p = 3`), so do not cite
+    it as the reason.
+- **Frobenius lifts / Buium `δ₂` on `Z₂[ζ_{2^K}]`.** No such lift exists.
+- **Metric/SDP, rung-complex UCT, sign-layer anti-concentration, moment methods beyond the square root, subfamily censuses.**
+- **"Goldilocks is lattice-generic at every 2-power level"**: `λ₁ = √7` at level 128 (framework §353).
+
+### 00.5 Names that mean two things (check before you cite)
+
+- *half-turn* (`K.method.two_results_are_called_half_turn`).
+- *window theorem* (three results) and *Theorem A* (four results).
+- *excess*: a 2-adic depth over the floor, not `O.Exc`.
+- *seed*: `O.refl_seed` versus `O.octave_class`.
+- *crystal prime*: `O.crystal_prime`, not `O.crystal`.
+- *the trace of the certificate*: the relative Kummer trace is an iff; the absolute trace is sufficient only.
+- *the merge rule*: `M.antipodal_merge_rule`, not the ultrametric merge.
+
+---
+
 ## 0. Read this before you start, or you will lose a week
 
 Five things this programme has done to itself repeatedly. They are not hypothetical — each

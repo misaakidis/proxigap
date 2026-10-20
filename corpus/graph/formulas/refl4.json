@@ -979,6 +979,12 @@
     "commit": "f4ddd08a",
     "date": "2026-10-09",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`G = ζ_n^{1 + n/4} · N_σ(q_1) · Tr_σ( Q_2/Q_1 + (N − 1) )`",
+    "commit": "b25c2253",
+    "date": "2026-10-09",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1316,6 +1322,18 @@
     "commit": "bf3814ad",
     "date": "2026-10-10",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Its valuation is the ground-state energy `E_min` plus one turn of universal content",
+    "commit": "b25c2253",
+    "date": "2026-10-09",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
+   },
+   {
+    "anchor": "For five chiral points the floor is `E = 64 + 20` at every horizon `≥ 32`",
+    "commit": "20ccc3b0",
+    "date": "2026-10-10",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1568,6 +1586,11 @@
     "fence": "the resultant's (1+i)-adic valuation is the valuation the reduced-imbalance digit expansion computes",
     "kind": "kin",
     "to": "M.horizon_valuation_reduced"
+   },
+   {
+    "fence": "(Core_2) as non-divisibility of one fixed integer polynomial by a level polynomial: z^{n/2} - i in Z[i][z] (CORE2, theorems lane) versus the Lucas-Lehmer iterate V_{n/8}(c) in Z[c] over the horizon field (refl4 Lucas); both equivalent to (Core_2), not shown equivalent to each other term by term",
+    "kind": "kin",
+    "to": "M.core2_lucas_lehmer"
    }
   ],
   "expr": "g_K(z) := G(z^{k_1}, ..., z^{k_N}) = sum_m alpha_m z^m (alpha_m in Z[i], the same at every level);  G_n(K) = g_K(zeta_{2n}) = sum_{e mod n/2} A_e zeta^e,  A_e = sum_j i^j alpha_{e + j n/2};  G_n(K) = 0  <=>  (z^{n/2} - i) | g_K(z)  <=>  Res_z(g_K, z^{n/2} - i) = 0;  v_{(1+i)}(Res) = v_n(G) (leading-coefficient factors aside)",
@@ -1679,6 +1702,12 @@
     "commit": "ec4ff88f",
     "date": "2026-10-09",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Restricting `Φ_N` to the one-parameter subtorus `z ↦ (z^{k_i})` projects its Newton polytope along `k`",
+    "commit": "b25c2253",
+    "date": "2026-10-09",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3857,6 +3886,12 @@
     "commit": "4bab4525",
     "date": "2026-10-14",
     "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "`v(G) = n·c + ord`, `c` the number of turns (content)",
+    "commit": "b25c2253",
+    "date": "2026-10-09",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -5394,6 +5429,10 @@
     "fence": "the Pfaffian is the Pell-ladder certificate rewritten in the Cauchy kernel; W(c, w) and W(c, y) are the two cube-identity characters s_21",
     "kind": "kin",
     "to": "M.ladders_are_pell_coordinates"
+   },
+   {
+    "kind": "about",
+    "to": "L.okada_generalised_schur_p_function"
    }
   ],
   "expr": "G(X) = -2 i^N prod_j c(sigma_j) * Pf(M) / prod_{a<b} K_ab,  M = [[K, B], [-B^T, 0]],  K_ab = (sigma_a - sigma_b)/(sigma_a + sigma_b) = i tan((theta_a - theta_b)/2) (the Cayley 2-form), border g = (c, sigma^-1, 1, sigma, 1/c);  Cauchy-Gram form:  G = i^{N+1} prod_j c(x_j) Pf_4(W) in the basis (c, 1/c, y, w),  W(f, g) = sum_{a != b} f(x_a) K_ab g(x_b)/(kappa_a kappa_b),  kappa_a = prod_{c != a} K_ac;  W(y, w) = -2i(P_1 P_{-1} - 1),  W(c, y) = -i s_21(W),  W(c, w) = -i s_21(Y)",
@@ -5665,6 +5704,11 @@
     "fence": "the pair correlation |e_1|^2 - 1 = P_1P_{-1} - 1 appears in both: as the top harmonic there, as the subtracted square here",
     "kind": "kin",
     "to": "M.uncharged_top_harmonic"
+   },
+   {
+    "fence": "the receded Newton face of the reflection certificate is one GL_n character s_(4,3,2^{n-4},1) (theorems lane); the wall-pair minors are rectangular Schur functions (NS1003); both read a certificate as a Schur function at roots of unity",
+    "kind": "kin",
+    "to": "K.combinatorics.the_minors_are_rectangular_schur_functions"
    }
   ],
   "expr": "n = n_1 = 2m + 1, sigma_i = T x_i:  [T^{2n}] Phi(T x) = 2 i^n H_n(x),  H_n = A f - B q = s_{lambda_n}(x),  lambda_n = (4, 3, 2^{n-4}, 1, 0), a single GL_n character;  on the unit circle (E = e_n(x)):  H_n/E^2 = |e_3 - e_1 e_2|^2 - (|e_1|^2 - 1)^2  (squared three-body hook minus squared pair correlation);  H_5 = prod_{i<j}(x_i + x_j)",
