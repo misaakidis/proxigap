@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-o026ur — the Klein-four-group challenge factors over the dihedral orbits (round note §183).
+o026us — the Klein-four-group challenge factors over the dihedral orbits (round note §184).
 
 Runtime: about 15 s (n = 16, 32 exhaustive over the Klein-profiled certificates of the o026gb line; n = 64 on 60 random pairs of
 certificates in one class; one fixed-dipole subfamily at n = 32).

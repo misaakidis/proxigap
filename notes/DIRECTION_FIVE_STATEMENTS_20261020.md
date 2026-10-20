@@ -430,7 +430,7 @@ norm bound, which holds from a margin `a_cert(n, b) ≈ n·log₂(n/2)/(2b)`). (
 Markov over the primes in a window bounds the excess zeros for all but a fraction `≈ 2^{−(b−λ)+(first moment)}` of admissible primes
 (`M.mass_theorem_horizon_average`) — per line, hence evidence only.
 
-*`\lemKleinFactor` — the Klein-four-group challenge factors over the orbits `[P]` (round note §183, harness `o026ur`).* On the level-2 line,
+*`\lemKleinFactor` — the Klein-four-group challenge factors over the orbits `[P]` (round note §184, harness `o026us`).* On the level-2 line,
 `γ(T) = ω·C(hole)·Π_o (1 − ζ^{a_o})^{n_o}/Dip(T)` with `ω ∈ μ_{2n}`, `a_o` the odd class of orbit `o`, `n_o` its number of pairs and
 `Dip(T) = 1 + Σ_{τ∈T}τ^{−1}`; by cyclotomic-unit independence distinct multiplicity vectors give non-associate constants. So the
 characteristic-zero distinct count at `(256, 3)` splits into an exact multiplicative part, capped at `3^{K−1}·2n = 2^{108.85}` for any fixed
