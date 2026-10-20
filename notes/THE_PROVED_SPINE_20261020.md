@@ -164,6 +164,15 @@ and (RB) ⟸ (L1) + (L2) + (L3) of §6. The known margin at the answer point is 
    against `B = 2^{126.857}` — rung 8193 unsafe **if** four of its hypotheses hold. Unresolved; quarantined both ways:
    `Q.mixed_stratum_reopens_the_answer_point`. The decisive check it names is a computation (sample pin-admissible configurations at
    `n = 256`, confirm certificates, count collisions). **Run it before any further work on (L1)–(L3).**
+   *Result (2026-10-20, `[M]`, lane X scratch `scratchpad/lanes/X/`, scripts `mixed256.py`, `mixed_skel.py`): run at `n = 128` and
+   `n = 256` (level 2, rung 3, rate ½, two 61-bit primes ≡ 1 mod n). Pin sufficiency 68 000/68 000 at `n = 256`, pin necessity
+   17 000/17 000 controls, the per-skeleton law `2^m·ρ·comp` matched quantitatively at `n = 128` (six skeletons) and without visible
+   collapse at `n = 256`, zero γ-collisions within or across skeletons, prime-independent on 3 400 cross-checks; exact
+   `LB(32) = 5.6486·C₁` (`lb32_exact.py`) against the draft's sampled 5.67. **No hypothesis of the draft fails at any size.** What the
+   sample cannot see: distinctness beyond `≈ 2^{31}` (birthday) and the sharing bound. What remains between the draft and
+   "`8193` unsafe": hypothesis 4, the level transfer `M = 2 → 8192` (tower invariance, `FINAL_IDEAS_20260927` §2, Lane A A45.1:
+   one step by the fold lemma, measured at level 2 → 4 on three twists, no written proof, no iteration). The mixed stratum lives in
+   O026 layers `≥ 3` (a mirror pair is two singles), which every proved bound excludes, so nothing proved contradicts it.*
 
 ---
 

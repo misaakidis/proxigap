@@ -2,6 +2,7 @@ import Proxigap.Basic
 import Proxigap.Code
 import Proxigap.Agreement
 import Proxigap.Challenges
+import Proxigap.PerCodeChallenge
 import Proxigap.KKH
 import Proxigap.Cartography
 import Proxigap.Johnson

@@ -52,6 +52,11 @@ moves down again.
 - **Next:** the draft's own check — sample pin-admissible configurations at n = 256, confirm each is a certificate,
   count collisions. The weakest hypothesis is the level transfer; transfers are where this repository has erred before
   (`K.coding.the_deployed_answer_rung_is_rung_three_at_level_256`).
+- **Result (2026-10-20) `[M]`:** the check was run at n = 128 and n = 256 (lane X; details in the spine §6.4). Pin sufficiency and
+  necessity exact on 68 000 / 17 000 samples, the per-skeleton law confirmed at n = 128, zero collisions. The draft survives; its
+  stratum is O026 layers ≥ 3 (a mirror pair = two singles), outside every proved bound. **The decisive remaining hypothesis is the
+  level transfer M = 2 → 8192** (tower invariance, `K.coding.tower_invariance_refutable_half_holds`, one step by the fold lemma,
+  no written proof, no iteration). Until it is settled, 8193 is a candidate, not a target.
 
 ### L1 · Every rich line is a carrier line — open
 
@@ -106,6 +111,12 @@ hard part.
 Over 𝔽_r, the bad parameters on carrier lines that are not exact certificates of a characteristic-zero lift stay
 within what L2 leaves. Sharpest form (H): at most √|X| = 2^125.8 hole sets T ⊂ μ_256 with the quadratic minor
 D(T) = e₂e₃ − e₁e₄ in the prime 𝔭_r.
+
+> *Correction (2026-10-20, later):* `e₂e₃ − e₁e₄` is the horizon **model** minor. The prize's true horizon minor is
+> `D_n = e_{2n}e_{2n−3} − e_{2n−4}e_{2n+1}` (framework §389 `[X]`, fold-clock §81), and at the deployed rung the statement is
+> rung three at level 256: two window minors on 125-subsets of μ_256 (spine §0, `K.coding.the_deployed_answer_rung_is_rung_three_at_level_256`).
+> Any (H)-statement, conditional theorem or computation targeted from this map must be on the true minor; the pairing lemma's
+> fence (`K.cyclotomic.the_pairing_lemma_closes_only_the_model_minor`) applies here too.
 
 - **Corpus:** `X.closing.L3`, `Q.reduction_adds_nothing_K`, `Q.no_resonance_at_the_horizon_H`,
   `Q.degree_one_prime_genericity`.

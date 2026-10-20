@@ -1,0 +1,46 @@
+|X| = 8008; D: exact zeros 296, H = max|c_i| = 11, max|c|_2 = 22.00, median |c|_2 (D != 0) = 5.10; e_1: exact zeros 56, H_E = 1
+[Q1] Lambda_C (minor): rank 8, index [Z^8 : Lambda] = 8, invariant factors [1, 1, 1, 1, 1, 2, 2, 2]
+[Q1] Lambda_C (minor): congruences <v, m> = 0 mod k from the dual generators: [(2, [1, 0, 0, 1, 1, 0, 0, 1]), (2, [0, 1, 0, 1, 0, 1, 0, 1]), (2, [0, 0, 1, 1, 0, 0, 1, 1])]
+[Q1] Lambda_E (linear e_1): rank 8, index [Z^8 : Lambda] = 2, invariant factors [1, 1, 1, 1, 1, 1, 1, 2]
+[Q1] Lambda_E (linear e_1): congruences <v, m> = 0 mod k from the dual generators: [(2, [1, 1, 1, 1, 1, 1, 1, 1])]
+[Q1] |Lambda_C^*/Z^8| = 8, |Lambda_E^*/Z^8| = 2   (8s)
+[Q2] p = 10177: quadratic spikes 128 in 8 orbits under multiplication by omega; corr(dist, |S_D|) = -0.290; mean dist of spikes 0.353 vs all 0.595; linear: spikes 384, corr -0.535, mean dist of linear spikes 0.455
+[Q2]   orbit rep a = 22: |S_D|/sqrt|X| = 4.02, dist = 0.341, nearest Lambda_C^* coset = [0.0, 0.0, 0.5, 0.5, 0.0, 0.0, 0.5, 0.5], offset = [0.002, 0.07, 0.18, -0.063, 0.103, 0.217, -0.105, 0.078]
+[Q2]   orbit rep a = 25: |S_D|/sqrt|X| = 4.80, dist = 0.499, nearest Lambda_C^* coset = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], offset = [0.002, 0.216, -0.091, -0.186, 0.072, -0.299, 0.04, -0.253]
+[Q2]   orbit rep a = 50: |S_D|/sqrt|X| = 5.02, dist = 0.302, nearest Lambda_C^* coset = [0.0, 0.5, 0.0, 0.5, 0.0, 0.5, 0.0, 0.5], offset = [0.005, -0.068, -0.183, 0.129, 0.144, -0.098, 0.08, -0.005]
+[Q2]   orbit rep a = 72: |S_D|/sqrt|X| = 6.95, dist = 0.293, nearest Lambda_C^* coset = [0.0, 0.5, 0.5, 0.0, 0.0, 0.5, 0.5, 0.0], offset = [0.007, 0.002, -0.003, 0.065, 0.248, 0.119, -0.025, 0.073]
+[Q2]   orbit rep a = 99: |S_D|/sqrt|X| = 5.87, dist = 0.316, nearest Lambda_C^* coset = [0.0, 0.0, 0.5, 0.5, 0.0, 0.0, 0.5, 0.5], offset = [0.01, -0.185, 0.059, -0.035, -0.034, -0.024, -0.222, 0.1]
+[Q2]   orbit rep a = 291: |S_D|/sqrt|X| = 4.21, dist = 0.361, nearest Lambda_C^* coset = [0.0, 0.0, 0.5, 0.5, 0.0, 0.0, 0.5, 0.5], offset = [0.029, 0.154, -0.283, 0.138, -0.04, -0.039, 0.044, -0.039]
+[Q2]   orbit rep a = 313: |S_D|/sqrt|X| = 4.69, dist = 0.329, nearest Lambda_C^* coset = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], offset = [0.031, 0.224, -0.103, 0.075, 0.063, 0.178, -0.061, 0.038]
+[Q2]   orbit rep a = 1264: |S_D|/sqrt|X| = 4.21, dist = 0.380, nearest Lambda_C^* coset = [0.0, 0.5, 0.5, 0.0, 0.0, 0.5, 0.5, 0.0], offset = [0.124, -0.02, 0.005, -0.19, 0.127, 0.147, -0.163, -0.168]
+[Q2] among the 5% of a closest to Lambda_C^* (dist < 0.444): 112 spikes of 128; mean |S_D| there 2.41 vs 0.99 overall   (12s)
+[Q3] distinct exact values incl. 0: 6113
+[Q3] pair mass total 64025248 (= |X|^2 - sum mult^2 = 64025248); |m|_2 of pairs: 10% / 50% / 90% quantiles at 3.5 / 7.5 / 15.0   (37s)
+[Q3] p = 257 (omega = 2): lambda_1(p_p) = 2.24; ball radius 7.45 (covers 74% of the nonzero c(T)): 149168 nonzero vectors of p_p, of which in Lambda_C: 17504 (shortest 2.83); accidents 0; colliding ordered pairs of distinct values 224576 vs random 249125 (ratio 0.90); distinct colliding differences inside the ball 22464
+[Q3]   shortest vectors of p_p in Lambda_C: [[1, 1, 1, -1, 0, 0, 0, -2], [1, 1, -1, 0, 0, 0, -2, -1], [1, -1, 0, 0, 0, -2, -1, -1], [-1, 0, 0, 0, -2, -1, -1, -1]]
+[Q3] p = 193 (omega = 3): lambda_1(p_p) = 2.24; ball radius 7.19 (covers 69% of the nonzero c(T)): 147760 nonzero vectors of p_p, of which in Lambda_C: 17424 (shortest 2.83); accidents 0; colliding ordered pairs of distinct values 300704 vs random 331737 (ratio 0.91); distinct colliding differences inside the ball 27760
+[Q3]   shortest vectors of p_p in Lambda_C: [[0, 0, -1, 0, 1, -1, 2, 1], [0, 1, -1, 2, 1, 0, 0, 1], [1, 0, -1, 1, -2, -1, 0, 0], [1, -2, -1, 0, 0, -1, 0, 1]]
+[Q3] p = 113 (omega = 35): lambda_1(p_p) = 2.24; ball radius 6.72 (covers 69% of the nonzero c(T)): 154816 nonzero vectors of p_p, of which in Lambda_C: 19056 (shortest 2.83); accidents 80; colliding ordered pairs of distinct values 565776 vs random 566595 (ratio 1.00); distinct colliding differences inside the ball 40824
+[Q3]   shortest vectors of p_p in Lambda_C: [[1, -1, -2, 0, 0, 0, -1, -1], [-1, 0, -1, 1, 0, -1, 2, 0], [-2, 0, -1, 0, -1, 1, 0, -1], [0, 1, 0, 1, -1, 0, 1, -2]]
+[Q3] p = 10177 (omega = 495): lambda_1(p_p) = 3.32; ball radius 11.80 (covers 92% of the nonzero c(T)): 150960 nonzero vectors of p_p, of which in Lambda_C: 18448 (shortest 4.69); accidents 0; colliding ordered pairs of distinct values 4352 vs random 6291 (ratio 0.69); distinct colliding differences inside the ball 1040
+[Q3]   shortest vectors of p_p in Lambda_C: [[1, 0, 0, 0, -1, 0, 2, 4], [-1, 0, 2, 4, -1, 0, 0, 0], [4, -1, 0, 0, 0, 1, 0, -2], [0, -1, 0, 2, 4, -1, 0, 0]]
+[Q4] 1188 primes; overall mean z = -0.559, sd = 0.702; fraction with z < -3: 0.010, z > 3: 0.003
+[Q4]   v_2(p-1) = 4: 589 primes, mean z -0.541, min -5.66, zero-accident primes 584
+[Q4]   v_2(p-1) = 5: 299 primes, mean z -0.538, min -8.92, zero-accident primes 297
+[Q4]   v_2(p-1) = 6: 154 primes, mean z -0.626, min -6.32, zero-accident primes 154
+[Q4]   v_2(p-1) = 7: 75 primes, mean z -0.613, min -3.47, zero-accident primes 75
+[Q4]   v_2(p-1) = 8: 32 primes, mean z -0.732, min -5.48, zero-accident primes 32
+[Q4]   v_2(p-1) = 9: 16 primes, mean z -0.502, min -1.00, zero-accident primes 16
+[Q4]   v_2(p-1) = 10: 14 primes, mean z -0.441, min -0.76, zero-accident primes 14
+[Q4]   v_2(p-1) = 11: 4 primes, mean z -0.405, min -0.65, zero-accident primes 4
+[Q4]   v_2(p-1) = 12: 3 primes, mean z -0.482, min -0.79, zero-accident primes 3
+[Q4]   v_2(p-1) = 13: 1 primes, mean z -0.434, min -0.43, zero-accident primes 1
+[Q4]   v_2(p-1) = 16: 1 primes, mean z -0.343, min -0.34, zero-accident primes 1
+[Q4]   omega_min in [2, 3): 1 primes, mean z -5.478
+[Q4]   omega_min in [3, 6): 4 primes, mean z -2.313
+[Q4]   omega_min in [6, 20): 9 primes, mean z -2.259
+[Q4]   omega_min in [20, 100): 44 primes, mean z -1.585
+[Q4]   omega_min in [100, 1000000): 1130 primes, mean z -0.495
+[Q4]   p < 2000: 34 primes, mean z -2.623; p >= 2000: mean z -0.498; zero-accident primes: [97, 193, 241, 257, 337, 401, 449, 577, 593, 641, 673, 769, 881, 929, 977, 1153, 1201, 1217, 1249, 1297, 1361, 1409, 1489, 1553, 1601, 1697, 1873, 1889, 2017, 2081]
+[Q4]   corr(z, log2 omega_min) = +0.430; corr(z, v_2(p-1)) = -0.021; corr(z, log p) = +0.613
+done in 154s

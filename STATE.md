@@ -1,3 +1,99 @@
+## 2026-10-20 (evening, session proxigap-05) — §181 and §182 banked; the 8193 test passed; the 2-adic descent for the sporadic part
+
+**§181 (`o026up`):** the exact distinct-challenge count of the Klein-four-group family at `(64, 32, 3)` is `1 686 268 908 = 2^{30.65}`
+among `3 865 732 032` members (all certificates), `2.29` per challenge against `1.71` at `(32, 16, 3)`; the `(256, 3)` attack needs at most
+`2^{25.25}` per challenge at `n = 256`, so the count does not refute `a* = 8193`; the last two doublings are extrapolation `[D]`. Engine,
+generator, per-task log and per-bucket summaries in `notes/o026_scripts/klein_census_20261020/`; the raw 59 GB is in
+`~/.cache/laneX_mixed64` and can be deleted (the harness `--full` regenerates it). **§182 (`o026uq`):** the parity descent: a Schur
+equation on `μ_{2^k}` is two bilinear equations one level down; every zero of `h₂` has an antipodally closed parity class and the other
+class solves the inhomogeneous equation one level down (the exotic zeros of fold-clock §82.3 included); the open step is a product of
+two subset sums equal to a given one, conjectured `2^{o(M)}` solutions per level (`M^{O(1)}` refuted: `24, 304, 13 920` unit
+`{0, ±1}`-vectors at `M = 8, 16, 32`). **Next:** the bilinear form of the open step for the general margin-2 window; the peer owns M1/M2 of
+§179; the Lean agreement-131 arm. **§184 (`o026us`, later the same evening):** the Klein-four-group challenge factors over the orbits as a product of cyclotomic numbers over a dipole sum; the `(256, 3)` count rests on unit relations among dipole sums (Conjecture U, the same associate-class question as §182's open step). Two sessions write round-note sections concurrently: check the last heading and `ls experiments/o026u*` immediately before writing (a §183 collision was renumbered on 2026-10-20). **§185 (`o026ut`, night): the programme for Conjecture A restated for every line** — torus engine first (Laurent, §179 initial forms, M1/M2), Galois descent second on isolated points only; subset-sum form for coordinate lines (half-shift-invariant signed convolutions); closed classes kill the odd component for every line, reflection graphs only on reciprocal lines; the forced dichotomy only in degree 2. Read the "Programme for Statement 4, restated" paragraph of the direction note first. Open: M1, M2 and the isolated-point count in descent form. The prize is not proved.
+
+## 2026-10-20 (late, session proxigap-05) — §178 banked; the Klein-four-group family is a product torsion coset; the strong-clause reduction's lemmas proved
+
+**Read first:** `notes/DIRECTION_FIVE_STATEMENTS_20261020.md` Statement 4 (`\lemBilinear`, `\lemRatio`, `\lemScalar`, the (β₁) test, the slice
+lemma with one class condition, "Conjecture A tested") and Statement 5 (lane C's prime sweeps), then round note §178 (harness `o026um`).
+**Banked:** §178 — height lemma; `E_fam` at `(256, 2)` of density `≤ 2^{−35.9}` with the exact per-octave form; the `(256, 3)` transfer at all
+but `2^{−91.5}` of admissible primes given the characteristic-zero count, with **proved** house bounds (replaces `2^{−81.2}`); `E_lin` stays `[D]`.
+**Proved (direction note):** the bilinear form of Flanders' theorem (common image / common kernel / separable), so the frozen-factor lemma is
+closed; on each torsion coset the bad challenge is one linear-fractional function of `e(T)`; the antipodal-scalar lemma: an antipodally
+closed part enters the window only through `q(y), q_0, q_m`, so the class congruence is the linear hyperplane `q_m = κ^m q_0` and the
+Klein-four-group family on the level-2 line is **one product coset per even size** (lane G: rank 1 at all random non-torsion points of the
+charged hyperplane at `N = 16, 32`, rank 2 off it, odd sizes empty) — `A_spor′` holds outright for it; the slice lemma with one class condition
+(`N/2 ≥ 2m + 2d`); the list version of the pull-back lemma. **Lane results:** Conjecture A survives at `N = 16` on all 349 440 sparse lines
+and both margins, zero sets all torsion cosets read on cores, the margin-2 two-term line's zero set exactly the charge coset with 448
+challenges (lane T); Conjecture B's zero count equals the characteristic-zero count at every prime above the height at `N = 16, 32`, the
+exceptional primes exactly the norm divisors (lane C); `(64, 32, 3)`: certificates `3 865 732 032 = 2^{31.85}` exact, distinct count bracketed
+`[2^{29.6}, 2^{31.85}]`, final count still running (lane X); `f₂(32, ½) = 5 992 353` per class. **Withdrawn:** my "mixed types add no
+challenges" and the homogeneity argument for frozen cosets (both in the note with `[X]`). **Next:** read lane X's count and settle `8193`;
+general lines: Conjecture A′ (peer's (M1), (M2), sporadic count) — the mechanism to generalise is `\lemScalar` (which syndrome shapes make a
+subgroup part act by scalars); Lean agreement-131 arm. Lane B's closed-form sharing predicts, for the peer's exact count at `(64, 32, 3)`: `s_cross(64) = 1.055 [1.045, 1.10]`, i.e. about `1.73·10^9 [1.66, 1.76]` distinct values in the mixed stratum (refuted if `s_cross(64) ≫ 1.1`); at `(256, 3)` it gives `|V| ≈ 2^{144.0}`. The Markov transfer lemma is banked as §180 (`o026uo`; §178/`um` were taken concurrently by the other session). Second moment over primes banked as §183 (`o026ur`; §181/§182 taken concurrently). Next free: check main (≥ §184, letter ≥ `us`). The prize is not proved.
+
+## 2026-10-20 (night, session f8) — Conjectures A and B strategy note; §179 banked; owed items
+
+**Owed (running, days):** the level-512 margin-5 box-emptiness enumeration at `r` (lane G, `…/c8845839-…/scratchpad/lanes/G/even512/`, `status82.sh`, ETA 2–8 days); if empty, bank it as a round-note section with `harness_even512.py`: `δ* < 0.490234` at `r`. Also `notes/APOLAR_FORM_20261020.md` (the prize in apolar form: Statement S + Conjecture AB).
+
+**Read first:** `notes/CONJECTURES_A_B_STRATEGY_20261020.md` (B with the random term `|X|/p^{a−1} + C√|X|`, six forms, refutation regimes,
+proof levels, the aliasing idea; A split A_pos / A_spor′ with the initial-form theorem of round note §179 / harness `o026un` proved and
+(M2) the one exactly stated missing lemma). **Owed:** §178 (Markov transfer for ratio families, harness `o026um`, lane B draft in session
+f8's scratchpad `…/c8845839-…/scratchpad/lanes/B/`); comparison of B's closed-form sharing `s(N)` with the ended peer session's exact
+distinct count at `(64, 32, 3)` (`…/f1c64680-…/scratchpad/lanes/X/`); lane M's collision statistic `K(p)` and small-ω primes at conductors
+16/32 (`…/lanes/M/DRAFT_collision_check.md`). Next free: round note §180, harness letter `uo`. The prize is not proved.
+
+## 2026-10-20 CHECKPOINT (orchestrator session proxigap-05 + eight standing lanes; peer session proxigap-f8 collaborating by cross-session messages, user-authorised): the chain restated as five parametric statements in standard terminology; `a^* = 8193` under challenge; three of the day's own `[P]` claims retracted by review
+
+**Read first:** `notes/DIRECTION_FIVE_STATEMENTS_20261020.md` (statement of record: §0 parameters and short names, §1 the five statements,
+§7 the prize instance, §8 glossary — the body uses only standard terms), then `notes/THE_PROVED_SPINE_20261020.md` §6.4 (the mixed-stratum
+check), round note `notes/PRIZE_PROOF_O026_20260902.md` §176 (pull-back lemma, harness `o026uk`) and §177 with its two addenda (attack
+exponents, harness `o026ul`), `notes/AGAINST_THE_PRIZE_PAPER_20261020.md` (position against ePrint 2026/680), `notes/SUBPROBLEM_MAP_20261020.md`
+(R section updated). Lean: `Proxigap/PerCodeChallenge.lean` (the per-code grand challenges; `Challenges.lean`'s uniform predicates documented
+as a different, degenerate statement).
+
+**Proved this day:** `\lemPullback` (§176): badness pulls back along `x ↦ x^P` at the same radius, so the MCA error is non-increasing in the
+conductor at fixed rate, field and radius; the mixed-stratum draft needs no level transfer. `\lemOnePoint` (peer f8, verified): for any linear
+code with `d(C) ≥ t + 3` (RS: margin `≥ 2`), any line, any field, a core has `≤ 2` extensions to a rank-`≤ 1` set or all of them. Statement 3
+coordinate-free: a bad challenge is an incidence of the line's syndrome plane with a `t`-secant flat of the parity-check columns (for RS the
+torsion secant flats of the rational normal curve, Plücker coordinates = Schur polynomials). `\lemSubgroup`, `\lemMirror`, `\lemSlice`,
+`\lemRowId` (reflection and antipodal cases; Klein-four-group family under a freeness proviso), the density-one case of the strong clause
+(Flanders–Atkinson; gap only at general rate). Attack exponents `c(a) = 2a·h(a) ∈ [2.8, 4]` for `a ≤ 8` with rate-free pattern lists, a new even
+family at `a = 5` with cyclotomic-unit values (§177). Mixed-stratum draft survives its direct check at `n = 256` (pin rule exact on 68 000,
+zero collisions) `[M]`.
+
+**Retracted this day `[X]`:** the two-position lemma (replaced by the line-specific support lemma: `R(w) = (e_{t−1}, e_t, 0^{a−4}, e_0, e_1)`,
+no bad challenge at margin `≥ 6` on that line, `(0,0)` at `(32,6),(32,7)`); "the fully degenerate locus is at most a single coset" (it is the
+coset-difference family, `μ_16 ∖ μ_4`); "a unit-product subfamily is certifiably distinct" (non-vanishing is free, distinctness is not); the
+count recursion of 3½ as an induction (vacuous); my reduction of the strong clause needs a frozen-factor lemma for mixed-type cosets.
+
+**Status of the answer point:** unconditional `0.31 ≤ δ*_mca < 0.4922` (Johnson/DKT below; `(256, 2)` attack with `3^{82}` values distinct
+mod `𝔭_r` above). `(256, 3)` (deployed margin 12288, `δ = 0.4883`): characteristic-zero set count `2^{143.08}/s` `[C]` (law confirmed at
+`N = 128`); **given the characteristic-zero distinct count `|V| ≥ 2^{128}`, attacked at all but a `2^{−81}` fraction of admissible primes
+`[P | count]` (Markov form of the height lemma, house `≤ 2^{63}`); at `r` `[D]`, no feasible certificate (ratio values).** The window
+`[0.4842, 0.4883]` is conditional on Conjectures A and B (lower end), on no new row mechanism, and on the `(256, 3)` count (upper end); none
+of its endpoints is asserted by a harness. `a^* = 8193` stands only until the `(64, 32, 3)` exact distinct count (lane X) and the Klein law at
+`N = 128` are in.
+
+**Conjectures named:** A (`A_pos`: positive-dimensional torsion cosets of the incidence variety are of pair/coset type — attack by the
+Newton-polytope form of the torsion-coset criterion; `A_spor′`: maximal cosets of small dimension number `2^{o(N)}` — only an exhaustive count
+can refute, the six seven-sets of fold-clock §82.3 are the known instances); B (excess zeros `≤ √|X|` outside explicit `E`), B′
+(multiplicativity on orbit families), G (sporadic part of the induction run over `F_p` with the gap base certified by `λ₁`).
+
+**Pending at the end of the session (lane scratch dirs under the session scratchpad `…/f1c64680-…/scratchpad/lanes/`, logs persist; the lane
+agents do not):** lane T — Conjecture A refutation test at `N = 16, 32` (monomial, sparse-Plücker, random lines; hyperplane maximum at `N = 16`,
+`a = 2`), `N = 32` enumeration > 2 h; lane C — Conjecture B across all primes `≡ 1 (mod 16)` up to `2·10^6`, B′ factorisation, the parametric
+antipodal-pair family `f₂(N, ρ)`; lane X — exact distinct count at `(64, 32, 3)` (sort-based, `≈ 1.5·10^9` values); lane G — span of κ-symmetric
+locator images = κ-palindromic space at `N = 16, 32`; Flanders conclusion on the Klein line. Peer f8's lanes: K (done), L (Newton-polytope test
+of `A_pos` at `N = 16` incl. the exotic seven-sets, relation lattice of zero sets), B (sharing estimate at `N = 128`).
+
+**Next actions, in order:** (1) read lane X's count; restate `(256, 3)` and the window accordingly; (2) fold in T, C, G, L results; (3) bank the
+height lemma and `E_fam`, `E_lin` with a harness (reviewed, fixes listed by lane R: `E_all` vs `E(g₀)`, PNT `[D]`, `≥ 8` finite inputs), the list
+version of `\lemPullback`, the DKT row once the PDF is in `refs/`; (4) `terminal-lean`: add the agreement-131 arm (cell `(256, 3)`), T4 is refuted by
+the `(256, 2)` attack; (5) A2 for `H = μ_M ⋊ ⟨reflection⟩`; the frozen-factor lemma; then `A_pos` by the Newton-polytope criterion and `A_spor′` by
+exhaustive count at `N = 32`. Rules in force: parametric, instance only in a final section; general first (any linear code → MDS → RS →
+char 0 → all primes outside `E` → instance); standard terms only; no subfamily censuses as arguments; reviewer and harness gates on everything
+including the orchestrator's own lemmas (three were wrong today). **The prize is not proved.**
+
 ## 2026-10-20 (later) — the list follows MCA one rung later (round note §175, harness o026uj; o026ug and o026uh on main are other harnesses; next free letter o026uk)
 
 **`[X]` the note below's "R536 `[X]`" and `[C]` 4114.** Product words attack the list through rung `a^*_{MCA} − 2` at every rate (`8191`; `4095` at 1/16), with lists `≥ 2^{129.98}`; the list answer is `a^*_{MCA} − 1` given CA safety of `RS[n/2−1]` at `a^*_{MCA}`. There is no separate list problem: it is (RB) for the neighbouring dimension. O6 stays closed in the prize range. The prize is not proved.

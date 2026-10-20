@@ -12,6 +12,21 @@ evaluation domains, and all dimensions realizing a given constant rate
 challenge at rate `ρ`; the challenge itself is to determine
 `δ*_C = sup {δ | MCABoundHolds ρ δ ε*}` — pinned down here by the pair
 (`GrandMCAChallengeAnswer`).  Similarly for list decoding.
+
+**Correction (2026-10-20 audit; nothing below is changed, the definitions are
+used downstream).**  The predicates in this file are *uniform* over all smooth
+domains of all sufficiently large fields.  The paper's challenge is **per code**
+(`δ*_C` for a given `C = RS[F, L, k]`, regime `k ≤ 2^40`, `|F| < 2^256`); its
+"assuming `|F|` sufficiently large" is a per-code caveat, not a uniform prefix.
+The uniform MCA rendering is degenerate: for a smooth domain of small index in
+its field (Proth primes `p = c·2^m + 1`), Lemma 4.16 below gives
+`ε_mca ≥ ⌊δn⌋/|F| ≈ δ/c > ε*`, so `MCABoundHolds ρ δ εstar` fails for every
+`Q₀ ≤ 2^{400}` and every `δ ≥ 2^{-117}`.  The faithful statements are
+`Proxigap.Domain.IsMCADeltaStar` / `IsDeltaStar` (and their grid versions, since
+the literal "largest δ" has no solution on the `1/n`-grid — Remark 4.2), named
+in the paper's words with the regime in `Proxigap.PerCodeChallenge`.  The
+uniform list predicate is not degenerate (lists below Johnson are field-free),
+but it loses the field dependence of `δ*_C`.
 -/
 import Proxigap.Agreement
 

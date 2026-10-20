@@ -120,6 +120,12 @@ starts `s ≡ 2 mod 4` is `41·√|Z|` at every prime — an *exact* family (vir
 configurations, density `2^{−8.8}`) that the second minor kills exactly (§395). So (SR) must be read **off the exact zero set**:
 at level `256` the field content is (a) accidents of the second minor on that exact family — one equation on `≈ 2^{243}` sets, where
 (SR) needs `c ≤ 4.4` — and (b) common accidents of both minors off it, `2^{−260}` in the random model.
+*Correction (2026-10-20).* The one-class horizon statement above, and (H) in its §65 form, are written on the horizon **model**
+minor `e₂e₃ − e₁e₄` (126-subsets of `μ_{256}`). The prize's true horizon minor is `D_n = e_{2n}e_{2n−3} − e_{2n−4}e_{2n+1}`
+(framework §389 `[X]`, fold-clock §81), and at the deployed rung the statement is rung three at level 256 — two window minors on
+125-subsets (`K.coding.the_deployed_answer_rung_is_rung_three_at_level_256`). The averaged theorem (§12) transfers verbatim to any
+2×2 minor in the `e_j` of a 126-set (same height bound), with `Z₀` replaced by the true minor's exact-zero set; the per-prime (L3)
+must be stated and counted on the true minor. The prize is not proved.
 *Missing.* Any per-prime statement for general horizon pencils above the height horizon. Closed routes that must not be retried:
 sign-layer anti-concentration (§394.5), moment methods beyond the square root (§394.5, `K.coding.moment_method_closed_with_an_exact_criterion`),
 Fourier on the moment cube (§296), metric/SDP (§268, `K.coding.combinatorial_packing_route_is_dead`), symmetry alone (§§371, 386).

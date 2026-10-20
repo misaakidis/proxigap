@@ -1,0 +1,438 @@
+# Conjectures A and B: statements, equivalent forms, refutation regimes, intuition, proof routes (2026-10-20)
+
+Companion to `notes/DIRECTION_FIVE_STATEMENTS_20261020.md` (Statements 4 and 5). Standard terminology; parameters `(N, a, ρ, b, λ)`
+throughout, the prize instance in §6 only. Tags as in `AGENTS.md`. Owner of Conjecture B: session proxigap-f8. **The prize is not proved.**
+
+## 0. Objects
+
+`C = RS[F, μ_N, ρN]`, margin `a`, error sets `T ⊂ μ_N`, `|T| = t = (1−ρ)N − a`, `X` = all of them (`|X| = C(N, t)`). Parity-check columns are
+the points `ν(x)` of the rational normal curve; `col(H_T)` is the `t`-secant flat at `T`; a line with syndrome plane `Π` has `T` as a bad
+error set iff `dim(Π ∩ col(H_T)) = 1` with `w̄ ≠ 0` (Statement 3). For a line spanned by two frequencies the condition is the vanishing of
+`a − 1` window minors `D(T)`, two-column Schur polynomials `s_λ(T) ∈ Z[ζ_N]`; for a general line, an `(a−1)`-dimensional space `Q` of such
+quadrics in `e(T)` with the syndromes as coefficients. `Z₀` = zeros in `Z[ζ_N]`; zeros over `F_p` are zeros modulo `𝔭_p = (p, ζ_N − ω)`.
+
+## 1. Conjecture A (characteristic zero), state after 2026-10-20
+
+**One statement.** For every space `Q` of window quadrics, the `t`-subsets of `μ_N` whose `e`-vectors lie on `Q` number at most
+`N^{c(a,ρ)}·max|𝓕|`, the maximum over torsion-coset families inside `Q`. Split: **A_pos** — every positive-dimensional maximal torsion
+coset of the incidence variety is of pair or coset type (relations `x_i x_{i′} = ζ x_e²` about a centre `e`, `x_i = −x_{i′}`, `x_i^M = x_{i′}^M`), up
+to `O(1)` coordinates; **A_spor′** — the maximal torsion cosets of dimension below `d₀` number `2^{o(N)}` (this, not "isolated points are
+few", is what the reduction of the strong clause consumes).
+
+**Proved today `[P]`** (round note §179, harness `o026un`): the initial-form theorem — on a torsion coset the top-degree part of `s_λ`
+factors over the tied groups (branching rule) — hence *ties are necessary* (a coset with pairwise independent coordinates is never in the
+variety; isolated zeros are the only untied ones), the antipodal criterion (`j + j′` odd), the coset-union criterion (`(j, j′) mod M ∉
+{(0,0),(1,M−1)}`), the Δ-cone (relations are homogeneous: mirror pairs have a centre), the block lemma (separable blocks split the
+condition into shifted windows; inseparable = mirror configurations). Also: the one-point lemma for every linear code with
+`d(C) ≥ t + 3` (Statement 3½); the density-one case of the strong clause (slice lemma + rank-≤1 subspaces) on the visible residue classes
+(no gap at rate ½).
+
+**Open, exactly stated.** (M2) an affinely inseparable character configuration in the variety is a mirror configuration about one
+centre; (M1) fold-clock §85.2; the sporadic count (A_spor′). The strong clause reduces to A_pos + A_spor′ + a *frozen-factor lemma*
+(the rank-≤1 subspace theorem needs a linear space; for mixed-type cosets the locator image is a product variety, so apply it with one
+factor frozen and control how the image line moves — owed).
+
+**Strategy.** Prove (M2) symbolically by the same initial-form method (vertices of the projected Newton polytope; the six-term mirror
+expansion gives the three conditions `s⁰, s¹, s²`); do not census. For A_spor′ no tool exists; the only use of computation is a
+refutation attempt at `N = 32, 64` (sporadic zeros growing exponentially would kill the first clause).
+
+## 2. Conjecture B (reduction modulo the prime) — the statement with the random term
+
+> **B(N, a, p):** `#{T ∈ X : D(T) ≡ 0 (mod 𝔭_p)} ≤ |Z₀| + |X|/p^{a−1} + C·√|X|`.
+
+The earlier "`≤ √|X|`" is the horizon case `p ≈ |X|`, `a = 2` and is false at small `p` without the random term.
+
+**Equivalent and neighbouring forms.**
+1. Exponential sums: `#zeros = |X|/p + p^{−1}Σ_{ψ≠1} S(ψ)`, `S(ψ) = Σ_T ψ(D(T))`; B ⟸ `|S(ψ)| ≤ √|X|·N^{O(1)}` (sufficient).
+2. Collisions: `#{D = v}² ≤ Coll := #{(T,T′): D(T) ≡ D(T′)}`; B ⟸ `Coll ≤ K(|X|²/p + |X|)`. Information-theoretically: the pushforward of
+   uniform(`X`) under `D mod p` has min-entropy `≥ ½log₂|X|` — the window minor is a deterministic condenser losing at most `b/2` bits.
+3. Prime divisors: no degree-one prime of norm `≥ 2^b` divides more than `√|X|` of the nonzero algebraic integers `{D(T)}`.
+4. Equidistribution: the `F_p`-points of `{D = 0} ⊂ G_m^t` (`≈ p^{t−1}`, Lang–Weil) are equidistributed in the cosets of `μ_N^t`. The
+   subgroup has index `(p−1)/N ≫ √p` per coordinate: **Weil–Deligne is vacuous; only sum-product (Bourgain–Glibichuk–Konyagin)
+   applies, with `p^{−ε}` savings against the `2^{−(b−λ)}` needed.** This is the cleanest statement of the difficulty.
+5. Coding: the `(k+2)`-dimensional code `C + ⟨u, w⟩` has no more weight-`t` words than the structured ones plus `C(N,t)/p^{a−1}`
+   (cosets of RS along a line are "almost MDS"); via MacWilliams, a statement on codimension-2 subcodes of the dual RS code.
+6. Poisson (campaign): over admissible primes the accident count per rotation orbit is Poisson with mean `|X|/(N p^{a−1})`.
+
+**What is proved.** Level 1: for a fixed line, all primes but a density set (Markov on the height lemma: fraction `2^{−(b−λ)+O(log)}`;
+the Markov form for bounded-house *ratio* families gives the (N, 3) family at all but `2^{−81}` of admissible primes given its
+characteristic-zero count — lane B, §178 owed). Level 2 (B′, multiplicativity on orbit families): on the attack-carrying families the
+values are unit products (margin 5), algebraic integers (margins `≥ 4`), or chord-product/dipole-sum ratios (margin 3 pinned class);
+non-vanishing modulo `𝔭_p` is free for units, **distinctness is not** (the unit group reduces into `F_p^×` with a large kernel). Crystal
+primes `p = y^{N/2}+1`, `y >` height: accidents = exact zeros `[P]`; none exist at 255 bits.
+
+**Refutation regimes.** Testable only at small conductor; at `N = 32` the accident counts over admissible primes are Poisson with
+dispersion one (framework §370/§373). Untested and cheap (lane M running): the collision statistic `K(p) = Coll·p/|X|²` over all
+admissible `p` at `N = 16` (and a sample at 32), and the small-`ω` primes `p | Φ_N(y)`, `y <` height — the digital regime below the crystal
+threshold. At the horizon no search is possible (expected accidents at the prize prime `1/8`; a violation is structural). A counterexample
+must be a prime where the Schur polynomials at torsion points vanish on an exponential family beyond characteristic zero; every known
+structured prime (crystal, resonant short vectors at layer one, rotation/Galois symmetry) goes the other way or is confined to a thin layer.
+
+**Why it should hold.** The averaged theorem has enormous room; a failing prime needs a conspiracy between `𝔭_p` and the Schur structure
+at torsion points, and in form 4 "aliasing" of a hypersurface against a tiny subgroup happens only along symmetries the hypersurface has.
+Counter-weight: the horizon is exactly `|X| ≈ p`, where `b/2` bits of cancellation are needed in a sum over a product of tiny
+multiplicative subgroups — no single-prime theorem of that strength exists for any natural family (Gauss periods of a 256-element
+subgroup included).
+
+**Proof routes, in order.** (i) Bank level 1 as the theorem with its density (done in part; §178 owed). (ii) B′ symbolically on orbit
+families for non-vanishing; distinctness only by the Markov transfer. (iii) The single-prime core: must beat Weil in the small-subgroup
+regime. The one mechanism-level idea (unproved): an **aliasing lemma for the second moment** — for the linear statistic `e₁(T)` the only
+large Fourier coefficients are Dirichlet approximations `a` with all phases `aω^i/p` aligned (short vectors of the dual lattice, `O(1)` of
+them, each divided by `p`, hence harmless); the quadratic analogue would bound the number of characters `a` for which `a·D` is well
+approximated by a function constant on cosets of a sublattice of `Z[ζ_N]`, by geometry of numbers. (iv) If (iii) fails, the honest
+parametric theorem is the random-prime form: with probability `1 − 2^{−(b−λ)+O(log)}` over an admissible prime, the field half holds; for a
+named field B stays the campaign's one named conjecture, in the class of single-prime equidistribution over small subgroups.
+
+**Pictures at `N = 16` (cell (16, 2), 8008 error sets; `notes/o026_scripts/conjB_plots_20261020/`, 2026-10-20 night) `[T]`.** Spectrum: at a generic
+prime in the horizon regime (`p = 10177`, `|X|/p ≈ 0.8`) the quadratic minor has fewer and lower Fourier spikes than the linear statistic
+(128 vs 384 above `4√|X|`, max `≈ 7√|X|` vs `28√|X|`) and only a quarter of them at the linear (Dirichlet) frequencies — so the aliasing route
+cannot borrow the linear statistic's frequencies; it needs the quadratic spikes' own lattice. Small-`ω` primes (`257`, `ω = 2`; `193`, `ω = 3`):
+flat spectra and **zero accidents against 31 and 41 expected** — at this height they are already crystal primes, the safest, not the
+dangerous ones; the digital regime proper needs larger `N`. Height: at `p ≈ |X|` 82 % of the sets are protected by the norm bound (each
+such minor in at most one prime of that size). Two conjugate prime ideals: uniform Poisson scatter at 97, 113, 193, 241, no structure; the
+only over-dispersion is value sharing within rotation orbits (113: 80 accidents = 5 orbits, Poisson 68).
+
+**Second batch at `N = 16` (same directory, `Q2`–`Q4`) `[T]`, and one retraction.** (i) **Lattice-rule identity.** With `c(T) ∈ Z^{N/2}` the
+coefficient vector of `D(T)` and `θ(a) = a(1, ω, …, ω^{N/2−1})/p mod 1`: `S_D(a) = Σ_T e(⟨c(T), θ(a)⟩)` and `Coll(p) = Σ_{m ∈ 𝔭_p} r(m)`,
+`r(m) = #{(T,T′): c(T) − c(T′) = m}` — the spectrum is the Fourier transform of the fixed characteristic-zero set `C` sampled on a rank-one
+lattice whose dual is `𝔭_p`; B says `𝔭_p` captures no more of the difference mass than a random index-`p` lattice. (ii) **The difference
+lattice is 2-adic:** `Λ_C = (1 − ζ)³Z[ζ]` for the minor (`[Z⁸ : Λ_C] = 8`, the three mod-2 characters `D(1) ≡ D′(1) ≡ D″(1)/2 ≡ 0`), `(1 − ζ)Z[ζ]`
+for the linear statistic. (iii) **Spike geometry confirmed:** 112 of the 128 quadratic spikes at `p = 10177` lie in the 5 % of frequencies
+nearest `Λ_C^*`, three orbits on the trivial coset (the ones shared with `e₁`) and five on half-integer cosets of `Λ_C^*/Z⁸` — aliasing
+through the 2-adic congruences; nearness is necessary, not sufficient. This is the aliasing lemma in the right coordinates: large
+`|S_D(a)|` only near the dual of the `(1 − ζ)`-adic difference lattice. (iv) **`[X]` the "small-`ω` primes are crystal-like" reading above:**
+at `N = 16` the norms satisfy `|N(D(T))| ≤ 2^{16}` (median 544), so only the seven split primes dividing some norm (17, 113, 353, 433, 1009,
+1777, 4513) can have accidents at all — 257 and 193 divide none; the zero counts are the norm wall, not a crystal phenomenon, and the lattice
+`𝔭_p ∩ Λ_C ∩ Box(2H)` does not distinguish them (≈ 17–19k vectors at every prime). A Poisson test of B needs `log|N(D)| ≫ log p`, i.e.
+conductor 32 (lane M's run, interrupted by the usage limit; partial output in its lane directory).
+
+**The circle-method form of B (2026-10-20 night) — reduction `[P]`, inverse theorem `[C]`.** Notation: `n = N/2`, `c(T) ∈ Z^n` the
+power-basis coefficients of `D(T)`, `μ = Σ_{T ∈ X∖Z₀} δ_{c(T)}`, `μ̂(θ) = Σ e(⟨c(T), θ⟩)` on `R^n/Z^n`, `W` the spread of `c(T)`.
+*(R1) Sampling identity.* `#{T : D(T) ∈ 𝔭_p} = |Z₀| + p^{−1}Σ_{a ∈ F_p} μ̂(θ_a)`, `θ_a = a(1, ω, …, ω^{n−1})/p`, and `{θ_a} = 𝔭_p^*/Z^n` where the
+coefficient-dual of an ideal is the coefficient lattice of `𝔞̄^{−1}` (power basis trace-orthogonal, different `(n)`).
+*(R2) Major arcs are never sampled `[P]` ⟨every `p`⟩.* For every ideal `𝔞` coprime to `p` and `a ≠ 0`, `dist(θ_a, 𝔞^*) ≥ (p·N𝔞)^{−1/n}`
+(a nonzero element of `(𝔭̄_p𝔞̄)^{−1}` has norm `≥ 1/(pN𝔞)`; AM–GM on the embeddings gives `‖c‖ ≥ |N|^{1/n}`); sharp up to `√n` (Minkowski).
+*(IT) Inverse theorem `[C]`, field-free.* `|μ̂(θ)| ≥ K√|X|` (`K = N^{O(1)}`) only within `r₀ ≍ 1/W` of (a) `𝔞^*` for an ideal of norm
+`≤ Q` (arithmetic: the bias of `D` modulo small ideals, e.g. the `(1 − ζ)`-adic congruences, `Λ_C = (1 − ζ)³` at `N = 16`), or (b) the
+annihilator subtorus `M_𝓕^⊥` of the value lattice of an orbit family `𝓕` with `|𝓕| ≥ √|X|` (symmetry).
+*Corollary `[P]` given (IT).* If `1/W ≪ (pQ)^{−1/n}` (at the prize `2^{−40}` against `2^{−2}`), B holds at every prime of the octave outside
+the explicit set where `L_p` meets a family subtorus (heights of `M_𝓕`'s generators — Conjecture B′). The prime is gone: (IT) is a
+statement about one trigonometric polynomial on `T^n`, the Fourier-side twin of Conjecture A (coherent sets of every character are
+arithmetic or patterned), and equivalent in strength to "D is equidistributed with square-root error modulo every ideal of norm in `[Q, W^n]`".
+*Necessary conditions:* characteristic-zero value multiplicities `≤ K√|X|` and `Coll(0) ≲ K²|X|`.
+*What is provable:* (R1), (R2); the major-arc bumps (a local limit theorem for `c(T)` on its lattice coset, via symmetric-function moments);
+the family subtori (B′). *Open core:* the minor-arc bound at square-root strength. One-point differencing (Statement 3½ in coordinates)
+gives `|μ̂| ≲ |X|·N^{−1/2}` per step — a power saving, `2^4` against the `2^{126}` needed; classical analogue: square-root minor-arc bounds are
+known for quadratic Weyl sums (theta transformation) and open in higher degree, and `D` has degree `≈ t` in the indicator variables.
+*Tests.* (1) The running conductor-32 sweep: the comb teeth should disappear once `1/W ≪ (8p)^{−1/16}` — a prediction of (R2), with the cutoff
+prime computable from `W(32)`. (2) Field-free: `μ̂` at random `θ ∈ T^{16}` (Rayleigh law with `σ² = Coll(0)/|X|`) and gradient ascent of `|μ̂|²`
+from many starts; classify every large value as (a), (b) or unexplained — an unexplained one refutes (IT) and names the primes whose `L_p`
+pass near it. (3) Bump profiles at `𝔞 = (1 − ζ)^j`, `j ≤ 6`, and small split primes: heights = biases of `D mod 𝔞`, widths vs `1/W`.
+
+**B as a physics problem (2026-10-20 night) `[D]` — one dictionary, one inequality.**
+*Optics of a bad challenge.* For an error set `T` the syndrome quotient `V_T` is the space of observable modes; the line's two words give
+two fields `ū, w̄ ∈ V_T`. `γ` is bad iff `ū + γw̄ = 0` with `w̄ ≠ 0`: **complete destructive interference** of the two beams at relative
+amplitude `γ` — a dark fringe — although neither beam is dark (both dark = correlated agreement). Rank exactly one = the two fields are
+parallel, i.e. carry the same polarization state in mode space, and `γ` is that state as a point of `P¹(F)` (the Poincaré/Riemann sphere);
+at margin 2 the window minor is the `2 × 2` determinant whose vanishing is the light-cone condition of fully polarized light. MCA safety =
+"no accidental dark fringes"; Conjecture B = dark fringes modulo the prime are no more frequent than `1/p`.
+*Diffraction.* `μ̂` is the structure factor of the scatterer set `C = c(X) ⊂ Z^n`; the accident count is its average over the reciprocal
+lattice of the probe sublattice `𝔭_p` (Poisson summation, (R1)). Bragg peaks = the biases of `D` modulo small ideals (arithmetic long-range
+order; `(1 − ζ)³` at `N = 16`), Debye–Scherrer ridges = the orbit families (crystalline grains, each with its own value lattice), diffuse
+background = the amorphous bulk. Peak width `≈ 1/W` is the Scherrer finite-size width; (R2) says the probe's reciprocal points never
+satisfy a Bragg condition of a small ideal.
+*Speckle — the physical reason for the Poisson form.* The diffuse background of an amorphous scatterer set is fully developed speckle:
+Rayleigh amplitudes, exponential intensities, contrast 1, grain size `≈ 1/W`. The norm bound makes the probe spacing `p^{−1/n}` exceed the
+grain size whenever **`W ≫ p^{1/n}`** (the minor's coefficients are far larger than the Minkowski radius of the prime: `2^{40}` vs `4` at the
+prize, `11` vs `3` at `N = 16`, where it fails and the norm wall governs). Then the `p − 1` samples are independent grains, and
+`A(p) − |Z₀| − |X|/p = p^{−1}Σ_{a≠0} μ̂(θ_a)` is a sum of independent speckle amplitudes: Gaussian with variance `Coll(0)/p ≈ |X|/p` — the
+**Poisson law**, much stronger than the `√|X|` of B. One inequality gives both "no Bragg hit" and "independent grains".
+*Failure modes = partial coherence.* A crystalline grain (orbit family `𝓕`) adds a coherent amplitude on its ridge; a probe point near the
+ridge sees Fano interference between that discrete contribution and the speckle continuum, with asymmetry parameter `q ≈ |𝓕|/√|X|`.
+Coherent build-up over many probe points needs **phase matching**: the probe is a rank-one lattice, a closed line wound on the torus with
+direction `v_ω`, and it stays on a ridge only if the family's value lattice lies in `𝔭_p` — the exceptional set `E` is the set of
+phase-matched primes, decided by B′.
+*Polarization channels.* A split prime has `n` conjugate degree-one ideals (the `n` identifications of `ω`), counts are Galois-invariant
+(unpolarized light); an accident in one channel requires `p | N(D)`, the product over all channels — the norm wall is the statement that a
+dark fringe needs enough total intensity across the channels. The linear statistic is the opposite extreme: its structure factor is
+*stealthy* (super-cancellation by Jensen's formula, far below the speckle floor) — B needs only speckle, not stealth.
+*Tests.* Speckle contrast `C = σ_I/⟨I⟩` on random `θ` (prediction 1), grain size vs `1/W`, gradient search for unexplained peaks, Fano scans
+across a family ridge (lane B, conductor 32).
+
+**Physics formulas for B (2026-10-20 night).** `n = N/2`, `c(T) ∈ Z^n`, `X′ = X ∖ Z₀`, `M = |X′|`, `μ̂(q) = Σ_{X′} e^{2πi⟨q,c(T)⟩}`.
+* Structure factor and Patterson function: `S(q) = |μ̂(q)|²/M = M^{−1}Σ_m r(m)e^{2πi⟨q,m⟩}`, `r(m) = #{(T,T′): c(T) − c(T′) = m}`; sum rule `∫S = Coll(0)/M`.
+* Poisson summation over the probe `[P]`: `#{c(T) ∈ 𝔭_p} = p^{−1}Σ_{q ∈ 𝔭_p^*/Z^n} μ̂(q)`, `Coll(p) = Σ_{m∈𝔭_p} r(m) = (M/p)Σ_q S(q)`.
+* Laue `[P]`: `S(q) = M` iff `q ∈ Λ_C^*`. Debye–Waller `[D]`: `S(q* + δ) ≈ M·exp(−4π²δᵀΣδ)` (`Σ` = covariance of `c(T)`), FWHM `√(ln 2)/(πσ_e)`
+  (Scherrer). Probe leakage `≤ M·exp(−4π²λ_min(Σ)(pN𝔞)^{−2/n})` by the norm bound.
+* Speckle `[D]` (Goodman): `P(I) = e^{−I/⟨I⟩}/⟨I⟩`, `⟨I⟩ = Coll(0)`, contrast 1, `max I ≈ ⟨I⟩ ln P` (Gumbel); van Cittert–Zernike:
+  `g¹(δ) = Coll(0)^{−1}Σ_v n_v²e^{−2πi⟨δ,v⟩}`; Siegert `g² = 1 + |g¹|²`. Probe differences are probe points, so `‖q_a − q_b‖ ≥ p^{−1/n}` and
+  grains are independent iff `2π²λ_min(Σ)p^{−2/n} ≫ ln p`. Then `Var A(p) ≈ Coll(0)/p ≈ M/p` (Poisson) and `K(p) = (Coll(p) − Coll(0))p/M² → 1`.
+* **Phase-matching dichotomy `[P]`.** For `Y ⊆ X′` with `c(Y) ⊂ v₀ + L_Y` (`L_Y` the span of differences) and `π_p(m) = m(ω) mod p`:
+  `π_p(L_Y) ∈ {0, F_p}`. If `L_Y ⊂ 𝔭_p` (phase-matched) every element of `Y` is an accident or none is; otherwise no probe point lies on
+  `Y`'s ridge `L_Y^⊥`. Phase-matched primes `≥ 2^b` number `≤ log₂N(m₁)/b` for any nonzero `m₁ ∈ L_Y` — an explicit exceptional set per
+  family. Coherent build-up `|Σ_{a<p}e^{2πiak/p}|² = p²·1(p | k)` is the discrete phase-matching function (`L²sinc²(ΔkL/2)`).
+  Near-matching: the probe approaches the ridge within `≍ p^{−1/r}` (`r = rank L_Y`), the ridge width is `≍ 1/σ_Y`; a hit needs
+  `σ_Y ≲ p^{1/r}`, i.e. `≲ p` distinct values on `Y` — the value-multiplicity condition.
+* Fano `[D]`: near a ridge `I(δ) = |F(δ) + B|²`, `F = |Y|φ_Y(δ)e^{2πi⟨δ,v̄_Y⟩+iφ₀}`, `B ~ CN(0, Coll(0))`; asymmetry parameter `q_F = |Y|/√Coll(0)`.
+* Polarization `[P]` per embedding: coherency matrix `J` of the window rows `ū, w̄ ∈ C^a`; `S₀² − |S⃗|² = 4 det J = 4Σ_{i<j}|ū_iw̄_j − ū_jw̄_i|²`
+  (Lagrange identity), degree of polarization `P = √(1 − 4 det J/(tr J)²)`. Bad error set ⟺ `P = 1` with `w̄ ≠ 0` in every embedding; `γ` is
+  the Jones ratio (stereographic point of the Poincaré sphere); the norm wall: an accident needs `p | Π_σ` of the unpolarized amplitudes.
+* Babinet `[P]`: `p_k(T) + p_k(T^c) = N·1(N | k)` (grating equation of `μ_N`) — the complement identity `σ_Tσ_{T^c} = 1 − x^N` in log form.
+* Free fermions `[P]`: `s_λ(T)V(T) = det[x^{k}]_{x∈T, k∈K}` is a Slater determinant of `t` fermions on the `N`-site ring with momenta `K`;
+  `V(T)` is the Fermi sea; `D(T) = Ψ_K(T)/Ψ_FS(T)`. Margin-2 bad error sets = lattice configurations on the nodal surface of `Ψ_K`;
+  Chebotarev = no lattice nodes on a prime ring; Conjecture A = lattice nodes are symmetric configurations; B = no excess nodes mod `p`.
+* Stealth: on minor arcs `S_{e₁}(q) = |e_t(e^{2πiq_j})|²/M = e^{o(N)}/M ≪ 1` (Jensen) — the linear statistic is stealthy hyperuniform, the
+  quadratic minor is ideal-gas-like (`S ≈ 1`).
+* Second moment over primes (Chebyshev): `#{p : |A(p) − M/p| ≥ s} ≤ s^{−2}Σ_p(A(p) − M/p)²`; the diagonal is the Markov sum, the
+  off-diagonal is `Σ_{T≠T′}#{p : D(T), D(T′) ∈ 𝔭_p}` — two-minor coprimality (fold-clock §54). If the off-diagonal is random-sized, the
+  averaged exceptional density improves by the factor `s = 2^{b−λ}`.
+
+**Known theorems with the shape of the long-range input `Ξ_ind` (2026-10-20 night) `[D]`.** (1) *Arithmetic large sieve* (Montgomery;
+dual of Turán–Kubilius): `Σ_{p≤Q} p Σ_{a mod p}(|𝒜_{p,a}| − |𝒜|/p)² ≤ (X + Q²)|𝒜|` — the same second moment over primes of residue-class counts;
+for number fields (Huxley) `X` is the volume of the box holding the values, `≈ W^n ≫ |X|` here, so it is vacuous: our set is *sparse*.
+The sparse-set version is a known open problem (large sieve for squares, Baier–Zhao: `X` replaced by the set size) — `Ξ_ind ≲ s²` is the
+large sieve for one sparse polynomial image. (2) *Rogers' second-moment formula* for random lattices and Poisson statistics in high
+dimension (Södergren, Strömbergsson): independent pairs count like independent points; for ideal lattices the extra terms come from
+field-dependent pairs `y = αx` — here the dihedral orbits, already split off as `Ξ_orb`. `Ξ_ind` is the off-diagonal Rogers term for the
+thin family of degree-one prime ideals in an octave. (3) *Hardy–Littlewood / Bateman–Horn, Green–Tao–Ziegler:* main term = singular
+series (our major arcs) × volume, proved for linear systems via the Gowers-norm inverse theorem; ours is the `U²` inverse theorem for a
+degree-`≈t` map. (4) *Silverman's generalized gcd (Vojta), Corvaja–Zannier gcd bounds at S-unit points:* small gcd outside a proper
+closed subset — the frame for same-set two-minor coprimality, with the closed subset = the degenerate loci; torsion points have height 0,
+so these give no numbers. (5) *Quantum cat maps* (Kurlberg–Rudnick Hecke QUE via Weil bounds; Bourgain's sums over small subgroups for short
+periods; Faure–Nonnenmacher–De Bièvre scars at logarithmic periods): the warning analogue — when the symmetry group has size `≈ log p`
+(our `μ_N`, `N ≈ b`) equidistribution can fail by explicit symmetric scars carrying up to half the mass; our scars are the orbit families,
+of size `2^{143} ≪ |X| = 2^{252}`. *Consistency check:* the protection inequality `σ ≫ p^{1/n}` fails for the linear statistic
+(`σ ≈ 1 < p^{1/n} ≈ 4`) and holds for the quadratic minor (`σ ≈ 2^{40}`) — which is exactly why layer one is lattice-driven with resonant
+primes and the bulk is Poisson (framework §370/§373).
+
+**The large sieve for squares, adapted (2026-10-20 night).** *Formulation `[P]`.* Sample set `ℛ = ∪_{𝔭 ∈ 𝒫_b}(𝔭^*/Z^n ∖ 0)`, `R = |ℛ| ≈ #𝒫_b·P`;
+large-sieve constant `Δ(C) = max_{‖a‖=1}Σ_{θ∈ℛ}|Σ_T a_T e(⟨θ, c(T)⟩)|²`, so that `Σ_𝔭 pΣ_{r ∈ F_p}(Z(𝔭, r) − M/p)² ≤ Δ·M`. `Δ ≥ R` (point masses);
+Huxley's bound is `≈ W^n`, vacuous; the sparse conjecture (the squares analogue) is `Δ ≤ (R + M)N^{O(1)}`. *Lesson `[P]`:* even the conjectured
+`Δ` gives only `(A(𝔭) − M/p)² ≲ M` on average — B's own `√|X|` scale, with a constant fraction of primes possibly bad — because the large
+sieve sums over all `p` residue classes and cannot see that class `0` is one of them; the Poisson truth for one class is `M/p`. **B is a
+single-class statement: the right object is the class-0 second moment (§181), the dual of Turán–Kubilius, not the large sieve.**
+*What transfers from the squares proof.* (i) Duality and Farey spacing: differences of sample points are dual points of composite ideals
+`𝔭𝔭′`, separated by the norm bound — Huxley's spacing. (ii) **Factorization of differences** `n² − m² = (n − m)(n + m)` ↔ the one-point step
+`D(U∪{x}) − D(U∪{x′}) = (x − x′)(A + (x + x′)B)`, and iterated along a chain of cores: **`d`-point rigidity** — bad pairs with
+`|T ∩ T′| = t − d` are bounded by first moments times `≈ (Nt)^d`, at every field (lane K, §181(a′)). So all pairs at bounded Johnson
+distance are proved; the open input is the far pairs (typical `|T ∩ T′| ≈ t/2`), the analogue of the part of the squares problem that
+needs Gauss sums. (iii) The missing input is a complete-sum bound: for squares `Σ_{n mod q}e(an²/q)` is a Gauss sum of size `√q` because `n`
+runs over a full residue system; ours runs over `t`-subsets of a subgroup of size `N ≈ b`, so the complete sum is a sum over `μ_N^t` —
+no Gauss-sum gain (the small-subgroup barrier). (iv) Gallagher's larger sieve (heights of differences) is unconditional:
+`Σ_𝔭 log N𝔭·(Coll(𝔭) − M) ≤ Σ_{T≠T′} log N(D(T) − D(T′))`; at the instance it gives an average collision excess `≈ 2^{21}×` random, against
+the `≲ 10×` (C12) needs. (v) For squares the class-0 count is trivial (`p | n² ⟺ p | n`); our analogue holds only where `D` factorizes —
+the orbit families with unit or product values (B′).
+
+**Banked: round note §183 (harness `o026ur`), 2026-10-20 night.** The adjacency inequality, its `d`-point form, the orbit pairs and the
+phase-matching dichotomy are proved; Chebyshev over the octave gives at most `2^{18.91}` / `2^{30.87}` / `2^{41.71}` possibly bad primes for
+`D = 1, 2, 3` (Markov: `2^{131.72}`), given the one open input **`Ξ_ind,>D ≤ s²` — far pairs with non-associate minors** (random size
+`2^{233.79}` vs `s² = 2^{253.71}`). Two corrections from the lane: reflections are not in the coordinate line's stabiliser (rotations only);
+and the hypothesis must exclude associate pairs — the antipodal families alone carry `≈ 2^{315.75}` far-pair mass in the random model.
+
+**Characteristic-zero gcd structure of the minor map (2026-10-20 night, symbolic) — which pairs are tied.** `D = e_je_{j′} − e_{j−1}e_{j′+1}`.
+*(G1) Selection rule `[P]`.* `D(κT^s) = κ^{|λ|}σ_s(D(T))` (`κ ∈ μ_N`, `s` odd, `σ_s : ζ ↦ ζ^s`). Rotations (`s = 1`) correlate accidents in one
+prime ideal (the orbit term of §183). Galois maps and reflections (`s ≠ 1`) move `𝔭_p` to another prime above `p` (the Galois group acts
+simply transitively on the `n` primes above a split `p`), so `T`, `T^s` are joint accidents at one ideal only if `p² | N(D(T))`. If `T` is
+fixed by `κ·(x ↦ x^s)` then `(D(T))` is `σ_s`-stable and an accident at one prime forces all `ord(s)` conjugates: **`p^{ord(s)} | N(D(T))`**.
+Reflection-symmetric families (`κ/T = T`) have accident rate `≈ |𝓕|/p²`; at the prize the Klein family expects `2^{143 − 510}` accidents. A
+polarization selection rule: symmetric configurations respond only to probes matched in every conjugate channel.
+**`[X]` the rate claims of G1 (same night).** For `T` fixed by `κ·(x ↦ x^s)`, `D(T)` lies (up to a root of unity) in the fixed subring of
+`⟨σ_s⟩`, and `D(T) ∈ 𝔭 ⟺ D(T) ∈ 𝔭 ∩ Z[ζ]^{⟨σ_s⟩}`, a degree-one prime of the fixed field of index `p` in that subring. So `p^{ord(s)} | N(D(T))`
+is automatic and **the accident rate stays `≈ |𝓕|/p`**, not `|𝓕|/p²`; the Klein-family "no accidents" reading is withdrawn. What G1 keeps:
+rotations correlate accidents within one prime ideal; Galois maps permute the ideals above `p`, so a Galois-related pair `(T, T^s)` of
+non-symmetric sets is jointly an accident at one ideal at rate `≈ 1/p²`; symmetric sets live in a lattice of rank `n/ord(s)`, which changes
+the protection inequality to `σ ≫ p^{ord(s)/n}`, not the rate.
+*(G2) Fold factorization `[P]`.* `T = A ∪ S`, `A` antipodally closed, `E_T(z) = F_A(z²)E_S(z)`, `E_S = E⁺(z²) + zE⁻(z²)`; in
+`D = [z^jw^{j′+1}](w − z)E_T(z)E_T(w)` the parity class of `(j, j′+1)` selects `(e,e)`: `w²E⁺_zE⁻_w − z²E⁻_zE⁺_w`; `(o,o)`: `zw(E⁻_zE⁺_w − E⁺_zE⁻_w)`;
+`(e,o)`: `w(E⁺_zE⁺_w − z²E⁻_zE⁻_w)`; `(o,e)`: `z(w²E⁻_zE⁻_w − E⁺_zE⁺_w)`. For `S = {x, y}` and `j + j′` odd the `xy`-terms cancel:
+**`D(A ∪ {x,y}) = (x + y)·D′(A²)` or `(x + y)xy·D″(A²)`**, `D′, D″` window minors at level `N/2` (framework §374 derived for both odd classes);
+`x + y = x(1 − ζ^r)` has 2-power norm. For `S = ∅`, `j + j′` even: `D = ±f_α(A²)f_β(A²)`.
+*(G3) Consequence `[P]` on these families.* Non-torsion associates = same bulk `A`, different defects (ratio `(x + y)/(x′ + y′)` a cyclotomic
+unit), `≈ N²` per bulk; structural common factors = the shared quotient minor; at an octave prime they contribute
+`≤ (#defect choices) × (first moment of D′ at level N/2)` — a first moment one level down the pull-back tower.
+*(G4) Conjecture `[C]` (gcd form of B′).* Every characteristic-0 common factor of two minors is, up to `(1 − ζ)`-adic factors and units, a
+quotient factor of a shared `μ_M`-periodic bulk. Then the structural pairs are handled level by level down the tower and the open input is
+only: coprime far pairs share an octave prime at random rate.
+
+**Theorems supporting G1–G4 (2026-10-20 night).** *G1* is Hilbert's decomposition theory: for `p` split in `Q(ζ_N)` the decomposition group is
+trivial and the Galois group permutes the `n` primes above `p` simply transitively; a Galois-stable ideal divisible by one of them is
+divisible by its whole orbit. (Physics: symmetry selection rules — group-theoretic vanishing of matrix elements.)
+*G2/G3* is **Littlewood's theorem on Schur functions at `μ_M`-orbits** (`M`-cores and `M`-quotients; Macdonald, *Symmetric Functions*, Ch. I —
+citation to be checked against the text): `s_λ(X·μ_M) = 0` unless the `M`-core of `λ` is empty, and then `= ε_M(λ)Π_r s_{λ^{(r)}}(X^M)`. With the
+branching rule, **`s_λ(Aμ_M ∪ S) = Σ_{μ ⊆ λ, core_M(μ) = ∅} ε_M(μ) s_{λ/μ}(S) Π_r s_{μ^{(r)}}(A^M)`** — the periodic-bulk-plus-defect expansion for every
+`M` and every defect set. Exact zeros on coset unions are the nonempty-core case; the two-defect collapse is `M = 2`, `|λ|` odd, where the
+surviving skew factors are `h₁(S) = x + y`; collapse in general iff all surviving skew Schur factors are proportional. For arcs the
+`q`-hook-content formula (Stanley, EC2 7.21.2) makes the value a product of cyclotomic factors — 2-power norm at `N = 2^k` (fold-clock §80).
+(Physics: Bloch–Floquet — a periodic structure block-diagonalizes by quasi-momentum; the `M`-quotient is the band decomposition, a
+nonempty core is a translation selection rule; defects multiply the bulk response as an impurity T-matrix.)
+*G4* has no theorem in our regime; its relatives: (i) Lam–Leung / de Bruijn — the zero case (vanishing forces periodicity); (ii) strong
+divisibility `gcd(u_m, u_n) = u_{gcd(m,n)}` and Bang–Zsigmondy primitive divisors (Bilu–Hanrot–Voutier for Lucas–Lehmer) — common factors of
+cyclotomic-type sequences are entirely structural and new terms bring new primes; (iii) Corvaja–Zannier and Levin's gcd theorems on tori
+(Schmidt subspace theorem): for coprime polynomials the gcd of values at S-unit points is small outside finitely many torsion translates of
+subtori — "only algebraic subgroups are structural" — but for a fixed number field and positive height, whereas ours grows with `N` and
+torsion points have height 0; (iv) the Ekedahl–Poonen–Bhargava geometric sieve: for coprime polynomials on a box, the density of points
+where both values share a prime `> M` is `≪ 1/(M log M)` — the random rate, proved for dense parameters; (v) physics: the von Neumann–Wigner
+non-crossing rule — accidental degeneracies have codimension `≥ 2` and do not occur without a symmetry. G4 sits where Littlewood proves the
+structural part, (iii) says only subgroups are structural in fixed fields, and (iv) gives the random rate for dense parameters; the gap is
+the torsion-point, growing-field regime.
+
+**The octaves as a symmetry (2026-10-20 night) `[D]`.** The conductor tower `μ_{2^k}` with the squaring map `π : μ_{2N} → μ_N` is the
+backward tree of the fixed point 1 under the doubling map `θ ↦ 2θ`; in the limit its Galois group is `Z_2^×` and the tower is the
+cyclotomic `Z_2`-extension (Iwasawa theory; the cyclotomic units `1 − ζ_{2^k}` are its norm-compatible system, Coleman). What it organizes:
+the pull-back lemma (Statement 2) is monotonicity along `π`; Littlewood's theorem is the transition map on the periodic stratum (a shape
+goes to its 2-quotient, after `k` octaves to its `2^k`-abacus); the relative Galois element `σ_{N+1}` (flip the sign of the points outside
+`μ_N`) is an octave selection rule (G1 with `s = N + 1`); G4 says structural common factors are shared octave-periodic bulk. So the count
+table and B should be read as one object over the tower, with a "new" (primitive) part at each octave, as in Zsigmondy and in Iwasawa's
+growth formulas. What it does not do: on a generic error set (about `t²/2N` antipodal pairs, the rest singles) `π` is 2-to-1 onto a
+multiset with no factorization law, so the octave carries only pair-rich configurations — the known limit of fold induction
+(`K.coding.fold_induction_carries_only_pair_rich_witnesses`); the far pairs are new at every octave. One untried use: the transfer
+operator of the doubling map (spectral gap on analytic functions, Ruelle) for correlations between levels — to show that pairs correlated
+through their squared images are controlled, leaving pairs independent at every octave.
+
+**The structural features of `r` (2026-10-20 night) `[T]` facts, `[D]` plan.** (i) `2^{32} | r − 1`: every 2-power level up to `2^{32}`
+lives in `F_r`, so cells `(512, a)`, `(1024, a)` are cells of the prize field. (ii) **`r − 1` is `2^{28}`-smooth**
+(`2^{32}·3·11·19·10177·125527·859267·906349²·2508409·2529403·52437899·254760293²`), so discrete logarithms in `F_r^×` are easy (Pohlig–Hellman):
+with `g = 7`, `ω = g^{(r−1)/512}`, the 127 units `(1 − ω^a)/(1 − ω)` (`a` odd) have their logs in 17 s and generate `F_r^×/μ_{512}` (order
+`2^{245.86}`). Consequence: **distinctness of unit-type challenge values at `r` is a lattice problem** — `γ_k/γ_{k′} ∈ μ_{512}` mod `𝔭_r` iff
+`k − k′` lies in the kernel lattice of `v ↦ Πε_O^{v_O}`, of determinant `2^{245.86}`. The margin-5 even family at `N = 512` (unit values,
+`≈ 2^{187}` sets) restricted to `m ≈ 84` varying Klein orbits has `≥ 2^{127}` multiplicity vectors and difference box `{−2..2}^{84}` with
+expected lattice count `≈ 2^{−51}`: a box-emptiness certificate of the same size as the existing `(256, 2)` one (rank 84). If it holds,
+**`δ* < 1/2 − 5/512 = 0.490234` at `r` `[P]`**, improving the proved bound `0.4922`. General-first form: the certificate is computable at every
+prime with `p − 1` smooth; for the others §180 gives almost all primes. It does not reach `(256, 3)` (ratio values: one CVP per pair of
+denominator classes) and gives nothing on the safety side. *Status (2026-10-20 night, lane G, `…/c8845839-…/scratchpad/lanes/G/even512/`):*
+(1) membership rule `Σ s ≡ N/8 − 1 (mod N/2)` over the pairs and value formula `γ = C·(±1)·Π ξ_{m′}^{k_O}` (`ξ` real cyclotomic units, `C` one
+constant) `[P]`, reproduced exactly against o026ul at `N = 32` (189/167) and `N = 64` (6 445 565 / 2 426 963), direct window checks at `N = 64` and at
+`N = 512` modulo `𝔭_r` `[T]`; (2) 82 varying orbits plus an 11-orbit gadget covering `Z/512` (both signs) and the free second pair of the hole
+orbit give **`2^{127.745}` values**, above the allowance `2^{126.857}`; (3) the lattice modulus is `(r − 1)/2` (values are real units up to sign),
+so `det L = 2^{253.857}` and the expected number of nonzero points of `L` in `{−2..2}^{82}` is **`2^{−63.46}`**; (4) the box-emptiness enumeration
+runs on a BKZ-60 basis (hash `7d7cc87753af2f8b`), self-test 6/6, harness `harness_even512.py` passes in 54 s, ETA 2–8 days (`status82.sh`;
+resume the lane for the final report). `δ* < 0.490234` at `r` stays `[C]` until the enumeration returns empty.
+
+**Collision check at conductors 16 and 32 (2026-10-20 night, `[T]`; lane draft `…/c8845839-…/scratchpad/lanes/M/DRAFT_collision_check.md`).**
+`(16, 2)`, all 9761 admissible primes `< 10^6`: no prime with excess zeros beyond `3σ` (above 1000: 3 excess zero-orbits against 40.7
+expected — the norm wall); the collision ratio falls with `p` (645 primes below `−3σ`, 2 above `+3σ`). `(32, 2)`, 22 primes × 5 windows:
+no excess zeros beyond `3σ`; **the digital primes `65537 = 2^{16} + 1` and `21523361 | 3^{16} + 1` are `+11.2σ, +4.7σ` and `+13.8σ, +6.4σ` in
+collisions on the odd windows**, their generic neighbours of the same size are not. Reading `[D]`: at `p | y^{N/2} + 1` with small `y` the
+ideal contains `ζ − y`, a vector of length `≈ y`, so coefficient differences of size `≈ y` (carries) collide — the protection inequality
+fails for short *differences* although it holds for the values, which is why zeros are unaffected. The prize prime is not digital at
+`N = 256` (fold-clock §60), so this resonance does not reach `r`; it is the first measured resonance of the collision statistic and the
+regime any proof of the collision form of B must exclude explicitly.
+
+**Torsion configurations in growing fields: plots (2026-10-20 night, `[T]`/`[M]`; `notes/o026_scripts/torsion_plots_20261020/`).** Minor
+`D = e_je_{j′} − e_{j−1}e_{j′+1}`, `(j, j′) = (N/4 − 3, N/4)`, `t = N/2 − 2`, `N = 16 … 256`. *T1 height per degree:* the mean of `(1/n)log₂|N(D)|`
+grows from 1.13 to 23.8 bits (`≈ 2√N`), its standard deviation stays 0.5–0.9 bits, so it concentrates like `N^{−0.85}` — the Galois average
+concentrates better than independent embeddings (effective `1.6–1.8·n/2` samples). At `N = 256`, `log₂N(D) ≈ 3050` bits typically, against the
+`≈ 10^4` used in the proved bounds. *T2 protection crossover:* the median coefficient (`2^{0.85}` … `2^{45}`) crosses `p^{1/n}` at `p ≈ |X|` between
+`N = 16` and `32`, as predicted; at `p = 2^{255}` between 32 and 64; at the prize level the margin is `2^{45}` against `2^{2}`. *T4 prime factors
+(N = 32):* Poisson, mean 1.175, variance 1.166, Mertens prediction 1.188; `v_{(1−ζ)}(D) ≥ 3` always (the `(1 − ζ)³` content). *T3 associates
+(N = 32):* 93 coincidences modulo units across rotation orbits, all verified associates, none among generic sets; sources: shared `μ₂`
+and `μ₄` bulks, the `(1 − ζ)`-power class, and 79 reflection-symmetric groups. **G4 amended `[C]`:** characteristic-0 common factors come from
+a shared periodic bulk **or** from conjugation — `D(κ/T) = κ^{|λ|}·conj(D(T))`, so `T` and its mirror image have associate minors exactly
+when the ideal `(D(T))` is conjugation-stable (e.g. `D(T)` real up to a root of unity); such pairs are joint accidents at every prime ideal,
+and like rotation pairs they cost at most a first moment (`≤ N` mirror images per set).
+
+**Conductor-32 sweep, first plots (2026-10-20 night, `[M]`, 600 of 17 662 primes; lane B, `…/c8845839-…/scratchpad/lanes/B/sweep32/RESONANCE.md`).**
+Accidents are Poisson **in rotation-orbit units** (orbits of 32, so `Var A = 32μ`; `|z| > 2` at 4.3 % of primes against 4.6 % Gaussian).
+The structure factor is real (the coefficient set is symmetric under negation), so the speckle law is **Porter–Thomas**, not exponential:
+contrast 1.397 against `√2 = 1.414`, `⟨I⟩ = 1.004·Coll(0)` — `[X]` on "contrast 1" in the physics formulas above, which holds for complex fields
+only. Collision ratio `K(p) = 1 ± 2·10^{−5}`. `Λ_C = (1 − ζ)³` again, coefficient covariance `≈ 1.03·10^5·I` (isotropic). No odd prime can be
+phase-matched to the antipodal family (`[Z[ζ₁₆] : L_Δ] = 2`, `[P]`). One departure: large spectral values exceed the Gaussian tail count by
+`≈ 1.8×` and are not near `Λ_C^*` (distance `≈ 0.8` against a grain `5·10^{−4}`) — a mild heavy tail, not a Bragg peak; it does not show in the
+accident counts or in `K(p)`. Reading: at the first conductor where B is testable, the accident and collision statistics are those of
+random speckle to the precision measured.
+
+**Smooth-domain tools not yet used (2026-10-20 night) `[P]` formulas, `[D]` readings.**
+*(T1) Cyclic sieving (Reiner–Stanton–White) and the `q`-Lucas theorem* give the coset part of Conjecture AB's structured term in closed
+form: the `t`-subsets of `μ_N` fixed by `x ↦ ζ_N^{N/M}x` (unions of `μ_M`-cosets) number `[N choose t]_q` at a primitive `M`-th root of unity,
+`= C(N/M, t/M)·[M | t]`; with `j` defect points, Littlewood + branching gives the near-coset divisors as `C(N/M, ⌊t/M⌋)·C(N − M⌊t/M⌋, j)`-type terms
+with the collapse criterion. So `Σ_𝓕 |𝓕|` over coset-type families is an explicit function of `(N, t, M)`; only the reflection-type families
+need the orbit generating functions of Statement 4.
+*(T2) Gauss periods give the linear layer exactly.* `Σ_{|T|=t} ψ(a·e₁(T)) = [y^t] exp(Σ_{k≥1}(−1)^{k+1}(y^k/k)·η(ka))`, `η(a) = Σ_{x∈μ_N}ψ(ax)` the
+Gaussian periods of `μ_N`; Jensen's formula makes it `e^{o(N)}` on minor arcs — the linear statistic is solved in closed form, and only the
+quadratic minor is open.
+*(T3) Duke–Garcia–Lutz / Myerson: equidistribution of Gaussian periods* — for fixed `N` and `p → ∞` the probe points `θ_a = a(1, ω, …)/p`
+equidistribute on the torus (Weyl's criterion; a frequency `h` is seen iff `h ∈ 𝔭_p`, never for `‖h‖ < p^{1/n}` by the norm bound — the probe is an
+exact lattice rule for low frequencies). A theorem about the probe as `p` varies: the averaged reduction in another language, not the
+single-field statement.
+*(T4) The automorphism group of the code* (rotations `x ↦ cx`, and `x ↦ 1/x` with reversal) acts on lines; bad-challenge counts are constant
+on orbits, so Statement S may be stated per orbit. The FFT/FRI fold is the polyphase recursion — the fold calculus, with its known limit
+(only pair-rich configurations transport).
+*What none of them gives:* the field enters only through `|F|`; one-point rigidity and every Schwartz–Zippel-type count are field-free and
+cap at density `≈ 2/(N − t)`; exponential smallness must use the field size (the field-free no-go), so the single-field term of AB stays the core.
+
+**Transfers to easier domains (2026-10-20 night) `[D]`, one `[P]` remark.** *Why the core does not transfer.* The horizon principle (Statement 2)
+pins the decisive cell at `C(N, t) ≈ |F|`, i.e. a subgroup of size `N ≈ log|F|`, at one field, with structured (subgroup) points. Each solved
+regime drops exactly one of the three features, and its proof uses that feature: large subgroups (`|D| ≥ |F|^{1/2+ε}`: complete sums, Weil,
+the Li–Wan sieve); random evaluation points (BGM, Guo–Zhang, AGL: independence); varying primes (Chebotarev, Markov §180/§183: averaging);
+fixed `N` with `|F| → ∞` (the crystal theorem: heights separate). The prize is the intersection. Moving to a larger domain does not help
+either: pull-back transports every horizon attack upward, so safety on `F_r^×` or on `μ_{2^{32}}` is at least as hard as at `μ_{256}`.
+*The only averaging at a fixed prime `[P]`:* the counts at the `n = N/2` degree-one ideals above `p` are equal (Galois), so
+`A(𝔭) = n^{−1}Σ_{𝔭|p}A(𝔭) ≤ n^{−1}Σ_T log_p N(D(T))` — about `12/128` of the trivial bound at the instance with typical heights; far from
+enough, and it shows a single-field proof needs an exact identity (the analogue of the theta transformation behind square-root bounds for
+quadratic Weyl sums, here for the quadratic form `D = Q(e(T))` on the split locus), not averaging.
+*Partial transfers that work.* (i) The multiplicative part to the smooth group `Z/(r − 1)` (Pohlig–Hellman): product-valued structures
+become linear algebra over small cyclic groups — certificates at `r`. (ii) The characteristic-0 structure to the representation theory of
+`GL_t` (`D(T)` is a character value at a torus element of order `N`; Littlewood's quotients, Murnaghan–Nakayama cores) and to the GM-MDS
+framework (lane S). (iii) The count to "polynomials in a fixed codimension-2 space `W ⊂ F[z]_{≤t+a−1}` with `t` roots in `μ_N`" — classical,
+same difficulty. (iv) **The small-field laboratory:** at `b ≈ 30–64` the horizon is `N = 32–64`, where the whole count table, Conjecture AB's
+constant `K` and the exponents `c(a, ρ)` are exactly computable; the parametric formulas carry them to `b = 255` as a derived reading, not a
+proof.
+
+**The one transfer that simplifies: MCA from a list bound (2026-10-20 night; lane S, `…/lanes/S/DRAFT_analogues.md`).** Goyal–Guruswami
+(ECCC TR25-166): for **random** evaluation points RS has perfect line MCA at `1 − R − 2ε` with `Λ_mca ≤ (n(1 − R) + O(ε^{−4}))/ε` (Thm 5.14) — so
+every exponential count on `μ_N` is a structure phenomenon of the subgroup. Their route is **deterministic** (Thm 3.4): list-decodability at
+radius `δ(1 + ℓ/t₁)` with list size `L`, plus *curve (line) decodability* (Def 3.1: if `≥ a` points of the line are `δ`-close to codewords, then
+`≥ b` of those codewords lie on one codeword line), gives MCA with error `((t₂ − 1)L + a)/q`; by their Lemma 3.2 bad challenges with collinear
+decoded codewords force correlated agreement and are harmless. In the apolar language this moves the problem **from a quadric to a linear
+space**: the list of one word is the set of degree-`t` divisors of `z^N − 1` in the fixed linear space `ker Cat(F_u)` (codimension = margin),
+instead of on the pencil's scroll. What it leaves: a list bound on `μ_N` one notch up (the list column of the count table, §174–§175: the list
+follows MCA one rung later, so no loss in the threshold) and line decodability outside the torsion-coset families. Other items: GM-MDS
+(Lovett) proves generic non-vanishing — the opposite direction; its merge step corresponds to the fold on `μ_N`, and its multiplicity vectors
+suggest stating A/AB for error sets with multiplicity. Li–Wan Thm 1.3, `|N_m(k, b) − C(q, k)/q^m| ≤ C(q/p + (m − 1)√q + k − 1, k)`, is AB's shape for
+`D = F_q`; every version needs `|D| ≳ √q`. Finite-field Chebotarev for `p ≡ 1 mod q` holds for all but finitely many `p` (Malavolta–Rosen); the
+height lemma makes that set explicit. Garcia–Voloch / Heath-Brown–Konyagin / Corvaja–Zannier are the only small-subgroup bounds, for curves;
+fibred they give `N^{t − 4/3}` against AB's `N^{t/2}`, so AB is beyond every published bound once `t ≥ 3`.
+
+**How the cells travel along the fold tower, and what must be proved (2026-10-20 night).** Pull-back along `x ↦ x^P` maps the cell
+`(N′, a)` to `(N, Pa)` at the same radius. *Attacks travel up* (Statement 2): one horizon cell decides the attack side at every length, no
+induction (`(256, 2)` proved at `r`; `(512, 5)` certificate running; `(256, 3)` `[C]`). The deployed rung 8193 is the horizon cell `(256, 3)`
+(`⌈8193/4096⌉ = 3`). *Safety travels down* (the contrapositive): safety at the deployed length implies safety at every divisor level, but
+it must be proved at the top, for every line. Along the tower each level splits into
+(a) **pull-back lines**, whose bad error sets are fibre-pair-rich or singles-rich. **Fold invariance on the pair-rich stratum `[P]`:** if
+`u(x²) + γw(x²)` agrees with a codeword `c = c₀(x²) + xc₁(x²)` off `T`, with `f` fibres outside `T` and `h` half fibres, then `2f + h ≥ 2k + 2a`; for
+`h ≤ 2a` this gives `f ≥ k`, so `c₁` vanishes on `≥ k` points and `c₁ ≡ 0`, and `c₀` agrees with `U + γW` on `f + h ≥ k + a` points downstairs — the
+same `γ` at margin `≥ a`. New challenges can come only from singles-rich error sets (`h > 2a`), where `c₁ ≠ 0` (the known limit of fold
+induction; at the horizon the measured counts stay equal, 26 = 26 = 26 at levels 16, 32, 64, §176(c)).
+(b) **primitive lines** (not pull-backs up to a cofactor): Statement S.
+Above the horizon the margin scales (`a′ = aN′/N`), so the random term `C(N′, t′)/|F|^{a′−1}` is far below 1 and (a)/(b) are **structure statements
+at high margin**, with no square-root precision needed; the square-root count (Conjecture AB) is needed at the horizon level only. *The list
+rung:* by §174(b) the list of `RS[k+1]` at `u` is the union over `γ` of the lists of `RS[k]` at `u + γx^k`, and by Goyal–Guruswami a list bound one
+notch up plus line decodability gives MCA for every line; so working at the list rung is legitimate and turns the quadric into a linear
+space at every level, but the list problem has the same tower (product words lift, §175) and the same two inductive pieces.
+
+## 3. What A without B gives, and what B is worth
+
+Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
+and the lattice certificate at the named prime. A alone pins the characteristic-zero threshold `δ*₀ ≈ 1 − ρ − c/b`, `c ∈ [3.17, 3.96]`
+(conditional), but raises no lower bound: every safety statement at a named prime *is* B, because an arbitrary line over `F_p` lifts to
+height `≈ p` and the height lemma controls only averages over primes. B is the whole safety half above Johnson/first-order.
+
+## 4. Next actions (owner f8 → next session)
+
+1. Bank §178 (Markov transfer for ratio families, harness `o026um`) when lane B delivers; compare B's closed-form sharing `s(N)` with the
+   ended peer session's exact distinct count at `(64, 32, 3)` (`…/f1c64680-…/scratchpad/lanes/X/`).
+2. Read lane M's `DRAFT_collision_check.md`; any prime with `K(p)` or dispersion `> 3σ` is the first lead on a mechanism — then look for
+   its short-vector/aliasing cause, not for more primes.
+3. Prove (M2) by initial forms; then the frozen-factor lemma; A_pos follows, the strong clause reduces to A_spor′.
+4. B: attempt the aliasing lemma on the linear statistic first (a theorem there is cheap and new), then on `D`.
+
+## 5. Terminology used
+
+secant flat, syndrome quotient, Schur polynomial / Plücker coordinates, torsion coset, initial form / Newton polytope, height
+(house), degree-one prime, Markov bound, min-entropy / condenser, Lang–Weil, sum-product.
+
+## 6. The prize instance (only numbers)
+
+`ρ = ½`, `n = 2^{20}`, `b = 254.857`, `λ = 128`, `N* = 256`: `δ* < 0.4922` `[P]`; `(256, 3)` attacked at all but `2^{−81}` of admissible
+primes given the characteristic-zero count `[P | count]`, `[D]` at `r`; expected accidents at `r` on the margin-2 cell `1/8`;
+no crystal prime at 255 bits. Safety: `0.2929` (Johnson) `[P]`, `≈ 0.31` (first order, large characteristic) `[D]`. **The prize is not proved.**
