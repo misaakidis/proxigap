@@ -282,17 +282,20 @@ only the first. **(α) Product cosets:** `σ_T = p·q` with `(p, q)` ranging ove
 subtori whose image is Zariski-dense in `W₁ × W₂` (κ-palindromic space × `F[x^M]_{≤ t₂}`, density of each factor by the slice lemma at
 `N/2 ≥ t₁/2 + 2` and `N/M ≥ t₂/M + 2`, disjointness of the parts removing a proper closed subset) — *provided the identity holds on the whole
 product*, i.e. the coset `H₁ × H₂ ⊂ V_Π`. Then `\lemBilinear` applies to `B(p, q) = L_{pq}|_Π`: (i) the common image direction of the pure
-case; (ii) one fixed bad challenge; (iii) the separable form, image from one factor and kernel from the other. **(β) Charged unions, which is
-what the Klein-four-group family is:** a union over coset parts `A` (unions of antipodal pairs) *satisfying the class congruence* of the pure
-reflection cosets `{A} × {κ-symmetric sets on the complement of A}`. Here the coset part is frozen — a 0-dimensional factor — and the
-congruence selects *which* `A` occur; the identity does **not** hold on the product torus (if it held on the affine slice `{e_{|A|}(A) = c}`,
-homogeneity would extend it to every `A`, against the computed count, which is `1/N` of the pattern sets), so the family is not one
-product coset but exponentially many pure cosets, one per admissible `A`, each of dimension `(t − |A|)/2` and each contained in `V_Π`
-(ordinary Flanders–Atkinson in `p` for fixed `q_A`, the span lemma giving density in `p`). This is consistent with `A_pos` (each coset is of
-pair type on a sub-domain) and with `A_spor′` (the cosets have dimension linear in `N`), and it locates the torsion-specific content of
-Conjecture A precisely: **the selection of the frozen parts by the class congruence** — the pattern list and the charge — not the identity
-on each coset. The margin-2 two-term line is the extreme case with `H₂` trivial (lane T, below): its zero set is exactly the charge coset
-`{T : e_t(T) = ∓ε}`, coset type with `M = 1`.
+case; (ii) one fixed bad challenge; (iii) the separable form, image from one factor and kernel from the other. **(β) Charged families, which is what the Klein-four-group family is:** coset parts `A` (unions of antipodal pairs, `q_A(x) = Π(1 − θ_i²x²)`)
+*satisfying the class congruence* `e_{|A|}(A) = c`, times κ-symmetric sets on the complement. Two readings, to be decided by one test
+(owed, lane G): **(β₁)** the identity holds on the whole charged product coset `H₁ × {Πθ_i² = c} ⊂ V_Π`; its coefficient image is dense in
+`W₁ × W₂^{(c)}` with `W₂^{(c)} = {q : q_{2m} = c′q_0}` a **linear hyperplane** of `W₂` — the charged slice fixes both the constant term and
+the top coefficient, so its linear span is this hyperplane and not `W₂` (an earlier sentence here, "homogeneity would extend the identity
+to every `A`", was wrong for that reason: no uncharged torsion polynomial lies on the hyperplane). Then the family is **one product
+coset per size `2m`**, of shape (α) with the class congruence as a linear condition, `\lemBilinear` applies to `W₁ × W₂^{(c)}`, and
+`A_spor′` is trivially satisfied by it (at most `t` cosets, each of positive dimension). **(β₂)** the identity fails at non-torsion points of
+the charged coset; then the family is a union over the admissible `A` of pure reflection cosets `{A} × H₁`, each in `V_Π` (ordinary
+Flanders–Atkinson in `p` for fixed `q_A`), exponentially many, of dimension `(t − |A|)/2` — consistent with `A_pos` (pair type on a
+sub-domain) and with `A_spor′` (dimension linear in `N`), with the torsion-specific content of Conjecture A located in the selection of
+the frozen parts. The test: rank of `L_{pq}|_Π` for random non-torsion `p ∈ W₁` and `q ∈ W₂^{(c)}` on the level-2 line at `N = 16, 32`.
+The margin-2 two-term line is the case with `H₁` trivial (lane T, below): its zero set is exactly the charge coset `{T : e_t(T) = ∓ε}`,
+coset type with `M = 1`, the rank condition holding on the linear hyperplane `{λ_t = c′λ_0}` — reading (β₁) there `[P]`.
 
 *`\lemRatio` — on each torsion coset of the zero set the bad challenge is one linear-fractional function of the error-locator coefficients
 `[P]`.* Write `Π = {v₀ + γv₁}` (challenge `γ` in the affine coordinate of the line). On a coset whose λ-image is dense in a linear space `W`,
