@@ -8958,3 +8958,22 @@ Links worth knowing:
 - **An eigenvalue law.** `M.stationary_states_are_kummer` (σ₃v = E₂v) and `M.unit_criterion_at_rung_three` (σ₃f = f(p₂ − e₂)) are one Frobenius-at-3 eigen-equation.
 - **Composite conductors.** `K.cyclotomic.the_conductor_acceptance_test_screens_every_import` and the F_T non-lacunarity counterexamples at ℤ/12 and ℤ/20 are the same fact.
 - **Refuted tombstones.** Each now points at the node that superseded it: the corner two-parameter law, v ≤ i₀, bounded flip weight, the mirror law, the window criterion.
+
+## Batches 135–136 — Lane G (geometry), G1–G22 (synthesis scan, 2026-10-20)
+
+`notes/lanes/LANE_G_GEOMETRY.md` had no corpus citation at all, although the image note and the closing assembly lean on its results. New shard: `formulas/lane_g.json`.
+
+- **135 (G1–G9), all over every field:**
+  - the split-locator dictionary and the hole lemma (C₁ = binom(n′−1, k′+1) parametrically; the corpus's binom(n′−1, k′−2) agrees **only at rate ½**);
+  - the split-locator census on hypersurfaces and flats (G2.1, G2.2: O026 §147(a) holds in every characteristic; the units 1.512 C₁ and 0.740 C₁);
+  - **the quantitative rank-one lemma**: more than 1.512 C₁ clique-layer certificates make the line a carrier line; at a hole the threshold is 0.740 C₁; two rich holes force the carrier globally;
+  - transversal flats and the envelope rank (the carrier pencil A + γB);
+  - null clique unions, and the monodromy as the carry cocycle;
+  - Galois orbits of holes over the horizon field.
+- **136 (G13–G22):**
+  - the R^rel audit (the diagonal must be removed; the restatement in orthocentre §222.1 is off by one; the theorem holds for virtual cliques);
+  - the forced-twist envelope criterion and dichotomy, with (D′₂-dom) marked [X] and repaired;
+  - the multi-form Bézout census and the transversality of twist flats (the twist-gluing route is dead);
+  - **the record ratio is a Möbius involution** and incidences are lines (linked to the round note's `M.moebius_rigidity_of_the_record_ratio` and to Theorem O);
+  - the arc law has no lift, and unit-entry minors have v_u ≥ j − 1 (the minor route to (Rank-core) is closed);
+  - claim: (Rank-core) and (K) are torsion on and torsion near the variety; incidence proofs transfer to F_r and height proofs do not.

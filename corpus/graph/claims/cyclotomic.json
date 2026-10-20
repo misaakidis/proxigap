@@ -2415,6 +2415,49 @@
   "status": "PROVED",
   "verified_how": "Proved by Lagrange and checked for 2, 3 and 4 walls; v(Q(zeta^d)) = 3h/2 - 6 + v(1 - zeta^d) for 8 &lt;= v &lt;= h/4, the coincident value at 2h - 6 and the antipodal wall at 5h/2 - 6 by a tie; band digits 11, 12, 15, 16 at h = 64..512. Harness experiments/ns1003bk_wall.py. The archimedean picture (one cosine, Catalan's constant) gives the shape and no digits; section 96(f) records that the wall moments' Taylor series converges too slowly in the band."
  },
+ "K.cyclotomic.rank_core_and_k_are_torsion_on_and_near_the_variety": {
+  "concepts": [
+   "C.manin_mumford"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.alggeom"
+  ],
+  "edges": [
+   {
+    "fence": "rigidity in Z[zeta] against its survival at one prime",
+    "kind": "kin",
+    "to": "K.cyclotomic.smoothness_is_what_kills_transfer"
+   },
+   {
+    "kind": "about",
+    "to": "Q.reduction_adds_nothing_K"
+   },
+   {
+    "fence": "what survives reduction",
+    "kind": "kin",
+    "to": "K.cyclotomic.a_residue_is_one_eigenvalue_of_an_integer_matrix"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a test for every lemma: incidence proofs transfer to F_r, height proofs do not",
+  "provenance": [
+   {
+    "anchor": "## G22. (Rank-core) and (K) are one theorem at two places",
+    "commit": "1d8c3b7f",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "In the torus G_m^t a base is a torsion point and every condition cuts a variety X/Q. (Rank-core) asks which torsion points lie ON X (Manin-Mumford/Laurent, effective via Lam-Leung); (K) asks which lie NEAR X at the prime (Tate-Voloch for tori, ineffective). Survival rule: a result holds over F_r iff its proof is pure incidence, and over Q iff it uses the product formula.",
+  "status": "DERIV",
+  "verified_how": "the reading on the page; literature quoted from memory, unverified"
+ },
  "K.cyclotomic.refl4_residue_is_one_statement_with_three_faces": {
   "concepts": [
    "C.manin_mumford",
