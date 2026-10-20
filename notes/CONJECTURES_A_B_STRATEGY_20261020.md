@@ -248,6 +248,28 @@ unit), `≈ N²` per bulk; structural common factors = the shared quotient minor
 quotient factor of a shared `μ_M`-periodic bulk. Then the structural pairs are handled level by level down the tower and the open input is
 only: coprime far pairs share an octave prime at random rate.
 
+**Theorems supporting G1–G4 (2026-10-20 night).** *G1* is Hilbert's decomposition theory: for `p` split in `Q(ζ_N)` the decomposition group is
+trivial and the Galois group permutes the `n` primes above `p` simply transitively; a Galois-stable ideal divisible by one of them is
+divisible by its whole orbit. (Physics: symmetry selection rules — group-theoretic vanishing of matrix elements.)
+*G2/G3* is **Littlewood's theorem on Schur functions at `μ_M`-orbits** (`M`-cores and `M`-quotients; Macdonald, *Symmetric Functions*, Ch. I —
+citation to be checked against the text): `s_λ(X·μ_M) = 0` unless the `M`-core of `λ` is empty, and then `= ε_M(λ)Π_r s_{λ^{(r)}}(X^M)`. With the
+branching rule, **`s_λ(Aμ_M ∪ S) = Σ_{μ ⊆ λ, core_M(μ) = ∅} ε_M(μ) s_{λ/μ}(S) Π_r s_{μ^{(r)}}(A^M)`** — the periodic-bulk-plus-defect expansion for every
+`M` and every defect set. Exact zeros on coset unions are the nonempty-core case; the two-defect collapse is `M = 2`, `|λ|` odd, where the
+surviving skew factors are `h₁(S) = x + y`; collapse in general iff all surviving skew Schur factors are proportional. For arcs the
+`q`-hook-content formula (Stanley, EC2 7.21.2) makes the value a product of cyclotomic factors — 2-power norm at `N = 2^k` (fold-clock §80).
+(Physics: Bloch–Floquet — a periodic structure block-diagonalizes by quasi-momentum; the `M`-quotient is the band decomposition, a
+nonempty core is a translation selection rule; defects multiply the bulk response as an impurity T-matrix.)
+*G4* has no theorem in our regime; its relatives: (i) Lam–Leung / de Bruijn — the zero case (vanishing forces periodicity); (ii) strong
+divisibility `gcd(u_m, u_n) = u_{gcd(m,n)}` and Bang–Zsigmondy primitive divisors (Bilu–Hanrot–Voutier for Lucas–Lehmer) — common factors of
+cyclotomic-type sequences are entirely structural and new terms bring new primes; (iii) Corvaja–Zannier and Levin's gcd theorems on tori
+(Schmidt subspace theorem): for coprime polynomials the gcd of values at S-unit points is small outside finitely many torsion translates of
+subtori — "only algebraic subgroups are structural" — but for a fixed number field and positive height, whereas ours grows with `N` and
+torsion points have height 0; (iv) the Ekedahl–Poonen–Bhargava geometric sieve: for coprime polynomials on a box, the density of points
+where both values share a prime `> M` is `≪ 1/(M log M)` — the random rate, proved for dense parameters; (v) physics: the von Neumann–Wigner
+non-crossing rule — accidental degeneracies have codimension `≥ 2` and do not occur without a symmetry. G4 sits where Littlewood proves the
+structural part, (iii) says only subgroups are structural in fixed fields, and (iv) gives the random rate for dense parameters; the gap is
+the torsion-point, growing-field regime.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
