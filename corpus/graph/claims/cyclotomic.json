@@ -1635,6 +1635,47 @@
   "status": "DERIV",
   "verified_how": "a reading of the horizon-64 census (Galois lane, REFL4_WHAT_TO_PROVE correction of 2026-10-04) made on the page in framework sections 11 and 17 and the toolkit's section 14; no new computation"
  },
+ "K.cyclotomic.k_is_a_good_reduction_statement_priced_not_structured": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.alggeom"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lifting_lemmas_semicontinuity_and_set_only_transfer"
+   },
+   {
+    "kind": "about",
+    "to": "M.gr_r_stratified_and_rank_two_over_f_r"
+   },
+   {
+    "kind": "about",
+    "to": "Q.reduction_adds_nothing_K"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "explains why no structural r-side argument exists and why a*=8193 is not in danger on the r-side",
+  "provenance": [
+   {
+    "anchor": "## C8. Insight and directions",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "(K) is not an inverse theorem but a good-reduction statement: the certificate scheme depends on the family alone, so (K) is attacker-free. At a completely split prime the symmetries that prove (Q) in characteristic 0 are invisible (D(P) = 1); what makes (K) true at r is price, about 8192 conditions of 255 bits against 2^20 bits of entropy.",
+  "status": "DERIV",
+  "verified_how": "reading on the page (C8.1-8.2)"
+ },
  "K.cyclotomic.kink_accidents_are_confined_and_odd_attainment_births_are_closed": {
   "concepts": [
    "C.newton_polygon",
@@ -4879,6 +4920,42 @@
   "states": "M.tower_factorisation_of_a_wall_record",
   "status": "PROVED",
   "verified_how": "Proved in the note; harness experiments/ns1003cm_tower.py checks the factorisation and the unique deficient level exactly on 142 (wall, section) pairs at h = 8, 16, 32, 64; scratch run explore167.py over all d and all sampled sections at h = 8..64."
+ },
+ "K.method.a_characteristic_zero_proof_transfers_iff_r_misses_its_norm_product": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.field_tags_of_the_safety_branch"
+   },
+   {
+    "kind": "about",
+    "to": "M.floor_audit_reach_index_and_the_degree_wall"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a discipline on proofs: degree and rotation counts above the horizon, M1 only on short sums at conductors 128 and 256, then (K) is a corollary with a finite certificate list",
+  "provenance": [
+   {
+    "anchor": "## C8. Insight and directions",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every characteristic-0 argument, read over Z[zeta], produces an integer P_proof, the product of the norms of the cyclotomic integers it declares non-zero; it transfers to F_r iff r does not divide P_proof. Field-free degree counts have P = 1, M1 below the gate is prime to r, and a use of the twist, Kronecker, the mirror or Lucas on an unfolded object has no controllable P.",
+  "status": "DERIV",
+  "verified_how": "reading on the page (C8.3)"
  },
  "K.method.norm_residue_is_a_naming_collision": {
   "concepts": [

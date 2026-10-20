@@ -9017,3 +9017,36 @@ Links worth knowing:
   - Lemma M and the crossing lemma (a family of certificates with frozen ends moves only periodic material);
   - the agreement-side certificate and its units;
   - Conjecture I in inertia form, with tower invariance as a counting test.
+
+### Batch 141 — Lane C (arithmetic lane), C1–C23
+
+Source: `notes/lanes/LANE_C_ARITHMETIC.md`, which was almost entirely uncited (116 of 117 sections). Added 17 formulas, 3 claims and 3 questions in the new shard `formulas/lane_c.json`.
+
+- **Constants:** the prize prime's 2-adicity and the gate table (G_7 = 249.74, G_8 = 15.80, multi-prime gate); principality near the gate.
+- **Field tags of the safety branch.** Only three load-bearing ⟨0⟩ steps remain: M3, conjugation, and M1. M2 and §224.1 were mis-tagged.
+- **Lifting lemmas:**
+  - semicontinuity;
+  - Hensel for proper configurations;
+  - set-only transfer to non-alias objects;
+  - the comb-line Bad decomposition.
+- **(GR_r), stratified,** and its finite-flat reformulation. (Rank₂)⟨0⟩ + (NA₂) ⟹ (Rank₂) over F_r.
+- **Short and long vanishing sums.** Layers |c| = 2, 4 of §139 add nothing mod r.
+- **(★′) as ideal-lattice emptiness.** No Minkowski or transference argument can prove it.
+- **Window gate** w·t < q^{2/n'}: the window stratum is empty at (4,2), and (4,3) is retracted.
+- **Floor audit.** The wall is degree, not size. The reach index ϱ, and the mass wall q^{2/n'}, which is constant in the field.
+- **Twelve-term concurrence:** it transfers at the quotient conductor. This is read as "no new concurrence mod r", following the C22 addendum.
+- **Depth and carry:** depth carries t·log₂M bits (16 against 45 at the prize), and the carry is the only channel to the labels.
+- **Alias-core relations** are products of records (at least 1792 terms at the prize). Over F_r the fold survives and the twist does not.
+- **Padé uniqueness and (Fib)** ⟨any⟩. The gap is inert, and §138(c) is the equality case.
+- **Gate and Halász** are one method at two dual groups.
+- **Energy:** the exemption and the fold identity E(T) = M³E(C). (E-inv) is retracted.
+- **(WE-count):** Prony, and harmonic quadruples.
+- **Squeezed-window toy** (MEASURED): K_L ≤ 2.19, and the twist part is stable at about 0.25 C₁.
+- **Claims:**
+  - (K) is a good-reduction statement priced, not structured;
+  - a characteristic-0 proof transfers iff r misses its norm product;
+  - (K) is a uniform effective Tate–Voloch statement.
+- **Questions:**
+  - Q.na2_smallest_alias_instance;
+  - Q.step_b2_as_a_power_sum_statement;
+  - Q.we_count_partial_design_rank.

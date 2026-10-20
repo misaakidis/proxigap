@@ -1,4 +1,46 @@
 {
+ "K.alggeom.k_is_a_uniform_effective_tate_voloch_statement": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.alggeom",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.alias_core_relations_are_products_of_records"
+   },
+   {
+    "fence": "Voloch's bound in another guise",
+    "kind": "kin",
+    "to": "M.voloch_is_corvaja_zannier"
+   },
+   {
+    "kind": "about",
+    "to": "Q.reduction_adds_nothing_K"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the referee-facing name of the r-side hypothesis, with the literature to cite",
+  "provenance": [
+   {
+    "anchor": "## C16. The map from (Rank-core) to (K)",
+    "commit": "1d8c3b7f",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "(K) is a uniform effective Tate-Voloch statement for the torus G_m^N over the family of certificate schemes: the qualitative form (torsion points stay P-adically away from a subvariety not containing them) is a theorem of Tate-Voloch and Scanlon, while the uniform effective bound at a named prime is open.",
+  "status": "DERIV",
+  "verified_how": "literature reading on the page (C16.3)"
+ },
  "K.alggeom.only_the_torus_is_rich_after_peeling": {
   "concepts": [
    "C.peeling",
