@@ -1,0 +1,2 @@
+esyms 4s
+true n2: uniform sample 4000: zeros 0; certified by depth 0..5 [6, 6, 6, 6, 6, 6]; antipodal unions: zero 300/300, structurally detected 300; 1078s
