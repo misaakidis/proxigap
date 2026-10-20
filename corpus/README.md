@@ -23,6 +23,9 @@ chains as written, compiled against the graph, with every parallel route and clo
 PROVED, LEAN (machine-checked; the Lean projects were rebuilt to check), CONDITIONAL, ASSUMED,
 UNBANKED (proved in its note, no corpus node), OPEN or BROKEN (rests on, or is refuted by, the graph).
 
+**The proved spine** (`notes/THE_PROVED_SPINE_20261020.md`) reads the repository from the definitions to the prize's reduction,
+keeping only what is proved and naming the corpus node for every link; what remains is its §6.
+
 **Start at `HINTS_FOR_THE_PROVER.md` § "Read first — 2026-10-20"** for where the prize stands
 and the ranked frontier.
 
