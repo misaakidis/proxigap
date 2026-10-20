@@ -1,3 +1,7 @@
+## 2026-10-20 (later) — the list follows MCA one rung later (round note §175, harness o026uh; next free letter o026ui)
+
+**`[X]` the note below's "R536 `[X]`" and `[C]` 4114.** Product words attack the list through rung `a^*_{MCA} − 2` at every rate (`8191`; `4095` at 1/16), with lists `≥ 2^{129.98}`; the list answer is `a^*_{MCA} − 1` given CA safety of `RS[n/2−1]` at `a^*_{MCA}`. There is no separate list problem: it is (RB) for the neighbouring dimension. O6 stays closed in the prize range. The prize is not proved.
+
 ## 2026-10-20 — the list challenge at 8193 (round note §174, harness o026ug; next free letter o026uh)
 
 **O6 closed in the prize range:** for `ε^{*2}|𝔽| < 1` (`|𝔽| < 2^{256}` at `ε^* = 2^{−128}`) a random projection reduces every interleaving degree `m` to `m = 1`. **R536 `[X]` at 8193:** the list does not follow MCA one rung later — counting attacks the list at every rung `≤ 4113` (BLS12-381, rate ½), the two-term bracket does not transfer (the list pays the certificate), and list safety at rung `a` ⟸ CA safety of `RS[n/2−1]` at `a+1`. The list answer is rung `∈ [4114, 8192]` given that, `[C]` `4114`. **Next action for the list:** a list bound for smooth RS between the counting threshold `4114` and `8191`, or a structured word beating the count there. The prize is not proved.

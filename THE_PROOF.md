@@ -335,6 +335,8 @@ fibre. *The list is not a second open problem: closing the safety residue closes
 certificate, which a list pays (`e_M(T) = 0`); the list is attacked by counting only at rungs `≤ 4113` (BLS12-381, rate ½; R536's `4096/3323/2226` become
 `4114/3359/2261`), and the list challenge is a second open problem between `4114` and `8191`. The safety direction stands as list safety at rung `a` ⟸ CA
 safety of `RS[n/2−1]` at `a+1`; interleaving is free in the prize range.
+`[X]` *of the note above (round note §175, same day):* the list **does** follow one rung later — product words attack it through rung `8191` (rates ½, ¼, ⅛;
+`4095` at 1/16), so R536 stands at `8193`, with its safety partner the code of dimension `n/2 − 1`.
 
 **The residue located at R537–R538 (B140, B141):** by orthogonality the free-strata count is
 `\frac1p\sum_λ\prod_{i<L}\big(1+2\cos(2πλω^i/p)\big)`, whose main term is `3^L/p` and whose error
