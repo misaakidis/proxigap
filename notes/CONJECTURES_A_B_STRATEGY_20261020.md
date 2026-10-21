@@ -722,6 +722,33 @@ expected counts are below 1 at these sizes, so the late-time regime cannot be sa
 characteristic-0 classes, so the wormhole (family) saddles are not exercised here. The next test would use pull-back lines, whose
 coincidence classes are large.
 
+**Replica test with family saddles: the naive null model fails, the hierarchy explains it (2026-10-21, owner) `[M]`/`[D]`.** Scripts:
+`pullback32.py`, `diagnose.py` and `pairs577.py` in `notes/o026_scripts/replica_20261021/`.
+
+*Sample and window.* `N = 32`, `t = 14`. The sample is all 11 440 antipodal unions plus 2·10⁵ sets of six pairs and two singles. The
+window is that of the pull-back line with rows `(e₇, e₈ | e₅, e₆)`.
+
+*Against the naive model (random merging of the characteristic-0 classes).* Off-class pairs exceed it:
+- margin 1: 1.002 at `p = 97`, rising to 3.0 at `p = 577`;
+- margin 2: 32 at `p = 97`, rising to `≈ 3.6·10³` at `p = 577`.
+
+*Diagnosis.*
+- **No collision is at the zero value**, so none of them is an accident of the line.
+- **Inside the antipodal family** the image `(e₄(U), e₃(U))` is two-dimensional. Collisions are at or below the uniform two-dimensional rate
+  `11440²/p²` (ratio 0.80, 0.69, 0.49 at `p = 97, 353, 577`): repulsion, as at `N = 16`.
+- **Pairs sharing a bulk never collide**, since `(e₁(S), e₂(S))` determines the two singles.
+- **Pairs of two-singles sets collide across bulks only with large overlaps.** At `p = 577` the shared points number 8–11 of 14 for 407
+  of the 522 colliding class pairs, and 85 of the 522 are related by an affine map.
+- **The mechanism is the erasure identity.** For `T = I ⊔ A` and `T′ = I ⊔ B`,
+  `W(T) − W(T′) = W_I(A) − W_I(B)`, which is linear in `e(A) − e(B)` with a `4 × d` matrix of the core's modified pencil. For `d ≤ 4`,
+  collisions require a rank drop of that matrix modulo `p`, and then whole clusters of completions collide.
+
+*Reading `[D]`.* The replica saddles are hierarchical: families (cosets, with their own image dimension) and containment cores (sets
+sharing a core inherit its modified window). The naive class-merging model is right only for samples with small overlaps, which is why
+the uniform test passed. A proper null model is a hierarchical sum over cores: for each overlap `d`, the rate is set by the rank of the
+core's modified window. "No other saddles" is not contradicted. Its quantitative form now needs that hierarchical prediction, which is
+the Forney/erasure tower of §215–§216 read on pairs.
+
 **Intuition and the proof route I would bet on (2026-10-21, owner) `[D]`/`[C]`.**
 
 *Why B should hold.*
