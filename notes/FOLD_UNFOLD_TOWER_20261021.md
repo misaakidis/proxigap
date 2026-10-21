@@ -390,6 +390,34 @@ exhaustively for all `G` with `|G| ≤ 8` at `N = 32, 64` and all sizes at `N �
 and no prime, and it is the base case of the whole recursion: given it, mechanisms 1–3 are the complete list of ways a family can be
 bad in characteristic zero, and the structured theorem reduces to the entropy accounting of §189 plus the finiteness of telescopes.
 
+### 3.2.10 On proving the base conjecture: what is proved, what the corpus already knows, and why congruences cannot do it
+
+**Identification.** The base conjecture is the corpus's `(K1)` on the fold-injective locus: `M.no_pair_free_zero_record_at_conductor_32`
+(exact for sizes 4, 6, 8), `M.pair_free_extreme_layers_nonvanishing` (`e_1, e_2, e_{g−2}, e_{g−1} ≠ 0` for every pair-free set, proved),
+`M.one_tick_law` (the radix split `e_j = P + ζQ`, `P, Q ∈ Z[ζ_{N/2}]`, with `e_j = 0` iff `P = Q = 0`), and the measured depth laws of the
+sections (`K.padic.the_depth_saturates_at_two`: the maximal valuation of a pair-free record reaches `5h/2 − 6` with `h = N/2 = v(2)`).
+
+**Two layers proved here in one line each.** `e_1(G) ≠ 0`: in `F_2[w]/(w^M)` with `z^b = (1+w)^b = Σ_{k⊆b} w^k`, the coefficient of `w^k` in
+`Σ_i z^{b_i}` is `#{i : k ⊆ b_i}`, which is `1` for a bitwise-maximal `b_i`. `e_{g−1}(G) = e_g(G)·e_1(G^{−1}) ≠ 0` by the mirror law.
+
+**A necessary condition, and why it is not sufficient `[P]`+`[X]`.** Write a pair-free `G` as `{s_iζ^{b_i}}` with `b_i ∈ [0, N/2)` distinct
+and signs `s_i`; the `ζ^c`, `c < N/2`, are a `Z`-basis, so
+> `e_r(G) = 0 ⟹ e_r(G) ∈ 2Z[ζ_N] ⟹` every `r`-subset-sum count of the folded set `B = {b_i} ⊂ Z/(N/2)` is even,
+equivalently `e_r(z^{b_1}, …, z^{b_g}) = 0` in the group algebra `F_2[Z/(N/2)]`. For `r = 1` this is the maximal-bit argument; for
+`g ≤ 4`, `r = 2` a coincidence count shows it fails (the three parallelogram relations force two points equal). But as a route to the
+conjecture it is dead: records of pair-free sets can be divisible by `4` (depth `5h/2 − 6 > 2h`), so the "parity lemma" that would be
+needed, `e_r(G) ∉ 2Z[ζ]`, is false in general. No congruence argument modulo a fixed power of 2 can prove `(K1)`; the corpus's
+`K.cyclotomic.generic_point_arguments_cannot_prove_core2` says the same for ultrametric and Mahler-measure arguments: it is an equality
+case, decided by an identity. The fold recursion modulo 2, `e_r(B)² = Σ_{i+2j=r} e_i(S̄)e_j(X̄²)`, is lossy for the same reason: squaring
+kills the top half of the digits.
+
+**What the structured theorem actually needs `[D]`.** Not `(K1)` exactly, but its counting form: pair-free `g`-sets with a vanishing
+`e_r` are `2^{o(N)}` in number. A positive-dimensional family of such zeros would be a tie for the monomial window `e_r`, and by the
+rotating-group criterion with `L^{(k)} = e_{r−k}` a rotating pair-free pattern `G′` against a core `B` needs `e_{r−k}(B) = 0` for
+`0 ≤ k ≤ |G′|`, i.e. a core with `|G′| + 1` consecutive vanishing records, which is a smaller instance; so by induction on size the
+pair-free zeros of one record form no positive-dimensional family, and Laurent makes them finite per conductor. The exact nonvanishing
+remains open; its counting form is what the exponent-level theorem uses, and it is within reach of this recursion.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
