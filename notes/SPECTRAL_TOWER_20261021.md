@@ -279,6 +279,46 @@ and a bounded number of orbits, harmless.
 **At the prize scale.** The subexponential bound is `2^{O(√N log N)} ≈ 2^{10^6}` at `N = 2^{24}`, far above the allowance `2^{127}`; so even
 for generic directions the asymptotic form of B and the prize form differ, and the prize form needs the cancellation for them too.
 
+## 5.98. Value distributions: the first moment as a Laplace sum, and the complete weight enumerator `[P]` + `[D]`
+
+**Cross-reference.** The dilation identity of §5.97 is the Landau expansion of the fold note §4¾ (`−log Z/N = −Σ_k (−1)^{k+1}(Y^k/k) m_k(ξ)`,
+`m_k = S(kξ)/N`). What is new there is the Cauchy bound on the circle `|Y| = 1 − 1/N`, the Parseval average over directions, and the
+log-normal reading; together they correct the barrier statement of §4¾ ("every termwise bound on the Fourier side has error at least `√C`"):
+that holds for bounds through the first power sum alone, and the full orbit gives `2^{o(N)}` for a generic direction. The barrier that
+remains is the one stated at the end of §4¾ and in §5.97: B is cancellation among the tilted directions.
+
+**`Z_j(ξ)` is a function of the value distribution.** Let `m_ξ(v) = #{x ∈ μ_N : f_ξ(x) = v}`, `v ∈ F_p`, and `ρ_ξ = m_ξ/N`, a probability
+measure on the `p` points `e^{2πiv/p}` of the circle. Then exactly
+> `Z(ξ; Y) = Π_v (1 + Yψ(v))^{m_ξ(v)} = exp( N ∫ log(1 + Y e^{iφ}) dρ_ξ(φ) )`, `S(mξ)/N = ρ̂_ξ(m)`.
+Two directions with the same value multiset have the same `Z`. A window polynomial takes each value at most `h` times and at least `N/h`
+distinct values (`(X^N − 1) | Π_i (f − a_i)` forces `vh ≥ N`), so `ρ_ξ` has atoms `≤ h/N` and support `≥ N/h`: at the threshold `g ≈ 1/128`,
+at least `128` values. The rotation orbit of `ξ` (size `N` generically) has the same `ρ`; no other symmetry of the window preserves it.
+
+**Saddle point.** For `|Y| < 1` the exponent is analytic in `Y`, and `[Y^j]` by steepest descent gives
+> `Z_j(ξ) ≈ exp( N·G_δ[ρ_ξ] )`, `G_δ[ρ] = ∫ log(1 + Y*e^{iφ}) dρ(φ) − δ log Y*`, `∫ Y*e^{iφ}/(1 + Y*e^{iφ}) dρ(φ) = δ`,
+with a complex saddle `Y*` and a polynomial prefactor. For the uniform measure `G ≡ 0` to leading order (`∫ log(1 + Ye^{iφ}) dφ/2π = 0`
+for `|Y| < 1`), which is the subexponential generic direction of §5.97; for `ρ = δ_0`, `G = H(δ) ln 2` and `Z_j = C(N, j)`, the main term.
+The modulus `e^{N Re G}` and the phase `e^{iN Im G}` are both functionals of `ρ_ξ`.
+
+**The first moment as a Laplace sum.** Grouping directions by value distribution,
+> `Σ_{ξ≠0} Z_j(ξ) = Σ_ρ 𝒩(ρ) e^{N G_δ[ρ]}`, `𝒩(ρ) = #{ξ : ρ_ξ = ρ}`,
+and B says this is `≤ 2^{o(N)} C(N, j) + p^h·(structured)`. Writing `𝒩(ρ) = p^h e^{−N I_code(ρ)}`, the random-code rate is the entropy
+`I_rand(ρ) = log p − H(ρ)`-type large deviation, and in that model `max_ρ Re(G − I) > 0` (§5.97), so the sum of moduli is exponential and the
+first moment is small only because the phases `N Im G[ρ]` are equidistributed across the tilted `ρ`. **B in this frame:** (i) the value
+distributions of the window code over `μ_N` have a large-deviation rate `I_code ≥ I_rand − o(1)` on the tilted set, and (ii) the Laplace sum
+over tilted `ρ` has no real stationary point other than `ρ` uniform, i.e. the only complex saddle with `Re(G − I) ≥ 0` is the main term. The
+structured directions are exactly those where `I_code < I_rand`: a fold-invariant `ξ ∈ V_v` has a value distribution supported on `N/2^v`
+values with atoms `2^v/N`, a rate deficit of `v` bits per point, and §2 shows these are the structured law.
+
+**Complete weight enumerator.** The same grouping is the complete weight enumerator `CWE_C(z) = Σ_{c∈C} Π_v z_v^{m_c(v)}` of the window
+code `C = {f_ξ}` evaluated at `z_v = 1 + Yψ(v)`:
+> **`p^h · Σ_{A bad} Y^{|A|} = CWE_C( z_v = 1 + Yψ(v) )`,**
+and the MacWilliams identity for complete weight enumerators sends it to the dual, where `ẑ_v = p·1[v = 0] + pY·1[v = −1]` picks out the
+`{0, −1}`-codewords of `C^⊥ = RS[N, N − h]`: the bad sets themselves. So B is the statement that the complete weight enumerator of the
+Reed–Solomon window code on a subgroup is random-like at the one point `z_v = 1 + Yψ(v)`, `Y` at the saddle. The ordinary weight
+enumerator of an MDS code is known in closed form; the complete one depends on the evaluation set, and for `μ_N` its structured part is the
+shell law. `[D]`: this is the object on which a proof must act, and the only known handle on it is the `h`-wise independence of §5½.
+
 ## Experiments requested (for the experiment lane)
 
 One harness, stdlib plus numpy, runtime under three minutes, docstring with the claims, asserts on the numbers.
@@ -311,4 +351,4 @@ odd sector with field angles. The odd sector is the sign sector: a signed sum of
 one-line argument, exactly random up to the independence degree `h_o` of the window code, and above its own threshold by `σ(δ)N ≥ δ(1−δ)N`
 bits while the completion by doubles is below by the same amount. Conjecture B is the first moment over the non-fold directions, descends
 exactly along the tower, is not reached by the second moment, and in its sharpest form says that `μ_N ⊂ F_p` has no more `±1` vanishing
-sums of odd powers than a random set. In the primes above `p` the window is a subset of the Galois group: ball windows (2-adic congruence classes) descend fibrewise to the one-condition problem at their own conductor and are decided by heights up to conductor 128 at 255 bits, while interval windows are sections of the fibration of primes and carry; the prize window is an interval. The dilation orbit of a direction carries its whole partition function (Newton), generic directions are subexponential, the Fourier mass sits in the rare tilted directions, and B is their cancellation, not their size. The prize is not proved.
+sums of odd powers than a random set. In the primes above `p` the window is a subset of the Galois group: ball windows (2-adic congruence classes) descend fibrewise to the one-condition problem at their own conductor and are decided by heights up to conductor 128 at 255 bits, while interval windows are sections of the fibration of primes and carry; the prize window is an interval. The dilation orbit of a direction carries its whole partition function (Newton), generic directions are subexponential, the Fourier mass sits in the rare tilted directions, and B is their cancellation, not their size; grouped by value distribution the first moment is a Laplace sum over the complete weight enumerator of the window code at z_v = 1 + Yψ(v), and B says that enumerator is random-like at that one point. The prize is not proved.
