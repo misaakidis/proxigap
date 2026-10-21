@@ -189,6 +189,60 @@ has no accidents). The two are tied by the twisted target `Σ_{y∈D} 2 y^i = �
   count `N⁴/p` is below `1` at the prize and whose truth at a given prime is decidable only by an `N²`-size computation. No known
   method proves such statements for an individual prime at exponential strength; the averaged form over primes is Chebotarev.
 
+## 5⅞. Windows as subsets of the Galois group: the odd sector in the primes above `p` `[P]`
+
+**Setup.** `p` splits completely in `Q(ζ_N)`: the `N/2` primes above it are `𝔭_k = σ_k^{−1}(𝔭)`, `k ∈ (Z/N)^×`, where `𝔭` is the prime
+of the chosen embedding `ζ ↦ ζ̄ ∈ F_p`. For a pair-free `T` let `V_T = p_1(T) = Σ_{x∈T} x ∈ Z[ζ_N]`, the `±1`-vector of §5½. For odd `k`,
+`p_k(T) = σ_k(V_T)`, so
+> `p_k(T) ≡ 0 mod 𝔭` for all `k ∈ W` ⟺ `V_T ∈ 𝔞_W := Π_{k∈W} 𝔭_k`,
+an ideal of norm `p^{|W|}`. **The odd window is a subset `W` of the Galois group, and B_odd is the equidistribution of the ternary
+vectors `V_T` of weight `s` modulo the product `𝔞_W` of the conjugate primes it names.** Equivalently, with `V_T(X) = Σ_{x∈T} X^{e_x}`
+the `0/1` polynomial of the exponents, `T` is bad iff `V_T(ζ̄^k) = 0` for all `k ∈ W`, i.e. iff `V_T` is a `0/1` codeword of the cyclic code of
+length `N` over `F_p` with zero set `{ζ̄^k : k ∈ W}`. For the interval window this is a BCH-type code with respect to `β = ζ̄²`, and for the
+full window `{1, …, h}` it is the Reed–Solomon code itself: **the line-free B is the weight distribution of `0/1` codewords of
+`RS[N, N − h]` over `F_p`**, the object of the Cheng–Wan and Li–Wan subset-sum work, where the known tools stop at `N > √p`.
+
+**Zero sets and the budget.** Let `Z(T) = {k odd : V_T ∈ 𝔭_k}`. Since `V_T ≠ 0` and `|N(V_T)| ≤ s^{N/4}` (fold note §6.97),
+`p^{|Z(T)|} ≤ s^{N/4}`, so **`|Z(T)| ≤ N log₂ s / (4b)` for every pair-free `T`**: at most a `log₂ s / (2b)` fraction of the odd frequencies
+can vanish modulo `p`. This decides B for `h_o` above that bound (the horizon conductor `2/g ≲ 46`) and is slack by `p^{h_o − 1}` below it.
+
+**Ball windows descend; interval windows carry.** Let `U_m = {k ≡ 1 mod 2^m} = Gal(Q(ζ_N)/Q(ζ_{2^m}))`, `|U_m| = N/2^m`.
+- *Ball window `W = U_m`.* `𝔞_{U_m} = 𝔮 O_N` with `𝔮` the prime of `Z[ζ_{2^m}]` below `𝔭`, and `Λ_{U_m}(X) = Π_{k∈U_m}(X − ζ̄^k) = X^{N/2^m} − ζ̄^{N/2^m}`,
+  a binomial. In the basis `{ζ^e : e < N/2^m}` of `Z[ζ_N]` over `Z[ζ_{2^m}]`, `V_T = Σ_e c_e ζ^e` with `c_e = ζ^{−e} Σ_{x∈T∩ζ^eμ_{2^m}} x`, and
+  `V_T ∈ 𝔮O_N ⟺ c_e ∈ 𝔮` for every fibre `e`. Pair-freeness is a within-fibre condition (`−1 ∈ μ_{2^m}`), so the fibres are independent and
+  > **`bad_odd^{U_m}(s) = [Y^s] P_m(Y)^{N/2^m}`, `P_m(Y) = Σ_{F ⊂ μ_{2^m} pair-free, p_1(F) ≡ 0 mod p} Y^{|F|}`:**
+  B for a ball window at conductor `N` is exactly the **one-condition problem at conductor `2^m`**, raised to the power `N/2^m`. A relative
+  error `ε` at conductor `2^m` amplifies to `(1 + ε)^{N/2^m}`. Heights decide the small balls: a nonempty pair-free `F ⊂ μ_{2^m}` has
+  `|N(p_1(F))| ≤ |F|^{2^{m−2}} ≤ 2^{(m−1)2^{m−2}}`, so for `p > 2^{(m−1)2^{m−2}}` the only term of `P_m` is `1` and **`bad_odd^{U_m}(s) = 0` for all
+  `s ≥ 1`**. At `b = 255` this is `m ≤ 7` (`2^{192} < p`). At `m = 8` heights fail (`2^{448}`), the random count `3^{128}/p ≈ 2^{−52}` is a tail, and
+  the statement "no pair-free subset of `μ_{256} ⊂ F_p` has zero sum" is the first open ball instance; at `m = 9` the count `3^{256}/p ≈ 2^{151}`
+  is a major arc. A ball window with `m = 9` has `N/512` conditions, the size of the prize window: **for balls, B at the prize size is the
+  one-condition problem at conductor 512.**
+- *Interval window `W_m = {1, 3, …, 2^m − 1}`* (`h_o = 2^{m−1}`). `W_m` is a set of coset representatives of `U_m`, so `𝔞_{W_m}` contains exactly
+  **one** prime above each of the `2^{m−1}` primes of `Z[ζ_{2^m}]` over `p`: a section of the fibration of primes, where the ball is a full fibre.
+  Applying `σ_k`, `k ∈ W_m`, to the basis `ζ^e` produces `ζ^{ke} = ζ^{r} ζ_{2^m}^{q}` with a carry `q = ⌊ke/(N/2^m)⌋` into the coefficient field,
+  so the interval conditions mix the fibres and nothing descends. The 2-adic balls of frequencies are carry-free and are decided at their own
+  conductor; the archimedean intervals carry, and B is the interval case. This is the Lucas–Kummer carry of the fold note at the field prime.
+  (The pair-free `T` is a section of `μ_N → μ_{N/2}` and the interval window is a section of the primes over `Z[ζ_{2^m}]`: the problem is
+  sections against sections.)
+
+## 5.95. The sign condition as a Pell equation and a Wronskian `[P]`
+
+Write `σ_T(Z) = E(Z²) + Z·O(Z²)` (even and odd parts; `deg E = ⌊s/2⌋`, `deg O = ⌊(s−1)/2⌋` generically). Since
+`σ_T(Z)σ_T(−Z) = (−1)^s σ_S(Z²)`,
+> **`E(Y)² − Y·O(Y)² = (−1)^s σ_S(Y)`**: the sections `T` over `S` are the `2^s` solutions of the Pell equation with norm `σ_S` in `F_p[Y]`,
+and Newton's identities (`p_{2i+1} = (2i+1) e_{2i+1}` once the lower odd ones vanish, `p > h`) give
+> the odd conditions ⟺ `e_1 = e_3 = ⋯ = e_{2h_o − 1} = 0` ⟺ **`deg O ≤ ⌊(s−1)/2⌋ − h_o`**: the Pell solutions with a short odd part.
+Over `C` every solution has `deg O` maximal (§5½), so the short solutions are purely modular. Equivalently, with `φ_T(Z) = σ_T(Z)/σ_T(−Z) =
+Π_{x∈T} (Z − x)/(Z + x)` (zeros `T`, poles `−T`, `φ_T(−Z) = 1/φ_T(Z)`),
+> `log φ_T(Z) = −2 Σ_{k odd} p_k(T) Z^{−k}/k`, so the odd conditions ⟺ `φ_T(Z) = 1 + O(Z^{−2h_o−1})` at infinity,
+and in terms of the Wronskian `𝒲 = σ_T′(Z)σ_T(−Z) − σ_T(Z)σ_T′(−Z)`, an even polynomial with `𝒲 = ±2p_1(T) Z^{2s−2} + ⋯` and
+`𝒲/(σ_T(Z)σ_T(−Z)) = ∓Σ_{x∈T} 2x/(Z² − x²)`,
+> the odd conditions ⟺ **`deg 𝒲 ≤ 2s − 2 − 2h_o`**,
+with the coefficient of `Z^{2s−2−2i}` equal to `±2 Σ_{m≤i} (−1)^{i−m} e_{i−m}(S) p_{2m+1}(T)`, triangular in the odd power sums. These are the
+Pell coordinates and fold-plane certificates of the 2-adic lanes, now at the field prime: the sign sector is the set of sections whose
+Möbius ratio is flat to order `2h_o` at infinity.
+
 ## Experiments requested (for the experiment lane)
 
 One harness, stdlib plus numpy, runtime under three minutes, docstring with the claims, asserts on the numbers.
@@ -199,6 +253,13 @@ One harness, stdlib plus numpy, runtime under three minutes, docstring with the 
 3. **Rates at toy scale (§5½ accounting), measured.** `N = 32`, `p = 353`, `h = 4`, `s ∈ {4, 6, 8}`: pair-free `T` with the odd
    conditions against `2^s C(16, s)/p²`; completions `D ⊂ μ_16 ∖ S` with `Σ_{y∈D} 2y^i = −p_{2i}(T)`, `i = 1, 2`, against `C(16−s, d)/p²`
    for `d ≤ 2`; and `Σ_{(T, D)}` equal to the direct `bad_j(4)` at `j = s + 2d`.
+4. **Fibre factorization for ball windows (§5⅞), exact.** `N = 32`, `p ∈ {97, 353}`, `m = 2` (`W = U_2 = {1, 5, 9, …, 29}`, 8 conditions) and
+   `m = 3` (`W = U_3`, 4 conditions): `#{pair-free T, |T| = s, p_k(T) = 0 for k ∈ W} = [Y^s] P_m(Y)^{32/2^m}` with `P_m` the generating
+   polynomial of pair-free `F ⊂ μ_{2^m}` with `p_1(F) = 0 mod p`, for every `s`; and `P_2 = P_3 = 1` at these primes (heights: `2^{2^{m−2}(m−1)} < p`
+   fails for `m = 3`, `p = 97`, so compute `P_3` directly there and check the identity, not the vanishing).
+5. **Wronskian degree drop (§5.95), exact.** `N = 16`, `p = 97`, all pair-free `T` with `|T| ∈ {3, 4, 5}`, `h_o ∈ {1, 2}`: the odd conditions hold
+   iff `deg 𝒲 ≤ 2s − 2 − 2h_o`, `𝒲 = σ_T′(Z)σ_T(−Z) − σ_T(Z)σ_T′(−Z)` over `F_p`; and the coefficient of `Z^{2s−2−2i}` equals
+   `±2 Σ_{m≤i} (−1)^{i−m} e_{i−m}(S) p_{2m+1}(T)` for `i ≤ 2` (fix the sign from `i = 0`).
 
 ## 6. Status
 
@@ -209,4 +270,4 @@ odd sector with field angles. The odd sector is the sign sector: a signed sum of
 one-line argument, exactly random up to the independence degree `h_o` of the window code, and above its own threshold by `σ(δ)N ≥ δ(1−δ)N`
 bits while the completion by doubles is below by the same amount. Conjecture B is the first moment over the non-fold directions, descends
 exactly along the tower, is not reached by the second moment, and in its sharpest form says that `μ_N ⊂ F_p` has no more `±1` vanishing
-sums of odd powers than a random set. The prize is not proved.
+sums of odd powers than a random set. In the primes above `p` the window is a subset of the Galois group: ball windows (2-adic congruence classes) descend fibrewise to the one-condition problem at their own conductor and are decided by heights up to conductor 128 at 255 bits, while interval windows are sections of the fibration of primes and carry; the prize window is an interval. The prize is not proved.
