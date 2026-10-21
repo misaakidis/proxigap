@@ -1,3 +1,16 @@
+## 2026-10-21 (session wozniak, CA19) — the distance theorem; unique rigid core; exact count; Conjecture A for monomial lines ⟸ (R) + (S)
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA19 (harness `experiments/cA13_distance.py`, about 10 s; `N = 32` test `core32.c`, about 10 min of CPU,
+source and log in `notes/o026_scripts/cA_distance_20261021/`). **Proved:** two bad sets at margin `a` that differ in `k ≤ a − 1` points are both cylinders over
+their common part, which is bad at margin `a + k` (secant spaces of the rational normal curve + the parity of `C(M − 1 − b, k)`); the general form allows
+different margins. Hence every bad set is uniquely a rigid core plus free points, and `|Z(N,a)| = Σ_k C(N − M + a + k, k)·|Rigid(N, a+k)|` exactly. A point is free
+iff the rest lies in a margin-2 bad set avoiding it. Rigid antipodal sets are exactly the lifts of rigid sets at `N/2`. On `d`-even lines every bad set with at most
+`a` singles is a cylinder over its doubles; rigid sets have `s = 0` or `s ≥ a + 2` (sharp). **Reduction:** granting the rigidity conjecture **(R)** (open only for
+`s ≥ a + 2`), every bad set of a monomial line is a coset-family member or a lifted sporadic margin-2 rigid set plus free points. Conjecture A for monomial lines
+at every margin then follows from **(S)**, a bound on the sporadic rigid margin-2 sets at each scale. **Exact at `N = 32`:** the formula is exact on all 136 (line,
+margin) pairs, with 0 violations of the distance theorem; the rigidity conjecture holds on untruncated lines. Conjecture A is not proved in general. The prize is
+not proved.
+
 ## 2026-10-21 (session wozniak, CA18) — Green's theorems: a link's resolvent has at most one pole on the 2-adic unit circle; rigid sets are isolated
 
 **Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA18 (harness `experiments/cA12_green.py`, about 50 s; exhaustive `N = 32` margin-2 census, about 3 min of CPU, sources and

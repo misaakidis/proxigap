@@ -832,3 +832,116 @@ a bad set, so (g) is a consistency check of the formalism and adds no new constr
 
 **Status.** (a)–(d), (g) `[P]`; (e) `[T]`; (f) `[P]` with `[T]` data; the interpolation remark in (g) and (h) `[D]`. Harness `experiments/cA12_green.py` (about 50 s;
 the `N = 32` census is a scratch run with logs). Conjecture A is not proved in general. The prize is not proved.
+
+## CA19. The distance theorem: nearby bad sets share a free core; every bad set is a unique rigid core plus free points `[P]`, `[T]`
+
+Notation of CA17–CA18. `Z_a` = bad sets of a monomial line `(c₁, c₂)` at margin `a` (`|T| = M − a`), `p = |T| − c₁`. A point `x ∈ T` is **free** if `T ∖ x ∈ Z_{a+1}`; `T` is
+**rigid** if it has no free point. `s(T)` = number of singles (`x ∈ T`, `−x ∉ T`). For a finite set `A` of distinct points and `n ≥ |A|` put
+`S_n(A) = span{ν(α) : α ∈ A} ⊂ K^n`, `ν(z) = (1, −z, z², …, (−z)^{n−1})`. These are the solutions of the linear recurrence with characteristic polynomial
+`Π_{α∈A}(z + α)`, and any `n` of the `ν(α)` are independent (Vandermonde).
+
+**(a) Window factorization `[P]`.** For disjoint `C, A` with `|C ⊔ A| = M − a` and `k = |A|`,
+
+> `W_a(C ⊔ A) = W_{a+k}(C) · B(A)`,  `B(A)_{i,s} = e_{s+k−i}(A)`  (banded Toeplitz, `(a+k) × a`),
+
+where `W_{a+k}(C)` is the window of `C` for the same line one `k` margins up. This holds because `e_m(C ⊔ A) = Σ_i e_i(A) e_{m−i}(C)`.
+
+The left kernel of `B(A)` is `S_{a+k}(A)`. Hence, **if `rank W_{a+k}(C) = 2`, `C ⊔ A` is bad iff the row space of `W_{a+k}(C)` meets `S(A)`**. If the rank is at most 1, then
+`C ∈ Z_{a+k}` and every `C ⊔ A` is bad. This is the secant form of CA17(a) and CA18(c), for any number of added points.
+
+**(b) Distance theorem `[P]`.** *Let `T ∈ Z_a` and `T′ ∈ Z_{a′}` with `a′ ≥ a`. Put `C = T ∩ T′`, `A = T ∖ C`, `B = T′ ∖ C`. If `|B| ≤ a − 1`, then `C ∈ Z_{a+|A|}`.* The
+hypothesis on the line is `c₁ ≥ a − 1 − |B|` or `a − 1 − |B| ≤ c₂ ≤ M − a + |B|`, which every untruncated line meets.
+
+*Proof.* Both `T = C ⊔ A` and `T′ = C ⊔ B` use the same window `W = W_{a+|A|}(C)`, since `a + |A| = a′ + |B|`. Suppose `rank W = 2`. Then by (a) the row space contains
+`ρ₁ ≠ 0` in `S(A)` and `ρ₂ ≠ 0` in `S(B)`.
+
+The `|A| + |B| ≤ a + |A|` points of `A ⊔ B` give independent `ν`'s, so `S(A) ∩ S(B) = 0`. Hence the row space is `span(ρ₁, ρ₂) ⊂ S(A ⊔ B)`, and each row satisfies the
+recurrence of `A ⊔ B`. For row 1 this reads
+
+> `e_m(T ∪ T′) = 0` for the `a − |B|` consecutive `m = p + |B|, …, p + a − 1`.
+
+But `|T ∪ T′| = M − 1 − (a − 1 − |B|)`, so the parity lemma CA18(b) with `b = a − 1 − |B|` makes one of these `e_m` a unit, a contradiction. Row 2 gives the
+alternative hypothesis. ∎
+
+For `T′ = T ∖ x ∪ y` this is the isolation theorem of CA18; for `|A| = |B| = k ≤ a − 1` it says that **two bad sets at margin `a` differing in `k < a` points are
+both `k`-fold cylinders over their common part**.
+
+**(c) Free-point criterion `[P]`.** *`x ∈ T ∈ Z_a` is free iff `T ∖ x` lies in some `T′ ∈ Z_2` with `x ∉ T′`* (every line). Apply (b) to the pair `(T′, T)` with
+`|T ∖ T′| = 1`: then `T ∩ T′ = T ∖ x ∈ Z_{2 + (a−1)}`. More generally, if `T ∈ Z_a` lies within `β ≤ a′ − 1` points of some `T′ ∈ Z_{a′}` with `a′ ≤ a`, the `β` points of
+`T ∖ T′` are free.
+
+**(d) Unique core and the exact count `[P]`.** *On a line with `c₁ ≥ a − 1` or `a − 1 ≤ c₂ ≤ M − a`, every `T ∈ Z_a` with free set `F(T)` has
+`R(T) := T ∖ F(T) ∈ Z_{a+|F(T)|}`, and `R(T)` is rigid.* Moreover `T ↦ (R(T), F(T))` is a bijection from `Z_a` onto the pairs `(R, F)` with `R` rigid at margin `a + k`,
+`|F| = k` and `F ∩ R = ∅`. Hence
+
+> `|Z(N, a)| = Σ_{k ≥ 0} C(N − M + a + k, k) · |Rigid(N, a + k)|`.
+
+*Proof.* Let `F = {x₁, …, x_f}`. Apply (b) to `X = T ∖ x₁ ∈ Z_{a+1}` and `Y = T ∖ (F ∖ x₁)`, which lies in `Z_{a+f−1}` by induction; here `|Y ∖ X| = 1 ≤ a`, so
+`X ∩ Y = T ∖ F ∈ Z_{a+f}`.
+
+`R(T)` is rigid: if `y` were free in `R(T)`, then `T ∖ y ⊃ R(T) ∖ y ∈ Z_{a+f+1}` would make `y` free in `T`.
+
+Conversely, take `R` rigid and `T = R ⊔ F`. Then `F ⊂ F(T)`, so `R(T) ⊂ R`. Since `R(T)` is bad, `R` would be a cylinder over `R(T)` unless `R(T) = R`. ∎
+
+CA17(b) only gave the union `⋃_k Cyl^k(Rigid)`; this makes it disjoint and exact. At `N = 32` the formula reproduces `|Z_a|` on all 56 lines and all margins 2–8.
+
+**(e) Lifts of rigid sets `[P]`.** *For even `a′`, an antipodal `T = {x : x² ∈ Q}` is rigid at `(N, a′)` iff `Q` is rigid at `(N/2, a′/2)` for the half-line of CA17(c).*
+- If `Q ∖ q ∈ Z(N/2, a′/2 + 1)`, its lift `T ∖ {±x}` is in `Z(N, a′+2)`, so `x` is free.
+- Conversely, if `x` is free then so is `−x` (rotation by `N/2` fixes `T` and `Z`). By (d), `T ∖ {±x} ∈ Z_{a′+2}`, and by the lift lemma `Q ∖ x² ∈ Z(N/2, a′/2 + 1)`.
+
+For `a′ = 2` this is CA18(d), with margin 1 at `N/2` read as "no face in `Z(N/2, 2)`".
+
+**(f) Singles `[P]`.**
+1. *If `d` is even and `s(T) ≤ a`, every single of `T ∈ Z_a` is free, so `T` is a cylinder over its doubles `D = T ∖ S ∈ Z_{a+s}`, and `D` is the lift of a bad set at
+   `(N/2, (a+s)/2)`.* For a single `x`, the antipodal closure of `T ∖ x` has `M − a + s − 2 ≤ M − 2` points and avoids `x`. Pad it with antipodal pairs to `M − 2`
+   points; antipodal `(M−2)`-sets are bad on `d`-even lines (their odd `e_k` vanish). Then apply (c). Note `s ≡ a (mod 2)`.
+2. *Galois flip.* `σ : x ↦ x^{1+N/2}` preserves `Z_a`; it fixes the even-exponent points and negates the odd ones. So `σ(T)` is `T` with its odd singles `S₁` negated,
+   and `|T ∖ σ(T)| = |S₁|`. If `1 ≤ |S₁| ≤ a − 1`, (b) makes all of `S₁` free. The same holds for the even singles, using `x ↦ −x^{1+N/2}`.
+3. Hence **a rigid set on a `d`-even line has `s = 0` or `s ≥ a + 2`, and its odd and even singles each number 0 or at least `a`.** The bound is sharp: `s = a + 2`
+   occurs at margin 2 (the sporadic rigid sets at `N = 32` have `s = 4` or `8`) and at margin 3 on the truncated lines `(0,8)` and `(7,15)` (512 sets each, `s = 5`).
+
+**(g) The rigidity conjecture, sharpened, and the reduction it gives `[P]` + `[C]`.**
+* *Equivalent forms.* On an untruncated line at margin `a ≥ 3`, CA17(e) is equivalent, by (c), (d) and (f), to each of:
+  - every single of a bad set is free;
+  - bad sets are invariant under negating one single (the sign layer of CA16 is trivial);
+  - every bad set is a cylinder over its doubles.
+* *Status.* By (f) it holds for every bad set with at most `a` singles. **What remains open is `s ≥ a + 2`.**
+* *What it gives.* Granting it, (d) and (e) give:
+  - `Rigid(N, a′) = ∅` when `a′` has an odd factor `≥ 3`;
+  - `Rigid(N, 2^j) ≅ Rigid(N/2^{j−1}, 2)` (lifts);
+  - `Rigid(N′, 2) = Lift(Rigid(N′/2, 1)) ⊔ Spor(N′, 2)`.
+  So every bad set of a monomial line is either a bad union of `μ_L`-cosets plus `L − a` free points (a coset family member), or a `(j−1)`-fold lift of a sporadic
+  rigid margin-2 set at `N/2^{j−1}` plus free points, and
+
+  > `|Z(N, a)| = Σ_j C(M + 2^j, 2^j − a)·( |Lift^j Rigid(N/2^j, 1)| + |Spor(N/2^{j−1}, 2)| ) ≤ (log₂ N)·max|𝓕| + Σ_j C(M + 2^j, 2^j − a)·|Spor(N/2^{j−1}, 2)|`.
+
+  In the first sum each term counts the cylinders over the rigid unions of `μ_L`-cosets (`L = 2^j`). That set is itself a coset family of the line, so it is
+  at most `max|𝓕|`, and at most `C(N/L, N/2L − 1)·C(M + L, L − a) = |𝓕_L|`.
+* **Consequence.** Conjecture A for monomial lines, at every margin, follows from two statements:
+  - **(R)** the rigidity conjecture for `s ≥ a + 2`;
+  - **(S)** `|Spor(N′, 2)| ≤ N^c·max|𝓕|` at every scale `N′ ≤ N`, for the sporadic rigid sets at margin 2.
+
+**(h) Census at `N = 32` `[T]`.** Scratch run `core32.c`, about 10 min of CPU, using the margin-2 hits of CA18(e); source and log in
+`notes/o026_scripts/cA_distance_20261021/`.
+* `Z_3, …, Z_8` are derived from `Z_2` by the link lemma. They equal the CA15 census on every line at margins 3–7 (1 391 872; 341 568; 64 768; 8 832; 768).
+* The distance theorem holds with 0 violations, for every `k ≤ a − 1` at margins 3–7. Unique core: 0 violations. The count formula is exact on all 136 (line, margin)
+  pairs.
+* All 2 293 088 bad sets with `s ≤ a` have every single free.
+* Rigid sets per margin: `a = 3`: 1 024, all on the truncated lines; `a = 4`: 1 536, antipodal, equal to the lifted rigid sets of the half-lines at `N = 16`;
+  `a = 5, 6, 7`: none; `a = 8`: 32 (4 per line). The rigidity conjecture holds on every untruncated line.
+* Line `(5,13)` as an example: `|Z_2| = 555 600 = 11 136 + C(20,2)·32 + C(24,6)·4`. Here 11 136 = 10 240 antipodal + 896 sporadic rigid sets at margin 2, 32 is the
+  number of rigid lifts at margin 4, and 4 the number of `μ_8`-cosets at margin 8.
+
+**(i) Reading `[D]`.**
+* After CA17–CA19, a monomial line's bad sets are completely organized by one parity fact: `C(M − 1 − b, k)` is odd along every run of `b + 1` consecutive `k`. Read
+  through the secant spaces of the rational normal curve, it makes nearby bad sets share a free core.
+* The count is exact. The coset families are exactly the terms coming from rigid coset unions.
+* Two inputs remain:
+  - **(R)** rigid sets with `s ≥ a + 2` singles at margin `≥ 3` on untruncated lines;
+  - **(S)** the sporadic rigid margin-2 sets.
+* For (R), the symmetries are exhausted: every symmetry `g` of the zero set moves a rigid set by 0 or at least `a` points, and at distance `≥ a` the parity runs are
+  empty. A proof needs a deeper 2-adic digit (the sign layer, CA16) or an archimedean input.
+* For (S), the measured sporadic counts are below the bound at `N = 16, 32`: on untruncated lines, 0 and at most 6 528 against `C(16, 7) = 11 440`.
+
+**Status.** (a)–(f) and the reduction in (g) `[P]`; (R) and (S) `[C]`; (h) `[T]`; (i) `[D]`. Harness `experiments/cA13_distance.py` (about 10 s; the `N = 32` test is a
+scratch run with logs). Conjecture A is not proved in general. The prize is not proved.
