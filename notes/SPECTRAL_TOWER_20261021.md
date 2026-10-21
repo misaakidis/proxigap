@@ -78,8 +78,10 @@ power sum `|η|/N` replaced by the sharper `1 − κ`.
   contributes `1 + ψ²Y²`: both points or neither, the silent diameter of the alphabet law. The merged coefficients of the structured
   families (`1 + 2Y`, `1 + Y + Y²`) are the limiting shapes; the field prime realises every intermediate weight through the values of
   the odd part modulo `p`.
-- *One fold is the whole termwise saving.* `B_j(1)` is the folded binomial. A generic direction has `|Z_j(ξ)| ≈ √C(N, j)` (random
-  phases), so no termwise bound, iterated or not, can go below the square root; what B needs is cancellation across directions, Law 4.
+- *One fold is the whole termwise saving.* `B_j(1)` is the folded binomial. `[X]` (2026-10-21, later) The sentence "a generic direction
+  has `|Z_j(ξ)| ≈ √C(N, j)` (random phases), so no termwise bound can go below the square root" is retracted: the second moment over
+  directions is `≈ C(N, j)` but it is carried by rare tilted directions, and a generic direction is subexponential (§5.97). What stands:
+  bounds that use only the first power sum stop at the square root, and B is cancellation across directions, Law 4.
 - *The odd sector is the Chebyshev line.* For a purely odd direction (`f_e = 0`) the partition function is real,
   `Z(ξ; e^{iφ}) = 2^{N/2} e^{iNφ/2} Π_y (cos φ + cos θ_y)`, `θ_y = 2π u(y)/p`, and `Z_j(ξ)` is the circle average of
   `e^{i(N/2−j)φ} Π_y (cos φ + cos θ_y)`. This is the object of the 2-adic lanes (Pell coordinates, fold trace, Chebyshev line) with the
@@ -243,6 +245,40 @@ with the coefficient of `Z^{2s−2−2i}` equal to `±2 Σ_{m≤i} (−1)^{i−m
 Pell coordinates and fold-plane certificates of the 2-adic lanes, now at the field prime: the sign sector is the set of sections whose
 Möbius ratio is flat to order `2h_o` at infinity.
 
+## 5.97. The dilation orbit carries the whole partition function; generic directions are subexponential `[P]`
+
+**Newton in direction space.** Taking logarithms in `Z(ξ; Y) = Π_x (1 + Yψ(f_ξ(x)))`,
+> **`log Z(ξ; Y) = Σ_{m≥1} (−1)^{m+1} (Y^m/m)·S(mξ)`, `S(mξ) = Σ_{x∈μ_N} ψ(m f_ξ(x))`,**
+as formal power series: the power sums of the phases `ψ(f_ξ(x))` are the spectrum at the **dilates** `mξ` of the direction, and
+`Z_j(ξ)` is the cycle-index polynomial in `S(ξ), S(2ξ), …, S(jξ)`. For `p ∤ m`, `S(mξ) = σ_m(S(ξ))` is a Galois conjugate in
+`Q(ζ_p)`, so `Z_j(ξ)` is a fixed polynomial in the first `j` conjugates of the single algebraic integer `S(ξ)`, and the single-condition
+error of Law 4 is `E_j(ξ) = p^{−1} Tr_{Q(ζ_p)/Q}` of it. The dilation orbit `{mξ}` is the direction-space form of the Galois orbit.
+
+**Full-spectrum Cauchy bound.** On `|Y| = r < 1` the series converges absolutely (`|S| ≤ N`), so with `r = 1 − 1/N` and `r^{−j} ≤ e`,
+> **`|Z_j(ξ)| ≤ e·exp( Σ_{m≥1} (1 − 1/N)^m |S(mξ)| / m )`.**
+The terms with `p | m` contribute `(N/p)·log(1/(1 − r^p)) = o(1)`. Parseval over directions, `Σ_ξ |S(ξ)|² = p^h N` (the window separates
+the points of `μ_N`), gives `avg_ξ |S(mξ)|² = N` for every `p ∤ m`, hence `avg_ξ Σ_m r^m|S(mξ)|/m ≤ √N·log N + o(1)` and, by Markov,
+> **for all but a `1/L` fraction of the directions, `|Z_j(ξ)| ≤ exp(1 + L√N log N) = 2^{o(N)}.**
+A generic direction is subexponential, not `√C(N, j)`. The `√C` of the second moment `avg_ξ |Z_j(ξ)|² ≈ C(N, j)(1 + C/p^h)` is the
+log-normal effect of a product: it is carried by the rare directions whose phases are tilted. (For `N` i.i.d. uniform unimodular `z_x`,
+`E|e_j(z)|² = C(N, j)` while `e_j(z) = e^{O(√N log N)}` with high probability.) So the Jensen bound of §3 and of the fold note §4¾ stops at the
+square root only because it keeps the first power sum alone; with the whole dilation orbit the generic direction is harmless.
+
+**Where the mass is, and what B is.** Write `|S(ξ)| = tN`. In the model where the window code behaves like independent phases, the
+directions with tilt `t` number `≈ p^h e^{−I(t)N}` (`I(t) ≈ t²` small `t`) and each has `|Z_j(ξ)| ≈ e^{c(t)N}` with `c(t) ≈ t(1 − O(t))`, so
+`Σ_{ξ≠0} |Z_j(ξ)| ≈ p^h e^{max_t (c − I)(t) N}`, exponential, while `Σ_{ξ≠0} Z_j(ξ) ≈ 0` by assumption. **B is therefore not smallness of
+the terms but cancellation among the tilted directions**, and no bound on absolute values reaches it at the threshold. The content of B
+in this frame is twofold: the window code over `μ_N` has tilted codewords at the random rate `e^{−I(t)N}` and their phases `arg Z_j(ξ)`
+are equidistributed. The first half is a large-deviation statement for exponential sums `Σ_{x∈μ_N} ψ(g(x))` over the window code; the
+MDS property fixes the moments of `S(ξ)` up to order `h` and gives `#{ξ : |S(ξ)| ≥ tN} ≤ p^h (h/(2e t² N))^{h/2}`, which at the threshold
+`h ≈ N/128` is `p^h 2^{−0.03N}` at `t = ½`, far from the random `e^{−0.28N}`. Structured tilted directions exist: `g = c·x^{N/2^k}` with
+`2^k ≤ b` has `|S(g)| = (N/2^k)|η^{(2^k)}_c|` up to about `0.8N` for the `c` that put `cμ_{2^k}` in a quarter arc, and the frequency `N/2^k`
+is inside the window exactly when `h ≥ N/2^k`, i.e. at depth `k ≥ log₂(1/g)` of the shell law; these contribute `C(N, j) e^{−Θ(N)}` each
+and a bounded number of orbits, harmless.
+
+**At the prize scale.** The subexponential bound is `2^{O(√N log N)} ≈ 2^{10^6}` at `N = 2^{24}`, far above the allowance `2^{127}`; so even
+for generic directions the asymptotic form of B and the prize form differ, and the prize form needs the cancellation for them too.
+
 ## Experiments requested (for the experiment lane)
 
 One harness, stdlib plus numpy, runtime under three minutes, docstring with the claims, asserts on the numbers.
@@ -260,6 +296,11 @@ One harness, stdlib plus numpy, runtime under three minutes, docstring with the 
 5. **Wronskian degree drop (§5.95), exact.** `N = 16`, `p = 97`, all pair-free `T` with `|T| ∈ {3, 4, 5}`, `h_o ∈ {1, 2}`: the odd conditions hold
    iff `deg 𝒲 ≤ 2s − 2 − 2h_o`, `𝒲 = σ_T′(Z)σ_T(−Z) − σ_T(Z)σ_T′(−Z)` over `F_p`; and the coefficient of `Z^{2s−2−2i}` equals
    `±2 Σ_{m≤i} (−1)^{i−m} e_{i−m}(S) p_{2m+1}(T)` for `i ≤ 2` (fix the sign from `i = 0`).
+6. **Dilation identity and Cauchy bound (§5.97), exact.** `N = 16`, `p = 17`, `h = 2`, every `ξ`: `Z_j(ξ)` equals the cycle-index
+   polynomial in `S(ξ), …, S(jξ)` (`e_j` from power sums), and `|Z_j(ξ)| ≤ e·exp(Σ_{m≤200} (1−1/N)^m |S(mξ)|/m)` for `j = 8`.
+7. **Log-normal check (§5.97), measured.** `N = 32`, `p ∈ {97, 353}`, `h = 2`, `j = 16`: over all nonzero `ξ`, report the median, the 90th
+   and 99th percentiles of `log₂|Z_j(ξ)|`, the mean of `|Z_j(ξ)|²` against `C(32, 16)`, and the fraction of directions carrying 90 % of
+   `Σ|Z_j|²`. The claim is median `≪ ½ log₂ C` with the mass in a small fraction.
 
 ## 6. Status
 
@@ -270,4 +311,4 @@ odd sector with field angles. The odd sector is the sign sector: a signed sum of
 one-line argument, exactly random up to the independence degree `h_o` of the window code, and above its own threshold by `σ(δ)N ≥ δ(1−δ)N`
 bits while the completion by doubles is below by the same amount. Conjecture B is the first moment over the non-fold directions, descends
 exactly along the tower, is not reached by the second moment, and in its sharpest form says that `μ_N ⊂ F_p` has no more `±1` vanishing
-sums of odd powers than a random set. In the primes above `p` the window is a subset of the Galois group: ball windows (2-adic congruence classes) descend fibrewise to the one-condition problem at their own conductor and are decided by heights up to conductor 128 at 255 bits, while interval windows are sections of the fibration of primes and carry; the prize window is an interval. The prize is not proved.
+sums of odd powers than a random set. In the primes above `p` the window is a subset of the Galois group: ball windows (2-adic congruence classes) descend fibrewise to the one-condition problem at their own conductor and are decided by heights up to conductor 128 at 255 bits, while interval windows are sections of the fibration of primes and carry; the prize window is an interval. The dilation orbit of a direction carries its whole partition function (Newton), generic directions are subexponential, the Fourier mass sits in the rare tilted directions, and B is their cancellation, not their size. The prize is not proved.
