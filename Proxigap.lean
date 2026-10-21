@@ -41,3 +41,5 @@ import Proxigap.univ
 import Proxigap.SubgroupLocator
 import Proxigap.ApolarWindow
 import Proxigap.RSParity
+import Proxigap.PolyphaseApolar
+import Proxigap.AccidentDescent
