@@ -168,6 +168,10 @@ Where the framing stops, the next structure in the same direction:
    is the proper subsets of a `q`-orbit modulo silence, `2^q − 1` symbols at the uniform point: `c ≈ 2·log₂(2^q − 1)`, i.e. `3.17` for
    `q = 2` (the antipode) and `5.6` for `q = 3`, `9.9` for `q = 5`. **The structured exponent grows with the largest prime factor of `N`**:
    2-smooth domains are the safest smooth domains. `[C]`, needs the `q`-term extremal line (the three-term analogue of the two-term line).
+   **`[X]` as stated (G4, 2026-10-21):** at `N = 24` the 7-symbol alphabet per 3-orbit is realised on the line `s_u = e(2) + βe(K−2)`, but
+   margin 3 forces a second condition, `e_1(T)` a root of unity (`0.57 %` of signatures), and orbits `c`, `c + 4` have identical
+   contribution sets so `e_2` takes only `19²` values: `Λ = 76` at `t = 9` against `7^8`; best line found `Λ = 80`. The extra rows of a
+   `q`-tower are genuine conditions, not congruences; the `2^q − 1` entropy is not collected. The monotonicity claim is withdrawn.
 3. **Two words → `k + 1` words.** Batching `u_0 + Σ γ_i u_i` gives a `(k+1) × a` window with codimension `a − k`; the Landau rule asks for a
    `k`-dimensional fixed row space, `b_H^{(k)} ≈ k·b_H`, so `δ*_k ≈ 1 − ρ − k·c*(ρ)/(2(b − λ))`: each batched word costs one more `c*/(2b)`.
 4. **The prize prime's hypothesis, refined.** Beyond "no additive subspaces": the odd Sylow towers of `F_p^×` act on configuration moduli
@@ -568,6 +572,69 @@ The TOY32 runs are tests of `(Gen_p)` at small conductor for a prize-shaped prim
 **What is not a reframing.** Extension fields (the trivial `p^{1−f}` for base-field words stops after one batching round), product
 rings (coincident accidents still need a pointwise bound at each prime), moments over lines (the third moment is the problem), lifting
 to a chosen integer line (every lift carries its own accidents).
+
+## 6.95. The lattice register, and two corrections from the corpus `[D]`
+
+**It is a lattice problem, in the sense the lattice lane already fixed.** The degree-one prime `𝔭 = (p, ζ_N − ω)` is, in the power
+basis, the knapsack lattice `{v ∈ Z^{N/2} : Σ v_i ω^i ≡ 0 mod p}` of determinant `p`; an accident is a structured vector in it (a ternary
+vector for a monomial line, the corpus's TIV; in this note's language the coefficient vector of a configuration subresultant). The
+corpus states the field half in four registers, `ℓ∞`-SVP, cube emptiness, ternary Ring-SIS, density-½ knapsack, and in each the task is to
+certify absence; it is decidable per prime by lattice reduction in dimension `N/2` up to `N ≈ 1024`, Minkowski certifies absence only
+for `p > L^{L/2}`, and at the prize scale the Gaussian heuristic puts `λ_1(𝔭) ≈ √(N/4πe) ≈ 2^{11}`, so the ideal is full of short
+vectors and the question is the count of a thin algebraic family among them, a regime where reduction, Minkowski and smoothing say
+nothing. The lattice register is therefore a restatement, as the corpus itself records ("six languages, a table of contents").
+
+**The sharpest exhibit of the gap, from the trace form.** For a monomial line the count is `(3^L + Tr_{K/Q}(u_0))/p` with
+`u_0 = Π_{x∈μ_N}(1 + ζ_p^x + ζ_p^{−x})` a cyclotomic unit of the Gauss-period field (corpus `M.tiv_count_is_the_trace_of_one_unit`). Its
+conjugates are `Π_{z∈yμ_N} (1 + 2cos(2πz/p))`, and since `∫ log|1 + 2cos θ| dθ = 0` (Mahler measure one), an equidistributed coset gives
+`|u_0^σ| = 2^{O(√N)}` while the trivial bound is `3^N`. The count is random-rate as soon as `max_y Σ_{z∈yμ_N} log₃|1 + 2cos(2πz/p)| ≤ N(½ − ε)`,
+which holds if every coset `yμ_N` is equidistributed on the circle `R/pZ` to within a constant factor at a fixed scale. So **B for one
+condition is implied by: no coset of `μ_N` is lumpy at constant scale on the circle**, one line of geometry about `N` points, true in every
+model, and open: the known Gauss-period bounds save `p^{−γ}` with `γ ≈ 10^{−6}`, not a constant. For `h ≥ 2` conditions even constant-factor
+cancellation per term is insufficient (the entropy identity of §4¾), so the lattice form of the general B is the joint emptiness of `h`
+coupled knapsacks, with no per-term route.
+
+**Two corrections.** (i) The prize's quantity is information-theoretic, soundness against an unbounded prover, so a computational form of
+`(Gen_p)` serves deployed security but not the prize (corpus `K.complexity.the_currency_is_a_count_with_a_threshold`). (ii) Reframing 1
+is stronger than an analogy: the safety half is upper semicontinuous and a single first-order sentence, so the theorem over `C` gives the
+theorem over `F_p` for every `p ≥ p_0(N)`, with `p_0` **ineffective** by compactness (corpus
+`K.complexity.the_safety_half_transfers_from_characteristic_zero_but_ineffectively`). The characteristic-zero theorem is the `F_p` theorem
+for all large primes at fixed conductor; the prize regime `N ≈ p^{0.1}` is where no effective threshold reaches.
+
+## 6.97. G1–G4 at prize-shaped primes (proxigap-d0, 2026-10-21): the heights theorem at the toy, and everything characteristic zero
+
+**The Parseval–AM–GM budget `[P]`.** For `A ⊂ μ_N` with `s` points not in an antipodal pair, `S_c = Σ_{a∈A} ζ^{ca}`, Parseval over the odd
+characters gives `Σ_{c odd} |S_c|² = (N/2)·s`, the conjugates of `e_1(A)` are the `S_c`, and AM–GM over the `N/4` conjugate pairs gives
+> **`|N(e_1(A))| ≤ s^{N/4}`.**
+So for `p > s^{N/4}` no prime above `p` divides a nonzero `e_1(A)`: accidents in the first power sum are impossible, and the gapped counts
+`N(p; N, j, h)` equal their characteristic-zero part for every `h ≥ 1`. At `N = 32`, `s ≤ 14` gives `2^{30.5} < 2^{32.3}`: at every TOY32 prime
+the toy is exactly characteristic zero (measured: `0` accidents over 21 primes against `0.16–9.0` expected for `h = 1`; max `log₂ N_odd(e_1)`
+`29.0` against the bound `29.46`). At `N = 64` the bound is `s^{16} ≤ 2^{48}` and one rotation class of accidents appears at a `2^{30}` prime
+(`64` against `66.6` expected). The horizon of heights is therefore `N ≲ 4b/log₂N` for one power sum and shrinks with the degree of the
+form: the TOY32 note's "smallest toy where safety needs structure" is exact, since at `N = 32` the field half is this theorem and the
+whole question is A.
+
+**Characteristic-zero gapped sets `[T]`.** At `N = 16, 32`, every zero of `e_1 = ⋯ = e_h = 0` is a union of `μ_d`-cosets with `d > h`;
+no isolated zeros (stabiliser histograms in `g1_32.txt`). At `N = 64`, `j = 8`: `35960` (`h = 1`), `120` (`h = 2`), all coset unions.
+
+**Arithmetic degree `[M]`.** Over all `471 435 600` fourteen-subsets of `μ_32`, `log₂ N(Z[ζ]/(e_1, e_2))` has mean `0.0416`; the ideal is `(1)`
+for `99.51 %` of sets; the random-ideal prediction's split-prime part is matched at every split prime (`0.98–1.09`), and the whole
+excess over the prediction is the primes `17` and `7` of §224. The 2-part vanishes identically because `e_2 ≡ C(14,2) = 91` is odd.
+So the averaged field half, coprimality of the minors over primes, is random at split primes, with the small-prime charges as the
+only deviation.
+
+**Forney partitions are characteristic-zero invariants `[M]`.** `6.6·10⁶` k-tuples (`k = 2..5`) at `5 440 012 289 ≡ 2 mod 3` and
+`5 574 230 017 ≡ 1 mod 3`: zero rank accidents; `2.4·10⁶` index vectors: zero partition changes between `Q` and either prime. Uniform tuples
+are balanced given the gcd (`97.3 %`, `99.3 %`, `99.9 %` at `k = 3, 4, 5`); the only syzygies that depend on the points being roots of unity
+rather than generic are characteristic-zero and clustered (e.g. `(2,4)` with gcd `8`: `12` of `164`). No cross-ratio excess at `p ≡ 1 mod 3`.
+
+**Symmetric lines at field-size primes `[M]`.** `N = 24`, five primes `≡ 1 mod 24` near `2^{30}` with non-smooth cofactor: random lines
+`0` bad sets in `100` lines; symmetric lines carry exactly the two structured families on every line, identical counts across primes
+(`μ_3, t = 9`: `Λ = 852`; `μ_3, t = 10`: `Λ = 260`; `μ_2, t = 8`: `Λ = 495`), nothing else.
+
+**Reading.** At every conductor the experiments can reach, with primes shaped like the prize's, the field half is a theorem by heights and
+the structured half is the whole content. The prize regime is the one where `N ≫ 4b/log₂N`, and nothing measurable at `N ≤ 64` can
+speak to it; the toy's job is to test the structured theorem, which it does.
 
 ## 7. Status
 
