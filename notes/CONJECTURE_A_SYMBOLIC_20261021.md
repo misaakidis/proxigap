@@ -343,3 +343,75 @@ The coset family of (g) is the extreme case: there `W̄(F ∖ r) = ē_6(F ∖ r)
 
 **Status.** (a)–(d) `[P]`; the formula in (e) `[P]`, its numbers `[T]`; (f) `[D]` with the kernel dimensions `[T]`. Harness `experiments/cA04_window_newton.py`
 (about 35 s; helper `experiments/cA04_z4count.c`). Conjecture A is not proved in general. The prize is not proved.
+
+## CA10. The 2-adic tower: one affine system per level, all governed by the flip operator `[P]`
+
+Notation: `π = 1 − ζ`; for `1 ≤ c ≤ K` put `H = 2^{c−1}` and `L = 2^{K−c}`. The **level-`c` histogram** of `T` is `n_σ = #{x ∈ T : x ≡ σ mod 2^c}`
+(`σ ∈ Z/2^c`, `x` the exponent of `ζ^x`). Put `Z^{(c)} := {T : D(T) ≡ 0 mod π^{2^c}}`. Then `Z^{(K−1)}` is the mod-2 (fold) condition and `Z^{(K)} = Z_4`,
+since `π^N` and `4` are associates. For a histogram `n̄` the flip operator `ℓ_{n̄}` is CA9(b) computed in `A_{c−1}`.
+
+**(a) Tower lemma.** For `c ≤ K − 1`, `Z[ζ_N]/π^{2^c} = A_c = F_2[Z/2^c]`, so `D mod π^{2^c}` depends only on the level-`c` histogram. Let `T` and `T′`
+have the same level-`(c−1)` histogram `n̄`, and suppose `T′` arises by moving, inside each class `ρ mod 2^{c−1}`, some points from residue `ρ` to
+`ρ + H (mod 2^c)`. Put `β := Σ_{moved} g^ρ ∈ A_{c−1}` (only parities count). Then
+
+> `D(T′) − D(T) ≡ π^{H}·ℓ_{n̄}(β)  (mod π^{2^c})`.
+
+For `c = K` this is CA9(b), with `π^{M}` an associate of `2`.
+*Proof.* In `A_c`, `g^{ρ+H} = g^ρ(1 + w^H)` and `(w^H)² = 0`, so each moved point multiplies `Ē` by `1 + w^H·g^ρy/(1 + g^ρy)`. Then
+`Λ(ĒĒ·(g^ρy/(1+g^ρy) + g^ρz/(1+g^ρz))) = C(g^ρ)`, and products of these first-order factors add. ∎
+
+So the zero condition at level `c`, given level `c − 1`, is **affine in the parity vector of the refinement, with linear part `ℓ_{n̄}`**: the same operator
+at every level, computed for the coarser histogram. Conjecture A modulo 4 is a tower of `K` such systems, of sizes `1, 2, 4, …, N/2` (the new
+`π`-adic digits).
+
+**(b) The descent theorem, read on the tower.** If `κ = 1`, every `ℓ_{n̄}` is injective (the proof of CA9(d) works in every `A_{c−1}`). Start from `n^{(0)} = (t)`
+and go up one level at a time. At an even histogram (all counts even) the even refinement is a solution, because `Λ` of a square vanishes on an odd window.
+By injectivity it is the only solution, so the next histogram is again even. At level `K − 1` the fold has no singles. So "the antipodal sets are all
+the zeros" means exactly: **at every level the only solution is the even refinement.**
+
+**(c) Exact level count `[P]`.** In the fiber over `n̄`, the number of `T` whose refinement has parity vector `β` is `Π_ρ W_ρ(β_ρ)`, where
+`W_ρ(b) = Σ_{k≡b} C(L, n_ρ − k)C(L, k) = ½(C(2L, n_ρ) + (−1)^{b + n_ρ/2}C(L, n_ρ/2)·[n_ρ even])`. Hence, with `τ_{n̄}` the defect of the base refinement,
+
+> `|Z^{(c)}| = 2^{−H} Σ_{n̄ ∈ Z^{(c−1)}} Σ_{μ ∈ A_{c−1}^*} (−1)^{μ(τ_{n̄})} Π_{ρ: μ(C_{n̄}(g^ρ)) = 0} C(2L, n_ρ) · Π_{ρ: μ(C_{n̄}(g^ρ)) = 1} (−1)^{n_ρ/2}C(L, n_ρ/2)[n_ρ even]`.
+
+* The `μ = 0` term is `2^{−H}|Z^{(c−1)}|`: each level costs its `2^{c−1}` new digits, as it would for a random function.
+* Every other term counts sets that are **paired at level `c`** on the classes `R_μ = {ρ : μ(C_{n̄}(g^ρ)) = 1}`. Here `C(L, n/2)` is the number of
+  `n`-subsets of a class that are unions of pairs of a fixed perfect matching between its two halves.
+* The pairing ratio `C(L, n/2)/C(2L, n)` is at most `1/3` when `L ≥ 2` and `0 < n < 2L`. It equals 1 only on empty or full classes, and at the top level
+  (`L = 1`), where a double is exactly a pair.
+
+Checked against brute force at `N = 16` on every level and every odd window.
+
+**(d) Reading `[D]`.** The tower separates two effects.
+* **Coarse levels (`L` large).** The bias terms are exponentially small, and each level cuts the count by `2^{rank ℓ_{n̄}}`.
+* **Fine levels (`L = 1, 2, 4, …`).** The bias terms are pairing structures: antipodal pairs at the top level, `μ_4`-type quadruples one level down, and so on.
+  These are the families.
+
+Conjecture A modulo 4 therefore needs exactly two inputs. (i) A rank estimate: `rank(ℓ_{n̄}|V_{supp n̄}) ≥ |supp n̄| − O(log N)` away from pairing structure; for
+the tame windows this holds for the generic operator (CA9(f)). (ii) For the codes `𝒞(n̄) = {(μ(C_{n̄}(g^ρ)))_ρ}`, few words supported on high-bias
+classes. Summing (c) over `μ` gives the level inequality
+`|Z^{(c)}| ≤ Σ_{n̄∈Z^{(c−1)}} #T(n̄)·2^{−rank ℓ_{n̄}}·Σ_{λ∈𝒞(n̄)} Π_{ρ∈supp λ} δ_ρ`, with `δ_ρ = C(L, n_ρ/2)/C(2L, n_ρ)`.
+
+**(e) Literature `[D]`** (scout report, this session). No published result counts subsets of a multiplicative subgroup with prescribed `e_1, …, e_m` for
+`m ≥ 2`. Li–Wan (arXiv:0708.2456) solve `m = 1` and announce `m > 1` as future work. Zhu–Wan (arXiv:1101.0289) need large subgroups. Effective
+Manin–Mumford (Aliev–Smyth arXiv:0704.1747, Martinez arXiv:1509.05898) counts cosets, with constants exponential in the dimension `t ≍ N`. Two identities
+are worth recording. Since `E_T(y)E_{T^c}(y) = 1 − y^N`, `e_k(T) = (−1)^k h_k(T^c)` for `k < N` (De Carli–Laporta, arXiv:2609.09232). And `D_{j,j′}` is the
+dual Jacobi–Trudi minor `s_{(2^j, 1^{j′−j})}`.
+
+**Status.** (a)–(c) `[P]`; (d)–(e) `[D]`. Harness `experiments/cA05_tower.py` (about 7 s). Conjecture A is not proved in general. The prize is not proved.
+
+## CA11. Milestone (third): where the proof stands
+
+* **Closed, every `N = 2^K`, with a three-line proof (CA9(d)).** Every odd window with `κ = C(t−1, j−2)C(t−1, j′+1) + C(t−1, j)C(t−1, j′−1) ≡ 1` has the
+  antipodal sets as its only zeros. The proof is one identity and one valuation count: `D̄ = ℓ_F(s)` (window Newton plus flip derivative), and `ℓ_F` is
+  injective when `κ = 1`. With CA8 this decides one half to three quarters of the monomial lines at every margin.
+* **Reformulated exactly (CA9(e), CA10).** For every window, the mod-4 zero set (the threshold relaxation, within 25 % of the true count at `N = 32` and exact on
+  six of the nine windows tested) is a tower of `K` affine `F_2`-systems. All of them are governed by one operator, `ℓ_n(g^ρ) = C_n(g^ρ)`, built from one
+  binomial-type polynomial `C_n(u)` of the histogram. The count at each level is "random term + pairing terms", in closed form.
+* **Open, and now precisely located.** `κ = 0`, where `ℓ` has no leading term. A proof of Conjecture A in the inequality form for these windows needs (i)
+  rank lower bounds for `ℓ_n` and (ii) control of pairing at the fine levels. For tame windows the generic kernel is `2log₂(N/2) − 1`, which predicts a
+  polynomial sign layer. For wild windows (`e_{2^e−1}`) the kernel is linear in `N`, and these windows do carry the families larger than the antipodal one.
+* **Not achieved: the closing proof.** Neither (i) nor (ii) is proved, even for `e_3`. The obstruction is concrete: the fold-dependent part of `ℓ_n` enters at
+  the same `w`-order as the generic part once `κ = 0`.
+
+**Status.** CA11 `[D]`. Conjecture A is not proved in general. The prize is not proved.

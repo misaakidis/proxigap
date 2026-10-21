@@ -1,3 +1,13 @@
+## 2026-10-21 (session wozniak, CA10–CA11) — the 2-adic tower: one affine system per level, one operator
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA10–CA11 (harness `experiments/cA05_tower.py`, about 7 s). **Proved:** `D mod π^{2^c}` depends only on
+`T mod 2^c`. Refining from level `c−1` to level `c` changes it by `π^{2^{c−1}}·ℓ_{n̄}(β)`, where `β` is the parity vector of the refinement and `ℓ` is the
+CA9 flip operator of the coarser histogram. So Conjecture A mod 4 is a tower of `K` affine `F_2`-systems governed by one operator. The descent theorem is
+"the even refinement is the only solution at every level". Each level's count is in closed form as `2^{−2^{c−1}}·(previous level)` plus terms counting sets
+paired at that level (the families live in these). Checked against brute force at `N = 16`, every level. **Milestone CA11:** the closing proof is not
+achieved. What remains is exactly (i) rank lower bounds for `ℓ` when `κ = 0` and (ii) the pairing terms at fine levels. A literature scan found no count of
+subsets of a multiplicative subgroup with prescribed `e_1, …, e_m`, `m ≥ 2`. Conjecture A is not proved in general. The prize is not proved.
+
 ## 2026-10-21 (session wozniak, CA9) — the window Newton identity; the descent theorem in one line; the exact mod-4 count
 
 **Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA9 (harness `experiments/cA04_window_newton.py`, about 35 s, helper `cA04_z4count.c`). **Proved:**
