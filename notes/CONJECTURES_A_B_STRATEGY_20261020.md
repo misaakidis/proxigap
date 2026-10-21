@@ -842,6 +842,36 @@ pair-rich stratum of a pull-back line is the quotient at effective margin `⌊(a
     `(−e₂(S))^{N/2} ≡ 1 (mod 𝔭)` for `S` modulo rotation takes `O(N² log N)` operations at one `𝔭`. Defects with `r ≥ 2` cost `(N/p)^r`
     and are negligible.
 
+**Induction "modulo all numbers": the phase divisor as a random walk, tested from N = 32 to 64 (2026-10-21, owner; after round note §224)
+`[P]`/`[M]`/`[D]`.**
+- *The object `[P]`.* The phase `φ = u/ū` lies in the norm-one torus. Its only units are roots of unity (Kronecker), so `φ` modulo roots of
+  unity is its anti-real divisor, an element of the free abelian group on the split prime pairs that conjugation swaps. This is the
+  "all moduli at once" datum. A characteristic-0 zero of the dominant shape is coordinate-wise equality of these divisors plus one root of
+  unity (§224).
+- *Why one modulus suffices.* A nonzero element has bounded norm, so being 0 is decided modulo one explicit `M_N`. The Chinese remainder
+  theorem over the primes of `M_N` is the induction over moduli.
+- *The step along the tower.* proxigap-fb's fold law for phases, `φ_N = x²·φ_{N/2}` for a bulk with one defect point, makes the divisor an
+  additive random walk up the tower. The sporadic count is then a collision count, which is a local-limit question.
+- *For B.* None of this transfers. A mod-`p` accident is equality in `F_p^×`, the split torus, with the divisors different.
+- *Data `[M]`.* Script and log: `notes/o026_scripts/spread_20261021/`. Shape: pairs plus four singles, window `e_{t/2}`. Bulk signatures at
+  `N = 64` are on primes `< 4096` only, since the norms reach `≈ 2^{172}`.
+
+  | | `N = 32` | `N = 64` |
+  |---|---|---|
+  | single-sets with a nonzero signature | 25 984 / 29 120 | 95 062 / 100 000 (sample) |
+  | single-set classes, primes involved | 428, 28 | 6 172, 167 |
+  | bulks with a nonzero small-prime signature | 2 496 / 4 368 | 10 104 / 20 000 (sample) |
+  | bulk classes, primes involved | 46, 7 | 3 640, 56 |
+  | zero fraction of all (bulk, single-set) pairs | `4.2·10^{−5}` | `1.1·10^{−7}` |
+
+- *The prediction at `N = 64`.* The sampled small-prime coincidences number 27 043; 216 of them are exact zeros. Scaled to all bulks and
+  single-sets this gives **`≈ 2.2·10⁷ ≈ 2^{24.4}` zeros with non-torsion phase**, against lane G's independent `≈ 2^{24.5}` (§212(e)). The zero rate
+  among small-prime matches is 0.8 %, not `1/32`. About a quarter of the small-prime matches are full matches; the rest fail on
+  large-prime anti-real parts of the bulk.
+- *Reading `[D]`.* From 32 to 64 the walk spreads (classes grow by `≈ 14×` and `≈ 80×`), and the per-pair zero fraction falls by `≈ 400`. The
+  small-prime coincidence count predicts the sporadic count one level up. What remains to prove: the fold law (proxigap-fb), and a spreading
+  estimate for the defects' divisors that turns the collision count into an exponent.
+
 **Intuition and the proof route I would bet on (2026-10-21, owner) `[D]`/`[C]`.**
 
 *Why B should hold.*
