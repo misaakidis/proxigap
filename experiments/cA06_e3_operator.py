@@ -13,6 +13,8 @@ Claims asserted:
  (3) [M] dim ker l_F <= 2 log2 M - 1 on random folds at N = 32, 64, 128, and dim ker((sigma_3 - 1) + delta + alpha Fr) <= 2 log2 M - 1 for
      random delta, alpha in wA, with equality attained; exhaustively over all 2^14 pairs (delta, alpha) at M = 8 the maximum is 5 = 2 log2 M - 1.
      (The perturbation conjecture of CA12: dim ker((sigma_3 - 1) + delta + alpha Fr) <= 2 log2 M - 1 for all delta, alpha in wA.)
+     [X] (CA13(e), harness cA07 claim (4)): the conjecture is false -- delta = 0, alpha = g^7 + g^9 at M = 16 gives kernel 8, and a fold
+     realises it; the samples above miss it.  The kernel that enters the count, on V_S1, stays small (<= 3 at N = 16, <= 5 at N = 32).
 
 The prize is not proved.
 """

@@ -445,3 +445,79 @@ That count is the mod-2 shadow of CA3's admissible `Σ_0` (19 080 folds at `N = 
 
 **Status.** (a) `[P]`; (b) `[C]` with `[M]` evidence; (c) `[P]` conditional on (b). Harness `experiments/cA06_e3_operator.py` (about 2 s). Conjecture A is not proved in general.
 The prize is not proved.
+
+## CA13. The Dirac form of a line: one first-order equation instead of its minors `[P]`
+
+**(a) Dirac's move.** For a monomial line `(x^{k+c₁}, x^{k+c₂})` at margin `a` (`0 ≤ c₁ < c₂ < t + a`), let `R(T)` be the `2 × a` window matrix with rows
+`r1_s = e_{t−c₁+s}` and `r2_s = e_{t−c₂+s}`, `s < a`. `T` is bad iff `rank R(T) ≤ 1`, that is, iff the **first-order** equation
+
+> `ψᵀR(T) = 0`, `ψ = (1, γ)` or `(γ′, 1)`,
+
+has a solution (`γ` is the bad challenge). CA8(b) used its second-order consequences one at a time: the `2 × 2` minors, and only the consecutive ones. These
+play the role of Klein–Gordon to this Dirac equation. In the Grassmann form `D·θ₁θ₂ = Ψ_jΨ_{j′+1}` with `Ψ(y) = E(y)(θ₁ + yθ₂)`, the factor `z − y` of every
+window is `Θ(y)Θ(z)/θ₁θ₂`, the Pauli factor. The first-order form is stronger once it is read 2-adically.
+* Over the discrete valuation ring `O = Z_2[ζ_N]` a solution can be taken **primitive**.
+* Reducing it modulo `π` gives `ε(ψ)ᵀB = 0` with `ε(ψ) ≠ 0`, where `B = (C(t, t−c₁+s); C(t, t−c₂+s)) mod 2` is the same for every `T`.
+
+**Level 0.** If the two rows of `B` differ, the line has no bad set. (Every row is nonzero, and two distinct nonzero vectors over `F_2` are independent.)
+
+**Level 1.** If the rows coincide, every `2 × 2` minor of columns `s < s′` (not only `s′ = s + 1`) is a **gap window**
+`G = e_Ae_B − e_{A+g}e_{B−g} = −[y^{A+g}z^B](z^g − y^g)E(y)E(z)` (`g = s′ − s`), and CA9 applies to each one verbatim:
+* The Euler operator gives `(A + B)G = Σ_m(−1)^{m−1}p_m(…)`.
+* The flip derivative is `2x·[y^{A+g}z^B](z^g − y^g)(y+z)E_{T∖x}(y)E_{T∖x}(z)`.
+* `κ₁^{[g]} = κ₂^{[g]}` by the parity of `(y + z)²`.
+
+Hence, for `t` even and `A + B` odd, `κ^{[g]} := [y^{A+g}z^B](z^g + y^g)(y+z)(1+y)^{t−1}(1+z)^{t−1} = 1` leaves only antipodal bad sets. For `t` odd, a minor with
+odd augmentation or with `κ^{[g]} = 1` leaves none (the proof of CA8(a) verbatim).
+
+**(b) Closed form at rate ½ `[P]`.** Put `t = M − a`, `d = c₂ − c₁`, `P = 2^{⌈log₂a⌉}` and `P′ = 2^{⌊log₂a⌋+1}` (the least power of 2 above `a`). By Lucas, since `t` is the
+complement of `a − 1` in `m` bits:
+* `C(t, k)` is odd iff `k ∧ (a−1) = 0`;
+* `C(t−1, k)` is odd iff `k ∧ a = 0`.
+
+> **Theorem.** Every monomial line at rate ½ and margin `a` falls into one of three classes:
+> * `d ≢ 0 (mod P)`: **no bad set**;
+> * `a = P` a power of 2 and `d ≡ a (mod 2a)`: **only antipodal bad sets**;
+> * `P′ | d`: open.
+>
+> The open lines number `P′·C(M/P′, 2) = M(M − P′)/(2P′)`, a fraction tending to `1/P′ ∈ (1/(2a), 1/a]`.
+
+*Proof.*
+* *The rows.* `r_c(s) = χ(c − s)` with `χ(k) = [k ∧ (a−1) = 0]`. On `[−(a−1), M−1]` this function is `P`-periodic, because the residues in `[P − a + 1, P − 1]` all meet
+  `a − 1`. So the rows coincide when `P | d`. (The converse holds on every line checked below.) This settles level 0.
+* *Level 1 for `a = P`.* Here `f(k) := C(t−1, k) = [k mod 2a < a]` is `2a`-periodic on `[−a, M−1]`, which contains every index that occurs. With `B = A + d + g`,
+  `κ^{[g]} = f(A+g−1)f(A+d) + f(A+g)f(A+d−1) + f(A−1)f(A+d+g) + f(A)f(A+d+g−1)`.
+  - If `2a | d`, then `f(k + d) = f(k)` and the terms cancel in pairs.
+  - If `d ≡ a (mod 2a)`, then `f(k + d) = 1 + f(k)`, and `κ^{[g]} = δ(A) + δ(A + g)` with `δ(k) := f(k−1) + f(k) = [a | k]`. The columns `s = 0, …, a−1` meet every residue
+    mod `a`, so the column with `a | A`, paired with a column of opposite parity, gives `κ = 1`.
+* *Level 1 for `a` not a power of 2.* Here `f = [k ∧ a = 0]` is `P`-periodic, and `P | d` makes every `κ^{[g]}` vanish. ∎
+
+At margin 2 this restates CA6 in closed form: `d` odd gives no bad set, `d ≡ 2 mod 4` only antipodal ones, and `d ≡ 0 mod 4` is the open quarter.
+
+**(c) Extent and optimality `[T]`.**
+* At `N = 16`, margins 2–6 (28 lines each), every decision agrees with the exact bad sets over `Z[ζ_16]`, and **every line whose exact bad sets are antipodal or empty is decided**.
+  CA8(b) left `0, 4, 6, 6, 10` such lines undecided.
+* The closed form equals the criterion of (a) on all 303 968 lines with `N = 16, …, 512` and `a = 2, …, 8`. At `N = 256`:
+
+| margin `a` | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|
+| open lines, Dirac form (of 8128) | 1984 | 1984 | 960 | 960 | 960 | 960 | 448 |
+| open lines, CA8(b) | 1984 | 3008 | 2496 | 2496 | 3520 | 4800 | 3520 |
+
+This supersedes the extent of CA8(c), whose criterion is the weaker one.
+
+**(d) Reading `[D]`.**
+* **The open monomial lines are exactly the periodic ones.** These are the lines `(f, x^d f)` whose exponent difference is divisible by the least power of 2 above
+  the margin. They are the lines that can see subgroup structure, and they are where the strong form of Conjecture A expects every large family to live. All other
+  monomial lines have the antipodal sets or nothing as bad sets, for every `N`: Conjecture A holds for them in its sharp form.
+* At margin 2 there is a single minor, so the Dirac form coincides with its Klein–Gordon consequence. The open quarter there remains the problem of CA9–CA12.
+* The gain at higher margins is the physics point made exact. Over the residue ring, the second-order consequences (consecutive minors) admit solutions that the
+  first-order equation excludes, and the first-order equation, reduced at the residue field, is a rank condition on a binomial matrix.
+
+**(e) `[X]` of CA12(b).** The perturbation conjecture is false. At `M = 16`, `δ = 0` and `α = g^7 + g^9` give `dim ker = 8 > 2log₂M − 1 = 7`. A fold realises it
+(singles `{7, 9}`, doubles `{0, 2, 4, 8, 10, 12}`), and 5 952 folds at `N = 32` have kernel 8 on `A`; the random samples of CA12 missed them. The kernel that enters the
+count CA9(e) is the one on `V_{S1}`. Over all folds it is at most 3 (`N = 16`) and at most 5 (`N = 32`). The polynomial sign layer of CA12(c) therefore rests on this
+measured kernel, not on (b).
+
+**Status.** (a) and (b) `[P]` (the converse "rows equal ⟹ `P | d`" is `[T]`, all lines `N ≤ 512`, `a ≤ 8`); (c) `[T]`; (d) `[D]`; (e) `[X]`. Harness
+`experiments/cA07_dirac_lines.py` (about 15 s). Conjecture A is not proved in general. The prize is not proved.

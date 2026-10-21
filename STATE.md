@@ -1,3 +1,17 @@
+## 2026-10-21 (session wozniak, CA13) — the Dirac form of a line: at margin a only the lines with d ≡ 0 mod 2^{⌊log₂a⌋+1} stay open
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA13 (harness `experiments/cA07_dirac_lines.py`, about 15 s). **Proved:** the bad-set condition is the
+first-order equation `ψᵀR(T) = 0` with `ψ = (1, γ)` primitive over `Z_2[ζ_N]`. At the residue field the binomial-parity matrix of the window must have rank
+`≤ 1`, and at the next digit CA9's one line applies to **every** `2 × 2` minor (gap windows), not just the consecutive ones. Closed form at rate ½ and margin `a`,
+with `d = c₂ − c₁`, `P = 2^{⌈log₂a⌉}`:
+* `d ≢ 0 mod P` ⟹ no bad set;
+* `a = P` and `d ≡ a mod 2a` ⟹ only antipodal bad sets;
+* `d ≡ 0 mod 2^{⌊log₂a⌋+1}` ⟹ open.
+
+At `N = 256` the open lines drop from `3008, 2496, 2496, 3520, 4800, 3520` to `1984, 960, 960, 960, 960, 448` at margins 3–8. At `N = 16` the criterion decides every line
+without non-antipodal bad sets (exact). `[X]` CA12(b): counterexample at `M = 16`. **Open:** the periodic lines, and margin 2's quarter. Conjecture A is not
+proved in general. The prize is not proved.
+
 ## 2026-10-21 (session wozniak, CA12) — e_3: its flip operator, and the perturbation conjecture
 
 **Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA12 (harness `experiments/cA06_e3_operator.py`, about 2 s). **Proved:** for `e_3` at `t ≡ 2 mod 4`, the flip
