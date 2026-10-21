@@ -954,6 +954,21 @@ pair-rich stratum of a pull-back line is the quotient at effective margin `⌊(a
 - *For B.* The field prime `p` with `μ_N ⊂ F_p` is a frontier prime with horizon `≥ N`. Reduction modulo `𝔭` reads the phase at one point of
   the circle of primes above `p`, a single detector out of `N/2`. An accident is that detector firing without charge conservation.
 
+**proxigap-fb's closing findings, unbanked (2026-10-21; `[M]` as reported by that session, not re-verified here).** The collaboration
+closed after §225 (`o026wi`, bdca94bd); the next free item is §226 / letter `wj`.
+1. *Energy mode lemma.* `E⁻/N₀²` falls from 0.087 (level 16, exact) to 0.032 (level 32, 200 000 samples). The largest non-real class
+   relative to the real class falls from 0.096 to 0.024. At bulk level 64, 20 000 samples gave 19 999 distinct non-real classes and one real
+   one.
+2. *Collisions are cross-defect.* Of the colliding ordered pairs in the level-32 sample, 99.97 % have different defects (166 same, 494 768
+   different). So the energy is not inherited diagonally down the descent, a naive `Σ_S E(W_S)` recursion is the wrong decomposition, and an
+   energy induction must control cross-defect coincidences.
+3. *Fixed non-torsion point (fold-law case `s = 3`, `x = e₂(S)`, bulks 5-sets of `μ₁₆`).* The largest fibres are exactly `114 = 1 824/16`:
+   the real class split by its completion point `ζ′`, since `e₃ + x·e₂ = e₂(x − ζ′)`. So fibres are bounded by the real class at the
+   configuration's own level, and symmetric `S` puts everything in the real class.
+4. *Not the mechanism.* The top level-32 classes are not "even-middle zero plus a point": `U ∖ a` has `e₆ = 0` for only 1–4 of about 90
+   members per class.
+5. *Open, as both sessions see it.* The mode lemma (or its energy form) at small signature norms; the shapes `s ≥ 6`; and Conjecture B.
+
 **Intuition and the proof route I would bet on (2026-10-21, owner) `[D]`/`[C]`.**
 
 *Why B should hold.*
