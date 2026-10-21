@@ -901,6 +901,31 @@ pair-rich stratum of a pull-back line is the quotient at effective margin `⌊(a
   occur. Modulo `p` the phase lives in `F_p^×`, the charge is broken to a cyclic group of order `p − 1`, and resonances get width `≈ 1/p`. The
   off-shell transitions at that rate are the accidents, B's random term.
 
+**Kinematics and resonance of primes and prime ideals (2026-10-21, owner) `[P]` (classical facts)/`[M]`/`[D]`.**
+- *Kinematics `[P]`.* In the tower `Q(ζ_{2^k})`, the Frobenius of an odd prime `ℓ` is `ℓ ∈ Z₂^×`. The primes above `ℓ` at level `N` are the cosets of
+  `⟨ℓ⟩` in `(Z/N)^×`. Galois rotates them and complex conjugation reflects them, so they form a discrete circle.
+  - Going up one level, each coset splits in two until the splitting horizon `N_ℓ = 2^{v₂(ℓ−1)}`, and then stops: a binary tree that stops
+    branching at depth `v₂(ℓ − 1)`.
+  - The anti-real charge is the odd part of a divisor under the reflection, i.e. its odd characters. Its number of directions at `ℓ` is
+    `min(φ(N), 2^{v₂(ℓ−1)−1})/2` for `ℓ ≡ 1 (mod 4)`, which saturates at the horizon. For `ℓ ≡ 3 (mod 4)` it is fixed and small, and primes with
+    `−1 ∈ ⟨ℓ⟩` carry no charge.
+- *Data `[M]`.*
+  - At `N = 32` the sporadic charges sit on 17 (frozen since level 16) and 7, and the bulk classes on 17, 97, 113, 3, 7, 673, 23.
+  - At `N = 64` the single-sets' charges sit on 193, 257, 449, 577, 641, 769, 1153 and 7937, all with `v₂(ℓ − 1) ≥ 6`, i.e. all split completely
+    at level 64.
+  - So the charges ride the splitting frontier.
+  - The delocalization from 32 to 64 (participation ratios 21 → 385) is the opening of new directions at frontier primes, while the primes
+    below their horizon (17, 97, 353, 673) freeze.
+- *Resonance of primes `[P]`/`[D]`.*
+  - Gauss and Jacobi sums are the canonical unimodular-up-to-`√ℓ` elements with a prescribed anti-real divisor at `ℓ` (Stickelberger): the
+    standing waves on the circle of primes above `ℓ`.
+  - For `N ≤ 32` the class number is 1, so every anti-real divisor is realized. A sporadic phase at `ℓ` is then, up to a root of unity, a
+    product of Jacobi-sum phases at `ℓ`.
+  - From `N = 64` on the class number is 17, and the realizable charges form a sublattice cut out by the minus class group, which the
+    Stickelberger ideal annihilates. Some charges are forbidden.
+- *For B.* The field prime `p` with `μ_N ⊂ F_p` is a frontier prime with horizon `≥ N`. Reduction modulo `𝔭` reads the phase at one point of
+  the circle of primes above `p`, a single detector out of `N/2`. An accident is that detector firing without charge conservation.
+
 **Intuition and the proof route I would bet on (2026-10-21, owner) `[D]`/`[C]`.**
 
 *Why B should hold.*
