@@ -152,6 +152,28 @@ dictionary to this note:
   of two locators, hence the pair law and the Johnson radius, is identical over `Q` and over every odd `F_p`; a `k`-configuration of
   locators with `k ≥ 3` has Sylvester-type minors of general norm, and mod-`p` rank drops begin there.
 
+## 2¾. Every limit continued `[D]`+`[C]`
+
+Where the framing stops, the next structure in the same direction:
+
+1. **Pairs → k-configurations: Gabriel's ladder.** The `k` locator spans `V_i = σ_{T_i}·F[X]_{<a}` are `k` subspaces of `W = F[X]_{<t+a}`,
+   a representation of the star quiver with `k` arms. `k = 2`: the only invariant is `dim V_1 ∩ V_2 = (|T_1 ∩ T_2| − (t − a))⁺`, discrete and
+   field-free since resultants of locators are 2-units. `k = 3`: finite type (`D_4`), discrete isomorphism types, a mod-`p` rank drop is a
+   type change at a prime dividing one determinant, so averaged over primes it is controlled up to a polynomial factor by heights.
+   `k = 4`: tame (`D̃_4`), the first continuous modulus, a cross-ratio `λ ∈ F_p`, with exceptional orbits at `λ = −1` (harmonic, 2-torsion)
+   and `λ = −ω` (equianharmonic, 3-torsion). This is the first place where the odd torsion of `F_p^×` can act, invisible in `Q(ζ_{2^K})`,
+   which has no `ω`. `k ≥ 5`: wild. Conjecture B lives in the wild regime, which is the structural reason it is hard. "Triples mod 3" is
+   right one step later: 3-torsion enters at quadruples.
+2. **The 2-tower → `q`-towers.** For a `μ_q`-symmetric line the surviving rows are `j ≡ 0 mod q`, base margin `q`, and the orbit alphabet
+   is the proper subsets of a `q`-orbit modulo silence, `2^q − 1` symbols at the uniform point: `c ≈ 2·log₂(2^q − 1)`, i.e. `3.17` for
+   `q = 2` (the antipode) and `5.6` for `q = 3`, `9.9` for `q = 5`. **The structured exponent grows with the largest prime factor of `N`**:
+   2-smooth domains are the safest smooth domains. `[C]`, needs the `q`-term extremal line (the three-term analogue of the two-term line).
+3. **Two words → `k + 1` words.** Batching `u_0 + Σ γ_i u_i` gives a `(k+1) × a` window with codimension `a − k`; the Landau rule asks for a
+   `k`-dimensional fixed row space, `b_H^{(k)} ≈ k·b_H`, so `δ*_k ≈ 1 − ρ − k·c*(ρ)/(2(b − λ))`: each batched word costs one more `c*/(2b)`.
+4. **The prize prime's hypothesis, refined.** Beyond "no additive subspaces": the odd Sylow towers of `F_p^×` act on configuration moduli
+   of order `k` through their `k`-torsion; `p − 1 ≡ 2 mod 3` removes the equianharmonic structure, and a small odd factor `q | p − 1`
+   is a potential source of `q`-configuration families with no characteristic-zero shadow. The TOY32 prime has `p ≡ 2 mod 3`.
+
 ## 3. The two inductions
 
 ### 3.1 Descent (fold): the exact recursion `[P]`
