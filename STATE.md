@@ -1,3 +1,10 @@
+## 2026-10-21 (session wozniak, CA14) — the renormalization step: Frobenius terms are irrelevant
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA14 (harness `experiments/cA08_rg.py`, about 3 s). **Proved:** on the fine ideal `w^{2^{c−1}}A_c` the flip
+operator acts by its Euler derivative `θℓ = Σ_{m odd} C_mσ_m`; the Frobenius terms vanish there. Hence `dim ker ℓ ≤ [κ₁=0] + [κ₂=0] + Σ_i dim ker(θℓ|A_i)`:
+all kernel growth sits in Galois operators, one per 2-adic block. For `e_3`, `θℓ = σ_3 − λ`, and `dim ker ≤ 2i − 1` holds exhaustively for `i = 3, 4` (a
+quasi-polynomial sign layer if it holds for all `i`). Conjecture A is not proved in general. The prize is not proved.
+
 ## 2026-10-21 (session wozniak, CA13) — the Dirac form of a line: at margin a only the lines with d ≡ 0 mod 2^{⌊log₂a⌋+1} stay open
 
 **Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA13 (harness `experiments/cA07_dirac_lines.py`, about 15 s). **Proved:** the bad-set condition is the

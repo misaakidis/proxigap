@@ -524,3 +524,36 @@ measured kernel, not on (b).
 
 **Status.** (a) and (b) `[P]` (the converse "rows equal ⟹ `P | d`" is `[T]`, all lines `N ≤ 512`, `a ≤ 8`); (c) `[T]`; (d) `[D]`; (e) `[X]`. Harness
 `experiments/cA07_dirac_lines.py` (about 15 s). Conjecture A is not proved in general. The prize is not proved.
+
+## CA14. The renormalization step: the Frobenius terms are irrelevant `[P]`
+
+The 2-adic tower (CA10) is a block-spin renormalization. Going from level `c` to level `c − 1` merges the residue classes mod `2^c` into classes mod
+`2^{c−1}`, and the flip operator `ℓ(g^r) = C(g^r)`, `C(u) = Σ_m C_mu^m`, is the running coupling. Write `θC(u) := uC′(u) = Σ_{m odd} C_mu^m` for its
+Euler derivative (in characteristic 2). The corresponding operator `θℓ = Σ_{m odd} C_mσ_m` is a combination of Galois automorphisms with **no Frobenius
+term**.
+
+**(a) RG step.** On the fine ideal `I = w^{2^{c−1}}A_c` (isomorphic to `A_{c−1}`),
+
+> `ℓ(w^{2^{c−1}}b) = w^{2^{c−1}}·(θℓ)(b̄)`, with `θℓ` reduced to `A_{c−1}`.
+
+*Proof.* For odd `m`, `[m]^*(w^{2^{c−1}}) = w^{2^{c−1}}(σ_m(w)/w)^{2^{c−1}}`, and `(σ_m(w)/w)^{2^{c−1}} ≡ 1 mod w^{2^{c−1}}`. For even `m`, `g^m − 1 ∈ w²A`, so
+`[m]^*(w^{2^{c−1}}) ∈ w^{2^c}A_c = 0`. ∎ On the coarse quotient `A_c → A_{c−1}`, `ℓ` reduces to the operator of the image histogram (functoriality).
+
+**(b) Graded bound.** Filter `A_c` by `A_c ⊃ wA_c ⊃ w²A_c ⊃ w⁴A_c ⊃ ⋯ ⊃ w^{2^{c−1}}A_c ⊃ 0`. The graded pieces are `F_2, F_2, A_1, …, A_{c−1}`, and by the argument of (a)
+`ℓ` acts on them as `κ₁, κ₂, θℓ|_{A_1}, …, θℓ|_{A_{c−1}}`. A filtered map has kernel no larger than its associated graded, so
+
+> `dim ker ℓ ≤ [κ₁ = 0] + [κ₂ = 0] + Σ_{i=1}^{c−1} dim ker(θℓ|_{A_i})`.
+
+All kernel growth therefore sits in the Galois operators `θℓ`, one per 2-adic block. The Frobenius twists, which produced the counterexample of
+CA13(e), drop out.
+
+**(c) `e_3` `[T]`.** For `e_3` at `t ≡ 2 mod 4`, `θℓ = σ_3 − λ` with `λ = ē_2` a unit. Exhaustively over every `λ ∈ 1 + wA_i` for `i = 3, 4`,
+`dim ker(σ_3 − λ) ≤ 2i − 1 = dim A_i^{σ_3}`, with equality at `λ = 1`. If this holds for every `i`, then (b) gives `dim ker ℓ ≤ (c − 1)² + 3` at level `c`,
+a quasi-polynomial sign layer `2^{O(log² N)}` for `e_3`. The measured kernels are smaller: `5, 6, 8` at `c = 3, 4, 5`.
+
+**(d) Reading `[D]`.** In the language of the renormalization group, `κ` is a relevant coupling with a unit coefficient at every scale (the descent theorem), and
+`κ = 0` is the marginal case. The wild windows `e_{2^e−1}` are those whose operator vanishes identically on the coarse levels `c ≤ e`: the RG face of the
+spectator lemma. Bound (b) is quadratic in `c` where the truth is about linear, because it adds the block kernels independently and ignores the
+connecting maps of the snake lemma. A linear bound needs those maps.
+
+**Status.** (a), (b) `[P]`; (c) `[T]`; (d) `[D]`. Harness `experiments/cA08_rg.py` (about 3 s). Conjecture A is not proved in general. The prize is not proved.
