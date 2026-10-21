@@ -319,6 +319,50 @@ Reed–Solomon window code on a subgroup is random-like at the one point `z_v = 
 enumerator of an MDS code is known in closed form; the complete one depends on the evaluation set, and for `μ_N` its structured part is the
 shell law. `[D]`: this is the object on which a proof must act, and the only known handle on it is the `h`-wise independence of §5½.
 
+## 5.99. Diagonal orbits, the Weil-flat product, and the heavy tail of the fourth moment `[P]`
+
+**Two one-parameter families through a direction.** The Galois (dilation) orbit `{mξ}` of §5.97 has conjugate partition functions.
+The **diagonal orbit** `{c·ξ : c ∈ F_p^×}`, `(c·ξ)_m = c^m ξ_m`, comes from `x ↦ cx`: `f_{c·ξ}(x) = f_ξ(cx)`, so
+> `Z(c·ξ; Y) = Π_{y ∈ cμ_N} (1 + Yψ(f_ξ(y)))`
+is the partition function of the **same** polynomial on the coset `cμ_N`. The stabiliser contains `μ_N` (the rotations), so the orbit has
+`e = (p−1)/N` distinct partition functions for a direction with `ξ_1 ≠ 0`, one per coset, and `F_p^h ∖ 0` is a union of about `p^{h−1}`
+such orbits. Since the cosets partition `F_p^×`,
+> **`Π_{c ∈ F_p^×/μ_N} Z(c·ξ; Y) = Π_{y∈F_p^×} (1 + Yψ(f_ξ(y))) = exp( Σ_{m≥1} (−1)^{m+1} (Y^m/m)·W(m f_ξ) )`, `W(g) = Σ_{y∈F_p^×} ψ(g(y))`,**
+and `W` is a **complete** exponential sum: `|W(mf_ξ)| ≤ (h−1)√p + 1` for `p ∤ m` (Weil), `W = p − 1` for `p | m`. Consequences, all exact
+to Weil precision:
+- *Spectra along the orbit sum to nothing.* `Σ_c S(c·(mξ)) = W(mf_ξ) = O(h√p)` for every `m`: the mean spectrum over the orbit is
+  `O(hN√p/p)`, which is `2^{−82}` at the prize.
+- *Moments along the orbit are collision counts.* `Σ_c |S(c·ξ)|^{2k} = ((p−1)/N)·#{(w, w′) ∈ μ_N^{2k} : p_m(w) = p_m(w′) ∀ m ∈ supp ξ} +
+  O(N^{2k−1} h √p)`. For `k ≤ h/2` only the trivial collisions exist (Newton), so the spectrum has exact Gaussian moments `k! N^k` along
+  every generic orbit as long as `N^k h ≪ √p`, i.e. `k ≲ (b/2 − log₂ h)/log₂ N ≈ 4` at the prize; for `ξ ∈ V_v` the `w ∈ μ_{2^v}`
+  terms give `2^v` times the Gaussian value, the shell law once more.
+- *The product is flat, the sum is the question.* On `|Y| = r`, `Σ_c log|Z(c·ξ; Y)| = O(h√p log N)`, so the geometric mean of the
+  coset partition functions over an orbit is `1 + 2^{−82}` at the prize, for every `θ`, while the quantity B needs is the arithmetic
+  mean of their `j`-th coefficients: B per orbit says `|Σ_c Z_j(c·ξ)| ≤ e·2^{o(N)}`. In the independent-phase model `E[Z(c·ξ; Y)] = 1`
+  exactly (`E ψ = 0` factor by factor) while `E|Z|` is exponential, so the orbit average is `1` plus a fluctuation `√(2^N/e)`: the diagonal
+  orbit redistributes the cancellation of §5.97 among the `e` cosets of one polynomial, it does not remove it.
+- *The whole group is a theorem.* For the evaluation set `F_p^×` itself the same identity bounds every coefficient:
+  `|[Y^j] Π_{y∈F_p^×}(1 + Yψ(f(y)))| ≤ e·p^{(h−1)√p+1}`, so the gapped count over `F_p^×` is `C(p−1, j)p^{−h} + O(p^{h√p})` for every
+  window `h ≪ √p/log p`. This is the Li–Wan regime, and it is exactly what the subgroup forbids: `μ_N` is one coset out of `e`.
+
+**The fourth moment over directions is heavy-tailed.** By Parseval over `ξ`,
+> `Σ_ξ |Z_j(ξ)|^4 = p^h·#{(A_1, A_2, A_1′, A_2′) : P(A_1) + P(A_2) = P(A_1′) + P(A_2′)}`,
+and the quadruples with `1_{A_1} + 1_{A_2} = 1_{A_1′} + 1_{A_2′}` as functions (the **exchange** solutions) already give
+> `Σ_ξ |Z_j(ξ)|^4 ≥ p^h · Σ_d C(N, d)·C(N − d, 2j − 2d)·C(2j − 2d, j − d)²`
+(`d` doubles, `2j − 2d` singletons, `C(s, j−d)` ways to split them). At `j = N/2` the sum is `≈ 2^{2.5N}` against the Gaussian value `2C² ≈ 2^{2N+1}`
+for the nonzero directions: the distribution of `Z_j` over directions has a fourth moment `2^{N/2}` times the Gaussian one. This is the
+exact form of the log-normal reading of §5.97, and it kills the model "window vectors `P(A)` independent across sets", which would make
+`Z_j(ξ)` Gaussian of variance `C`. More generally `Σ_ξ Z_j(ξ)^k = p^h·#{(A_1, …, A_k) : Σ_i 1_{A_i} has a Fourier gap on `[1, h]`}`: the
+`k`-th moment over directions is B for `{0, …, k}`-valued functions, so **the moment method over directions is circular at every order**,
+each moment being the same problem with a larger alphabet, and the `k → ∞` limit is the lattice of all gapped integer functions, of index
+`p^h` in `Z^N`, whose successive minima at the counting threshold are `O(1)`.
+
+**Lam–Leung for integer functions.** The basis argument of §5½ needs nothing about `0/1` values: for any `φ : μ_N → Z`,
+`Σ_x φ(x) x = 0` in `Z[ζ_N]` iff `φ(x) = φ(−x)` for all `x`, since the coefficient of `ζ^e` (`e < N/2`) is `φ(ζ^e) − φ(−ζ^e)`. Hence over `C`
+every integer-valued function with a Fourier gap on `[1, h]` is `μ_{2^{⌊log₂ h⌋+1}}`-invariant, every moment over directions counts, over `C`,
+only the fold-invariant multisets, and every excess modulo `p` in every moment is an accident: the tower explains the characteristic-zero
+part of the whole moment hierarchy at once.
+
 ## Experiments requested (for the experiment lane)
 
 One harness, stdlib plus numpy, runtime under three minutes, docstring with the claims, asserts on the numbers.
@@ -341,6 +385,11 @@ One harness, stdlib plus numpy, runtime under three minutes, docstring with the 
 7. **Log-normal check (§5.97), measured.** `N = 32`, `p ∈ {97, 353}`, `h = 2`, `j = 16`: over all nonzero `ξ`, report the median, the 90th
    and 99th percentiles of `log₂|Z_j(ξ)|`, the mean of `|Z_j(ξ)|²` against `C(32, 16)`, and the fraction of directions carrying 90 % of
    `Σ|Z_j|²`. The claim is median `≪ ½ log₂ C` with the mass in a small fraction.
+8. **Diagonal orbit (§5.99), exact.** `N = 16`, `p = 97` (`e = 6`), `h = 2`, ten random `ξ` with `ξ_1 ≠ 0`: `Π_{c∈F_p^×/μ_N} Z(c·ξ; Y)`
+   equals `Π_{y∈F_p^×}(1 + Yψ(f_ξ(y)))` coefficientwise; `Σ_c S(c·(mξ)) = W(mf_ξ)` for `m ≤ 5`; `Σ_c |S(c·ξ)|² = (p−1)/N·#{(w,w′) ∈ μ_N² :
+   w^m = w′^m, m ∈ supp ξ} + Weil error`, printing the error against `(h−1)√p + 1`.
+9. **Exchange lower bound (§5.99), exact.** `N = 16`, `p = 17`, `h = 2`, `j = 4`: `Σ_ξ |Z_j(ξ)|⁴` against `p^h·Σ_d C(16, d)C(16−d, 8−2d)C(8−2d, 4−d)²`
+   (must be `≥`) and against the Gaussian `C⁴ + (p^h − 1)·2C²`.
 
 ## 6. Status
 
@@ -351,4 +400,4 @@ odd sector with field angles. The odd sector is the sign sector: a signed sum of
 one-line argument, exactly random up to the independence degree `h_o` of the window code, and above its own threshold by `σ(δ)N ≥ δ(1−δ)N`
 bits while the completion by doubles is below by the same amount. Conjecture B is the first moment over the non-fold directions, descends
 exactly along the tower, is not reached by the second moment, and in its sharpest form says that `μ_N ⊂ F_p` has no more `±1` vanishing
-sums of odd powers than a random set. In the primes above `p` the window is a subset of the Galois group: ball windows (2-adic congruence classes) descend fibrewise to the one-condition problem at their own conductor and are decided by heights up to conductor 128 at 255 bits, while interval windows are sections of the fibration of primes and carry; the prize window is an interval. The dilation orbit of a direction carries its whole partition function (Newton), generic directions are subexponential, the Fourier mass sits in the rare tilted directions, and B is their cancellation, not their size; grouped by value distribution the first moment is a Laplace sum over the complete weight enumerator of the window code at z_v = 1 + Yψ(v), and B says that enumerator is random-like at that one point. The prize is not proved.
+sums of odd powers than a random set. In the primes above `p` the window is a subset of the Galois group: ball windows (2-adic congruence classes) descend fibrewise to the one-condition problem at their own conductor and are decided by heights up to conductor 128 at 255 bits, while interval windows are sections of the fibration of primes and carry; the prize window is an interval. The dilation orbit of a direction carries its whole partition function (Newton), generic directions are subexponential, the Fourier mass sits in the rare tilted directions, and B is their cancellation, not their size; grouped by value distribution the first moment is a Laplace sum over the complete weight enumerator of the window code at z_v = 1 + Yψ(v), and B says that enumerator is random-like at that one point. Along the diagonal orbit of a direction the coset partition functions multiply to a Weil-flat function, so the whole group is a theorem and the subgroup is one coset out of e; the fourth moment over directions is 2^{N/2} above Gaussian by exchange quadruples, and every moment over directions is B for a larger alphabet. The prize is not proved.
