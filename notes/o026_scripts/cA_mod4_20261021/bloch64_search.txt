@@ -1,0 +1,13 @@
+N=64 a=3 line (2,6) famL=4 fixed mu_Lf cosets 6 free 5: tested 658008 bad 360 family/antipodal 360 OTHER 0
+N=64 a=3 line (4,12) famL=4 fixed mu_Lf cosets 6 free 5: tested 658008 bad 360 family/antipodal 360 OTHER 0
+N=64 a=3 line (4,12) famL=4 fixed mu_Lf cosets 3 free 5: tested 658008 bad 658008 family/antipodal 658008 OTHER 0
+N=64 a=4 line (3,11) famL=8 fixed mu_Lf cosets 3 free 4: tested 91390 bad 91390 family/antipodal 91390 OTHER 0
+N=64 a=4 line (3,11) famL=8 fixed mu_Lf cosets 6 free 4: tested 91390 bad 10 family/antipodal 10 OTHER 0
+N=64 a=4 line (3,11) famL=8 fixed mu_Lf cosets 5 free 8: tested 177232627 bad 55 family/antipodal 55 OTHER 0
+N=64 a=5 line (4,12) famL=8 fixed mu_Lf cosets 6 free 3: tested 9880 bad 0 family/antipodal 0 OTHER 0
+N=64 a=5 line (4,12) famL=8 fixed mu_Lf cosets 5 free 7: tested 38320568 bad 0 family/antipodal 0 OTHER 0
+N=64 a=6 line (5,13) famL=8 fixed mu_Lf cosets 6 free 2: tested 780 bad 0 family/antipodal 0 OTHER 0
+N=64 a=6 line (5,13) famL=8 fixed mu_Lf cosets 5 free 6: tested 7059052 bad 0 family/antipodal 0 OTHER 0
+N=64 a=7 line (6,14) famL=8 fixed mu_Lf cosets 6 free 1: tested 40 bad 0 family/antipodal 0 OTHER 0
+N=64 a=7 line (6,14) famL=8 fixed mu_Lf cosets 5 free 5: tested 1086008 bad 0 family/antipodal 0 OTHER 0
+N=64 a=3 line (2,6) famL=4 fixed mu_Lf cosets 5 free 9: tested 708930508 bad 1980 family/antipodal 1980 OTHER 0

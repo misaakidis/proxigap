@@ -611,3 +611,39 @@ places. At margin ≥ 3 it is the converse in (d). At margin 2, and on the trunc
 
 **Status.** (a), (b) `[P]`; (c) `[T]`; (d) `[C]`; (e) `[D]`. Harness `experiments/cA09_bloch.py` (about 4 s, plus the scratch census). Conjecture A is not proved in general.
 The prize is not proved.
+
+## CA16. The periodic lines modulo 4, and evidence at `N = 64` `[T]`
+
+**(a) Modulo 4 is exact on the untruncated open lines `[T]`.** Count the bad sets modulo 4 through folds and signs. A fold survives if every minor vanishes mod 2. Its
+sign vectors then solve one affine `F_2`-system, with one block of `N/2` equations per minor, whose rows are the flip derivatives of the minors (CA9(b)).
+* At `N = 16` the mod-4 count equals the exact count on every open line at margins 2 and 3.
+* At `N = 32` it equals the exact census of CA15 on the untruncated open lines: `(2,6)` and `(4,12)` at margin 3 (1 120 and 170 656), and `(3,11)` at margin 4 (42 536).
+* On the truncated line `(0,8)` it overcounts: 173 600 against 173 088.
+
+So on the untruncated lines the conjecture CA15(d) is, at these `N`, a **finite** statement: it concerns which folds survive mod 2, and when the sign system is consistent.
+
+**(b) The mechanism `[T]`.** On `(2,6)` at margin 3, `N = 32`, exactly 816 folds survive mod 2, of two kinds:
+
+| fold | number | sign-system rank | consistent | sets |
+|---|---|---|---|---|
+| three `μ_4`-cosets and one single (the family) | 560 | 0 | yes | 1 120 |
+| one `μ_4`-coset, three singles, five doubles | 256 | 2 | no | 0 |
+
+The family folds have both signs free. Every other surviving fold is removed by the sign layer.
+
+**(c) Evidence at `N = 64` `[T]`.** Exhaustive search over structured slices: unions of `μ_4`- or `μ_8`-cosets held fixed, and every choice of the remaining points. This covers
+13 runs on lines at margins 3–7 and `9.35 × 10⁸` sets. Every bad set found is antipodal or lies in a coset family `𝓕_L`. The slices include the ones most likely to produce
+exceptions, for example `μ_4`-cosets on lines whose family needs `μ_8`-cosets. (Scratch run `bloch64b.c`; log `notes/o026_scripts/cA_mod4_20261021/bloch64_search.txt`.)
+
+**(d) Why a proof must use the rate `[T]`.** The line-free "gap lemma" (a run of `r ≥ 3` interior zeros of `E_T` forces `T` to be antipodal, or a `μ_L`-invariant part plus
+points whose gap contains the run) holds on every subset of `μ_16`. **It fails** on subsets of `μ_32`. For `|T| ≤ 16` there are 40 runs of length 3 outside both classes,
+for example `T = {1, 17, 6, 22, 12, 28} ∪ {−2, 0, 2, 4}` with `e_4 = e_5 = e_6 = 0` (`|T| = 10`). These sets have the wrong size for a rate-½ line at margin 3 (`t = 13`).
+The structure of CA15 therefore depends on `t = N/2 − a`, not on the run alone.
+
+**(e) Where this leaves the proof `[D]`.** With CA13–CA15, Conjecture A for monomial lines at margin `≥ 3` is reduced to the converse of CA15(d). At `N = 16, 32` the converse
+is a statement about one affine `F_2`-system per surviving fold. It is supported at `N = 64` by `10⁹` structured cases. The proof has to show two things:
+1. a surviving fold of an untruncated open line is a family fold, or one of a short list of further shapes (the second kind in (b));
+2. on those further shapes the sign system is inconsistent.
+
+**Status.** All `[T]` except (e) `[D]`. Harness `experiments/cA10_mod4_lines.py` (about 15 s; helper `experiments/cA10_line_z4.c`). Conjecture A is not proved in general.
+The prize is not proved.

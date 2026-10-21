@@ -1,3 +1,11 @@
+## 2026-10-21 (session wozniak, CA16) — the periodic lines modulo 4; evidence at N = 64
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA16 (harness `experiments/cA10_mod4_lines.py`, about 15 s). **Measured exactly:** on the untruncated open
+lines the mod-4 count equals the true count (`N = 16` all, `N = 32` three lines). The conjecture CA15(d) is therefore a finite fold-and-sign statement there. On
+`(2,6)` at margin 3 the 560 family folds have free signs and the other 256 surviving folds have inconsistent sign systems. At `N = 64`, structured exhaustive
+searches (`9.35 × 10⁸` sets on lines at margins 3–7) find only antipodal and coset-family bad sets. The line-free gap lemma fails at `N = 32` (`|T| = 10`), so a
+proof must use the rate. Conjecture A is not proved in general. The prize is not proved.
+
 ## 2026-10-21 (session wozniak, CA15) — Bloch–Floquet: periodic lines carry exactly the coset families at margins ≥ 3
 
 **Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA15 (harness `experiments/cA09_bloch.py`, about 4 s; exact `N = 32` census about 2 h CPU, logs in
