@@ -605,6 +605,8 @@ characteristic-0 sporadic clause has the same locus (apolar note §3¾ item 5).
 *The open input of the fold-tower induction, restated.* It was "randomness of the genuine `p`-conditions on the generic stratum", for pull-back
 lines. It is now, for every pencil, **AB_θ on error sets with a positive fraction of points outside antipodal pairs**.
 
+**B where it is proved: end windows (2026-10-21, round note §218, `o026wb`) `[P]`.** For pencils supported on the top or bottom `d + 1` syndrome positions the badness depends on boundedly many power sums. These are additive, so their characteristic function is `e_t` of a unimodular vector, and any subgroup saving `η < 1 − τ` (Weil for `N ≫ √p`, Bourgain's sparse sums for `N ≥ p^ε`) gives an exponential saving. Hence the exact random count, `θ = 1`. The obstruction to going further is degree `∝ N`, in characteristic 0 (§211) and modulo `p` alike: B at the threshold is equidistribution of high-degree symmetric functions of subsets of a small subgroup.
+
 **Intuition and the proof route I would bet on (2026-10-21, owner) `[D]`/`[C]`.**
 
 *Why B should hold.*
