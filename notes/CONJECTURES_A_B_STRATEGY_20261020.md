@@ -469,6 +469,20 @@ prime. `N = 32` (lane B's sweep, `λ′ = (8, 5)`, 600 primes `≤ 4·10^6`): `A
 fitted null); the largest per-prime excesses are not significant (tail `≥ 0.0047`, × 600 = 2.8). Limit: the sparse regime of the instance is reached only at
 `N = 16`, where the norm wall dominates.
 
+**The polyphase–apolar lemma: the singles-rich stratum one level down (2026-10-21) `[D]`, verification by lane K.** Pull-back line
+`u(x²), w(x²)` on `μ_{2N}`, downstairs pencil `F_γ = F_U + γF_W`. Upstairs syndromes vanish at odd indices and equal the downstairs ones at even
+indices, so with `σ_T(z) = A(z²) + zB(z²)` the `2 × 2a` window interleaves `Cat(F)·A` and `Cat(F)·B`:
+> **`T` is bad at margin `2a` ⟺ both polyphase components `A`, `B` lie in one ruling `L_γ = ker Cat(F_γ)` of the downstairs locus.**
+
+`B = 0` is the fibre-union case (`A = σ_{T²}`: the pull-back lemma and fold invariance). With `G` the full fibres in `T` and `H` the half fibres (one
+point each, signs `s`), `A = σ_G·A_H`, `B = σ_G·B_H`, where `(A_H, B_H)` are the polyphase components of `P_H^s(z) = Π_{y∈H}(z − s_y√y)` and satisfy the
+**polynomial Pell equation `A_H(y)² − yB_H(y)² = σ_H(y)`**; the condition becomes: **`A_H` and `B_H` are both apolar to the contracted pencil
+`σ_G(∂)F_γ`** (degree `h/2 + a − 1`). So the singles-rich stratum at level `2N` is the question of which of the `2^{h−1}` sign classes of Pell
+factorizations of `σ_H` lie in a contracted apolar space one level down. A degenerate contraction (low catalecticant rank) admits every sign
+pattern — the containment families, i.e. structure; a non-degenerate one imposes `2a − 1` conditions on the sign cube `{±1}^h`, on which the
+evaluations of `P_H^s` are products of independent two-valued factors. General `M`: `σ_T = Σ_{r<M} z^rA_r(z^M)`, all `M` components in one ruling,
+norm form `Π_{ω∈μ_M}P_H(ωz) = σ_H(z^M)`.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
