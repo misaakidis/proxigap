@@ -286,6 +286,41 @@ law as Galois descent of the form's field of definition.
 the toy regime for B is random lines over `F_ℓ`, not integer lines. The mass law's product over primes is therefore a **constrained**
 product: factors multiply only while their combined norm fits the archimedean mass. `[D]`
 
+## 6¾. Primes as orbit elements; the square-norm theorem; the budget is the fold profile (2026-10-21, later)
+
+**Every prime is an orbit element `[P]`.** A prime `ℓ` acts on `μ_N ⊂ F_{ℓ^f}` by its Frobenius `x ↦ x^ℓ`, an element of the Galois
+part of the orbit group, of order the residue degree `f = ord(ℓ mod N)`. For `ℓ ≡ 1 mod 4` with `v = v₂(ℓ − 1)`, `⟨ℓ⟩ = 1 + 2^vZ/N`, and
+the Frobenius orbit of a primitive point `ζ^i` is `ζ^i·μ_{N/2^v}`: **the fibre of the fold down to the prime's horizon `2^v`.** For
+`ℓ ≡ 3 mod 4` the orbits are fold fibres composed with the mirror `x ↦ 1/x`, horizon `2^{v₂(ℓ+1)}`. The prize prime, fully split, is
+the unique case of trivial Frobenius: no fold is available to a decoder over it, which is why Guruswami–Rudra's correlation is absent
+there. Chebotarev puts density `2^{1−v}` of primes at rung `≥ v`.
+
+**Square-norm theorem `[P]`.** Let `E ∈ Z[ζ_N]` satisfy `σ_{−1}(E) = E/w` with `w ∈ μ_N` (every self-complementary window form, e.g.
+`e_{t/2}` by the mirror law `e_j(T^{−1}) = e_{t−j}(T)/e_t(T)`). Pairing each Galois element with its composite with `σ_{−1}`,
+> `N(E) = Π_{σ ∈ G⁺} σ(E)² / σ(w) = P²/W`, `P ∈ Z[ζ_N]`, `W ∈ μ_N`,
+so `√(N(E)·W) ∈ Q(ζ_N)`; the only quadratic irrationalities of a 2-power cyclotomic field are `√−1, √2, √−2`, hence
+**`N(E) ∈ {m², 2m²}` and the odd part of the norm is a perfect square.** Measured: all `470 712 320` nonzero `e_7(T)` at `N = 32` and all
+`7616` at `N = 16` `[T]`. Consequence, the sharp budget: `𝔩 | E ⟹ 𝔩̄ | E`, so `ℓ^f | M := √N_odd(E)` for `𝔩 ≠ 𝔩̄` and `ℓ^{f/2} | M` for
+conjugation-stable `𝔩` (`ℓ ≡ −1 mod N`): zero violations in `706 192` accident events `[T]`. Accidents of a mirror-symmetric form come
+in neutral pairs; its anti-real divisor is trivial.
+
+**The budget is the fold profile `[P]`+`[M]`.** By the peeling identity `e_j(T) = Σ_i (−1)^i e_i(X)·e_{j−2i}(F)` (`X` the squares of the
+antipodal pairs, `F` the pair-free core), a set with `m` pairs has `e_7` built from records of a core of `14 − 2m` points; at `m = 6` it is
+`±e_3(X)·(x + y)`, a level-16 record times a cyclotomic unit. Measured mean `log₂ N_odd` by pairs at `N = 32`: `27.7, 26.4, 23.1, 18.8,
+14.5, 9.3, 2.2` for `0..6` pairs, and the pure-2-power fraction rises to `0.87`; by arcs the law is non-monotone and the arc prediction
+(Gaussian binomials) holds only to about six arcs. So the odd norm, hence the number of primes within budget, is a monotone function of
+how fold-closed the set is: the sporadic layer is small-prime because fold-closed sets are small-norm.
+
+**The prime number theorem in the tail `[M]`+`[D]`.** Given the budget `M ≥ ℓ^{f⁺}`, the conditional accident rate exceeds `ℓ^{−f⁺}` by a
+factor growing with `ℓ` (`1.3` at `97`, `2.0` at `5·10³`, `4.3` at `10⁵`, `8.6` at `9·10⁵`). Reading: far in the tail of `log M`, a set within
+budget has `M` just above `ℓ^{f⁺}`, so its top prime-ideal factor has norm about `ℓ^{f⁺}` and the chance that it is the given one is the
+inverse density of prime ideals in that window, which grows like `ln ℓ` and faster as the tail steepens. Two-prime repulsion is about
+twice the budget prediction (`0.49` against `0.76–0.94`), and three-prime events four times rarer than budget: to be re-read with `M²`.
+
+**Random lines over `F_ℓ` `[M]`.** `N = 32`, `t = 14`, margin 2, exhaustive, 20 lines per prime for ten primes `97 … 9857`: bad sets
+divided by `C(32, 14)/ℓ` equal `0.9995 ± 0.0022`, spread at the Poisson level, no decay in `ℓ`. This is Conjecture B's regime at toy
+scale: unstructured lines sit on the random rate exactly, and everything else in this note is about what structure adds.
+
 ## 7. Status
 
 The mechanism is fold/unfold; the recursion is exact at every level and over every field; the structured law is its RG
