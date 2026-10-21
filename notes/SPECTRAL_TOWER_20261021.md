@@ -411,6 +411,40 @@ the sign sector of §5½ at conductor `N` with `h_o` conditions is the same stat
 cube emptiness at conductor `256` for the prize prime would settle the first open ball instance; the lattice work that would produce it is
 suspended by the user's instruction and is not proposed here.
 
+## 5.9999. The first open ball instance at the prize prime: exact statement and structure `[P]` for the reductions, `[D]` for the heuristics
+
+**The prime and the lattice.** `r = 0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001` (BLS12-381 scalar field, 255 bits,
+`v₂(r − 1) = 32`, so `μ_{256} ⊂ F_r`; BN254 has `v₂ = 28` and also qualifies). Let `a ∈ F_r` have order `256` and
+> `L = { v ∈ Z^{128} : Σ_{e<128} v_e a^e ≡ 0 mod r }`, `det L = r`.
+`L` is the prime ideal `𝔮 = (r, ζ_{256} − a)` of `Z[ζ_{256}]` in the power basis (`ζ^{128} = −1`). The power basis is orthogonal for the canonical
+embedding of a 2-power cyclotomic field, so the coefficient norm is the canonical norm divided by `√128`.
+
+**The statement.** `(CE_{256})`: `L ∩ {0, ±1}^{128} = {0}`. By §5⅞ and §5.999 this is "no nonempty pair-free subset of `μ_{256} ⊂ F_r` has zero
+sum", i.e. `P_8(Y) = 1` at `r`. The choice of `a` is immaterial: the lattices for different `a` are the Galois conjugates `𝔮_u`, and `F ↦ F^u` is a
+bijection of pair-free sets carrying one count to the other.
+
+**Structure.**
+- *Symmetry.* Multiplication by `ζ` maps `𝔮` to itself; in coordinates it is the signed shift `(v_0, …, v_{127}) ↦ (−v_{127}, v_0, …, v_{126})`, an
+  isometry of order `256` acting freely on nonzero vectors and preserving the ternary cube. Every nonzero norm level of `L` therefore has a
+  multiple of `256` vectors. The Gaussian count of lattice vectors of norm² `≤ 128` is `2^{2.84} ≈ 7`, so if `L` is random modulo its symmetry
+  there is, with probability about `97 %`, **no** vector of norm² `≤ 128` at all; then `λ_1(L)² > 128`, which implies `(CE_{256})` outright, since a
+  ternary vector has norm² equal to its weight `≤ 128`. The heuristic value is `λ_1(L)² ≈ 124`. The AM–GM (heights) bound gives only
+  `λ_1(L)² ≥ r^{1/64} ≈ 15.8`, which is exactly why conductor `256` is the first open case (§5⅞).
+- *Polyphase.* `v = (x, y)` with `x, y ∈ Z^{64}` the even and odd coefficients, and `v ∈ L ⟺ x(a²) + a·y(a²) ≡ 0 mod r`, with `x(a²), y(a²)` the
+  conductor-128 values. Heights at conductor 128 give `x(a²) ≠ 0 ≠ y(a²)` for nonzero ternary `x, y`, so `(CE_{256})` says the two sets `{x(a²)}`
+  and `{−a·y(a²)}`, of `3^{64}` residues each, are disjoint away from `0`; the expected number of intersections is `3^{128}/r ≈ 2^{−52}`.
+- *What is not available.* Transference, `λ_1(L) ≥ 1/λ_{128}(L^*)`, loses a factor of order the dimension; AM–GM gives `15.8`; the ideal is not
+  principal in general (the class number of `Q(ζ_{256})` is large), so no short-generator argument applies. The only form of certificate is an
+  exact enumeration of the ball of radius² `128`, either showing it empty or listing its points and checking that none is ternary. Pruned or
+  sieving searches find vectors but do not certify absence.
+
+**What a certificate would prove.** `(CE_{256})` at `r` gives, for **every** 2-power conductor `N ≥ 256`, `bad_odd^{U_8}(s) = 0` for all `s ≥ 1`:
+no pair-free subset of `μ_N ⊂ F_r` has all its odd power sums at frequencies `≡ 1 mod 256` vanishing. It would settle the first open ball
+instance for the prize prime and extend the heights regime by one conductor. It says **nothing** about the interval window of the prize (§5⅞)
+and nothing about the major-arc conductor `512`, where `2^{151}` ternary vectors are expected and no certificate exists. Its negation would be a
+ternary vector of `𝔮`, an accident at conductor 256 where the random count is `2^{−52}`: a genuine anomaly of the prime `r` and the first
+counterexample to the random model at a prize-shaped prime. No computation is proposed in this note; whether to run one is the user's decision.
+
 ## Experiments requested (for the experiment lane)
 
 One harness, stdlib plus numpy, runtime under three minutes, docstring with the claims, asserts on the numbers.
