@@ -636,6 +636,39 @@ syndromes (coordinate, sparse and pull-back lines: the structured lines that car
 - *What a proof would need.* An upper bound for the tail of the norms of gcd ideals of the window minors. This is a characteristic-0 statement
   with no prime in it, the within-set analogue of G4″.
 
+**The no-go triangle: what kind of statement B is at the threshold (2026-10-21, owner) `[D]`, built on `[P]` pieces.** At the threshold
+the bound needed is `#accidents ≤ 2^{b−λ}` against `|X| = 2^{NH(ρ)}`, a relative saving of about `NH` bits. At the threshold margin
+`a ≈ c*N/(2(b − λ))` that is `≈ 2H(b − λ)/c*` bits per window condition, about 64 bits for `c* ≈ 4`. The three standard classes of argument
+each stop short:
+1. **Equidistribution through exponential sums** (Weil, sum-product, multilinear) uses the field, but **caps at `√|X|`**. Past `p^a = |X|`
+   some window sum is at least `√(|X|/2)` (round note §219, Parseval), and the threshold is always past that point (`c* > 2H(ρ)`). Below the
+   cap it works: end windows have exactly the random count (§218).
+2. **Field-free rigidity** (removing points and counting completions, Bézout, Schwartz–Zippel, Stepanov-type subgroup bounds) **caps at
+   `≈ log₂(N/a)` bits per condition**, `≈ 2^{0.13N}` in total. A completion fibre with `d ≤ a − 2` free points has at most `c(d, a)`
+   solutions, so the saving is `d!·c(d, a)/(N − t)^d`. It cannot be field-free in any case: over small fields random lines have every
+   challenge bad (pencil-free note §12.4′, `[P]`). So the bound must use `log|F|`, and this class cannot reach 64 bits per condition.
+3. **Heights and norms** use the arithmetic. A nonzero minor `D(T) ∈ Z[ζ_N]` has `|N(D)| ≤ house^{N/2}`, which excludes accidents only when
+   `(N/2)·log₂ house < b`, that is at the horizon (`N ≲ 2√b`). The gcd form (above) restates the threshold case as the tail of the norms of
+   the minor ideals, a characteristic-0 statement. No method bounds that tail beyond the Markov average, which is the almost-every-prime
+   theorem.
+
+*Reading.* At the threshold, B for every prime and every line is **arithmetic transversality at the scale of the field size**: no line over
+`F_p` meets more secant planes of the rational normal curve than the structured families allow, for this particular `p`. It is not an
+equidistribution statement (class 1 caps out), it is not field-free (class 2 is impossible), and it is not a height statement above the
+horizon (class 3 caps out). The analogies are "no conspiracy" statements: GRH against Bombieri–Vinogradov, and Artin's conjecture against
+Heath-Brown. In every one of them the averaged form is a theorem and the pointwise form is open.
+
+*What is provable now, parametrically:*
+- (i) B outside an explicit exceptional set of primes of density `2^{−(b−λ)}` (the averaged theorem);
+- (ii) B for end-supported pencils at every prime with a subgroup saving (§218);
+- (iii) B at the horizon by the norm bound;
+- (iv) the conditional threshold formula (apolar note §3¾) under AB_θ;
+- (v) for structured lines, the reduction of B to the gcd-norm tail `W(P)`, a characteristic-0 count.
+
+*What a proof of the pointwise form would need is a fourth kind of argument.* It must use `log p` without passing through individual
+character sums, for example a Chebotarev or large-sieve statement over the family of lines, or an arithmetic Nullstellensatz whose
+certificate size does not grow with the configuration space. This is the honest boundary of the programme as of today.
+
 **Intuition and the proof route I would bet on (2026-10-21, owner) `[D]`/`[C]`.**
 
 *Why B should hold.*
