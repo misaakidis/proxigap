@@ -830,6 +830,17 @@ pair-rich stratum of a pull-back line is the quotient at effective margin `⌊(a
   - Since `log|Δ_N| = O(N⁵ log house)`, at most `O(N⁵/b)` primes of `b` bits are exceptional, and each can be checked.
 - *The mod-p form of the joint induction.* Char-0 `A_r`, plus the no-tunneling certificate `p ∤ Δ_N`, plus random terms. The structured
   accidents now sit in one explicit integer per level, in the same shape as the elimination certificate.
+- *Closed form and size `[P]`/`[D]`.*
+  - *Closed form.* For three singles (the `r = 1` case), `A(w) = 1 + e₂(S)w` and `B(w) = e₁(S) + e₃(S)w`. So `ρ_S = 1 − (−e₂(S))^{N/2}` or
+    `±(e₁^{N/2} − (−e₃)^{N/2})`. Tunneling at `𝔭` means `−e₂(S) mod 𝔭 ∈ μ_{N/2}`.
+  - *Size.* These are Lucas-type numbers `α^{N/2} − 1` with `α` non-torsion. By primitive-divisor theorems (Zsigmondy, Schinzel) they have
+    prime factors of order exactly `N/2`, with `N𝔭 ≡ 1 (mod N/2)`, as large as `|N(α^{N/2} − 1)| ≈ 3^{N²/4}`. So `Δ_N` has large prime factors.
+    The certificate is "finitely many explicit exceptional primes", not "all primes above a small bound". proxigap-fb's observation that the
+    roots which actually host zeros have anti-real divisors on small primes refines the characteristic-0 count, not `Δ_N`: every tunneled
+    root unlocks the lift class over it.
+  - *Cost of the check.* For a given `p` the condition is rotation-invariant (`S → κS` multiplies `e₂` by `κ²`), so testing
+    `(−e₂(S))^{N/2} ≡ 1 (mod 𝔭)` for `S` modulo rotation takes `O(N² log N)` operations at one `𝔭`. Defects with `r ≥ 2` cost `(N/p)^r`
+    and are negligible.
 
 **Intuition and the proof route I would bet on (2026-10-21, owner) `[D]`/`[C]`.**
 
