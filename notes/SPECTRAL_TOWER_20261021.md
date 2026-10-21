@@ -184,7 +184,8 @@ has no accidents). The two are tied by the twisted target `Σ_{y∈D} 2 y^i = �
   period compounds over the `N` points and beats `p`). The same compounding beats `p^{h_o}` for `h_o ≤ cN/b` with `c` the per-point
   saving, about `11` conditions at `N = 2^{24}`, `b = 255`, provided the Bourgain-type bound `|Σ_{x∈μ_N} ψ(f(x))| ≤ N p^{−ε}` holds
   for every non-constant polynomial `f` of degree `≤ h` on the subgroup (to be confirmed in the literature: Bourgain 2005, sums of
-  sparse polynomials over subgroups). The threshold needs `h_o ≈ N/512`: four orders of magnitude more.
+  sparse polynomials over subgroups). `[X]` (2026-10-22) "`h_o ≈ N/512`" corrected: the structured threshold is `g* = c*/(2(b−λ)) = 1/64` at
+  rate ½ and 255 bits, so `h ≈ N/64` and `h_o ≈ N/128`; still four orders of magnitude above the compounding reach.
 - Over `C` the subgroup `μ_N` behaves like a generic evaluation set for this question, modulo the tower (§5½). B says the same holds
   modulo `p`. In additive-combinatorial terms: **the multiplicative subgroup `μ_N ⊂ F_p` has no more `±1` vanishing sums of odd powers
   than a random set of the same size.** The weakest instance, `s = 4`, `h_o = 1`, is `x_1 ± x_2 ± x_3 ± x_4 = 0` in `μ_N`, whose random
@@ -218,8 +219,10 @@ can vanish modulo `p`. This decides B for `h_o` above that bound (the horizon co
   `|N(p_1(F))| ≤ |F|^{2^{m−2}} ≤ 2^{(m−1)2^{m−2}}`, so for `p > 2^{(m−1)2^{m−2}}` the only term of `P_m` is `1` and **`bad_odd^{U_m}(s) = 0` for all
   `s ≥ 1`**. At `b = 255` this is `m ≤ 7` (`2^{192} < p`). At `m = 8` heights fail (`2^{448}`), the random count `3^{128}/p ≈ 2^{−52}` is a tail, and
   the statement "no pair-free subset of `μ_{256} ⊂ F_p` has zero sum" is the first open ball instance; at `m = 9` the count `3^{256}/p ≈ 2^{151}`
-  is a major arc. A ball window with `m = 9` has `N/512` conditions, the size of the prize window: **for balls, B at the prize size is the
-  one-condition problem at conductor 512.**
+  is a major arc. `[X]` (2026-10-22) "a ball window with `m = 9` has `N/512` conditions, the size of the prize window" corrected: the prize
+  window has `h_o ≈ N/128` odd conditions (`g* = 1/64`), which is the ball `U_7`, conductor `128`, inside the heights regime. **So the ball
+  window of the prize's size has no sign-sector accidents at the prize prime, provably, while the interval window of the same size is the
+  open problem**: same number of conditions, shape decides.
 - *Interval window `W_m = {1, 3, …, 2^m − 1}`* (`h_o = 2^{m−1}`). `W_m` is a set of coset representatives of `U_m`, so `𝔞_{W_m}` contains exactly
   **one** prime above each of the `2^{m−1}` primes of `Z[ζ_{2^m}]` over `p`: a section of the fibration of primes, where the ball is a full fibre.
   Applying `σ_k`, `k ∈ W_m`, to the basis `ζ^e` produces `ζ^{ke} = ζ^{r} ζ_{2^m}^{q}` with a carry `q = ⌊ke/(N/2^m)⌋` into the coefficient field,
@@ -271,7 +274,7 @@ the terms but cancellation among the tilted directions**, and no bound on absolu
 in this frame is twofold: the window code over `μ_N` has tilted codewords at the random rate `e^{−I(t)N}` and their phases `arg Z_j(ξ)`
 are equidistributed. The first half is a large-deviation statement for exponential sums `Σ_{x∈μ_N} ψ(g(x))` over the window code; the
 MDS property fixes the moments of `S(ξ)` up to order `h` and gives `#{ξ : |S(ξ)| ≥ tN} ≤ p^h (h/(2e t² N))^{h/2}`, which at the threshold
-`h ≈ N/128` is `p^h 2^{−0.03N}` at `t = ½`, far from the random `e^{−0.28N}`. Structured tilted directions exist: `g = c·x^{N/2^k}` with
+`h ≈ N/64` is `p^h 2^{−0.05N}` at `t = ½`, far from the random `e^{−0.28N}`. Structured tilted directions exist: `g = c·x^{N/2^k}` with
 `2^k ≤ b` has `|S(g)| = (N/2^k)|η^{(2^k)}_c|` up to about `0.8N` for the `c` that put `cμ_{2^k}` in a quarter arc, and the frequency `N/2^k`
 is inside the window exactly when `h ≥ N/2^k`, i.e. at depth `k ≥ log₂(1/g)` of the shell law; these contribute `C(N, j) e^{−Θ(N)}` each
 and a bounded number of orbits, harmless.
@@ -407,7 +410,7 @@ distribution of the cyclotomic line on the torus.
 
 **Reading.** The three registers of the fold note (ternary Ring-SIS, cube emptiness, knapsack) are the one-condition problem at one conductor;
 the sign sector of §5½ at conductor `N` with `h_o` conditions is the same statement for the ideal `𝔞_W` of §5⅞, dimension `N/2` and index
-`p^{h_o}`. At the prize the ball windows reduce to conductor `512` and the interval window does not reduce at all. `[D]`: a certificate of
+`p^{h_o}`. At the prize the ball window of the prize's size reduces to conductor `128`, where heights settle it, and the interval window does not reduce at all. `[D]`: a certificate of
 cube emptiness at conductor `256` for the prize prime would settle the first open ball instance; the lattice work that would produce it is
 suspended by the user's instruction and is not proposed here.
 
@@ -444,6 +447,34 @@ instance for the prize prime and extend the heights regime by one conductor. It 
 and nothing about the major-arc conductor `512`, where `2^{151}` ternary vectors are expected and no certificate exists. Its negation would be a
 ternary vector of `𝔮`, an accident at conductor 256 where the random count is `2^{−52}`: a genuine anomaly of the prime `r` and the first
 counterexample to the random model at a prize-shaped prime. No computation is proposed in this note; whether to run one is the user's decision.
+
+## 5.9995. Where the absolute-value method breaks: exact thresholds `[P]` for the identities, `[D]` for the random-model values
+
+**The method.** Bound `|Σ_{ξ≠0} Z(ξ; 1)| ≤ Σ_{ξ≠0} Π_x |1 + ψ(f_ξ(x))| = Σ_{ξ≠0} Π_x |2cos(πf_ξ(x)/p)|` and compare with the main term `2^N`. The first
+absolute moment is a complete weight enumerator: with `|cos t| = (2/π) Σ_{k∈Z} w(k) e^{2ikt}`, `w(0) = 1`, `w(±k) = (−1)^{k+1}/(4k² − 1)`,
+`Σ_k w(k) = π/2`, linearity of the code gives exactly
+> `Σ_ξ Π_x |cos(πf_ξ(x)/p)| = (2/π)^N p^h ( 1 + T_abs )`, `T_abs = Σ_{c ∈ C^⊥ ∖ 0} Π_{x} w(c_x)` (`c_x` lifted to `(−p/2, p/2]`),
+i.e. `T_abs = CWE_{RS[N, N−h]}(z_v = w(v)) − 1`, the complete weight enumerator of the dual Reed–Solomon code at the point `z_v = w(v)`, dominated
+by dual codewords with small values (`w(±1) = 1/3`, `w(±2) = −1/15`). Its random value `((π/2)^N − 1)/p^h` reproduces the `ξ = 0` term exactly, so
+in the random model the nonzero directions contribute `(4/π)^N (p^h − 1)` in absolute value.
+
+**Thresholds (random model, `b = 255`, `λ` ignored).**
+- Full alphabet: the method proves the count iff `p^h (4/π)^N ≤ ε·2^N`, i.e. **`h ≤ N·ln(π/2)/ln p = N/391`**, which is `65 %` of the counting
+  threshold `h_c = N/255` and `1/6` of the structured threshold `h* = N/64`.
+- Sign sector (alphabet `{∅, +, −}`, `E|1 + 2cos θ| = 1.436`): `h_o ≤ (N/2)·ln(3/1.436)/ln p = N/480`, against the prize's `h_o* = N/128`.
+- One condition at conductor `d` (half-coset of `n = d/2` points): the method works iff **`n > ln p/ln(π/2) = 391`**, i.e. `d ≥ 1024`. At `d = 512` it
+  fails even if every dilate of `μ_{512}` were perfectly equidistributed: the model problem at conductor 512 is sign cancellation by construction.
+  At `d = 1024` it works given the first absolute moment, which by Poisson is the weighted count `Σ_{k ∈ 𝔮 ∖ 0} Π_e w(k_e)` of small-integer vectors of
+  the ideal lattice `𝔮_{1024}(p)`, random value `((π/2)^{512} − 1)/p ≈ 2^{78}`; a Gaussian majorant of `|cos|` turns this into a theta series whose
+  Poisson dual is the absence of dual vectors of norm `≲ 1`, i.e. "no Gauss period of `μ_{1024}` at `p` within `4 %` of its maximum", a weak BGK-type
+  statement that is surely true, not provable by the explicit bounds, and not certifiable by enumeration (dual SVP at radius `λ_1/4` in dimension
+  `512` has an astronomically large tree). The majorant's cost, `∫M/∫|cos| ≈ 1.13` against the allowance `1.11` at `255` bits, is marginal at `1024`
+  and comfortable at `2048`.
+
+**Conclusion for the prize.** Absolute values cannot pass `h = N/391` under any equidistribution hypothesis, the structured threshold is at
+`h* = N/64`, and between `h_c` and `h*` the gap fails anyway by the attack. So the conditional theorem lives entirely in the regime `h ≥ h*`,
+where the random count is `≪ 1` and B is "no accidents": a first-moment cancellation that no absolute bound sees. The constant `ln(π/2)/ln 2 ≈ 0.65`
+is the exact fraction of the counting margin that absolute-value Fourier reaches.
 
 ## Experiments requested (for the experiment lane)
 
