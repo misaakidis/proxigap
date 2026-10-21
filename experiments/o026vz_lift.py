@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""
+o026vz — the lift theorem: the zeros of the middle window with reflection-symmetric singles are exactly lifts of the whole zero set of the
+same window one level down (round note §217).
+
+Runtime: about 3 min.  numpy (imports o026vw for the exhaustive census).
+
+Setting.  N = 2^m >= 16, t = N/2 - 2, j = t/2 = N/4 - 1 (odd), the window e_j on t-subsets of mu_N.  Shape: T = R ⊔ ±sqrt(Q), R an antipodal-
+free 4-set (the singles), Q ⊂ mu_{N/2} with |Q| = j - 2 (the squares of the pairs), Q disjoint from R^2.  k1 = (j-1)/2, k0 = k1 - 1.
+
+Claims.
+(1) [P] Lift theorem.  If R is reflection-symmetric with centre c (R = zeta^c R^{-1}; the centre is unique for an antipodal-free 4-set), then
+    e_j(T) = 0  iff  e_{k1}(Q) = zeta^c e_{k0}(Q).
+    Proof: Graeffe gives e_j(T) = ±(e_{k1}(Q) e_1(R) - e_{k0}(Q) e_3(R)); the mirror law gives e_3(R) = e_4(R) conj(e_1(R)) = zeta^{2c} zeta^{-c} e_1(R),
+    and e_1(R) != 0.  Consequently: for c odd only the degenerate bulks e_{k0}(Q) = e_{k1}(Q) = 0 occur ({1, zeta} is a basis over
+    Q(zeta_{N/2})); for c even and e_{k0}(Q) != 0, the condition says that the completing point of Q is -zeta^c, i.e. Q ∪ {-zeta^c} is a zero of
+    e_{k1} on (j-1)-subsets of mu_{N/2}.  Since j - 1 = (N/2)/2 - 2, this is the same middle-window family at conductor N/2.
+(2) [T] Exact at N = 32.  Rebuilding from the 392 zeros of e_3 on 6-subsets of mu_16 (all structured, §212(c)) gives 48 000 zeros of e_7: the
+    40 832 non-degenerate zeros of the census class "R reflection-symmetric" of §214, exactly, plus 7 168 over degenerate bulks.
+(3) [M] At N = 64: for 256 sampled zeros with reflection-symmetric singles, Q ∪ {-zeta_64^c} is an exact zero of e_7 on 14-subsets of mu_32; no
+    odd-centre zero occurs.
+(4) [P] Count.  The class is at most sum over even c of #{R with centre c} · #{T' in Z_{N/2} : -zeta^c in T'} plus the degenerate bulks, i.e. a
+    polynomial factor (about N^3/32 · t'/(N/2)) times the full zero count one level down.
+
+The prize is not proved.
+"""
+import itertools
+import random
+from collections import defaultdict
+
+import numpy as np
+
+import o026vw_symmetry_census as census
+
+
+def ezero(T, n, j):
+    c = np.array([1.0 + 0j])
+    for a in T:
+        c = np.convolve(c, [1, np.exp(2j * np.pi * a / n)])
+    return abs(c[j]) < 1e-8
+
+
+def exact_zero(T, n, j):
+    h = n // 2
+    E = [np.zeros(h, dtype=object) for _ in range(j + 1)]
+    E[0][0] = 1
+    for a in T:
+        v = np.zeros(h, dtype=object)
+        a %= n
+        v[a % h] = 1 if a < h else -1
+        for r in range(j, 0, -1):
+            f = np.convolve(E[r - 1], v)
+            o = f[:h].copy()
+            o[: len(f) - h] -= f[h:]
+            E[r] = E[r] + o
+    return not any(E[j])
+
+
+def rebuild32():
+    N, h = 32, 16
+    Z16 = [set(T) for T in itertools.combinations(range(16), 6) if ezero(T, 16, 3)]
+    assert len(Z16) == 392
+    built = set()
+    for cls in itertools.combinations(range(h), 4):
+        for sg in itertools.product((0, 1), repeat=4):
+            R = tuple(a + h * s for a, s in zip(cls, sg))
+            Rs = set(R)
+            cs = [c for c in range(N) if all((c - x) % N in Rs for x in Rs)]
+            assert len(cs) <= 1
+            if not cs or cs[0] % 2:
+                continue
+            c = cs[0]
+            sq = {x % h for x in R}
+            xpt = (c // 2 + 8) % 16                                   # -zeta_32^c = zeta_16^{c/2 + 8}
+            for Tp in Z16:
+                if xpt in Tp:
+                    Q = Tp - {xpt}
+                    if not (Q & sq):
+                        built.add(tuple(sorted(Rs | {a for s in Q for a in (s, s + h)})))
+    z = np.exp(2j * np.pi / 16)
+    deg = 0
+    for T in built:
+        assert exact_zero(T, 32, 7), T
+        S = set(T)
+        Q = [a for a in T if a < h and (a + h) % N in S]
+        if all(abs(sum(z ** (k * (a + b)) for a, b in itertools.combinations(Q, 2))) < 1e-9 for k in range(1, 16, 2)):
+            deg += 1
+    return len(built), deg
+
+
+def check64(want, seed):
+    P = census.P
+    N, h, q, k1, k0 = 64, 32, 13, 7, 6
+
+    def root(o, p):
+        for g0 in range(2, p):
+            g = pow(g0, (p - 1) // o, p)
+            if pow(g, o // 2, p) == p - 1:
+                return g
+
+    zs = [root(N, p) for p in P]
+
+    def es(exps, k, i):
+        e = [1] + [0] * k
+        for a in exps:
+            v = pow(zs[i], a % N, P[i])
+            for r in range(k, 0, -1):
+                e[r] = (e[r] + e[r - 1] * v) % P[i]
+        return e
+
+    keys = defaultdict(list)
+    for S in itertools.combinations(range(h), 4):
+        for sg in range(16):
+            ex = tuple(S[i] + (h if (sg >> i) & 1 else 0) for i in range(4))
+            Rs = set(ex)
+            cs = [c for c in range(N) if all((c - x) % N in Rs for x in Rs)]
+            if not cs:
+                continue
+            key = []
+            for i in range(2):
+                e = es(ex, 3, i)
+                key.append(e[3] * pow(e[1], P[i] - 2, P[i]) % P[i])
+            keys[tuple(key)].append((frozenset(S), cs[0]))
+    rng = random.Random(seed)
+    checked = ok = odd = 0
+    while checked < want:
+        Q = tuple(sorted(rng.sample(range(h), q)))
+        key = []
+        for i in range(2):
+            e = es([2 * s for s in Q], k1, i)
+            if e[k0] == 0:
+                key = None
+                break
+            key.append(e[k1] * pow(e[k0], P[i] - 2, P[i]) % P[i])
+        if not key:
+            continue
+        for S, c in keys.get(tuple(key), ()):
+            if S & set(Q):
+                continue
+            if c % 2:
+                odd += 1
+                continue
+            x = (c // 2 + 16) % 32
+            Tp = sorted(set(Q) | {x})
+            checked += 1
+            ok += (x not in Q) and len(Tp) == 14 and exact_zero(Tp, 32, 7)
+    return checked, ok, odd
+
+
+def main():
+    total, deg = rebuild32()
+    zeros, _ = census.shape_census()
+    assert total == 48000 and deg == 7168 and total - deg == zeros["R refl"] == 40832, (total, deg, zeros)
+    print("(2) N = 32: rebuilt from the 392 zeros at N = 16: %d zeros = %d (the census class, exactly) + %d over degenerate bulks"
+          % (total, total - deg, deg))
+    checked, ok, odd = check64(256, 21)
+    assert checked == ok == 256 and odd == 0, (checked, ok, odd)
+    print("(3) N = 64: %d sampled zeros with reflection-symmetric singles all lift to zeros of e_7 at level 32; odd centres: %d" % (ok, odd))
+    print("The prize is not proved.")
+
+
+if __name__ == "__main__":
+    main()
