@@ -700,6 +700,28 @@ certificate size does not grow with the configuration space. This is the honest 
    family. Then show that no other saddle contributes, and take `k → ∞`. This is the higher-energy route of §219, with a concrete
    organising principle: classify the saddles of `E_k`.
 
+**Replica test of "no other saddles" (2026-10-21, owner) `[M]`.** Scripts: `notes/o026_scripts/replica_20261021/` (seeds in the files).
+
+*Method.* For coordinate-line windows, the characteristic-0 coincidence classes of the window map are the saddles. Equality is exact in
+`Z[ζ_16]`; at `N = 32` it is equality modulo two auxiliary primes near `2^{30}`. Modulo a toy prime the classes can only merge. The
+prediction is random merging: for ordered off-class pairs `(X² − S₂)/P`, and for ordered distinct triples `(X³ − 3S₂X + 2S₃)/P²`, where
+`P = p^{2a}` and `S_k = Σ (class size)^k`.
+
+| case | characteristic-0 classes | pairs, observed / predicted | triples, observed / predicted |
+|---|---|---|---|
+| `N = 32`, `t = 14`, 2·10⁵ sampled sets, `p = 97 … 577`, margin 1, four lines | at most 3 nontrivial per line | `0.997–1.006`, on `1.2·10⁵ – 4.2·10⁶` pairs, `|z| ≤ 1.7` | `0.990–1.010`, on `5·10⁵ – 9·10⁷` triples (three lines, `p ≤ 353`) |
+| `N = 32`, as above, margin 2 | none | Poisson-consistent on every line and prime (`pred 0.4–452`, `|z| ≤ 1.9`) | — |
+| `N = 16`, `t = 6`, all 8008 sets, `p = 17` | all classes trivial (the window map is injective in characteristic 0) | **sub-random**: 80–272 against 768 (`z = −13` to `−17`) | — |
+
+The `N = 16` repulsion is special to `μ₁₆ = F₁₇^×`, where the subgroup is the whole group. At `p = 97, 113, 193` that case expects fewer
+than one merge.
+
+*Reading `[D]`.* On the thermal branch the replica sum has only the disconnected saddles plus random merging, at `k = 2` and `k = 3`, to
+within 1 % on counts up to `10⁸`. No connected coincidence saddle appears that characteristic 0 does not explain. Past the barrier the
+expected counts are below 1 at these sizes, so the late-time regime cannot be sampled directly. These lines also have essentially no
+characteristic-0 classes, so the wormhole (family) saddles are not exercised here. The next test would use pull-back lines, whose
+coincidence classes are large.
+
 **Intuition and the proof route I would bet on (2026-10-21, owner) `[D]`/`[C]`.**
 
 *Why B should hold.*
