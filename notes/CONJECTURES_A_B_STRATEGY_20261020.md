@@ -814,6 +814,23 @@ pair-rich stratum of a pull-back line is the quotient at effective margin `⌊(a
 - *Level 32 and above.* The norm reaches `≈ 2^{448}`, so this is B for a single condition past the barrier, a statement of the no-go-triangle kind.
 - *For the joint count.* Coincidences modulo `𝔭` number at most `#defects × (real-phase class) + #defects·#bulks·N/p`.
 
+**Tunneling in the A_r hierarchy modulo p, and its certificate (2026-10-21, owner; reply to proxigap-fb's §222(g)) `[P]`/`[D]`.**
+- *The hierarchy.* proxigap-fb's induction class `A_r` is the set of torsion completions of `r` fixed non-torsion points, and the descent maps
+  `A_r(N)` to `A_{r′}(N/2)`.
+- *Tunneling `[P]`.* Modulo `𝔭`, a defect root that is non-torsion in characteristic 0 becomes torsion exactly when
+  > `𝔭 | ρ_S := Res_w(P_S(w), w^{N/2} − 1) ∈ Z[ζ_N]`,
+
+  where `P_S` is the even or odd part of `E_S` whose roots are `W_S`, and `ρ_S ≠ 0`. At such a prime the configuration passes from `A_r` to `A_{r−1}`.
+  Use the resultant, not "`w mod 𝔭`": for odd `s` the leading coefficient `e_{s−1}(S)` need not be a unit.
+- *The modulo-p count `[D]`.* It is `Σ_k C(r, k)(N/p)^k·|A_{r−k}|`, plus accidents. Only `A_0` (the all-torsion lift class, of the size of the zero set one
+  level down) is large, and full tunneling of `r` roots costs `(N/p)^r`.
+- *The dangerous case.* For `r = 1`, the small defects (`s ≤ 3`, about `N³` of them): one tunneling event unlocks a whole lift class modulo `𝔭`.
+  - The expected number of such events is `≈ N⁴/p`.
+  - Pointwise the condition is `p ∤ Δ_N := Π_{levels} Π_{small S} N(ρ_S)`.
+  - Since `log|Δ_N| = O(N⁵ log house)`, at most `O(N⁵/b)` primes of `b` bits are exceptional, and each can be checked.
+- *The mod-p form of the joint induction.* Char-0 `A_r`, plus the no-tunneling certificate `p ∤ Δ_N`, plus random terms. The structured
+  accidents now sit in one explicit integer per level, in the same shape as the elimination certificate.
+
 **Intuition and the proof route I would bet on (2026-10-21, owner) `[D]`/`[C]`.**
 
 *Why B should hold.*
