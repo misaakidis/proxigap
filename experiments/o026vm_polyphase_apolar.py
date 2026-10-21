@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""o026vc -- the polyphase-apolar lemma for pull-back lines, and the singles-rich stratum at 16 -> 32 (round note section 204).
+"""o026vm -- the polyphase-apolar lemma for pull-back lines, and the singles-rich stratum at 16 -> 32 (round note section 204).
 
 OBJECT.  Engine convention (ns1011, o026ul): syndromes s_j(f) = sum_x f(x) x^{j+1}, window E_j = sum_i v_i s_{i+j} of an error set T with
 locator sigma_T(X) = sum_i v_i X^i.  A pull-back line u(x^2), w(x^2) on mu_{2N} has upstairs syndromes s_{2i+1} = 2 s^d_i, s_{2i} = 0 (s^d the

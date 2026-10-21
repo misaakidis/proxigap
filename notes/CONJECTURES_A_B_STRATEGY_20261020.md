@@ -517,6 +517,15 @@ dividing `m` — an explicit finite exceptional set with no randomness input; it
 3-dimensional coset at margins `≥ 5`), not the generic stratum (dimension `≈ t`). All three locate the difficulty at the same place: whether an
 algebraically determined object at torsion points reduces randomly at one prime.
 
+**Elimination certificate on the §198 coset (2026-10-21; lane L, `…/c8845839-…/scratchpad/lanes/L/DRAFT_elimination.md`).** On the 3-dimensional
+coset `T = R ∪ Q·y` the `e_m` are affine in `(e₁, e₂, e₃)(Q)`, so the window minors are quadrics in three variables. *Degenerate-row lines, `a = 6` `[P]`:* an
+exact identity `Σ C_jD_j = m` with constant cofactors (Cramer's rule), `N(m) ∈ {1, 2^{10}}` — no accidents on the coset at any odd prime. *General lines,
+`a = 5, 6`:* a certificate exists on 116 of 153 and 166 of 171 lines, with tiny resultant norms (e.g. `2^{36}·17^{12}`, `191⁴·9871⁴·57601⁴`; of these only
+`57601 ≡ 1 mod 32` is admissible), so the exceptional primes are explicit; direct checks at 222 primes below `2^{15}` (all 16 ideals, all 235 torsion
+points) find no accident `[T]`. The failures are genuine: characteristic-0 torsion zeros (9 and 4 lines), non-torsion common zeros, or an
+identically vanishing condition lowering the effective margin. Single-charge families: the same method, with an `N`-independent size.
+Multi-group cosets need multihomogeneous elimination; the generic stratum is out of reach of elimination.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""o026va_line_decodability.py -- line decodability for Reed-Solomon codes on mu_N: the two-challenge lemma, the collinear-cluster bound,
+"""o026vk_line_decodability.py -- line decodability for Reed-Solomon codes on mu_N: the two-challenge lemma, the collinear-cluster bound,
 the non-collinearity criterion, and the split of the characteristic-zero families into owned (list-type) and separated ones
 (round note section 192; lane L draft DRAFT_s_ld.md).
 

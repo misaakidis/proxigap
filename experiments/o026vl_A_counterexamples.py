@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""o026vb_A_counterexamples.py -- refutation attempts on Conjecture A at rate 1/2, margin 2 (round note section 198; lane L draft
+"""o026vl_A_counterexamples.py -- refutation attempts on Conjecture A at rate 1/2, margin 2 (round note section 198; lane L draft
 DRAFT_s_A_cex.md): the (M2) counterexample, the charge lemma, the parity theorem, and the sporadic counts at N = 16, 32.
 
 OBJECT.  t = N/2 - 2; coordinate-line windows D_{j,j'} = e_j e_j' - e_{j-1} e_{j'+1}, (j, j') = (t + 1 - c2, t - c1), 0 <= c1 < c2 < t + 2
