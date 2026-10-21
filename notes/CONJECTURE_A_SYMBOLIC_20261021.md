@@ -609,6 +609,8 @@ It holds on every line of (c). With CA13 it gives, for all such lines, `|Z_0| �
 one Bloch block, where the Floquet multiplier `γ = −u_{n*}/u_{n*−δ}` kills them. After CA13 and this section, the open content of Conjecture A is concentrated in two
 places. At margin ≥ 3 it is the converse in (d). At margin 2, and on the truncated lines (which contain single windows), it is the sporadic problem of CA9–CA14.
 
+`[X]` (CA17(d)): conjecture (d) is false at `N = 64`; it is replaced by the rigidity conjecture CA17(e).
+
 **Status.** (a), (b) `[P]`; (c) `[T]`; (d) `[C]`; (e) `[D]`. Harness `experiments/cA09_bloch.py` (about 4 s, plus the scratch census). Conjecture A is not proved in general.
 The prize is not proved.
 
@@ -648,3 +650,53 @@ is a statement about one affine `F_2`-system per surviving fold. It is supported
 
 **Status.** All `[T]` except (e) `[D]`. Harness `experiments/cA10_mod4_lines.py` (about 15 s; helper `experiments/cA10_line_z4.c`). Conjecture A is not proved in general.
 The prize is not proved.
+
+## CA17. Graph theory: links in the Johnson graph, cylinders and lifts `[P]`, `[X]`, `[C]`
+
+Let `J(N, t)` be the Johnson graph: its vertices are the `t`-subsets of `μ_N`, and two are adjacent when they differ in one point. For a fixed monomial line write
+`Z(N, a)` for its bad sets at margin `a` (rate ½, `t = N/2 − a`). Put `Cyl(Z) := {T_0 ∪ {x} : T_0 ∈ Z, x ∉ T_0}` and `Rigid(N, a) := Z(N, a) ∖ Cyl(Z(N, a+1))`.
+
+**(a) Link lemma `[P]`.** Let `a ≥ 2`, `T_0` a `(t−1)`-set, and `N − t + 1 ≥ 3`. The completions `T_0 ∪ {x}` form a clique of `J(N, t)`. Since
+`e_k(T_0 ∪ x) = e_k(T_0) + x·e_{k−1}(T_0)`, the window of `T_0 ∪ {x}` is the pencil `R_0 + xR_1`, where `R_1` is the window shifted one column. Every `2 × 2` minor is
+therefore a polynomial of degree `≤ 2` in `x`. So exactly one of two things happens:
+* **every** completion is bad, and this happens **iff `T_0` is bad for the same line at margin `a + 1`**;
+* **at most two** completions are bad.
+
+*Proof of the "iff".* If all minors vanish identically, then `R_0` and `R_1` both have rank `≤ 1`. They share the columns `c_1, …, c_{a−1}` of the `(a+1)`-column window
+`(c_0, …, c_a)` of `T_0`, which is that line's window at margin `a + 1`. If their column spaces were distinct lines, the shared columns would vanish, and the mixed
+term of the minor of columns `0, a−1` would be `det(c_0, c_a) ≠ 0`. So all `a + 1` columns lie on one line. The converse is immediate. ∎
+
+**(b) Cylinders and the rigid core `[P]`.** By (a), `Z(N, a) = Cyl(Z(N, a+1)) ⊔ Rigid(N, a)`, and in `Rigid` every `(t−1)`-subset has at most two bad completions: a sparse,
+"2-bounded" part of the Johnson graph. Iterating,
+
+> `Z(N, a) = ⋃_{k≥0} Cyl^k(Rigid(N, a+k))`,  so `|Z(N, a)| ≤ Σ_k C(N, k)·|Rigid(N, a+k)|`.
+
+The coset families are iterated cylinders: `𝓕_L` at margin `a` is `Cyl^{L−a}` of the coset unions that are bad at margin `L`. Conjecture A for a monomial line
+therefore reduces to its rigid sets, margin by margin.
+
+**(c) Lift lemma `[P]`.** Let `a` be even and `T` antipodal, `T = {x : x² ∈ Q}` with `Q ⊂ μ_{N/2}`. Then `E_T(y) = E_Q(−y²)`: the odd `e_k(T)` vanish and
+`e_{2m}(T) = (−1)^m e_m(Q)`. The window keeps its `a/2` even columns, and these are the window of the **half-line** `(⌊c₁/2⌋, ⌊c₁/2⌋ + d/2)` at `(N/2, a/2)`, up to signs on
+rows and columns. So **`T` is bad at `(N, a)` iff `Q` is bad for the half-line at `(N/2, a/2)`**, and untruncated lines have untruncated half-lines. Checked: at `N = 32`,
+margin 4, on all 56 lines with `d` even, the antipodal bad sets are exactly the lifts of the bad sets of the half-line at `N = 16`, margin 2.
+
+**(d) `[X]` of CA15(d).** `T = {1,3,5,12,14,15,16,17,18,19,21,26,30,31}` is a zero of `D_{2,9}` at `N = 32` (the untruncated line `(5,13)` at margin 2). It is not
+antipodal, contains no three `μ_4`-cosets, and contains no `μ_8`-coset. By (c) its lift, 28 points of `μ_64`, is bad for the untruncated open line `(10, 26)` at margin 4.
+By (a), every lift `∪ {x}` is then bad at margin 3; it is not antipodal and lies in no `𝓕_L`. All of this is checked exactly in `Z[ζ_64]`. The structured searches of CA16(c)
+fixed coset unions, so they could not see lifts of sporadic sets.
+
+**(e) Rigidity conjecture `[C]`.** At every margin `a ≥ 3`, every rigid bad set of an untruncated monomial line is antipodal.
+* *Evidence.* At `N = 16` it holds on all lines (rigid sets at margins 3, 4, 5: 0, 16, 0, all antipodal). At `N = 32` it follows from the census of CA15(c): every bad
+  set there is antipodal or a coset-family member, and family members with free points are cylinders.
+* *Consequence, with (a)–(c).* For `a ≥ 3`,
+
+  > `Z(N, a) = ⋃_{k ≥ 0, a+k even} Cyl^k(Lift(Z(N/2, (a+k)/2)))`.
+
+  Every bad set is then an antipodal core lifted from `μ_{N/2}`, plus free points; at odd margins there are no rigid sets at all. Cylinders and lifts of families
+  are families, so **Conjecture A at margins `≥ 3` follows from Conjecture A at margin 2 for every smaller `N`.**
+
+**(f) Reading `[D]`.** In graph terms, the families are the "thick" part of the bad sets: whole links of the Johnson graph (free points) stacked on antipodal cores
+(lifts). The entire difficulty of Conjecture A for monomial lines is the **rigid core at margin 2**: bad sets each of whose `(t−1)`-subsets has at most two bad
+completions. These are the antipodal family and the sporadic sets (192 at `N = 16`). The sporadic sets propagate upward only through lifts and cylinders, as in (d).
+
+**Status.** (a)–(c) `[P]`; (d) `[X]` of CA15(d), checked `[T]`; (e) `[C]` with `[T]` evidence; (f) `[D]`. Harness `experiments/cA11_johnson.py` (about 45 s). Conjecture A is not
+proved in general. The prize is not proved.

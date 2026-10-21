@@ -1,3 +1,13 @@
+## 2026-10-21 (session wozniak, CA17) — graph theory: Johnson-graph links, cylinders, lifts; CA15(d) retracted
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA17 (harness `experiments/cA11_johnson.py`, about 45 s). **Proved:** in the Johnson graph, every
+`(t−1)`-set has either at most two bad completions, or all completions are bad, exactly when it is bad one margin up (link lemma; pencil + Kronecker). So
+`Z(N,a) = ⋃_k Cyl^k(Rigid(N,a+k))`, and Conjecture A for monomial lines reduces to the rigid sets. For even margin the antipodal bad sets at `(N, a)` are exactly the
+lifts of the bad sets of the half-line at `(N/2, a/2)` (lift lemma). **Retracted:** CA15(d). At `N = 64` the lift of a sporadic `D_{2,9}` zero plus one point is a
+non-family, non-antipodal bad set of an untruncated margin-3 line. **Conjecture (rigidity):** at margin `≥ 3`, rigid bad sets of untruncated lines are antipodal. It
+holds at `N = 16, 32`, and it would make margins `≥ 3` follow from margin 2 at smaller `N`. The whole difficulty is then the rigid core at margin 2. Conjecture A is not
+proved in general. The prize is not proved.
+
 ## 2026-10-21 (session wozniak, CA16) — the periodic lines modulo 4; evidence at N = 64
 
 **Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA16 (harness `experiments/cA10_mod4_lines.py`, about 15 s). **Measured exactly:** on the untruncated open
