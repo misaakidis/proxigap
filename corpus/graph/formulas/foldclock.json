@@ -1180,7 +1180,7 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "(G1) is confirmed in its generic stratum and where the stabiliser fixes the residue degree, and must be restated with the allowed decomposition types, the 2-smooth family excluded and the small-norm regime excluded; never contradicted at a split prime by anything but small-norm configurations, which cannot be accidental at r",
+  "holds_when": "(G1) is confirmed in its generic stratum and where the stabiliser fixes the residue degree, and must be restated with the allowed decomposition types, the 2-smooth family excluded and the small-norm regime excluded; never contradicted at a split prime by anything but small-norm configurations, which cannot be accidental at r  [X] round note 190 (later): G1's rate claim and the literal G4 are retracted (gcd census at N = 16: unrelated pairs share primes at the chance rate); G4' is conjectured, and amended to G4'' after 10^8 pairs at chance at N = 32.",
   "kind": "INEQUALITY",
   "payoff": "the exact form the local accident rule must take, and why the Schur window minor is the right object to count",
   "provenance": [

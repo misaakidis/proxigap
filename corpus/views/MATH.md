@@ -372,6 +372,17 @@ v(1 + y^d) = 2^{v_2(d)}
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.adjacency_inequality_and_the_second_moment_over_primes`
+
+```
+ADJACENCY [P]: Xi_1 <= t|Bad_t| + (n-t+1)(n-t)|Bad^{(a+1)}_{t-1}| for every linear code with d(C) >= t + 3, in accident form (a core degenerate in characteristic 0 contributes no accident pair); the d-point recursion (d-j) c_j <= 2C(n'+d, d-j-1) + (n'+j-1) c_{j+1} gives c_0 <= P_d ~ 2n'^{d-1}/(d-1)! off Bad^{(a+d)};  SECOND MOMENT over primes: diagonal, near pairs (d <= D), symmetric pairs (<= (2N-1) sum A) and value-sharing pairs proved; open: far non-associate pairs Xi_{ind,>D} (random size 2^{233.79} against s^2 = 2^{253.71} at (256, 2)); phase matching: a family's difference lattice is in P_p or maps onto F_p, matched primes <= log2 N(m_1)/b; per line averaged over the octave (not at r): 2^{18.91} possibly bad primes at D = 1 given Xi_{ind,>=2} <= s^2, against Markov's 2^{131.72}
+```
+- INEQUALITY, PROVED
+- holds when: every linear code with d(C) >= t + 3 for the adjacency; the second-moment instance is per line, averaged over primes, evidence only at r
+- regimes: G.smooth
+- verified: proofs on the page; harness o026ur
+- `f0c4f599` notes/PRIZE_PROOF_O026_20260902.md
+
 ### `M.admissibility_is_a_free_action`
 
 ```
@@ -1078,6 +1089,18 @@ Box_{1+4j} = sum_{i subset j} T^i Box_{2i+1}  (i over the submasks of the binary
 - `7a981e7f` notes/KUMMER_TRACE_POINT_FORM_20261011.md
 - `6a9cd91e` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 
+### `M.attack_exponents_by_orbit_generating_functions`
+
+```
+per-margin orbit generating functions from row identities (class condition; reflection, antipodal scalar, evenness; the pin as the charge), with pattern lists independent of the rate; exact counts at N = 16, 32, 64 at two primes; a new even family at a = 5 with cyclotomic-unit values (c = 3.96); the exponent c(a) = 2a h(a) lies in [2.8, 4] for a <= 8, so the structured frontier stays (256, 3) with 16.2 bits of slack in characteristic zero; the window delta* in [0.4842, 0.4883] is CONDITIONAL on Conjectures A and B, on no new row mechanism, and on the (256, 3) count; structured count in closed form (189): translation part exact, Lambda_trans = max_M max([a <= M] C(N/M, (1-rho)N/M - 1), [a <= 2M] f_2(N/M, (1-rho)N/M - 2)), f_2 = 449, 5992353, 1352097; the variational formula over families F1, F2, R, K, E predicts frontiers (512, 5) at rate 1/4, (256, 2) at 1/8, (1024, 5) at 1/16 [D]
+```
+- INEQUALITY, MEASURED
+- holds when: counts exact at N <= 64 and two primes; the exponents beyond are [D]; the window is conditional
+- regimes: G.smooth
+- verified: harnesses o026ul (490 s) and o026ux
+- `c2d1bff6` notes/PRIZE_PROOF_O026_20260902.md
+- `32a834df` notes/PRIZE_PROOF_O026_20260902.md
+
 ### `M.attack_fibre_constants_and_the_hard_cap`
 
 ```
@@ -1122,6 +1145,32 @@ C(X) = c' X^m prod_{rho in R}(1 + rho X), R^ := {-1/rho}:  row_i(C, T) = (unit) 
 - regimes: G.smooth
 - verified: proof on the page
 - `b899dc9a` notes/PRIZE_PROOF_O026_20260902.md
+
+### `M.bad_challenge_is_a_secant_flat_incidence`
+
+```
+for any MDS code with parity-check columns h_x and an error set T (|T| = t = n - k - a), col(H_T) is a t-secant flat and V_T := F^{n-k}/col(H_T) has dimension a; gamma is bad with error set T iff w-bar != 0 and u-bar in F w-bar in V_T, i.e. dim(Pi n col(H_T)) = 1 with Hw not in col(H_T) (Pi = span(Hu, Hw) the syndrome plane; rank 0 is correlated agreement): a bad challenge is an incidence of the fixed line P(Pi) with a t-secant flat, gamma = -u-bar/w-bar;  for RS on mu_N the Pluecker coordinates of the torsion secant flat are Schur polynomials s_lambda(T) times a Vandermonde; a two-frequency (pull-back) line gives the 2 x 2 minors of a 2 x a syndrome window (margin 2: one minor; margin a: all C(a,2) minors, consecutive ones do not suffice when an interior column vanishes); over F_p the field enters only through one prime ideal P_p = (p, zeta_N - rho_p): excess zeros are Z(line) mod P_p minus Z_0(line)
+```
+- IDENTITY, PROVED
+- holds when: any MDS code, any field; Chebotarev's theorem: Z_0 empty for prime N on coordinate planes; at N = 2^k a column shape admits exact zeros iff it is non-uniform across the cosets of some divisor (Alexeev-Cahill-Mixon)
+- regimes: G.smooth
+- verified: proof on the page (Statement 3 of the statement of record)
+- `9caea7af` notes/DIRECTION_FIVE_STATEMENTS_20261020.md
+
+### `M.bad_challenges_are_waring_decompositions`
+
+```
+APOLAR FORM [P] (any evaluation set D; Hankel form in every characteristic, binary-form form in characteristic 0 or > d = n - k - 1): identify a syndrome s with F_s(X, Y) = sum_j C(d, j) s_j X^{d-j} Y^j; by Sylvester's theorem a word agrees with a codeword off T iff F_s has a Waring decomposition supported on T iff Cat_{a,t}(F_s) sigma_T = 0 (the catalecticant/Hankel matrix (s_{i+j}), the key equation); gamma is a bad challenge of the line (u, w) with error set T iff [Cat(F_u) sigma_T, Cat(F_w) sigma_T] has rank exactly one and Cat(F_w) sigma_T != 0;  DIVISOR COUNT [P]: Lambda_mca(u, w) = #{gamma : the ruling L_gamma = P(ker Cat(F_u + gamma F_w)) of the determinantal locus S(u, w) contains a degree-t divisor of P_D off the base locus}; for D = mu_n the bad error sets are degree-t divisors of z^n - 1 on the catalecticant locus, coset unions being divisors in F[z^M]; 1-generic pencils give a cone over a rational normal scroll (degree a), but attack lines are NOT 1-generic (w = x^k has rank one); rigidity: the locus meets each line {(z - x) sigma_{T_0}} in <= 2 points or contains it, for every linear code with d(C) >= t + 3;  GENERALISATIONS [P]: (1) BLOCK-CIRCULANT CATALECTICANT on every line -- with polyphase components s^(0..M-1) and sigma_T = sum_r z^r A_r(z^M), T is bad iff one gamma makes [Cat(F_gamma^((rho + r) mod M))]_{rho,r} (Hankel index shifted by one when rho + r >= M) annihilate (A_0, ..., A_{M-1}); on mu_M-coset unions it reduces to residues rho < min(a, M), the VISIBLE SUPPORT V_M(f), and a stacked quotient pencil at level N/M; (2) SYNDROME-GAP PRINCIPLE: a row reads only sigma_0, sigma_t iff the syndrome vanishes on the t - 1 positions between, so charges occur only at gaps of length >= t - 1, at most one per gap; (3) S-UNIT DESCENT: beta = u gamma with u an S-unit and p not in S gives beta in p iff gamma in p; (4) ELIMINATION: on a d-dimensional family at margin a >= d + 2 with no common zero, the arithmetic Nullstellensatz (Krick-Pardo-Sombra) bounds the exceptional primes per octave by log|m|/b; (5) [D] equivariant codes: H-isotypic decomposition replaces the polyphase one
+```
+- IDENTITY, PROVED
+- holds when: every linear [n, k] RS/GRS code over any field; the binary-form reading needs characteristic 0 or > d; (5) is [D]
+- regimes: G.smooth
+- verified: classical (Sylvester apolarity, Eisenbud/Eagon-Northcott, Kronecker pencils); block-circulant form checked on 30 symbolic rows, 398 exact rows and all 497 two-term bad sets (lane K); Lean Proxigap/ApolarWindow.lean (agreesOn_iff_syndrome, exists_badAt_iff, badAt_unique, hankel_key, grs_key_equation, exists_bad_iff_minors, one_point, one_point_dichotomy, padding), Proxigap/RSParity.lean (rsCode_eq_grsCode, rs_key_equation, exists_rs_badAt_iff, rs_one_point_dichotomy, rs_padding)
+- `2ae884d8` notes/APOLAR_FORM_20261020.md
+- `2ae884d8` notes/APOLAR_FORM_20261020.md
+- `a3f63e5f` notes/APOLAR_FORM_20261020.md
+- `845614e0` notes/APOLAR_FORM_20261020.md
+- `50f58741` notes/APOLAR_FORM_20261020.md
 
 ### `M.bad_le_family` — **REFUTED**
 
@@ -2481,6 +2530,19 @@ in any commutative F_2-algebra, with a_B = prod_{a<b in B} (y_a + y_b) over 5-su
 - `aff1a385` notes/KUMMER_TRACE_POINT_FORM_20261011.md
 - `aff1a385` notes/KUMMER_TRACE_POINT_FORM_20261011.md
 
+### `M.char2_descent_theorem_for_odd_windows`
+
+```
+WINDOW NEWTON IDENTITY [P]: for every finite T and window D_{a,b} = e_a e_b - e_{a-1} e_{b+1}, (j + j') D_{j,j'} = sum_{m>=1} (-1)^{m-1} p_m(T)(D_{j-m,j'} + D_{j,j'-m}); mod 2 only the singles' power sums survive and D-bar(F) = l_F(s), the FLIP OPERATOR applied to the sum s of the singles (flipping a single x -> -x changes D by 2x W_{j,j'}(T - x) mod 4, W the window with columns three apart);  DESCENT THEOREM [P]: for t even and an odd window (j + j' odd), if kappa = C(t-1, j-2) C(t-1, j'+1) + C(t-1, j) C(t-1, j'-1) = 1 mod 2 (and the second parity kappa_2 = 1), then D(T) is not in 2Z[zeta_N] for every non-antipodal t-set, so the characteristic-zero zero set of D is EXACTLY the C(N/2, t/2) antipodal t-sets, for every N = 2^K -- no sporadic zeros, no other families (half of the odd windows of rate 1/2, margin 2: 128 of 240 at N = 64; with odd t, one half to three quarters of the monomial lines at every margin);  2-ADIC TOWER [P]: for every window the mod-4 zero set is a tower of K affine F_2-systems governed by one operator l_n(g^rho) = C_n(g^rho) (random term + pairing terms in closed form; within 25% of the true count at N = 32, exact on 6 of 9 windows);  open: kappa = 0 (e_3, e_7, D_{2,9}, D_{5,8} at N = 32), where l has no leading term; [X] (CA12(b)) the perturbation conjecture for e_3 is false (dim ker 8 > 2 log2 M - 1 = 7 at M = 16)
+```
+- IDENTITY, PROVED
+- holds when: characteristic 0 via reduction mod 2 and 4; extent counts [T]; the closing proof for kappa = 0 is not achieved
+- regimes: G.smooth
+- verified: proofs on the page; harnesses cA02_char2_descent.py, cA04_window_newton.py, cA05_tower.py
+- `216f49e6` notes/CONJECTURE_A_SYMBOLIC_20261021.md
+- `f19d3bac` notes/CONJECTURE_A_SYMBOLIC_20261021.md
+- `873df5b0` notes/CONJECTURE_A_SYMBOLIC_20261021.md
+
 ### `M.char2_staircase_hankel_form`
 
 ```
@@ -3257,6 +3319,18 @@ for a base P (|P| = m - 1) the quotient of the dual by span{ev_s : s in P} is (V
 - `2f7fe175` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `2f7fe175` notes/CLOSING_PROOF_ASSEMBLY_20261018.md
 
+### `M.conjecture_a_as_a_free_fermion_problem`
+
+```
+a bad error set is Pauli blocking of the two-fermion probe by the Slater determinant of the error positions (every line, every margin); PADDING LEMMA: a core plus free points is bad iff the core is, so free coordinates are spectators (for free single points only, per the 187 gate addendum); Bloch-sector rank formula for coset cores (the universal mechanism); Berry's random-wave count overestimates the closed-class h_2 zeros at N = 32 by a factor >= 7 (observed 0, 0, 192, 0, 704) because the descent targets are chiral-odd; Conjecture A restated as completeness of selection rules plus rarity of accidents
+```
+- IDENTITY, PROVED
+- holds when: the restatement is [C]; model numbers retagged in the 187 gate addendum
+- regimes: G.smooth
+- verified: proofs on the page; harness o026uu
+- `80e8ef1c` notes/PRIZE_PROOF_O026_20260902.md
+- `b859cefc` notes/PRIZE_PROOF_O026_20260902.md
+
 ### `M.conjecture_i_inertia_form_and_tower_invariance`
 
 ```
@@ -3268,6 +3342,17 @@ Conjecture I, inertia form [C]: the symmetry group of the word acts on every lis
 - verified: conjecture and test design on the page (Lane A round 8)
 - `ed797774` notes/lanes/LANE_A_ALGEBRA.md
 - `ed797774` notes/lanes/LANE_A_ALGEBRA.md
+
+### `M.conjecture_l_for_hyperplanes`
+
+```
+one linear relation on elementary symmetric functions becomes two bilinear conditions one level down; the symmetric direction is explicit for translations, reflections and the Klein four-group; e_j has a zero on t-subsets of mu_N iff C(t, j) is even (reduction mod (1 - zeta) and Lucas), and a hyperplane with odd sum_k c_k C(t, k) has none; the hard direction is anti-concentration with EXPONENTIAL savings, since the 2^{o(N)} form of the sporadic bound is refuted (198)
+```
+- IDENTITY, PROVED
+- holds when: characteristic 0; Conjecture L in general is open
+- regimes: G.smooth
+- verified: proofs on the page; harness o026vi
+- `0dcc7cf1` notes/PRIZE_PROOF_O026_20260902.md
 
 ### `M.conjugacy_lever_coordinate_line`
 
@@ -3693,6 +3778,19 @@ min over nonzero lambda and over primes p = 1 mod |H| of D(lambda) >= 4 ln p onc
 - regimes: G.smooth
 - verified: harness named in the note, experiments/o026sz_subgroup_deficit.py, is NOT in the repository (untracked; listed as untracked-but-cited by notes/CLOSING_PROOF_ASSEMBLY_20261018.md 5 item 4; the tracked o026sz_level128_lattice.py is a different script). The numbers are as stated on the page and cannot be recomputed from the tree.
 - `a18a4e5c` notes/INDEPENDENT_FOLD_OMEGA_20261016.md
+
+### `M.coset_depth_factorization_and_the_singles_count`
+
+```
+every T in mu_N decomposes uniquely as T = C_0 u ... u C_K with C_i a union of mu_{2^i}-cosets whose 2^i-th powers form a pair-free set Sigma_i, and E_T(y) = prod_i E_{Sigma_i}(y_i), y_0 = y, y_i = -y^{2^i}; so e_j(T) = sum over binary expansions sum 2^i k_i = j of prod (+-) e_{k_i}(Sigma_i); SPECTATOR LEMMA: e_j does not see unions of mu_M-cosets with M > j (the subgroup mechanism in one line); zeros are deaths of a transferred window functional and the antipodal family is exactly death at depth 1;  SINGLES COUNT: #{T : |T| = t, d singles} = C(N/2, d) 2^d C(N/2 - d, (t - d)/2), so every family of zeros with O(1) singles or O(1) non-singles satisfies the inequality form of Conjecture A with no arithmetic at all (covers the antipodal family, 198's main sporadic shape and the pair-free part of the reflection families, not the whole reflection family); the only regime needing proof is d, t - d = Theta(N);  e_3 exactly: integrality forces Galois invariance of a principal ideal built from the shallow power sums;  [X] (CA9(g)) 'max|F| ~ C(N/2, t/2)' is false in general -- the largest family is line-dependent (e_7 at N = 32 vanishes on every mu_8-coset plus 6 points, 4 C(24,6) = 538384 sets, 47 x C(16,7)); C(N/2, t/2) is a lower bound on every odd window
+```
+- IDENTITY, PROVED
+- holds when: characteristic 0, N = 2^K; CA1(e), CA2(d), CA3(d) are [D]
+- regimes: G.smooth
+- verified: proofs on the page; harness experiments/cA01_depth_transfer.py
+- `4fd6d841` notes/CONJECTURE_A_SYMBOLIC_20261021.md
+- `4fd6d841` notes/CONJECTURE_A_SYMBOLIC_20261021.md
+- `4fd6d841` notes/CONJECTURE_A_SYMBOLIC_20261021.md
 
 ### `M.coset_lines_pierced_iff_union_of_mu_2_floor_log_cosets` — **REFUTED**
 
@@ -4166,6 +4264,20 @@ defects of joint certificates = ( (pi ker Psi_Z)|_{unocc} )^perp  exactly;  henc
 - derivations: 1 path(s), **1 independent**
   - [M.psi_canonical] via C.fold → [M.projection_identity] via C.fold,C.kummer → [M.block_absorption_split] via C.twisted_kummer → [M.certificate_recursion] via C.phantom_pair → [M.joint_certificate_theorem] via C.coinvariants → [M.boundary_identity] via C.coinvariants
 - `c426586` SAFETY.md
+
+### `M.defects_twist_lend_and_are_erasures`
+
+```
+DEFECTS TWIST THE PENCIL [P] (215): for T = pi^{-1}(U-bar) u S the locator is sigma_S(X) sigma_U(X^M), so T is bad with gamma iff U-bar is bad with gamma for the stacked pencil of the polyphase components of (Q_u sigma_S, Q_w sigma_S) at level N/M: bad sets at level N are the disjoint union over defects of pull-backs one level down, h_E(a, delta) <= H(eps) + (1/2) h(a, [delta - eps, delta]), so a sublinear defect never sets the growth exponent (the measured 2^{0.30N} at N = 64 is the defect count);  A DEFECT IS AN ERASURE [P] (216, Forney's modified syndromes): for S in T, E_j(f)(T) = E_j(f_S)(T - S), so T is bad with gamma iff T - S is bad with gamma for an ORDINARY pencil at rate rho + |S|/N; every defect extension is a bad coset union of a modified pencil, h_E(a, rho) <= H(eps) + (1/2) max H(rho');  SINGLES LEMMA [P] (221): on a level-2 pull-back coordinate line a set of antipodal pairs over U-bar and s <= a antipodal-free singles is bad with gamma iff U-bar is bad with the same gamma at margin (a + s)/2 one level down -- the singles drop out and each two of them add one condition;  LENDING THEOREM [P] (223): for any line, factor Q_gamma sigma_S = X^c h(X^2) F'(X), h(X^2) = gcd(F(X), F(-X)); the window is a generalized Sylvester matrix, it vanishes iff h sigma_U has a gap of length ceil((a + deg F')/2), and the defect lends max(0, floor((a - deg F')/2)) conditions: generic lines lend nothing, pull-back lines (a - s)/2, each root of the word at -x (x in S) one more
+```
+- IDENTITY, PROVED
+- holds when: any field for the identities; the coset-free layer and continuity in delta are open; the gcd tail at (32, 13, 3) is 505 of 2000 one-single sets on a pull-back line against 7.5 at random [T]
+- regimes: G.smooth
+- verified: proofs on the page; harnesses o026vy, o026wa, o026we, o026wg
+- `2513e62f` notes/PRIZE_PROOF_O026_20260902.md
+- `61a21c2d` notes/PRIZE_PROOF_O026_20260902.md
+- `b78701a0` notes/PRIZE_PROOF_O026_20260902.md
+- `bba7cb3a` notes/PRIZE_PROOF_O026_20260902.md
 
 ### `M.degenerate_depth`
 
@@ -4675,6 +4787,19 @@ v(G at level 2n, points 2k - 1) = 2 v(G at level n, points k) - 4N;  for five po
   - [M.fold_parent_square_plus_sine] via C.frobenius,C.butterfly → [M.dilation_butterfly+M.skeleton_dilation_law+M.carry_lemma_three_quarter_turn] via C.frobenius,C.square_wave_model
 - `a41d6b78` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 
+### `M.dirac_form_renormalization_and_bloch_floquet`
+
+```
+DIRAC FORM [P]: a line is one first-order equation instead of its minors (rows equal => P | d one way [P], the converse [T] for all lines N <= 512, a <= 8);  RENORMALIZATION [P]: the Frobenius terms are irrelevant under the fold step;  BLOCH-FLOQUET [P]: e_k + gamma e_{k-d} = [y^k](1 + gamma y^d) E_T(y), so T is bad for the line (c_1, c_2) iff for some gamma (or infinity) the product (1 + gamma y^d) E_T(y) has a gap of width a -- adjoining the Floquet multiplier's roots (a coset of mu_d) must open a spectral gap; THEOREM: if a < L < M and L | d, every set of F_L := {U u T' : U a union of mu_L-cosets, |T'| = L - a} is bad, |F_L| = C(2M/L, M/L - 1) C(M + L, L - a): on periodic lines the bad sets at margins >= 3 are the coset families; [X] CA15(d) 'nothing else on periodic lines' is false (T = {1,3,5,12,14,...,31} is a zero of D_{2,9} at N = 32)
+```
+- IDENTITY, PROVED
+- holds when: characteristic 0; CA15(c) [T], (d) [X]; CA16 evidence at N = 64 [T]
+- regimes: G.smooth
+- verified: proofs on the page; harnesses cA06-cA09
+- `e08fb699` notes/CONJECTURE_A_SYMBOLIC_20261021.md
+- `9ae4fa75` notes/CONJECTURE_A_SYMBOLIC_20261021.md
+- `4ffe19bf` notes/CONJECTURE_A_SYMBOLIC_20261021.md
+
 ### `M.dirt_bound`
 
 ```
@@ -4964,6 +5089,18 @@ n = 2^m, F containing mu_{2n}, M = 2^k, 2 <= M <= n/4, x = zeta^{e'} a half-poin
 - regimes: G.smooth
 - verified: (i) proved; (ii) exact census at n = 16, 32 (harness o026ec)
 - `aa9d8654` notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md
+
+### `M.end_windows_equidistribute_and_the_square_root_barrier`
+
+```
+END WINDOWS (218) [P]: the characteristic function of (p_1, ..., p_d)(T) over t-subsets of mu_N is e_t(w_xi), and a Cauchy estimate turns any subgroup saving eta < 1 - tau into |Phi(xi)| <= (N + 1) C(N, t) e^{-N kappa(tau, eta)}; with Weil (eta <= d sqrt(p)/N) or Bourgain's sparse-sum estimate (N >= p^eps), pencils supported on the top or bottom d + 1 syndrome positions have EXACTLY the random count (theta = 1, no structured excess); the method stops at degree proportional to N;  SQUARE-ROOT BARRIER (219) [P]: Parseval gives max_{lambda != 0} |S(lambda)|^2 >= |X|(1 - |X| p^{-a}) for the window character sums, so once p^a > |X| no bound on individual sums (Weil, sum-product, multilinear) gets below sqrt|X|; at the threshold log2 p^a ~ c* b N/(2(b - lambda)) > N H(rho) (c* > 2H(rho) at every rate), so there Conjecture B says NO accidents at all -- a coprimality statement for the a - 1 minors of each set; ways past: higher energies, arithmetic rigidity; [X] the strategy note's multilinear route as worded
+```
+- INEQUALITY, PROVED
+- holds when: any prime p with mu_N in F_p; Bourgain's estimate cited
+- regimes: G.smooth
+- verified: proofs on the page; harnesses o026wb, o026wc
+- `7415b646` notes/PRIZE_PROOF_O026_20260902.md
+- `cd6b3402` notes/PRIZE_PROOF_O026_20260902.md
 
 ### `M.ends_points_and_the_cayley_ratio`
 
@@ -7109,6 +7246,17 @@ B union (B+h) is a phase member at conductor 2h   <=>   sigma_3(f) = f^3  in F_2
   - [M.ruler_identity] via C.hilbert_90
 - `c426586` SAFETY.md
 
+### `M.gcd_structure_of_the_minor_map`
+
+```
+equivariance D(kappa T^s) = kappa^{|lambda|} sigma_s(D(T)); mirror law sigma_{-1}(D_lambda(T)) e_t(T)^2 = D_{lambda^vee}(T), so reflections lock accidents exactly for self-complementary shapes; core-quotient factorisation D = eps s_core(S) prod_r s_{lambda^(r)}(A^M) for error sets of a periodic bulk plus a small defect in the collapse range (Littlewood's skew theorem), with two-defect factors h_1(S), s_21(S) of 2-power norm;  gcd census at N = 16: unrelated pairs share primes at the chance rate -- [X] G1's rate claim and the literal G4 retracted, G4' conjectured (amended to G4'' after 10^8 pairs at chance at N = 32)
+```
+- IDENTITY, PROVED
+- holds when: characteristic 0 for the factorisations; the census is [T] at N = 16
+- regimes: G.smooth
+- verified: proofs on the page; harness o026uz
+- `7edb3296` notes/PRIZE_PROOF_O026_20260902.md
+
 ### `M.gdl_as_a_gcd_and_accidents_as_momenta`
 
 ```
@@ -7257,6 +7405,19 @@ the Pell norm IS the root-squaring (Graeffe) transform
 - `2de3834f` notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md
 - `c4486b58` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `ab33a1e5` notes/RADIX2_DFT_FRAMEWORK_20261009.md
+
+### `M.graeffe_descent_and_nearly_coset_closed_zeros`
+
+```
+GRAEFFE DESCENT [P]: every zero of e_2 or h_2 on subsets of mu_N is a free union of mu_4-cosets over an admissible core (antipodal-free singles in one parity class that fix the remaining pairs), exactly once; the energy bound s - sqrt(s) <= sqrt(N) leaves 2^{O(sqrt(N) log N)} cores -- a weak Conjecture A for these windows (generalising 153-154); for e_3 the pairs are again fixed by the core, whose ideal is sigma_3-invariant away from 2 (core count [C]);  FIXED-DEGREE WINDOWS (211) [P]: for N = p^m and any degree-j symmetric function with non-zero p_1^j term, a zero has at most C_f max(1, N^{2/p - 1/j}) points outside full mu_p-cosets (C_f N^{1-1/j} singles for p = 2; the number of singles is ||p_1(T)||^2); for odd fixed degree and even size the zero set is the antipodal family up to 2^{O(N^{1-1/j} log N)}; the coset-blind Schur functions are exactly the p-cores;  ODD POWER SUMS (209) [P]: p_odd(T) = sigma_c(e_1(R)), p_{2k}(T) = p_k(T^2), so a window splits into a Schur-Q part in the Galois twists of one algebraic integer and a recursion one level down; the hook line (D_{1,2} = s_21) has zero set exactly the pairing family padded by at most one point at every N = 2^m; e_3, h_3 cores O(N^{3/4})
+```
+- INEQUALITY, PROVED
+- holds when: characteristic 0; data [T] to N = 64 (harnesses o026vp, o026vt, o026vr); the degree-three core count and 211(f) are [C]/[D]
+- regimes: G.smooth
+- verified: proofs on the page; harnesses o026vp, o026vr, o026vt
+- `26fef5a8` notes/PRIZE_PROOF_O026_20260902.md
+- `43d7fcd4` notes/PRIZE_PROOF_O026_20260902.md
+- `24faf11e` notes/PRIZE_PROOF_O026_20260902.md
 
 ### `M.graham_sloane_window`
 
@@ -7634,6 +7795,19 @@ the primes above r form a tower p_{2^k} = p_{2^{k+1}} ∩ Z[zeta_{2^k}] (lattice
 - verified: on the page; the two numbers agree to rounding (14 700 vs 8 x 1840 = 14 720)
 - `285748c4` notes/PER_PRIME_PASCAL_FOLD_20261018.md
 - `285748c4` notes/FOLD_CLOCK_FRAMING_20261018.md
+
+### `M.height_lemma_and_markov_transfer`
+
+```
+height lemma [P]: the power basis of Z[zeta_N] is trace-orthogonal (sum_sigma |sigma alpha|^2 = (N/2)||alpha||^2), so log2|N(alpha)| <= (N/4) log2 ||c||^2 and alpha lies in at most (N/4) log2 Q / b degree-one primes of >= b bits; for signed-sum families on s positions with |coeff| <= h: |E_fam n [2^b, 2^{b+1})| <= (4h+1)^s (N/4) log2(4h^2 s)/b, and outside E_fam the values are pairwise distinct mod every P_p;  E_fam at (256, 2) has density <= 2^{-35.9} in [2^252, 2^256);  MARKOV TRANSFER [P]: a family of bad challenges given as ratios of algebraic integers of bounded house keeps (1 - eps) of its distinct values mod P_p at all but a fraction <~ |V| phi log2(2 H_P H_Q)/(2 eps b Pi) of admissible primes (no additive structure needed); with PROVED house bounds at (256, 3) (cross terms of house <= 2^{133.98}, in <= 68 prime ideals of norm >= 2^252): conditional only on the characteristic-zero distinct count |V| >= 2^128, the entry is attacked at all but 2^{-91.5} of admissible primes; at r itself [D] (birthday heuristic; no feasible certificate)
+```
+- INEQUALITY, PROVED
+- holds when: the per-prime statement at r is not certified; [X] 'unit-product subfamilies certifiable with no exceptional prime': unit values never vanish but are not distinct for free (partly superseded by 203's lattice certificate)
+- regimes: G.smooth
+- verified: proofs on the page; harnesses o026um, o026uo
+- `dee30e2d` notes/PRIZE_PROOF_O026_20260902.md
+- `93230b5b` notes/PRIZE_PROOF_O026_20260902.md
+- `9caea7af` notes/DIRECTION_FIVE_STATEMENTS_20261020.md
 
 ### `M.hensel_one_turn_bound_over_the_tie`
 
@@ -8038,6 +8212,19 @@ census(P) = sum_{j=0}^{62} sum_{|S| = 62 - j} N_j(P o W~_S):  every pair part S 
 - regimes: G.smooth
 - verified: proof on the page
 - `21f549d7` notes/PRIZE_PROOF_O026_20260902.md
+
+### `M.initial_form_theorem_on_torsion_cosets`
+
+```
+on a torsion coset the top-degree part of s_lambda factors over the tied groups (branching rule), so TIES ARE NECESSARY for a positive-dimensional family of bad error sets (a coset with pairwise independent coordinates is never in the variety); antipodal coset in {D_{j,j'} = 0} iff j + j' odd; coset-union criterion (j, j') mod M not in {(0,0), (1, M-1)}; relations are homogeneous, so mirror pairs have a centre (Delta-cone); block lemma: separable blocks split the condition into shifted windows, inseparable ones are mirror configurations;  TIE LEMMA (197, 213): points moving on a torus orbit over a core keep e_j = 0 iff the core satisfies a linear system on its own e's, the top weight forcing a lower e to vanish on the core; positive-dimensional zeros are towers of ties over isolated cores; a second mirror centre costs one more condition; for every pencil, linear windows shift to the core under every tie, and on product families each tie is silent (fixes the challenge) or active (fixes the window direction), M = c(active) (x) r(silent)
+```
+- IDENTITY, PROVED
+- holds when: characteristic 0; for general windows the induced systems are quadratic and finiteness is not settled
+- regimes: G.smooth
+- verified: proofs on the page; harnesses o026un, o026ve, o026vx
+- `dee30e2d` notes/PRIZE_PROOF_O026_20260902.md
+- `49b44c04` notes/PRIZE_PROOF_O026_20260902.md
+- `0c39c0bb` notes/PRIZE_PROOF_O026_20260902.md
 
 ### `M.instance_density`
 
@@ -8512,6 +8699,18 @@ Klein cross-ratio: for two separated complete quads with crossings a_1, a_2 and 
 - verified: proofs on the page (27.5d) with harness confirmation
 - `e5d7715b` notes/KUMMER_TRACE_POINT_FORM_20261011.md
 
+### `M.klein_four_group_family_counts_and_factorisation`
+
+```
+exact distinct-challenge counts of the Klein-four-group family [T]: (32, 16, 3) 1760 certificates, 1030 challenges; (64, 32, 3) 3865732032 certificates, 1686268908 = 2^{30.65} challenges (2.29 per challenge, second-prime partition identical); (256, 3) needs <= 2^{25.25} per challenge, observed +0.42 bits per doubling (not refuted; extrapolation [D]);  FACTORISATION [P] (lemKleinFactor): gamma(T) = omega C(hole) prod_o (1 - zeta^{a_o})^{n_o}/(1 + sum_{tau in T} tau^{-1}) over the orbits, local factors cyclotomic numbers; cyclotomic-unit independence separates multiplicity classes, so for a fixed dipole sum at most 3^{K-1} 2n = 2^{108.85} challenges at n = 256 and the attack needs >= 2^{19.15} dipole sums free of unit relations, which do occur (22% over-count at n = 32) -- the open step is Conjecture U
+```
+- IDENTITY, PROVED
+- holds when: factorisation checked on all non-closed certificates at n = 16, 32 and sampled at 64; counts are exact enumerations
+- regimes: G.smooth
+- verified: harnesses o026up, o026us
+- `b5d8959c` notes/PRIZE_PROOF_O026_20260902.md
+- `3b7c5974` notes/PRIZE_PROOF_O026_20260902.md
+
 ### `M.klein_free_receded_factors_nonvanish` — **REFUTED**
 
 ```
@@ -8750,6 +8949,18 @@ the finite branch of Larsen is excluded, so G_geom(F_j) >= SL_2
 - regimes: G.general
 - verified: A2 completed
 - `b4ba1049` notes/a2_finite_branch.md
+
+### `M.lattice_reduction_and_conjecture_b_at_the_named_prime`
+
+```
+LINEAR ALIASING [P]: the Fourier transform of e_1 on t-subsets is the cosine generating function and |S| = C(N, t) only on the dual of (1 - zeta); the probe's nearest approach is the shortest geometric vector (0.329 against a Minkowski floor 0.0003);  INCAPABLE SHELL [P]: a collision is a difference in P n (1 - zeta)^3, so mass below lambda_1 is invisible; Coll_off equals the visible pair mass over p (ratio [0.817, 1.793] on twelve primes); digital primes' shortest vectors are exactly +-zeta^k(zeta - y);  CONTENT: every margin-2 window on 126-subsets of mu_256 has (1 - zeta)-valuation >= 3, sharp at the horizon minor D = e_64 e_61 - e_60 e_65 [P];  at r [T]: not digital up to height 10^4; BKZ-20 on P_r gives a vector of squared length 885, weight 86, valuation 0, outside the difference lattice; the Gaussian heuristic of the content intersection (~11) sits below coefficient norms 2^19: the incapable shell is empty of the minor at r -- B at r remains the long-difference equidistribution
+```
+- INEQUALITY, PROVED
+- holds when: the lattice data at r are computations [T]; Conjecture B itself is untouched
+- regimes: G.smooth
+- verified: proofs and lattice reduction; harnesses o026vo, o026vs
+- `43d7fcd4` notes/PRIZE_PROOF_O026_20260902.md
+- `24faf11e` notes/PRIZE_PROOF_O026_20260902.md
 
 ### `M.laurent_threshold_face_resonance`
 
@@ -9350,6 +9561,17 @@ for every certificate matrix R_T: 1 = rank_pi R_T <= rank_P R_T <= rank_0 R_T (s
 - `2e1b9f55` notes/lanes/LANE_C_ARITHMETIC.md
 - `e1229a20` notes/lanes/LANE_C_ARITHMETIC.md
 
+### `M.line_decodability_and_the_list_decomposition_of_mca`
+
+```
+for every MDS code over every field: two bad challenges with distinct values and |T u T'| <= t + a - 1 force correlated agreement off T u T'; a collinear cluster of bad challenges has <= floor((t + s)/s) members; three challenges are non-collinear iff a codeword Delta != 0, forcing |T_1 u T_2 u T_3| >= t + a + 1; hence Lambda_mca <= sum_s floor((t+s)/s) Lambda_list(N, a - s) + max|Gamma_sep| -- the MCA count is a weighted sum of list counts at lower margins plus the separated challenges, whose decoded codewords are in general position; the pairing family is separated, the Klein family collinear (owned by the margin-1 joint list); Conjecture LD [C] on the separated set
+```
+- INEQUALITY, PROVED
+- holds when: any MDS code, any field; Conjecture LD is open
+- regimes: G.smooth
+- verified: proofs on the page; harness o026vk
+- `ff0fabe3` notes/PRIZE_PROOF_O026_20260902.md
+
 ### `M.line_laws`
 
 ```
@@ -9800,7 +10022,7 @@ query complexity  =  lambda / (-log(1 - delta^2))      (TensorSwitch)
 all 8008 hole sets of size 6 in mu_16 classified by the stabiliser G_T <= (Z/16)^x of the ideal (D(T)), with exact accident counts at every prime below 3000 by residue degree, against the rule's rate p^{-f'}, f' = |Dec|/|Dec n G_T|: (i) the generic class at split primes and the classes <7>, <15>, {1,7,9,15} at degree 2 follow the rule (degree 1 trivial 704/675; degree 2 <7> 80/89, {1,7,9,15} 16/16); (ii) the fully Galois-stable class (2032 sets) NEVER hits an odd prime -- its minors are units times powers of 1 - zeta, a provable never-accidental 2-smooth family (0.063% at conductor 32, negligible at the horizon); (iii) the class <3> hits only primes whose decomposition group EQUALS its stabiliser, so the right invariant is the set of decomposition types of the primes that can divide the minor, finer than the stabiliser; (iv) the generic class at degree-2 primes is 1.7x the rate 1/p^2 at this model because the minors' norms are comparable to p^2 (the small-norm regime);  the Hankel profile of the power sums (conductor 32, p = 100129) has a large exact half of its own: zeros for k = 1..7 exceed the random 4708 by 2.0 ... 97.6 after removing the 11440 antipodal unions, concentrated on many-pair configurations -- the window minor (Schur s_221, exact half = the pairing lemma) is the right object because its exact half is the smallest
 ```
 - INEQUALITY, MEASURED
-- holds when: (G1) is confirmed in its generic stratum and where the stabiliser fixes the residue degree, and must be restated with the allowed decomposition types, the 2-smooth family excluded and the small-norm regime excluded; never contradicted at a split prime by anything but small-norm configurations, which cannot be accidental at r
+- holds when: (G1) is confirmed in its generic stratum and where the stabiliser fixes the residue degree, and must be restated with the allowed decomposition types, the 2-smooth family excluded and the small-norm regime excluded; never contradicted at a split prime by anything but small-norm configurations, which cannot be accidental at r  [X] round note 190 (later): G1's rate claim and the literal G4 are retracted (gcd census at N = 16: unrelated pairs share primes at the chance rate); G4' is conjectured, and amended to G4'' after 10^8 pairs at chance at N = 32.
 - regimes: G.smooth
 - verified: exact counts (scratch local_rule_c16.py, hankel_profile_c32.rs)
 - `017e6f57` notes/FOLD_CLOCK_FRAMING_20261018.md
@@ -10472,6 +10694,46 @@ e_J(T) = 2^{2J} . zeta_{2H}^{sigma(T)} . M(T),   M(T) = mean_psi PROD_{t in T} c
 - regimes: G.smooth
 - verified: experiments/ns1003fi_symbolic.py (PASS Y1-Y7, 30 s, stdlib): the identity is verified numerically to 1.4e-14; every check in that harness is an identity rather than an enumeration. The accompanying self-inversive law e_{n-j}(T) = zeta^sigma conj(e_j(T)) and the complementation identity E_T E_{T^c} = 1 - X^H are verified in the same run.
 - `61a9e11e` notes/THE_SYMBOLIC_CHAIN_20260917.md
+
+### `M.middle_window_as_arc_masses`
+
+```
+on the unit circle the twisted middle e_{t/2} of a set of roots of unity is the alternating sum of the masses of |F_T| over the arcs between its roots; every known exponential family of zeros is a dihedral symmetry of that profile (half-turn, reflection with both fixed points, rotation), the reflection family (~(N/4) 2^{N/2}) joining the comparator; a DOMINANT ARC at any Galois conjugate certifies non-vanishing (exactly at N = 16); a one-point completion is a zero iff the ideal of e_{j-1} is conjugation-invariant (Kronecker); the two-level shape of 198 is a divisor identity
+```
+- IDENTITY, PROVED
+- holds when: characteristic 0 (archimedean); the dominance conjecture (f) is [C]
+- regimes: G.smooth
+- verified: proofs on the page; harness o026vv
+- `170f15d9` notes/PRIZE_PROOF_O026_20260902.md
+
+### `M.middle_window_census_and_sporadic_growth`
+
+```
+monomial lines at conductor 32 (exhaustive zero sets at margins 2, 3; minimal supports at (32, 2), t = 14): the equivariant count explains 77% of minimal supports, 10% are symmetric with coincidences, 13% have trivial stabiliser ([X] the prediction that unexplained zeros are Galois-fixed); most unexplained supports lie on the line x^16, x^24, where a 14-set is bad iff e_7(T) = 0;  the e_7 ZOO: of 1584 trivial-stabiliser classes product closure explains 416; the residue contains a recursive mechanism (an exotic core with e_6(B) = 0 plus a mirror pair of fixed product -e_7(B)/e_5(B), 912 classes) and 208 classes (13 affine orbits) of candidate isolated zeros, none built from the conductor-16 zoo;  COUNTEREXAMPLES (198): (M2) is FALSE -- an affinely inseparable 3-dimensional torsion coset at N = 32 (T = R u Q y, prod y_i = 1) is a barycentric charge of weight 4, not a mirror configuration; sporadic zeros grow like 2^{0.36N} (S(16) = 0, S(32) = 25088, S(64) ~ 1.2 10^7), so A_spor' is false while A's first clause survives in inequality form; windows with j + j' even never vanish at rate 1/2;  CONDUCTOR 64 (199), line e_15 = 0: trivial-stabiliser isolated orbits grow 1 -> 4 and 10 -> 43 from N = 32 to 64 against structured zeros ~10^5 times more numerous; every such isolated zero has >= 5 non-zero parity-descent terms
+```
+- INEQUALITY, MEASURED
+- holds when: exhaustive at N = 16, 32 (verified exactly on every sporadic representative), sampled at 64; (M2') [C]
+- regimes: G.smooth
+- verified: harnesses o026va, o026vd, o026vl, o026vf
+- `9519a294` notes/PRIZE_PROOF_O026_20260902.md
+- `0249ecb6` notes/PRIZE_PROOF_O026_20260902.md
+- `3da79bdc` notes/PRIZE_PROOF_O026_20260902.md
+- `bbc30d6d` notes/PRIZE_PROOF_O026_20260902.md
+
+### `M.middle_window_zero_set_lift_theorem_and_small_prime_coincidences`
+
+```
+the middle window e_7 on 14-subsets of mu_32 vanishes on exactly 723280 sets (all verified exactly) [T]: 93.05% are antipodally closed, reflection-symmetric with both fixed points, free singles over a killing core at level 16, or reflection-symmetric singles over a level-16 zero; the rest contains 198's 10496 sporadic sets, 214's two smaller classes and 34432 not yet classified;  INDUCTION FROM THE HORIZON (214): every zero of the shape '5 pairs + 4 singles' has singles that are reflection-symmetric, have reflection-symmetric squares, or lie in one parity class; the 74% of singles outside these host no zero, so a symmetric part is necessary;  LIFT THEOREM [P] (217): for e_{t/2}, t = N/2 - 2, antipodal pairs (squares Q) plus four reflection-symmetric singles of centre c is a zero iff e_{k_1}(Q) = zeta^c e_{k_0}(Q), i.e. (c even) iff Q u {-zeta^c} is a zero of the same family at N/2, up to double points (rebuilds all 40832 at N = 32 from the 392 at 16); class <= (N^3/32)|Z_{N/2}|;  JOINT INDUCTION (222): the real-phase class of bulks is the completed zero set one level down (1824 = 392 6 - 48 11 at level 16); conditionally on the MODE LEMMA the sporadic 4-singles layer is <= #S M^{O(1)} t' |Z_{N/2}|;  SMALL-PRIME COINCIDENCES (224): every sporadic zero of the dominant shape is a coincidence of the anti-real divisors of e_2(U) and e_1(S) plus a root-of-unity match, all 2176 on ONE small prime (17: 2048; 7: 128), the root nearly uniform on mu_16 -- the sporadic count is a small-prime singular series to 10%
+```
+- INEQUALITY, MEASURED
+- holds when: N = 32 exhaustive, 64 checked; the lift theorem and the coincidence criterion are [P]; the mode lemma, s >= 6 and the unclassified 34432 are [C]
+- regimes: G.smooth
+- verified: harnesses o026vw, o026vz, o026wd, o026wf, o026wh
+- `ccd9ee81` notes/PRIZE_PROOF_O026_20260902.md
+- `0230a980` notes/PRIZE_PROOF_O026_20260902.md
+- `d287f029` notes/PRIZE_PROOF_O026_20260902.md
+- `47df7b9f` notes/PRIZE_PROOF_O026_20260902.md
+- `6a7ca648` notes/PRIZE_PROOF_O026_20260902.md
 
 ### `M.minimal_filter_lemma_and_the_cross_degree_bound`
 
@@ -11440,6 +11702,17 @@ Q(2cos(2 pi a/m)) = 0 at the m-gon's cosine (m odd)  <=>  the configuration read
 - verified: harness experiments/o026sj_odd_resonance.py (~2 min; needs sympy; nine sets, exhaustive per set).
 - `e3afd9da` notes/PLACES_AND_TRANSFORMS_20261014.md
 
+### `M.odlyzko_polya_transfers_and_the_asymmetric_rigid_cores`
+
+```
+ODLYZKO'S LEMMA, Bezout form [P]: a subspace of dimension k of C^N contains at most 2^k points of {0,1}^N, and |V n {0,1}^N| <= sum deg(V_i) 2^{dim V_i} for an affine variety; since e_1(T) = sum_{i<M}(b_i - b_{i+M}) zeta^i, |Z(e_1)| <= 2^{N/2} with equality on the antipodal sets -- Conjecture A for the first window IS Odlyzko's lemma (growing degree gains nothing);  ORBIT LEMMA [P]: every non-identity affine bijection of Z/2^K (K >= 3) has at most N/2 + 1 orbits except the two flips x -> (1 + M)x (+M), with 3N/4; so by Polya counting every bad set at margin 2 with a non-flip affine symmetry is free by orbit counting alone;  census [T]: at N = 16 every rigid core has a non-flip symmetry; at N = 32, margin 2 (56 lines): rigid cores 794368 symmetric, 54784 flip-only, 121856 trivial stabiliser; asymmetric rigid cores with more than a + 2 singles occur only on the middle-window lines (0, 8), (7, 15) (50688 each, 99 free orbits);  KKH (ePrint 2026/782) IS the coset family [D]: their bad points are unions of r cosets of mu_m, the Polya count C(n/m, r); Conjecture A for monomial lines says KKH's construction is extremal up to N^c;  incidence bounds (Szemeredi-Trotter over C) are a recorded dead end for s = Theta(N)
+```
+- INEQUALITY, PROVED
+- holds when: (a)-(c) proved; the census [T]; the KKH identification and the milestone are [D]
+- regimes: G.smooth
+- verified: proofs on the page; harness cA19_transfer.py
+- `39502bca` notes/CONJECTURE_A_SYMBOLIC_20261021.md
+
 ### `M.offdiagonal_energy_bound`
 
 ```
@@ -11575,6 +11848,17 @@ core T_0, |T_0| = h - 1, point x not in T_0:  D(T_0 ∪ x) = D(T_0) + x A(T_0) +
 - `93349016` notes/FOLD_CLOCK_FRAMING_20261018.md
 - `285748c4` notes/FOLD_CLOCK_FRAMING_20261018.md
 - `2f9e83fb` notes/FOLD_CLOCK_FRAMING_20261018.md
+
+### `M.one_point_extension_rigidity_for_mds_codes`
+
+```
+adding a point x to a core T_0: V_{T_0 u x} = V_{T_0}/<h-bar_x>; with M_0 = [u-bar_0 w-bar_0]: rank M_0 <= 1 => every x keeps rank <= 1 (the core is bad or correlated one margin up); rank M_0 = 2 with image plane P => x extends iff h_x in W = col(H_{T_0}) + P~, a (t+1)-space holding t - 1 columns of T_0, so if any t + 2 columns of H are independent (d(C) >= t + 3; for RS margin a >= 2) at most TWO further x extend: a core has at most two extensions to a rank-<=1 set, or all of them, and 'all' iff the core is bad or correlated one margin up; rank 1 -- every extension but at most one is bad with the core's own challenge; rank 2 -- at most two, with distinct challenges;  sharp (a = 1; planted dependencies; the [7,4,3] Hamming code);  the count recursion it gives is vacuous (first term is t|Z_0(a)|_t in disguise): it proves structure, not counts; 'zeros are cones over higher-margin bad sets' is refuted on pull-back lines; the fully degenerate locus is the coset-difference family sigma_T = (1 - (-e_delta x^delta)^{m+1})/(1 + e_delta x^delta) ([X] 'at most a single coset')
+```
+- IDENTITY, PROVED
+- holds when: any field, any linear code with d(C) >= t + 3, any line; extension-graph data N = 16 exact, N = 32 at two primes
+- regimes: G.smooth
+- verified: proof on the page (Statement 3 1/2, peer session f8, verified) ; Lean Proxigap/ApolarWindow.lean (one_point, card_rankLeOne_extensions_le_two, one_point_dichotomy, padding) and Proxigap/RSParity.lean (rs_one_point_dichotomy, rs_padding), standard axioms
+- `9caea7af` notes/DIRECTION_FIVE_STATEMENTS_20261020.md
 
 ### `M.one_point_family_is_free`
 
@@ -11980,6 +12264,18 @@ G^2 = {a = 1 mod 8}  (above conductor 8, the squares are exactly these),  so  Ho
   - [M.sampler_fixed_field] via C.the_comma → [M.tiv_is_chi_minus2] via C.character_panel
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.the_comma,C.ramification_breaks → [M.tiv_is_chi_minus2] via C.character_panel
 - `c426586` SAFETY.md
+
+### `M.parity_descent_and_the_2adic_descent_for_every_line`
+
+```
+PARITY DESCENT [P]: on mu_{2^k} a Schur-polynomial equation is two bilinear equations one level down (branching rule over the parity split); for h_2: h_2(T) = h_2(T_e) + zeta_{N/2} h_2(T_o) + zeta p_1(T_e) p_1(T_o), so every zero has an antipodally closed parity class and the other solves the inhomogeneous equation one level down (explains fold-clock 82.3's exotic zeros; all 303 zeros of mu_16 checked);  2-ADIC DESCENT for every line [P]: a coordinate window vanishes iff a signed convolution of subset-sum counts is invariant under the half-shift (Conjecture A for coordinate lines is an inverse theorem in additive combinatorics); a closed odd class kills the odd component for every line over Q(zeta_{N/2}) (coset families universal), reflection graphs only on lines with matching reciprocity; the odd component has rank one only in degree 2; at N = 16, 31232 of 76318 zeros fall in no first-step branch (free coordinates of positive-dimensional cosets have no parity), so the torus engine runs first and the descent acts on isolated points
+```
+- IDENTITY, PROVED
+- holds when: characteristic 0; the next step (a product of two subset sums equal to a given one with 2^{o(M)} solutions) is Conjecture U
+- regimes: G.smooth
+- verified: proofs on the page; harnesses o026uq, o026ut
+- `59d2d29d` notes/PRIZE_PROOF_O026_20260902.md
+- `8a994c4e` notes/PRIZE_PROOF_O026_20260902.md
 
 ### `M.parity_dichotomy`
 
@@ -12554,6 +12850,18 @@ a form of degree D vanishing on all secant flats exists once C(D + h, h) > #T C(
 - `e6a7e5f9` notes/PEEL_TO_PENCIL_FREE_20261018.md
 - `e6a7e5f9` notes/PEEL_TO_PENCIL_FREE_20261018.md
 
+### `M.polyphase_apolar_lemma_and_the_charge_bound`
+
+```
+POLYPHASE-APOLAR LEMMA [P]: for a line pulled back along x -> x^2, an error set is bad at margin 2a iff both polyphase components of its locator lie in one ruling of the downstairs catalecticant locus; for singles-rich sets the half-fibre polynomial's components satisfy A_H^2 - y B_H^2 = (-1)^h sigma_H and must be apolar to the pencil contracted by the full-fibre locator; at 16 -> 32 singles-rich bad sets are degenerate contractions, random-rate, or random-rate with one charge;  CHARGE BOUND [P]: on the singles-rich stratum of a pull-back line, for any line, any M and any (G, H), at most ONE condition is a charge (a root-of-unity condition costing ~1/N): it fixes sigma_T(0), and it is present exactly for the record-row lines, where it is their class congruence; hence a per-condition saving theta_eff >= (Ma - 2)/(Ma - 1) on the non-degenerate singles-rich stratum, the randomness of the remaining conditions being Conjecture B's input
+```
+- IDENTITY, PROVED
+- holds when: any line; Lean Proxigap/PolyphaseApolar.lean and AccidentDescent.lean are sorry-free (per STATE); the per-word Statement S for arbitrary lines and the generic non-factorizing stratum (AB_theta) remain the inputs of the fold-tower induction
+- regimes: G.smooth
+- verified: proofs on the page; harnesses o026vm, o026vn; Lean sorry-free  (Proxigap/PolyphaseApolar.lean: polyphase_decomp, polyphase_apolar, grs_badAt_iff_polyphase, win_polyphase_fibre, card_end_rows_le_one)
+- `010f46d9` notes/PRIZE_PROOF_O026_20260902.md
+- `091e6ec2` notes/PRIZE_PROOF_O026_20260902.md
+
 ### `M.polyphase_descent`
 
 ```
@@ -12568,6 +12876,19 @@ E = lift(P) cup U at level N (P subset mu_{N/2}, lift = antipodal pairs over P, 
 - `306c0748` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `b6b3724d` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 
+### `M.polyphase_reduction_and_the_equivariant_count`
+
+```
+POLYPHASE REDUCTION [P]: a union of mu_M-cosets on a line in one polyphase class x^rho F[x^M] is bad iff its quotient set is bad for the quotient line on RS[mu_{N/M}, ceil((k - rho)/M)] at agreement margin a' = the number of Hankel rows in that class; a' <= 1 gives the subgroup mechanism, a' = 2 with a binomial quotient line the class-congruence family; the attack exponent is a pull-back invariant (c(2) = c(4) = c(8) = 3.17); a margin-2 monomial line has bad sets iff its frequencies leave a polyphase class short (Alexeev-Cahill-Mixon);  EQUIVARIANT COUNT [P]: the effective agreement margin of a family with locator span L is a_eff(L) = dim(R_u(L) + R_w(L)), bad iff <= 1 ([X] the rule 'rows minus congruences' withdrawn); reflections pair Hankel rows (a_eff = ceil(a/2) or floor(a/2) by the central sign); for every subgroup of Dih_N, by Schur's lemma a_eff = sum_phi dim(phi) mu_phi with mu_phi <= min(m_phi(rows), dim L m_phi(Pi (x) psi)), attained for generic syndromes (3462 cases, no mismatch); reflections lower the margin only on self-paired polyphase classes; the Klein and even families need a second, support-based reduction of special lines;  an error set evenly spread over every 2-adic scale is a zero of no margin-2 monomial line (0 of 85498 zero pairs at N = 16)
+```
+- IDENTITY, PROVED
+- holds when: any field for the reduction; the step 'torsion coset => a_eff <= 1' is [D] (rank on a coset's variety does not pass to its span in general; the bilinear lemma covers two factors)
+- regimes: G.smooth
+- verified: proofs on the page; harnesses o026uv, o026uw, o026uy
+- `b859cefc` notes/PRIZE_PROOF_O026_20260902.md
+- `55d44111` notes/PRIZE_PROOF_O026_20260902.md
+- `bea8bbe9` notes/PRIZE_PROOF_O026_20260902.md
+
 ### `M.poonen_rubinstein_audit_of_theorem_o`
 
 ```
@@ -12578,6 +12899,18 @@ Poonen-Rubinstein (SIAM J. Discrete Math. 11, 1998): for n > 4 at most 3 diagona
 - regimes: G.smooth
 - verified: arithmetic on the page; source opened (arXiv math/9508209)
 - `b6cf218b` notes/lanes/LANE_I_CODING.md
+
+### `M.power_saving_threshold_formula`
+
+```
+SAVING SCALE [D]: a family at margin a with C(N, t)|F|^{-theta(a-1)} members has saving theta per window condition (random sets theta = 1; a structured family with attack exponent c has theta ~ 1/c: pairing 0.32, Klein 0.29, even family 0.25); safety at radius delta at length n needs C(n, delta n)|F|^{-theta(A-1)} <= 2^{b-lambda}, A = (1 - rho - delta)n, so theta*(delta) = H(delta)/((1 - rho - delta) b) and delta* = 1 - rho - H(delta*)/(theta_min b);  CONDITIONAL FORM [D] (assuming per-word S and AB_theta with theta above the structured savings): delta*(rho, b, lambda) = 1 - rho - c*(rho)/(2(b - lambda)) + O(log b / b), c*(rho) = sup_a c(a, rho), c(a, rho) = 2a h(a, rho), h the growth constant per domain point of the largest family of DISTINCT challenges; each source gives h(a, rho) = 1/4 log2 min_Y P_a(Y)/Y^{2(1-rho)} by a saddle point; after round note 213/215/216, c* ranges over (A) coset families (c(1..8) = 2.00, 3.17, 3.48, 3.17, 3.96, 3.48, 2.77, 3.17 at rho = 1/2), (B) charges (polynomial factor), (C) reflection subcubes and the large-defect layer (where Conjecture A's sporadic clause lives, theta ~ 0.64 at margin 2); the coset-free part has <= 2^{N/2} members at rate 1/2 so c <= a there and only margins a >= 4 need a real bound; the formula is PROVED for all but an explicit fraction of primes by the averaged theorems -- the conjecture's role is to extend it to every field
+```
+- EQUATION, DERIV
+- holds when: asymptotic in n; rho = 1/2 numbers at the instance b = 254.857, lambda = 128; open under the assumption: sup over a attained at small a, value multiplicities, polynomial prefactors (the 1/N rounding)
+- regimes: G.smooth
+- verified: derivation on the page from the entropy count and the saddle-point form of the family generating functions
+- `b58902cf` notes/APOLAR_FORM_20261020.md
+- `8ba2c69c` notes/APOLAR_FORM_20261020.md
 
 ### `M.power_series_zero_count`
 
@@ -12845,6 +13178,18 @@ Psi(e_1(T)) = e_3(T) + e_1(T) e_2(S minus T)     for EVERY split
 - derivations: 1 path(s), **1 independent**
   - [M.psi_canonical] via C.pair_free
 - `c426586` SAFETY.md
+
+### `M.pull_back_monotonicity_in_the_conductor`
+
+```
+badness pulls back along x -> x^P at the same delta (fibre confinement; any field with mu_n in F; any n' | n): Bad_{n'}(a') subset Bad_n(P a') with the coset-union stratum in bijection, so Lambda_mca(n, Pa) >= Lambda_mca(n', a) and Lambda_list likewise, and delta*(RS[mu_n, rho n]) <= delta*(RS[mu_{n'}, rho n']) for every n' | n -- the threshold is non-increasing along the divisor lattice of the domain;  16-gon rung 3 (26 gamma) = 32-gon rung 6 = 64-gon rung 12 at two primes;  agreement margin 131 on mu_256 is rung 12288 >= 8193 at n = 2^20, so the mixed stratum needs no level transfer and delta* < 0.4883 IF its 256-gon count is >= 2^127 (measured, not proved): a* = 8193 stands only until the 256-gon count is settled
+```
+- INEQUALITY, PROVED
+- holds when: lower bounds (attacks) only: upper bounds do not pull back; that the value at n is decided on the subgroup domain where the attack first crosses is the strong form of Conjecture A
+- regimes: G.smooth
+- verified: proof on the page; harness o026uk (153 s)
+- `1914b24a` notes/PRIZE_PROOF_O026_20260902.md
+- `9caea7af` notes/DIRECTION_FIVE_STATEMENTS_20261020.md
 
 ### `M.pulled_back_word_lists_and_stars`
 
@@ -14844,6 +15189,30 @@ C(128,64) = 2 * C(127,63)
 - verified: R61 (Domain track)
 - `ab3cd8c9` Proxigap/Domain/ROUTES.md
 
+### `M.small_class_and_d_factor_flanders_lemmas`
+
+```
+SMALL-CLASS LEMMA [P]: a zero of an elementary symmetric function with a parity class of at most two points is a free-point or mirror-pair tie or has an antipodally closed class, so isolated zeros have both parity classes of size >= 3; the per-component two-term condition fails, the five-term condition survives only as a total count;  d-FACTOR FLANDERS LEMMA [P]: a multilinear map with rank <= 1 on a dense set splits as l(p_I) (x) omega(p_K) (unique factorisation and Gauss's lemma; an independent induction proof), so the chain step from a torsion coset of bad sets to its locator span is proved for cosets whose locator factors into affine pieces -- what remains of Conjecture A is exactly A_pos and A_spor'
+```
+- IDENTITY, PROVED
+- holds when: characteristic 0; the five-term condition is [C] as a total count
+- regimes: G.smooth
+- verified: proofs on the page; harnesses o026vg, o026vh
+- `08f8acf8` notes/PRIZE_PROOF_O026_20260902.md
+- `08f8acf8` notes/PRIZE_PROOF_O026_20260902.md
+
+### `M.small_field_laboratory_for_conjecture_ab`
+
+```
+at the horizon N = 32, rate 1/2, margins 2-5, primes p = 1 mod 64 near 2^30 and 2^24: AB holds with empirical K <= 0.0017; on the structured lines (two-term M = 1, 2, the level-2 line, coordinate lines) every bad set at margins 3-5 lies on a local torsion coset; off-family sets: 37 characteristic-0 sporadic zeros of the level-2 line at (32, 2), plus at p ~ 2^24 two rotation orbits of 32 accidents (random expectation C/p ~ 28); 30 random lines gave 8 bad sets, all at margin 2 (13.2 expected); AB_theta lower bounds theta >= 0.47, 0.31 (p ~ 2^30) and >= 0.59, 0.39, 0.28 (p ~ 2^24) with no counterexample; measured exponents c = 2.81, 2.37, 2.20, 2.31 against the parametric 3.17, 3.48, 3.17, 3.96 (prefactors dominate at N = 32); the families' own savings are 0.16-0.21, so AB_theta is exactly as strong as its definition of family;  REFLECTION SUBCUBES [T]: transversals T of x -> kappa/x (T^c = kappa/T) carry 1168 of 2773 bad sets of the odd-gap pencil at N = 32, with v_n = v_0 kappa^{-n} h_n(T) [P] and badness kappa s_(3,2)(T) + s_(3,3)(T) = 0; solutions isolated on the sign cube: 19 per kappa at N = 16, 82 at N = 32, none in 640000 random transversals at N = 64 (consistent with ~N^2 per kappa)
+```
+- INEQUALITY, MEASURED
+- holds when: N = 16, 32 exhaustive on the named lines, two prime sizes; N = 64 sampled; 1605 challenge-0 complement-bad sets at N = 32 unattributed
+- regimes: G.smooth
+- verified: lane F and lane K computations named on the page
+- `3d25a544` notes/APOLAR_FORM_20261020.md
+- `50f58741` notes/APOLAR_FORM_20261020.md
+
 ### `M.small_fields_are_tiv_free_at_their_arena_rank`
 
 ```
@@ -15477,6 +15846,32 @@ K_N = ker(sigma_3 - 3) = { x^t (1 + W*delta) : delta in R_n^{sigma_3} },   |K_N|
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.structure_theorem_for_monomial_lines`
+
+```
+GREEN'S THEOREM [P]: at margin 2 the resolvent of a link (a (t-1)-face T_0) is q_{T_0}(z) = D(T_0 u z) = det[r_1; r_2; nu(z)] = alpha z^2 + beta z + gamma (the three Pluecker coordinates of the margin-3 window), with at most one pole on the 2-adic unit circle: a face has 0, 1 or ALL bad completions (isolation);  WINDOW FACTORIZATION [P]: W_a(C u A) = W_{a+k}(C) B(A) with B(A) banded Toeplitz, left kernel S(A) = span nu(A), so C u A is bad iff the row space of W_{a+k}(C) meets S(A) (or rank <= 1);  DISTANCE THEOREM [P]: two bad sets at margin a differing in k < a points are both k-fold cylinders over their common part; every bad set is uniquely a rigid core plus free points and |Z(N, a)| = sum_k C(M + a + k, k) |Rigid(N, a + k)|; antipodal rigid cores are exactly lifts of the half-line's rigid cores; a non-antipodal rigid core has s >= a + 2 singles;  SEPARATION [P]: with T = lift(Q) u S, dim V(S) = max(0, (s - a)/2), T is bad iff Q is bad at (N/2, (a+s)/2) or the row space of the half-window H(Q) meets V(S); two extra singles add one virtual row (divided differences);  REDUCTION [P]: Conjecture A for monomial lines is equivalent up to N^c to C(M + a', a' - a)|Spor(N/2^j, a'/2^j)| <= N^c max|F| for all a' >= a, j >= 0;  [X] the rigidity conjecture (CA17(e), (R) of CA19(g)) is FALSE at N = 64: rigid non-antipodal bad sets at margin 3 on untruncated lines, degenerate (T_1, 29 points, e_6 = e_7 = e_14 = e_15 = e_22 = e_23 = 0) and non-degenerate (T_2, Galois-fixed by zeta -> zeta^17, its conditions over a field of degree 8), both with s = 5 = a + 2
+```
+- IDENTITY, PROVED
+- holds when: characteristic 0, monomial lines at rate 1/2 with d even, every untruncated line; counterexamples exact in Z[zeta_64]
+- regimes: G.smooth
+- verified: proofs on the page; harnesses cA11_johnson.py, cA12_green.py, cA13_distance.py, cA14_degenerate.py, cA15_separation.py
+- `7d2bf26e` notes/CONJECTURE_A_SYMBOLIC_20261021.md
+- `82a4e7ef` notes/CONJECTURE_A_SYMBOLIC_20261021.md
+- `562d396f` notes/CONJECTURE_A_SYMBOLIC_20261021.md
+- `a5b09428` notes/CONJECTURE_A_SYMBOLIC_20261021.md
+
+### `M.structured_families_at_the_named_prime`
+
+```
+unit-valued minors (the two-term line, the margin-5 unit family) have NO excess zeros at any odd prime (a unit never lies in P_p); at N = 256 the multiplicative relations of the cyclotomic units modulo a prime above r form a lattice of index 2^{246.86} with no non-zero vector in {-2..2}^{63} (modulo mu_256 and mu_512, exact enumeration) [T], and one lattice covers all 128 primes above r [P], so unit products with exponents in {0,1,2} and equal degree stay pairwise DISTINCT at r; the Klein numerators are certified within one dipole class, the cross-class collisions (dipole-sum unit relations, Conjecture U at r) are not;  ELIMINATION CERTIFICATE (207) [P]: on a d-dimensional torsion-coset family at margin a >= d + 2 the window minors generically have no common zero, so sum c_i D_i = m in Z[zeta] - 0 and accidents on the family occur only at primes dividing N(m); on the 3-dimensional coset of 198: degenerate-row lines at a = 6 have N(m) in {1, 2^10} (no accidents at any odd prime), general lines at a = 5, 6 explicit small resultants on 116/153 and 166/171 lines; single-charge families covered, the generic stratum not
+```
+- INEQUALITY, PROVED
+- holds when: the lattice emptiness is an exact computation [T]; the Klein cross-class statement is [D]; the level-512 margin-5 box enumeration at r was still running at this commit and is NOT banked
+- regimes: G.smooth
+- verified: proofs and exact enumeration; harnesses o026vj, o026vq ; the unit clause is Lean Proxigap/AccidentDescent.lean (mem_iff_of_eq_unit_mul_pow: u(1 - zeta)^k beta in P iff beta in P for P not containing 2; unit_mul_pow_not_mem; one_sub_not_mem_of_two_pow), standard axioms
+- `1095d5df` notes/PRIZE_PROOF_O026_20260902.md
+- `169adfce` notes/PRIZE_PROOF_O026_20260902.md
+
 ### `M.structured_line_census_is_characteristic_zero`
 
 ```
@@ -15536,6 +15931,17 @@ at the answer point the base domain is mu_256 in a field with log2 p = 256, i.e.
 - verified: [P] against the known ranges for subgroup Gauss-sum bounds; the conclusion is that current technology does not reach, not that a theorem is impossible
 - `b697e03` notes/PRIZE_PROOF_ROUND537_20260825.md
 - `a18a4e5c` notes/INDEPENDENT_FOLD_OMEGA_20261016.md
+
+### `M.subgroup_mirror_and_support_lemmas`
+
+```
+SUBGROUP lemma [P]: a union T of mu_M-cosets has sigma_T in F[x^M], so e_j(T) = 0 unless M | j and e_{Mm}(T) = e_m(T^M); for a window of width a <= M with row offset delta: delta != 0 mod M gives at most gamma = 0; delta = 0 mod M with a multiple of M in the window makes every coset union with e_m(T^M) != 0 bad, value a ratio of two e_m(T^M) -- the problem on the quotient domain; for a > M the quotient problem at margin ceil(a/M); count C(N/M, t/M) on every line over every field;  MIRROR lemma [P]: T = kappa/T gives e_{t-j}(T) = e_t(T) kappa^{-j} e_j(T); it kills one polyphase row of a line evaluating polyphase components at a fixed point, which is why reflection families are line-specific and coset families universal;  [X] the two-position lemma is false (absent out-of-range terms make positions identically zero, which must be counted); SUPPORT lemma [P] (line-specific): with two-end syndrome support the second row is (e_{t-1}, e_t, 0^{a-4}, e_0, e_1), so an exponential reflection/evenness family needs a <= 5, and for a >= 6 that line has no bad challenge ((0,0) at (32,6), (32,7) [T])
+```
+- IDENTITY, PROVED
+- holds when: any field; 'c(a) <= 3.96 for every margin' is a statement inside Conjecture A resting on four further inputs (row-identity completeness, the inductive step, the a = 5 value collapse, maximality at a = 2)
+- regimes: G.smooth
+- verified: proofs on the page (Statement 4 mechanisms) ; Lean Proxigap/SubgroupLocator.lean (locator_cosetUnion: sigma_T = expand_M sigma_{T^M}; coeff_locator_cosetUnion_eq_zero, esymm_cosetUnion_eq_zero: e_j(T) = 0 unless M | j), standard axioms
+- `9caea7af` notes/DIRECTION_FIVE_STATEMENTS_20261020.md
 
 ### `M.suboctave_first_odd_wins`
 
@@ -17661,6 +18067,18 @@ value = root-unit x prod of emitted twists;  each twist u_i + u_j = unit . (1 - 
 - regimes: G.smooth
 - verified: structure on the page; completeness by citation (Bass, Ennola), not re-derived
 - `8e75270a` THE_DIGITAL_PROOF.md
+
+### `M.van_der_corput_set_is_a_universal_witness`
+
+```
+a DFT submatrix on a 2-power domain whose columns are the first n van der Corput points has full rank iff its row set has a subset balanced at every 2-adic scale (induction on the polyphase splitting); hence a monomial line has bad sets at any agreement margin iff the band minus its frequencies has no balanced t-subset, and then the van der Corput set is bad; the criterion is nested, not single-scale; binomial lines satisfy only the safe direction;  and the 2-ADIC LEADING-TERM FILTER is a dead end: the first-order term certifies only error sets balanced at every 2-adic scale (2^{N/2+2k-6} of C(N, N/2-2)), the full descent adds almost nothing (23.44% -> 23.55% at N = 16; 6 of 4000 at N = 32) because minimal terms cancel in pairs; closed forms for the Weyl dimension of the two-hole windows and the number of balanced sets
+```
+- IDENTITY, PROVED
+- holds when: any field containing mu_N with N a power of two; the dead-end verdict is [T] at N = 16, 32
+- regimes: G.smooth
+- verified: proofs on the page; harnesses o026vb, o026vc
+- `c6dc627e` notes/PRIZE_PROOF_O026_20260902.md
+- `f6aef09b` notes/PRIZE_PROOF_O026_20260902.md
 
 ### `M.vandermonde_sum_law`
 

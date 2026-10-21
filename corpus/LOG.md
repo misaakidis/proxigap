@@ -9236,3 +9236,69 @@ Source: `notes/MOD_FOLD_PLANE_20261011.md` M6 and M17, together with the M20 aud
 - **The lift part lives below one turn** (MEASURED). The committee expansion carries the whole depth, and the five-point units are not phases. Lifts are invisible in characteristic 2 [P].
 
 The places and phase-matrix notes were checked: their uncited sections are expository or already banked under other anchors, and one is withdrawn (M.rung_complex_uct_and_tor_reading_of_orphans).
+
+## Batch 149 — catch-up from the new HEAD: Conjectures A/B/U, the chain statements, round note §176–§186 (2026-10-21)
+
+Source: `notes/DIRECTION_FIVE_STATEMENTS_20261020.md` (the statement of record), `notes/CONJECTURES_A_B_STRATEGY_20261020.md` §1–2, and round note §176–§186. Rule for this catch-up: one node per section. The audit row is the source, because it is the latest statement and already carries its [X]s. Retractions go into the holds_when text; nothing retracted is banked as live.
+
+- **Questions:**
+  - Q.conjecture_A_structure — in its surviving inequality form; (M2) and the subexponential sporadic count are [X] per §198;
+  - Q.conjecture_B_reduction — with the random term;
+  - Q.conjecture_U_associate_classes.
+- **Formulas:**
+  - the secant-flat incidence (any MDS code);
+  - one-point rigidity (d(C) ≥ t + 3);
+  - the subgroup, mirror and support lemmas — the two-position lemma is [X];
+  - pull-back monotonicity (§176): a* = 8193 is now conditional on the 256-gon mixed-stratum count;
+  - attack exponents and the structured count (§177, §189), with the conditional window δ* ∈ [0.4842, 0.4883];
+  - the height lemma and the Markov transfer (§178, §180);
+  - the initial-form theorem and the tie lemma (§179, §197, §213);
+  - the Klein-four-group counts and their factorisation (§181, §184);
+  - the parity and 2-adic descents (§182, §185);
+  - the adjacency inequality and the second moment over primes (§183);
+  - the free-fermion form (§186).
+- **[X] update:** M.local_rule_g1_tested_at_conductor_16 — G1's rate claim is retracted by §190.
+
+## Batches 150–152 — catch-up: round note §187–§224 (2026-10-21)
+
+One node per section group, taken from the audit rows. Retractions stay inside holds_when: "rows minus congruences" withdrawn, the Galois-fixed prediction, G1/G4, (M2), the subexponential sporadic count, and the multilinear route. Added 15 formulas and 2 questions.
+
+- **Equivariant count and structure:** the polyphase reduction and equivariant count (§187, §188, §194); the gcd structure of the minor map (§190); line decodability and the list decomposition (§192); the van der Corput witness, with the 2-adic leading-term dead end (§193, §195).
+- **Census and Conjecture A:** the middle-window census and sporadic growth (MEASURED: §191, §196, §198, §199), with Q.m2_prime_barycentric_charges; the small-class and d-factor Flanders lemmas (§200, §201); Conjecture L for hyperplanes (§202).
+- **Field side:** the structured families at the named prime, with the elimination certificate (§203, §207); the polyphase–apolar lemma and the charge bound (§204, §205); the Graeffe descent and nearly coset-closed zeros (§206, §209, §211); lattice reduction and Conjecture B at r (§208, §210); the middle window as arc masses (§212).
+- **Defects and the middle window:** defects twist, lend and are erasures (§215, §216, §221, §223); the middle-window zero set, the lift theorem and the small-prime coincidences (MEASURED: §214, §217, §220, §222, §224), with Q.mode_lemma_for_the_middle_window; end windows and the square-root barrier (§218, §219).
+- **Not banked:** the level-512 margin-5 certificate at r. It was still running at this HEAD.
+
+## Batch 153 — catch-up: notes/CONJECTURE_A_SYMBOLIC_20261021.md (2026-10-21)
+
+Five formulas and one question, one node for each group of CA sections. Every retraction stays inside its node.
+
+- **Coset-depth factorization and the singles count** (CA1–CA3). [X] CA9(g): the largest family depends on the line.
+- **Char-2 descent theorem for odd windows** (CA6, CA9, CA10). When κ = 1, the zero set is exactly the antipodal family, at every N. [X] CA12(b): the perturbation conjecture.
+- **Dirac form, renormalization and Bloch–Floquet** (CA13–CA15). [X] CA15(d).
+- **Structure theorem for monomial lines** (CA18–CA21): Green's theorem, distance, separation and reduction. [X] The rigidity conjecture is false at N = 64.
+- **Odlyzko–Pólya transfers and the asymmetric rigid cores** (CA25). Kept in the same group: KKH as the coset family [D].
+- **Question:** Q.landau_siegel_statement_for_free_orbits.
+
+## Batch 154 — catch-up: notes/APOLAR_FORM_20261020.md and the new Lean files (2026-10-21)
+
+- **M.bad_challenges_are_waring_decompositions** [P], from §1, §2 and generalisations (1)–(5):
+  - Sylvester apolarity;
+  - the divisor count on the catalecticant locus;
+  - the block-circulant catalecticant, with lane K's index correction, and visible support;
+  - the syndrome-gap principle, S-unit descent and Nullstellensatz elimination.
+  - Its verified_how cites ApolarWindow.lean and RSParity.lean.
+- **Q.statement_S_per_word** asks the current per-word form, read through window-visible support and distinct challenges, with sources (A)–(E). It also records four superseded forms, all [X]:
+  - the first form;
+  - the polyphase-support form;
+  - (S_sparse) as first worded;
+  - the four-source list.
+- **Q.conjecture_AB_theta** covers AB_θ with its three corrections, and the constant form AB (K ≤ 2, scope).
+- **M.power_saving_threshold_formula** [D]: θ*(δ), δ* = 1 − ρ − H/(θ_min b), and the conditional formula δ* = 1 − ρ − c*(ρ)/(2(b − λ)).
+- **M.small_field_laboratory_for_conjecture_ab** (MEASURED): K ≤ 0.0017, θ ≥ 0.28 at margins ≥ 3, and the reflection subcubes.
+- **Lean references added to the verified_how of existing nodes:**
+  - one-point rigidity;
+  - the subgroup locator;
+  - the polyphase–apolar lemma;
+  - the accident descent (the unit clause at the named prime).
+- **Not banked:** the δ* < 0.4902 certificate at r, which is [C] until complete; and §4's table, which only restates nodes already banked.
