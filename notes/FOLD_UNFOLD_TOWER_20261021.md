@@ -330,6 +330,20 @@ locators the joint rank-one condition with a point-mass `u` forces `Σ_i (s_{Mi+
 two-term words that supply the class congruence; whether any survive at `M ≥ 4` is the one gap. If none do, the Landau list is exactly
 §189's, and Conjecture A's structure half reduces to the global assembly of ties.
 
+**The Fourier barrier as an entropy identity `[P]`.** For unimodular `w` on `μ_N` with first power sum `η = Σ_x w(x)`, Cauchy on the
+circle `|Y| = r` and Jensen applied to the concave function `u ↦ log(1 + 2ru + r²)` give
+> `|e_t(w)| ≤ min_r r^{−t}·(1 + 2r·|η|/N + r²)^{N/2}`,
+tight at `η = N` (it returns `r^{−t}(1+r)^N ≥ C(N,t)`), so unlike the amplification lemma it loses nothing at the baseline. At the saddle
+`r = δ/(1−δ)` the saving from cancellation in the first moment alone is `−½log₂(1 − 2δ(1−δ)(1 − |η|/N))` bits per point, and at perfect
+cancellation `|η| = 0` it equals `½·H₂(δ)`, half the collision (Rényi-2) entropy, since `δ² + (1−δ)²` is the collision probability. Hence
+every termwise bound on the Fourier side has error at least
+> `2^{N·(H(δ) − ½H₂(δ))} ≥ 2^{N·H(δ)/2} = √C(N,t)`,
+the typical size of one conjugate `e_t(w_ξ)`, against an allowance `2^{b−λ}`: the square-root barrier of §219 as an identity, failing iff
+`N·(H − ½H₂) > b − λ`. What B needs is therefore not cancellation inside the sums but **cancellation among the `p^h` Fourier terms**, which
+are the Galois conjugates of `E = e_t(ζ_p^{c(x)} : x ∈ μ_N)` in the Gauss-period field: `p·#{T : P(T) = 0} − C(N,t) = Tr(E)`-type sums, and B is
+square-root cancellation in that trace. The monodromy route to such cancellation (Deligne–Katz) needs a variety with few Betti numbers;
+here the underlying variety is the Boolean cube in two hyperplanes, with `2^N` points, so that route is closed too.
+
 ## 5. Horizon ↔ singularity: what moves in which direction
 
 | statement | where it is proved | direction | what transports it |
