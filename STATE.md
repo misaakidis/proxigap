@@ -1,3 +1,13 @@
+## 2026-10-21 (session f8, later) — fold step for pull-back lines: proved pieces and the remaining input
+
+Banked since the previous entry: §204 polyphase–apolar lemma (`o026vm`), §205 charge bound (`o026vn`), §207 elimination certificate (`o026vq`);
+harness letters made unique (§192 → `o026vk`, §198 → `o026vl`); Lean `Proxigap/PolyphaseApolar.lean`, `Proxigap/AccidentDescent.lean`
+(sorry-free, full build green). In the strategy note: descent of accidents on factorized families, the generalizations (block-circulant
+catalecticant for every line `[P]`, syndrome-gap principle, S-unit descent, elimination with the arithmetic Nullstellensatz, equivariant
+codes), the polyphase-support form of S refuted `[X]` and replaced by a per-word form `[C]`. Remaining input of the fold-tower induction: the
+genuine conditions modulo `p` on the generic, non-factorizing stratum (AB_θ), and the per-word Statement S for arbitrary lines. Running: the
+margin-5 certificate at `r` and the conductor-32 sweep. The prize is not proved.
+
 ## 2026-10-21 — Conjecture B at the named prime (round note §210, harness `o026vs`)
 
 **Read first:** §210. **Proved:** every margin-2 window on `126`-subsets of `μ_256` has `v_{1−ζ} ≥ 3`, sharp at `D = e_64 e_61 − e_60 e_65`. **Computed at `r`:** not digital up to height `10^4`; BKZ-20 shortest vector of `𝔭_r` has squared length `885`, weight `86`, valuation `0`, so it is outside the difference lattice. Gaussian heuristic `≈ 11`, against coefficient norms `≥ 2^{19}`. The incapable shell is empty of the minor at `r`. **B at `r` remains the long-difference equidistribution.** The prize is not proved.
