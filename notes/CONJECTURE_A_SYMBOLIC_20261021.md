@@ -698,5 +698,15 @@ fixed coset unions, so they could not see lifts of sporadic sets.
 (lifts). The entire difficulty of Conjecture A for monomial lines is the **rigid core at margin 2**: bad sets each of whose `(t−1)`-subsets has at most two bad
 completions. These are the antipodal family and the sporadic sets (192 at `N = 16`). The sporadic sets propagate upward only through lifts and cylinders, as in (d).
 
+**(g) A parity obstruction for the sign layer `[P]`, extent `[T]`.** On an open line every flip vector of every minor has augmentation 0. That augmentation is the
+minor's level-1 parity `κ^{[g]}`, which vanishes on open lines (CA13). So the functional `ε∘pr_m` kills every flip vector, and `ε(τ_m)`, the augmentation of half the
+minor at the base point, is an invariant of the fold. A fold carries no bad set unless `ε(τ_m) = 0` for every minor `m`, in the manner of the handshake lemma.
+* On `(2,6)` at margin 3, `N = 32`, this single functional (`m` = the minor of columns 1, 2) explains all 256 inconsistent folds of CA16(b).
+* On `(4,12)` it removes 14 976 of the 40 688 surviving folds.
+* On `(3,11)` at margin 4 it removes 2 036 of 7 600.
+* The remaining inconsistent folds need deeper digits.
+
+(Scratch runs `line_z4dump.c`.)
+
 **Status.** (a)–(c) `[P]`; (d) `[X]` of CA15(d), checked `[T]`; (e) `[C]` with `[T]` evidence; (f) `[D]`. Harness `experiments/cA11_johnson.py` (about 45 s). Conjecture A is not
 proved in general. The prize is not proved.
