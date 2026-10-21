@@ -931,6 +931,26 @@ pair-rich stratum of a pull-back line is the quotient at effective margin `⌊(a
   - So the sporadic phases at 17 are elementary excitations `ζ^k(π/π̄)^{±1}`, with `π` a prime element of norm 17. Their counts fall
     geometrically with the number of charged pairs (176 → 16 → 0), like a Boltzmann factor per excitation. This agrees with proxigap-fb's
     height-decay table; the resonance modes are single primes, not Stickelberger standing waves.
+- *The ideal-gas test `[M]` (data: `notes/o026_scripts/spread_20261021/` and `smallprimes/sigs.pkl` of the §224 run): negative; the
+  charges form a height-budgeted gas.*
+  - At `N = 32`, every charged bulk (2 496) and every charged single-set (25 984) is charged at **exactly one rational prime**. Independence
+    across primes would give 376 and 6 499 multi-prime elements.
+  - The exclusion is a height effect. Among random sums of `k` roots of unity, the number of charged rational primes grows with `k` and with
+    `N`:
+
+    | elements | 1 prime | 2 | 3 | 4–5 |
+    |---|---|---|---|---|
+    | `N = 32`, `k = 4` | all | 0 | 0 | 0 |
+    | `N = 32`, `k = 8` | 71 % | 28 % | 0 | 0 |
+    | `N = 64`, single-sets (sample of `10⁵`) | 58 % | 37 % | 0.4 % | 0 |
+    | `N = 64`, bulks (small-prime part) | 70 % | 26 % | 4.5 % | 0.3 % |
+    | `N = 64`, `k = 12` | 26 % | 47 % | 22 % | 4.5 % |
+
+  - Three or more charges are far rarer than in a Poisson model. The coefficient's height caps the number of excitations.
+  - Class size falls only weakly with the norm `q` of the charged prime, `∝ q^{−β}` with `β ≈ 0.3–0.5` at `N = 32`.
+  - *Reading `[D]`.* Collisions need the whole excitation pattern to match. They are dominated by the single-excitation sector, which
+    shrinks as `N` grows: 100 % at 32, 58–70 % at 64. Together with the opening of directions at frontier primes, this is the mechanism of
+    delocalization. An exponent bound would follow from a law for how fast the single-excitation sector shrinks with the height budget.
 - *For B.* The field prime `p` with `μ_N ⊂ F_p` is a frontier prime with horizon `≥ N`. Reduction modulo `𝔭` reads the phase at one point of
   the circle of primes above `p`, a single detector out of `N/2`. An accident is that detector firing without charge conservation.
 
