@@ -561,6 +561,16 @@ window-visible coset families or a charge; otherwise `2^{o(N)}` (not `N^{O(1)}`,
 Statement S is to be read the same way: window-visible support, distinct challenges. *Open:* one odd-gap pencil at `t = N/2` grows from 40 to 565
 distinct nonzero challenges between `N = 16` and `32`, not yet attributed to a mechanism.
 
+**Odd-gap pencil attributed; visible support for dense pencils (2026-10-21; lane K, `…/lanes/K/DRAFT_visible_support.md`, k21–k22).** No
+counterexample to (S_sparse″). *Mechanism:* in 1168 of the 2773 bad sets at `N = 32` (140 of 192 at `N = 16`) `T` is a transversal of a fixed-point-free
+reflection `x ↦ κ/x`, so `T^c = κ/T`; then `v_n = v₀κ^{−n}h_n(T)` `[P]` (400 checks), and badness becomes `κ·s_{(3,2)}(T) + s_{(3,3)}(T) = 0`, of degrees 5 and 6;
+on the `2^{N/2}`-point sign cube of transversals its solutions are isolated (subcube dimension `≤ 1`): 19 per `κ` at `N = 16`, 82 at `N = 32` `[T]`; at `N = 64`
+none in 640 000 random transversals (fraction `≤ 4.7·10^{−6}`), consistent with `≈ N²` per `κ`. The remaining 1605 bad sets at `N = 32` (challenge 0,
+complement-bad) are not attributed further. *Visible support `[P]`:* on `μ_M`-coset unions the block catalecticant reduces to the residues
+`ρ < min(a, M)`, giving the visible support `V_M(f)` and a stacked quotient pencil at level `N/M`. **Per-word Statement S `[C]`, parametric in `(N, a, M)`:**
+exponentially many distinct challenges arise only through (A) one common visible residue, recursively down the tower; (B) charges; (C) reflection
+subcubes; (D) bulk-plus-defect families; generic dense pencils give `2^{o(N)}`.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
