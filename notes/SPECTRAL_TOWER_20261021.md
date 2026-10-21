@@ -127,10 +127,86 @@ that this note knows, and B_spec says they are the only ones to first order.
 
 ---
 
+## 5½. The odd sector is the sign sector `[P]`
+
+**Decomposition.** For `A ⊂ μ_N` let `m_A : μ_{N/2} → {0, 1, 2}` be its multiplicity function on the diameters, `S = {m_A = 1}` the
+singletons (`s = |S|`), `D = {m_A = 2}` the doubles (`d = |D|`, `j = s + 2d`), and `T = A ∩ π^{−1}(S)` the pair-free part, which is a
+choice of one root `s_y x_y` (`s_y = ±1`) over each `y ∈ S`. Then, for `k` even, `p_k(A) = Σ_y m_A(y) y^{k/2}`; for `k` odd the doubles
+cancel and `p_k(A) = p_k(T) = Σ_{y∈S} s_y x_y^k`. Hence
+> **`A` is bad ⟺ (even) `Σ_y m_A(y) y^i = 0` for `i ≤ h_e = ⌊h/2⌋` and (odd) `Σ_{y∈S} s_y x_y^k = 0` for odd `k ≤ h`.**
+The even conditions see only the multiplicity function; the odd conditions see only the signs. Law 2 is the even half; the odd half
+is a **signed sum of odd moments over the singletons**, and B_spec says the two halves are independent at the exponential scale.
+
+**The odd sector is empty over `C`.** In the basis `{ζ^e : 0 ≤ e < N/2}` of `Z[ζ_N]`, `ζ^{N/2} = −1` folds every exponent to a
+sign times a residue mod `N/2`, and `T` is pair-free iff its exponents are distinct mod `N/2`. So `p_1(T)` has coefficients `±1` on
+exactly `s` positions and is nonzero for `T ≠ ∅`. For odd `k`, `x ↦ x^k` permutes `μ_N` and preserves pair-freeness
+(`(x/y)^k = −1` with `k` odd forces `x/y = −1`), so `p_k(T) = p_1(T^k) ≠ 0`. Every odd power sum of a nonempty pair-free set is a
+nonzero algebraic integer; this is Lam–Leung for 2-power conductor in one line, and it is why the structured sets are exactly
+the sets with `S = ∅` at every level. **Every accident in the odd sector is a purely modular event.** The budget `|N(e_1(A))| ≤ s^{N/4}`
+of the fold note §6.97 is the norm of this `±1` vector.
+
+**Dual-code form.** Fix the roots `x_y`. The odd conditions say that the sign vector `(s_y)_{y∈S}`, extended by zero, is a ternary
+codeword of the dual of the twisted Reed–Solomon code `{(x_y Q(y))_{y∈μ_{N/2}} : deg Q < h_o}`, `h_o = ⌈h/2⌉`. For a fixed support `S`
+of size `s ≥ h_o` the codewords supported on `S` form the GRS code of dimension `s − h_o` with multipliers `1/(x_y σ_S′(y))`, so
+> `bad_odd(s) = Σ_{|S| = s} #{R : deg R < s − h_o, R(y) = ±x_y σ_S′(y) for all y ∈ S}`:
+the number of sign patterns on `S` whose Lagrange interpolant of `(±x_y σ_S′(y))` drops `h_o` degrees. The weight enumerator of the
+dual code is known exactly (MDS); B_odd is the statement that the proportion of weight-`s` codewords with all values `±1` is `(2/(p−1))^s`,
+up to `2^{o(N)}`: a statement about the **value distribution of low-weight Reed–Solomon codewords on a subgroup**, not about their number.
+
+**MDS exactness.** For `s ≤ h_o` the Vandermonde in the distinct `y ∈ S` forces `s_y x_y = 0`, so `bad_odd(s) = 0`, and Fourier
+inversion gives the exact direction sum
+> `Σ_{η ≠ 0} e_s(2 cos θ_η) = −2^s C(N/2, s)` for `1 ≤ s ≤ h_o`,
+where `e_s` is the `s`-th elementary symmetric function of the `N/2` numbers `2 cos(2π g_η(x_y)/p)` and `η` runs over the odd directions.
+Equivalently, any `h_o` coordinates of a random codeword are independent and uniform, so every `s`-point statistic with `s ≤ h_o` is
+exactly random. **B_odd is the regime `s > h_o`, beyond the independence degree of the code**, where the only handle is the dual
+weight distribution, i.e. the problem itself.
+
+**Entropy accounting at the counting threshold `[P]` for the formulas, `[D]` for the reading.** A typical `j`-set at density `δ` has
+`s = δ(1−δ)N` singletons and `d = δ²N/2` doubles. With `h_o = h_e = h/2` and `hb = N H(δ)` (the counting threshold), the random
+exponents per point are
+> signs: `σ(δ) = δ(1−δ) + ½ H(2δ(1−δ)) − ½ H(δ)`, completion by doubles: `−σ(δ)`.
+Since `δ < 2δ(1−δ) ≤ ½` for `δ < ½`, `H(2δ(1−δ)) ≥ H(δ)` and `σ(δ) ≥ δ(1−δ) > 0` (`σ(½) = ¼`). So at the threshold the sign sector is
+**above** its own threshold by at least `δ(1−δ)N` bits (about `2^{N/4}` pair-free sets with vanishing odd moments at rate ½), and the
+completion by doubles is **below** by the same amount: of those `2^{σN}` sets about one admits a completion. The odd half of B is a
+major-arc statement (a count `≫ 1` equals its random value) and the even half, given the odd one, is a tail statement (a count `≪ 1`
+has no accidents). The two are tied by the twisted target `Σ_{y∈D} 2 y^i = −p_{2i}(T)`, which is the Forney twist of the fold note.
+
+## 5¾. What a proof of B_spec must do `[D]`
+
+- Prove equidistribution of the signed odd-moment map `T ↦ (p_k(T))_{k odd ≤ h} ∈ F_p^{h_o}` over pair-free `T` at the exponential
+  scale, for `s` up to `δ(1−δ)N`, beyond the `h_o`-wise independence that the MDS property gives for free; then independence from the
+  twisted completion. Both are first moments over `p^{h_o}` directions; termwise bounds and second moments stop at the square root
+  (Law 4), because `p^{h_o}` times the typical `√(2^s C(N/2, s))` of a term exceeds the allowance `2^s C(N/2, s)` exactly when the
+  random count exceeds `1`.
+- The one proved case is `h_o = 1` (§218 end windows: the saving `(1 − 2δ(1−δ)(1 − |η|/N))^{N/2}` from a subgroup bound on the Gauss
+  period compounds over the `N` points and beats `p`). The same compounding beats `p^{h_o}` for `h_o ≤ cN/b` with `c` the per-point
+  saving, about `11` conditions at `N = 2^{24}`, `b = 255`, provided the Bourgain-type bound `|Σ_{x∈μ_N} ψ(f(x))| ≤ N p^{−ε}` holds
+  for every non-constant polynomial `f` of degree `≤ h` on the subgroup (to be confirmed in the literature: Bourgain 2005, sums of
+  sparse polynomials over subgroups). The threshold needs `h_o ≈ N/512`: four orders of magnitude more.
+- Over `C` the subgroup `μ_N` behaves like a generic evaluation set for this question, modulo the tower (§5½). B says the same holds
+  modulo `p`. In additive-combinatorial terms: **the multiplicative subgroup `μ_N ⊂ F_p` has no more `±1` vanishing sums of odd powers
+  than a random set of the same size.** The weakest instance, `s = 4`, `h_o = 1`, is `x_1 ± x_2 ± x_3 ± x_4 = 0` in `μ_N`, whose random
+  count `N⁴/p` is below `1` at the prize and whose truth at a given prime is decidable only by an `N²`-size computation. No known
+  method proves such statements for an individual prime at exponential strength; the averaged form over primes is Chebotarev.
+
+## Experiments requested (for the experiment lane)
+
+One harness, stdlib plus numpy, runtime under three minutes, docstring with the claims, asserts on the numbers.
+1. **Sign-sector decomposition (§5½), exact.** `N = 16`, `p ∈ {17, 97}`, `h ∈ {1, 2, 3, 4}`, every `j`; `N = 32`, `p = 97`, `h ∈ {2, 3}`, `j ≤ 8`:
+   `A` bad ⟺ (even conditions on `m_A` for `i ≤ ⌊h/2⌋`) and (odd conditions on the signed singleton sum for odd `k ≤ h`).
+2. **MDS exactness (§5½).** `N = 16`, `p = 17`, `h ∈ {1, 3, 5}` (`h_o = 1, 2, 3`), all `s`: `Σ_{η≠0} e_s(2cos θ_η) = −2^s C(8, s)` for `1 ≤ s ≤ h_o`
+   to `10^{−6}`, and `p^{−h_o} Σ_η e_s = #{pair-free T, |T| = s, odd conditions}` for every `s`.
+3. **Rates at toy scale (§5½ accounting), measured.** `N = 32`, `p = 353`, `h = 4`, `s ∈ {4, 6, 8}`: pair-free `T` with the odd
+   conditions against `2^s C(16, s)/p²`; completions `D ⊂ μ_16 ∖ S` with `Σ_{y∈D} 2y^i = −p_{2i}(T)`, `i = 1, 2`, against `C(16−s, d)/p²`
+   for `d ≤ 2`; and `Σ_{(T, D)}` equal to the direct `bad_j(4)` at `j = s + 2d`.
+
 ## 6. Status
 
 One object, `Z(ξ; Y)` over window directions, carries both structures: the tower decimates `ξ` by frequency shells (Law 2) and the
 field acts through `ψ` on the values of the window polynomial (Laws 3, 4). The fold recursion is the shell law; the structured families
 are the sets blind to the odd directions; the Fourier barrier is the one-fold butterfly; the Chebyshev line of the 2-adic lanes is the
-odd sector with field angles. Conjecture B is the first moment over the non-fold directions, descends exactly along the tower, and
-is not reached by the second moment. The prize is not proved.
+odd sector with field angles. The odd sector is the sign sector: a signed sum of odd moments over the singletons, empty over `C` by a
+one-line argument, exactly random up to the independence degree `h_o` of the window code, and above its own threshold by `σ(δ)N ≥ δ(1−δ)N`
+bits while the completion by doubles is below by the same amount. Conjecture B is the first moment over the non-fold directions, descends
+exactly along the tower, is not reached by the second moment, and in its sharpest form says that `μ_N ⊂ F_p` has no more `±1` vanishing
+sums of odd powers than a random set. The prize is not proved.
