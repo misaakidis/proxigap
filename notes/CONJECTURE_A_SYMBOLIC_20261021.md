@@ -415,3 +415,33 @@ dual Jacobi–Trudi minor `s_{(2^j, 1^{j′−j})}`.
   the same `w`-order as the generic part once `κ = 0`.
 
 **Status.** CA11 `[D]`. Conjecture A is not proved in general. The prize is not proved.
+
+## CA12. The first open window, `e_3`: its operator, and the perturbation conjecture `[P]`, `[C]`
+
+**(a) The operator `[P]`.** For the single window `e_3` at `t ≡ 2 (mod 4)` (for example rate ½, margin 2), `C_n(u) = ē_2u + ē_1u² + u³` for any histogram `n`.
+Since `u³ + u = u(1 + u)²` and `g^r(g^r − 1)² = g^{3r} + g^r`, the flip operator at every level of the tower is
+
+> `ℓ_n = (σ_3 − 1) + δ_n + α_n·Fr`,  `δ_n = 1 + ē_2(n)`, `α_n = ē_1(n)` = the sum of the odd-multiplicity points,
+
+with `δ_n, α_n ∈ wA`: `C(t, 2)` is odd and `t` is even. The generic operator is `σ_3 − 1`. Its kernel is the `⟨3⟩`-fixed part, of dimension `2log₂M − 1`,
+with one basis vector per `⟨3⟩`-orbit on `Z/M`.
+
+**(b) Perturbation conjecture `[C]`.** For every `M = 2^m` and all `δ, α ∈ wA`: `dim ker((σ_3 − 1) + δ + α·Fr) ≤ 2log₂M − 1`.
+Evidence `[M]`:
+* `M = 8`: exhaustive over all `2^{14}` pairs; the maximum is `5 = 2log₂8 − 1`.
+* `M = 16, 32`: random pairs (4 000 and 1 500); the maximum is the generic value, attained rarely.
+* `N = 32, 64, 128`: on random folds `dim ker ℓ_F` is at most `7, 9, 10`.
+
+A naive filtration argument fails. `σ_3 − 1` raises the valuation of `w^v` by `2^{v₂(v)}`, which can exceed the shift `v(δ) ≥ 1` of the perturbation.
+So the perturbation dominates on the levels `v ≡ 0 mod 2^e`, and the bound has to come from the orbit structure rather than from leading terms.
+
+**(c) What it would give `[P]` (conditional on (b)).** By CA10(a), at each level `c` of the tower the refinement parities of an `e_3` zero lie in a coset of a
+space of dimension at most `2c` (the conjecture applied to `A_{c−1}`, whose generic kernel is `2(c−1) − 1` for `c ≥ 3`). At the top level (CA9(e)) this gives
+
+> `|Z_4(e_3)| ≤ C(M, t/2) + (M²/2)·#{surviving non-antipodal folds}`,
+
+so the sign layer costs only a polynomial factor. This is input (i) of CA10(d) for `e_3`. What remains for `e_3` is input (ii): the count of surviving folds.
+That count is the mod-2 shadow of CA3's admissible `Σ_0` (19 080 folds at `N = 32`).
+
+**Status.** (a) `[P]`; (b) `[C]` with `[M]` evidence; (c) `[P]` conditional on (b). Harness `experiments/cA06_e3_operator.py` (about 2 s). Conjecture A is not proved in general.
+The prize is not proved.

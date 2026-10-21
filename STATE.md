@@ -1,3 +1,11 @@
+## 2026-10-21 (session wozniak, CA12) — e_3: its flip operator, and the perturbation conjecture
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA12 (harness `experiments/cA06_e3_operator.py`, about 2 s). **Proved:** for `e_3` at `t ≡ 2 mod 4`, the flip
+operator at every tower level is `(σ_3 − 1) + δ + α·Fr` with `δ = 1 + ē_2`, `α = ē_1`, both in `wA`; the generic kernel is the `⟨3⟩`-fixed part,
+`2log₂(N/2) − 1`. **Conjecture:** no perturbation `δ, α ∈ wA` enlarges the kernel. Checked exhaustively at `M = 8`; random pairs at `M = 16, 32` and
+random folds at `N = 128` agree. It would make the `e_3` sign layer a factor `M²/2`, leaving only the count of surviving folds. Conjecture A is not
+proved in general. The prize is not proved.
+
 ## 2026-10-21 (session wozniak, CA10–CA11) — the 2-adic tower: one affine system per level, one operator
 
 **Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA10–CA11 (harness `experiments/cA05_tower.py`, about 7 s). **Proved:** `D mod π^{2^c}` depends only on
