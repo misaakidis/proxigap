@@ -186,6 +186,25 @@ prefactors, which decide the rounding to the `1/N` grid, not the exponent.
 theorems (Statement 5, the second moment over primes). The conjecture's role is to extend it from almost every field to every field; the
 quantity it extends is the computable function of `(ρ, b, λ)` given by the extremal problem of item 2.
 
+*5. The source list after round note §213, §215 and §216 (2026-10-21) `[P]`/`[D]`.*
+- *(D) and (E) are not separate sources `[P]`.* By Forney's modified syndromes (§216) a defect is an erasure. A set made of a coset bulk plus a
+  defect of fraction `ε` is bad exactly when the bulk is a bad coset union, with the same challenge, of an ordinary pencil of rate
+  `ρ + ε`. So `h_E ≤ H(ε) + sup_{ρ′∈[ρ, ρ+ε]} h_A(a, ρ′)`, and for a sublinear defect (D) and (E) are absorbed into (A).
+- *What `c*(ρ)` ranges over:*
+  - (A), the coset families, recursively; §189's variational formula gives their exponents, e.g. `c(1..8) = 2.00, 3.17, 3.48, 3.17,
+    3.96, 3.48, 2.77, 3.17` at `ρ = ½`;
+  - (B), charges, which contribute a polynomial factor;
+  - (C), reflection subcubes;
+  - **the large-defect layer**: bad sets whose defect is a positive fraction, including the coset-free sets.
+- *The large-defect layer is exactly where Conjecture A's sporadic clause lives.* Its per-condition saving in characteristic 0 is AB_θ at
+  the place ⟨0⟩ (measured `θ ≈ 0.64` at margin 2, `2^{0.36N}`).
+- *Trivial bound.* At rate ½ the coset-free part has at most `≈ 2^{N/2}` members, so `c ≤ a` there. That is below `c*(½) ≈ 3.96` for
+  `a ≤ 3`, so only margins `a ≥ 4` need a real bound. For `ρ < ½` every error set contains an antipodal pair, so the coset-free part is
+  empty, and the whole layer consists of sets with a positive-fraction defect over a nonempty bulk.
+- *Positive-dimensional structure (§213) `[P]`.* Every bad coset of every pencil has tropically rank-one window degrees, and each lost top
+  degree is a tie or a charge. On product families each tie is silent or active, and distinct challenges move only along active ties.
+  Assembling this into "every positive-dimensional coset is of type (A)–(C)" (A_pos with (M2′)) is open.
+
 **A fifth source; the four-source per-word S refuted (2026-10-21; lane L, `…/lanes/L/DRAFT_S_s_sparse.md`).** *Extends to every `s` `[P]`:* (A) the
 visible reduction, (B) charges, (C) the reflection transforms and (D) in its collapse range carry over to `s`-sparse pencils for every `s` (their proofs
 never use `s`); collapse-range zeros lie on positive-dimensional cosets. **`[X]` the four-source form of the per-word Statement S:** a fifth source
