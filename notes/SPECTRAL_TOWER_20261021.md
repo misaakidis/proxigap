@@ -378,6 +378,39 @@ in the root statistics of `C(N, j)` polynomials of degree `h`, and B asks for th
 is exact and does not break the circle; it shows once more that the subgroup enters only through the sets `A ⊂ μ_N` whose dilates are tested,
 while the dilations themselves range over the whole group.
 
+## 5.999. The model problem as ternary vectors in an ideal lattice; the cyclotomic line `[P]` + `[D]`
+
+**Lattice form.** Fix `m`, `d = 2^m`, and the prime `𝔮 = (p, ζ_d − a)` of `Z[ζ_d]` above `p`, `a ∈ F_p` of order `d`. Reducing exponents by
+`ζ_d^{d/2} = −1`, a pair-free `F ⊂ μ_d` is a vector `v ∈ {0, ±1}^{d/2}` and `p_1(F) ≡ 0 mod 𝔮` iff `Σ_e v_e a^e ≡ 0 mod p` iff `v ∈ 𝔮`, viewed as
+the lattice `L = {v ∈ Z^{d/2} : v·(1, a, …, a^{d/2−1}) ≡ 0 mod p}` of index `p`. So
+> **`P_m(Y) − 1 = Σ_{v ∈ L ∩ {0,±1}^{d/2}, v ≠ 0} Y^{wt(v)}`:** the one-condition problem at conductor `d` is the count of ternary vectors in the
+ideal lattice `𝔮`, by weight. The knapsack weights are the geometric progression `a^e`, so this is a subset sum with digits `{0, ±1}` in "base
+`a`" where `a^{d/2} = −1`: balanced expansions modulo `p` that wrap around.
+
+**Poisson.** With `θ_e(m′) = 2π·{m′a^e/p}`, the count is `p^{−1} Σ_{m′ ∈ F_p} Π_{e<d/2} (1 + 2cos θ_e(m′))`, the Fourier form of §5½; the set of angle
+vectors `{θ(m′)/2π}` is the **cyclotomic line** `{m′·(1, a, …, a^{d/2−1})/p mod Z^{d/2}}`, the dual lattice `L^*`, and the test function
+`Π_e (1 + 2cos θ_e)` has Fourier support exactly the ternary cube. The Weyl sums of the line are the indicators of `L`: the line is
+equidistributed against every trigonometric polynomial whose frequency support avoids `L ∖ 0`, and the ternary cube is the first support that
+does not. Everything is one statement in three languages: ternary vectors of `𝔮`, zero-sum pair-free subsets of `μ_d ⊂ F_p`, and the
+distribution of the cyclotomic line on the torus.
+
+**Regimes at `b = 255`.** Gaussian heuristic `λ_1(L) ≈ √(d/(4πe))·p^{2/d}`:
+- `m ≤ 7` (`d ≤ 128`): heights, `|N(p_1(F))| ≤ (d/2)^{d/4} < p`, so `L` has **no** ternary vector: `P_m = 1` exactly (§5⅞).
+- `m = 8` (`d = 256`, dimension `128`): `λ_1² ≈ 119`, below the cube's circumradius² `128`, so the lattice has about `2^{11}` vectors inside the
+  cube's circumsphere and the random count of ternary ones is `3^{128}/p ≈ 2^{−52}`. "No ternary vector" is **cube emptiness**, a finite statement
+  about one lattice of dimension `128`, certifiable in principle by enumeration below radius `√128` from a strongly reduced basis, not by `λ_1`
+  alone (the BKZ-20 value `885` of STATE §210 is an approximation, about `7` times the heuristic `λ_1²`). This is the tail regime of the horizon.
+- `m ≥ 9` (`d ≥ 512`): `3^{256}/p ≈ 2^{151}` ternary vectors expected; the statement is a count, not an emptiness, and no certificate exists.
+  The pointwise bound `|1 + 2cos θ| ≤ 3e^{−0.11θ²}` loses `e^{0.74·d/2}` against the true mean `∫ log|1 + 2cos θ| = 0`, so the theta series of `L^*`
+  does not control the count: the count needs the signs of the factors, i.e. the fine equidistribution of the cyclotomic line against a test
+  function with log singularities at `θ = ±2π/3`.
+
+**Reading.** The three registers of the fold note (ternary Ring-SIS, cube emptiness, knapsack) are the one-condition problem at one conductor;
+the sign sector of §5½ at conductor `N` with `h_o` conditions is the same statement for the ideal `𝔞_W` of §5⅞, dimension `N/2` and index
+`p^{h_o}`. At the prize the ball windows reduce to conductor `512` and the interval window does not reduce at all. `[D]`: a certificate of
+cube emptiness at conductor `256` for the prize prime would settle the first open ball instance; the lattice work that would produce it is
+suspended by the user's instruction and is not proposed here.
+
 ## Experiments requested (for the experiment lane)
 
 One harness, stdlib plus numpy, runtime under three minutes, docstring with the claims, asserts on the numbers.
