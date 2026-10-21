@@ -669,6 +669,37 @@ Heath-Brown. In every one of them the averaged form is a theorem and the pointwi
 character sums, for example a Chebotarev or large-sieve statement over the family of lines, or an arithmetic Nullstellensatz whose
 certificate size does not grow with the configuration space. This is the honest boundary of the programme as of today.
 
+**The black-hole dictionary (2026-10-21, owner) `[D]`.** The dictionary uses standard horizon formulas. All numbers below are parametric
+(`b` field bits, `λ` security bits).
+
+| black hole | the problem | formula here |
+|---|---|---|
+| Bekenstein–Hawking `S = A/4ℓ_P²` (area law) | a coset family lives on the quotient `μ_{N/M}`: the horizon is the quotient, one Planck cell is one coset | `S_𝓕 = (N/M)·H(ρ′)` bits, an area law, not the volume law `N·H(δ)` |
+| no-hair `(M, Q, J)` | stationary families carry three labels: the level `M`, the product character `Q = ΣT mod N` (a U(1) charge, `e_t(T) = ζ^{ΣT}`) and a reflection axis | sources (A), (B), (C); §213 is "ties or charges" at every weight |
+| Hawking radiation, `T_H = 1/β` | accidents modulo `p` are thermal: Poisson with Porter–Thomas statistics | `n_th = e^{S_vol − βE}`, with `S_vol = ln C(N, t)`, energy `E = a − 1` (the conditions), `β = ln p` |
+| event horizon (no escape) | an accident needs a minor of norm `≥ p`, but `|N(D)| ≤ 2^{N²/2}` | escape needs `N ≥ N_h = √(2b)`; inside it B is a theorem |
+| generalised entropy `S_gen = A(∂I)/4G + S_matter` (islands) | a set is a coset bulk plus an erasure defect (§216) | `h = max_{M, ε} [H(ρ + ε)/M + H(ε)]`: the area term is the quotient, the matter term is the defect |
+| Page curve, `S_rad = min(S_th, S_BH)` | `log #bad(a) = max(thermal, structured)` | the thermal branch `NH(δ) − b(a − 1)` crosses zero at the Page margin `a_P ≈ NH/b`, which is the barrier of §219 |
+| replica trick, `Tr ρ^k`; replica wormholes | higher energies `E_k` (k-fold coincidences of the window map); wormholes are tuples inside one structured family | `fibre ≤ E_k^{1/k}`; as `k → ∞` it picks the dominant saddle |
+
+**What the dictionary gives.**
+1. *The general case as a saddle formula `[C]`.* Up to `O(log N)`,
+   > `log₂ #bad(N, a, ρ, p) = max( N·H(δ) − b(a − 1), max_{Γ, ε} [N·h_Γ(a, ρ + ε) + N·H(ε)] )`,
+
+   where `Γ` runs over the subgroups of the affine group (islands) and `ε` is the defect (matter). Conjectures A and B together say
+   that there are **no non-saddle contributions**: semiclassical exactness.
+2. *The threshold is late time.* The threshold margin is `a* = c*N/(2(b − λ))` and the Page margin is `a_P ≈ NH/b`. Their ratio is
+   `a*/a_P = (c*/2H)·b/(b − λ)`, which is `3.96, 4.01, 4.08, 4.18` at `ρ = ½, ¼, ⅛, 1/16` when `λ = b/2`. There the thermal branch is
+   `≈ 2^{−3NH}`. So B at the threshold is the statement that **after the Page point the radiation carries no thermal excess**. The gravity
+   analogue holds by the island formula, with corrections of order `e^{−S}`.
+3. *A near-"1/4" law `[M]`.* §189's `c*(ρ) = 3.96, 3.25, 2.22, 1.41` equals `4H(ρ)` to within `1 %, 0.2 %, 2 %, 4.5 %` (ratios `0.99, 1.002, 1.021,
+   1.045`). So `δ* ≈ 1 − ρ − 2H(ρ)/(b − λ)`: capacity minus twice the rate entropy times the temperature `T = 1/(b − λ)`. This is an
+   approximation, not a theorem. The maximiser is the even Klein family (`b_F = 5`), and the ratio drifts at low rate.
+4. *The proof route the dictionary suggests.* In gravity the island formula was derived by the replica path integral, a sum over saddles
+   with wormholes. The analogue is to compute the energies `E_k` as a sum over coincidence saddles: the diagonal, plus tuples inside one
+   family. Then show that no other saddle contributes, and take `k → ∞`. This is the higher-energy route of §219, with a concrete
+   organising principle: classify the saddles of `E_k`.
+
 **Intuition and the proof route I would bet on (2026-10-21, owner) `[D]`/`[C]`.**
 
 *Why B should hold.*
