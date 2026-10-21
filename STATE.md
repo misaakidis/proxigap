@@ -1,3 +1,18 @@
+## 2026-10-21 (session f8) — Conjecture B frontier after the counterexample round
+
+**Read first:** `notes/APOLAR_FORM_20261020.md` (the prize as divisors of `z^N − 1` on a catalecticant locus; robust Statement S, Conjecture AB, the
+power-saving form AB_θ with `θ*(δ) = H(δ)/((1 − ρ − δ)b)` — `θ = 1/4` reaches the frontier, `θ = 0.05` gives `δ ≈ 0.42`), then
+`notes/CONJECTURES_A_B_STRATEGY_20261020.md` from "The circle-method form of B" to the end. **Banked this round:** §190 (gcd structure, `o026uz`),
+§192 (line decodability and the list decomposition, `o026va`), §198 (counterexamples in Conjecture A: (M2) false, sporadic zeros `≈ 2^{0.36N}`,
+`o026vb`); Lean `Proxigap/ApolarWindow.lean`, `RSParity.lean`, `SubgroupLocator.lean` (key equation, one-point and padding lemmas, subgroup
+mechanism; sorry-free). **Counterexample searches, all clean:** conductor-32 sweep (Poisson in orbit units, Porter–Thomas, `K(p) = 1 ± 2·10^{−5}`),
+small-field laboratory (`K ≤ 0.0017`, `θ ≥ 0.28` at margins ≥ 3), G4′ at `N = 32` (`10^8` pairs at chance; amended to G4″), far-pair energy (at or below
+random). **Running:** margin-5 certificate at `r` (`…/c8845839-…/scratchpad/lanes/G/even512/status82.sh`; if `run82_bkz60/progress.log` ends with
+COMPLETE and `findings.log` has no vector, bank `δ* < 0.490234` with `harness_even512.py`); conductor-32 sweep (lane B, resumable); polyphase–apolar
+lemma verification (lane K). **Next:** robust S at high margin via fold invariance + the polyphase–apolar lemma; the induction for separated
+families (§192); any per-condition saving `θ > 0` at one field. The lattice-reduction counterexample task was stopped by a safety classifier and
+is not to be resumed in this session. The prize is not proved.
+
 ## 2026-10-21 (session wozniak, CA14) — the renormalization step: Frobenius terms are irrelevant
 
 **Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA14 (harness `experiments/cA08_rg.py`, about 3 s). **Proved:** on the fine ideal `w^{2^{c−1}}A_c` the flip
@@ -94,7 +109,7 @@ lines whose condition is one `e_j = 0`; on the dominant line (`e₇` of 14 point
 **Open:** M1/M2 (completeness of selection rules, now including support-based reductions of special lines); `A_spor′` = growth of the
 isolated `e_j` zeros and of the recursive layer with `N`. **Next:** the recursive mechanism as a lemma across degrees; isolated `e₇` zeros vs
 `N = 64` sampling; binomial-line existence (only the safe direction holds). Two sessions write sections concurrently: check the last
-heading and `ls experiments/o026v*` immediately before writing; letter `va` is used twice. §197 (`o026ve`): the tie lemma reduces `A_spor′` for single-`e_j` windows to counting isolated solutions of linear systems on a core's elementary symmetric functions; for general windows the induced systems are quadratic, and finiteness is not settled (gate, lane R). §199 (`o026vf`): first like-for-like growth of isolated zeros, `1 → 4` and `10 → 43` from `N = 32` to `64`, five-term condition holds. Next free: §200, letter `vg` (the peer took §198). The prize is not proved.
+heading and `ls experiments/o026v*` immediately before writing; letter `va` is used twice. §197 (`o026ve`): the tie lemma reduces `A_spor′` for single-`e_j` windows to counting isolated solutions of linear systems on a core's elementary symmetric functions; for general windows the induced systems are quadratic, and finiteness is not settled (gate, lane R). §199 (`o026vf`): first like-for-like growth of isolated zeros, `1 → 4` and `10 → 43` from `N = 32` to `64`, five-term condition holds. §200 (`o026vg`): small-class lemma; §201 (`o026vh`): the d-factor Flanders lemma closes the coset-to-span step for affine-factored cosets; open (gate): `A_pos` as a classification of tie types, the step from `a_eff ≤ 1` to a listed family, the separable mixed count, and `A_spor′` including the recursive layer. **Unified target:** Conjecture L (direction note): linear subspaces of polynomials rich in divisors of `x^N − 1` come from subgroups of `D_N`, up to `2^{o(N)}`; lane G on its hyperplane case. §202 (`o026vi`): Conjecture L for hyperplanes (existence for `e_j` iff `C(t, j)` even; hard direction = anti-concentration with exponential savings); the peer's §198 refutes the `2^{o(N)}` form of `A_spor′` (sporadic zeros `≈ 2^{0.36N}`), so Conjecture A stands in its inequality form only. Harness letter `vb` is used twice (o026vb_vdc_witness, o026vb_A_counterexamples). Next free: §203, letter `vj`. The prize is not proved.
 
 ## 2026-10-20 (evening, session proxigap-05) — §181 and §182 banked; the 8193 test passed; the 2-adic descent for the sporadic part
 
