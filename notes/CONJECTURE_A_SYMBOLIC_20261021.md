@@ -505,6 +505,9 @@ At margin 2 this restates CA6 in closed form: `d` odd gives no bad set, `d ≡ 2
 | open lines, CA8(b) | 1984 | 3008 | 2496 | 2496 | 3520 | 4800 | 3520 |
 
 This supersedes the extent of CA8(c), whose criterion is the weaker one.
+* At `N = 32`, an exhaustive mod-2 test over all `3^{16}` folds finds that every line the criterion leaves open (24 at margin 3, 8 at each of margins 4–7) has
+  non-antipodal folds satisfying the full first-order equation modulo 2: `816` or `40 688` (margin 3), then `6 344, 1 408, 264, 48` per line at margins 4–7. So no mod-2
+  information beyond the closed form decides more of them. Scratch run `dirac_fold.c`, log `notes/o026_scripts/cA_mod4_20261021/dirac_fold32_raw.txt`, about 20 min.
 
 **(d) Reading `[D]`.**
 * **The open monomial lines are exactly the periodic ones.** These are the lines `(f, x^d f)` whose exponent difference is divisible by the least power of 2 above
