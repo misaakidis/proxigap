@@ -766,6 +766,41 @@ the Forney/erasure tower of §215–§216 read on pairs.
 - **What a quantitative null model must include.** Ranks of the cores' quotient windows, in pairs, together with the zero pattern of the
   structured differences.
 
+**Defects lend conditions in pairs: the singles dependence on pull-back lines (2026-10-21, owner; joint target with proxigap-fb's Key
+Lemma) `[P]`/`[D]`/`[M]`.** Scripts: `notes/o026_scripts/gcd_by_s_20261021/`.
+
+*Setting.* A level-2 pull-back line with row offset 2 (`u = δ_{p₁}`, `w = δ_{p₁+2}`), margin `a`, and `T = S ⊔ pairs(Ū)` with `s = |S|`
+singles. Write:
+- `X̃(w) = Π_{u∈Ū}(1 − uw)` and `E_S(z) = A(z²) + zB(z²)`, so `deg A = ⌊s/2⌋` and `deg B = ⌈s/2⌉ − 1`.
+
+*Lemma `[P]`.* Badness says that `E_T(z)·(1 − γz²) = (A(z²) + zB(z²))·G(z²)`, with `G(w) = X̃(w)(1 − γw)`, has a gap of length `a`. The even
+part requires a gap of `A·G`, the odd part a gap of `B·G`. So **if `G` has a gap of length `L(s) = ⌊(a + s)/2⌋` at the aligned place, then `T` is
+bad.** This says the quotient's locator coefficients are `γ`-geometric on `L + 1` consecutive terms, and it does not involve `S` at all.
+
+*The effective number of conditions `[D]`.* It is
+> `c(s) = min(a − 1, ⌊(a + s)/2⌋ − 1)`.
+
+It is checked by hand in five cases: `(a, s) = (3, 1), (3, 3), (4, 0), (4, 2), (4, 4)`, giving `1, 2, 1, 2, 3`. Equivalence (bad ⟹ `G`-gap) is the
+generic-rank statement for the filters `A, B`. So a pair-rich set with fewer than about `a − 2` singles **loses `≈ (a − s)/2` conditions**, and its
+badness depends on the quotient alone. Each pair of singles adds one condition.
+
+*Data `[M]`.* At `(N, t, a) = (32, 13, 3)`, 2000 sets per `s`, the number of sets whose minors share a degree-one prime `≥ 2⁶` (random
+margin-3 tail: 7.5):
+
+| line | `s = 1` | `s = 3` | `s = 5, 7, 13` |
+|---|---|---|---|
+| pull-back `(5, 7)` | **505**: one condition, `I(T)` principal up to units; largest prime 45 697 | 0 | 5–8 |
+| pull-back `(6, 8)` | **23**: one condition; the minor `x̃₃² − x̃₂x̃₄` is real up to a unit by the mirror law, hence of smaller norm | 0 | 3–5 |
+| generic `(6, 9)` | 0 | 2–3 for `s = 3, 5, 7` | — |
+
+The generic line shows no dependence on `s`. At margin 4 (`t = 12`) every count is 0, consistent with the predictions (≤ 2 expected,
+arriving in orbit-sized chunks).
+
+*Reading for B and for the Key Lemma.* On pull-back lines the per-condition saving of pair-rich sets is set by `c(s)`, not by `a − 1`. These are
+the structured families' reduced savings (`θ = 1/c`), now with an explicit dependence on the defect size. In descent terms, the two
+polyphase blocks `A·Q` and `B·Q` share their conditions when the filters are short. For the character-`p` side of the Key Lemma, the
+pair-rich stratum of a pull-back line is the quotient at effective margin `⌊(a + s)/2⌋`. On generic lines the defect costs nothing.
+
 **Intuition and the proof route I would bet on (2026-10-21, owner) `[D]`/`[C]`.**
 
 *Why B should hold.*
