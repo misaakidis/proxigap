@@ -363,6 +363,21 @@ every integer-valued function with a Fourier gap on `[1, h]` is `μ_{2^{⌊log�
 only the fold-invariant multisets, and every excess modulo `p` in every moment is an accident: the tower explains the characteristic-zero
 part of the whole moment hierarchy at once.
 
+## 5.995. The root-count identity: `h` conditions are one condition on the dilation orbit of the set `[P]`
+
+For a direction `ξ` with full support (`ξ_m ≠ 0`, `m ≤ h`) and a set `A`, put `g_A(c) = f_ξ(cA) = Σ_{x∈A} f_ξ(cx) = Σ_{m≤h} ξ_m p_m(A) c^m`, a
+polynomial of degree `≤ h` in the dilation `c ∈ F_p^×` with coefficients `ξ_m p_m(A)`. It vanishes identically iff `P(A) = 0`, and otherwise has at
+most `h` roots. Hence
+> **`A` is bad ⟺ `f_ξ(cA) = 0` for more than `h` dilations `c` ⟺ for every dilation:**
+the `h` window conditions are the single condition "`f_ξ` sums to zero on the set", tested along the dilation orbit `{cA}`. Counting pairs,
+> `Σ_{c ∈ F_p^×/μ_N} n_{c·ξ}(0) = e·bad_j(h) + N^{−1}·R_ξ`, `R_ξ = Σ_{A not bad} #{c ∈ F_p^× : g_A(c) = 0} ∈ [0, h·C]`,
+with `n_{c·ξ}(0) = #{A : (c·ξ)·P(A) = 0}` the one-condition counts of §4 along the diagonal orbit of §5.99. The orbit average of the
+one-condition counts is `bad_j(h)` plus the mean number of roots of the `g_A` divided by `N`; for a random polynomial of degree `h` over `F_p`
+that mean is `1`, and `(C/p)·(1 − 1/N)` is what the identity returns when `bad` takes its random value. So the `h`-condition count is encoded
+in the root statistics of `C(N, j)` polynomials of degree `h`, and B asks for their mean root count to relative precision `p^{1−h}`. The identity
+is exact and does not break the circle; it shows once more that the subgroup enters only through the sets `A ⊂ μ_N` whose dilates are tested,
+while the dilations themselves range over the whole group.
+
 ## Experiments requested (for the experiment lane)
 
 One harness, stdlib plus numpy, runtime under three minutes, docstring with the claims, asserts on the numbers.
