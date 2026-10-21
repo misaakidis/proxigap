@@ -1,3 +1,75 @@
+## 2026-10-21 CHECKPOINT (session f8, end) — Conjectures A and B: what is ≥ 90 % sure, the core problem, and how to continue
+
+**Read first.**
+1. This entry.
+2. `notes/APOLAR_FORM_20261020.md` §3¾ (the conditional form and its source list, item 5).
+3. `notes/CONJECTURES_A_B_STRATEGY_20261020.md` from "The no-go triangle" to the end (B).
+4. Round note §§213–225 (the joint A/B work).
+
+The Conjecture A session (proxigap-fb) has closed. Its last banked item is §225 (`o026wi`); next free is §226 / letter `wj`.
+
+**The problem in general form.** Take a line `u + γw` over `F_p` and RS on `μ_N`. A `t`-set `T` is bad iff its locator `σ_T`, a degree-`t`
+divisor of `X^N − 1`, is a Padé denominator (a key-equation solution) of the line's syndrome series at some `γ`. `δ*` is where the number
+of distinct bad `γ` reaches `2^{b−λ}`.
+
+**≥ 90 % sure, proved and banked `[P]`.**
+1. *Erasure descent (§215, §216).* A coset bulk plus a defect `S` is bad iff the bulk, folded one level down, is bad with the same challenge
+   for the Forney-modified pencil. Sources (D) and (E) are source (A) at a nearby rate.
+2. *Lending theorem (§223; pull-back case §221).* Factor `Q_γσ_S = X^c·h(X²)·F′`, with `h` the antipodally paired roots. A defect lends
+   `max(0, ⌊(a − deg F′)/2⌋)` conditions on complete rows. Generic lines lend nothing.
+3. *Tie lemma for every pencil (§213).* Window degrees are tropically rank one, and every lost top degree is a tie or a charge.
+4. *End windows (§218).* B holds with the exact random count for pencils supported at the window ends (bounded degree), because small
+   subgroup sums give exponential savings for `t`-subsets.
+5. *Square-root barrier (§219).* Once `p^a > |X|`, which always holds at the threshold, no bound on individual window character sums gets
+   below `√|X|`. So at the threshold B means "no accidents".
+6. *Sporadics are small-prime coincidences (§224).* Every one of the 2 176 sporadic zeros of the dominant shape at `(32, 14)` is a
+   coincidence of anti-real divisors on one small prime (17 or 7) plus a root of unity. Underlying fact: by the mirror law and Kronecker the
+   phases lie in the norm-one torus, and equality modulo roots of unity is equality of anti-real divisors.
+7. *B on average and at the horizon.* B holds for all but an explicit `2^{−(b−λ)}` fraction of admissible primes (earlier rounds), and at the
+   horizon by the norm bound.
+8. *The middle-window zero set (§220, proxigap-fb).* At `(32, 14)` it is fully classified: 723 280 zeros, 93 % dihedral or structured, 5.5 %
+   coset families, 1.45 % sporadic (10 496, equal to lane L's independent count).
+
+**≥ 90 % sure, robustly measured `[M]`** (strategy note, last sections).
+- Accidents and collisions modulo toy primes occur at the random rate for unstructured samples: pairs and triples within 1 % at `N = 32`.
+- The structured excess is fold doubling: on antipodal cores the core window matrix is `K ⊕ K`, so ranks drop in pairs.
+- Within-set gcd tails are random-like.
+- The divisor random walk predicts the sporadic count at `N = 64`: `2^{24.4}` against an independent `2^{24.5}`.
+- Charges ride the splitting frontier (primes with `v₂(ℓ − 1) ≥ log₂ N`), and they form a height-budgeted gas: one charged prime per element
+  at `N = 32`, several at 64.
+
+**The core (owner's intuition).**
+- *Structure = symmetry.* Every exponential family of bad sets is a divisor of `X^N − 1` fixed, up to a character, by a subgroup of the
+  affine group of `μ_N`. Such families descend by quotients, and `c*(ρ)` is a variational problem over these subgroups (§189: `c*(½) ≈ 3.96`,
+  within a few % of `4H(ρ)`).
+- *Everything else is an arithmetic coincidence of phases in the norm-one torus.* In characteristic 0 it needs agreement at every prime, which
+  happens only through small-prime (smooth) divisors: the sporadic layer, Conjecture A. Modulo `p` it needs agreement at one large prime: the
+  accidents, Conjecture B. Same equation, different primes.
+- *A is a delocalization statement.* The charge (divisor) distributions of bulk phases must spread going up the fold tower, so that their
+  collisions are exponentially rarer than the symmetric families. The concrete target is the energy mode lemma `E⁻ ≤ poly·N₀²`. It must
+  control cross-defect coincidences: 99.97 % of collisions are cross-defect, so a per-defect recursion is the wrong decomposition.
+- *B at the threshold is pointwise "no conspiracy at this prime".* The no-go triangle: exponential sums cap at `√|X|`; field-free rigidity
+  caps at `≈ log(N/a)` bits per condition; heights reach only the horizon. A proof needs a fourth kind of argument, while the averaged form is
+  proved. The realistic deliverable is the conditional theorem (the `δ*` formula under A and AB_θ) together with the proved regimes.
+
+**Rules for continuing.**
+- General mechanisms first, no subfamily censuses, parametric statements, status tags, one harness per banked result, no model identifiers.
+- Known dead ends:
+  - charges as an ideal gas (independence across primes);
+  - naive random merging as a null model for structured samples;
+  - Jacobi sums as resonance modes (the charges are single-prime excitations);
+  - positive-definiteness of the bulk signature distribution;
+  - any route to B at the threshold through individual character sums;
+  - lattice-reduction searches (stopped by a safety classifier; do not resume).
+- Deployed primes and Lean are on hold by the user's instruction.
+
+**Open, in order.**
+1. The energy mode lemma at small signature norms (A).
+2. Defect shapes with `s ≥ 6` singles (`r ≥ 2` non-torsion roots, `A_r`).
+3. Conjecture B at the threshold.
+
+The prize is not proved.
+
 ## 2026-10-21 (session f8, later) — fold step for pull-back lines: proved pieces and the remaining input
 
 Banked since the previous entry: §204 polyphase–apolar lemma (`o026vm`), §205 charge bound (`o026vn`), §207 elimination certificate (`o026vq`);
