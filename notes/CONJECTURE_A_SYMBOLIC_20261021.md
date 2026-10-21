@@ -1242,3 +1242,54 @@ Checked on random sets at `N = 16, 32`.
 
 **Status.** (b), (c), (d) `[P]`, with `[T]` checks; (a), (e) `[D]`. The Siegel-zero results cited are recent preprints and a blog sketch, not refereed. Harness
 `experiments/cA17_sqrt_law.py` (about 11 s). Conjecture A is not proved in general. The prize is not proved.
+
+## CA24. The Siegel-zero literature as a dictionary; exceptional cores are quadratic phenomena (a Stark analogue) `[P]`, `[D]`
+
+Source for the classical statements: [Wikipedia, "Siegel zero"](https://en.wikipedia.org/wiki/Siegel_zero), read in full, with its references to Landau, Siegel,
+Tatuzawa, Stark, Granville–Stark, Goldfeld, Colmez, Heath-Brown and Granville.
+
+**(a) Dictionary `[D]`, with the proved counterpart in each row.**
+
+| Siegel zeros | Conjecture A for monomial lines |
+|---|---|
+| an exceptional real zero `β` of `L(s, χ_D)` near 1 | a sporadic rigid core (CA19–CA21) |
+| **Landau:** at most one exceptional zero among characters of nearby moduli, by twisting with the biquadratic field `Q(√D, √D′)`: the product character `χ_Dχ_{D′}` would have to be exceptional too, and positivity forbids it | **at most one exceptional completion** of a face (CA18(c)): two completions `x, x′` would make the product `T₀ + x + x′` have a vanishing `e_k`, and the parity of `C(M − 1, k)` forbids it |
+| **Deuring–Heilbronn:** an exceptional zero repels all other zeros | **distance theorem** (CA19(b)): bad sets closer than `a` points share a core at margin `a + k` |
+| **Stark:** an exceptional zero of `ζ_K` comes from a quadratic subfield `F ⊂ K` | **(b) below:** a rigid core with fewer than `2a` singles is defined over the index-2 subfield `Q(ζ_{N/2})` |
+| class number formula `L(1, χ_D) = 2πh(D)/(w_D√|D|)`; Brauer–Siegel `log(hR) ∼ log√|Δ|` | the square-root law `C(N/2, t/2) ≍ N^{−1/4}C(N, t)^{1/2}` (CA23(b)) |
+| Siegel: `L(1, χ) ≫_ε q^{−ε}`, ineffective (lower bound at the square root) | Conjecture A: `|Z_0| ≪ N^c·|X|^{1/2}` (upper bound at the square root) |
+| **Heath-Brown:** Siegel zeros exist ⟹ infinitely many twin primes | CA23(c): Conjecture A fails ⟹ some window sum `≥ |Z_0|/2` at every degree-one prime of norm `≥ 2|X|/|Z_0|` |
+| **parity problem:** sieves cannot see the parity of `Ω(n)`; Granville: under Siegel zeros the factor 2 is sharp | the mod-2 layer cannot see signs: `x ≡ −x (mod 2)`, so `D(T) mod 2` depends only on the fold (CA9). Sporadic cores differ from structured sets only in the sign layer (CA16) |
+| Landau–Siegel "no Siegel zeros" ⟺ `L′/L(1, χ_D) = O(log|D|)` ⟺ `h(j(τ_D)) ≪ log|D|` (CM heights) | Conjecture A ⟸ square-root cancellation at one prime of norm `≈ |X|^{1/2}` (CA23(c)) |
+| OpenAI / Banks / Kerr / Green: adelic polynomial method (2026 preprints) | the multi-prime argument Conjecture A needs (CA23(e)) |
+
+In both columns the exceptional object is unique locally (Landau; isolation), repels its neighbours (Deuring–Heilbronn; distance), and descends to an index-2
+structure (Stark; (b) below). In both, the conjectured size is a square root, and methods that use one character or one prime at a time stop at that square root.
+
+**(b) Stark analogue: exceptional cores are quadratic phenomena `[P]`.** Let `σ : ζ ↦ ζ^{1+N/2}`, the generator of `Gal(Q(ζ_N)/Q(ζ_{N/2}))`. It negates the odd-exponent
+points and fixes the even ones. On an untruncated line at margin `a`:
+
+> *If `T` is bad with `s < 2a` singles, the smaller of its odd-exponent and even-exponent single classes has fewer than `a` points, and all of them are free.
+> Removing them leaves a bad set, at a higher margin, all of whose singles have one exponent parity. Such a set is fixed by `σ` (or, after the rotation by `ζ`,
+> by `σ` again), so its elementary symmetric functions lie in `Q(ζ_{N/2})` (respectively `ζ^k·Q(ζ_{N/2})`). In particular every rigid core with `s < 2a` singles
+> is defined over the index-2 subfield, up to rotation.*
+
+*Proof.* `s < 2a` makes one class smaller than `a`. If it is nonempty, the Galois flip CA19(f)(2) makes its points free. With no odd single, the odd-exponent
+points come in antipodal pairs, which `σ` swaps, and the even ones are fixed; so `σ(T) = T` and `σ(e_k(T)) = e_k(T)`. ∎
+
+Checked:
+* at `N = 16`, margins 2–5, on all 816 bad sets with `s < 2a` on untruncated lines (288 rigid, each with one class empty);
+* at `N = 64`, on all 841 rigid sets of the `s = 5` slice at margin 3 (CA20(e)). Each descends to `Q(ζ_32)`, and 126 of them (15 %) further to `Q(ζ_16)`: those fixed by `σ₁₇`.
+
+So the sporadic cores of CA20, the degenerate one and the Galois-descended one, are not accidents of the search slice. Every rigid core with fewer than `2a` singles
+lives over `Q(ζ_{N/2})`, just as every exceptional zero of a Dedekind zeta function lives on a quadratic subfield.
+
+**(c) Reading `[D]`.**
+* *Where the exceptional objects can be.* For rigid cores with `s < 2a` singles, their conditions live in a field of half the degree, `N/4` instead of `N/2` rational
+  coordinates per condition. They are therefore the cheapest accidents, as Siegel zeros are the cheapest violations of GRH.
+* *What remains.* The cores with `s ≥ 2a` singles, both classes of size at least `a`, need not descend. At `N = 32`, margin 2, the sporadic rigid sets with singles
+  split `2 + 2` are of this kind.
+* *What would be needed.* A Landau–Siegel-type statement for them: a lower bound on the arithmetic size of the window at non-zeros that is uniform in `N`. Its
+  absence is the analogue of the ineffectivity in Siegel's theorem.
+
+**Status.** (b) `[P]`, with `[T]` checks; (a), (c) `[D]`. Harness `experiments/cA18_stark.py` (about 10 s). Conjecture A is not proved in general. The prize is not proved.

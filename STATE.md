@@ -1,3 +1,16 @@
+## 2026-10-21 (session wozniak, CA24) — the Siegel-zero literature as a dictionary; a Stark analogue for exceptional cores
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA24 (harness `experiments/cA18_stark.py`, about 10 s). From the Wikipedia article on Siegel zeros:
+- Landau's "at most one exceptional zero" (biquadratic twisting) ↔ at most one exceptional completion (secant + parity);
+- Deuring–Heilbronn repulsion ↔ the distance theorem;
+- Stark (exceptional zeros come from quadratic subfields) ↔ (b);
+- class number / Brauer–Siegel ↔ the square-root law;
+- Heath-Brown's dichotomy ↔ CA23(c);
+- the sieve parity problem ↔ the mod-2 fold layer's blindness to signs.
+**Proved (b):** a bad set with fewer than `2a` singles has its minority parity class free. A rigid core with fewer than `2a` singles is fixed by
+`ζ ↦ ζ^{1+N/2}`, so it is defined over `Q(ζ_{N/2})` up to rotation. Checked on all 816 such sets at `N = 16` and all 841 rigid sets of the `N = 64` slice
+(126 descend further, to `Q(ζ_16)`). **Open:** cores with at least `a` singles in each parity class. Conjecture A is not proved in general. The prize is not proved.
+
 ## 2026-10-21 (session wozniak, CA23) — Siegel zeros: Conjecture A is the square root of the configuration space
 
 **Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA23 (harness `experiments/cA17_sqrt_law.py`, about 11 s). It uses the shape of the recent, unrefereed
