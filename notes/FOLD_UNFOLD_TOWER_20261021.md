@@ -174,6 +174,25 @@ Where the framing stops, the next structure in the same direction:
    of order `k` through their `k`-torsion; `p − 1 ≡ 2 mod 3` removes the equianharmonic structure, and a small odd factor `q | p − 1`
    is a potential source of `q`-configuration families with no characteristic-zero shadow. The TOY32 prime has `p ≡ 2 mod 3`.
 
+## 2⅞. The classification that does not go wild: Forney indices of the locator row `[P]`+`[D]`
+
+The spans `V_i = σ_{T_i}·F[X]_{<a}` are not arbitrary subspaces: they are shift-modules of a polynomial in one variable, and `F[X]` is a
+principal ideal domain. So the configuration of any number of them is classified for every `k`, by the invariant factors of a module,
+and the star-quiver wildness of §2¾ does not apply. Concretely, `Σ_i V_i` is the image of `(A_i) ↦ Σ A_iσ_{T_i}` on `(F[X]_{<a})^k`, its
+kernel is the part of the syzygy module `Syz(σ_{T_1}, …, σ_{T_k})` of row degree `< a`, and the syzygy module of a `1 × k` polynomial row is
+free of rank `k − 1` with a row-reduced basis of degrees `d_1 ≤ ⋯ ≤ d_{k−1}`, the **Forney indices** (minimal indices) of the row. By
+the predictable-degree property,
+> **`dim(V_1 + ⋯ + V_k) = k·a − Σ_{i<k} (a − d_i)⁺`**, with `Σ_i d_i = t − deg gcd(σ_{T_1}, …, σ_{T_k})`.
+So a `k`-configuration of error sets is classified, over every field, by a partition of `t − deg gcd` into `k − 1` parts. The pair law is
+the case `k = 2`, `d_1 = t − |T_1 ∩ T_2|`. Generic tuples have the most balanced partition, `d_i ≈ t/(k−1)`, hence full rank iff
+`k − 1 ≤ t/a ≈ b`; structured tuples have unbalanced partitions (pull-backs have indices divisible by `M`); and a mod-`p` accident
+of a configuration is a change of the partition at `p`, which happens iff `p` divides a subresultant of the row, i.e. a maximal minor of
+the degree-`d` Sylvester matrix of `(σ_{T_i})`. For `k = 2` these minors are products of root differences, 2-units; for `k ≥ 3` they have
+general norm. The `k`-th moment over lines is a sum over partition types with explicit weights `p^{−rank}`; the structured count of a line
+is the unbalance of the partition of its whole bad family. Conjecture B in this language: **the Forney partition of a configuration of
+locators is the same over `F_p` as over `Q` except at the random rate**, uniformly in `k`. The classification is complete; the arithmetic
+statement is unchanged.
+
 ## 3. The two inductions
 
 ### 3.1 Descent (fold): the exact recursion `[P]`
