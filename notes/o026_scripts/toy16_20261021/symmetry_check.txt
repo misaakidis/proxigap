@@ -1,0 +1,1 @@
+symmetry reduction exact on 194 random binomial pencils x 6 rungs (char 0 and the 8 primes above p)

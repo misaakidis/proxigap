@@ -1,0 +1,8 @@
+(O1) N = 8: 2652 binomial pencils (no symmetry reduction)
+  rung 1 (t = 3): max Lambda at p = 51 on ([(1, 0), (2, 0)], [(3, 0), (4, 1)]); that line: char 0 51 (53 sets), at p over embeddings [51, 51]
+  rung 2 (t = 2): max Lambda at p = 6 on ([(1, 0), (4, 0)], [(2, 0), (3, 4)]); that line: char 0 6 (6 sets), at p over embeddings [6, 6]
+  rung 3 (t = 1): max Lambda at p = 2 on ([(1, 0), (3, 0)], [(2, 0), (4, 0)]); that line: char 0 2 (2 sets), at p over embeddings [2, 2]
+(O2) fold x -> x^2: N = 8 line at rung a vs its pull-back on mu_16 at rung 2a
+  rung 1 -> 2: Lambda equal, all bad sets fold-closed 1560; Lambda equal with extra non-closed sets 506; Lambda larger 586; examples of larger (su, sw, L8, L16, non-closed sets) [([(2, 0)], [(4, 0)], 20, 36, 336), ([(2, 0)], [(1, 0), (3, 0)], 36, 48, 144), ([(2, 0)], [(1, 0), (3, 2)], 36, 48, 144)]
+  rung 2 -> 4: Lambda equal, all bad sets fold-closed 2612; Lambda equal with extra non-closed sets 40; Lambda larger 0; examples of larger (su, sw, L8, L16, non-closed sets) []
+  rung 3 -> 6: Lambda equal, all bad sets fold-closed 2652; Lambda equal with extra non-closed sets 0; Lambda larger 0; examples of larger (su, sw, L8, L16, non-closed sets) []

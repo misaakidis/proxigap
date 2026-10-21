@@ -1,0 +1,550 @@
+Bad challenges of the extremal binomial pencils, RS[F_114689, mu_16, 8], zeta -> g = 75390; threshold sqrt(p) = 338.66
+Points are g^i, written by the exponent i; z = zeta_16. Each (gamma, T) verified by interpolation.
+
+=== rung 2 (t = 6): u = x^15 + x^9, w = x^8; Lambda = 449, bad sets 497
+  gamma =      0  sets 7: {0,1,7,8,9,15} {0,2,6,8,10,14} {0,3,5,8,11,13} {1,2,5,9,10,13} {1,3,4,9,11,12} {3,6,7,11,14,15} {4,5,7,12,13,15}   gamma = e_1(T) = 0
+  gamma =   3437  sets 3: {0,2,4,8,12,14} {1,2,3,9,11,14} {2,5,7,13,14,15}   gamma = e_1(T) = +z^2 -z^6
+  gamma = 111252  sets 3: {0,4,6,8,10,12} {1,3,6,9,10,11} {5,6,7,10,13,15}   gamma = e_1(T) = -z^2 +z^6
+  gamma =    765  sets 2: {2,7,9,10,13,15} {3,6,9,11,13,14}   gamma = e_1(T) = -z^1 -z^5
+  gamma =   5889  sets 2: {1,4,6,8,9,12} {2,3,6,8,10,11}   gamma = e_1(T) = -z^0 +z^6
+  gamma =   5891  sets 2: {0,2,6,7,10,15} {0,4,5,6,12,13}   gamma = e_1(T) = +z^0 +z^6
+  gamma =   9326  sets 2: {1,2,6,8,9,14} {2,3,4,8,11,12}   gamma = e_1(T) = -z^0 +z^2
+  gamma =   9328  sets 2: {0,2,4,7,12,15} {0,2,5,6,13,14}   gamma = e_1(T) = +z^0 +z^2
+  gamma =   9826  sets 2: {0,5,6,7,8,14} {2,4,5,7,10,12}   gamma = e_1(T) = +z^5 +z^7
+  gamma =  15217  sets 2: {1,2,6,7,9,15} {2,3,5,6,11,13}   gamma = e_1(T) = +z^2 +z^6
+  gamma =  24437  sets 2: {1,6,9,11,14,15} {2,5,10,11,13,15}   gamma = e_1(T) = -z^3 -z^7
+  gamma =  32979  sets 2: {1,2,3,9,10,15} {3,5,6,13,14,15}   gamma = e_1(T) = +z^3 -z^7
+  gamma =  35028  sets 2: {0,2,8,9,10,11} {4,6,9,11,12,14}   gamma = e_1(T) = -z^1 -z^3
+  gamma =  36856  sets 2: {1,2,3,10,11,13} {1,6,7,13,14,15}   gamma = e_1(T) = +z^1 -z^5
+  gamma =  42805  sets 2: {1,3,5,7,9,15} {2,3,5,6,10,14}   gamma = e_1(T) = +z^3 +z^5
+  gamma =  43570  sets 2: {0,3,6,8,9,14} {2,3,4,9,10,12}   gamma = e_1(T) = -z^1 +z^3
+  gamma =  46682  sets 2: {1,2,6,7,10,14} {1,3,5,7,11,13}   gamma = e_1(T) = +z^1 +z^7
+  gamma =  46695  sets 2: {0,1,8,9,10,12} {3,6,10,11,12,14}   gamma = e_1(T) = -z^2 -z^4
+  gamma =  47447  sets 2: {0,2,7,8,10,13} {4,6,7,12,13,14}   gamma = e_1(T) = -z^5 +z^7
+  gamma =  49340  sets 2: {0,4,5,8,10,13} {4,6,7,10,14,15}   gamma = e_1(T) = -z^2 +z^4
+  gamma =  50132  sets 2: {0,7,8,12,14,15} {2,5,10,12,13,14}   gamma = e_1(T) = -z^4 -z^6
+  gamma =  52777  sets 2: {0,3,4,8,11,14} {1,2,4,9,10,14}   gamma = e_1(T) = +z^4 -z^6
+  gamma =  61912  sets 2: {0,3,6,8,11,12} {1,2,6,9,10,12}   gamma = e_1(T) = -z^4 +z^6
+  gamma =  64557  sets 2: {0,4,6,7,8,15} {2,4,5,6,10,13}   gamma = e_1(T) = +z^4 +z^6
+  gamma =  65349  sets 2: {0,2,5,8,12,13} {2,6,7,12,14,15}   gamma = e_1(T) = +z^2 -z^4
+  gamma =  67242  sets 2: {0,2,5,8,10,15} {4,5,6,12,14,15}   gamma = e_1(T) = +z^5 -z^7
+  gamma =  67994  sets 2: {0,1,2,4,8,9} {2,3,4,6,11,14}   gamma = e_1(T) = +z^2 +z^4
+  gamma =  68007  sets 2: {2,6,9,10,14,15} {3,5,9,11,13,15}   gamma = e_1(T) = -z^1 -z^7
+  gamma =  71119  sets 2: {0,1,6,8,11,14} {1,2,4,10,11,12}   gamma = e_1(T) = +z^1 -z^3
+  gamma =  71884  sets 2: {1,7,9,11,13,15} {2,6,10,11,13,14}   gamma = e_1(T) = -z^3 -z^5
+  gamma =  77833  sets 2: {2,3,5,9,10,11} {5,6,7,9,14,15}   gamma = e_1(T) = -z^1 +z^5
+  gamma =  79661  sets 2: {0,1,2,3,8,10} {1,3,4,6,12,14}   gamma = e_1(T) = +z^1 +z^3
+  gamma =  81710  sets 2: {1,2,7,9,10,11} {5,6,7,11,13,14}   gamma = e_1(T) = -z^3 +z^7
+  gamma =  90252  sets 2: {1,3,6,7,9,14} {2,3,5,7,10,13}   gamma = e_1(T) = +z^3 +z^7
+  gamma =  99472  sets 2: {1,7,9,10,14,15} {3,5,10,11,13,14}   gamma = e_1(T) = -z^2 -z^6
+  gamma = 104863  sets 2: {0,6,8,13,14,15} {2,4,10,12,13,15}   gamma = e_1(T) = -z^5 -z^7
+  gamma = 105361  sets 2: {4,7,8,10,12,15} {5,6,8,10,13,14}   gamma = e_1(T) = -z^0 -z^2
+  gamma = 105363  sets 2: {0,1,6,9,10,14} {0,3,4,10,11,12}   gamma = e_1(T) = +z^0 -z^2
+  gamma = 108798  sets 2: {2,7,8,10,14,15} {4,5,8,12,13,14}   gamma = e_1(T) = -z^0 -z^6
+  gamma = 108800  sets 2: {0,1,4,9,12,14} {0,2,3,10,11,14}   gamma = e_1(T) = +z^0 -z^6
+  gamma = 113924  sets 2: {1,2,5,7,10,15} {1,3,5,6,11,14}   gamma = e_1(T) = +z^1 +z^5
+  gamma =    119  sets 1: {2,3,6,8,9,12}   gamma = e_1(T) = -z^0 -z^1 +z^2 +z^3 -z^4 +z^6
+  gamma =    498  sets 1: {1,5,7,8,9,10}   gamma = e_1(T) = -z^0 -z^2 +z^5 +z^7
+  gamma =    752  sets 1: {2,3,4,7,11,13}   gamma = e_1(T) = +z^2 +z^4 -z^5 +z^7
+  gamma =   1265  sets 1: {0,3,7,9,10,11}   gamma = e_1(T) = +z^0 -z^1 -z^2 +z^7
+  gamma =   2658  sets 1: {4,5,9,10,13,15}   gamma = e_1(T) = -z^1 -z^2 +z^4 -z^7
+  gamma =   2685  sets 1: {1,5,9,12,14,15}   gamma = e_1(T) = -z^4 +z^5 -z^6 -z^7
+  gamma =   2766  sets 1: {0,2,3,4,6,9}   gamma = e_1(T) = +z^0 -z^1 +z^2 +z^3 +z^4 +z^6
+  gamma =   3125  sets 1: {1,7,10,11,12,15}   gamma = e_1(T) = +z^1 -z^2 -z^3 -z^4
+  gamma =   3877  sets 1: {0,1,7,8,11,13}   gamma = e_1(T) = +z^1 -z^3 -z^5 +z^7
+  gamma =   3890  sets 1: {1,9,10,11,12,13}   gamma = e_1(T) = -z^2 -z^3 -z^4 -z^5
+  gamma =   3937  sets 1: {0,3,5,7,11,14}   gamma = e_1(T) = +z^0 +z^5 -z^6 +z^7
+  gamma =   3998  sets 1: {0,2,6,7,12,13}   gamma = e_1(T) = +z^0 +z^2 -z^4 -z^5 +z^6 +z^7
+  gamma =   4626  sets 1: {1,2,4,6,12,15}   gamma = e_1(T) = +z^1 +z^2 +z^6 -z^7
+  gamma =   4700  sets 1: {5,7,8,9,13,14}   gamma = e_1(T) = -z^0 -z^1 -z^6 +z^7
+  gamma =   5126  sets 1: {0,1,2,5,6,10}   gamma = e_1(T) = +z^0 +z^1 +z^5 +z^6
+  gamma =   5137  sets 1: {5,6,8,10,12,15}   gamma = e_1(T) = -z^0 -z^2 -z^4 +z^5 +z^6 -z^7
+  gamma =   5778  sets 1: {0,1,3,10,12,14}   gamma = e_1(T) = +z^0 +z^1 -z^2 +z^3 -z^4 -z^6
+  gamma =   6095  sets 1: {3,4,9,11,14,15}   gamma = e_1(T) = -z^1 +z^4 -z^6 -z^7
+  gamma =   6562  sets 1: {1,5,11,12,13,14}   gamma = e_1(T) = +z^1 -z^3 -z^4 -z^6
+  gamma =   6641  sets 1: {2,4,6,7,8,13}   gamma = e_1(T) = -z^0 +z^2 +z^4 -z^5 +z^6 +z^7
+  gamma =   6656  sets 1: {0,2,6,9,10,13}   gamma = e_1(T) = +z^0 -z^1 -z^5 +z^6
+  gamma =   7154  sets 1: {0,6,7,8,9,10}   gamma = e_1(T) = -z^1 -z^2 +z^6 +z^7
+  gamma =   7327  sets 1: {7,11,12,13,14,15}   gamma = e_1(T) = -z^3 -z^4 -z^5 -z^6
+  gamma =   7784  sets 1: {0,4,5,6,10,15}   gamma = e_1(T) = +z^0 -z^2 +z^4 +z^5 +z^6 -z^7
+  gamma =   8421  sets 1: {1,3,4,8,10,14}   gamma = e_1(T) = -z^0 +z^1 -z^2 +z^3 +z^4 -z^6
+  gamma =   8455  sets 1: {1,5,10,11,14,15}   gamma = e_1(T) = +z^1 -z^2 -z^3 +z^5 -z^6 -z^7
+  gamma =   8563  sets 1: {0,1,2,4,5,12}   gamma = e_1(T) = +z^0 +z^1 +z^2 +z^5
+  gamma =   8982  sets 1: {1,3,6,7,10,13}   gamma = e_1(T) = +z^1 -z^2 +z^3 -z^5 +z^6 +z^7
+  gamma =   9016  sets 1: {0,1,6,10,11,12}   gamma = e_1(T) = +z^0 +z^1 -z^2 -z^3 -z^4 +z^6
+  gamma =   9339  sets 1: {2,8,9,10,12,15}   gamma = e_1(T) = -z^0 -z^1 -z^4 -z^7
+  gamma =   9341  sets 1: {0,6,9,12,14,15}   gamma = e_1(T) = +z^0 -z^1 -z^4 -z^7
+  gamma =   9839  sets 1: {5,6,9,10,12,14}   gamma = e_1(T) = -z^1 -z^2 -z^4 +z^5
+  gamma =   9985  sets 1: {9,10,11,13,14,15}   gamma = e_1(T) = -z^1 -z^2 -z^3 -z^5 -z^6 -z^7
+  gamma =  10093  sets 1: {0,2,4,9,12,13}   gamma = e_1(T) = +z^0 -z^1 +z^2 -z^5
+  gamma =  10591  sets 1: {0,4,7,8,9,12}   gamma = e_1(T) = -z^1 +z^7
+  gamma =  11340  sets 1: {2,3,5,6,9,15}   gamma = e_1(T) = -z^1 +z^2 +z^3 +z^5 +z^6 -z^7
+  gamma =  11659  sets 1: {1,4,6,8,10,11}   gamma = e_1(T) = -z^0 +z^1 -z^2 -z^3 +z^4 +z^6
+  gamma =  11984  sets 1: {4,6,8,9,14,15}   gamma = e_1(T) = -z^0 -z^1 +z^4 -z^7
+  gamma =  11986  sets 1: {0,2,4,9,10,15}   gamma = e_1(T) = +z^0 -z^1 +z^4 -z^7
+  gamma =  12011  sets 1: {2,5,8,12,14,15}   gamma = e_1(T) = -z^0 +z^2 -z^4 +z^5 -z^6 -z^7
+  gamma =  12419  sets 1: {1,3,4,7,12,13}   gamma = e_1(T) = +z^1 +z^3 -z^5 +z^7
+  gamma =  13216  sets 1: {2,8,10,11,12,13}   gamma = e_1(T) = -z^0 -z^3 -z^4 -z^5
+  gamma =  13218  sets 1: {0,6,11,12,13,14}   gamma = e_1(T) = +z^0 -z^3 -z^4 -z^5
+  gamma =  14028  sets 1: {0,2,7,8,9,14}   gamma = e_1(T) = -z^1 +z^2 -z^6 +z^7
+  gamma =  14312  sets 1: {1,3,4,7,10,15}   gamma = e_1(T) = +z^1 -z^2 +z^3 +z^4
+  gamma =  14658  sets 1: {0,2,4,5,14,15}   gamma = e_1(T) = +z^0 +z^2 +z^4 +z^5 -z^6 -z^7
+  gamma =  15077  sets 1: {1,3,4,9,10,13}   gamma = e_1(T) = -z^2 +z^3 +z^4 -z^5
+  gamma =  15111  sets 1: {0,6,10,11,14,15}   gamma = e_1(T) = +z^0 -z^2 -z^3 -z^7
+  gamma =  15230  sets 1: {3,6,9,11,12,15}   gamma = e_1(T) = -z^1 -z^4 +z^6 -z^7
+  gamma =  15715  sets 1: {3,5,6,7,8,11}   gamma = e_1(T) = -z^0 +z^5 +z^6 +z^7
+  gamma =  15856  sets 1: {1,2,3,7,13,14}   gamma = e_1(T) = +z^1 +z^2 +z^3 -z^5 -z^6 +z^7
+  gamma =  15861  sets 1: {4,6,8,11,13,14}   gamma = e_1(T) = -z^0 -z^3 +z^4 -z^5
+  gamma =  15863  sets 1: {0,2,4,10,11,13}   gamma = e_1(T) = +z^0 -z^3 +z^4 -z^5
+  gamma =  15890  sets 1: {0,1,2,11,12,14}   gamma = e_1(T) = +z^0 +z^1 +z^2 -z^3 -z^4 -z^6
+  gamma =  15921  sets 1: {0,4,5,8,9,14}   gamma = e_1(T) = -z^1 +z^4 +z^5 -z^6
+  gamma =  16361  sets 1: {0,4,7,8,10,11}   gamma = e_1(T) = -z^2 -z^3 +z^4 +z^7
+  gamma =  16482  sets 1: {0,5,6,7,9,13}   gamma = e_1(T) = +z^0 -z^1 +z^6 +z^7
+  gamma =  17110  sets 1: {1,4,5,6,9,15}   gamma = e_1(T) = +z^4 +z^5 +z^6 -z^7
+  gamma =  17153  sets 1: {2,7,10,11,12,14}   gamma = e_1(T) = -z^3 -z^4 -z^6 +z^7
+  gamma =  17556  sets 1: {1,3,6,8,10,12}   gamma = e_1(T) = -z^0 +z^1 -z^2 +z^3 -z^4 +z^6
+  gamma =  17749  sets 1: {1,3,4,5,13,14}   gamma = e_1(T) = +z^1 +z^3 +z^4 -z^6
+  gamma =  18514  sets 1: {3,4,7,13,14,15}   gamma = e_1(T) = +z^3 +z^4 -z^5 -z^6
+  gamma =  18533  sets 1: {1,2,4,8,11,14}   gamma = e_1(T) = -z^0 +z^1 +z^2 -z^3 +z^4 -z^6
+  gamma =  18548  sets 1: {0,4,11,12,14,15}   gamma = e_1(T) = +z^0 -z^3 -z^6 -z^7
+  gamma =  18667  sets 1: {2,5,9,12,13,15}   gamma = e_1(T) = -z^1 +z^2 -z^4 -z^7
+  gamma =  19046  sets 1: {4,5,10,11,12,14}   gamma = e_1(T) = -z^2 -z^3 +z^5 -z^6
+  gamma =  19094  sets 1: {1,2,6,7,11,13}   gamma = e_1(T) = +z^1 +z^2 -z^3 -z^5 +z^6 +z^7
+  gamma =  19154  sets 1: {0,1,2,5,7,9}   gamma = e_1(T) = +z^0 +z^2 +z^5 +z^7
+  gamma =  19165  sets 1: {5,7,8,9,12,15}   gamma = e_1(T) = -z^0 -z^1 -z^4 +z^5
+  gamma =  19167  sets 1: {0,3,5,9,11,12}   gamma = e_1(T) = +z^0 -z^1 -z^4 +z^5
+  gamma =  19917  sets 1: {2,3,7,8,9,11}   gamma = e_1(T) = -z^0 -z^1 +z^2 +z^7
+  gamma =  20203  sets 1: {0,1,3,4,6,10}   gamma = e_1(T) = +z^0 +z^1 -z^2 +z^3 +z^4 +z^6
+  gamma =  20547  sets 1: {2,3,4,5,11,15}   gamma = e_1(T) = +z^2 +z^4 +z^5 -z^7
+  gamma =  20987  sets 1: {1,4,5,6,11,13}   gamma = e_1(T) = +z^1 -z^3 +z^4 +z^6
+  gamma =  21752  sets 1: {4,6,7,11,13,15}   gamma = e_1(T) = -z^3 +z^4 -z^5 +z^6
+  gamma =  21758  sets 1: {3,6,8,12,13,14}   gamma = e_1(T) = -z^0 +z^3 -z^4 -z^5
+  gamma =  21760  sets 1: {0,2,3,10,12,13}   gamma = e_1(T) = +z^0 +z^3 -z^4 -z^5
+  gamma =  21810  sets 1: {3,4,5,8,9,11}   gamma = e_1(T) = -z^0 -z^1 +z^4 +z^5
+  gamma =  21812  sets 1: {0,4,5,7,9,15}   gamma = e_1(T) = +z^0 -z^1 +z^4 +z^5
+  gamma =  22258  sets 1: {0,3,7,8,10,12}   gamma = e_1(T) = -z^2 +z^3 -z^4 +z^7
+  gamma =  23042  sets 1: {5,7,8,11,12,13}   gamma = e_1(T) = -z^0 -z^3 -z^4 +z^7
+  gamma =  23044  sets 1: {0,1,7,9,11,12}   gamma = e_1(T) = +z^0 -z^3 -z^4 +z^7
+  gamma =  23651  sets 1: {3,6,8,10,14,15}   gamma = e_1(T) = -z^0 -z^2 +z^3 -z^7
+  gamma =  23672  sets 1: {0,1,5,8,11,15}   gamma = e_1(T) = +z^1 -z^3 +z^5 -z^7
+  gamma =  23793  sets 1: {0,2,5,6,12,15}   gamma = e_1(T) = +z^0 +z^2 -z^4 +z^5 +z^6 -z^7
+  gamma =  24403  sets 1: {2,3,4,8,10,13}   gamma = e_1(T) = -z^0 +z^3 +z^4 -z^5
+  gamma =  24405  sets 1: {0,3,4,6,13,14}   gamma = e_1(T) = +z^0 +z^3 +z^4 -z^5
+  gamma =  24424  sets 1: {1,2,4,7,11,15}   gamma = e_1(T) = +z^1 +z^2 -z^3 +z^4
+  gamma =  24430  sets 1: {1,2,3,8,12,14}   gamma = e_1(T) = -z^0 +z^1 +z^2 +z^3 -z^4 -z^6
+  gamma =  24935  sets 1: {5,7,8,10,11,15}   gamma = e_1(T) = -z^0 -z^2 -z^3 +z^5
+  gamma =  25056  sets 1: {0,5,6,8,9,12}   gamma = e_1(T) = -z^1 -z^4 +z^5 +z^6
+  gamma =  25189  sets 1: {1,2,4,9,11,13}   gamma = e_1(T) = +z^2 -z^3 +z^4 -z^5
+  gamma =  25202  sets 1: {0,8,9,11,13,15}   gamma = e_1(T) = -z^1 -z^3 -z^5 -z^7
+  gamma =  25687  sets 1: {1,4,7,8,9,11}   gamma = e_1(T) = -z^0 -z^3 +z^4 +z^7
+  gamma =  25689  sets 1: {0,4,5,7,11,13}   gamma = e_1(T) = +z^0 -z^3 +z^4 +z^7
+  gamma =  25700  sets 1: {5,8,9,10,11,13}   gamma = e_1(T) = -z^0 -z^1 -z^2 -z^3
+  gamma =  25808  sets 1: {2,4,6,7,9,12}   gamma = e_1(T) = -z^1 +z^2 +z^6 +z^7
+  gamma =  26436  sets 1: {2,4,5,6,8,15}   gamma = e_1(T) = -z^0 +z^2 +z^4 +z^5 +z^6 -z^7
+  gamma =  26884  sets 1: {1,3,5,6,12,13}   gamma = e_1(T) = +z^1 +z^3 -z^4 +z^6
+  gamma =  27077  sets 1: {0,1,2,3,4,14}   gamma = e_1(T) = +z^0 +z^1 +z^2 +z^3 +z^4 -z^6
+  gamma =  27088  sets 1: {3,4,8,12,14,15}   gamma = e_1(T) = -z^0 +z^3 -z^6 -z^7
+  gamma =  27530  sets 1: {0,1,4,10,12,13}   gamma = e_1(T) = +z^0 +z^1 -z^2 -z^5
+  gamma =  27588  sets 1: {0,3,5,8,10,14}   gamma = e_1(T) = -z^2 +z^3 +z^5 -z^6
+  gamma =  27649  sets 1: {3,6,7,12,13,15}   gamma = e_1(T) = +z^3 -z^4 -z^5 +z^6
+  gamma =  27668  sets 1: {1,2,6,8,11,12}   gamma = e_1(T) = -z^0 +z^1 +z^2 -z^3 -z^4 +z^6
+  gamma =  28340  sets 1: {2,3,4,7,10,14}   gamma = e_1(T) = +z^3 +z^4 -z^6 +z^7
+  gamma =  28374  sets 1: {0,1,5,9,11,14}   gamma = e_1(T) = +z^0 -z^3 +z^5 -z^6
+  gamma =  28777  sets 1: {1,3,5,6,10,15}   gamma = e_1(T) = +z^1 -z^2 +z^3 +z^5 +z^6 -z^7
+  gamma =  29139  sets 1: {0,7,9,11,14,15}   gamma = e_1(T) = +z^0 -z^1 -z^3 -z^6
+  gamma =  29637  sets 1: {5,7,9,10,11,14}   gamma = e_1(T) = -z^1 -z^2 -z^3 +z^5 -z^6 +z^7
+  gamma =  30307  sets 1: {3,6,9,10,13,15}   gamma = e_1(T) = -z^1 -z^2 +z^3 -z^5 +z^6 -z^7
+  gamma =  30315  sets 1: {0,1,2,4,6,11}   gamma = e_1(T) = +z^0 +z^1 +z^2 -z^3 +z^4 +z^6
+  gamma =  30321  sets 1: {1,2,3,7,12,15}   gamma = e_1(T) = +z^1 +z^2 +z^3 -z^4
+  gamma =  30326  sets 1: {4,6,8,11,12,15}   gamma = e_1(T) = -z^0 -z^3 +z^6 -z^7
+  gamma =  30826  sets 1: {0,5,6,8,10,11}   gamma = e_1(T) = -z^2 -z^3 +z^5 +z^6
+  gamma =  30967  sets 1: {0,1,2,10,13,14}   gamma = e_1(T) = +z^0 +z^1 -z^5 -z^6
+  gamma =  30978  sets 1: {8,10,12,13,14,15}   gamma = e_1(T) = -z^0 -z^2 -z^4 -z^5 -z^6 -z^7
+  gamma =  31086  sets 1: {1,2,3,9,12,13}   gamma = e_1(T) = +z^2 +z^3 -z^4 -z^5
+  gamma =  31138  sets 1: {2,4,5,6,9,14}   gamma = e_1(T) = -z^1 +z^2 +z^4 +z^5
+  gamma =  31465  sets 1: {0,1,7,8,10,14}   gamma = e_1(T) = +z^1 -z^2 -z^6 +z^7
+  gamma =  31578  sets 1: {2,4,6,7,10,11}   gamma = e_1(T) = -z^3 +z^4 +z^6 +z^7
+  gamma =  31584  sets 1: {1,3,7,8,9,12}   gamma = e_1(T) = -z^0 +z^3 -z^4 +z^7
+  gamma =  31586  sets 1: {0,3,5,7,12,13}   gamma = e_1(T) = +z^0 +z^3 -z^4 +z^7
+  gamma =  32214  sets 1: {1,3,4,5,12,15}   gamma = e_1(T) = +z^1 +z^3 +z^5 -z^7
+  gamma =  32370  sets 1: {0,2,7,8,11,12}   gamma = e_1(T) = +z^2 -z^3 -z^4 +z^7
+  gamma =  33479  sets 1: {0,3,5,7,10,15}   gamma = e_1(T) = +z^0 -z^2 +z^3 +z^5
+  gamma =  33625  sets 1: {0,4,10,13,14,15}   gamma = e_1(T) = +z^0 -z^2 +z^4 -z^5 -z^6 -z^7
+  gamma =  33744  sets 1: {3,4,9,12,13,15}   gamma = e_1(T) = -z^1 +z^3 -z^5 -z^7
+  gamma =  33763  sets 1: {2,6,8,11,14,15}   gamma = e_1(T) = -z^0 +z^2 -z^3 -z^7
+  gamma =  34229  sets 1: {3,4,5,7,8,13}   gamma = e_1(T) = -z^0 +z^3 +z^4 +z^7
+  gamma =  34231  sets 1: {0,1,3,4,7,9}   gamma = e_1(T) = +z^0 +z^3 +z^4 +z^7
+  gamma =  34244  sets 1: {0,3,5,9,10,13}   gamma = e_1(T) = +z^0 -z^1 -z^2 +z^3
+  gamma =  34263  sets 1: {0,4,5,8,11,12}   gamma = e_1(T) = -z^3 +z^5
+  gamma =  35651  sets 1: {1,2,3,5,14,15}   gamma = e_1(T) = +z^1 +z^2 +z^3 +z^5 -z^6 -z^7
+  gamma =  36104  sets 1: {1,5,10,12,13,15}   gamma = e_1(T) = +z^1 -z^2 -z^4 -z^7
+  gamma =  36212  sets 1: {0,1,2,3,6,12}   gamma = e_1(T) = +z^0 +z^1 +z^2 +z^3 -z^4 +z^6
+  gamma =  36914  sets 1: {1,3,5,8,9,14}   gamma = e_1(T) = -z^0 +z^3 +z^5 -z^6
+  gamma =  37181  sets 1: {2,3,9,13,14,15}   gamma = e_1(T) = -z^1 +z^2 +z^3 -z^5 -z^6 -z^7
+  gamma =  37354  sets 1: {1,3,7,8,10,11}   gamma = e_1(T) = -z^0 +z^1 -z^2 +z^7
+  gamma =  37475  sets 1: {2,3,6,7,10,12}   gamma = e_1(T) = +z^3 -z^4 +z^6 +z^7
+  gamma =  37679  sets 1: {3,7,8,9,14,15}   gamma = e_1(T) = -z^0 -z^1 +z^3 -z^6
+  gamma =  37700  sets 1: {0,2,5,8,11,14}   gamma = e_1(T) = +z^2 -z^3 +z^5 -z^6
+  gamma =  38121  sets 1: {0,1,7,9,10,13}   gamma = e_1(T) = +z^0 -z^2 -z^5 +z^7
+  gamma =  38855  sets 1: {1,2,3,4,6,8}   gamma = e_1(T) = -z^0 +z^1 +z^2 +z^3 +z^4 +z^6
+  gamma =  38870  sets 1: {0,3,4,6,12,15}   gamma = e_1(T) = +z^0 +z^3 +z^6 -z^7
+  gamma =  38889  sets 1: {1,2,5,6,11,15}   gamma = e_1(T) = +z^1 +z^2 -z^3 +z^5 +z^6 -z^7
+  gamma =  39368  sets 1: {3,4,5,6,10,12}   gamma = e_1(T) = -z^2 +z^3 +z^5 +z^6
+  gamma =  39514  sets 1: {3,4,10,11,13,15}   gamma = e_1(T) = -z^2 +z^4 -z^5 -z^7
+  gamma =  39541  sets 1: {1,3,11,12,14,15}   gamma = e_1(T) = +z^1 -z^4 -z^6 -z^7
+  gamma =  40152  sets 1: {1,5,6,8,9,11}   gamma = e_1(T) = -z^0 -z^3 +z^5 +z^6
+  gamma =  40419  sets 1: {2,6,9,11,13,15}   gamma = e_1(T) = -z^1 +z^2 -z^3 -z^5 +z^6 -z^7
+  gamma =  40793  sets 1: {0,1,5,7,13,14}   gamma = e_1(T) = +z^0 +z^1 -z^6 +z^7
+  gamma =  40917  sets 1: {6,7,8,9,11,15}   gamma = e_1(T) = -z^0 -z^1 -z^3 +z^6
+  gamma =  41556  sets 1: {3,7,8,11,13,14}   gamma = e_1(T) = -z^0 -z^5 -z^6 +z^7
+  gamma =  42307  sets 1: {0,2,3,6,14,15}   gamma = e_1(T) = +z^0 +z^2 +z^3 -z^7
+  gamma =  42745  sets 1: {1,2,6,8,10,13}   gamma = e_1(T) = -z^0 +z^1 -z^5 +z^6
+  gamma =  42760  sets 1: {0,6,10,12,13,15}   gamma = e_1(T) = +z^0 -z^2 -z^4 -z^5 +z^6 -z^7
+  gamma =  42951  sets 1: {1,4,9,13,14,15}   gamma = e_1(T) = +z^4 -z^5 -z^6 -z^7
+  gamma =  43245  sets 1: {1,4,6,7,10,12}   gamma = e_1(T) = +z^1 -z^2 +z^6 +z^7
+  gamma =  43557  sets 1: {0,2,3,4,7,8}   gamma = e_1(T) = +z^2 +z^3 +z^4 +z^7
+  gamma =  43591  sets 1: {0,2,5,7,11,15}   gamma = e_1(T) = +z^0 +z^2 -z^3 +z^5
+  gamma =  44356  sets 1: {0,2,5,9,11,13}   gamma = e_1(T) = +z^0 -z^1 +z^2 -z^3
+  gamma =  44854  sets 1: {0,5,7,8,9,11}   gamma = e_1(T) = -z^1 -z^3 +z^5 +z^7
+  gamma =  45403  sets 1: {4,6,8,10,13,15}   gamma = e_1(T) = -z^0 -z^2 +z^4 -z^5 +z^6 -z^7
+  gamma =  45430  sets 1: {1,6,8,12,14,15}   gamma = e_1(T) = -z^0 +z^1 -z^4 -z^7
+  gamma =  45432  sets 1: {0,1,2,10,12,15}   gamma = e_1(T) = +z^0 +z^1 -z^4 -z^7
+  gamma =  46182  sets 1: {1,2,4,8,12,13}   gamma = e_1(T) = -z^0 +z^1 +z^2 -z^5
+  gamma =  46242  sets 1: {2,3,4,5,12,14}   gamma = e_1(T) = +z^2 +z^3 +z^5 -z^6
+  gamma =  48075  sets 1: {1,2,4,8,10,15}   gamma = e_1(T) = -z^0 +z^1 +z^4 -z^7
+  gamma =  48077  sets 1: {0,1,4,6,14,15}   gamma = e_1(T) = +z^0 +z^1 +z^4 -z^7
+  gamma =  48575  sets 1: {1,4,5,6,10,14}   gamma = e_1(T) = +z^1 -z^2 +z^4 +z^5
+  gamma =  48696  sets 1: {0,1,3,5,6,9}   gamma = e_1(T) = +z^0 +z^3 +z^5 +z^6
+  gamma =  49367  sets 1: {0,1,5,8,12,14}   gamma = e_1(T) = +z^1 -z^4 +z^5 -z^6
+  gamma =  49461  sets 1: {0,3,6,7,9,15}   gamma = e_1(T) = +z^0 -z^1 +z^3 +z^6
+  gamma =  49480  sets 1: {2,4,5,6,11,12}   gamma = e_1(T) = +z^2 -z^3 +z^5 +z^6
+  gamma =  49634  sets 1: {0,2,12,13,14,15}   gamma = e_1(T) = +z^0 +z^2 -z^4 -z^5 -z^6 -z^7
+  gamma =  49959  sets 1: {3,5,6,7,9,10}   gamma = e_1(T) = -z^1 -z^2 +z^3 +z^5 +z^6 +z^7
+  gamma =  50105  sets 1: {4,6,9,10,13,14}   gamma = e_1(T) = -z^1 -z^2 +z^4 -z^5
+  gamma =  50119  sets 1: {1,2,4,7,12,14}   gamma = e_1(T) = +z^1 +z^2 -z^6 +z^7
+  gamma =  50630  sets 1: {5,7,8,10,12,14}   gamma = e_1(T) = -z^0 -z^2 -z^4 +z^5 -z^6 +z^7
+  gamma =  50897  sets 1: {0,8,9,12,13,14}   gamma = e_1(T) = -z^1 -z^4 -z^5 -z^6
+  gamma =  52086  sets 1: {1,6,9,12,13,15}   gamma = e_1(T) = -z^4 -z^5 +z^6 -z^7
+  gamma =  52131  sets 1: {2,3,5,7,8,15}   gamma = e_1(T) = -z^0 +z^2 +z^3 +z^5
+  gamma =  52277  sets 1: {2,4,8,13,14,15}   gamma = e_1(T) = -z^0 +z^2 +z^4 -z^5 -z^6 -z^7
+  gamma =  52571  sets 1: {1,5,6,7,8,13}   gamma = e_1(T) = -z^0 +z^1 +z^6 +z^7
+  gamma =  52790  sets 1: {0,8,9,10,14,15}   gamma = e_1(T) = -z^1 -z^2 -z^6 -z^7
+  gamma =  52896  sets 1: {2,3,5,8,9,13}   gamma = e_1(T) = -z^0 -z^1 +z^2 +z^3
+  gamma =  53277  sets 1: {0,4,5,7,10,14}   gamma = e_1(T) = +z^0 -z^2 +z^4 +z^5 -z^6 +z^7
+  gamma =  53338  sets 1: {0,3,6,7,11,13}   gamma = e_1(T) = +z^0 -z^5 +z^6 +z^7
+  gamma =  53396  sets 1: {3,4,5,7,9,12}   gamma = e_1(T) = -z^1 +z^3 +z^5 +z^7
+  gamma =  53966  sets 1: {1,3,4,6,11,15}   gamma = e_1(T) = +z^1 +z^4 +z^6 -z^7
+  gamma =  54618  sets 1: {1,3,10,13,14,15}   gamma = e_1(T) = +z^1 -z^2 +z^3 -z^5 -z^6 -z^7
+  gamma =  55256  sets 1: {1,3,5,8,11,12}   gamma = e_1(T) = -z^0 +z^1 -z^4 +z^5
+  gamma =  55258  sets 1: {0,1,5,7,12,15}   gamma = e_1(T) = +z^0 +z^1 -z^4 +z^5
+  gamma =  55523  sets 1: {2,3,11,12,13,15}   gamma = e_1(T) = +z^2 -z^4 -z^5 -z^7
+  gamma =  56010  sets 1: {0,1,2,3,7,11}   gamma = e_1(T) = +z^0 +z^1 +z^2 +z^7
+  gamma =  56021  sets 1: {3,7,8,11,12,15}   gamma = e_1(T) = -z^0 -z^4
+  gamma =  56023  sets 1: {0,1,5,9,12,13}   gamma = e_1(T) = +z^0 -z^4
+  gamma =  56667  sets 1: {0,8,10,11,13,14}   gamma = e_1(T) = -z^2 -z^3 -z^5 -z^6
+  gamma =  56773  sets 1: {1,2,7,8,9,13}   gamma = e_1(T) = -z^0 +z^2 -z^5 +z^7
+  gamma =  56786  sets 1: {3,8,9,11,12,13}   gamma = e_1(T) = -z^0 -z^1 -z^4 -z^5
+  gamma =  56788  sets 1: {0,7,9,12,13,15}   gamma = e_1(T) = +z^0 -z^1 -z^4 -z^5
+  gamma =  56833  sets 1: {2,3,5,7,9,14}   gamma = e_1(T) = -z^1 +z^2 +z^3 +z^5 -z^6 +z^7
+  gamma =  57286  sets 1: {5,7,9,10,12,13}   gamma = e_1(T) = -z^1 -z^2 -z^4 +z^7
+  gamma =  57403  sets 1: {1,2,4,5,13,15}   gamma = e_1(T) = +z^1 +z^2 +z^4 -z^7
+  gamma =  57856  sets 1: {1,6,10,11,13,15}   gamma = e_1(T) = +z^1 -z^2 -z^3 -z^5 +z^6 -z^7
+  gamma =  57901  sets 1: {1,4,5,7,8,15}   gamma = e_1(T) = -z^0 +z^1 +z^4 +z^5
+  gamma =  57903  sets 1: {0,1,3,4,5,11}   gamma = e_1(T) = +z^0 +z^1 +z^4 +z^5
+  gamma =  57916  sets 1: {0,1,5,9,10,15}   gamma = e_1(T) = +z^0 -z^2 +z^5 -z^7
+  gamma =  58022  sets 1: {0,2,3,5,6,8}   gamma = e_1(T) = +z^2 +z^3 +z^5 +z^6
+  gamma =  58666  sets 1: {1,4,5,8,9,13}   gamma = e_1(T) = -z^0 +z^4
+  gamma =  58668  sets 1: {0,3,4,7,11,15}   gamma = e_1(T) = +z^0 +z^4
+  gamma =  58679  sets 1: {3,8,9,10,11,15}   gamma = e_1(T) = -z^0 -z^1 -z^2 -z^7
+  gamma =  59166  sets 1: {3,4,5,7,10,11}   gamma = e_1(T) = -z^2 +z^4 +z^5 +z^7
+  gamma =  59431  sets 1: {4,7,8,9,13,15}   gamma = e_1(T) = -z^0 -z^1 +z^4 -z^5
+  gamma =  59433  sets 1: {0,3,4,9,11,13}   gamma = e_1(T) = +z^0 -z^1 +z^4 -z^5
+  gamma =  60071  sets 1: {2,5,6,7,9,11}   gamma = e_1(T) = -z^1 +z^2 -z^3 +z^5 +z^6 +z^7
+  gamma =  60723  sets 1: {3,7,9,11,12,14}   gamma = e_1(T) = -z^1 -z^4 -z^6 +z^7
+  gamma =  61293  sets 1: {1,4,11,12,13,15}   gamma = e_1(T) = +z^1 -z^3 -z^5 -z^7
+  gamma =  61351  sets 1: {3,5,8,11,14,15}   gamma = e_1(T) = -z^0 +z^5 -z^6 -z^7
+  gamma =  61412  sets 1: {2,6,8,12,13,15}   gamma = e_1(T) = -z^0 +z^2 -z^4 -z^5 +z^6 -z^7
+  gamma =  61793  sets 1: {0,1,5,10,11,13}   gamma = e_1(T) = +z^0 +z^1 -z^2 -z^3
+  gamma =  61899  sets 1: {0,1,2,6,7,8}   gamma = e_1(T) = +z^1 +z^2 +z^6 +z^7
+  gamma =  62118  sets 1: {0,5,9,13,14,15}   gamma = e_1(T) = +z^0 -z^1 -z^6 -z^7
+  gamma =  62412  sets 1: {0,5,6,7,10,12}   gamma = e_1(T) = +z^0 -z^2 -z^4 +z^5 +z^6 +z^7
+  gamma =  62558  sets 1: {0,7,10,11,13,15}   gamma = e_1(T) = +z^0 -z^2 -z^3 -z^5
+  gamma =  62603  sets 1: {1,4,5,7,9,14}   gamma = e_1(T) = +z^4 +z^5 -z^6 +z^7
+  gamma =  63792  sets 1: {0,1,4,5,6,8}   gamma = e_1(T) = +z^1 +z^4 +z^5 +z^6
+  gamma =  64059  sets 1: {0,2,4,6,13,15}   gamma = e_1(T) = +z^0 +z^2 +z^4 -z^5 +z^6 -z^7
+  gamma =  64570  sets 1: {4,6,9,10,12,15}   gamma = e_1(T) = -z^1 -z^2 +z^6 -z^7
+  gamma =  64584  sets 1: {1,2,5,6,12,14}   gamma = e_1(T) = +z^1 +z^2 -z^4 +z^5
+  gamma =  64730  sets 1: {1,2,11,13,14,15}   gamma = e_1(T) = +z^1 +z^2 -z^3 -z^5 -z^6 -z^7
+  gamma =  65055  sets 1: {4,5,6,7,8,10}   gamma = e_1(T) = -z^0 -z^2 +z^4 +z^5 +z^6 +z^7
+  gamma =  65209  sets 1: {3,4,10,12,13,14}   gamma = e_1(T) = -z^2 +z^3 -z^5 -z^6
+  gamma =  65228  sets 1: {1,7,8,11,14,15}   gamma = e_1(T) = -z^0 +z^1 -z^3 -z^6
+  gamma =  65322  sets 1: {0,4,6,8,9,13}   gamma = e_1(T) = -z^1 +z^4 -z^5 +z^6
+  gamma =  65993  sets 1: {1,8,9,11,13,14}   gamma = e_1(T) = -z^0 -z^3 -z^5 -z^6
+  gamma =  66114  sets 1: {2,6,9,12,13,14}   gamma = e_1(T) = -z^1 +z^2 -z^4 -z^5
+  gamma =  66612  sets 1: {6,7,8,9,12,14}   gamma = e_1(T) = -z^0 -z^1 -z^4 +z^7
+  gamma =  66614  sets 1: {0,2,7,9,10,12}   gamma = e_1(T) = +z^0 -z^1 -z^4 +z^7
+  gamma =  68447  sets 1: {4,6,10,11,12,13}   gamma = e_1(T) = -z^2 -z^3 -z^5 +z^6
+  gamma =  68507  sets 1: {0,4,5,9,10,12}   gamma = e_1(T) = +z^0 -z^1 -z^2 +z^5
+  gamma =  69257  sets 1: {2,4,7,8,9,10}   gamma = e_1(T) = -z^0 -z^1 +z^4 +z^7
+  gamma =  69259  sets 1: {0,4,6,7,9,14}   gamma = e_1(T) = +z^0 -z^1 +z^4 +z^7
+  gamma =  69286  sets 1: {0,2,5,7,12,14}   gamma = e_1(T) = +z^0 +z^2 -z^4 +z^5 -z^6 +z^7
+  gamma =  69835  sets 1: {0,1,3,8,13,15}   gamma = e_1(T) = +z^1 +z^3 -z^5 -z^7
+  gamma =  70333  sets 1: {1,3,5,8,10,13}   gamma = e_1(T) = -z^0 +z^1 -z^2 +z^3
+  gamma =  71098  sets 1: {3,7,8,10,13,15}   gamma = e_1(T) = -z^0 -z^2 +z^3 -z^5
+  gamma =  71132  sets 1: {0,8,10,11,12,15}   gamma = e_1(T) = -z^2 -z^3 -z^4 -z^7
+  gamma =  71444  sets 1: {2,4,9,12,14,15}   gamma = e_1(T) = -z^1 +z^2 -z^6 -z^7
+  gamma =  71738  sets 1: {1,5,6,7,9,12}   gamma = e_1(T) = -z^4 +z^5 +z^6 +z^7
+  gamma =  71929  sets 1: {2,4,5,7,8,14}   gamma = e_1(T) = -z^0 +z^2 +z^4 +z^5 -z^6 +z^7
+  gamma =  71944  sets 1: {0,2,5,9,10,14}   gamma = e_1(T) = +z^0 -z^1 +z^5 -z^6
+  gamma =  72382  sets 1: {6,7,8,10,11,14}   gamma = e_1(T) = -z^0 -z^2 -z^3 +z^7
+  gamma =  73133  sets 1: {0,3,5,6,11,15}   gamma = e_1(T) = +z^0 +z^5 +z^6 -z^7
+  gamma =  73772  sets 1: {0,1,3,7,14,15}   gamma = e_1(T) = +z^0 +z^1 +z^3 -z^6
+  gamma =  73896  sets 1: {5,6,8,9,13,15}   gamma = e_1(T) = -z^0 -z^1 +z^6 -z^7
+  gamma =  74270  sets 1: {1,3,5,7,10,14}   gamma = e_1(T) = +z^1 -z^2 +z^3 +z^5 -z^6 +z^7
+  gamma =  74537  sets 1: {0,1,3,9,13,14}   gamma = e_1(T) = +z^0 +z^3 -z^5 -z^6
+  gamma =  75148  sets 1: {3,4,6,7,9,11}   gamma = e_1(T) = -z^1 +z^4 +z^6 +z^7
+  gamma =  75175  sets 1: {2,3,5,7,11,12}   gamma = e_1(T) = +z^2 -z^4 +z^5 +z^7
+  gamma =  75321  sets 1: {2,4,11,12,13,14}   gamma = e_1(T) = +z^2 -z^3 -z^5 -z^6
+  gamma =  75800  sets 1: {3,7,9,10,13,14}   gamma = e_1(T) = -z^1 -z^2 +z^3 -z^5 -z^6 +z^7
+  gamma =  75819  sets 1: {4,7,8,11,12,14}   gamma = e_1(T) = -z^0 -z^3 -z^6 +z^7
+  gamma =  75834  sets 1: {0,9,10,11,12,14}   gamma = e_1(T) = +z^0 -z^1 -z^2 -z^3 -z^4 -z^6
+  gamma =  76568  sets 1: {1,2,5,8,9,15}   gamma = e_1(T) = -z^0 +z^2 +z^5 -z^7
+  gamma =  76989  sets 1: {0,3,6,8,10,13}   gamma = e_1(T) = -z^2 +z^3 -z^5 +z^6
+  gamma =  77010  sets 1: {0,1,6,7,11,15}   gamma = e_1(T) = +z^0 +z^1 -z^3 +z^6
+  gamma =  77214  sets 1: {2,4,10,11,14,15}   gamma = e_1(T) = -z^3 +z^4 -z^6 -z^7
+  gamma =  77335  sets 1: {0,2,3,9,11,15}   gamma = e_1(T) = +z^0 -z^1 +z^2 -z^7
+  gamma =  77508  sets 1: {1,5,6,7,10,11}   gamma = e_1(T) = +z^1 -z^2 -z^3 +z^5 +z^6 +z^7
+  gamma =  77775  sets 1: {0,1,6,9,11,13}   gamma = e_1(T) = +z^0 -z^3 -z^5 +z^6
+  gamma =  78477  sets 1: {4,8,9,10,11,14}   gamma = e_1(T) = -z^0 -z^1 -z^2 -z^3 +z^4 -z^6
+  gamma =  78585  sets 1: {2,4,5,7,9,13}   gamma = e_1(T) = -z^1 +z^2 +z^4 +z^7
+  gamma =  79038  sets 1: {6,7,9,10,11,13}   gamma = e_1(T) = -z^1 -z^2 -z^3 -z^5 +z^6 +z^7
+  gamma =  80426  sets 1: {0,3,4,8,12,13}   gamma = e_1(T) = +z^3 -z^5
+  gamma =  80445  sets 1: {1,2,5,8,11,13}   gamma = e_1(T) = -z^0 +z^1 +z^2 -z^3
+  gamma =  80458  sets 1: {1,8,9,11,12,15}   gamma = e_1(T) = -z^0 -z^3 -z^4 -z^7
+  gamma =  80460  sets 1: {0,5,11,12,13,15}   gamma = e_1(T) = +z^0 -z^3 -z^4 -z^7
+  gamma =  80926  sets 1: {0,3,6,7,10,14}   gamma = e_1(T) = +z^0 -z^2 +z^3 +z^7
+  gamma =  80945  sets 1: {1,4,5,7,11,12}   gamma = e_1(T) = +z^1 -z^3 +z^5 +z^7
+  gamma =  81064  sets 1: {2,5,6,7,8,12}   gamma = e_1(T) = -z^0 +z^2 -z^4 +z^5 +z^6 +z^7
+  gamma =  81210  sets 1: {2,7,8,11,13,15}   gamma = e_1(T) = -z^0 +z^2 -z^3 -z^5
+  gamma =  82319  sets 1: {0,3,4,8,10,15}   gamma = e_1(T) = -z^2 +z^3 +z^4 -z^7
+  gamma =  82475  sets 1: {4,7,9,11,12,13}   gamma = e_1(T) = -z^1 -z^3 -z^5 +z^7
+  gamma =  83103  sets 1: {4,5,8,11,13,15}   gamma = e_1(T) = -z^0 -z^3 +z^4 -z^7
+  gamma =  83105  sets 1: {0,1,4,9,11,15}   gamma = e_1(T) = +z^0 -z^3 +z^4 -z^7
+  gamma =  83111  sets 1: {2,3,10,12,14,15}   gamma = e_1(T) = +z^3 -z^4 -z^6 -z^7
+  gamma =  83224  sets 1: {0,2,6,8,9,15}   gamma = e_1(T) = -z^1 +z^2 +z^6 -z^7
+  gamma =  83551  sets 1: {1,6,10,12,13,14}   gamma = e_1(T) = +z^1 -z^2 -z^4 -z^5
+  gamma =  83603  sets 1: {1,4,5,9,10,11}   gamma = e_1(T) = -z^2 -z^3 +z^4 +z^5
+  gamma =  83711  sets 1: {0,2,4,5,6,7}   gamma = e_1(T) = +z^0 +z^2 +z^4 +z^5 +z^6 +z^7
+  gamma =  83722  sets 1: {2,5,6,8,9,10}   gamma = e_1(T) = -z^0 -z^1 +z^5 +z^6
+  gamma =  83863  sets 1: {0,2,3,8,13,14}   gamma = e_1(T) = +z^2 +z^3 -z^5 -z^6
+  gamma =  84363  sets 1: {0,3,4,7,12,14}   gamma = e_1(T) = +z^0 +z^3 -z^6 +z^7
+  gamma =  84368  sets 1: {4,7,9,10,11,15}   gamma = e_1(T) = -z^1 -z^2 -z^3 +z^4
+  gamma =  84374  sets 1: {3,8,9,10,12,14}   gamma = e_1(T) = -z^0 -z^1 -z^2 +z^3 -z^4 -z^6
+  gamma =  84382  sets 1: {1,2,5,7,11,14}   gamma = e_1(T) = +z^1 +z^2 -z^3 +z^5 -z^6 +z^7
+  gamma =  85052  sets 1: {1,2,3,6,13,15}   gamma = e_1(T) = +z^1 +z^2 +z^3 -z^5 +z^6 -z^7
+  gamma =  85550  sets 1: {1,3,6,7,8,15}   gamma = e_1(T) = -z^0 +z^1 +z^3 +z^6
+  gamma =  85912  sets 1: {2,7,9,11,13,14}   gamma = e_1(T) = -z^1 +z^2 -z^3 -z^5 -z^6 +z^7
+  gamma =  86315  sets 1: {1,3,6,8,9,13}   gamma = e_1(T) = -z^0 +z^3 -z^5 +z^6
+  gamma =  86349  sets 1: {2,6,10,11,12,15}   gamma = e_1(T) = -z^3 -z^4 +z^6 -z^7
+  gamma =  87021  sets 1: {0,3,4,9,10,14}   gamma = e_1(T) = +z^0 -z^1 -z^2 +z^3 +z^4 -z^6
+  gamma =  87040  sets 1: {4,5,7,11,14,15}   gamma = e_1(T) = -z^3 +z^4 +z^5 -z^6
+  gamma =  87101  sets 1: {0,2,6,8,11,13}   gamma = e_1(T) = +z^2 -z^3 -z^5 +z^6
+  gamma =  87159  sets 1: {2,4,5,8,9,12}   gamma = e_1(T) = -z^0 -z^1 +z^2 +z^5
+  gamma =  87601  sets 1: {0,4,6,7,11,12}   gamma = e_1(T) = +z^0 -z^3 +z^6 +z^7
+  gamma =  87612  sets 1: {6,8,9,10,11,12}   gamma = e_1(T) = -z^0 -z^1 -z^2 -z^3 -z^4 +z^6
+  gamma =  87805  sets 1: {4,5,9,11,13,14}   gamma = e_1(T) = -z^1 -z^3 +z^4 -z^6
+  gamma =  88253  sets 1: {0,7,10,12,13,14}   gamma = e_1(T) = +z^0 -z^2 -z^4 -z^5 -z^6 +z^7
+  gamma =  88881  sets 1: {1,4,10,12,14,15}   gamma = e_1(T) = +z^1 -z^2 -z^6 -z^7
+  gamma =  88989  sets 1: {0,1,2,3,5,13}   gamma = e_1(T) = +z^0 +z^1 +z^2 +z^3
+  gamma =  89000  sets 1: {3,5,8,12,13,15}   gamma = e_1(T) = -z^0 +z^3 -z^4 -z^7
+  gamma =  89002  sets 1: {0,1,3,9,12,15}   gamma = e_1(T) = +z^0 +z^3 -z^4 -z^7
+  gamma =  89487  sets 1: {0,1,3,5,7,8}   gamma = e_1(T) = +z^1 +z^3 +z^5 +z^7
+  gamma =  89500  sets 1: {1,3,5,9,10,12}   gamma = e_1(T) = -z^2 +z^3 -z^4 +z^5
+  gamma =  89633  sets 1: {0,1,4,8,13,14}   gamma = e_1(T) = +z^1 +z^4 -z^5 -z^6
+  gamma =  89754  sets 1: {0,2,3,7,13,15}   gamma = e_1(T) = +z^0 +z^2 +z^3 -z^5
+  gamma =  90259  sets 1: {0,4,6,9,10,11}   gamma = e_1(T) = +z^0 -z^1 -z^2 -z^3 +z^4 +z^6
+  gamma =  90265  sets 1: {3,7,9,10,12,15}   gamma = e_1(T) = -z^1 -z^2 +z^3 -z^4
+  gamma =  90284  sets 1: {5,6,8,11,12,14}   gamma = e_1(T) = -z^0 -z^3 -z^4 +z^5
+  gamma =  90286  sets 1: {0,2,5,10,11,12}   gamma = e_1(T) = +z^0 -z^3 -z^4 +z^5
+  gamma =  90896  sets 1: {4,7,8,10,13,14}   gamma = e_1(T) = -z^0 -z^2 +z^4 -z^5 -z^6 +z^7
+  gamma =  91017  sets 1: {0,3,7,8,9,13}   gamma = e_1(T) = -z^1 +z^3 -z^5 +z^7
+  gamma =  91038  sets 1: {0,2,6,7,11,14}   gamma = e_1(T) = +z^0 +z^2 -z^3 +z^7
+  gamma =  91645  sets 1: {1,3,4,8,9,15}   gamma = e_1(T) = -z^0 +z^3 +z^4 -z^7
+  gamma =  91647  sets 1: {0,3,4,5,13,15}   gamma = e_1(T) = +z^0 +z^3 +z^4 -z^7
+  gamma =  92431  sets 1: {0,2,4,8,11,15}   gamma = e_1(T) = +z^2 -z^3 +z^4 -z^7
+  gamma =  92877  sets 1: {1,7,8,12,13,15}   gamma = e_1(T) = -z^0 +z^1 -z^4 -z^5
+  gamma =  92879  sets 1: {0,1,3,11,12,13}   gamma = e_1(T) = +z^0 +z^1 -z^4 -z^5
+  gamma =  92929  sets 1: {2,4,5,8,10,11}   gamma = e_1(T) = -z^0 -z^3 +z^4 +z^5
+  gamma =  92931  sets 1: {0,4,5,6,11,14}   gamma = e_1(T) = +z^0 -z^3 +z^4 +z^5
+  gamma =  92937  sets 1: {3,5,7,12,14,15}   gamma = e_1(T) = +z^3 -z^4 +z^5 -z^6
+  gamma =  93702  sets 1: {3,5,9,12,13,14}   gamma = e_1(T) = -z^1 +z^3 -z^4 -z^6
+  gamma =  94142  sets 1: {3,7,10,11,12,13}   gamma = e_1(T) = -z^2 -z^4 -z^5 +z^7
+  gamma =  94486  sets 1: {2,8,9,11,12,14}   gamma = e_1(T) = -z^0 -z^1 +z^2 -z^3 -z^4 -z^6
+  gamma =  94772  sets 1: {0,1,3,10,11,15}   gamma = e_1(T) = +z^0 +z^1 -z^2 -z^7
+  gamma =  95522  sets 1: {1,3,4,8,11,13}   gamma = e_1(T) = -z^0 +z^1 +z^4 -z^5
+  gamma =  95524  sets 1: {0,1,4,7,13,15}   gamma = e_1(T) = +z^0 +z^1 +z^4 -z^5
+  gamma =  95535  sets 1: {1,8,9,10,13,15}   gamma = e_1(T) = -z^0 -z^2 -z^5 -z^7
+  gamma =  95595  sets 1: {3,5,9,10,14,15}   gamma = e_1(T) = -z^1 -z^2 +z^3 +z^5 -z^6 -z^7
+  gamma =  95643  sets 1: {2,3,4,6,12,13}   gamma = e_1(T) = +z^2 +z^3 -z^5 +z^6
+  gamma =  96022  sets 1: {1,4,5,7,10,13}   gamma = e_1(T) = +z^1 -z^2 +z^4 +z^7
+  gamma =  96141  sets 1: {3,4,6,7,8,12}   gamma = e_1(T) = -z^0 +z^3 +z^6 +z^7
+  gamma =  96156  sets 1: {0,3,6,9,10,12}   gamma = e_1(T) = +z^0 -z^1 -z^2 +z^3 -z^4 +z^6
+  gamma =  96175  sets 1: {5,6,7,11,12,15}   gamma = e_1(T) = -z^3 -z^4 +z^5 +z^6
+  gamma =  96940  sets 1: {5,6,9,11,12,13}   gamma = e_1(T) = -z^1 -z^3 -z^4 +z^6
+  gamma =  97133  sets 1: {0,2,4,9,11,14}   gamma = e_1(T) = +z^0 -z^1 +z^2 -z^3 +z^4 -z^6
+  gamma =  97536  sets 1: {2,3,4,6,10,15}   gamma = e_1(T) = +z^3 +z^4 +z^6 -z^7
+  gamma =  97579  sets 1: {1,7,9,12,13,14}   gamma = e_1(T) = -z^4 -z^5 -z^6 +z^7
+  gamma =  98207  sets 1: {1,5,8,13,14,15}   gamma = e_1(T) = -z^0 +z^1 -z^6 -z^7
+  gamma =  98328  sets 1: {0,2,3,8,12,15}   gamma = e_1(T) = +z^2 +z^3 -z^4 -z^7
+  gamma =  98768  sets 1: {0,1,6,8,12,13}   gamma = e_1(T) = +z^1 -z^4 -z^5 +z^6
+  gamma =  98799  sets 1: {3,4,6,8,9,10}   gamma = e_1(T) = -z^0 -z^1 -z^2 +z^3 +z^4 +z^6
+  gamma =  98826  sets 1: {2,3,5,8,10,12}   gamma = e_1(T) = -z^0 +z^3 -z^4 +z^5
+  gamma =  98828  sets 1: {0,3,5,6,12,14}   gamma = e_1(T) = +z^0 +z^3 -z^4 +z^5
+  gamma =  98833  sets 1: {5,6,9,10,11,15}   gamma = e_1(T) = -z^1 -z^2 -z^3 +z^5 +z^6 -z^7
+  gamma =  98974  sets 1: {0,3,11,13,14,15}   gamma = e_1(T) = +z^0 -z^5 -z^6 -z^7
+  gamma =  99459  sets 1: {1,3,4,7,11,14}   gamma = e_1(T) = +z^1 +z^4 -z^6 +z^7
+  gamma =  99578  sets 1: {2,3,6,7,8,14}   gamma = e_1(T) = -z^0 +z^2 +z^3 +z^7
+  gamma =  99612  sets 1: {1,2,5,9,11,12}   gamma = e_1(T) = +z^2 -z^3 -z^4 +z^5
+  gamma = 100031  sets 1: {6,7,8,10,12,13}   gamma = e_1(T) = -z^0 -z^2 -z^4 -z^5 +z^6 +z^7
+  gamma = 100377  sets 1: {2,7,9,11,12,15}   gamma = e_1(T) = -z^1 +z^2 -z^3 -z^4
+  gamma = 100661  sets 1: {0,1,6,8,10,15}   gamma = e_1(T) = +z^1 -z^2 +z^6 -z^7
+  gamma = 101471  sets 1: {3,4,5,6,8,14}   gamma = e_1(T) = -z^0 +z^3 +z^4 +z^5
+  gamma = 101473  sets 1: {0,2,3,4,5,10}   gamma = e_1(T) = +z^0 +z^3 +z^4 +z^5
+  gamma = 102270  sets 1: {4,5,9,11,12,15}   gamma = e_1(T) = -z^1 -z^3 +z^5 -z^7
+  gamma = 102678  sets 1: {0,4,6,7,10,13}   gamma = e_1(T) = +z^0 -z^2 +z^4 -z^5 +z^6 +z^7
+  gamma = 102703  sets 1: {1,2,7,8,10,12}   gamma = e_1(T) = -z^0 +z^1 -z^4 +z^7
+  gamma = 102705  sets 1: {0,1,6,7,12,14}   gamma = e_1(T) = +z^0 +z^1 -z^4 +z^7
+  gamma = 103030  sets 1: {0,2,3,9,12,14}   gamma = e_1(T) = +z^0 -z^1 +z^2 +z^3 -z^4 -z^6
+  gamma = 103349  sets 1: {1,7,10,11,13,14}   gamma = e_1(T) = +z^1 -z^2 -z^3 -z^5 -z^6 +z^7
+  gamma = 104098  sets 1: {0,1,4,8,12,15}   gamma = e_1(T) = +z^1 -z^7
+  gamma = 104596  sets 1: {1,4,5,8,10,12}   gamma = e_1(T) = -z^0 +z^1 -z^2 +z^5
+  gamma = 104704  sets 1: {1,2,3,5,6,7}   gamma = e_1(T) = +z^1 +z^2 +z^3 +z^5 +z^6 +z^7
+  gamma = 104850  sets 1: {1,2,4,6,13,14}   gamma = e_1(T) = +z^1 +z^2 +z^4 -z^5
+  gamma = 105348  sets 1: {1,4,6,7,8,14}   gamma = e_1(T) = -z^0 +z^1 +z^4 +z^7
+  gamma = 105350  sets 1: {0,1,2,4,7,10}   gamma = e_1(T) = +z^0 +z^1 +z^4 +z^7
+  gamma = 105673  sets 1: {2,3,4,8,9,14}   gamma = e_1(T) = -z^0 -z^1 +z^2 +z^3 +z^4 -z^6
+  gamma = 105707  sets 1: {2,5,9,11,14,15}   gamma = e_1(T) = -z^1 +z^2 -z^3 +z^5 -z^6 -z^7
+  gamma = 106126  sets 1: {4,8,9,10,12,13}   gamma = e_1(T) = -z^0 -z^1 -z^2 -z^5
+  gamma = 106234  sets 1: {2,3,6,7,9,13}   gamma = e_1(T) = -z^1 +z^2 +z^3 -z^5 +z^6 +z^7
+  gamma = 106268  sets 1: {0,2,6,9,11,12}   gamma = e_1(T) = +z^0 -z^1 +z^2 -z^3 -z^4 +z^6
+  gamma = 106905  sets 1: {2,7,8,12,13,14}   gamma = e_1(T) = -z^0 +z^2 -z^4 -z^5 -z^6 +z^7
+  gamma = 107362  sets 1: {3,4,5,6,7,15}   gamma = e_1(T) = +z^3 +z^4 +z^5 +z^6
+  gamma = 107535  sets 1: {0,1,2,8,14,15}   gamma = e_1(T) = +z^1 +z^2 -z^6 -z^7
+  gamma = 108033  sets 1: {1,2,5,8,10,14}   gamma = e_1(T) = -z^0 +z^1 +z^5 -z^6
+  gamma = 108048  sets 1: {0,5,10,12,14,15}   gamma = e_1(T) = +z^0 -z^2 -z^4 +z^5 -z^6 -z^7
+  gamma = 108127  sets 1: {3,4,5,6,9,13}   gamma = e_1(T) = -z^1 +z^3 +z^4 +z^6
+  gamma = 108594  sets 1: {1,3,6,7,11,12}   gamma = e_1(T) = +z^1 -z^4 +z^6 +z^7
+  gamma = 108911  sets 1: {2,4,6,8,9,11}   gamma = e_1(T) = -z^0 -z^1 +z^2 -z^3 +z^4 +z^6
+  gamma = 109552  sets 1: {0,2,4,7,13,14}   gamma = e_1(T) = +z^0 +z^2 +z^4 -z^5 -z^6 +z^7
+  gamma = 109563  sets 1: {2,8,9,10,13,14}   gamma = e_1(T) = -z^0 -z^1 -z^5 -z^6
+  gamma = 109989  sets 1: {0,1,5,6,13,15}   gamma = e_1(T) = +z^0 +z^1 +z^6 -z^7
+  gamma = 110063  sets 1: {4,7,9,10,12,14}   gamma = e_1(T) = -z^1 -z^2 -z^6 +z^7
+  gamma = 110691  sets 1: {4,5,8,10,14,15}   gamma = e_1(T) = -z^0 -z^2 +z^4 +z^5 -z^6 -z^7
+  gamma = 110752  sets 1: {3,6,8,11,13,15}   gamma = e_1(T) = -z^0 -z^5 +z^6 -z^7
+  gamma = 110799  sets 1: {1,2,3,4,5,9}   gamma = e_1(T) = +z^2 +z^3 +z^4 +z^5
+  gamma = 110812  sets 1: {0,3,5,8,9,15}   gamma = e_1(T) = -z^1 +z^3 +z^5 -z^7
+  gamma = 111564  sets 1: {2,3,4,7,9,15}   gamma = e_1(T) = -z^1 +z^2 +z^3 +z^4
+  gamma = 111923  sets 1: {1,8,10,11,12,14}   gamma = e_1(T) = -z^0 +z^1 -z^2 -z^3 -z^4 -z^6
+  gamma = 112004  sets 1: {1,4,6,7,9,13}   gamma = e_1(T) = +z^4 -z^5 +z^6 +z^7
+  gamma = 112031  sets 1: {1,2,5,7,12,13}   gamma = e_1(T) = +z^1 +z^2 -z^4 +z^7
+  gamma = 113424  sets 1: {1,2,3,8,11,15}   gamma = e_1(T) = -z^0 +z^1 +z^2 -z^7
+  gamma = 113937  sets 1: {3,5,10,11,12,15}   gamma = e_1(T) = -z^2 -z^4 +z^5 -z^7
+  gamma = 114191  sets 1: {0,1,2,9,13,15}   gamma = e_1(T) = +z^0 +z^2 -z^5 -z^7
+  gamma = 114570  sets 1: {0,1,4,10,11,14}   gamma = e_1(T) = +z^0 +z^1 -z^2 -z^3 +z^4 -z^6
+
+=== rung 3 (t = 5): u = x^15 + x^8, w = x^13 + x^10; Lambda = 22, bad sets 23
+  gamma = 114688  sets 2: {1,5,9,12,13} {3,4,7,11,15}
+  gamma =      1  sets 1: {0,2,6,10,14}
+  gamma =   3436  sets 1: {0,1,7,9,15}
+  gamma =   3438  sets 1: {0,4,6,10,12}
+  gamma =   7153  sets 1: {0,4,5,11,12}
+  gamma =  10590  sets 1: {0,6,7,9,10}
+  gamma =  20236  sets 1: {0,3,7,9,13}
+  gamma =  34262  sets 1: {0,2,5,11,14}
+  gamma =  37699  sets 1: {0,1,4,12,15}
+  gamma =  48292  sets 1: {0,1,3,13,15}
+  gamma =  49883  sets 1: {0,1,2,14,15}
+  gamma =  51064  sets 1: {0,2,7,9,14}
+  gamma =  62322  sets 1: {0,3,6,10,13}
+  gamma =  66121  sets 1: {0,5,6,10,11}
+  gamma =  73273  sets 1: {0,5,7,9,11}
+  gamma =  80425  sets 1: {0,2,3,13,14}
+  gamma =  83862  sets 1: {0,4,7,9,12}
+  gamma =  87581  sets 1: {0,1,5,11,15}
+  gamma = 100660  sets 1: {0,3,4,12,13}
+  gamma = 104097  sets 1: {0,1,6,10,15}
+  gamma = 111251  sets 1: {0,3,5,11,13}
+  gamma = 111253  sets 1: {0,2,4,12,14}
+
+=== rung 3 (t = 5): u = x^13 + x^10, w = x^15 + x^8; Lambda = 22, bad sets 23
+  gamma = 114688  sets 2: {1,5,9,12,13} {3,4,7,11,15}
+  gamma =      1  sets 1: {0,2,6,10,14}
+  gamma =   3436  sets 1: {0,4,6,10,12}
+  gamma =   3438  sets 1: {0,1,7,9,15}
+  gamma =   7153  sets 1: {0,2,3,13,14}
+  gamma =  10590  sets 1: {0,1,4,12,15}
+  gamma =  27108  sets 1: {0,3,7,9,13}
+  gamma =  34262  sets 1: {0,3,4,12,13}
+  gamma =  37699  sets 1: {0,6,7,9,10}
+  gamma =  41416  sets 1: {0,1,3,13,15}
+  gamma =  52007  sets 1: {0,1,2,14,15}
+  gamma =  55806  sets 1: {0,2,7,9,14}
+  gamma =  60190  sets 1: {0,5,6,10,11}
+  gamma =  61371  sets 1: {0,3,6,10,13}
+  gamma =  66397  sets 1: {0,5,7,9,11}
+  gamma =  80425  sets 1: {0,4,5,11,12}
+  gamma =  83862  sets 1: {0,1,6,10,15}
+  gamma =  94453  sets 1: {0,1,5,11,15}
+  gamma = 100660  sets 1: {0,2,5,11,14}
+  gamma = 104097  sets 1: {0,4,7,9,12}
+  gamma = 111251  sets 1: {0,2,4,12,14}
+  gamma = 111253  sets 1: {0,3,5,11,13}
+
+=== rung 4 (t = 4): u = x^15 + x^9, w = x^13 + z^8·x^11; Lambda = 6, bad sets 6
+  gamma =  40805  sets 1: {2,5,10,13}
+  gamma =  43450  sets 1: {6,7,14,15}
+  gamma =  56022  sets 1: {1,5,9,13}
+  gamma =  58667  sets 1: {3,7,11,15}
+  gamma =  71239  sets 1: {1,2,9,10}
+  gamma =  73884  sets 1: {3,6,11,14}
+
+=== rung 4 (t = 4): u = x^13 + x^11, w = x^15 + z^8·x^9; Lambda = 6, bad sets 6
+  gamma =  40805  sets 1: {2,3,10,11}
+  gamma =  43450  sets 1: {1,6,9,14}
+  gamma =  56022  sets 1: {1,5,9,13}
+  gamma =  58667  sets 1: {3,7,11,15}
+  gamma =  71239  sets 1: {2,7,10,15}
+  gamma =  73884  sets 1: {5,6,13,14}
+
+=== rung 5 (t = 3): u = x^15 + x^11, w = x^14 + x^10; Lambda = 4, bad sets 4
+  gamma =      1  sets 1: {0,4,12}
+  gamma =  56022  sets 1: {0,8,12}
+  gamma =  58667  sets 1: {0,4,8}
+  gamma = 114688  sets 1: {4,8,12}
+
+=== rung 5 (t = 3): u = x^15 + x^11, w = x^12 + x^8; Lambda = 4, bad sets 4
+  gamma =      1  sets 1: {0,4,12}
+  gamma =  56022  sets 1: {0,4,8}
+  gamma =  58667  sets 1: {0,8,12}
+  gamma = 114688  sets 1: {4,8,12}
+
+=== rung 5 (t = 3): u = x^14 + x^10, w = x^15 + x^11; Lambda = 4, bad sets 4
+  gamma =      1  sets 1: {0,4,12}
+  gamma =  56022  sets 1: {0,4,8}
+  gamma =  58667  sets 1: {0,8,12}
+  gamma = 114688  sets 1: {4,8,12}
+
+=== rung 5 (t = 3): u = x^14 + x^10, w = x^13 + x^9; Lambda = 4, bad sets 4
+  gamma =      1  sets 1: {0,4,12}
+  gamma =  56022  sets 1: {0,8,12}
+  gamma =  58667  sets 1: {0,4,8}
+  gamma = 114688  sets 1: {4,8,12}
+
+=== rung 6 (t = 2): u = x^15 + x^11, w = x^13 + x^9; Lambda = 2, bad sets 2
+  gamma =      1  sets 1: {0,8}
+  gamma = 114688  sets 1: {4,12}
+
+=== rung 6 (t = 2): u = x^14 + x^10, w = x^12 + x^8; Lambda = 2, bad sets 2
+  gamma =      1  sets 1: {0,8}
+  gamma = 114688  sets 1: {4,12}
+

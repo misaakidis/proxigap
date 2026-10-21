@@ -1,0 +1,4 @@
+p 114689 N 32 a 4 t 12: bad sets 497, Lambda 449
+p 114689 N 32 a 6 t 10: bad sets 23, Lambda 22
+p 114689 N 32 a 8 t 8: bad sets 6, Lambda 6
+done
