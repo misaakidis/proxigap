@@ -47,6 +47,31 @@ The horizon is a conductor, and it depends on the gap `g = 1 − ρ − δ` only
 
 ---
 
+## 1½. The one object at three places (2026-10-21, later) `[D]`
+
+**The line can be removed.** By the tube reduction (corpus `M.mca_bounded_by_gapped_set_count`, the AG chain's step 0), the worst case
+over all lines is controlled by one line-free count:
+> `ε(δ) ≤ poly(N)·max_j N(p; N, j, h)`, `N(p; N, j, h) = #{A ⊂ μ_N : |A| = j, e_1(A) = ⋯ = e_h(A) = 0 over F_p}`.
+So the general object is the set of `N`-torsion points of `G_m^j`, modulo permutation, on the single variety
+`X_h = {e_1 = ⋯ = e_h = 0}`, read at each place:
+- **archimedean / characteristic 0**: torsion points *on* `X_h`. Laurent: torsion cosets (the fold and orbit families, the Landau list)
+  plus isolated points; at 2-power `N` isolated points are decided by Lam–Leung antipodal balance, since the relation module of
+  2-power roots of unity has no exotic vanishing sums.
+- **the prime above 2**: the valuations of the records, exact by Lucas and Kummer through `e_m(T) = Σ_k C(t−k, m−k) e_k(T − 1)`; the
+  fold is the Frobenius lift; the ultrametric tree is the only invariant of the orbit monoid.
+- **the field prime `p`**: torsion points *near* `X_h`, within `𝔭`-adic distance `1/p`. Qualitatively Tate–Voloch (torsion cannot be
+  `p`-adically close to a variety it does not lie on); quantitatively, the count at rate `p^{−h}`, which is Conjecture B.
+- **all primes**: the product formula ties the places (budget, square norm), Chebotarev places each prime at its rung, the prime number
+  theorem governs the tail.
+
+**Survival rule** (corpus `K.cyclotomic.rank_core_and_k_are_torsion_on_and_near_the_variety`): a statement holds over `F_p` iff its proof
+is pure incidence; over `Q` iff it uses the product formula. Every all-primes law in this note is of the second kind and is slack by
+`p^{h−1}` at the field prime; B needs the first kind. Its physical mechanism is the one the deployed system itself names
+(`L.cghll26_stwo`, Appendix A.5): a prime field has no additive subspaces, so the small multiplicative subgroup `μ_N` cannot be additively
+structured, which is the sum-product phenomenon at `|μ_N| ≈ p^{0.08}`, where the known bounds (Bourgain–Glibichuk–Konyagin) save
+`7·10^{−4}` bits of the needed hundreds. The amplification lemma does not rescue this: its baseline `r^{−j}(1 − r)^{−N}` is itself
+exponentially above `C(N, j)`, so it needs a constant-factor saving `η < 1 − τ`, not a relative one.
+
 ## 2. Octaves and orbits: are they a symmetry?
 
 The endomorphisms of `μ_N` are `x ↦ x^m`, `m ∈ Z/N`, the monoid `(Z/N, ·)`. It splits:
