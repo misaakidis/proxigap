@@ -2,7 +2,7 @@
 """
 o026vw — symmetry census of the middle-window zeros with baselines, and the induction from the horizon (round note §214).
 
-Runtime: about 2 min.  numpy, sympy.
+Runtime: about 4 min.  numpy, sympy.
 
 Setting.  N = 32, t = 14, window e_7; the dominant sporadic shape of §198 ("5 antipodal pairs + 4 singles"): T = R ⊔ ±sqrt(Q), R an
 antipodal-free 4-set (the singles), Q ⊂ Z/16 a 5-set (the squares of the pairs).  The window is e_2(Q) e_3(R) = e_3(Q) e_1(R) (Graeffe).
@@ -27,6 +27,10 @@ Claims.
 (4) [M] One level above the horizon (level 32, |Q| = 13, u = e_6(Q)), 3 000 sampled bulks: 76 (2.5 %) satisfy the condition; 73 have 2-power
     norm, and every odd factor is p^2 with p = ±1 mod 32 (a prime fixed by the reflection, or a conjugate pair; 35 of 425 in a scratch
     sample of 20 000).
+
+(5) [M] Conductor 64, the same shape (13 pairs + 4 singles), 30 000 sampled bulks (seed 13), all antipodal-free 4-sets per bulk: 45 656 zeros, all
+    with singles in the three classes (43 444 reflection-symmetric, 254 with reflection-symmetric squares, 1 958 in one parity class), and
+    none over the 471 040 of 575 360 singles (81.9 %) outside them, against about 37 400 expected if zeros were spread like the singles.
 
 The prize is not proved.
 """
@@ -221,7 +225,70 @@ def main():
             assert e % 2 == 0 and p % 32 in (1, 31), (p, e)
     print("(4) level 32: %d of 3000 sampled bulks have a fixed ideal; %d of them with an odd part, all squares of primes = ±1 mod 32"
           % (fx, sum(1 for f in odd if f)))
+    z64, b64 = census64(30000, 13)
+    assert b64 == {"R refl": 28800, "R^2 refl": 30464, "one parity class": 45056, "none": 471040}, b64
+    assert z64 == {"R refl": 43444, "one parity class": 1958, "R^2 refl": 254}, z64
+    print("(5) N = 64, 30000 sampled bulks: zeros by class of the singles %s; none over the %d singles outside the classes"
+          % (z64, b64["none"]))
     print("The prize is not proved.")
+
+
+def census64(samples, seed):
+    n, hh = 64, 32
+    t = n // 2 - 2
+    j = t // 2
+    q, k1 = j - 2, (j - 1) // 2
+    k0 = k1 - 1
+    zs = [root(n, p) for p in P]
+
+    def es(exps, k, i):
+        e = [1] + [0] * k
+        for a in exps:
+            v = pow(zs[i], a % n, P[i])
+            for r in range(k, 0, -1):
+                e[r] = (e[r] + e[r - 1] * v) % P[i]
+        return e
+
+    def kl(R):
+        if refl(R, n):
+            return "R refl"
+        if refl([x % hh for x in R], hh):
+            return "R^2 refl"
+        if len({x % 2 for x in R}) == 1:
+            return "one parity class"
+        return "none"
+
+    keys, base = defaultdict(list), Counter()
+    for S in itertools.combinations(range(hh), 4):
+        for sg in range(16):
+            ex = tuple(S[i] + (hh if (sg >> i) & 1 else 0) for i in range(4))
+            base[kl(ex)] += 1
+            key = []
+            for i in range(2):
+                e = es(ex, 3, i)
+                if e[1] == 0:
+                    key = None
+                    break
+                key.append(e[3] * pow(e[1], P[i] - 2, P[i]) % P[i])
+            if key:
+                keys[tuple(key)].append((frozenset(S), ex))
+    rng = random.Random(seed)
+    zeros = Counter()
+    for _ in range(samples):
+        Q = tuple(sorted(rng.sample(range(hh), q)))
+        key = []
+        for i in range(2):
+            e = es([2 * s for s in Q], k1, i)
+            if e[k0] == 0:
+                key = None
+                break
+            key.append(e[k1] * pow(e[k0], P[i] - 2, P[i]) % P[i])
+        if not key:
+            continue
+        for S, ex in keys.get(tuple(key), ()):
+            if not (S & set(Q)):
+                zeros[kl(ex)] += 1
+    return dict(zeros), dict(base)
 
 
 if __name__ == "__main__":
