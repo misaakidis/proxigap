@@ -1,3 +1,14 @@
+## 2026-10-21 (session wozniak, CA9) — the window Newton identity; the descent theorem in one line; the exact mod-4 count
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA9 (harness `experiments/cA04_window_newton.py`, about 35 s, helper `cA04_z4count.c`). **Proved:**
+`(j+j′)D_{j,j′} = Σ_m(−1)^{m−1}p_m(T)(D_{j−m,j′} + D_{j,j′−m})` exactly; mod 2 every odd window lies in the ideal of `s = p_1(singles)`. Flipping a single `x`
+changes `D` by `2x·W(T∖x)` mod 4 (`W = e_{j−2}e_{j′+1} − e_je_{j′−1}`), so `D̄(F) = ℓ_F(s)` for one `F_2`-linear operator `ℓ_F`. CA6's two parities are the value and
+derivative at `u = 1` of one polynomial `C⁰(u)` and are equal (`κ₁ = κ₂`). If `κ = 1`, `ℓ_F` is injective, which is the whole descent theorem in three lines.
+The exact mod-4 count is `C(N/2,t/2) + Σ_F [consistent]·2^{dim ker ℓ_F}`, reproducing every mod-4 count at `N = 16, 32`. `[X]` the header clause
+"`max|𝓕| ≍ C(N/2,t/2)`": `e_7` at `N = 32` has a coset family 47 times larger. **Open:** `κ = 0`, where `ℓ_F` has no leading term. Its generic kernel is
+`2log₂(N/2) − 1` on about a quarter of those windows (tame: `e_3`, `D_{3,6}`, `D_{4,7}` at `N = 32`) and linear on the wild ones (`e_7`, `e_15`). Conjecture A
+is not proved in general. The prize is not proved.
+
 ## 2026-10-21 (session wozniak, night) — CA8: odd t and every margin; the descent decides 50–75 % of monomial lines
 
 **Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA8 (harness `experiments/cA03_margins.py`, about 45 s). **Proved:** for odd `t`, a window with

@@ -12,6 +12,9 @@ the subexponential count `A_spor′` is false. What survives, and what this note
 > `|Z_0(ℓ)| ≤ N^{c}·max|𝓕|`, with `max|𝓕| ≍ C(N/2, t/2)` at rate ½ and margin `O(1)`,
 
 that is, every zero carries at most half of the `N` bits of a subset, up to polynomial factors.
+`[X]` (CA9(g)) The clause "`max|𝓕| ≍ C(N/2, t/2)`" is false in general: the largest family depends on the line. At `N = 32`, `t = 14`, the
+window `e_7` vanishes on every (coset of `μ_8`) ∪ (6 further points), a family of `4·C(24, 6) = 538 384` sets, 47 times `C(16, 7)`. The target is
+`|Z_0(ℓ)| ≤ N^c·max|𝓕(ℓ)|` with the maximum taken over the families of the given line; `C(N/2, t/2)` is a lower bound for it on every odd window.
 
 ---
 
@@ -263,3 +266,80 @@ quarter, in the one form where every remaining family lives.
 
 **Status.** (a), (b) `[P]`; (c) `[T]`; (d) `[D]`. Conjecture A is not proved in general. The prize is not proved.
 
+
+## CA9. The window Newton identity: the descent in one line, and the exact mod-4 count `[P]`
+
+**(a) Window Newton identity `[P]`.** For every finite `T` and every window `D_{a,b} := e_ae_b − e_{a−1}e_{b+1} = [y^az^{b+1}](z − y)E(y)E(z)`,
+
+> `(j + j′)·D_{j,j′} = Σ_{m≥1} (−1)^{m−1} p_m(T)·(D_{j−m,j′} + D_{j,j′−m})`,  `p_m(T) = Σ_{x∈T} x^m`.
+
+*Proof.* Apply the Euler operator `y∂_y + z∂_z` to `(z − y)E(y)E(z)`. On `y^jz^{j′+1}` it multiplies by `j + j′ + 1`. On the right it gives
+`(z−y)E(y)E(z)·(1 + Σ_m(−1)^{m−1}p_m(y^m + z^m))`, because `yE′/E = Σ_m(−1)^{m−1}p_my^m`, and `[y^jz^{j′+1}](y^m + z^m)(z − y)E(y)E(z) = D_{j−m,j′} + D_{j,j′−m}`. ∎
+
+Modulo 2, `p_m(T) ≡ p_m(S1)` (a double contributes `2x^m`), and for an odd window `j + j′` is a unit, so `D̄ = Σ_m p_m(S1)·(D̄_{j−m,j′} + D̄_{j,j′−m})`.
+Every `p_m(S1)` is a Galois conjugate of `s := p_1(S1) = Σ_{r∈S1} g^r` raised to a power of 2 (`p_{2^e m′} = σ_{m′}(s)^{2^e}`). Since `A` is local with
+ideals `(w^v)`, **`D̄ ∈ s·A` for every odd window and every fold.**
+
+**(b) The flip operator `[P]`.** Let `x ∈ T` be a single. Replacing `x` by `−x` changes `D_{j,j′}` by `2x·W_{j,j′}(T ∖ x)` modulo 4, where
+`W_{j,j′} := e_{j−2}e_{j′+1} − e_je_{j′−1}` is the same window with its columns three apart. (Indeed `E_{T′} = E_T − 2xyE_{T∖x}`; expanding the two products,
+the middle terms cancel in pairs.) So the linear map of CA5(b) is
+
+> `ℓ_F(b) = Σ_{r∈B} g^r·W̄(F ∖ r) = Σ_{r∈B} C_F(g^r)`, with `C_F(u) := [y^jz^{j′+1}](y+z)²Ē(y)Ē(z)·u/((1+uy)(1+uz)) = Σ_{m≥1}(D̄_{j−m,j′} + D̄_{j,j′−m})u^m`.
+
+The second form holds because `Ē/(1 + g^ry) = Ē_{F∖r}` for `r ∈ F`. Identity (a) then reads **`D̄(F) = ℓ_F(s)`**: the window of a fold is the flip
+operator applied to the sum of its singles. Flipping all singles sends `T` to `−T` and negates `D`.
+
+**(c) One parity `[P]`.** For every fold, `ε(C_F(u)) = C⁰(u) := [y^jz^{j′+1}](y+z)²(1+y)^t(1+z)^t·u/((1+uy)(1+uz)) ∈ F_2[u]`. Its value and its derivative
+at `u = 1` are the two parities of CA6.
+* `C⁰(1) = κ₁`.
+* `C⁰′(1) = κ₂`, because `d/du[u/((1+uy)(1+uz))] = (1 + u²yz)/((1+uy)(1+uz))²` in characteristic 2.
+
+The two are equal for even `t`. Their difference is `κ₁ − κ₂ = [y^jz^{j′+1}](y+z)³(1+y)^{t−2}(1+z)^{t−2}`. Every monomial of
+`(y+z)³(1+y²)^{t/2−1}(1+z²)^{t/2−1}` has odd total degree, while `j + j′ + 1` is even, so the coefficient is zero. Write **`κ := κ₁ = κ₂`**. Checked for all even
+`t < 160`.
+
+**(d) Theorem (the descent in one line).** If `κ = 1`, then for every fold `F` the operator `ℓ_F` is injective on `A`. Hence `D̄(F) = ℓ_F(s) ≠ 0`
+unless `S1 = ∅`, and `v_w(D̄(F)) = v_w(s)`.
+*Proof.* Write `ℓ_F(b) = Σ_m C_m·p_m(b)` with `p_m = Fr^e∘σ_{m′}`, which is additive.
+* If `v(b) ≥ 1`: `σ_{m′}(b) − b` and `Fr^e(b)` (`e ≥ 1`) have valuation `> v(b)`. So `ℓ_F(b) ≡ C′_F(1)·b mod w^{v(b)+1}`, and `ε(C′_F(1)) = κ₂ = 1`.
+* If `v(b) = 0`: `ε(ℓ_F(b)) = ε(C_F(1))·ε(b) = κ₁ = 1`.
+
+Either way `v(ℓ_F(b)) = v(b) < M`. ∎
+
+This is CA6 without the tower: the tower's binary number `2^{a−1} + 2^{c−1} + ⋯` is `v_w(s)`, read digit by digit. For odd `t`, `s` is a unit, and the same line gives the `κ₁` half of CA8(a).
+Checked: `ℓ_F` has rank `M` on random folds for every `κ = 1` window at `N = 32`, and for 24 of them at `N = 64`. At `N = 32`, `v_w(D̄) ≥ v_w(s)` on every
+window, with equality exactly when `κ = 1`.
+
+**(e) The exact mod-4 count `[P]`, numbers `[T]`.** By (b) and CA5(b),
+
+> `|Z_4(D)| = C(M, t/2) + Σ_{F : S1 ≠ ∅, ℓ_F(s) = 0} [τ_F ∈ ℓ_F(V_{S1})]·2^{dim ker(ℓ_F|V_{S1})}`, with `V_{S1} = span{g^r : r ∈ S1}` and `τ_F = D(T_F)/2 mod 2`
+> for one base point `T_F` of the fold.
+
+`s ∈ ker` on every surviving fold. Checked: the formula equals the brute-force mod-4 count on all 12 odd windows at `N = 16`. At `N = 32` it reproduces all
+nine mod-4 counts of CA5(c) (all `3^16` folds, about 25 s). On the open windows at `N = 32` (kernel census: scratch run `kerL.c`, log
+`notes/o026_scripts/cA_mod4_20261021/kerL32_raw.txt`):
+
+| window | `e_3` | `e_7` | `D_{2,9}` | `D_{5,8}` |
+|---|---|---|---|---|
+| surviving non-antipodal folds | 19 080 | 365 544 | 347 112 | 18 632 |
+| largest `dim ker(ℓ_F|V_{S1})` | 5 | 10 | 9 | 7 |
+| `Σ 2^{dim ker}` over them | 70 240 | 3 829 280 | 3 242 528 | 79 072 |
+| non-antipodal mod-4 zeros (after `[τ_F ∈ im]`) | 16 608 | 892 960 | 556 832 | 11 616 |
+
+**(f) What remains: one operator with no leading term `[D]`, kernels `[T]`.** When `κ = 0`, `ε(C_F(1)) = ε(C′_F(1)) = 0`, so `ℓ_F` raises every valuation.
+Both layers, the fold condition `ℓ_F(s) = 0` and the sign count `2^{dim ker}`, are then decided by its next terms.
+
+The generic part of the operator is `ℓ⁰(g^r) := C⁰(g^r)`. Example: at `t = 2^m − 2`, `e_{2^e−1}` has `C⁰(u) = u(1+u)^{2^e−2} = Σ_{o odd < 2^e} u^o`, so
+`ℓ⁰ = Σ_{o odd < 2^e} σ_o` acts level by level on `Z/M = ⊔_v 2^v(Z/2^{m−v})^×` as multiplication by `τ = Σ_o[o]` in `F_2[(Z/2^{m−v})^×]`.
+* For `e_3`, `τ = 1 + [3]`, and the kernel is the `⟨3⟩`-fixed part: `dim ker ℓ⁰ = 2log₂M − 1` (two `⟨3⟩`-orbits on each level with `m − v ≥ 3`, one on the other three). This is a sign layer of polynomial size.
+* For `e_7` at `M = 16`, `τ = (1 + [5])(1 + [−1][5²])`, and the kernel has dimension `5 + 3 + 2 + 1 + 1 = 12`.
+
+Over all `κ = 0` windows, `dim ker ℓ⁰` takes its least value `2log₂M − 1` on 8 of 24 (`N = 32`), 32 of 112 (`N = 64`) and 128 of 480 (`N = 128`). At `N = 32`
+these are `e_3`, `D_{3,6}`, `D_{4,7}` (call them **tame**). The largest values are `12, 26, 54` (`e_7`, `e_15`, …; **wild**).
+
+The coset family of (g) is the extreme case: there `W̄(F ∖ r) = ē_6(F ∖ r) = 0` for every single, so `ℓ_F|V_{S1} = 0` and every sign is free.
+
+**(g)** The `[X]` of the header: `max|𝓕|` is line-dependent (harness claim (6)).
+
+**Status.** (a)–(d) `[P]`; the formula in (e) `[P]`, its numbers `[T]`; (f) `[D]` with the kernel dimensions `[T]`. Harness `experiments/cA04_window_newton.py`
+(about 35 s; helper `experiments/cA04_z4count.c`). Conjecture A is not proved in general. The prize is not proved.
