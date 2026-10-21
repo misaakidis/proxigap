@@ -582,6 +582,42 @@ Conway–Jones / Lam–Leung apply only to unit relations, i.e. to (B) and colla
 none at present — (E) is a margin-2 family with exponent `c = 2·2·0.30 ≈ 1.2`, below the coset families' `≈ 3.2`; `c*(ρ)` must range over five sources.
 *Open:* a tie lemma for `s`-term windows, and an exponent bound for (E).
 
+**Intuition and the proof route I would bet on (2026-10-21, owner) `[D]`/`[C]`.**
+
+*Why B should hold.*
+1. *A prime sees one embedding.* Reduction modulo `𝔭` is evaluation at one `ω ∈ F_p` of order `N`. A family of zeros forced for every such
+   `ω` by a polynomial identity already lies in `Z₀`. A family special to one prime needs `𝔭` to divide many nonzero `D(T)` with no
+   identity behind it: a divisibility coincidence.
+2. *Coincidences are rare by size.* Each nonzero `D(T)` has bounded height, hence few prime factors of norm `2^b`. Counting pairs
+   `(T, 𝔭)` proves B outside a fraction `2^{−(b−λ)}` of the admissible primes (§3¾ of the apolar note, "the random field"). B upgrades
+   "almost every prime" to "every prime". Known results with the same shape:
+   - Bombieri–Vinogradov, against what GRH predicts;
+   - Heath-Brown's theorem that Artin's conjecture fails for at most two primes.
+3. *Correlations need shared factors.* If `𝔭` divides `D(T)` and `D(T′)` it divides their gcd. In characteristic zero the gcds are
+   structured (G1–G4, with G4′ measured at chance), so a large unramified prime has no channel through which to correlate many `T`.
+4. *Analogue: the local REM conjecture (Bauke–Mertens).* In an exponentially large configuration space, the energies seen in a window of
+   width `1/p` are locally Poisson.
+   - It is proved for number partitioning (Borgs–Chayes–Mertens–Nair) and for `p`-spin models (Bovier–Kurkova), with random disorder.
+   - B is the same statement for a deterministic arithmetic disorder, the powers of `ω`.
+   - The measured Poisson and Porter–Thomas statistics (K(p) = 1 ± 2e−5) are what the analogy predicts.
+
+*Why it is hard.* `μ_N` has index far above `√p` in `F_p^×`.
+- Weil–Deligne counts `F_p`-points of a variety, not points with coordinates in a small subgroup, so it gives nothing here.
+- Sum-product methods (Bourgain–Glibichuk–Konyagin, Bourgain's multilinear exponential sums) save only `p^{−ε}`.
+- AB_θ needs a constant saving per window condition, `θ ≥ θ*(δ) = H(δ)/((1−ρ−δ)b)`.
+
+The whole gap is `ε` against a constant.
+
+*The route.* The number of variables `t` grows with `N`, and the `a − 1` conditions sit on a `t`-fold product structure. Multilinear sums
+gain more as the number of variables grows. A bound whose saving is linear in the number of window conditions is exactly AB_θ, so the
+target is a multilinear exponential-sum estimate over subsets of a small subgroup with that saving. The fold tower already isolates the
+input: randomness of the genuine `p`-conditions on the generic stratum. That stratum is where no symmetry acts, and where §213's
+tie-or-charge structure is absent.
+
+*One line.* A large prime cannot resonate with `μ_N`: the only resonances are symmetries of the circle, and those exist in
+characteristic zero already. A counterexample would be one prime dividing an exponentially large family of values that share no
+algebraic identity. The height bound limits how many primes can do this, and B says none does.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
