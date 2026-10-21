@@ -22,6 +22,11 @@ Claims.
 (4) [P] Count.  The class is at most sum over even c of #{R with centre c} · #{T' in Z_{N/2} : -zeta^c in T'} plus the degenerate bulks, i.e. a
     polynomial factor (about N^3/32 · t'/(N/2)) times the full zero count one level down.
 
+(5) [T] The sporadic layer is the non-torsion branch.  For the 26 sporadic representatives of §198 in the window (0, 7) at N = 32 (4 592
+    sets with their orbit weights), no singles set is reflection-symmetric and no W_R (the roots of the singles' odd part) is a set of
+    roots of unity: 4 singles 952 (W_R unimodular, non-torsion); 6 singles 1 176 unimodular + 448 off the circle; 8 singles 448 + 1 120;
+    10 singles 448 off the circle.  So the zeros explained by the lift (torsion W_R) and the sporadic zeros are disjoint.
+
 The prize is not proved.
 """
 import itertools
@@ -156,7 +161,32 @@ def main():
     checked, ok, odd = check64(256, 21)
     assert checked == ok == 256 and odd == 0, (checked, ok, odd)
     print("(3) N = 64: %d sampled zeros with reflection-symmetric singles all lift to zeros of e_7 at level 32; odd centres: %d" % (ok, odd))
+    st = sporadic_branch()
+    assert st == {(4, "unimodular"): 952, (6, "off circle"): 448, (6, "unimodular"): 1176, (8, "off circle"): 1120,
+                  (8, "unimodular"): 448, (10, "off circle"): 448}, st
+    print("(5) the 26 sporadic e_7 representatives at N = 32: no reflection-symmetric singles, no torsion W_R:", st)
     print("The prize is not proved.")
+
+
+def sporadic_branch():
+    line = [l for l in open(__file__.replace("o026vz_lift.py", "o026vl_A_counterexamples.py")).read().splitlines()
+            if l.startswith("SPORADIC_32 =")][0]
+    reps = [(T, o) for (a, b, T, o) in eval(line.split("=", 1)[1]) if (a, b) == (0, 7)]
+    N, h = 32, 16
+    out = {}
+    for T, o in reps:
+        S = set(T)
+        R = [a for a in T if (a + h) % N not in S]
+        assert not any(all((c - x) % N in S for x in R if x in S) and all((c - x) % N in set(R) for x in R) for c in range(N))
+        c = np.array([1.0 + 0j])
+        for a in R:
+            c = np.convolve(c, [1, np.exp(2j * np.pi * a / N)])
+        B = [c[i] for i in range(1, len(R) + 1, 2)]
+        W = [1 / r for r in np.roots(B[::-1])]
+        assert not all(abs(abs(w) - 1) < 1e-8 and abs(np.angle(w) / (2 * np.pi / h) - round(np.angle(w) / (2 * np.pi / h))) < 1e-6 for w in W)
+        key = (len(R), "unimodular" if all(abs(abs(w) - 1) < 1e-8 for w in W) else "off circle")
+        out[key] = out.get(key, 0) + o
+    return out
 
 
 if __name__ == "__main__":
