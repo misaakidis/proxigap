@@ -159,6 +159,33 @@ complement-bad) are not attributed further. *Visible support `[P]`:* on `μ_M`-c
 exponentially many distinct challenges arise only through (A) one common visible residue, recursively down the tower; (B) charges; (C) reflection
 subcubes; (D) bulk-plus-defect families; generic dense pencils give `2^{o(N)}`.
 
+## 3¾. The conditional form (continuation approach) `[D]`
+
+Assume the open input — the per-word Statement S and the single-field power saving AB_θ with `θ` above the savings of the structured
+families — the way one assumes GRH. The problem then becomes a characteristic-0 extremal problem.
+
+*1. The threshold as a formula.* With every non-structured family saving at least `θ` per condition, the count at each cell is the largest
+structured family up to polynomial factors, so
+> `δ*(ρ, b, λ) = 1 − ρ − c*(ρ)/(2(b − λ)) + O(log b / b)`, `c*(ρ) = sup_a c(a, ρ)`, `c(a, ρ) = 2a·h(a, ρ)`,
+
+with `h(a, ρ)` the growth constant (per point of the domain) of the largest family of distinct challenges at margin `a`. The field enters only through
+`b` and `λ`.
+
+*2. A finite variational problem for `c*(ρ)`.* Only the four sources of the per-word S contribute, each with a generating function: (A) visible coset
+families — `q`-binomials at roots of unity (cyclic sieving), recursively down the fold tower; (B) charges — one root-of-unity congruence, a polynomial
+factor that changes no exponent; (C) reflection subcubes — sign-cube counts of palindromic configurations; (D) bulk-plus-defect — Littlewood's
+factorisation, reducing to lower levels. Each gives `h(a, ρ) = ¼·log₂ min_Y P_a(Y)/Y^{2(1−ρ)}` by a saddle point, so `c*(ρ)` is the supremum of explicit
+expressions over the margin and the combinations of sources; the known values lie in `[2.8, 4]`.
+
+*3. What remains under the assumption.* (i) The supremum over `a`: the support lemma suggests the polyphase mechanisms cap at small margins and
+the coset mechanisms keep `c ≤ 2` per level, so the supremum should be attained at small `a` — to be proved. (ii) Distinct values versus sets: the
+families' characteristic-0 value multiplicities must be controlled (as cyclotomic-unit independence does for the even family). (iii) Polynomial
+prefactors, which decide the rounding to the `1/N` grid, not the exponent.
+
+*4. The continuation.* The formula of item 1 is proved for a random field: at all but an explicit fraction of the admissible primes, by the averaged
+theorems (Statement 5, the second moment over primes). The conjecture's role is to extend it from almost every field to every field; the
+quantity it extends is the computable function of `(ρ, b, λ)` given by the extremal problem of item 2.
+
 ## 4. What is proved, in this language
 
 | piece | statement | status |
