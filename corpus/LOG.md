@@ -9258,3 +9258,13 @@ Source: `notes/DIRECTION_FIVE_STATEMENTS_20261020.md` (the statement of record),
   - the adjacency inequality and the second moment over primes (§183);
   - the free-fermion form (§186).
 - **[X] update:** M.local_rule_g1_tested_at_conductor_16 — G1's rate claim is retracted by §190.
+
+## Batches 150–152 — catch-up: round note §187–§224 (2026-10-21)
+
+One node per section group, taken from the audit rows. Retractions stay inside holds_when: "rows minus congruences" withdrawn, the Galois-fixed prediction, G1/G4, (M2), the subexponential sporadic count, and the multilinear route. Added 15 formulas and 2 questions.
+
+- **Equivariant count and structure:** the polyphase reduction and equivariant count (§187, §188, §194); the gcd structure of the minor map (§190); line decodability and the list decomposition (§192); the van der Corput witness, with the 2-adic leading-term dead end (§193, §195).
+- **Census and Conjecture A:** the middle-window census and sporadic growth (MEASURED: §191, §196, §198, §199), with Q.m2_prime_barycentric_charges; the small-class and d-factor Flanders lemmas (§200, §201); Conjecture L for hyperplanes (§202).
+- **Field side:** the structured families at the named prime, with the elimination certificate (§203, §207); the polyphase–apolar lemma and the charge bound (§204, §205); the Graeffe descent and nearly coset-closed zeros (§206, §209, §211); lattice reduction and Conjecture B at r (§208, §210); the middle window as arc masses (§212).
+- **Defects and the middle window:** defects twist, lend and are erasures (§215, §216, §221, §223); the middle-window zero set, the lift theorem and the small-prime coincidences (MEASURED: §214, §217, §220, §222, §224), with Q.mode_lemma_for_the_middle_window; end windows and the square-root barrier (§218, §219).
+- **Not banked:** the level-512 margin-5 certificate at r. It was still running at this HEAD.

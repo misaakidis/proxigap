@@ -1886,6 +1886,28 @@
   ],
   "settled_by": "a bound on the parity cascade of chord depths (the first radius a) and on the second Pell coordinate plus the carry-free depth of the fold-plane angle's cosine (the second radius b), M.lucas_order_is_gram_smith_form. STATUS 2026-10-14: open; the 31-point full house at level 128 has (a, b) = (124, 148) against E_min = 64, excess 208 = 13n/8."
  },
+ "Q.m2_prime_barycentric_charges": {
+  "asks": "(M2'): is every affinely inseparable character configuration of a torsion coset in the incidence variety a barycentric charge about one centre (generalising the mirror configurations that (M2) wrongly claimed were the only ones)?",
+  "buys": "A_pos: the classification of positive-dimensional torsion cosets in the variety",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_A_structure"
+   },
+   {
+    "kind": "about",
+    "to": "M.middle_window_census_and_sporadic_growth"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 198. CONJECTURE A TESTED AT `N = 16, 32` (64 ",
+    "commit": "3da79bdc",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ]
+ },
  "Q.mechanism_of_the_lost_bit_at_rate_one_quarter": {
   "asks": "Which mechanism fixes the lost bit: the two square roots of the folded point (one bit on every line), or (Bit), the index of the stabiliser bounded by the order of the sheet character (two bits allowed at rate one quarter)? The two readings agree at rate one half; the statement at rate one quarter is the symbolic test. (Axis), the two classes of axes, is refuted.",
   "buys": "the right uniform form of Conjecture I away from rate one half",
@@ -2053,6 +2075,24 @@
    }
   ],
   "what_would_settle_it": "three named steps, with the system already fully explicit per component: (1) the odd-mass classification, currently conjectural and kernel-generated; (2) kernel-pair insolvability on the (3,7) and (5,5) templates, by the same collapse manipulations; (3) the even-mass merge/cancel calculus. Pure products are already dead on the mass sieve. Unspent levers: mirror parity across the two components, and a Kummer/Bernoulli identification of the ladder sums"
+ },
+ "Q.mode_lemma_for_the_middle_window": {
+  "asks": "Mode lemma: does no non-real phase class of the middle coefficient of the bulks exceed the real-phase class by more than a polynomial factor? Given it, the sporadic four-singles layer of the middle window is at most a polynomial times the zero set one level down (joint induction, round note 222); supported at levels 16 and 32.",
+  "buys": "the inductive bound on sporadic zeros of the middle window along the coset tower",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_A_structure"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 222. THE JOINT INDUCTION FOR THE MIDDLE WINDO",
+    "commit": "47df7b9f",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ]
  },
  "Q.n256_decision": {
   "about": [

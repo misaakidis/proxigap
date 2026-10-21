@@ -185,6 +185,256 @@
   },
   "verified_how": "proofs on the page; harness o026uu"
  },
+ "M.conjecture_l_for_hyperplanes": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "fence": "the C(m, j) odd certificate",
+    "kind": "kin",
+    "to": "M.skeleton_frobenius_tower"
+   },
+   {
+    "kind": "about",
+    "to": "Q.conjecture_A_structure"
+   }
+  ],
+  "expr": "one linear relation on elementary symmetric functions becomes two bilinear conditions one level down; the symmetric direction is explicit for translations, reflections and the Klein four-group; e_j has a zero on t-subsets of mu_N iff C(t, j) is even (reduction mod (1 - zeta) and Lucas), and a hyperplane with odd sum_k c_k C(t, k) has none; the hard direction is anti-concentration with EXPONENTIAL savings, since the 2^{o(N)} form of the sporadic bound is refuted (198)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0; Conjecture L in general is open",
+  "kind": "IDENTITY",
+  "payoff": "an exact parity criterion for when a single symmetric-function hyperplane has any zero at all",
+  "provenance": [
+   {
+    "anchor": "## 202. CONJECTURE L FOR HYPERPLANES: THE RECURS",
+    "commit": "0dcc7cf1",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c_k": {
+    "role": "hyperplane coefficients"
+   }
+  },
+  "verified_how": "proofs on the page; harness o026vi"
+ },
+ "M.defects_twist_lend_and_are_erasures": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_A_structure"
+   },
+   {
+    "kind": "about",
+    "to": "M.polyphase_apolar_lemma_and_the_charge_bound"
+   },
+   {
+    "fence": "one added point",
+    "kind": "kin",
+    "to": "M.one_point_extension_rigidity_for_mds_codes"
+   }
+  ],
+  "expr": "DEFECTS TWIST THE PENCIL [P] (215): for T = pi^{-1}(U-bar) u S the locator is sigma_S(X) sigma_U(X^M), so T is bad with gamma iff U-bar is bad with gamma for the stacked pencil of the polyphase components of (Q_u sigma_S, Q_w sigma_S) at level N/M: bad sets at level N are the disjoint union over defects of pull-backs one level down, h_E(a, delta) <= H(eps) + (1/2) h(a, [delta - eps, delta]), so a sublinear defect never sets the growth exponent (the measured 2^{0.30N} at N = 64 is the defect count);  A DEFECT IS AN ERASURE [P] (216, Forney's modified syndromes): for S in T, E_j(f)(T) = E_j(f_S)(T - S), so T is bad with gamma iff T - S is bad with gamma for an ORDINARY pencil at rate rho + |S|/N; every defect extension is a bad coset union of a modified pencil, h_E(a, rho) <= H(eps) + (1/2) max H(rho');  SINGLES LEMMA [P] (221): on a level-2 pull-back coordinate line a set of antipodal pairs over U-bar and s <= a antipodal-free singles is bad with gamma iff U-bar is bad with the same gamma at margin (a + s)/2 one level down -- the singles drop out and each two of them add one condition;  LENDING THEOREM [P] (223): for any line, factor Q_gamma sigma_S = X^c h(X^2) F'(X), h(X^2) = gcd(F(X), F(-X)); the window is a generalized Sylvester matrix, it vanishes iff h sigma_U has a gap of length ceil((a + deg F')/2), and the defect lends max(0, floor((a - deg F')/2)) conditions: generic lines lend nothing, pull-back lines (a - s)/2, each root of the word at -x (x in S) one more",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for the identities; the coset-free layer and continuity in delta are open; the gcd tail at (32, 13, 3) is 505 of 2000 one-single sets on a pull-back line against 7.5 at random [T]",
+  "kind": "IDENTITY",
+  "payoff": "the fifth source of exponential families (defect extensions) is a pull-back and can never be the largest; pull-back lines are exactly where defects lend conditions",
+  "provenance": [
+   {
+    "anchor": "## 215. DEFECTS TWIST THE PENCIL: A SET WITH A μ",
+    "commit": "2513e62f",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 216. A DEFECT IS AN ERASURE: FORNEY'S MODIFIE",
+    "commit": "61a21c2d",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 221. THE SINGLES LEMMA FOR PULL-BACK LINES: O",
+    "commit": "b78701a0",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 223. THE LENDING THEOREM FOR EVERY LINE: A DE",
+    "commit": "bba7cb3a",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F'": {
+    "role": "coprime part of Q_gamma sigma_S"
+   },
+   "S": {
+    "role": "defect (antipodal-free extra points)"
+   },
+   "U-bar": {
+    "role": "bulk one level down"
+   }
+  },
+  "verified_how": "proofs on the page; harnesses o026vy, o026wa, o026we, o026wg"
+ },
+ "M.end_windows_equidistribute_and_the_square_root_barrier": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_B_reduction"
+   },
+   {
+    "fence": "the Weyl sums at the model",
+    "kind": "kin",
+    "to": "M.weyl_sums_of_the_minor_are_real_with_random_signs"
+   },
+   {
+    "fence": "the same Parseval obstruction",
+    "kind": "kin",
+    "to": "K.cyclotomic.amplitude_methods_cannot_reach_the_horizon"
+   }
+  ],
+  "expr": "END WINDOWS (218) [P]: the characteristic function of (p_1, ..., p_d)(T) over t-subsets of mu_N is e_t(w_xi), and a Cauchy estimate turns any subgroup saving eta < 1 - tau into |Phi(xi)| <= (N + 1) C(N, t) e^{-N kappa(tau, eta)}; with Weil (eta <= d sqrt(p)/N) or Bourgain's sparse-sum estimate (N >= p^eps), pencils supported on the top or bottom d + 1 syndrome positions have EXACTLY the random count (theta = 1, no structured excess); the method stops at degree proportional to N;  SQUARE-ROOT BARRIER (219) [P]: Parseval gives max_{lambda != 0} |S(lambda)|^2 >= |X|(1 - |X| p^{-a}) for the window character sums, so once p^a > |X| no bound on individual sums (Weil, sum-product, multilinear) gets below sqrt|X|; at the threshold log2 p^a ~ c* b N/(2(b - lambda)) > N H(rho) (c* > 2H(rho) at every rate), so there Conjecture B says NO accidents at all -- a coprimality statement for the a - 1 minors of each set; ways past: higher energies, arithmetic rigidity; [X] the strategy note's multilinear route as worded",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any prime p with mu_N in F_p; Bourgain's estimate cited",
+  "kind": "INEQUALITY",
+  "payoff": "proves the random count for end-supported pencils and shows why single character-sum bounds can never prove Conjecture B at the threshold",
+  "provenance": [
+   {
+    "anchor": "## 218. END WINDOWS ARE EQUIDISTRIBUTED MODULO p",
+    "commit": "7415b646",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 219. THE SQUARE-ROOT BARRIER: ONCE p^a EXCEED",
+    "commit": "cd6b3402",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Phi(xi)": {
+    "role": "characteristic function of the power-sum vector"
+   },
+   "c*": {
+    "role": "growth exponent of the structured count"
+   }
+  },
+  "verified_how": "proofs on the page; harnesses o026wb, o026wc"
+ },
+ "M.gcd_structure_of_the_minor_map": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_B_reduction"
+   },
+   {
+    "fence": "the mirror and the accident prime pair",
+    "kind": "kin",
+    "to": "M.mirror_closure_and_the_accident_prime_pair"
+   }
+  ],
+  "expr": "equivariance D(kappa T^s) = kappa^{|lambda|} sigma_s(D(T)); mirror law sigma_{-1}(D_lambda(T)) e_t(T)^2 = D_{lambda^vee}(T), so reflections lock accidents exactly for self-complementary shapes; core-quotient factorisation D = eps s_core(S) prod_r s_{lambda^(r)}(A^M) for error sets of a periodic bulk plus a small defect in the collapse range (Littlewood's skew theorem), with two-defect factors h_1(S), s_21(S) of 2-power norm;  gcd census at N = 16: unrelated pairs share primes at the chance rate -- [X] G1's rate claim and the literal G4 retracted, G4' conjectured (amended to G4'' after 10^8 pairs at chance at N = 32)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0 for the factorisations; the census is [T] at N = 16",
+  "kind": "IDENTITY",
+  "payoff": "accidents of near-periodic sets live in a defect factor of 2-power norm, and reflections lock them only for self-complementary shapes",
+  "provenance": [
+   {
+    "anchor": "## 190. THE CHARACTERISTIC-ZERO GCD STRUCTURE OF",
+    "commit": "7edb3296",
+    "date": "2026-10-20",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "lambda^vee": {
+    "role": "complementary shape"
+   },
+   "s_core": {
+    "role": "defect Schur value"
+   }
+  },
+  "verified_how": "proofs on the page; harness o026uz"
+ },
+ "M.graeffe_descent_and_nearly_coset_closed_zeros": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_A_structure"
+   },
+   {
+    "fence": "odd power sums see only the asymmetric part",
+    "kind": "kin",
+    "to": "M.odd_power_sums_see_only_the_asymmetric_part"
+   }
+  ],
+  "expr": "GRAEFFE DESCENT [P]: every zero of e_2 or h_2 on subsets of mu_N is a free union of mu_4-cosets over an admissible core (antipodal-free singles in one parity class that fix the remaining pairs), exactly once; the energy bound s - sqrt(s) <= sqrt(N) leaves 2^{O(sqrt(N) log N)} cores -- a weak Conjecture A for these windows (generalising 153-154); for e_3 the pairs are again fixed by the core, whose ideal is sigma_3-invariant away from 2 (core count [C]);  FIXED-DEGREE WINDOWS (211) [P]: for N = p^m and any degree-j symmetric function with non-zero p_1^j term, a zero has at most C_f max(1, N^{2/p - 1/j}) points outside full mu_p-cosets (C_f N^{1-1/j} singles for p = 2; the number of singles is ||p_1(T)||^2); for odd fixed degree and even size the zero set is the antipodal family up to 2^{O(N^{1-1/j} log N)}; the coset-blind Schur functions are exactly the p-cores;  ODD POWER SUMS (209) [P]: p_odd(T) = sigma_c(e_1(R)), p_{2k}(T) = p_k(T^2), so a window splits into a Schur-Q part in the Galois twists of one algebraic integer and a recursion one level down; the hook line (D_{1,2} = s_21) has zero set exactly the pairing family padded by at most one point at every N = 2^m; e_3, h_3 cores O(N^{3/4})",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0; data [T] to N = 64 (harnesses o026vp, o026vt, o026vr); the degree-three core count and 211(f) are [C]/[D]",
+  "kind": "INEQUALITY",
+  "payoff": "Conjecture A holds in weak form for every fixed-degree window: zeros are coset-closed up to a subexponential factor",
+  "provenance": [
+   {
+    "anchor": "## 206. THE GRAEFFE DESCENT FOR EVERY CONDUCTOR:",
+    "commit": "26fef5a8",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 209. THE ODD POWER SUMS SEE ONLY THE SINGLES:",
+    "commit": "43d7fcd4",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 211. ZEROS OF FIXED-DEGREE WINDOWS ARE NEARLY",
+    "commit": "24faf11e",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "p-core": {
+    "role": "partition with no removable p-hook"
+   },
+   "s": {
+    "role": "number of singles"
+   }
+  },
+  "verified_how": "proofs on the page; harnesses o026vp, o026vr, o026vt"
+ },
  "M.height_lemma_and_markov_transfer": {
   "area": "conj_ab",
   "edges": [
@@ -339,6 +589,285 @@
   },
   "verified_how": "harnesses o026up, o026us"
  },
+ "M.lattice_reduction_and_conjecture_b_at_the_named_prime": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_B_reduction"
+   },
+   {
+    "fence": "the same prime ideal as a lattice",
+    "kind": "kin",
+    "to": "M.star_prime_is_an_ideal_lattice_emptiness"
+   },
+   {
+    "fence": "its first minimum one level down",
+    "kind": "kin",
+    "to": "M.level128_prime_ideal_lambda1"
+   }
+  ],
+  "expr": "LINEAR ALIASING [P]: the Fourier transform of e_1 on t-subsets is the cosine generating function and |S| = C(N, t) only on the dual of (1 - zeta); the probe's nearest approach is the shortest geometric vector (0.329 against a Minkowski floor 0.0003);  INCAPABLE SHELL [P]: a collision is a difference in P n (1 - zeta)^3, so mass below lambda_1 is invisible; Coll_off equals the visible pair mass over p (ratio [0.817, 1.793] on twelve primes); digital primes' shortest vectors are exactly +-zeta^k(zeta - y);  CONTENT: every margin-2 window on 126-subsets of mu_256 has (1 - zeta)-valuation >= 3, sharp at the horizon minor D = e_64 e_61 - e_60 e_65 [P];  at r [T]: not digital up to height 10^4; BKZ-20 on P_r gives a vector of squared length 885, weight 86, valuation 0, outside the difference lattice; the Gaussian heuristic of the content intersection (~11) sits below coefficient norms 2^19: the incapable shell is empty of the minor at r -- B at r remains the long-difference equidistribution",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the lattice data at r are computations [T]; Conjecture B itself is untouched",
+  "kind": "INEQUALITY",
+  "payoff": "rules out a short-vector resonance at the prize prime: only long differences can make accidents there",
+  "provenance": [
+   {
+    "anchor": "## 208. LATTICE REDUCTION FOR CONJECTURE B: LINE",
+    "commit": "43d7fcd4",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 210. CONJECTURE B AT THE NAMED PRIME: CONTENT",
+    "commit": "24faf11e",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Coll_off": {
+    "role": "off-diagonal collisions of the minor"
+   },
+   "lambda_1": {
+    "role": "first minimum of P_r"
+   }
+  },
+  "verified_how": "proofs and lattice reduction; harnesses o026vo, o026vs"
+ },
+ "M.line_decodability_and_the_list_decomposition_of_mca": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "fence": "the MCA error as a count",
+    "kind": "kin",
+    "to": "M.bridge_census_is_error"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.interleaving_is_free_for_the_list_in_the_prize_range"
+   }
+  ],
+  "expr": "for every MDS code over every field: two bad challenges with distinct values and |T u T'| <= t + a - 1 force correlated agreement off T u T'; a collinear cluster of bad challenges has <= floor((t + s)/s) members; three challenges are non-collinear iff a codeword Delta != 0, forcing |T_1 u T_2 u T_3| >= t + a + 1; hence Lambda_mca <= sum_s floor((t+s)/s) Lambda_list(N, a - s) + max|Gamma_sep| -- the MCA count is a weighted sum of list counts at lower margins plus the separated challenges, whose decoded codewords are in general position; the pairing family is separated, the Klein family collinear (owned by the margin-1 joint list); Conjecture LD [C] on the separated set",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any MDS code, any field; Conjecture LD is open",
+  "kind": "INEQUALITY",
+  "payoff": "ties MCA to list decoding: only the separated challenges are not controlled by list sizes at lower margins",
+  "provenance": [
+   {
+    "anchor": "## 192. LINE DECODABILITY ON `μ_N`: TWO BAD CHAL",
+    "commit": "ff0fabe3",
+    "date": "2026-10-20",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Gamma_sep": {
+    "role": "separated bad challenges"
+   },
+   "s": {
+    "role": "cluster parameter"
+   }
+  },
+  "verified_how": "proofs on the page; harness o026vk"
+ },
+ "M.middle_window_as_arc_masses": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.middle_window_census_and_sporadic_growth"
+   },
+   {
+    "fence": "the arc law",
+    "kind": "kin",
+    "to": "M.arc_law_has_no_lift_and_unit_entry_minors"
+   }
+  ],
+  "expr": "on the unit circle the twisted middle e_{t/2} of a set of roots of unity is the alternating sum of the masses of |F_T| over the arcs between its roots; every known exponential family of zeros is a dihedral symmetry of that profile (half-turn, reflection with both fixed points, rotation), the reflection family (~(N/4) 2^{N/2}) joining the comparator; a DOMINANT ARC at any Galois conjugate certifies non-vanishing (exactly at N = 16); a one-point completion is a zero iff the ideal of e_{j-1} is conjugation-invariant (Kronecker); the two-level shape of 198 is a divisor identity",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0 (archimedean); the dominance conjecture (f) is [C]",
+  "kind": "IDENTITY",
+  "payoff": "an archimedean certificate of non-vanishing for the middle window and the symmetry behind every exponential family",
+  "provenance": [
+   {
+    "anchor": "## 212. THE MIDDLE WINDOW: AN ALTERNATING SUM OF",
+    "commit": "170f15d9",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_T": {
+    "role": "the locator polynomial on the circle"
+   }
+  },
+  "verified_how": "proofs on the page; harness o026vv"
+ },
+ "M.middle_window_census_and_sporadic_growth": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_A_structure"
+   },
+   {
+    "kind": "about",
+    "to": "M.initial_form_theorem_on_torsion_cosets"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "3da79bdc",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md",
+    "kind": "COMPUTATION",
+    "measures": "zero sets of monomial-line windows and their classification into equivariant, symmetric-coincidence and trivial-stabiliser classes",
+    "null": "Conjecture A's mirror clause (M2) and a subexponential sporadic count",
+    "scale": "exhaustive N = 16, 32; sampled N = 64",
+    "verdict": "(M2) refuted by a barycentric charge; sporadic zeros ~2^{0.36N}, below the largest family"
+   }
+  ],
+  "expr": "monomial lines at conductor 32 (exhaustive zero sets at margins 2, 3; minimal supports at (32, 2), t = 14): the equivariant count explains 77% of minimal supports, 10% are symmetric with coincidences, 13% have trivial stabiliser ([X] the prediction that unexplained zeros are Galois-fixed); most unexplained supports lie on the line x^16, x^24, where a 14-set is bad iff e_7(T) = 0;  the e_7 ZOO: of 1584 trivial-stabiliser classes product closure explains 416; the residue contains a recursive mechanism (an exotic core with e_6(B) = 0 plus a mirror pair of fixed product -e_7(B)/e_5(B), 912 classes) and 208 classes (13 affine orbits) of candidate isolated zeros, none built from the conductor-16 zoo;  COUNTEREXAMPLES (198): (M2) is FALSE -- an affinely inseparable 3-dimensional torsion coset at N = 32 (T = R u Q y, prod y_i = 1) is a barycentric charge of weight 4, not a mirror configuration; sporadic zeros grow like 2^{0.36N} (S(16) = 0, S(32) = 25088, S(64) ~ 1.2 10^7), so A_spor' is false while A's first clause survives in inequality form; windows with j + j' even never vanish at rate 1/2;  CONDUCTOR 64 (199), line e_15 = 0: trivial-stabiliser isolated orbits grow 1 -> 4 and 10 -> 43 from N = 32 to 64 against structured zeros ~10^5 times more numerous; every such isolated zero has >= 5 non-zero parity-descent terms",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exhaustive at N = 16, 32 (verified exactly on every sporadic representative), sampled at 64; (M2') [C]",
+  "kind": "INEQUALITY",
+  "payoff": "the data that fixed Conjecture A's surviving form: an inequality, not a structure theorem with a subexponential remainder",
+  "provenance": [
+   {
+    "anchor": "## 191. THE CENSUSES AT CONDUCTOR 32: WHAT THE E",
+    "commit": "9519a294",
+    "date": "2026-10-20",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 196. THE e₇ ZOO AT CONDUCTOR 32: PRODUCT CLOS",
+    "commit": "0249ecb6",
+    "date": "2026-10-20",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 198. CONJECTURE A TESTED AT `N = 16, 32` (64 ",
+    "commit": "3da79bdc",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 199. ISOLATED ZEROS AT CONDUCTOR 64: THE FIRS",
+    "commit": "bbc30d6d",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "S(N)": {
+    "role": "number of sporadic zeros at conductor N"
+   },
+   "e_7": {
+    "role": "middle elementary symmetric function of 14 points"
+   }
+  },
+  "verified_how": "harnesses o026va, o026vd, o026vl, o026vf"
+ },
+ "M.middle_window_zero_set_lift_theorem_and_small_prime_coincidences": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.middle_window_census_and_sporadic_growth"
+   },
+   {
+    "kind": "about",
+    "to": "M.middle_window_as_arc_masses"
+   },
+   {
+    "kind": "about",
+    "to": "Q.mode_lemma_for_the_middle_window"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "d287f029",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md",
+    "kind": "COMPUTATION",
+    "measures": "the complete zero set of e_7 on 14-subsets of mu_32 and its classification by symmetry, lift and small-prime coincidence",
+    "null": "sporadic zeros as an unstructured exponential layer with no inductive description",
+    "scale": "all 14-subsets of mu_32 (723280 zeros, exact); spot checks at 64",
+    "verdict": "93% symmetric or lifted; the dominant sporadic shape is exactly small-prime (17, 7) coincidences"
+   }
+  ],
+  "expr": "the middle window e_7 on 14-subsets of mu_32 vanishes on exactly 723280 sets (all verified exactly) [T]: 93.05% are antipodally closed, reflection-symmetric with both fixed points, free singles over a killing core at level 16, or reflection-symmetric singles over a level-16 zero; the rest contains 198's 10496 sporadic sets, 214's two smaller classes and 34432 not yet classified;  INDUCTION FROM THE HORIZON (214): every zero of the shape '5 pairs + 4 singles' has singles that are reflection-symmetric, have reflection-symmetric squares, or lie in one parity class; the 74% of singles outside these host no zero, so a symmetric part is necessary;  LIFT THEOREM [P] (217): for e_{t/2}, t = N/2 - 2, antipodal pairs (squares Q) plus four reflection-symmetric singles of centre c is a zero iff e_{k_1}(Q) = zeta^c e_{k_0}(Q), i.e. (c even) iff Q u {-zeta^c} is a zero of the same family at N/2, up to double points (rebuilds all 40832 at N = 32 from the 392 at 16); class <= (N^3/32)|Z_{N/2}|;  JOINT INDUCTION (222): the real-phase class of bulks is the completed zero set one level down (1824 = 392 6 - 48 11 at level 16); conditionally on the MODE LEMMA the sporadic 4-singles layer is <= #S M^{O(1)} t' |Z_{N/2}|;  SMALL-PRIME COINCIDENCES (224): every sporadic zero of the dominant shape is a coincidence of the anti-real divisors of e_2(U) and e_1(S) plus a root-of-unity match, all 2176 on ONE small prime (17: 2048; 7: 128), the root nearly uniform on mu_16 -- the sporadic count is a small-prime singular series to 10%",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "N = 32 exhaustive, 64 checked; the lift theorem and the coincidence criterion are [P]; the mode lemma, s >= 6 and the unclassified 34432 are [C]",
+  "kind": "INEQUALITY",
+  "payoff": "an inductive description of the middle window's zeros along the coset tower, with the sporadic part explained as small-prime coincidences",
+  "provenance": [
+   {
+    "anchor": "## 214. INDUCTION FROM THE HORIZON FOR THE DOMIN",
+    "commit": "ccd9ee81",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 217. THE LIFT THEOREM: THE MIDDLE-WINDOW ZERO",
+    "commit": "0230a980",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 220. THE COMPLETE ZERO SET OF THE MIDDLE WIND",
+    "commit": "d287f029",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 222. THE JOINT INDUCTION FOR THE MIDDLE WINDO",
+    "commit": "47df7b9f",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 224. SPORADIC ZEROS ARE SMALL-PRIME COINCIDEN",
+    "commit": "6a7ca648",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "Q": {
+    "role": "squares of the antipodal pairs"
+   },
+   "c": {
+    "role": "centre of the singles' reflection"
+   }
+  },
+  "verified_how": "harnesses o026vw, o026vz, o026wd, o026wf, o026wh"
+ },
  "M.one_point_extension_rigidity_for_mds_codes": {
   "area": "conj_ab",
   "edges": [
@@ -428,6 +957,109 @@
   },
   "verified_how": "proofs on the page; harnesses o026uq, o026ut"
  },
+ "M.polyphase_apolar_lemma_and_the_charge_bound": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_B_reduction"
+   },
+   {
+    "kind": "about",
+    "to": "M.pull_back_monotonicity_in_the_conductor"
+   }
+  ],
+  "expr": "POLYPHASE-APOLAR LEMMA [P]: for a line pulled back along x -> x^2, an error set is bad at margin 2a iff both polyphase components of its locator lie in one ruling of the downstairs catalecticant locus; for singles-rich sets the half-fibre polynomial's components satisfy A_H^2 - y B_H^2 = (-1)^h sigma_H and must be apolar to the pencil contracted by the full-fibre locator; at 16 -> 32 singles-rich bad sets are degenerate contractions, random-rate, or random-rate with one charge;  CHARGE BOUND [P]: on the singles-rich stratum of a pull-back line, for any line, any M and any (G, H), at most ONE condition is a charge (a root-of-unity condition costing ~1/N): it fixes sigma_T(0), and it is present exactly for the record-row lines, where it is their class congruence; hence a per-condition saving theta_eff >= (Ma - 2)/(Ma - 1) on the non-degenerate singles-rich stratum, the randomness of the remaining conditions being Conjecture B's input",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any line; Lean Proxigap/PolyphaseApolar.lean and AccidentDescent.lean are sorry-free (per STATE); the per-word Statement S for arbitrary lines and the generic non-factorizing stratum (AB_theta) remain the inputs of the fold-tower induction",
+  "kind": "IDENTITY",
+  "payoff": "the fold step for pull-back lines: every condition but one is a genuine condition modulo the prime",
+  "provenance": [
+   {
+    "anchor": "## 204. THE POLYPHASE–APOLAR LEMMA FOR PULL-BACK",
+    "commit": "010f46d9",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 205. THE CHARGE BOUND: ON THE SINGLES-RICH ST",
+    "commit": "091e6ec2",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "catalecticant locus": {
+    "role": "Hankel-rank locus downstairs"
+   },
+   "charge": {
+    "role": "root-of-unity condition"
+   }
+  },
+  "verified_how": "proofs on the page; harnesses o026vm, o026vn; Lean sorry-free"
+ },
+ "M.polyphase_reduction_and_the_equivariant_count": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_A_structure"
+   },
+   {
+    "kind": "about",
+    "to": "M.subgroup_mirror_and_support_lemmas"
+   },
+   {
+    "fence": "the coset lemma in coding language",
+    "kind": "kin",
+    "to": "M.gl_m_no_go_and_the_coset_lemma"
+   }
+  ],
+  "expr": "POLYPHASE REDUCTION [P]: a union of mu_M-cosets on a line in one polyphase class x^rho F[x^M] is bad iff its quotient set is bad for the quotient line on RS[mu_{N/M}, ceil((k - rho)/M)] at agreement margin a' = the number of Hankel rows in that class; a' <= 1 gives the subgroup mechanism, a' = 2 with a binomial quotient line the class-congruence family; the attack exponent is a pull-back invariant (c(2) = c(4) = c(8) = 3.17); a margin-2 monomial line has bad sets iff its frequencies leave a polyphase class short (Alexeev-Cahill-Mixon);  EQUIVARIANT COUNT [P]: the effective agreement margin of a family with locator span L is a_eff(L) = dim(R_u(L) + R_w(L)), bad iff <= 1 ([X] the rule 'rows minus congruences' withdrawn); reflections pair Hankel rows (a_eff = ceil(a/2) or floor(a/2) by the central sign); for every subgroup of Dih_N, by Schur's lemma a_eff = sum_phi dim(phi) mu_phi with mu_phi <= min(m_phi(rows), dim L m_phi(Pi (x) psi)), attained for generic syndromes (3462 cases, no mismatch); reflections lower the margin only on self-paired polyphase classes; the Klein and even families need a second, support-based reduction of special lines;  an error set evenly spread over every 2-adic scale is a zero of no margin-2 monomial line (0 of 85498 zero pairs at N = 16)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for the reduction; the step 'torsion coset => a_eff <= 1' is [D] (rank on a coset's variety does not pass to its span in general; the bilinear lemma covers two factors)",
+  "kind": "IDENTITY",
+  "payoff": "the programme for Conjecture A stated as a representation-theoretic count over the subgroups of Dih_N",
+  "provenance": [
+   {
+    "anchor": "## 187. THE POLYPHASE REDUCTION: A TRANSLATION-I",
+    "commit": "b859cefc",
+    "date": "2026-10-20",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 188. THE EQUIVARIANT COUNT FOR REFLECTIONS AN",
+    "commit": "55d44111",
+    "date": "2026-10-20",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 194. THE EQUIVARIANT COUNT FOR EVERY SUBGROUP",
+    "commit": "bea8bbe9",
+    "date": "2026-10-20",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a_eff(L)": {
+    "role": "effective agreement margin of a family"
+   },
+   "m_phi": {
+    "role": "multiplicity of the irreducible phi"
+   }
+  },
+  "verified_how": "proofs on the page; harnesses o026uv, o026uw, o026uy"
+ },
  "M.pull_back_monotonicity_in_the_conductor": {
   "area": "conj_ab",
   "edges": [
@@ -475,6 +1107,100 @@
   },
   "verified_how": "proof on the page; harness o026uk (153 s)"
  },
+ "M.small_class_and_d_factor_flanders_lemmas": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_A_structure"
+   },
+   {
+    "kind": "about",
+    "to": "M.initial_form_theorem_on_torsion_cosets"
+   }
+  ],
+  "expr": "SMALL-CLASS LEMMA [P]: a zero of an elementary symmetric function with a parity class of at most two points is a free-point or mirror-pair tie or has an antipodally closed class, so isolated zeros have both parity classes of size >= 3; the per-component two-term condition fails, the five-term condition survives only as a total count;  d-FACTOR FLANDERS LEMMA [P]: a multilinear map with rank <= 1 on a dense set splits as l(p_I) (x) omega(p_K) (unique factorisation and Gauss's lemma; an independent induction proof), so the chain step from a torsion coset of bad sets to its locator span is proved for cosets whose locator factors into affine pieces -- what remains of Conjecture A is exactly A_pos and A_spor'",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0; the five-term condition is [C] as a total count",
+  "kind": "IDENTITY",
+  "payoff": "closes the coset-to-span step for factorizing cosets and constrains isolated zeros to large parity classes",
+  "provenance": [
+   {
+    "anchor": "## 200. THE SMALL-CLASS LEMMA: A ZERO OF AN ELEM",
+    "commit": "08f8acf8",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 201. THE d-FACTOR FLANDERS LEMMA: THE CHAIN S",
+    "commit": "08f8acf8",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "p_I, p_K": {
+    "role": "the factor groups of coordinates"
+   }
+  },
+  "verified_how": "proofs on the page; harnesses o026vg, o026vh"
+ },
+ "M.structured_families_at_the_named_prime": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_B_reduction"
+   },
+   {
+    "kind": "about",
+    "to": "M.height_lemma_and_markov_transfer"
+   },
+   {
+    "fence": "the prime above r",
+    "kind": "kin",
+    "to": "M.jacobi_sums_generate_p_r"
+   }
+  ],
+  "expr": "unit-valued minors (the two-term line, the margin-5 unit family) have NO excess zeros at any odd prime (a unit never lies in P_p); at N = 256 the multiplicative relations of the cyclotomic units modulo a prime above r form a lattice of index 2^{246.86} with no non-zero vector in {-2..2}^{63} (modulo mu_256 and mu_512, exact enumeration) [T], and one lattice covers all 128 primes above r [P], so unit products with exponents in {0,1,2} and equal degree stay pairwise DISTINCT at r; the Klein numerators are certified within one dipole class, the cross-class collisions (dipole-sum unit relations, Conjecture U at r) are not;  ELIMINATION CERTIFICATE (207) [P]: on a d-dimensional torsion-coset family at margin a >= d + 2 the window minors generically have no common zero, so sum c_i D_i = m in Z[zeta] - 0 and accidents on the family occur only at primes dividing N(m); on the 3-dimensional coset of 198: degenerate-row lines at a = 6 have N(m) in {1, 2^10} (no accidents at any odd prime), general lines at a = 5, 6 explicit small resultants on 116/153 and 166/171 lines; single-charge families covered, the generic stratum not",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the lattice emptiness is an exact computation [T]; the Klein cross-class statement is [D]; the level-512 margin-5 box enumeration at r was still running at this commit and is NOT banked",
+  "kind": "INEQUALITY",
+  "payoff": "certifies at the prize prime itself the distinctness of every unit-product family and the absence of accidents on small coset families",
+  "provenance": [
+   {
+    "anchor": "## 203. THE STRUCTURED FAMILIES AT THE NAMED PRI",
+    "commit": "1095d5df",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 207. ELIMINATION CERTIFICATES ON SMALL TORSIO",
+    "commit": "169adfce",
+    "date": "2026-10-21",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N(m)": {
+    "role": "its norm"
+   },
+   "m": {
+    "role": "elimination element in the ideal of the minors"
+   }
+  },
+  "verified_how": "proofs and exact enumeration; harnesses o026vj, o026vq"
+ },
  "M.subgroup_mirror_and_support_lemmas": {
   "area": "conj_ab",
   "edges": [
@@ -515,5 +1241,49 @@
    }
   },
   "verified_how": "proofs on the page (Statement 4 mechanisms)"
+ },
+ "M.van_der_corput_set_is_a_universal_witness": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "fence": "uncertainty equality cases are combs",
+    "kind": "kin",
+    "to": "M.uncertainty_equality_cases_are_combs"
+   },
+   {
+    "kind": "about",
+    "to": "M.polyphase_reduction_and_the_equivariant_count"
+   }
+  ],
+  "expr": "a DFT submatrix on a 2-power domain whose columns are the first n van der Corput points has full rank iff its row set has a subset balanced at every 2-adic scale (induction on the polyphase splitting); hence a monomial line has bad sets at any agreement margin iff the band minus its frequencies has no balanced t-subset, and then the van der Corput set is bad; the criterion is nested, not single-scale; binomial lines satisfy only the safe direction;  and the 2-ADIC LEADING-TERM FILTER is a dead end: the first-order term certifies only error sets balanced at every 2-adic scale (2^{N/2+2k-6} of C(N, N/2-2)), the full descent adds almost nothing (23.44% -> 23.55% at N = 16; 6 of 4000 at N = 32) because minimal terms cancel in pairs; closed forms for the Weyl dimension of the two-hole windows and the number of balanced sets",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field containing mu_N with N a power of two; the dead-end verdict is [T] at N = 16, 32",
+  "kind": "IDENTITY",
+  "payoff": "decides existence of bad sets on monomial lines at every margin, and closes the 2-adic leading-term route",
+  "provenance": [
+   {
+    "anchor": "## 193. THE VAN DER CORPUT SET IS A UNIVERSAL WI",
+    "commit": "c6dc627e",
+    "date": "2026-10-20",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 195. THE 2-ADIC LEADING-TERM FILTER IS A DEAD",
+    "commit": "f6aef09b",
+    "date": "2026-10-20",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "balanced": {
+    "role": "equidistributed over the cosets at every 2-adic scale"
+   }
+  },
+  "verified_how": "proofs on the page; harnesses o026vb, o026vc"
  }
 }
