@@ -1,3 +1,17 @@
+## 2026-10-21 (session wozniak, CA23) — Siegel zeros: Conjecture A is the square root of the configuration space
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA23 (harness `experiments/cA17_sqrt_law.py`, about 11 s). It uses the shape of the recent, unrefereed
+Siegel-zero exclusions: the OpenAI manuscript (Banks, arXiv:2610.15483), Kerr (arXiv:2610.21099), and Tao's sketch of Green's version (2026-10-19). Their
+engine is a product-formula integer, divisible by every inert prime via `(m + n√D)^p ≡ m − n√D`; it shows the inert primes carry at most half the
+Mertens weight. **Proved:**
+- `C(N/2, t/2)² / C(N, t) → 2/√(πN/2)`, so Conjecture A at margin 2 is `|Z_0| ≤ N^c|X|^{1/2}`.
+- `|Z_0| ≤ |X|/q + max|S_c|` at any degree-one prime, so square-root cancellation of the window sums at one prime of norm ≈ `|X|^{1/2}` implies Conjecture A.
+  Conversely the antipodal family forces some sum `≥ N^{−1/4}|X|^{1/2}` at every large prime: the structured zeros are the barrier of §219.
+- Frobenius for `p ≡ −1 (mod N)` reverses the `e`-sequence `p`-adically.
+**Reading:** the Siegel engine needs an unknown Frobenius distribution, which Conjecture A lacks (every Frobenius is known). Its natural target is the gcd form of
+B, the "fourth kind of argument" of the strategy note. Conjecture A sits exactly at the square-root barrier, so its proof has to be adelic. Conjecture A is not
+proved in general. The prize is not proved.
+
 ## 2026-10-21 (session wozniak, CA22) — Bekenstein–Hawking: the gap is a horizon, free points are its radiation
 
 **Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA22 (harness `experiments/cA16_horizon.py`, about 10 s). **Proved:** for every bad set on every monomial line

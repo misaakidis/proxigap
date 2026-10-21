@@ -1167,3 +1167,78 @@ What the dictionary does not supply is a microscopic count of the sporadic black
 
 **Status.** (a)–(e) `[P]`; (f), (g) `[D]`. Harness `experiments/cA16_horizon.py` (about 10 s; the `N = 32` checks use the census log of CA19). Conjecture A is not proved in
 general. The prize is not proved.
+
+## CA23. Siegel zeros and the adelic polynomial method: Conjecture A is the square root of the configuration space `[P]`, `[D]`
+
+**Sources and status `[D]`.** The engine is reported in recent, unrefereed work, and only its shape is used here.
+* The OpenAI manuscript "Uniform exclusion of Landau–Siegel zeros" (October 2026), in the account with explicit constants by W. Banks,
+  [arXiv:2610.15483](https://arxiv.org/abs/2610.15483).
+* B. Kerr's simplification by pigeonhole and Masser's zero estimate, [arXiv:2610.21099](https://arxiv.org/abs/2610.21099).
+* T. Tao's sketch of B. Green's version, [terrytao.wordpress.com, 2026-10-19](https://terrytao.wordpress.com/2026/10/19/a-sketch-of-the-proof-of-non-existence-of-siegel-zeroes/).
+
+**(a) The method in one paragraph `[D]`.** The key bound is
+
+> `Σ_{ε^{−2} ≤ p ≤ εR, (D/p) = −1} log p / p ≤ (1 + O(ε)) log N`,  `R ≈ N²`:
+
+the inert primes carry at most **half** of the Mertens weight `log R ≈ 2 log N`. It comes from one integer `M`, the squared covolume of a lattice of polynomials
+`P(z₁, z₂)` sampled with multiplicity on the grid `E = {(m + n√D, m − n√D) : 0 ≤ m, n < N}`, with three properties:
+* `M ≠ 0`, by a zero estimate;
+* `log|M| ≤ (1 + O(ε))R²S log N`, by Hadamard;
+* `v_p(M) ≥ (1 − O(ε))R²S/p` for every inert `p`. The Frobenius congruence `(m + n√D)^p ≡ m − n√D (mod p)` puts `E` on the curve `z₁^p = z₂` modulo `p`, so the basis
+  `z₁^v(z₁^p − z₂)^k z₂^j` has values divisible by `p^k`.
+
+The product formula `Σ_p v_p(M) log p = log|M|` gives the bound. A Siegel zero would make almost every small prime inert. The argument uses no character sums.
+
+**(b) The same half in Conjecture A: the square-root law `[P]`.** For `t = N/2 − a` with `a` fixed,
+
+> `C(N/2, t/2)² / C(N, t) = (2/√(πN/2))·(1 + o(1))`,
+
+checked for `N = 2^5, …, 2^14`. So the antipodal family has size `Θ(N^{−1/4})·|X|^{1/2}`, where `|X| = C(N, t)`. At margin 2 on `d`-even lines, the coset families with `L ≥ 4` have
+`|𝓕_L| ≤ 2^{N/L}·N^{O(L)} = o(C(N/2, t/2))` as `N → ∞`, so `max|𝓕| ∼ C(N/2, t/2)`. Hence Conjecture A at margin 2 reads
+
+> **`|Z_0| ≤ N^c·|X|^{1/2}`**:
+
+the zeros carry at most half of the log-weight of the configuration space, as the inert primes carry at most half of the Mertens weight.
+
+**(c) Conjecture A is the characteristic-0 shadow of square-root cancellation `[P]`.** For a degree-one prime `𝔓 = (q, ζ − r)` put `S_c = Σ_{T∈X} e(c·D(T)/q)`.
+Since `Z_0 ⊂ Z_𝔓`,
+
+> `|Z_0| ≤ |Z_𝔓| = |X|/q + (1/q)·Σ_{c≠0} S_c`.
+
+Two consequences follow.
+* **Square-root cancellation implies A.** If `|S_c| ≤ N^{c′}|X|^{1/2}` for all `c ≠ 0` at one degree-one prime with `q ∈ [|X|^{1/2}, 2|X|^{1/2}]`, then `|Z_0| ≤ (1 + N^{c′})|X|^{1/2}`. That
+  is Conjecture A at margin 2. Such primes exist by Linnik's theorem, since `|X|^{1/2} ≈ 2^{N/2}`.
+* **The zeros force large sums.** For every degree-one prime, `max_{c≠0}|S_c| ≥ (q/(q−1))(|Z_0| − |X|/q)`. Once `q ≥ N^{1/2}|X|^{1/2}`, the antipodal family alone forces some
+  `|S_c| ≥ (1 − o(1))·N^{−1/4}|X|^{1/2}`. **The structured zeros are the square-root barrier of round note §219.**
+
+So single-prime equidistribution reaches Conjecture A exactly at its own barrier and no further. A proof with an `N^{o(1)}` loss must combine primes, which is what (a)
+does. Checked exactly at `N = 16` on every margin-2 line with zeros, at the ten degree-one primes from 97 to 449: both inequalities hold, and
+`max|S_c| ≤ 8.9·|X|^{1/2}`.
+
+**(d) The Frobenius dictionary `[P]`.** For an odd prime `p`, `α^p ≡ σ_p(α) (mod p)` on `Z[ζ_N]`. For `p ≡ −1 (mod N)`, `σ_p` is complex conjugation, and on the unit circle
+`e_{t−k}(T) = e_t(T)·ē_k(T)`. Hence
+
+> `e_k(T)^p ≡ e_{t−k}(T) / e_t(T)  (mod p)`:
+
+the elementary-symmetric sequence of every set is `p`-adically reversed. This is the analogue of `(m + n√D)^p ≡ m − n√D`. For `p ≡ 1 (mod N)` the congruence is trivial.
+Checked on random sets at `N = 16, 32`.
+
+**(e) What transfers and what does not `[D]`.**
+* *What is shared.* The half (the square root, (b)); the barrier for single-prime methods (§219 here, and character-sum methods for Siegel zeros); and the product
+  formula as the engine that gets past it.
+* *Why the engine has no fuel in Conjecture A as stated.*
+  - In the Siegel problem the unknown is the Frobenius distribution of one fixed quadratic field, and the grid is explicit.
+  - In Conjecture A the field is cyclotomic and every Frobenius is known (`σ_p`; the reversal of (d) for `p ≡ −1 (mod N)`). The unknown is which points of the
+    `e`-embedding lie on the quadric `D = 0`.
+  - An integer built from the `e`-embedding as in (a) is divisible by the reversal primes for every set, zero or not, so it cannot tell the zeros apart.
+* *Where it could act.* An unknown prime distribution attached to a fixed set: the minor ideals `I(T)` of the gcd form of Conjecture B (strategy note, "the gcd
+  form of B past the barrier").
+  - "Which degree-one primes contain `I(T)`" is the analogue of "which primes are inert".
+  - The strategy note's no-go triangle asks for "a fourth kind of argument" that uses `log p` without character sums. The adelic polynomial method is such an
+    argument.
+  - The missing input is a grid-like family of sets whose reductions at those primes lie close to one low-degree curve. It is not yet identified.
+* *What is gained for Conjecture A.* The precise position of the problem: by (b)–(c) it is the square-root shadow of a B-type cancellation at one prime of size
+  `|X|^{1/2}`. It sits exactly on the barrier, so its proof, like the exclusion of Siegel zeros, has to be adelic.
+
+**Status.** (b), (c), (d) `[P]`, with `[T]` checks; (a), (e) `[D]`. The Siegel-zero results cited are recent preprints and a blog sketch, not refereed. Harness
+`experiments/cA17_sqrt_law.py` (about 11 s). Conjecture A is not proved in general. The prize is not proved.
