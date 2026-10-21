@@ -38,3 +38,6 @@ import Proxigap.TwoTierMCA
 
 import Proxigap.Domain
 import Proxigap.univ
+import Proxigap.SubgroupLocator
+import Proxigap.ApolarWindow
+import Proxigap.RSParity
