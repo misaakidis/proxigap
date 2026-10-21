@@ -141,6 +141,142 @@
   },
   "verified_how": "proof on the page (Statement 3 of the statement of record)"
  },
+ "M.bad_challenges_are_waring_decompositions": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "fence": "the same incidence, read on the rational normal curve",
+    "kind": "kin",
+    "to": "M.bad_challenge_is_a_secant_flat_incidence"
+   },
+   {
+    "fence": "Waring decompositions at cyclotomic points",
+    "kind": "kin",
+    "to": "M.piercing_is_a_cyclotomic_waring_decomposition"
+   },
+   {
+    "fence": "the polyphase lemma is the M-block case of (1)",
+    "kind": "kin",
+    "to": "M.polyphase_apolar_lemma_and_the_charge_bound"
+   },
+   {
+    "kind": "about",
+    "to": "M.one_point_extension_rigidity_for_mds_codes"
+   }
+  ],
+  "expr": "APOLAR FORM [P] (any evaluation set D; Hankel form in every characteristic, binary-form form in characteristic 0 or > d = n - k - 1): identify a syndrome s with F_s(X, Y) = sum_j C(d, j) s_j X^{d-j} Y^j; by Sylvester's theorem a word agrees with a codeword off T iff F_s has a Waring decomposition supported on T iff Cat_{a,t}(F_s) sigma_T = 0 (the catalecticant/Hankel matrix (s_{i+j}), the key equation); gamma is a bad challenge of the line (u, w) with error set T iff [Cat(F_u) sigma_T, Cat(F_w) sigma_T] has rank exactly one and Cat(F_w) sigma_T != 0;  DIVISOR COUNT [P]: Lambda_mca(u, w) = #{gamma : the ruling L_gamma = P(ker Cat(F_u + gamma F_w)) of the determinantal locus S(u, w) contains a degree-t divisor of P_D off the base locus}; for D = mu_n the bad error sets are degree-t divisors of z^n - 1 on the catalecticant locus, coset unions being divisors in F[z^M]; 1-generic pencils give a cone over a rational normal scroll (degree a), but attack lines are NOT 1-generic (w = x^k has rank one); rigidity: the locus meets each line {(z - x) sigma_{T_0}} in <= 2 points or contains it, for every linear code with d(C) >= t + 3;  GENERALISATIONS [P]: (1) BLOCK-CIRCULANT CATALECTICANT on every line -- with polyphase components s^(0..M-1) and sigma_T = sum_r z^r A_r(z^M), T is bad iff one gamma makes [Cat(F_gamma^((rho + r) mod M))]_{rho,r} (Hankel index shifted by one when rho + r >= M) annihilate (A_0, ..., A_{M-1}); on mu_M-coset unions it reduces to residues rho < min(a, M), the VISIBLE SUPPORT V_M(f), and a stacked quotient pencil at level N/M; (2) SYNDROME-GAP PRINCIPLE: a row reads only sigma_0, sigma_t iff the syndrome vanishes on the t - 1 positions between, so charges occur only at gaps of length >= t - 1, at most one per gap; (3) S-UNIT DESCENT: beta = u gamma with u an S-unit and p not in S gives beta in p iff gamma in p; (4) ELIMINATION: on a d-dimensional family at margin a >= d + 2 with no common zero, the arithmetic Nullstellensatz (Krick-Pardo-Sombra) bounds the exceptional primes per octave by log|m|/b; (5) [D] equivariant codes: H-isotypic decomposition replaces the polyphase one",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "every linear [n, k] RS/GRS code over any field; the binary-form reading needs characteristic 0 or > d; (5) is [D]",
+  "kind": "IDENTITY",
+  "payoff": "one classical dictionary (Waring decompositions, divisors on a determinantal locus) for the whole MCA count, machine-checked for every GRS code",
+  "provenance": [
+   {
+    "anchor": "## 1. Bad challenges are Waring decompositions",
+    "commit": "2ae884d8",
+    "date": "2026-10-20",
+    "file": "notes/APOLAR_FORM_20261020.md"
+   },
+   {
+    "anchor": "## 2. The count is a count of divisors on a determinantal locus",
+    "commit": "2ae884d8",
+    "date": "2026-10-20",
+    "file": "notes/APOLAR_FORM_20261020.md"
+   },
+   {
+    "anchor": "**Generalizations of the fold-step results (2026-10-21).**",
+    "commit": "a3f63e5f",
+    "date": "2026-10-21",
+    "file": "notes/APOLAR_FORM_20261020.md"
+   },
+   {
+    "anchor": "**Block-circulant catalecticant: verified, and the polyphase-support conjecture refuted",
+    "commit": "845614e0",
+    "date": "2026-10-21",
+    "file": "notes/APOLAR_FORM_20261020.md"
+   },
+   {
+    "anchor": "**Odd-gap pencil attributed; visible support for dense pencils",
+    "commit": "50f58741",
+    "date": "2026-10-21",
+    "file": "notes/APOLAR_FORM_20261020.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Cat_{a,t}(F)": {
+    "role": "a x (t+1) catalecticant (Hankel) matrix of the binary form"
+   },
+   "V_M(f)": {
+    "role": "window-visible support at level M"
+   },
+   "sigma_T": {
+    "role": "locator polynomial of T"
+   }
+  },
+  "verified_how": "classical (Sylvester apolarity, Eisenbud/Eagon-Northcott, Kronecker pencils); block-circulant form checked on 30 symbolic rows, 398 exact rows and all 497 two-term bad sets (lane K); Lean Proxigap/ApolarWindow.lean (agreesOn_iff_syndrome, exists_badAt_iff, badAt_unique, hankel_key, grs_key_equation, exists_bad_iff_minors, one_point, one_point_dichotomy, padding), Proxigap/RSParity.lean (rsCode_eq_grsCode, rs_key_equation, exists_rs_badAt_iff, rs_one_point_dichotomy, rs_padding)"
+ },
+ "M.char2_descent_theorem_for_odd_windows": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_A_structure"
+   },
+   {
+    "fence": "Lucas digits",
+    "kind": "kin",
+    "to": "M.lucas_digits_of_zeta"
+   },
+   {
+    "fence": "the C(t, j) parity criterion for one e_j",
+    "kind": "kin",
+    "to": "M.conjecture_l_for_hyperplanes"
+   }
+  ],
+  "expr": "WINDOW NEWTON IDENTITY [P]: for every finite T and window D_{a,b} = e_a e_b - e_{a-1} e_{b+1}, (j + j') D_{j,j'} = sum_{m>=1} (-1)^{m-1} p_m(T)(D_{j-m,j'} + D_{j,j'-m}); mod 2 only the singles' power sums survive and D-bar(F) = l_F(s), the FLIP OPERATOR applied to the sum s of the singles (flipping a single x -> -x changes D by 2x W_{j,j'}(T - x) mod 4, W the window with columns three apart);  DESCENT THEOREM [P]: for t even and an odd window (j + j' odd), if kappa = C(t-1, j-2) C(t-1, j'+1) + C(t-1, j) C(t-1, j'-1) = 1 mod 2 (and the second parity kappa_2 = 1), then D(T) is not in 2Z[zeta_N] for every non-antipodal t-set, so the characteristic-zero zero set of D is EXACTLY the C(N/2, t/2) antipodal t-sets, for every N = 2^K -- no sporadic zeros, no other families (half of the odd windows of rate 1/2, margin 2: 128 of 240 at N = 64; with odd t, one half to three quarters of the monomial lines at every margin);  2-ADIC TOWER [P]: for every window the mod-4 zero set is a tower of K affine F_2-systems governed by one operator l_n(g^rho) = C_n(g^rho) (random term + pairing terms in closed form; within 25% of the true count at N = 32, exact on 6 of 9 windows);  open: kappa = 0 (e_3, e_7, D_{2,9}, D_{5,8} at N = 32), where l has no leading term; [X] (CA12(b)) the perturbation conjecture for e_3 is false (dim ker 8 > 2 log2 M - 1 = 7 at M = 16)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0 via reduction mod 2 and 4; extent counts [T]; the closing proof for kappa = 0 is not achieved",
+  "kind": "IDENTITY",
+  "payoff": "Conjecture A in its sharpest form (|Z_0| = C(N/2, t/2) exactly) for every odd window with kappa = 1, at every N",
+  "provenance": [
+   {
+    "anchor": "## CA6. The characteristic-2 descent the",
+    "commit": "216f49e6",
+    "date": "2026-10-20",
+    "file": "notes/CONJECTURE_A_SYMBOLIC_20261021.md"
+   },
+   {
+    "anchor": "## CA9. The window Newton identity: the ",
+    "commit": "f19d3bac",
+    "date": "2026-10-21",
+    "file": "notes/CONJECTURE_A_SYMBOLIC_20261021.md"
+   },
+   {
+    "anchor": "## CA10. The 2-adic tower: one affine sy",
+    "commit": "873df5b0",
+    "date": "2026-10-21",
+    "file": "notes/CONJECTURE_A_SYMBOLIC_20261021.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "kappa": {
+    "role": "binomial parity of the window"
+   },
+   "l_F": {
+    "role": "flip operator of the fold F"
+   }
+  },
+  "verified_how": "proofs on the page; harnesses cA02_char2_descent.py, cA04_window_newton.py, cA05_tower.py"
+ },
  "M.conjecture_a_as_a_free_fermion_problem": {
   "area": "conj_ab",
   "edges": [
@@ -223,6 +359,59 @@
   },
   "verified_how": "proofs on the page; harness o026vi"
  },
+ "M.coset_depth_factorization_and_the_singles_count": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_A_structure"
+   },
+   {
+    "fence": "the octave split of a set, the same factorization",
+    "kind": "kin",
+    "to": "M.octave_decomposition_and_profiles"
+   }
+  ],
+  "expr": "every T in mu_N decomposes uniquely as T = C_0 u ... u C_K with C_i a union of mu_{2^i}-cosets whose 2^i-th powers form a pair-free set Sigma_i, and E_T(y) = prod_i E_{Sigma_i}(y_i), y_0 = y, y_i = -y^{2^i}; so e_j(T) = sum over binary expansions sum 2^i k_i = j of prod (+-) e_{k_i}(Sigma_i); SPECTATOR LEMMA: e_j does not see unions of mu_M-cosets with M > j (the subgroup mechanism in one line); zeros are deaths of a transferred window functional and the antipodal family is exactly death at depth 1;  SINGLES COUNT: #{T : |T| = t, d singles} = C(N/2, d) 2^d C(N/2 - d, (t - d)/2), so every family of zeros with O(1) singles or O(1) non-singles satisfies the inequality form of Conjecture A with no arithmetic at all (covers the antipodal family, 198's main sporadic shape and the pair-free part of the reflection families, not the whole reflection family); the only regime needing proof is d, t - d = Theta(N);  e_3 exactly: integrality forces Galois invariance of a principal ideal built from the shallow power sums;  [X] (CA9(g)) 'max|F| ~ C(N/2, t/2)' is false in general -- the largest family is line-dependent (e_7 at N = 32 vanishes on every mu_8-coset plus 6 points, 4 C(24,6) = 538384 sets, 47 x C(16,7)); C(N/2, t/2) is a lower bound on every odd window",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0, N = 2^K; CA1(e), CA2(d), CA3(d) are [D]",
+  "kind": "IDENTITY",
+  "payoff": "locates the whole difficulty of Conjecture A at d and t - d both linear in N",
+  "provenance": [
+   {
+    "anchor": "## CA1. The coset-depth factorization an",
+    "commit": "4fd6d841",
+    "date": "2026-10-20",
+    "file": "notes/CONJECTURE_A_SYMBOLIC_20261021.md"
+   },
+   {
+    "anchor": "## CA2. Where the count lives: the singl",
+    "commit": "4fd6d841",
+    "date": "2026-10-20",
+    "file": "notes/CONJECTURE_A_SYMBOLIC_20261021.md"
+   },
+   {
+    "anchor": "## CA3. The first open window, `e_3`, ex",
+    "commit": "4fd6d841",
+    "date": "2026-10-20",
+    "file": "notes/CONJECTURE_A_SYMBOLIC_20261021.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Sigma_i": {
+    "role": "pair-free set at coset depth i"
+   },
+   "d": {
+    "role": "number of singles"
+   }
+  },
+  "verified_how": "proofs on the page; harness experiments/cA01_depth_transfer.py"
+ },
  "M.defects_twist_lend_and_are_erasures": {
   "area": "conj_ab",
   "edges": [
@@ -288,6 +477,58 @@
    }
   },
   "verified_how": "proofs on the page; harnesses o026vy, o026wa, o026we, o026wg"
+ },
+ "M.dirac_form_renormalization_and_bloch_floquet": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.subgroup_mirror_and_support_lemmas"
+   },
+   {
+    "kind": "about",
+    "to": "Q.conjecture_A_structure"
+   }
+  ],
+  "expr": "DIRAC FORM [P]: a line is one first-order equation instead of its minors (rows equal => P | d one way [P], the converse [T] for all lines N <= 512, a <= 8);  RENORMALIZATION [P]: the Frobenius terms are irrelevant under the fold step;  BLOCH-FLOQUET [P]: e_k + gamma e_{k-d} = [y^k](1 + gamma y^d) E_T(y), so T is bad for the line (c_1, c_2) iff for some gamma (or infinity) the product (1 + gamma y^d) E_T(y) has a gap of width a -- adjoining the Floquet multiplier's roots (a coset of mu_d) must open a spectral gap; THEOREM: if a < L < M and L | d, every set of F_L := {U u T' : U a union of mu_L-cosets, |T'| = L - a} is bad, |F_L| = C(2M/L, M/L - 1) C(M + L, L - a): on periodic lines the bad sets at margins >= 3 are the coset families; [X] CA15(d) 'nothing else on periodic lines' is false (T = {1,3,5,12,14,...,31} is a zero of D_{2,9} at N = 32)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0; CA15(c) [T], (d) [X]; CA16 evidence at N = 64 [T]",
+  "kind": "IDENTITY",
+  "payoff": "explicit coset families on every periodic line, with their exact size",
+  "provenance": [
+   {
+    "anchor": "## CA13. The Dirac form of a line: one f",
+    "commit": "e08fb699",
+    "date": "2026-10-21",
+    "file": "notes/CONJECTURE_A_SYMBOLIC_20261021.md"
+   },
+   {
+    "anchor": "## CA14. The renormalization step: the F",
+    "commit": "9ae4fa75",
+    "date": "2026-10-21",
+    "file": "notes/CONJECTURE_A_SYMBOLIC_20261021.md"
+   },
+   {
+    "anchor": "## CA15. Bloch–Floquet: on the periodic ",
+    "commit": "4ffe19bf",
+    "date": "2026-10-21",
+    "file": "notes/CONJECTURE_A_SYMBOLIC_20261021.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "role": "Bloch period dividing d"
+   },
+   "gamma": {
+    "role": "Floquet multiplier"
+   }
+  },
+  "verified_how": "proofs on the page; harnesses cA06-cA09"
  },
  "M.end_windows_equidistribute_and_the_square_root_barrier": {
   "area": "conj_ab",
@@ -868,6 +1109,51 @@
   },
   "verified_how": "harnesses o026vw, o026vz, o026wd, o026wf, o026wh"
  },
+ "M.odlyzko_polya_transfers_and_the_asymmetric_rigid_cores": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_A_structure"
+   },
+   {
+    "fence": "rigid cores",
+    "kind": "kin",
+    "to": "M.structure_theorem_for_monomial_lines"
+   },
+   {
+    "kind": "about",
+    "to": "Q.landau_siegel_statement_for_free_orbits"
+   }
+  ],
+  "expr": "ODLYZKO'S LEMMA, Bezout form [P]: a subspace of dimension k of C^N contains at most 2^k points of {0,1}^N, and |V n {0,1}^N| <= sum deg(V_i) 2^{dim V_i} for an affine variety; since e_1(T) = sum_{i<M}(b_i - b_{i+M}) zeta^i, |Z(e_1)| <= 2^{N/2} with equality on the antipodal sets -- Conjecture A for the first window IS Odlyzko's lemma (growing degree gains nothing);  ORBIT LEMMA [P]: every non-identity affine bijection of Z/2^K (K >= 3) has at most N/2 + 1 orbits except the two flips x -> (1 + M)x (+M), with 3N/4; so by Polya counting every bad set at margin 2 with a non-flip affine symmetry is free by orbit counting alone;  census [T]: at N = 16 every rigid core has a non-flip symmetry; at N = 32, margin 2 (56 lines): rigid cores 794368 symmetric, 54784 flip-only, 121856 trivial stabiliser; asymmetric rigid cores with more than a + 2 singles occur only on the middle-window lines (0, 8), (7, 15) (50688 each, 99 free orbits);  KKH (ePrint 2026/782) IS the coset family [D]: their bad points are unions of r cosets of mu_m, the Polya count C(n/m, r); Conjecture A for monomial lines says KKH's construction is extremal up to N^c;  incidence bounds (Szemeredi-Trotter over C) are a recorded dead end for s = Theta(N)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "(a)-(c) proved; the census [T]; the KKH identification and the milestone are [D]",
+  "kind": "INEQUALITY",
+  "payoff": "every symmetric bad set is free by orbit counting; what is left of Conjecture A is the free orbits of rigid cores with many singles",
+  "provenance": [
+   {
+    "anchor": "## CA25. Transfers from the literature: ",
+    "commit": "39502bca",
+    "date": "2026-10-21",
+    "file": "notes/CONJECTURE_A_SYMBOLIC_20261021.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Aff(Z/N)": {
+    "role": "affine maps x -> ux + r"
+   },
+   "free orbit": {
+    "role": "Aff-orbit with trivial stabiliser"
+   }
+  },
+  "verified_how": "proofs on the page; harness cA19_transfer.py"
+ },
  "M.one_point_extension_rigidity_for_mds_codes": {
   "area": "conj_ab",
   "edges": [
@@ -907,7 +1193,7 @@
     "role": "col(H_{T_0}) + lift of the image plane"
    }
   },
-  "verified_how": "proof on the page (Statement 3 1/2, peer session f8, verified)"
+  "verified_how": "proof on the page (Statement 3 1/2, peer session f8, verified) ; Lean Proxigap/ApolarWindow.lean (one_point, card_rankLeOne_extensions_le_two, one_point_dichotomy, padding) and Proxigap/RSParity.lean (rs_one_point_dichotomy, rs_padding), standard axioms"
  },
  "M.parity_descent_and_the_2adic_descent_for_every_line": {
   "area": "conj_ab",
@@ -1001,7 +1287,7 @@
     "role": "root-of-unity condition"
    }
   },
-  "verified_how": "proofs on the page; harnesses o026vm, o026vn; Lean sorry-free"
+  "verified_how": "proofs on the page; harnesses o026vm, o026vn; Lean sorry-free  (Proxigap/PolyphaseApolar.lean: polyphase_decomp, polyphase_apolar, grs_badAt_iff_polyphase, win_polyphase_fibre, card_end_rows_le_one)"
  },
  "M.polyphase_reduction_and_the_equivariant_count": {
   "area": "conj_ab",
@@ -1059,6 +1345,56 @@
    }
   },
   "verified_how": "proofs on the page; harnesses o026uv, o026uw, o026uy"
+ },
+ "M.power_saving_threshold_formula": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_AB_theta"
+   },
+   {
+    "fence": "the exponents c(a, rho) of source (A)",
+    "kind": "kin",
+    "to": "M.attack_exponents_by_orbit_generating_functions"
+   }
+  ],
+  "expr": "SAVING SCALE [D]: a family at margin a with C(N, t)|F|^{-theta(a-1)} members has saving theta per window condition (random sets theta = 1; a structured family with attack exponent c has theta ~ 1/c: pairing 0.32, Klein 0.29, even family 0.25); safety at radius delta at length n needs C(n, delta n)|F|^{-theta(A-1)} <= 2^{b-lambda}, A = (1 - rho - delta)n, so theta*(delta) = H(delta)/((1 - rho - delta) b) and delta* = 1 - rho - H(delta*)/(theta_min b);  CONDITIONAL FORM [D] (assuming per-word S and AB_theta with theta above the structured savings): delta*(rho, b, lambda) = 1 - rho - c*(rho)/(2(b - lambda)) + O(log b / b), c*(rho) = sup_a c(a, rho), c(a, rho) = 2a h(a, rho), h the growth constant per domain point of the largest family of DISTINCT challenges; each source gives h(a, rho) = 1/4 log2 min_Y P_a(Y)/Y^{2(1-rho)} by a saddle point; after round note 213/215/216, c* ranges over (A) coset families (c(1..8) = 2.00, 3.17, 3.48, 3.17, 3.96, 3.48, 2.77, 3.17 at rho = 1/2), (B) charges (polynomial factor), (C) reflection subcubes and the large-defect layer (where Conjecture A's sporadic clause lives, theta ~ 0.64 at margin 2); the coset-free part has <= 2^{N/2} members at rate 1/2 so c <= a there and only margins a >= 4 need a real bound; the formula is PROVED for all but an explicit fraction of primes by the averaged theorems -- the conjecture's role is to extend it to every field",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "asymptotic in n; rho = 1/2 numbers at the instance b = 254.857, lambda = 128; open under the assumption: sup over a attained at small a, value multiplicities, polynomial prefactors (the 1/N rounding)",
+  "kind": "EQUATION",
+  "payoff": "puts structured and random families on one scale and turns the answer point, conditionally, into a finite characteristic-0 variational problem; the knife-edge K <= 2 of AB is avoided",
+  "provenance": [
+   {
+    "anchor": "## 3½. The power-saving form",
+    "commit": "b58902cf",
+    "date": "2026-10-20",
+    "file": "notes/APOLAR_FORM_20261020.md"
+   },
+   {
+    "anchor": "## 3¾. The conditional form",
+    "commit": "8ba2c69c",
+    "date": "2026-10-21",
+    "file": "notes/APOLAR_FORM_20261020.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "c*(rho)": {
+    "role": "largest attack exponent over margins and sources"
+   },
+   "theta": {
+    "role": "power saving per window condition"
+   },
+   "theta*(delta)": {
+    "role": "saving needed for safety at radius delta"
+   }
+  },
+  "verified_how": "derivation on the page from the entropy count and the saddle-point form of the family generating functions"
  },
  "M.pull_back_monotonicity_in_the_conductor": {
   "area": "conj_ab",
@@ -1150,6 +1486,135 @@
   },
   "verified_how": "proofs on the page; harnesses o026vg, o026vh"
  },
+ "M.small_field_laboratory_for_conjecture_ab": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_AB_theta"
+   },
+   {
+    "kind": "about",
+    "to": "Q.statement_S_per_word"
+   },
+   {
+    "fence": "the characteristic-0 sporadic layer",
+    "kind": "kin",
+    "to": "M.middle_window_census_and_sporadic_growth"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "3d25a544",
+    "file": "notes/APOLAR_FORM_20261020.md",
+    "kind": "COMPUTATION",
+    "measures": "bad error sets of structured, random and sparse pencils at the horizon over primes near 2^24 and 2^30, sorted into torsion-coset families, sporadic zeros and accidents",
+    "null": "AB with a square-root term, or a fixed per-condition saving, failing already at N = 32",
+    "scale": "N = 32, margins 2-5, two prime sizes, 30 random lines; reflection subcubes at N = 16, 32 and 640000 samples at 64",
+    "verdict": "no counterexample; K <= 0.0017 and theta >= 0.28 at margins >= 3; AB_theta needs an additive polynomial floor and value counting"
+   }
+  ],
+  "expr": "at the horizon N = 32, rate 1/2, margins 2-5, primes p = 1 mod 64 near 2^30 and 2^24: AB holds with empirical K <= 0.0017; on the structured lines (two-term M = 1, 2, the level-2 line, coordinate lines) every bad set at margins 3-5 lies on a local torsion coset; off-family sets: 37 characteristic-0 sporadic zeros of the level-2 line at (32, 2), plus at p ~ 2^24 two rotation orbits of 32 accidents (random expectation C/p ~ 28); 30 random lines gave 8 bad sets, all at margin 2 (13.2 expected); AB_theta lower bounds theta >= 0.47, 0.31 (p ~ 2^30) and >= 0.59, 0.39, 0.28 (p ~ 2^24) with no counterexample; measured exponents c = 2.81, 2.37, 2.20, 2.31 against the parametric 3.17, 3.48, 3.17, 3.96 (prefactors dominate at N = 32); the families' own savings are 0.16-0.21, so AB_theta is exactly as strong as its definition of family;  REFLECTION SUBCUBES [T]: transversals T of x -> kappa/x (T^c = kappa/T) carry 1168 of 2773 bad sets of the odd-gap pencil at N = 32, with v_n = v_0 kappa^{-n} h_n(T) [P] and badness kappa s_(3,2)(T) + s_(3,3)(T) = 0; solutions isolated on the sign cube: 19 per kappa at N = 16, 82 at N = 32, none in 640000 random transversals at N = 64 (consistent with ~N^2 per kappa)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "N = 16, 32 exhaustive on the named lines, two prime sizes; N = 64 sampled; 1605 challenge-0 complement-bad sets at N = 32 unattributed",
+  "kind": "INEQUALITY",
+  "payoff": "the only direct test of the one-field conjecture: it holds with room at the horizon, and fixes three corrections to its statement",
+  "provenance": [
+   {
+    "anchor": "**Small-field laboratory (2026-10-21",
+    "commit": "3d25a544",
+    "date": "2026-10-21",
+    "file": "notes/APOLAR_FORM_20261020.md"
+   },
+   {
+    "anchor": "**Odd-gap pencil attributed; visible support for dense pencils",
+    "commit": "50f58741",
+    "date": "2026-10-21",
+    "file": "notes/APOLAR_FORM_20261020.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "K": {
+    "role": "constant of the square-root term in AB"
+   },
+   "kappa": {
+    "role": "centre of the fixed-point-free reflection"
+   }
+  },
+  "verified_how": "lane F and lane K computations named on the page"
+ },
+ "M.structure_theorem_for_monomial_lines": {
+  "area": "conj_ab",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_A_structure"
+   },
+   {
+    "fence": "isolation in coordinate-free form",
+    "kind": "kin",
+    "to": "M.one_point_extension_rigidity_for_mds_codes"
+   },
+   {
+    "fence": "the singles lemma for pull-back lines",
+    "kind": "kin",
+    "to": "M.defects_twist_lend_and_are_erasures"
+   }
+  ],
+  "expr": "GREEN'S THEOREM [P]: at margin 2 the resolvent of a link (a (t-1)-face T_0) is q_{T_0}(z) = D(T_0 u z) = det[r_1; r_2; nu(z)] = alpha z^2 + beta z + gamma (the three Pluecker coordinates of the margin-3 window), with at most one pole on the 2-adic unit circle: a face has 0, 1 or ALL bad completions (isolation);  WINDOW FACTORIZATION [P]: W_a(C u A) = W_{a+k}(C) B(A) with B(A) banded Toeplitz, left kernel S(A) = span nu(A), so C u A is bad iff the row space of W_{a+k}(C) meets S(A) (or rank <= 1);  DISTANCE THEOREM [P]: two bad sets at margin a differing in k < a points are both k-fold cylinders over their common part; every bad set is uniquely a rigid core plus free points and |Z(N, a)| = sum_k C(M + a + k, k) |Rigid(N, a + k)|; antipodal rigid cores are exactly lifts of the half-line's rigid cores; a non-antipodal rigid core has s >= a + 2 singles;  SEPARATION [P]: with T = lift(Q) u S, dim V(S) = max(0, (s - a)/2), T is bad iff Q is bad at (N/2, (a+s)/2) or the row space of the half-window H(Q) meets V(S); two extra singles add one virtual row (divided differences);  REDUCTION [P]: Conjecture A for monomial lines is equivalent up to N^c to C(M + a', a' - a)|Spor(N/2^j, a'/2^j)| <= N^c max|F| for all a' >= a, j >= 0;  [X] the rigidity conjecture (CA17(e), (R) of CA19(g)) is FALSE at N = 64: rigid non-antipodal bad sets at margin 3 on untruncated lines, degenerate (T_1, 29 points, e_6 = e_7 = e_14 = e_15 = e_22 = e_23 = 0) and non-degenerate (T_2, Galois-fixed by zeta -> zeta^17, its conditions over a field of degree 8), both with s = 5 = a + 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0, monomial lines at rate 1/2 with d even, every untruncated line; counterexamples exact in Z[zeta_64]",
+  "kind": "IDENTITY",
+  "payoff": "the open part of Conjecture A for monomial lines has one shape: count pairs (Q, S) with s = Theta(N) singles meeting a Schubert condition of codimension a - 1",
+  "provenance": [
+   {
+    "anchor": "## CA18. Green's theorems: the resolvent",
+    "commit": "7d2bf26e",
+    "date": "2026-10-21",
+    "file": "notes/CONJECTURE_A_SYMBOLIC_20261021.md"
+   },
+   {
+    "anchor": "## CA19. The distance theorem: nearby ba",
+    "commit": "82a4e7ef",
+    "date": "2026-10-21",
+    "file": "notes/CONJECTURE_A_SYMBOLIC_20261021.md"
+   },
+   {
+    "anchor": "## CA20. The rigidity conjecture fails a",
+    "commit": "562d396f",
+    "date": "2026-10-21",
+    "file": "notes/CONJECTURE_A_SYMBOLIC_20261021.md"
+   },
+   {
+    "anchor": "## CA21. Singles and doubles separate; t",
+    "commit": "a5b09428",
+    "date": "2026-10-21",
+    "file": "notes/CONJECTURE_A_SYMBOLIC_20261021.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "H(Q)": {
+    "role": "half-window of the doubles one level down"
+   },
+   "V(S)": {
+    "role": "singles' space"
+   },
+   "rigid core": {
+    "role": "bad set with no free point"
+   }
+  },
+  "verified_how": "proofs on the page; harnesses cA11_johnson.py, cA12_green.py, cA13_distance.py, cA14_degenerate.py, cA15_separation.py"
+ },
  "M.structured_families_at_the_named_prime": {
   "area": "conj_ab",
   "edges": [
@@ -1199,7 +1664,7 @@
     "role": "elimination element in the ideal of the minors"
    }
   },
-  "verified_how": "proofs and exact enumeration; harnesses o026vj, o026vq"
+  "verified_how": "proofs and exact enumeration; harnesses o026vj, o026vq ; the unit clause is Lean Proxigap/AccidentDescent.lean (mem_iff_of_eq_unit_mul_pow: u(1 - zeta)^k beta in P iff beta in P for P not containing 2; unit_mul_pow_not_mem; one_sub_not_mem_of_two_pow), standard axioms"
  },
  "M.subgroup_mirror_and_support_lemmas": {
   "area": "conj_ab",
@@ -1240,7 +1705,7 @@
     "role": "mirror constant"
    }
   },
-  "verified_how": "proofs on the page (Statement 4 mechanisms)"
+  "verified_how": "proofs on the page (Statement 4 mechanisms) ; Lean Proxigap/SubgroupLocator.lean (locator_cosetUnion: sigma_T = expand_M sigma_{T^M}; coeff_locator_cosetUnion_eq_zero, esymm_cosetUnion_eq_zero: e_j(T) = 0 unless M | j), standard axioms"
  },
  "M.van_der_corput_set_is_a_universal_witness": {
   "area": "conj_ab",

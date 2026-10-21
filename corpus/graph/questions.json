@@ -640,6 +640,48 @@
    }
   ]
  },
+ "Q.conjecture_AB_theta": {
+  "asks": "Conjecture AB_theta [C] (the one-field open core, with Statement S): for every field F containing mu_N, every level and every pencil, do the bad error sets off the torsion-coset families (pair, coset or barycentric-charge type, families counted in distinct VALUES, padding and families existing only mod p included) number at most C(N, t)|F|^{-theta(a-1)} N^{O(1)} + N^{O(1)} for a fixed theta > 0? The additive floor is forced (Gaussian elimination gives floor(14/(a-1)) = 3 bad sets at (32, 5)). The constant form AB (bound sum|F| + C(N, t)|F|^{-(a-1)} + K C(N, t)^{1/2}, K absolute) needs K <= 2 at the instance cell (256, 126) (1.04 bits of slack); AB is stronger than Conjecture B, contains neither Conjecture A (the square-root term survives over Q(zeta_N)) nor the strong clause. Sporadic zeros (~2^{0.36N}) have saving ~0.64 > 1/4, so they do not refute AB_theta.",
+  "buys": "theta = 1/4 gives safety up to delta ~ 0.4843 at the instance (the whole structured frontier); theta = 0.1 gives 0.461, theta = 0.05 gives 0.423, against the proved 0.2929",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_B_reduction"
+   },
+   {
+    "kind": "about",
+    "to": "Q.conjecture_A_structure"
+   },
+   {
+    "kind": "about",
+    "to": "Q.m2_prime_barycentric_charges"
+   },
+   {
+    "kind": "about",
+    "to": "M.power_saving_threshold_formula"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 3. What the problem reduces to",
+    "commit": "2ae884d8",
+    "date": "2026-10-20",
+    "file": "notes/APOLAR_FORM_20261020.md"
+   },
+   {
+    "anchor": "## 3½. The power-saving form",
+    "commit": "b58902cf",
+    "date": "2026-10-20",
+    "file": "notes/APOLAR_FORM_20261020.md"
+   },
+   {
+    "anchor": "**Small-field laboratory (2026-10-21",
+    "commit": "3d25a544",
+    "date": "2026-10-21",
+    "file": "notes/APOLAR_FORM_20261020.md"
+   }
+  ]
+ },
  "Q.conjecture_A_structure": {
   "asks": "Conjecture A (characteristic zero, refutable form): are there constants c(a, rho) such that for every N = 2^k and every line over Q(zeta_N), |Z_0(line)| <= N^{c(a,rho)} max|F| over orbit families (unions over Dih_N-orbit patterns with one class congruence) inside Z_0 of a pull-back line? [X] after round note 198: (M2) is false (barycentric charge cosets exist) and sporadic zeros grow like 2^{0.36N}, so only this inequality form survives, not the reduction through a subexponential sporadic count.",
   "buys": "the characteristic-zero census: the threshold delta* decided by the structured families on subgroup domains",
@@ -1763,6 +1805,34 @@
    }
   ],
   "settled_by": "SETTLED NEGATIVELY 2026-09-17, commit 41cae8c4, notes/LADDER_RUNGS_ANSWERED_20260917.md. Two corrections to this entry. (1) It is STALE: R426-O already proved the address-digit law AT RUNG 3, and 426-P/Q give the closed form subsuming the whole ladder, so the premise that the range was never touched is false. (2) There is no rung-by-rung structure to find: rungs 1, 2, 3 and every higher rung are ONE law, which is exactly why the question had no downstream. The law is e_j(T) = sum_nu (-1)^nu C(t-nu, j-nu) h_nu with h_nu = e_nu({1 - zeta^c}), an identity over Z verified on 1206 cells with 0 bad; since v(1 - zeta^c) = 2^{v_2(c)}, v(h_nu) is a greedy knapsack on the lowbit census. A TERMINOLOGY COLLISION cost the first pass and is recorded: rung here means the u-adic DIGIT, not safety(a), and most of the corpus's rung-3 hits are the other sense."
+ },
+ "Q.landau_siegel_statement_for_free_orbits": {
+  "asks": "A Landau-Siegel-type statement for free orbits: does a rigid core with trivial affine stabiliser and many singles cost the full N/2 bits per window condition? At margin 2 this, plus induction on N, is all that remains of Conjecture A for monomial lines (CA24(c), CA25(h)); at N = 32 such cores occur only on the middle window e_7 (99 free orbits, up to 10 singles).",
+  "buys": "Conjecture A for monomial lines at margin 2",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.conjecture_A_structure"
+   },
+   {
+    "kind": "about",
+    "to": "M.middle_window_zero_set_lift_theorem_and_small_prime_coincidences"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## CA24. The Siegel-zero literature as a",
+    "commit": "673d6502",
+    "date": "2026-10-21",
+    "file": "notes/CONJECTURE_A_SYMBOLIC_20261021.md"
+   },
+   {
+    "anchor": "## CA25. Transfers from the literature: ",
+    "commit": "39502bca",
+    "date": "2026-10-21",
+    "file": "notes/CONJECTURE_A_SYMBOLIC_20261021.md"
+   }
+  ]
  },
  "Q.link_C_beyond_three_quarter_turn": {
   "about": [
@@ -3518,6 +3588,56 @@
    }
   ],
   "settled_by": "one exact box enumeration (~2^55 nodes; a rigorous Hoelder cut brings it to ~2^39, orthocentre 214; resumable run in notes/o026_scripts/star/, started 2026-09-20, result not banked); expected count 2^-61. STATUS 2026-10-18 (closing-proof assembly, c845895d): ANSWERED at BLS12-381 -- the exact enumeration finished on 2026-09-24, COMPLETE (145,534 jobs, ~2^41.3 nodes, Hoelder cut + BKZ-60 basis), no nonzero vector in the box; banked by harness o026tx (M.star_prime_distinctness_at_bls12_381). The corpus, STATE and PRIZE_GRAPH lagged the finished run. BN254 needs its own run (same code, the BN254 lattice; Q.bn254_rung_8193_attack_candidate)."
+ },
+ "Q.statement_S_per_word": {
+  "asks": "Statement S (the strong clause, reduction to the horizon), per-word form [C] as of 2026-10-21: does every pencil with exponentially many DISTINCT bad challenges have a basis of words each of which is, up to a monomial cofactor and a Hamming perturbation, a pull-back at a common level M (residues may differ between the words), read through WINDOW-VISIBLE support, so that exponential counts arise only from (A) visible coset families down the fold tower, (B) charges, (C) reflection subcubes, (D)/(E) bulk-plus-defect families -- which by Forney's modified syndromes are (A) at a raised rate -- while generic dense pencils give 2^{o(N)}? Superseded forms, all [X]: the first form (a pull-back perturbed on <= 2048 positions keeps >= 3^82 bad challenges), the polyphase-support form (the two-term line has syndromes on two residues yet 1.5e7 bad sets at (32, 2)), (S_sparse) counting sets and full support, and the four-source list (source (E), ~2^{0.30N} distinct challenges for the one-hot pencil). Robust structural form also open: > 2^{b-lambda} bad challenges at margin A forces agreement, outside e positions, with a horizon pull-back having > 2^{b-lambda} at margin ceil((A + e)N/n).",
+  "buys": "the reduction from the deployed length n = 2^20 to the horizon N = 256; with AB_theta it fixes delta* at the instance by the largest torsion-coset family",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.bad_challenges_are_waring_decompositions"
+   },
+   {
+    "kind": "about",
+    "to": "Q.conjecture_AB_theta"
+   },
+   {
+    "kind": "about",
+    "to": "M.defects_twist_lend_and_are_erasures"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 3. What the problem reduces to",
+    "commit": "2ae884d8",
+    "date": "2026-10-20",
+    "file": "notes/APOLAR_FORM_20261020.md"
+   },
+   {
+    "anchor": "**Block-circulant catalecticant: verified, and the polyphase-support conjecture refuted",
+    "commit": "845614e0",
+    "date": "2026-10-21",
+    "file": "notes/APOLAR_FORM_20261020.md"
+   },
+   {
+    "anchor": "**Sparse pencils in characteristic 0 (2026-10-21",
+    "commit": "57c415cc",
+    "date": "2026-10-21",
+    "file": "notes/APOLAR_FORM_20261020.md"
+   },
+   {
+    "anchor": "**Odd-gap pencil attributed; visible support for dense pencils",
+    "commit": "50f58741",
+    "date": "2026-10-21",
+    "file": "notes/APOLAR_FORM_20261020.md"
+   },
+   {
+    "anchor": "**A fifth source; the four-source per-word S refuted",
+    "commit": "f6c595d0",
+    "date": "2026-10-21",
+    "file": "notes/APOLAR_FORM_20261020.md"
+   }
+  ]
  },
  "Q.step_b2_as_a_power_sum_statement": {
   "asks": "Can (Step B-2) be reformulated as a statement about power sums of the pair parts (degree one in the points)? As an incidence count among subset-product record ratios it is degree 2c in the points, does not descend one fold and is out of the floor's reach by about 63x in the exponent; as a count of layer-1 label sets it transfers for free; with arbitrary pencil base points it belongs to (IB'').",

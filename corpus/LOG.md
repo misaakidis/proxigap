@@ -9268,3 +9268,37 @@ One node per section group, taken from the audit rows. Retractions stay inside h
 - **Field side:** the structured families at the named prime, with the elimination certificate (§203, §207); the polyphase–apolar lemma and the charge bound (§204, §205); the Graeffe descent and nearly coset-closed zeros (§206, §209, §211); lattice reduction and Conjecture B at r (§208, §210); the middle window as arc masses (§212).
 - **Defects and the middle window:** defects twist, lend and are erasures (§215, §216, §221, §223); the middle-window zero set, the lift theorem and the small-prime coincidences (MEASURED: §214, §217, §220, §222, §224), with Q.mode_lemma_for_the_middle_window; end windows and the square-root barrier (§218, §219).
 - **Not banked:** the level-512 margin-5 certificate at r. It was still running at this HEAD.
+
+## Batch 153 — catch-up: notes/CONJECTURE_A_SYMBOLIC_20261021.md (2026-10-21)
+
+Five formulas and one question, one node for each group of CA sections. Every retraction stays inside its node.
+
+- **Coset-depth factorization and the singles count** (CA1–CA3). [X] CA9(g): the largest family depends on the line.
+- **Char-2 descent theorem for odd windows** (CA6, CA9, CA10). When κ = 1, the zero set is exactly the antipodal family, at every N. [X] CA12(b): the perturbation conjecture.
+- **Dirac form, renormalization and Bloch–Floquet** (CA13–CA15). [X] CA15(d).
+- **Structure theorem for monomial lines** (CA18–CA21): Green's theorem, distance, separation and reduction. [X] The rigidity conjecture is false at N = 64.
+- **Odlyzko–Pólya transfers and the asymmetric rigid cores** (CA25). Kept in the same group: KKH as the coset family [D].
+- **Question:** Q.landau_siegel_statement_for_free_orbits.
+
+## Batch 154 — catch-up: notes/APOLAR_FORM_20261020.md and the new Lean files (2026-10-21)
+
+- **M.bad_challenges_are_waring_decompositions** [P], from §1, §2 and generalisations (1)–(5):
+  - Sylvester apolarity;
+  - the divisor count on the catalecticant locus;
+  - the block-circulant catalecticant, with lane K's index correction, and visible support;
+  - the syndrome-gap principle, S-unit descent and Nullstellensatz elimination.
+  - Its verified_how cites ApolarWindow.lean and RSParity.lean.
+- **Q.statement_S_per_word** asks the current per-word form, read through window-visible support and distinct challenges, with sources (A)–(E). It also records four superseded forms, all [X]:
+  - the first form;
+  - the polyphase-support form;
+  - (S_sparse) as first worded;
+  - the four-source list.
+- **Q.conjecture_AB_theta** covers AB_θ with its three corrections, and the constant form AB (K ≤ 2, scope).
+- **M.power_saving_threshold_formula** [D]: θ*(δ), δ* = 1 − ρ − H/(θ_min b), and the conditional formula δ* = 1 − ρ − c*(ρ)/(2(b − λ)).
+- **M.small_field_laboratory_for_conjecture_ab** (MEASURED): K ≤ 0.0017, θ ≥ 0.28 at margins ≥ 3, and the reflection subcubes.
+- **Lean references added to the verified_how of existing nodes:**
+  - one-point rigidity;
+  - the subgroup locator;
+  - the polyphase–apolar lemma;
+  - the accident descent (the unit clause at the named prime).
+- **Not banked:** the δ* < 0.4902 certificate at r, which is [C] until complete; and §4's table, which only restates nodes already banked.
