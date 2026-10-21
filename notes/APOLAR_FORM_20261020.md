@@ -128,6 +128,16 @@ arithmetic Nullstellensatz (Krick–Pardo–Sombra) bounds `log|m|` in the degre
 evaluation points and `H ≤ G`, the `H`-isotypic decomposition of the locator data replaces the polyphase decomposition; the polyphase lemma, the
 syndrome-gap principle and fold invariance hold for such codes, with the `H`-invariant subcode as the pull-back case.
 
+**Block-circulant catalecticant: verified, and the polyphase-support conjecture refuted (2026-10-21; lane K, `…/lanes/K/DRAFT_block_catalecticant.md`,
+k17–k18).** *`[P]` with one correction:* block `(ρ, r)` reads `s^{((ρ+r) mod M)}` with its Hankel index shifted by one when `ρ + r ≥ M`; in the engine's
+convention pull-backs sit on residue `M − 1`; checked on 30 symbolic rows, 398 exact rows (`N = 16, 32`; `M = 2, 4`) and all 497 two-term bad sets.
+**`[X]` the polyphase-support form of Statement S:** the two-term attack line has syndromes on at least two residues at every level, yet 449 bad
+challenges at `(16, 2)` and `1.5·10^7` bad sets at `(32, 2)` — its two words are each a monomial times a pull-back, on different residues.
+**Per-word form `[C]`:** a pencil with exponentially many bad challenges has a basis of words each of which is, up to a monomial cofactor (and a
+Hamming perturbation), a pull-back at a common level `M` — the residues may differ between the two words. Evidence (sparse lines only): a pencil
+containing a word on two residues has 0 bad sets at `N = 16` (all 256 sparse lines) and 22 or 15 at `N = 32`, against 63 challenges and 11 440 sets for
+pull-backs.
+
 ## 4. What is proved, in this language
 
 | piece | statement | status |
