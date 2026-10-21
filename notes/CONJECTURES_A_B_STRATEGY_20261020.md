@@ -502,6 +502,21 @@ remaining conditions being B's input. *Bogoliubov / BCS:* fibres `{x, −x}` are
 superselection is the exactness of the parity charge. *Hermite–Biehler / Lee–Yang:* `P_H^s` has its roots on the unit circle, so `A_H`, `B_H` have
 interlacing roots (Schur–Cohn form) — archimedean, hence a tool for the characteristic-0 singles-rich part only.
 
+**The algebraic direction (2026-10-21).** *(i) Completion polynomials `[P]` (Bézout on the catalecticant locus):* for a core `T₀` of size `t − (a − 1)`, the
+completions `σ_{T₀}·q` (`deg q = a − 1`) form a linear space of dimension equal to the locus's codimension, meeting it in `≤ deg = a` points unless the core is
+degenerate (structure); so `T` is bad iff its completion polynomial `q_{T₀}` divides `z^N − 1` — at margin 2 the residual point `x(T₀)` (a root of
+`D + xA + x²B`) satisfies `x(T₀)^N ≡ 1`. B reads: algebraically determined completions split into `N`-th roots of unity at the random rate `(N/p)^{a−1}`,
+a Chebotarev-type statement for a family parametrised by torsion cores; Bézout alone saves `≈ N/a` per condition (the field-free cap).
+*(ii) The total product `[P]`:* for a fixed line over `Z[ζ_N]`, `R_D(Y) = Π_T(Y − D(T)) ∈ Z[Y]`, the accidents at all ideals above `p` together are at most
+`v_p(𝒫)`, `𝒫 = Π_T D(T) ∈ Z`, and equal the length of the positive-slope part of `R_D`'s `p`-adic Newton polygon; so B at `r` for that line follows from
+the single integer inequality `v_r(𝒫) ≤ 2^{126.86}` (on average over the octave `v_p(𝒫) ≈ 2^{14}`: the averaged theorem); on factorized families `𝒫`
+factors through the quotient levels (the descent lemma); a closed form for `𝒫` would decide `r`, none is known.
+*(iii) Elimination certificate `[P]`:* on a torsion-coset family of dimension `d`, at margin `a ≥ d + 2` the `≥ d + 1` independent minors generically have
+no common zero on the family, so by the effective Nullstellensatz over `Z`, `Σ c_iD_i = m ∈ Z ∖ 0` and accidents on the family occur only at primes
+dividing `m` — an explicit finite exceptional set with no randomness input; it covers small families (sporadic and charge cosets, e.g. §198's
+3-dimensional coset at margins `≥ 5`), not the generic stratum (dimension `≈ t`). All three locate the difficulty at the same place: whether an
+algebraically determined object at torsion points reduces randomly at one prime.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
