@@ -607,6 +607,35 @@ lines. It is now, for every pencil, **AB_θ on error sets with a positive fracti
 
 **B where it is proved: end windows (2026-10-21, round note §218, `o026wb`) `[P]`.** For pencils supported on the top or bottom `d + 1` syndrome positions the badness depends on boundedly many power sums. These are additive, so their characteristic function is `e_t` of a unimodular vector, and any subgroup saving `η < 1 − τ` (Weil for `N ≫ √p`, Bourgain's sparse sums for `N ≥ p^ε`) gives an exponential saving. Hence the exact random count, `θ = 1`. The obstruction to going further is degree `∝ N`, in characteristic 0 (§211) and modulo `p` alike: B at the threshold is equidistribution of high-degree symmetric functions of subsets of a small subgroup.
 
+**The gcd form of B past the barrier (2026-10-21, owner) `[P]`/`[C]`/`[M]`.** This applies to lines defined over `Z[ζ_N]` with small
+syndromes (coordinate, sparse and pull-back lines: the structured lines that carry the attacks).
+- *The object.* `I(T)` is the ideal of the `2 × 2` minors of the window matrix of `T`.
+- *Lemma `[P]`.* `T` is bad modulo a degree-one prime `𝔭` iff `𝔭 ⊇ I(T)`. Hence the accidents at `𝔭` number at most
+  > `W(N𝔭)`, where `W(P) := #{T ∉ Z₀ : I(T) has a degree-one prime factor of norm ≥ P}`.
+
+  Also `Σ_{N𝔭≥P} accidents(𝔭) ≤ Σ_{T∉Z₀} log N(I(T))/log P` (the averaged theorem in this language).
+- *The conjecture.* `W` is a characteristic-0, prime-free count. **Within-set coprimality G_a `[C]`:**
+  `W(P) ≤ |X|·P^{−θ(a−2)}·N^{O(1)}`. It implies the per-condition saving at every prime of norm `≥ P` at once, with `a − 1` replaced by
+  `a − 2`.
+- *Heuristic.* A prime of norm `q` divides all minors with probability `≈ q^{−(a−1)}` (codimension `a − 1`). Degree-one primes have density
+  `≈ 1/log q`. So `W(P) ≈ |X|·P^{−(a−2)}/((a − 2) ln P)`, i.e. `θ = 1`.
+- *Link to the barrier.* `W(p) < 1` is essentially `p^{a−2} > |X|`, the barrier regime of §219. So past the barrier the heuristic predicts no
+  accidents. B there is within-set coprimality.
+- *Test `[M]`.* Script and log: `notes/o026_scripts/within_gcd_20261021/`. Exact gcds of the minors' norms in `Z[ζ_N]`, with no prime chosen in
+  advance; coordinate lines at rate ½.
+
+  | `(N, a)` | sets | degree-one primes in `I(T)` | heuristic |
+  |---|---|---|---|
+  | `(32, 3)` | 4 lines × 3000 sampled | at `≥ 2⁶`: 8, 9, 9, 13; at `≥ 2⁸`: 2, 0, 3, 4; none at `≥ 2¹⁰`; largest 929 | 11.3; 2.1; 0.42 |
+  | `(32, 4)`, `(32, 5)` | as above | none | 0.09 and below |
+  | `(16, 3)` | 28 lines, exhaustive | only `q = 17` occurs: 1344 sets, 10.5 orbits of 128 under `x ↦ κx^s` | 3.6 orbits at `≥ 2⁶` |
+
+  At `N = 16` the comparison must count orbits: rotations and Galois carry `I(T)` to conjugate ideals of the same norm. The `N = 16` excess
+  of zero against 3.6 orbits is borderline (`e^{−3.6} ≈ 3 %`). The data are consistent with `θ = 1` and show no structural common factors
+  among the minors of one set.
+- *What a proof would need.* An upper bound for the tail of the norms of gcd ideals of the window minors. This is a characteristic-0 statement
+  with no prime in it, the within-set analogue of G4″.
+
 **Intuition and the proof route I would bet on (2026-10-21, owner) `[D]`/`[C]`.**
 
 *Why B should hold.*
