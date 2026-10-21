@@ -14,6 +14,10 @@ Claims (asserted below):
   (H4) [P] Counting bounds against 2^16.17: Johnson A(32, 2a, t) = 2^20.58, 2^16.96, 9585, 659 at rungs 3-6; the 11-subset bound at
        rung 3 >= 2^23.98.
   (H5) [D] The margins table of section 2b (reflection family about -4 bits at every matched octave; Klein -6.2 at 32, -1.3 at 64).
+  (H6) [P] Rung 4, far lines: Delsarte LP A(32, 8, 12) <= 86570.4 with an exact rational dual certificate (0.23 bits above the
+       threshold); sanity A(24,8,8) = 759, A(24,8,12) = 2576, A(23,8,7) = 253; rung 3: A(32, 6, 13) <= 1264544.
+  (H7) [P] RM(2,5) has 13888 weight-12 words (pairwise intersections <= 8), so A(32, 8, 12) >= 13888.
+  (H8) [T] Rung 4: the 16 inversion-symmetric rung-3 leaders give at most 14 (mirror_candidates_r4.txt); best known line 449.
 Runtime: about 1 minute. Needs gcc.
 """
 import math, os, subprocess, collections
@@ -79,4 +83,37 @@ for N, mir in ((16, 4.39), (32, 12.29), (64, 27.98), (128, 59.58), (256, 123.13)
 assert abs(math.log2(1030) - (math.log2(math.comb(32, 16)) + 3.18) / 2 + 6.16) < 0.02
 assert abs(math.log2(1686268908) - (math.log2(math.comb(64, 32)) + 3.18) / 2 + 1.27) < 0.02
 print("(H5) margins: reflection family -3.8..-4.4 bits at every matched octave; Klein -6.16 (32), -1.27 (64)")
+
+# (H6) the Delsarte bound for far lines at rung 4, with an exact rational dual certificate
+import sys  # noqa: E402
+sys.path.insert(0, HERE)
+from toy32_delsarte import delsarte  # noqa: E402
+for n, w, d, known in [(24, 8, 4, 759), (24, 12, 4, 2576), (23, 7, 4, 253)]:
+    pr, cert, _ = delsarte(n, w, d)
+    assert abs(float(cert) - known) < 1e-3
+pr, cert, _ = delsarte(32, 12, 4)
+assert 86570 < float(cert) < 86571 and float(cert) > TH and math.log2(float(cert) / TH) < 0.24
+pr3, cert3, _ = delsarte(32, 13, 3)
+assert 1264543 < float(cert3) < 1264545
+print(f"(H6) Delsarte: A(32,8,12) <= {float(cert):.1f} (exact certificate; 0.23 bits above 73756); A(32,6,13) <= {float(cert3):.0f}")
+
+# (H7) RM(2,5) has 13888 words of weight 12; minimum distance 8 makes them pairwise meet in <= 8 points: A(32,8,12) >= 13888
+import itertools  # noqa: E402
+pts = list(itertools.product([0, 1], repeat=5))
+mons = [()] + [(i,) for i in range(5)] + list(itertools.combinations(range(5), 2))
+rows = [sum(1 << j for j, pt in enumerate(pts) if all(pt[i] for i in m)) for m in mons]
+wd = collections.Counter()
+for c in range(1 << len(rows)):
+    v = 0
+    for b in range(len(rows)):
+        if c >> b & 1:
+            v ^= rows[b]
+    wd[bin(v).count("1")] += 1
+assert dict(wd) == {0: 1, 8: 620, 12: 13888, 16: 36518, 20: 13888, 24: 620, 32: 1}
+print("(H7) RM(2,5) weight distribution verified: 13888 weight-12 words, so 13888 <= A(32,8,12)")
+
+# (H8) rung 4: the best lines found (pull-back census 449; the rung-3 reflection leaders give at most 14)
+lam4 = [int(l.split("Lambda")[1]) for l in open(os.path.join(OUT, "mirror_candidates_r4.txt")) if l.startswith("line")]
+assert len(lam4) == 16 and max(lam4) == 14
+print("(H8) rung 4: inversion-symmetric rung-3 leaders give at most 14; best known rung-4 line 449 (7.4 bits below the threshold)")
 print("all toy32 claims hold")
