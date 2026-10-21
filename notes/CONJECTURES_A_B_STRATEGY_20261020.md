@@ -923,6 +923,14 @@ pair-rich stratum of a pull-back line is the quotient at effective margin `⌊(a
     product of Jacobi-sum phases at `ℓ`.
   - From `N = 64` on the class number is 17, and the realizable charges form a sublattice cut out by the minus class group, which the
     Stickelberger ideal annihilates. Some charges are forbidden.
+- *Test of the Jacobi-sum reading `[T]` (`notes/o026_scripts/jacobi_20261021/jac17.py`): negative.*
+  - Every Jacobi sum `J(χ^a, χ^b)` (with `χ` of order 16 on `F₁₇^×`) is charged on all four conjugate pairs above 17: its anti-real vector is
+    `±1` in every coordinate. The sums with `a + b ≢ 0` realize all 16 sign patterns.
+  - The level-16 bulks `e₂(U)` carry the **minimal** charges instead: `±(𝔩 − 𝔩̄)` on one conjugate pair (8 classes × 176), on two pairs (4 classes
+    × 16), and never on three or four.
+  - So the sporadic phases at 17 are elementary excitations `ζ^k(π/π̄)^{±1}`, with `π` a prime element of norm 17. Their counts fall
+    geometrically with the number of charged pairs (176 → 16 → 0), like a Boltzmann factor per excitation. This agrees with proxigap-fb's
+    height-decay table; the resonance modes are single primes, not Stickelberger standing waves.
 - *For B.* The field prime `p` with `μ_N ⊂ F_p` is a frontier prime with horizon `≥ N`. Reduction modulo `𝔭` reads the phase at one point of
   the circle of primes above `p`, a single detector out of `N/2`. An accident is that detector firing without charge conservation.
 
