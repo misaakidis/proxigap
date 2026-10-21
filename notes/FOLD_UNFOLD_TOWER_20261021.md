@@ -132,6 +132,26 @@ the constants in the laws below (`κ = 2`) are its eigenvalues. `[D]`
 
 ---
 
+## 2½. Radix-2, Pascal and the fold calculus: the same tower at the prime 2 `[D]`
+
+The earlier lanes (fold calculus, radix-2 framework, mod-fold plane, carry layers) are the exact theory of the place above 2. The
+dictionary to this note:
+- **butterfly = descent.** The polyphase split `f = f₀(x²) + x f₁(x²)` is the Cooley–Tukey radix-2 step; §215's descent is the butterfly
+  applied to the key equation. The entropy factorisation `(1 + Y)^N = ((1 + 2Y) + Y²)^{N/2}` is Pascal's triangle folded once.
+- **Pascal mod 2 = the fold profile.** `e_m(T) ≡ C(t, m)` modulo `(1 − ζ)`, and `e_m(T) = Σ_k C(t−k, m−k) e_k(T − 1)` gives
+  `v(e_m(T)) ≥ min{k : C(t−k, m−k) odd}` (Lucas); Kummer's carries are the rungs. The radix-2 framework's "sheet bits", "sections",
+  "crystal", "pin" are this note's sign vectors, antipodal alphabets, antipodally closed stratum and class congruence.
+- **alphabets are merged Pascal rows.** The full orbit alphabet of `H` is `(1 + Y)^{|H|}`; silence and the pin merge coefficients:
+  `(1+Y)² → 1 + 2Y` (antipode), `(1+Y)⁴ → 1 + Y + Y²` on pairs (Klein-even). Merging costs entropy and buys base margin; `2b_Hh_H` is the
+  trade.
+- **what the 2-adic calculus cannot do.** Its statements are valuations, i.e. product-formula statements at one place; the window
+  condition does not descend the fold over `F_p` (the Graeffe cross term `2γX^l` survives in odd characteristic) and `F_p[Z/N]` is
+  semisimple, so turns, Lucas layers and digits have no analogue at the field prime. This is the survival rule again: the 2-adic lane
+  proves the place-2 and characteristic-0 halves and is silent on B, exactly as this note's archimedean half is.
+- **pairs are 2-adic, triples are not `[P]`.** `Res(σ_T, σ_{T′}) = Π(x − y)` over roots of unity has 2-power norm, so the gcd structure
+  of two locators, hence the pair law and the Johnson radius, is identical over `Q` and over every odd `F_p`; a `k`-configuration of
+  locators with `k ≥ 3` has Sylvester-type minors of general norm, and mod-`p` rank drops begin there.
+
 ## 3. The two inductions
 
 ### 3.1 Descent (fold): the exact recursion `[P]`
@@ -451,6 +471,36 @@ twice the budget prediction (`0.49` against `0.76–0.94`), and three-prime even
 **Random lines over `F_ℓ` `[M]`.** `N = 32`, `t = 14`, margin 2, exhaustive, 20 lines per prime for ten primes `97 … 9857`: bad sets
 divided by `C(32, 14)/ℓ` equal `0.9995 ± 0.0022`, spread at the Poisson level, no decay in `ℓ`. This is Conjecture B's regime at toy
 scale: unstructured lines sit on the random rate exactly, and everything else in this note is about what structure adds.
+
+## 6⅞. Experiments E1–E3 (proxigap-d0, 2026-10-21) and the question of bypassing B
+
+**Frobenius descent law, exact `[M]`+`[P]`.** Over `F_q = F_{ℓ^f}` the code on `μ_32` is stable under `φ: u_y ↦ (u_{y^{1/ℓ}})^ℓ`, value
+Frobenius composed with coordinate Frobenius, and the `φ`-fixed lines are those with syndromes in `F_ℓ`. For such a line and a set of
+exact Frobenius period `d | f` the windows lie in `F_{ℓ^d}`, so the bad rate is `ℓ^{−d}`, an enhancement `ℓ^{f−d}` over the random rate.
+Measured at `N = 32`, `t = 14`, margin 2, primes of residue degree 2, 4, 8 and both signs: ratios `0.94–1.09` throughout, exact over all
+invariant sets where enumerable. Random lines over `F_q` show no preference for invariant sets and sit at the random rate for every
+`f` and sign (`E2`, ratios `0.96–1.07`, Poisson spread). `F_ℓ`-valued words are not the right ensemble and show no enhancement. So
+"every prime is an orbit element" is now measured: the Frobenius of a non-split prime enlarges the isotropy group of rational lines and
+adds Frobenius families at exactly the residue-degree collapse, and the split prize prime is the case with none.
+
+**`N = 24` `[M]`.** Random lines at `0.9995 ± 0.014`. Symmetric lines show pull-backs only, "full cosets carry the bottom code", no
+reduced alphabet on 3-orbits for random symmetric lines (alphabets need extremal lines, as at `N = 32`). The line-free sets with
+`det M_S = 0` are characteristic-zero objects (`3672` at `t = 9`, `612` with `e_2(S) = 0` at `t = 10`, the same at every prime).
+
+**Repulsion revisited `[M]`.** Counting real primes with conjugates merged, two accidents at different `ℓ` are independent (`1.05×`),
+two non-conjugate primes above the same `ℓ` are `1.48×` enhanced, and the cut is at `k ≥ 3` (`0.17×`, `0.004×`). The `M`-budget alone
+over-predicts pair repulsion (`1.73×`); the budget is a constraint, not the whole distribution.
+
+**Can B be bypassed? `[D]`** Three partial bypasses exist and no full one.
+1. *All lines but a fraction, at every prime* `[P]` in shape: the pair law is pure incidence (resultants of locators have 2-power norm),
+   so random lines are Poisson at every prime; Chebyshev gives MCA up to the structured threshold for all but a `2^{−(b−λ)}` fraction of
+   lines. Higher moments over lines would shrink the exception, and the union bound closes at order `k ≈ 2^{30}`; but the `k`-th moment
+   involves configurations of `k` locators whose Sylvester minors have general norm, and their rank drops at `p` are B again.
+2. *All primes but a fraction, for integer lines*: heights; exact for structured families and specific pencils, slack by `p^{a−2}` for
+   general lines, and undefined for `F_p`-lines, which have no canonical lift.
+3. *The conditional theorem*: everything proved, B stated line-free as the single hypothesis.
+A full bypass would need the prize statement not to depend on the field, which it does; the structured half is unconditional and
+already an attack, the field half is B.
 
 ## 7. Status
 
