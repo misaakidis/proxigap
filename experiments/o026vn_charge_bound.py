@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""o026vc -- the charge bound for pull-back lines (round note section 205): on the singles-rich stratum at most one apolarity condition is
+"""o026vn -- the charge bound for pull-back lines (round note section 205): on the singles-rich stratum at most one apolarity condition is
 independent of p, it is the class congruence sigma_T(0) = kappa, and (for generic G) it is present exactly for the record-row pattern.
 
 OBJECT.  Pull-back line u(x^M), w(x^M) from a downstairs line (U, W) with redundancy D, margin a, t' = D - a; error set T = full fibres G
