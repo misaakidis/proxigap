@@ -1,3 +1,23 @@
+## 2026-10-21 (session wozniak, CA25) — transfers: Odlyzko's lemma and Pólya counting make every symmetric bad set free; KKH is the coset family
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA25 (harness `experiments/cA19_transfer.py`, about 10 s; N = 32 log in
+`notes/o026_scripts/cA_sym_20261021/`). **Proved:**
+- *Orbit lemma.* Every affine map of `Z/2^K` other than the identity and the two flips `x ↦ (1+N/2)x (+N/2)` has at most `N/2 + 1` orbits.
+- *Pólya bound.* So the subsets with a non-flip affine symmetry number at most `N²·2^{N/2}`, the margin-2 bound of Conjecture A. Every symmetric family
+  (antipodal, coset, dihedral, Galois-descended at depth ≥ 2) is free at once. The flips are the CA24 descent to a pencil one level down.
+- *Reduction.* At margin 2, Conjecture A is a statement about free `Aff`-orbits of bad sets.
+- *Odlyzko.* Odlyzko's lemma, in its Bézout form, is Conjecture A for `e_1`.
+**Measured:**
+- `N = 16`: every rigid core at margins 2–4 is symmetric.
+- `N = 32`, margin 2: 82 % of rigid cores have a non-flip symmetry, 6 % are flip-only, 12.5 % are asymmetric. On untruncated lines the asymmetric ones have
+  exactly `a + 2` singles (cheap). Asymmetric cores with 6–10 singles occur only on the middle window `e_7`: 99 free orbits, mostly asymmetric at level 16 too.
+**KKH (ePrint 2026/782):**
+- Their bad points are the rigid cores of the coset family (a Pólya count of a translation).
+- Their Lemma 1 is the basis fact carried to `F_p` by norms.
+- Conjecture A for monomial lines says KKH's construction is extremal up to `N^c`.
+**Dead ends recorded:** Szemerédi–Trotter on the `s = a + 2` stratum (already cheap); prime-power Chebotarev (nothing exists).
+**Open:** free orbits of rigid cores with many singles, and the cylinder weights at high margins. Conjecture A is not proved in general. The prize is not proved.
+
 ## 2026-10-21 (session wozniak, CA24) — the Siegel-zero literature as a dictionary; a Stark analogue for exceptional cores
 
 **Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA24 (harness `experiments/cA18_stark.py`, about 10 s). From the Wikipedia article on Siegel zeros:

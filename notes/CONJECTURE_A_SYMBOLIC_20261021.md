@@ -1293,3 +1293,123 @@ lives over `Q(ζ_{N/2})`, just as every exceptional zero of a Dedekind zeta func
   absence is the analogue of the ineffectivity in Siegel's theorem.
 
 **Status.** (b) `[P]`, with `[T]` checks; (a), (c) `[D]`. Harness `experiments/cA18_stark.py` (about 10 s). Conjecture A is not proved in general. The prize is not proved.
+
+## CA25. Transfers from the literature: Odlyzko's lemma and Pólya counting make every symmetric bad set free; KKH is the coset family; what is left is the asymmetric rigid cores `[P]`, `[T]`, `[D]`
+
+Sources:
+* A. M. Odlyzko, *On subspaces spanned by random selections of ±1 vectors*, J. Combin. Theory Ser. A 47 (1988). This is the lemma behind
+  J. Kahn, J. Komlós, E. Szemerédi, *On the probability that a random ±1 matrix is singular*, J. Amer. Math. Soc. 8 (1995).
+* Burnside's lemma and Pólya's enumeration theorem.
+* D. Krachun, S. Kazanin, U. Haböck, *Failure of proximity gaps close to capacity*, [ePrint 2026/782](https://eprint.iacr.org/2026/782), read through
+  the local copy and `refs/DIGEST_kkh_eprint_2026-782.md`.
+* C. D. Tóth, *The Szemerédi–Trotter theorem in the complex plane*, Combinatorica 35 (2015).
+
+**(a) Odlyzko's lemma and its Bézout form `[P]`.** *A linear subspace `W ⊂ C^N` of dimension `k` contains at most `2^k` points of `{0,1}^N`.*
+More generally, for an affine variety `V ⊂ C^N` with irreducible components `V_i`,
+
+> `|V ∩ {0,1}^N| ≤ Σ_i deg(V_i)·2^{dim V_i}`.
+
+*Proof.* Induct on the dimension of an irreducible `V`. If every coordinate is constant on `V`, then `V` is a point. Otherwise pick a coordinate `x_j` that is
+not constant on `V`. The Boolean points of `V` split between `V ∩ {x_j = 0}` and `V ∩ {x_j = 1}`. Each of these has components of dimension at most
+`dim V − 1` and total degree at most `deg V` (the Bézout inequality for a hyperplane section). So the count is at most `2·deg V·2^{dim V − 1}`. ∎
+
+*Use.* In indicator coordinates `b ∈ {0,1}^N`, `e_1(T) = Σ_{i<M}(b_i − b_{i+M})ζ^i`. So `Z(e_1)` is the cube intersected with a subspace of dimension `N − M = M`,
+and `|Z(e_1)| ≤ 2^{N/2}`, with equality on the antipodal sets (harness claim (3)). **Conjecture A for the first window is Odlyzko's lemma.** A window of
+growing degree defines a variety whose degree is exponential in `N`, so the Bézout form gains nothing there. Only the linear structure of a zero set is counted
+cheaply `[D]`. (b) and (c) supply it.
+
+**(b) The orbit lemma `[P]`.** *Let `N = 2^K ≥ 8` and `M = N/2`. Every affine bijection `g(x) = ux + r` of `Z/N` other than the identity has at most `N/2 + 1`
+orbits, except the two flips `σ(x) = (1 + M)x` and `σ′(x) = (1 + M)x + M`, which have `3N/4`.*
+
+*Proof.*
+* *Translations* `x ↦ x + r` have `gcd(r, N) ≤ N/2` orbits.
+* *Involutions* satisfy `u² ≡ 1` and `(u + 1)r ≡ 0`, so `u ∈ {−1, M − 1, M + 1}`, and they have `(N + #fix)/2` orbits. For `u = −1` and `u = M − 1` we have
+  `v_2(u − 1) = 1`, so `#fix ≤ 2`. For `u = M + 1` the condition forces `r ∈ {0, M}` and `#fix = M`: these are the flips.
+* *Order `n ≥ 4`.* `Aff(Z/2^K)` is a 2-group, so `n` is a power of 2, and Burnside gives `#orbits = (1/n)Σ_{i<n} #fix(g^i)`.
+  - `#fix(id) = N`, and the unique involution `g^{n/2}` fixes at most `M` points.
+  - Every other power fixes at most `N/4` points. A non-identity map `x ↦ u′x + r′` fixes `gcd(u′ − 1, N) ≤ N/4` points unless `u′ ∈ {1, 1 + M}`. For those
+    `u′` it fixes nothing unless it is a flip, and a flip is an involution.
+  - Hence `#orbits ≤ (N + M + (n − 2)N/4)/n = N/4 + N/n ≤ N/2`. ∎
+
+Harness claim (1) checks the lemma by brute force for `N = 8, …, 256`.
+
+**(c) Pólya counting and the reduction `[P]`.** The `t`-subsets fixed by `g` number `[z^t]Π_{O}(1 + z^{|O|})`, the product over the orbits `O` of `g`
+(harness claim (2), every `g` at `N = 16`). By (b), the subsets of `μ_N` with an affine symmetry other than a flip number at most
+
+> `(N²/2)·2^{N/2+1} = N²·2^{N/2}`,
+
+which is the margin-2 bound of Conjecture A up to `N^{5/2}`, since `C(N/2, t/2) ≍ N^{−1/2}2^{N/2}`.
+
+Every set of bad sets `Z_a(ℓ)` of a monomial line is `Aff`-invariant. A rotation `T ↦ ζ^rT` multiplies the window by `diag(1, ζ^{−rd})` on the left and by a
+diagonal matrix on the right, and `σ_u` acts on its entries as a field automorphism. Hence, on every monomial line,
+
+> `|Z_2(ℓ)| ≤ N²·2^{N/2} + |Z_2(ℓ) ∩ (Fix σ ∪ Fix σ′)| + (N²/2)·#{free Aff-orbits in Z_2(ℓ)}`.
+
+* **Every symmetric family is free at once, with no arithmetic.** This covers:
+  - the antipodal sets (`x ↦ x + M`, `N/2` orbits);
+  - the coset unions (`x ↦ x + N/L`);
+  - the reflection and dihedral families (`x ↦ κ − x`, at most `N/2 + 1` orbits), the "dihedral symmetry behind every exponential family" of round note §212;
+  - the sets Galois-descended to depth at least 2 (`σ_{1+N/4}` has exactly `N/2` orbits; `T2` of CA20 is one of them).
+* **The flips are the descent of CA24.** `Fix σ = {A ⊔ lift(B)}` is defined over `Q(ζ_{N/2})`, and its bad sets are bad sets of a pencil one level down
+  (CA24(b); round note §215). The flips are the only symmetries that are not free. They are handled by induction on `N`, not by counting.
+* **So at margin 2, Conjecture A is a statement about free `Aff`-orbits**, together with pencils one level down. The same holds for the rigid cores at every
+  margin `a′`, with the size-refined count `[z^{M−a′}]Π_O(1 + z^{|O|})`.
+
+**(d) Census `[T]`.**
+
+*At `N = 16`* (every monomial line, margins 2–4): every rigid core has a non-flip affine symmetry. There are 768 at margin 2 and 16 at margin 4; at margin 3 every
+bad set is a cylinder. The asymmetric bad sets are all cylinders: 512 of them at margin 2.
+
+*At `N = 32`*, margin 2, on all 56 lines with zeros (log `notes/o026_scripts/cA_sym_20261021/symcensus32.txt`):
+
+| | non-flip symmetry | flip only | trivial stabilizer |
+|---|---|---|---|
+| rigid cores | 794 368 | 54 784 | 121 856 |
+| cylinders | 208 000 | 551 936 | 3 858 432 |
+
+* On untruncated lines the asymmetric rigid cores occur on six lines, 2 048 on each (four free orbits): `(3,7)`, `(4,8)`, `(7,11)`, `(8,12)` with `d = 4`,
+  and `(3,11)`, `(4,12)` with `d = 8`. Every one of them has exactly `a + 2 = 4` singles, the stratum CA2(b) already bounds by `N^{O(1)}·C(N/2, t/2)`.
+* Asymmetric rigid cores with more singles (6, 8 or 10) occur only on `(0,8)` and `(7,15)`, whose window is the single middle coefficient `e_7` (round note §212,
+  §220). Each of these lines has 50 688 asymmetric rigid cores (99 free orbits), 35 840 of them with at least 6 singles. Only 4 608 have a symmetric fold at
+  level 16; the rest are asymmetric at both levels.
+* The non-antipodal rigid cores at margin 3 (1 024, on the same two lines) all have 5 singles, so they are flip-fixed by CA24.
+
+**(e) KKH is the coset family `[D]`.**
+* *Their line.* `u_0 = x^{rm}`, `u_1 = x^{(r−1)m}` over a 2-power subgroup, with codewords of degree at most `(r−2)m`, is a monomial line with `d = m`. Its bad
+  points come from unions of `r` cosets of `μ_m`, the rigid cores of the coset family `F_m`. In the language of (c) they are the Pólya count
+  `[z^{rm}](1 + z^m)^{n/m} = C(n/m, r)` of the translation `x ↦ x + n/m`. Their list-size count `C(s, r − 1)` (§3, Remark 5) is the same count one coset lower.
+* *Their Lemma 1.* The pair-free `r`-subsets of `μ_s` have `2^r·C(s/2, r)` distinct sums once `p > s^{s/2}`. This is the characteristic-0 basis fact (the
+  half-system is a `Z`-basis of `Z[ζ_s]`, CA2(d), CA3(a)), carried to `F_p` by the norm bound `|N(P − Q)| ≤ (2r)^{φ(s)} < p`. That is the degree-one-prime
+  reduction of CA23. Harness claim (6).
+* *Consequence.* KKH find `2^{Ω(1/η)}` bad points at distance `δ − η`. For a monomial line at margin `a`, `η = a/N`, and the coset family has
+  `2^{N/L}·N^{O(L)}` members, where `L < 2a` is the least admissible coset size `≥ a`; that is again `2^{Θ(1/η)}`. **Conjecture A for monomial lines says that
+  KKH's construction is extremal up to `N^c`: no line carries more bad sets than its largest Pólya count.** The regimes differ: KKH take `|G| ≈ log n`, so the
+  margin is about `n/log n`, while here the margin is bounded. The mechanism is the same: coset unions, separated by distinct sums.
+
+**(f) Incidences: a dead end, recorded `[D]`.** With `s = a + 2` singles, CA21(c) says that `T = lift(Q) ⊔ S` (with `Q` good) is bad iff the point `[v(S)] ∈ P^a`
+lies on the projective line `P(rowspace H(Q))`. That is a point–line incidence, and Szemerédi–Trotter over `C` (Tóth) bounds such incidences by
+`|P|^{2/3}|L|^{2/3} + |P| + |L|`. But this stratum is already cheap (CA2(b)). For `s = Θ(N)` the incidence is between the Grassmannian `G(2, m)` and Schubert
+cycles in dimension `m ≈ s/2`, where no incidence bound holds without a nondegeneracy hypothesis, and the families violate it. Not to be retried.
+
+**(g) Searched, nothing to transfer `[D]`.**
+* *Prime-power Chebotarev.* No characterization of singular DFT minors exists for prime-power order. Zhou ([arXiv:2608.06335](https://arxiv.org/abs/2608.06335))
+  is on cyclic `n`-roots; Malavolta–Rosen ([arXiv:2606.08662](https://arxiv.org/abs/2606.08662)) on the prime-order NTT; Loukaki
+  ([arXiv:2412.08600](https://arxiv.org/abs/2412.08600)) on `n = pr`.
+* *Already used in the round note.* Littlewood's `p`-quotients are in §211(d), Forney's erasure syndromes in §216, the archimedean energy method in §211–§212.
+
+**(h) Milestone (fourth): where the proof stands `[D]`.**
+* *Free structure.* Everything structural now comes for free:
+  - isolation, distance, the unique core and the exact count (CA18–CA19);
+  - separation (CA21) and the flip descent (CA24);
+  - by (c), every bad set at margin 2 with a non-flip affine symmetry, by orbit counting alone.
+* *The open object is sharper.* It is the free `Aff`-orbits of rigid cores with many singles, plus the pencils one level down.
+  - At `N = 32` such cores occur only on the middle window `e_7`: 99 free orbits, with up to 10 singles.
+  - On every untruncated line they have exactly `a + 2` singles.
+* *What the weights still need.* The exact count weights a core at margin `a′` by `C(M + a′, a′ − a)`, and a cylinder over a symmetric core is asymmetric. The
+  size-refined Pólya count at high `a′` counts every fixed set, bad or not, so it overshoots by a binomial factor. The weighted count still needs badness at high
+  margins. CA22 gives the maximal margin `min(M − c1 − 1, c2)` and the evaporation law, but not a rate.
+* *The next step.* A Landau–Siegel-type statement for free orbits: a rigid core with trivial stabilizer and many singles costs the full `N/2` bits per condition.
+  CA24(c) named this, and (c) shows that at margin 2 it is all that remains besides induction on `N`.
+
+**Status.** (a)–(c) `[P]`; (d) `[T]`; (e)–(h) `[D]`. Harness `experiments/cA19_transfer.py` (about 10 s). Conjecture A is not proved in general. The prize is
+not proved.
