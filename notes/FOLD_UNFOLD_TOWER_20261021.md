@@ -319,6 +319,45 @@ a five-pair antipodal **transfer** `y_i f_af_b = −y_j f_cf_d`, entirely one le
 the half-mirror is the arc's end, the transfer is the Graeffe step. Sporadic orbits so far: `2` at `32`, `5` at `64`, consistent with
 polynomial growth by arc chains.
 
+### 3.2⅞ Mixed-character ties: the relation lattice of the characters, pins, and the entropy ordering `[P]`+`[D]`
+
+**The general tie criterion `[P]`.** Group the moving points by character: tied groups `G_v` with patterns `ω_{G_v}`, characters `v ∈ Z^m`
+(distinct across groups). Every subset `S` of the moving part is `⊔_v S_v`, with weight `Σ_v |S_v|·v`, so the coproduct gives
+> `L(T(y)) = Σ_μ y^μ · Σ_{r : Σ_v r_v v = μ} Π_v e_{r_v}(ω_{G_v}) · L^{(|r|)}(B)`, `|r| = Σ_v r_v`.
+For product ties the characters are independent and each `μ` has one `r`: the §3.2½ criterion. For mixed ties several `r` share a `μ`
+exactly when `r − r′` lies in the **relation lattice** `Λ = {n : Σ_v n_v v = 0}` of the characters, and then terms at shifts `|r|` and
+`|r| + |n|` can cancel: a **charge of size `|n|`**. Relations with `|n| = 0` are tied groups (already classified); the mirror pair is the
+relation `n = (1, 1)` on characters `(v, −v)`, size 2; the barycentric triple is `(1,1,1)` on `v_1 + v_2 + v_3 = 0`, size 3.
+
+**Pins need geometric lines `[P]`.** A charge of size `s` cancels the weight-`μ` coefficient only if `L^{(|r|+s)}(B)/L^{(|r|)}(B)` equals a
+fixed ratio of pattern records. For this to hold on a positive-dimensional family of cores, the two shifted windows must be
+proportional as linear forms, `β_{m+s} = κβ_m`, i.e. the word's syndromes are geometric with period `s`: the word is a sum of point
+masses over a fibre of `x ↦ x^s`, a `μ_s`-coset, so `s = 2^j`. For a single core the pin can hold by coincidence, which is the isolated
+layer. On an `s`-geometric line a pinned `s`-tuple (characters summing to zero, product `= −1/κ`) requires the core to be free at shifts
+`1, …, s − 1` and nothing at shift 0; the single points and sub-tuples force the odd shifts but not `L(B)` precisely because their weights
+are distinct from `0`. Sub-relations kill the pin: a 4-tuple on a 2-geometric line has pair sub-weights that force `L(B) = 0`.
+
+**Entropy ordering `[D]`.** Rows bought per point, in the three mechanisms: a full coset (fold) costs no row per point; a pinned
+`2^j`-tuple costs `(2^j − 1)` rows for `2^j` points, `½` per point at `j = 1`, rising to one per point as `j` grows; a free point costs one row.
+So folds dominate, then mirror pairs, then larger barycentric charges, then free points. This is why the maximal families are generated
+by the dihedral group: folds and size-2 relations. Together with §3.2½ it gives the completeness of the Landau list at the exponent
+level, conditional on the strictness of the ordering in §189's variational currency `2·b_H·h_H`, which is computed only for `j = 1`.
+
+**The exponential "sporadic" counts resolved `[D]`.** Isolated zeros of a single record are arc telescopes, polynomially many (§3.2¾). The
+earlier measured `2^{0.4N}` non-coset zeros of the minor are not isolated points: by descent, `T = π^{−1}(Ū) ⊔ F` is bad iff `Ū` is bad for the
+`F`-twisted pencil one octave down, so they are the defect source (E), families at lower level with a varying twist, whose exponent §215
+already bounds by `H(ε) + h/2`. Laurent's finiteness therefore applies to a polynomially small set, and `A_spor′` in the form "the
+0-dimensional part is `2^{o(N)}`" is the statement that isolated zeros of minors are telescopes too.
+
+**What is still unclear.**
+1. The exact `(b, h)` of pinned `2^j`-tuple families for `j ≥ 2`, to make the entropy ordering a strict inequality in `2bh`.
+2. Relation lattices of rank `≥ 2` (a mirror pair inside a pinned quadruple, nested relations), where several charges share weights.
+3. Nested cores: when the core is itself a positive-dimensional coset, the ratios of its shifted windows are rational functions on it,
+   and the pin condition becomes a tie condition one level in; the recursion should close by induction on `t`, not written.
+4. Isolated zeros of two-column minors: whether every one is a product of distribution relations (the test queued with the agent).
+Venn forcing was the wrong tool for cosets: it classifies configurations of several sets; for one family the right invariant is the
+relation lattice of the characters, which is what produced the criterion above.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
