@@ -1,3 +1,12 @@
+## 2026-10-21 (session wozniak, CA15) — Bloch–Floquet: periodic lines carry exactly the coset families at margins ≥ 3
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA15 (harness `experiments/cA09_bloch.py`, about 4 s; exact `N = 32` census about 2 h CPU, logs in
+`notes/o026_scripts/cA_mod4_20261021/bloch32*`). **Proved:** a bad set is a gap of width `a` in `(1 + γy^d)E_T` (Floquet form). For every power of 2 `L | d`
+with `a < L < N/2`, every set `(μ_L-cosets) ∪ (L − a points)` is bad (Bloch blocks). **Exact census:** at `N = 16` (margins 3–6) and `N = 32` (margins 3–7, all
+lines, all sets), every bad set is antipodal or in one of these families. The only exceptions are four truncated lines at margin 3 whose conditions contain the
+single windows `e_6 = e_7 = 0`. Margin 2 has sporadic sets. **Conjecture:** at margin `≥ 3` every untruncated line has exactly antipodal ∪ coset families, which is
+the sharp form of Conjecture A there. Conjecture A is not proved in general. The prize is not proved.
+
 ## 2026-10-21 (session f8) — Conjecture B frontier after the counterexample round
 
 **Read first:** `notes/APOLAR_FORM_20261020.md` (the prize as divisors of `z^N − 1` on a catalecticant locus; robust Statement S, Conjecture AB, the

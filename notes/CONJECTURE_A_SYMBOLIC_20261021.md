@@ -557,3 +557,57 @@ spectator lemma. Bound (b) is quadratic in `c` where the truth is about linear, 
 connecting maps of the snake lemma. A linear bound needs those maps.
 
 **Status.** (a), (b) `[P]`; (c) `[T]`; (d) `[D]`. Harness `experiments/cA08_rg.py` (about 3 s). Conjecture A is not proved in general. The prize is not proved.
+
+## CA15. Bloch–Floquet: on the periodic lines the bad sets are the coset families (margins ≥ 3) `[P]`, `[T]`, `[C]`
+
+**(a) Floquet form `[P]`.** `e_k + γe_{k−d} = [y^k](1 + γy^d)E_T(y)`. So `T` is bad for the line `(c₁, c₂)` iff, for some `γ` (or `γ = ∞`), the product
+`(1 + γy^d)E_T(y)` has a gap: zero coefficients at `y^p, …, y^{p+a−1}`, `p = t − c₁`. The factor `1 + γy^d` is a Floquet multiplier: adjoining its roots, a
+coset of `μ_d`, to `T` must open a spectral gap of width `a`. On an open line both rows have their 2-adic units in the same columns (CA13), so `γ` is a 2-adic unit.
+
+**(b) Bloch decomposition and the coset families `[P]`.** Write `E_T(y) = Σ_ρ y^ρE_ρ(y^L)` (polyphase components), with `L` a power of 2 dividing `d`. Column `s` of
+the window uses only `E_{ρ_s}`, `ρ_s = (p+s) mod L`, at the Bloch positions `n_s` and `n_s − δ`, `δ = d/L`.
+
+> **Theorem.** If `a < L < M` and `L | d`, every set of `𝓕_L := {U ∪ T′ : U a union of μ_L-cosets, |T′| = L − a}` is bad, and
+> `|𝓕_L| = C(2M/L, M/L − 1)·C(M + L, L − a)`.
+
+*Proof.* `E_U = Q(y^L)`. Since `deg E_{T′} = L − a < L`, `E_ρ = Q·e_ρ(T′)` for `ρ ≤ L − a` and `E_ρ = 0` for the `a − 1` residues `L − a + 1, …, L − 1`. A window of
+`a` consecutive indices cannot meet active residues on both sides of a block boundary (that would need `a + 1` positions). So every nonzero column is
+`e_{ρ_s}(T′)·(u_{n*}, u_{n*−δ})` for one block `n*`, and the matrix has rank `≤ 1`. ∎ These are the families "`μ_L`-cosets plus `L − a` free points"; every `L | d` with
+`a < L < M` contributes one.
+
+**(c) Exact census `[T]`.**
+
+At `N = 16`, margins 3–6, every bad set is antipodal or in some `𝓕_L`: 192 at margin 3, all in `𝓕_4`; 16 at margin 4, all antipodal; none at margins 5 and 6.
+
+At `N = 32`, all 120 lines per margin and all `t`-subsets (scratch run `bloch32.c`, `bloch32b.c`, about 2 h of CPU; logs `notes/o026_scripts/cA_mod4_20261021/bloch32*`):
+
+| margin | lines with bad sets | bad sets | antipodal | outside antipodal ∪ `𝓕_L` |
+|---|---|---|---|---|
+| 7 | 8 | 768 | 0 | 0 |
+| 6 | 8 | 8 832 | 384 | 0 |
+| 5 | 8 | 64 768 | 0 | 0 |
+| 4 | 24 | 341 568 | 3 648 | 0 |
+| 3 | 24 | 1 391 872 | 0 | 8 704 |
+
+Margin 3 in detail:
+* the 16 lines with `d ≡ 4 mod 8` carry exactly `𝓕_4` (1 120 each);
+* the 8 lines with `d = 8` carry exactly `𝓕_4 ∪ 𝓕_8` (170 656 each);
+* the four **truncated** lines `(0,8), (1,9), (6,14), (7,15)` carry 2 432 or 1 920 further sets. Their windows run past `e_t` or below `e_0`, and their conditions contain
+  single windows: `(0,8)` is bad iff `e_6 = e_7 = 0`, because its first row is `(e_t, 0, 0)`.
+
+Margin 2 is different: at `N = 16` the line `(0, 4)` has 96 non-antipodal bad sets outside every `𝓕_L`.
+
+**(d) Conjecture (Bloch–Floquet structure) `[C]`.** Let `a ≥ 3` and let a monomial line be **untruncated**: every window index lies in `[0, t]`, i.e. `c₁ ≥ a − 1` and
+`c₂ ≤ t`. Then
+
+> `Z_0 = (antipodal sets) ∪ ⋃_{L | d, a < L < M} 𝓕_L`.
+
+It holds on every line of (c). With CA13 it gives, for all such lines, `|Z_0| ≤ (1 + log₂N)·max|𝓕|`, with the families explicit: **Conjecture A in its sharp form at every margin
+≥ 3.**
+
+**(e) Reading `[D]`.** A periodic line sees `T` through its polyphase components. A coset union kills the inactive components identically and puts every active column in
+one Bloch block, where the Floquet multiplier `γ = −u_{n*}/u_{n*−δ}` kills them. After CA13 and this section, the open content of Conjecture A is concentrated in two
+places. At margin ≥ 3 it is the converse in (d). At margin 2, and on the truncated lines (which contain single windows), it is the sporadic problem of CA9–CA14.
+
+**Status.** (a), (b) `[P]`; (c) `[T]`; (d) `[C]`; (e) `[D]`. Harness `experiments/cA09_bloch.py` (about 4 s, plus the scratch census). Conjecture A is not proved in general.
+The prize is not proved.
