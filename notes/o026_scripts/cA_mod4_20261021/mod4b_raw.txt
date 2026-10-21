@@ -1,0 +1,35 @@
+N=32 t=14 j=7: folds 4343160, pass mod 2 376984, exact 723280, mod4 904400
+ by d (singles): d exact mod4
+   0      11440      11440
+   2      70560      72480
+   4     299648     322816
+   6     280960     316928
+   8      41728     110080
+  10      11776      41984
+  12       7168      28672
+N=32 t=14 j=5: folds 4343160, pass mod 2 11440, exact 11440, mod4 11440
+ by d (singles): d exact mod4
+   0      11440      11440
+N=32 t=14 j=3: folds 4343160, pass mod 2 30520, exact 28048, mod4 28048
+ by d (singles): d exact mod4
+   0      11440      11440
+   2      10080      10080
+   4       6528       6528
+N=32 t=12 j=5: folds 2520336, pass mod 2 25072, exact 57928, mod4 57928
+ by d (singles): d exact mod4
+   0       8008       8008
+   2      10560      10560
+   4      39360      39360
+N=32 t=10 j=5: folds 996216, pass mod 2 25880, exact 47600, mod4 53104
+ by d (singles): d exact mod4
+   0       4368       4368
+   2      13728      13728
+   4      11200      12352
+   6       8320      10624
+   8       9984      12032
+N=32 t=10 j=3: folds 996216, pass mod 2 11160, exact 16560, mod4 16560
+ by d (singles): d exact mod4
+   0       4368       4368
+   2       7392       7392
+   4       4800       4800
+done

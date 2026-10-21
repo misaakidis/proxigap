@@ -1,0 +1,69 @@
+line (13,15) d= 2 trunc |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line (11,15) d= 4 trunc |Z2|=  28048 antipodal  11440 | rigid: sym  13312 flip-only   2048 asym   2048 | cylinders: sym   3472 flip-only   2048 asym    5120
+   asym rigid s-hist: 4:2048  fold symmetric at level 16: 0
+line ( 9,15) d= 6 trunc |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 7,15) d= 8 trunc |Z2|= 723280 antipodal  11440 | rigid: sym  84800 flip-only  15360 asym  50688 | cylinders: sym  20752 flip-only  70400 asym  481280
+   asym rigid s-hist: 4:14848 6:21504 8:13312 10:1024  fold symmetric at level 16: 4608
+line ( 5,15) d=10 trunc |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 3,15) d=12 trunc |Z2|=  28048 antipodal  11440 | rigid: sym  13312 flip-only   2048 asym   2048 | cylinders: sym   3472 flip-only   2048 asym    5120
+   asym rigid s-hist: 4:2048  fold symmetric at level 16: 0
+line ( 1,15) d=14 trunc |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line (12,14) d= 2 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line (10,14) d= 4 untr  |Z2|=  22032 antipodal  11440 | rigid: sym  11136 flip-only    256 asym      0 | cylinders: sym   3472 flip-only   2048 asym    5120
+line ( 8,14) d= 6 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 6,14) d= 8 untr  |Z2|= 571984 antipodal  11440 | rigid: sym   9280 flip-only      0 asym      0 | cylinders: sym  20752 flip-only  66816 asym  475136
+line ( 4,14) d=10 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 2,14) d=12 untr  |Z2|=  22160 antipodal  11440 | rigid: sym  11264 flip-only    256 asym      0 | cylinders: sym   3472 flip-only   2048 asym    5120
+line ( 0,14) d=14 trunc |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line (11,13) d= 2 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 9,13) d= 4 untr  |Z2|=  21904 antipodal  11440 | rigid: sym  11008 flip-only    256 asym      0 | cylinders: sym   3472 flip-only   2048 asym    5120
+line ( 7,13) d= 6 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 5,13) d= 8 untr  |Z2|= 555600 antipodal  11440 | rigid: sym  10624 flip-only    512 asym      0 | cylinders: sym  17360 flip-only  61184 asym  465920
+line ( 3,13) d=10 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 1,13) d=12 untr  |Z2|=  22160 antipodal  11440 | rigid: sym  11264 flip-only    256 asym      0 | cylinders: sym   3472 flip-only   2048 asym    5120
+line (10,12) d= 2 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 8,12) d= 4 untr  |Z2|=  28048 antipodal  11440 | rigid: sym  13312 flip-only   2048 asym   2048 | cylinders: sym   3472 flip-only   2048 asym    5120
+   asym rigid s-hist: 4:2048  fold symmetric at level 16: 0
+line ( 6,12) d= 6 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 4,12) d= 8 untr  |Z2|= 560720 antipodal  11440 | rigid: sym  11904 flip-only   2304 asym   2048 | cylinders: sym  17360 flip-only  61184 asym  465920
+   asym rigid s-hist: 4:2048  fold symmetric at level 16: 0
+line ( 2,12) d=10 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 0,12) d=12 trunc |Z2|=  28048 antipodal  11440 | rigid: sym  13312 flip-only   2048 asym   2048 | cylinders: sym   3472 flip-only   2048 asym    5120
+   asym rigid s-hist: 4:2048  fold symmetric at level 16: 0
+line ( 9,11) d= 2 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 7,11) d= 4 untr  |Z2|=  28048 antipodal  11440 | rigid: sym  13312 flip-only   2048 asym   2048 | cylinders: sym   3472 flip-only   2048 asym    5120
+   asym rigid s-hist: 4:2048  fold symmetric at level 16: 0
+line ( 5,11) d= 6 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 3,11) d= 8 untr  |Z2|= 560720 antipodal  11440 | rigid: sym  11904 flip-only   2304 asym   2048 | cylinders: sym  17360 flip-only  61184 asym  465920
+   asym rigid s-hist: 4:2048  fold symmetric at level 16: 0
+line ( 1,11) d=10 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 8,10) d= 2 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 6,10) d= 4 untr  |Z2|=  21776 antipodal  11440 | rigid: sym  10880 flip-only    256 asym      0 | cylinders: sym   3472 flip-only   2048 asym    5120
+line ( 4,10) d= 6 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 2,10) d= 8 untr  |Z2|= 555600 antipodal  11440 | rigid: sym  10624 flip-only    512 asym      0 | cylinders: sym  17360 flip-only  61184 asym  465920
+line ( 0,10) d=10 trunc |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 7, 9) d= 2 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 5, 9) d= 4 untr  |Z2|=  21776 antipodal  11440 | rigid: sym  10880 flip-only    256 asym      0 | cylinders: sym   3472 flip-only   2048 asym    5120
+line ( 3, 9) d= 6 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 1, 9) d= 8 untr  |Z2|= 571984 antipodal  11440 | rigid: sym   9280 flip-only      0 asym      0 | cylinders: sym  20752 flip-only  66816 asym  475136
+line ( 6, 8) d= 2 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 4, 8) d= 4 untr  |Z2|=  28048 antipodal  11440 | rigid: sym  13312 flip-only   2048 asym   2048 | cylinders: sym   3472 flip-only   2048 asym    5120
+   asym rigid s-hist: 4:2048  fold symmetric at level 16: 0
+line ( 2, 8) d= 6 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 0, 8) d= 8 trunc |Z2|= 723280 antipodal  11440 | rigid: sym  84800 flip-only  15360 asym  50688 | cylinders: sym  20752 flip-only  70400 asym  481280
+   asym rigid s-hist: 4:14848 6:21504 8:13312 10:1024  fold symmetric at level 16: 4608
+line ( 5, 7) d= 2 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 3, 7) d= 4 untr  |Z2|=  28048 antipodal  11440 | rigid: sym  13312 flip-only   2048 asym   2048 | cylinders: sym   3472 flip-only   2048 asym    5120
+   asym rigid s-hist: 4:2048  fold symmetric at level 16: 0
+line ( 1, 7) d= 6 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 4, 6) d= 2 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 2, 6) d= 4 untr  |Z2|=  21904 antipodal  11440 | rigid: sym  11008 flip-only    256 asym      0 | cylinders: sym   3472 flip-only   2048 asym    5120
+line ( 0, 6) d= 6 trunc |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 3, 5) d= 2 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 1, 5) d= 4 untr  |Z2|=  22032 antipodal  11440 | rigid: sym  11136 flip-only    256 asym      0 | cylinders: sym   3472 flip-only   2048 asym    5120
+line ( 2, 4) d= 2 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 0, 4) d= 4 trunc |Z2|=  28048 antipodal  11440 | rigid: sym  13312 flip-only   2048 asym   2048 | cylinders: sym   3472 flip-only   2048 asym    5120
+   asym rigid s-hist: 4:2048  fold symmetric at level 16: 0
+line ( 1, 3) d= 2 untr  |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+line ( 0, 2) d= 2 trunc |Z2|=  11440 antipodal  11440 | rigid: sym  11440 flip-only      0 asym      0 | cylinders: sym      0 flip-only      0 asym       0
+TOTAL rigid: sym 794368 flip-only 54784 asym 121856 | cylinders: sym 208000 flip-only 551936 asym 3858432

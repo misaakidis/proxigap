@@ -1,0 +1,14 @@
+# N = 32, t = 14 (rate 1/2, margin 2): characteristic-zero zeros vs zeros mod 4, exhaustive over all C(32,14) sets.
+# Produced by mod4b.c (single windows e_j, args "14 j") and win32.c (two-column windows, args "14 j j'") in this directory,
+# 2026-10-21; exact zeros detected mod a 61-bit prime at 8 Galois-inequivalent embeddings (rigorous by a norm bound:
+# a nonzero value would have |norm| >= p^8 > C(14,7)^16).  Per-d breakdowns in the raw outputs below.
+# name  exact  mod4
+e7     723280  904400
+e5     11440   11440
+e3     28048   28048
+D2_9   555600  568272
+D3_6   28048   28048
+D4_7   28048   28048
+D5_8   21776   23056
+D1_10  11440   11440
+D6_7   11440   11440

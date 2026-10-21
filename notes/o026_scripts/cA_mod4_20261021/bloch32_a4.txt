@@ -1,0 +1,25 @@
+a=4 line (0,4) d=4: bad 56 antipodal 56 family 24 other 0
+a=4 line (0,8) d=8: bad 42632 antipodal 392 family 42504 other 0
+a=4 line (0,12) d=12: bad 56 antipodal 56 family 24 other 0
+a=4 line (1,5) d=4: bad 56 antipodal 56 family 24 other 0
+a=4 line (1,9) d=8: bad 42632 antipodal 392 family 42504 other 0
+a=4 line (1,13) d=12: bad 56 antipodal 56 family 24 other 0
+a=4 line (2,6) d=4: bad 56 antipodal 56 family 24 other 0
+a=4 line (2,10) d=8: bad 42536 antipodal 296 family 42504 other 0
+a=4 line (2,14) d=12: bad 56 antipodal 56 family 24 other 0
+a=4 line (3,7) d=4: bad 56 antipodal 56 family 24 other 0
+a=4 line (3,11) d=8: bad 42536 antipodal 296 family 42504 other 0
+a=4 line (3,15) d=12: bad 56 antipodal 56 family 24 other 0
+a=4 line (4,8) d=4: bad 56 antipodal 56 family 24 other 0
+a=4 line (4,12) d=8: bad 42536 antipodal 296 family 42504 other 0
+a=4 line (5,9) d=4: bad 56 antipodal 56 family 24 other 0
+a=4 line (5,13) d=8: bad 42536 antipodal 296 family 42504 other 0
+a=4 line (6,10) d=4: bad 56 antipodal 56 family 24 other 0
+a=4 line (6,14) d=8: bad 42632 antipodal 392 family 42504 other 0
+a=4 line (7,11) d=4: bad 56 antipodal 56 family 24 other 0
+a=4 line (7,15) d=8: bad 42632 antipodal 392 family 42504 other 0
+a=4 line (8,12) d=4: bad 56 antipodal 56 family 24 other 0
+a=4 line (9,13) d=4: bad 56 antipodal 56 family 24 other 0
+a=4 line (10,14) d=4: bad 56 antipodal 56 family 24 other 0
+a=4 line (11,15) d=4: bad 56 antipodal 56 family 24 other 0
+SUMMARY a=4 L=8 lines with bad sets 24 of 120; total bad 341568 antipodal 3648 family 340416 other 0

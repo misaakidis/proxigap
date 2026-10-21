@@ -1,0 +1,545 @@
+line (13,15) d=2: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (11,15) d=4: Z2=28048 Z3=1120 Z4=56
+  a=2 |Z|=28048 rigid=17408  formula sum_k C(N-t+k,k) rigid_{a+k} = 28048  core violations 0  free-count hist: 0:17408 2:10640
+  a=3 |Z|=1120 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1120  core violations 0  free-count hist: 1:1120
+  a=4 |Z|=56 rigid=56  formula sum_k C(N-t+k,k) rigid_{a+k} = 56  core violations 0  free-count hist: 0:56
+  singles a=2: sets with s<=a 21520 (with a non-free single 0); rigid antipodal 10880, rigid with singles 6528 (min s 4), Galois violations 0; rigid s-hist: 0:10880 4:6528
+  singles a=3: sets with s<=a 1120 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 56 (with a non-free single 0); rigid antipodal 56, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:56
+  distance a=3 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 0, violations 0 (line condition holds)
+line (9,15) d=6: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (7,15) d=8: Z2=723280 Z3=173088 Z4=42632 Z5=8096 Z6=1104 Z7=96 Z8=4
+  a=2 |Z|=723280 rigid=150848  formula sum_k C(N-t+k,k) rigid_{a+k} = 723280  core violations 0  free-count hist: 0:150848 1:9728 2:24320 6:538384
+  a=3 |Z|=173088 rigid=512  formula sum_k C(N-t+k,k) rigid_{a+k} = 173088  core violations 0  free-count hist: 0:512 1:2560 5:170016
+  a=4 |Z|=42632 rigid=128  formula sum_k C(N-t+k,k) rigid_{a+k} = 42632  core violations 0  free-count hist: 0:128 4:42504
+  a=5 |Z|=8096 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 8096  core violations 0  free-count hist: 3:8096
+  a=6 |Z|=1104 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1104  core violations 0  free-count hist: 2:1104
+  a=7 |Z|=96 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 96  core violations 0  free-count hist: 1:96
+  a=8 |Z|=4 rigid=4  formula sum_k C(N-t+k,k) rigid_{a+k} = 4  core violations 0  free-count hist: 0:4
+  singles a=2: sets with s<=a 82000 (with a non-free single 0); rigid antipodal 9280, rigid with singles 141568 (min s 4), Galois violations 0; rigid s-hist: 0:9280 4:43648 6:37248 8:41728 10:11776 12:7168
+  singles a=3: sets with s<=a 71200 (with a non-free single 0); rigid antipodal 0, rigid with singles 512 (min s 5), Galois violations 0; rigid s-hist: 5:512
+  singles a=4: sets with s<=a 42632 (with a non-free single 0); rigid antipodal 128, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:128
+  singles a=5: sets with s<=a 8096 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=6: sets with s<=a 1104 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=7: sets with s<=a 96 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=8: sets with s<=a 4 (with a non-free single 0); rigid antipodal 4, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:4
+  distance a=3 k=2: pair-cores 8096, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 1104, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 96, violations 0 (line condition holds)
+  distance a=5 k=2: pair-cores 96, violations 0 (line condition holds)
+  distance a=5 k=3: pair-cores 4, violations 0 (line condition holds)
+  distance a=5 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=2: pair-cores 4, violations 0 (line condition holds)
+  distance a=6 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=6: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=6: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=7: pair-cores 0, violations 0 (line condition holds)
+line (5,15) d=10: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (3,15) d=12: Z2=28048 Z3=1120 Z4=56
+  a=2 |Z|=28048 rigid=17408  formula sum_k C(N-t+k,k) rigid_{a+k} = 28048  core violations 0  free-count hist: 0:17408 2:10640
+  a=3 |Z|=1120 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1120  core violations 0  free-count hist: 1:1120
+  a=4 |Z|=56 rigid=56  formula sum_k C(N-t+k,k) rigid_{a+k} = 56  core violations 0  free-count hist: 0:56
+  singles a=2: sets with s<=a 21520 (with a non-free single 0); rigid antipodal 10880, rigid with singles 6528 (min s 4), Galois violations 0; rigid s-hist: 0:10880 4:6528
+  singles a=3: sets with s<=a 1120 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 56 (with a non-free single 0); rigid antipodal 56, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:56
+  distance a=3 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 0, violations 0 (line condition holds)
+line (1,15) d=14: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (12,14) d=2: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (10,14) d=4: Z2=22032 Z3=1120 Z4=56
+  a=2 |Z|=22032 rigid=11392  formula sum_k C(N-t+k,k) rigid_{a+k} = 22032  core violations 0  free-count hist: 0:11392 2:10640
+  a=3 |Z|=1120 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1120  core violations 0  free-count hist: 1:1120
+  a=4 |Z|=56 rigid=56  formula sum_k C(N-t+k,k) rigid_{a+k} = 56  core violations 0  free-count hist: 0:56
+  singles a=2: sets with s<=a 21520 (with a non-free single 0); rigid antipodal 10880, rigid with singles 512 (min s 4), Galois violations 0; rigid s-hist: 0:10880 4:384 8:128
+  singles a=3: sets with s<=a 1120 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 56 (with a non-free single 0); rigid antipodal 56, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:56
+  distance a=3 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 0, violations 0 (line condition holds)
+line (8,14) d=6: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (6,14) d=8: Z2=571984 Z3=172576 Z4=42632 Z5=8096 Z6=1104 Z7=96 Z8=4
+  a=2 |Z|=571984 rigid=9280  formula sum_k C(N-t+k,k) rigid_{a+k} = 571984  core violations 0  free-count hist: 0:9280 2:24320 6:538384
+  a=3 |Z|=172576 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 172576  core violations 0  free-count hist: 1:2560 5:170016
+  a=4 |Z|=42632 rigid=128  formula sum_k C(N-t+k,k) rigid_{a+k} = 42632  core violations 0  free-count hist: 0:128 4:42504
+  a=5 |Z|=8096 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 8096  core violations 0  free-count hist: 3:8096
+  a=6 |Z|=1104 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1104  core violations 0  free-count hist: 2:1104
+  a=7 |Z|=96 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 96  core violations 0  free-count hist: 1:96
+  a=8 |Z|=4 rigid=4  formula sum_k C(N-t+k,k) rigid_{a+k} = 4  core violations 0  free-count hist: 0:4
+  singles a=2: sets with s<=a 82000 (with a non-free single 0); rigid antipodal 9280, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:9280
+  singles a=3: sets with s<=a 71200 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 42632 (with a non-free single 0); rigid antipodal 128, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:128
+  singles a=5: sets with s<=a 8096 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=6: sets with s<=a 1104 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=7: sets with s<=a 96 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=8: sets with s<=a 4 (with a non-free single 0); rigid antipodal 4, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:4
+  distance a=3 k=2: pair-cores 8096, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 1104, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 96, violations 0 (line condition holds)
+  distance a=5 k=2: pair-cores 96, violations 0 (line condition holds)
+  distance a=5 k=3: pair-cores 4, violations 0 (line condition holds)
+  distance a=5 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=2: pair-cores 4, violations 0 (line condition holds)
+  distance a=6 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=6: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=6: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=7: pair-cores 0, violations 0 (line condition holds)
+line (4,14) d=10: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (2,14) d=12: Z2=22160 Z3=1120 Z4=56
+  a=2 |Z|=22160 rigid=11520  formula sum_k C(N-t+k,k) rigid_{a+k} = 22160  core violations 0  free-count hist: 0:11520 2:10640
+  a=3 |Z|=1120 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1120  core violations 0  free-count hist: 1:1120
+  a=4 |Z|=56 rigid=56  formula sum_k C(N-t+k,k) rigid_{a+k} = 56  core violations 0  free-count hist: 0:56
+  singles a=2: sets with s<=a 21520 (with a non-free single 0); rigid antipodal 10880, rigid with singles 640 (min s 4), Galois violations 0; rigid s-hist: 0:10880 4:640
+  singles a=3: sets with s<=a 1120 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 56 (with a non-free single 0); rigid antipodal 56, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:56
+  distance a=3 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 0, violations 0 (line condition holds)
+line (0,14) d=14: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (11,13) d=2: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (9,13) d=4: Z2=21904 Z3=1120 Z4=56
+  a=2 |Z|=21904 rigid=11264  formula sum_k C(N-t+k,k) rigid_{a+k} = 21904  core violations 0  free-count hist: 0:11264 2:10640
+  a=3 |Z|=1120 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1120  core violations 0  free-count hist: 1:1120
+  a=4 |Z|=56 rigid=56  formula sum_k C(N-t+k,k) rigid_{a+k} = 56  core violations 0  free-count hist: 0:56
+  singles a=2: sets with s<=a 21520 (with a non-free single 0); rigid antipodal 10880, rigid with singles 384 (min s 4), Galois violations 0; rigid s-hist: 0:10880 4:384
+  singles a=3: sets with s<=a 1120 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 56 (with a non-free single 0); rigid antipodal 56, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:56
+  distance a=3 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 0, violations 0 (line condition holds)
+line (7,13) d=6: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (5,13) d=8: Z2=555600 Z3=170656 Z4=42536 Z5=8096 Z6=1104 Z7=96 Z8=4
+  a=2 |Z|=555600 rigid=11136  formula sum_k C(N-t+k,k) rigid_{a+k} = 555600  core violations 0  free-count hist: 0:11136 2:6080 6:538384
+  a=3 |Z|=170656 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 170656  core violations 0  free-count hist: 1:640 5:170016
+  a=4 |Z|=42536 rigid=32  formula sum_k C(N-t+k,k) rigid_{a+k} = 42536  core violations 0  free-count hist: 0:32 4:42504
+  a=5 |Z|=8096 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 8096  core violations 0  free-count hist: 3:8096
+  a=6 |Z|=1104 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1104  core violations 0  free-count hist: 2:1104
+  a=7 |Z|=96 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 96  core violations 0  free-count hist: 1:96
+  a=8 |Z|=4 rigid=4  formula sum_k C(N-t+k,k) rigid_{a+k} = 4  core violations 0  free-count hist: 0:4
+  singles a=2: sets with s<=a 64720 (with a non-free single 0); rigid antipodal 10240, rigid with singles 896 (min s 4), Galois violations 0; rigid s-hist: 0:10240 4:896
+  singles a=3: sets with s<=a 69280 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 42536 (with a non-free single 0); rigid antipodal 32, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:32
+  singles a=5: sets with s<=a 8096 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=6: sets with s<=a 1104 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=7: sets with s<=a 96 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=8: sets with s<=a 4 (with a non-free single 0); rigid antipodal 4, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:4
+  distance a=3 k=2: pair-cores 8096, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 1104, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 96, violations 0 (line condition holds)
+  distance a=5 k=2: pair-cores 96, violations 0 (line condition holds)
+  distance a=5 k=3: pair-cores 4, violations 0 (line condition holds)
+  distance a=5 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=2: pair-cores 4, violations 0 (line condition holds)
+  distance a=6 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=6: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=6: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=7: pair-cores 0, violations 0 (line condition holds)
+line (3,13) d=10: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (1,13) d=12: Z2=22160 Z3=1120 Z4=56
+  a=2 |Z|=22160 rigid=11520  formula sum_k C(N-t+k,k) rigid_{a+k} = 22160  core violations 0  free-count hist: 0:11520 2:10640
+  a=3 |Z|=1120 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1120  core violations 0  free-count hist: 1:1120
+  a=4 |Z|=56 rigid=56  formula sum_k C(N-t+k,k) rigid_{a+k} = 56  core violations 0  free-count hist: 0:56
+  singles a=2: sets with s<=a 21520 (with a non-free single 0); rigid antipodal 10880, rigid with singles 640 (min s 4), Galois violations 0; rigid s-hist: 0:10880 4:640
+  singles a=3: sets with s<=a 1120 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 56 (with a non-free single 0); rigid antipodal 56, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:56
+  distance a=3 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 0, violations 0 (line condition holds)
+line (10,12) d=2: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (8,12) d=4: Z2=28048 Z3=1120 Z4=56
+  a=2 |Z|=28048 rigid=17408  formula sum_k C(N-t+k,k) rigid_{a+k} = 28048  core violations 0  free-count hist: 0:17408 2:10640
+  a=3 |Z|=1120 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1120  core violations 0  free-count hist: 1:1120
+  a=4 |Z|=56 rigid=56  formula sum_k C(N-t+k,k) rigid_{a+k} = 56  core violations 0  free-count hist: 0:56
+  singles a=2: sets with s<=a 21520 (with a non-free single 0); rigid antipodal 10880, rigid with singles 6528 (min s 4), Galois violations 0; rigid s-hist: 0:10880 4:6528
+  singles a=3: sets with s<=a 1120 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 56 (with a non-free single 0); rigid antipodal 56, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:56
+  distance a=3 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 0, violations 0 (line condition holds)
+line (6,12) d=6: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (4,12) d=8: Z2=560720 Z3=170656 Z4=42536 Z5=8096 Z6=1104 Z7=96 Z8=4
+  a=2 |Z|=560720 rigid=16256  formula sum_k C(N-t+k,k) rigid_{a+k} = 560720  core violations 0  free-count hist: 0:16256 2:6080 6:538384
+  a=3 |Z|=170656 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 170656  core violations 0  free-count hist: 1:640 5:170016
+  a=4 |Z|=42536 rigid=32  formula sum_k C(N-t+k,k) rigid_{a+k} = 42536  core violations 0  free-count hist: 0:32 4:42504
+  a=5 |Z|=8096 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 8096  core violations 0  free-count hist: 3:8096
+  a=6 |Z|=1104 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1104  core violations 0  free-count hist: 2:1104
+  a=7 |Z|=96 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 96  core violations 0  free-count hist: 1:96
+  a=8 |Z|=4 rigid=4  formula sum_k C(N-t+k,k) rigid_{a+k} = 4  core violations 0  free-count hist: 0:4
+  singles a=2: sets with s<=a 64720 (with a non-free single 0); rigid antipodal 10240, rigid with singles 6016 (min s 4), Galois violations 0; rigid s-hist: 0:10240 4:6016
+  singles a=3: sets with s<=a 69280 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 42536 (with a non-free single 0); rigid antipodal 32, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:32
+  singles a=5: sets with s<=a 8096 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=6: sets with s<=a 1104 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=7: sets with s<=a 96 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=8: sets with s<=a 4 (with a non-free single 0); rigid antipodal 4, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:4
+  distance a=3 k=2: pair-cores 8096, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 1104, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 96, violations 0 (line condition holds)
+  distance a=5 k=2: pair-cores 96, violations 0 (line condition holds)
+  distance a=5 k=3: pair-cores 4, violations 0 (line condition holds)
+  distance a=5 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=2: pair-cores 4, violations 0 (line condition holds)
+  distance a=6 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=6: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=2: pair-cores 0, violations 0 (line condition fails)
+  distance a=8 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=6: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=7: pair-cores 0, violations 0 (line condition holds)
+line (2,12) d=10: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (0,12) d=12: Z2=28048 Z3=1120 Z4=56
+  a=2 |Z|=28048 rigid=17408  formula sum_k C(N-t+k,k) rigid_{a+k} = 28048  core violations 0  free-count hist: 0:17408 2:10640
+  a=3 |Z|=1120 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1120  core violations 0  free-count hist: 1:1120
+  a=4 |Z|=56 rigid=56  formula sum_k C(N-t+k,k) rigid_{a+k} = 56  core violations 0  free-count hist: 0:56
+  singles a=2: sets with s<=a 21520 (with a non-free single 0); rigid antipodal 10880, rigid with singles 6528 (min s 4), Galois violations 0; rigid s-hist: 0:10880 4:6528
+  singles a=3: sets with s<=a 1120 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 56 (with a non-free single 0); rigid antipodal 56, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:56
+  distance a=3 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 0, violations 0 (line condition holds)
+line (9,11) d=2: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (7,11) d=4: Z2=28048 Z3=1120 Z4=56
+  a=2 |Z|=28048 rigid=17408  formula sum_k C(N-t+k,k) rigid_{a+k} = 28048  core violations 0  free-count hist: 0:17408 2:10640
+  a=3 |Z|=1120 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1120  core violations 0  free-count hist: 1:1120
+  a=4 |Z|=56 rigid=56  formula sum_k C(N-t+k,k) rigid_{a+k} = 56  core violations 0  free-count hist: 0:56
+  singles a=2: sets with s<=a 21520 (with a non-free single 0); rigid antipodal 10880, rigid with singles 6528 (min s 4), Galois violations 0; rigid s-hist: 0:10880 4:6528
+  singles a=3: sets with s<=a 1120 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 56 (with a non-free single 0); rigid antipodal 56, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:56
+  distance a=3 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 0, violations 0 (line condition holds)
+line (5,11) d=6: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (3,11) d=8: Z2=560720 Z3=170656 Z4=42536 Z5=8096 Z6=1104 Z7=96 Z8=4
+  a=2 |Z|=560720 rigid=16256  formula sum_k C(N-t+k,k) rigid_{a+k} = 560720  core violations 0  free-count hist: 0:16256 2:6080 6:538384
+  a=3 |Z|=170656 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 170656  core violations 0  free-count hist: 1:640 5:170016
+  a=4 |Z|=42536 rigid=32  formula sum_k C(N-t+k,k) rigid_{a+k} = 42536  core violations 0  free-count hist: 0:32 4:42504
+  a=5 |Z|=8096 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 8096  core violations 0  free-count hist: 3:8096
+  a=6 |Z|=1104 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1104  core violations 0  free-count hist: 2:1104
+  a=7 |Z|=96 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 96  core violations 0  free-count hist: 1:96
+  a=8 |Z|=4 rigid=4  formula sum_k C(N-t+k,k) rigid_{a+k} = 4  core violations 0  free-count hist: 0:4
+  singles a=2: sets with s<=a 64720 (with a non-free single 0); rigid antipodal 10240, rigid with singles 6016 (min s 4), Galois violations 0; rigid s-hist: 0:10240 4:6016
+  singles a=3: sets with s<=a 69280 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 42536 (with a non-free single 0); rigid antipodal 32, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:32
+  singles a=5: sets with s<=a 8096 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=6: sets with s<=a 1104 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=7: sets with s<=a 96 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=8: sets with s<=a 4 (with a non-free single 0); rigid antipodal 4, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:4
+  distance a=3 k=2: pair-cores 8096, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 1104, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 96, violations 0 (line condition holds)
+  distance a=5 k=2: pair-cores 96, violations 0 (line condition holds)
+  distance a=5 k=3: pair-cores 4, violations 0 (line condition holds)
+  distance a=5 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=2: pair-cores 4, violations 0 (line condition holds)
+  distance a=6 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=6: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=2: pair-cores 0, violations 0 (line condition fails)
+  distance a=8 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=6: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=7: pair-cores 0, violations 0 (line condition holds)
+line (1,11) d=10: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (8,10) d=2: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (6,10) d=4: Z2=21776 Z3=1120 Z4=56
+  a=2 |Z|=21776 rigid=11136  formula sum_k C(N-t+k,k) rigid_{a+k} = 21776  core violations 0  free-count hist: 0:11136 2:10640
+  a=3 |Z|=1120 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1120  core violations 0  free-count hist: 1:1120
+  a=4 |Z|=56 rigid=56  formula sum_k C(N-t+k,k) rigid_{a+k} = 56  core violations 0  free-count hist: 0:56
+  singles a=2: sets with s<=a 21520 (with a non-free single 0); rigid antipodal 10880, rigid with singles 256 (min s 4), Galois violations 0; rigid s-hist: 0:10880 4:256
+  singles a=3: sets with s<=a 1120 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 56 (with a non-free single 0); rigid antipodal 56, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:56
+  distance a=3 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 0, violations 0 (line condition holds)
+line (4,10) d=6: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (2,10) d=8: Z2=555600 Z3=170656 Z4=42536 Z5=8096 Z6=1104 Z7=96 Z8=4
+  a=2 |Z|=555600 rigid=11136  formula sum_k C(N-t+k,k) rigid_{a+k} = 555600  core violations 0  free-count hist: 0:11136 2:6080 6:538384
+  a=3 |Z|=170656 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 170656  core violations 0  free-count hist: 1:640 5:170016
+  a=4 |Z|=42536 rigid=32  formula sum_k C(N-t+k,k) rigid_{a+k} = 42536  core violations 0  free-count hist: 0:32 4:42504
+  a=5 |Z|=8096 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 8096  core violations 0  free-count hist: 3:8096
+  a=6 |Z|=1104 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1104  core violations 0  free-count hist: 2:1104
+  a=7 |Z|=96 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 96  core violations 0  free-count hist: 1:96
+  a=8 |Z|=4 rigid=4  formula sum_k C(N-t+k,k) rigid_{a+k} = 4  core violations 0  free-count hist: 0:4
+  singles a=2: sets with s<=a 64720 (with a non-free single 0); rigid antipodal 10240, rigid with singles 896 (min s 4), Galois violations 0; rigid s-hist: 0:10240 4:896
+  singles a=3: sets with s<=a 69280 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 42536 (with a non-free single 0); rigid antipodal 32, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:32
+  singles a=5: sets with s<=a 8096 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=6: sets with s<=a 1104 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=7: sets with s<=a 96 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=8: sets with s<=a 4 (with a non-free single 0); rigid antipodal 4, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:4
+  distance a=3 k=2: pair-cores 8096, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 1104, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 96, violations 0 (line condition holds)
+  distance a=5 k=2: pair-cores 96, violations 0 (line condition holds)
+  distance a=5 k=3: pair-cores 4, violations 0 (line condition holds)
+  distance a=5 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=2: pair-cores 4, violations 0 (line condition holds)
+  distance a=6 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=6: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=6: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=7: pair-cores 0, violations 0 (line condition holds)
+line (0,10) d=10: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (7,9) d=2: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (5,9) d=4: Z2=21776 Z3=1120 Z4=56
+  a=2 |Z|=21776 rigid=11136  formula sum_k C(N-t+k,k) rigid_{a+k} = 21776  core violations 0  free-count hist: 0:11136 2:10640
+  a=3 |Z|=1120 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1120  core violations 0  free-count hist: 1:1120
+  a=4 |Z|=56 rigid=56  formula sum_k C(N-t+k,k) rigid_{a+k} = 56  core violations 0  free-count hist: 0:56
+  singles a=2: sets with s<=a 21520 (with a non-free single 0); rigid antipodal 10880, rigid with singles 256 (min s 4), Galois violations 0; rigid s-hist: 0:10880 4:256
+  singles a=3: sets with s<=a 1120 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 56 (with a non-free single 0); rigid antipodal 56, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:56
+  distance a=3 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 0, violations 0 (line condition holds)
+line (3,9) d=6: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (1,9) d=8: Z2=571984 Z3=172576 Z4=42632 Z5=8096 Z6=1104 Z7=96 Z8=4
+  a=2 |Z|=571984 rigid=9280  formula sum_k C(N-t+k,k) rigid_{a+k} = 571984  core violations 0  free-count hist: 0:9280 2:24320 6:538384
+  a=3 |Z|=172576 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 172576  core violations 0  free-count hist: 1:2560 5:170016
+  a=4 |Z|=42632 rigid=128  formula sum_k C(N-t+k,k) rigid_{a+k} = 42632  core violations 0  free-count hist: 0:128 4:42504
+  a=5 |Z|=8096 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 8096  core violations 0  free-count hist: 3:8096
+  a=6 |Z|=1104 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1104  core violations 0  free-count hist: 2:1104
+  a=7 |Z|=96 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 96  core violations 0  free-count hist: 1:96
+  a=8 |Z|=4 rigid=4  formula sum_k C(N-t+k,k) rigid_{a+k} = 4  core violations 0  free-count hist: 0:4
+  singles a=2: sets with s<=a 82000 (with a non-free single 0); rigid antipodal 9280, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:9280
+  singles a=3: sets with s<=a 71200 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 42632 (with a non-free single 0); rigid antipodal 128, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:128
+  singles a=5: sets with s<=a 8096 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=6: sets with s<=a 1104 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=7: sets with s<=a 96 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=8: sets with s<=a 4 (with a non-free single 0); rigid antipodal 4, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:4
+  distance a=3 k=2: pair-cores 8096, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 1104, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 96, violations 0 (line condition holds)
+  distance a=5 k=2: pair-cores 96, violations 0 (line condition holds)
+  distance a=5 k=3: pair-cores 4, violations 0 (line condition holds)
+  distance a=5 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=2: pair-cores 4, violations 0 (line condition holds)
+  distance a=6 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=6: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=6: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=7: pair-cores 0, violations 0 (line condition holds)
+line (6,8) d=2: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (4,8) d=4: Z2=28048 Z3=1120 Z4=56
+  a=2 |Z|=28048 rigid=17408  formula sum_k C(N-t+k,k) rigid_{a+k} = 28048  core violations 0  free-count hist: 0:17408 2:10640
+  a=3 |Z|=1120 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1120  core violations 0  free-count hist: 1:1120
+  a=4 |Z|=56 rigid=56  formula sum_k C(N-t+k,k) rigid_{a+k} = 56  core violations 0  free-count hist: 0:56
+  singles a=2: sets with s<=a 21520 (with a non-free single 0); rigid antipodal 10880, rigid with singles 6528 (min s 4), Galois violations 0; rigid s-hist: 0:10880 4:6528
+  singles a=3: sets with s<=a 1120 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 56 (with a non-free single 0); rigid antipodal 56, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:56
+  distance a=3 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 0, violations 0 (line condition holds)
+line (2,8) d=6: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (0,8) d=8: Z2=723280 Z3=173088 Z4=42632 Z5=8096 Z6=1104 Z7=96 Z8=4
+  a=2 |Z|=723280 rigid=150848  formula sum_k C(N-t+k,k) rigid_{a+k} = 723280  core violations 0  free-count hist: 0:150848 1:9728 2:24320 6:538384
+  a=3 |Z|=173088 rigid=512  formula sum_k C(N-t+k,k) rigid_{a+k} = 173088  core violations 0  free-count hist: 0:512 1:2560 5:170016
+  a=4 |Z|=42632 rigid=128  formula sum_k C(N-t+k,k) rigid_{a+k} = 42632  core violations 0  free-count hist: 0:128 4:42504
+  a=5 |Z|=8096 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 8096  core violations 0  free-count hist: 3:8096
+  a=6 |Z|=1104 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1104  core violations 0  free-count hist: 2:1104
+  a=7 |Z|=96 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 96  core violations 0  free-count hist: 1:96
+  a=8 |Z|=4 rigid=4  formula sum_k C(N-t+k,k) rigid_{a+k} = 4  core violations 0  free-count hist: 0:4
+  singles a=2: sets with s<=a 82000 (with a non-free single 0); rigid antipodal 9280, rigid with singles 141568 (min s 4), Galois violations 0; rigid s-hist: 0:9280 4:43648 6:37248 8:41728 10:11776 12:7168
+  singles a=3: sets with s<=a 71200 (with a non-free single 0); rigid antipodal 0, rigid with singles 512 (min s 5), Galois violations 0; rigid s-hist: 5:512
+  singles a=4: sets with s<=a 42632 (with a non-free single 0); rigid antipodal 128, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:128
+  singles a=5: sets with s<=a 8096 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=6: sets with s<=a 1104 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=7: sets with s<=a 96 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=8: sets with s<=a 4 (with a non-free single 0); rigid antipodal 4, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:4
+  distance a=3 k=2: pair-cores 8096, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 1104, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 96, violations 0 (line condition holds)
+  distance a=5 k=2: pair-cores 96, violations 0 (line condition holds)
+  distance a=5 k=3: pair-cores 4, violations 0 (line condition holds)
+  distance a=5 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=2: pair-cores 4, violations 0 (line condition holds)
+  distance a=6 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=6 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=7 k=6: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=3: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=4: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=5: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=6: pair-cores 0, violations 0 (line condition holds)
+  distance a=8 k=7: pair-cores 0, violations 0 (line condition holds)
+line (5,7) d=2: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (3,7) d=4: Z2=28048 Z3=1120 Z4=56
+  a=2 |Z|=28048 rigid=17408  formula sum_k C(N-t+k,k) rigid_{a+k} = 28048  core violations 0  free-count hist: 0:17408 2:10640
+  a=3 |Z|=1120 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1120  core violations 0  free-count hist: 1:1120
+  a=4 |Z|=56 rigid=56  formula sum_k C(N-t+k,k) rigid_{a+k} = 56  core violations 0  free-count hist: 0:56
+  singles a=2: sets with s<=a 21520 (with a non-free single 0); rigid antipodal 10880, rigid with singles 6528 (min s 4), Galois violations 0; rigid s-hist: 0:10880 4:6528
+  singles a=3: sets with s<=a 1120 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 56 (with a non-free single 0); rigid antipodal 56, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:56
+  distance a=3 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 0, violations 0 (line condition holds)
+line (1,7) d=6: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (4,6) d=2: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (2,6) d=4: Z2=21904 Z3=1120 Z4=56
+  a=2 |Z|=21904 rigid=11264  formula sum_k C(N-t+k,k) rigid_{a+k} = 21904  core violations 0  free-count hist: 0:11264 2:10640
+  a=3 |Z|=1120 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1120  core violations 0  free-count hist: 1:1120
+  a=4 |Z|=56 rigid=56  formula sum_k C(N-t+k,k) rigid_{a+k} = 56  core violations 0  free-count hist: 0:56
+  singles a=2: sets with s<=a 21520 (with a non-free single 0); rigid antipodal 10880, rigid with singles 384 (min s 4), Galois violations 0; rigid s-hist: 0:10880 4:384
+  singles a=3: sets with s<=a 1120 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 56 (with a non-free single 0); rigid antipodal 56, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:56
+  distance a=3 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 0, violations 0 (line condition holds)
+line (0,6) d=6: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (3,5) d=2: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (1,5) d=4: Z2=22032 Z3=1120 Z4=56
+  a=2 |Z|=22032 rigid=11392  formula sum_k C(N-t+k,k) rigid_{a+k} = 22032  core violations 0  free-count hist: 0:11392 2:10640
+  a=3 |Z|=1120 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1120  core violations 0  free-count hist: 1:1120
+  a=4 |Z|=56 rigid=56  formula sum_k C(N-t+k,k) rigid_{a+k} = 56  core violations 0  free-count hist: 0:56
+  singles a=2: sets with s<=a 21520 (with a non-free single 0); rigid antipodal 10880, rigid with singles 512 (min s 4), Galois violations 0; rigid s-hist: 0:10880 4:384 8:128
+  singles a=3: sets with s<=a 1120 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 56 (with a non-free single 0); rigid antipodal 56, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:56
+  distance a=3 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 0, violations 0 (line condition holds)
+line (2,4) d=2: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (0,4) d=4: Z2=28048 Z3=1120 Z4=56
+  a=2 |Z|=28048 rigid=17408  formula sum_k C(N-t+k,k) rigid_{a+k} = 28048  core violations 0  free-count hist: 0:17408 2:10640
+  a=3 |Z|=1120 rigid=0  formula sum_k C(N-t+k,k) rigid_{a+k} = 1120  core violations 0  free-count hist: 1:1120
+  a=4 |Z|=56 rigid=56  formula sum_k C(N-t+k,k) rigid_{a+k} = 56  core violations 0  free-count hist: 0:56
+  singles a=2: sets with s<=a 21520 (with a non-free single 0); rigid antipodal 10880, rigid with singles 6528 (min s 4), Galois violations 0; rigid s-hist: 0:10880 4:6528
+  singles a=3: sets with s<=a 1120 (with a non-free single 0); rigid antipodal 0, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist:
+  singles a=4: sets with s<=a 56 (with a non-free single 0); rigid antipodal 56, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:56
+  distance a=3 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=2: pair-cores 0, violations 0 (line condition holds)
+  distance a=4 k=3: pair-cores 0, violations 0 (line condition holds)
+line (1,3) d=2: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+line (0,2) d=2: Z2=11440
+  a=2 |Z|=11440 rigid=11440  formula sum_k C(N-t+k,k) rigid_{a+k} = 11440  core violations 0  free-count hist: 0:11440
+  singles a=2: sets with s<=a 11440 (with a non-free single 0); rigid antipodal 11440, rigid with singles 0 (min s -1), Galois violations 0; rigid s-hist: 0:11440
+TOTAL distance violations 0 (on lines meeting the condition 0), core violations 0

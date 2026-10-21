@@ -1,0 +1,9 @@
+a=3 line (0,8) d=8: bad 173088 antipodal 0 family 170656 other 2432
+a=3 line (1,9) d=8: bad 172576 antipodal 0 family 170656 other 1920
+a=3 line (2,10) d=8: bad 170656 antipodal 0 family 170656 other 0
+a=3 line (3,11) d=8: bad 170656 antipodal 0 family 170656 other 0
+a=3 line (4,12) d=8: bad 170656 antipodal 0 family 170656 other 0
+a=3 line (5,13) d=8: bad 170656 antipodal 0 family 170656 other 0
+a=3 line (6,14) d=8: bad 172576 antipodal 0 family 170656 other 1920
+a=3 line (7,15) d=8: bad 173088 antipodal 0 family 170656 other 2432
+SUMMARY a=3 L=4 lines with bad sets 8 of 8; total bad 1373952 antipodal 0 family 1365248 other 8704
