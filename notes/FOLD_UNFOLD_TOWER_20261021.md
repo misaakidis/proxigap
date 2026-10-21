@@ -450,6 +450,36 @@ open case is when every fibre is even and the carry pattern itself must be shown
 (records as Reed–Muller codewords in the sheet bits) in its sharpest form, and it is a finite combinatorial statement about one set
 `B ⊂ [0, N/2)` and the carries of its subset sums: no roots of unity remain in it.
 
+### 3.2.12 The formula sheet: two decimations, one divisibility, and the alternating sheet sum `[P]`
+
+Let `E_T(X) = Π_{x∈T}(1 + xX) = Σ_r e_r(T)X^r` be the record polynomial. Three exact identities organise everything above.
+
+**Decimation in frequency (the butterfly).** Split `G` by exponent residue mod `2^k`: `G = ⊔_ρ ζ^ρ H_ρ` with `H_ρ ⊂ μ_{N/2^k}`. Then
+> `E_G(X) = Π_{ρ<2^k} E_{H_ρ}(ζ^ρ X)`, and for `k = 1`: `e_r(G) = Σ_j ζ^j e_j(H_1) e_{r−j}(H_0)`.
+`G` is pair-free iff every `H_ρ` is pair-free in `μ_{N/2^k}`. Since `{1, ζ}` is a `Z[ζ²]`-basis, `e_r(G) = 0` iff both parity-class sums
+`Σ_{j even}(ζ²)^{j/2}e_j(H_1)e_{r−j}(H_0)` and `Σ_{j odd}(ζ²)^{(j−1)/2}e_j(H_1)e_{r−j}(H_0)` vanish: the one-tick law's `P = Q = 0`, two
+equations one octave down in the records of two pair-free sets. For a window, `L(G) = Σ_j ζ^j e_j(H_1)L^{(j)}(H_0)`.
+
+**Decimation in time (the tower, §3.2.9).** `e_m(T) = Σ_{Σ2^j r_j = m} ± Π_j e_{r_j}(S_j)` over the pair-free rung defects, with Graeffe
+`E_G(X)E_G(−X) = E_{G²}(−X²)`, i.e. `e_k(G²) = e_k(G)² + 2Σ_{i<k}(−1)^{i+k}e_i(G)e_{2k−i}(G)`, as the one-step version. The two decimations
+are the two radix-2 FFTs of the same polynomial; the first splits by residue of the exponent, the second by antipodal structure.
+
+**The divisibility form of `(K1)`.** Write a pair-free `G = {s_iζ^{b_i}}`, `b_i ∈ [0, M)` distinct, `M = N/2`, `s_i = ±1`, and let
+> `Ψ_r(z) = Σ_{|S|=r} s^S z^{Σ_S b_i} = [u^r] Π_i (1 + s_i u z^{b_i}) ∈ Z[z]`,
+the signed integer subset-sum polynomial (no reduction). Then `e_r(G) = Ψ_r(ζ)`, so
+> **`(K1)` ⟺ `Φ_N(z) = z^M + 1` never divides `Ψ_r(z)`** for distinct `b_i < M`, any signs, `1 ≤ r ≤ g − 1`.
+Split `Ψ_r` into sheets by the integer carry, `Ψ_r(z) = Σ_q z^{qM} A_q(z)` with `deg A_q < M`, `A_q(z) = Σ_{S : ⌊Σ_S b/M⌋ = q} s^S z^{Σ_S b − qM}`.
+Then `e_r(G) = Σ_q (−1)^q A_q(ζ)` and, the `ζ^c` (`c < M`) being a basis,
+> **`e_r(G) = 0` ⟺ `Σ_q (−1)^q A_q(z) = 0` as a polynomial**: the alternating sum of the sheet polynomials vanishes identically.
+This is the sheet-balance form of §3.2.11 with the signs built in. Its proved cases are degree arguments: `Ψ_1` and `Ψ_{g−1}` (after the
+monomial factor `z^{Σb}`) have degree `< M` and are nonzero, so they sit on one sheet and cannot vanish at `ζ`; `Ψ_g` is a monomial.
+The middle layers have `r` sheets, and the statement is that no choice of signs makes the alternating sheet sum cancel. The necessary
+condition of §3.2.10 is its reduction modulo 2, where the signs disappear.
+
+**What the formula sheet gives and does not give.** Every mechanism of the structured theorem is one of these identities applied along
+a tie; the base conjecture is the one statement that is not an identity but the absence of one. Its honest standing: extreme layers
+proved, all sizes `≤ 8` at `32` and `64` exhaustive, the alternating-sheet form as the object on which an invariant has to be found.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
