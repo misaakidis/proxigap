@@ -129,24 +129,33 @@ Treat one octave as one RG step and the count of bad challenges `L` as the obser
 **The invariant.** For a pencil whose words are functions of `x²`, one octave sends `(N, a, log L) ↦ (N/2, a/2, log L)`. So
 > **`log L / a` is invariant under the fold.**
 
-Evaluate it at the horizon, margin 2, where the structured pencil has every set bad (this is the content of fold doubling: at
-margin 2 on an antipodal core the two rows coincide up to the `±` eigenspaces): `log L(N_h) = log C(N_h, δN_h) = N_h·H(δ)`. Carry
-back up with the invariant:
-> **`log₂ L_worst(δ) = N_h·H(δ) = 2·H(δ)/(1 − ρ − δ)`.**
+**The base value is set by the orbits, not by the margin alone** (corrected 2026-10-21 against §189(b), which is the exact
+form). A structured family is a subgroup `G` of the orbit group acting on `μ_N`, with two numbers: its **base margin** `b_G`, the
+margin at which every admissible pattern is bad for the symmetric line, and its **alphabet** `A_G`, the active configurations a set
+can have on one `G`-orbit. By the tie lemma, full orbits inside `T` are silent ties and do not move the challenge, so the distinct
+challenges at the horizon are the words over `A_G`, one symbol per orbit:
+> `h_G(δ) = log₂|A_G| / |G|` when the size constraint is slack, the saddle-point entropy otherwise (§189(b)).
 
-The worst line has as many bad challenges as there are `δ`-sets at the horizon. This is the structured law; it is `[P]` as a
-lower bound by the explicit coset families (the conditional formula's `c*(ρ) ≈ 4H(ρ)` of §189 is this law within five
-percent), and its upper bound is Conjectures A and B.
+The horizon of the family is the level where the margin reaches `b_G`, `N_h = b_G/g`, and there `log L = N_h·h_G`. Carried up by
+the invariant:
+> **`log₂ L_worst(δ) = max_G b_G·h_G(δ) / (1 − ρ − δ) = c*(ρ)/(2g)`, `c*(ρ) = max_G 2·b_G·h_G(ρ)`.**
+
+Values at `ρ = ½` (§189 table, `c(a)` over `a`): translation (`G` trivial, `b = 1`, `h = H(δ)`) gives `2.00`; antipode (`b = 2`,
+three symbols `{0, +, −}` per diameter) gives `2·log₂3 = 3.17`; Klein even (`b = 5`, three symbols per 4-orbit) gives
+`(5/2)·log₂3 = 3.96 = c*(½)`. So `c*` is **not** `4H(ρ)`; the closeness recorded earlier is numerical. Pure coset pull-backs alone
+give only `c = 2H(ρ)`: the factor between `2H` and `c*` is the richer alphabets of the larger orbit groups, that is, the orbits are
+what doubles the exponent. `[D]`, with the ingredients `[P]`/`[T]` in §189. Lower bound by explicit families; upper bound is
+Conjectures A and B.
 
 **The random field.** `log R = N·H(δ) − (a − 1)·b` is not invariant: one octave sends it to `(log R + b)/2`. Its fixed point is
 `log R = b`, reached at margin 1, where every challenge is bad. The random field is irrelevant in the RG sense: it flows to the
 field size and cannot set the exponent above the horizon; only the structured invariant can.
 
 **The threshold** is the crossing of the invariant with the allowance:
-> **`b − λ ≥ 2·H(δ)/(1 − ρ − δ)`**, i.e. `N_h ≤ (b − λ)/H(δ)`.
+> **`b − λ ≥ c*(ρ)/(2(1 − ρ − δ))`**, i.e. the worst family's horizon conductor `N_h = b_G/g` satisfies `N_h·h_G ≤ b − λ`.
 
-In words: the proximity gap holds exactly while the horizon conductor is below the field's bit length per unit of entropy. The
-two conjectures in this language:
+In words: the proximity gap holds exactly while the horizon conductor of the worst family is below the field's bit length per
+unit of its alphabet entropy. The two conjectures in this language:
 - **A**: the only RG fixed points are the folds (no structured family other than unfoldings and orbits), so the invariant is
   the whole structured exponent.
 - **B**: at one prime the random field takes its random value, uniformly over twists at the horizon.
@@ -175,9 +184,12 @@ object; it is where the pairwise argument (a positive-semidefinite Gram matrix) 
 
 ## 6. Open lemmas, in fold/unfold form (general and parametric)
 
-1. **Last-rung lemma.** At margin 2, the `a/2`-fold stacked pencil of a fold-symmetric line has every set bad, with
-   distinct challenges. This is the statement that fixes `κ = 2` in the
-   law; it is a statement about the `±` eigenspaces of `π^*π_*` on a 2-row window, not about any family.
+1. **Base-margin law.** A formula for `(b_G, A_G)` from the orbit structure of `G ≤ Aff(Z/N)` alone, reproducing `b = 1, 2, 3, 5`
+   for the trivial, antipodal, reflection and Klein-even groups, and extended to the wild Galois part `⟨5⟩ ≤ (Z/N)^×` which §189
+   does not include. With it, `c*(ρ)` is a closed variational formula over subgroups, and Conjecture A is its completeness.
+   (The earlier item here, "every set bad at margin 2 on a single block", is false: the margin-2 minor is
+   `Σ_{p<q}(s_p s′_q − s_q s′_p)(e_{m_p}e_{m_q+1} − e_{m_p+1}e_{m_q})` and the quadratics are independent, so it vanishes on all sets only
+   for a degenerate line.)
 2. **Uniformity over twists at the horizon.** For every prime above its horizon and every Forney twist, the `a/2`-block stacked
    pencil at conductor `N_h` has accidents at its random rate up to `2^{o(N)}`. This *is* Conjecture B; the fold has moved it to
    a small conductor and a large family of words. Any proof must use `b ≫ log N_h`.
@@ -192,6 +204,41 @@ object; it is where the pairwise argument (a positive-semidefinite Gram matrix) 
    octave, with the prime fixed.
 
 ---
+
+## 6½. The budget law, from the local-density measurement of 2026-10-21 `[M]` + `[P]`
+
+Experiment lane (proxigap-d0), line `e_7(T) = 0` at `N = 32` and `e_3(T) = 0` at `N = 16`, every odd prime `ℓ ≤ 2000` and fifty split
+primes to `10^6`, exact in `Z[ζ_N]`, `Z_∞ = 723 280` and `392` matching §220. Findings, as reported:
+- accidents never exceed the random rate; split primes `ℓ ≤ 2000` run at `0.87 ± 0.05` of it, and the ratio falls with `log ℓ`
+  (`≈ 0.6` at `2^{13}`, `0.44` at `2^{15.5}`, `≈ 0` at `2^{19}`);
+- below the horizon (`f > 1`) the ratio collapses to `0.0–0.4`; the charge primes `17` and `7` of §224 sit at the random rate;
+- for `ℓ ≡ −1 mod N` the right rate is `ℓ^{−f/2}`, because `conj(e_7) = e_7/e_{14}` makes `e_7` real up to a root of unity;
+- joint accidents at two primes are `0.41` of the product, more repelled for larger `ℓ₁ℓ₂`; the Poisson tail is cut at `k = 2`;
+- cause: `log₂ N(e_7(T))` has mean `28.8` bits, of which the prime above 2 carries `9.9` (minimum `7`) and the odd part `18.9`.
+
+**All of it is one law.** For `E ≠ 0` in `Z[ζ_N]`, the product formula `Σ_𝔩 v_𝔩(E)·log N𝔩 = Σ_σ log|σE|` says the nonarchimedean mass
+equals the archimedean one. Split off the prime above 2:
+> **`𝔩 | E ⟹ N𝔩 ≤ N_odd(E)`**, hence `d_𝔩 ≤ Pr_T[N_odd(E_T) ≥ ℓ^f]`, `d_{𝔩₁𝔩₂} ≤ Pr_T[N_odd(E_T) ≥ ℓ₁^{f₁}ℓ₂^{f₂}]`.
+
+The deficit curve, the repulsion and the Poisson cut are this one distribution function of `log N_odd(E_T)` evaluated at `ℓ`, `ℓ₁ℓ₂`
+and `Πℓ_i`. The random rate is the envelope approached when the budget is slack (small `ℓ`). `[P]` for the inequalities, `[M]` for the
+agreement.
+
+**The 2-adic part has a closed lower bound `[P]`.** Write `x = 1 + (x − 1)` and expand:
+> `e_m(T) = Σ_{k≤m} C(t − k, m − k)·e_k(T − 1)`, with `v(e_k(T − 1)) ≥ k` since `v(x − 1) ≥ 1` on `μ_N ∖ {1}` (`v(1 − ζ) = 1`, `v(2) = N/2`).
+
+So `v_𝔭₂(e_m(T)) ≥ min_k [k + (N/2)·v₂C(t − k, m − k)] = min{k : C(t − k, m − k) odd}`, which Lucas' theorem reads off the binary digits.
+At `(t, m) = (14, 7)` every `C(14 − k, 7 − k)` with `k < 7` is even, so `v ≥ 7`: the measured minimum. The 2-adic mass of a window entry
+is a carry statement, as in the carry-layer sections.
+
+**Mirror descent `[P]`.** A window form fixed up to a root of unity by an element `s` of the orbit group lives in the fixed field of `⟨s⟩`,
+and its local densities are those of that field: for `s = −1` and `ℓ ≡ −1 mod N` the residue degree halves. The orbits enter the mass
+law as Galois descent of the form's field of definition.
+
+**What it says about B.** Small-syndrome lines at small conductor are budget-limited, and the budget binds at every prime above about
+`2^{19}`; this is the heights regime, not B's. For syndromes of size `p` the budget per entry is about `N(b + t)/2` bits and never binds, so
+the toy regime for B is random lines over `F_ℓ`, not integer lines. The mass law's product over primes is therefore a **constrained**
+product: factors multiply only while their combined norm fits the archimedean mass. `[D]`
 
 ## 7. Status
 
