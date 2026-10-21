@@ -247,6 +247,34 @@ torus-invariant potential are subtori. The isolated zeros and the mod-`p` accide
 topological defects, charges with logarithmic energy (heights), neutrality (product formula) and screening (budget), bound in neutral
 pairs `𝔩𝔩̄` for mirror-symmetric forms, and their unbinding at capacity is the non-Landau half of the problem.
 
+**Johnson inside the same frame: the pair correlation is a gcd `[P]`+`[D]`.** The `a` window functionals of `T` on syndrome space are
+the coefficient vectors of `X^jσ_T`, `j < a`, so their span is `{A·σ_T : deg A < a} ⊂ F[X]_{<t+a}`. For two sets the spans meet iff
+`A σ_T = B σ_{T′}`, which with `g = gcd(σ_T, σ_{T′})` forces `σ_{T′}/g | A`, possible iff `deg g > t − a`:
+> `dim( span_T ∩ span_{T′} ) = max(0, |T ∩ T′| − (t − a))`.
+So the conditions "`T` bad" and "`T′` bad" on a random line are independent exactly when `|T ∩ T′| ≤ t − a`, and the pair correlation
+function of bad sets is `g(s) = p^{max(0, s − (t−a))}` in the overlap `s`. A typical pair has `s = t²/N`, and it enters the correlated
+region when `t²/N = t − a`, i.e.
+> `(1 − δ)² = ρ`: **the Johnson radius is where the typical pair of sets becomes window-correlated.**
+Below it, distinct-challenge bad sets must overlap less than random pairs do, which packing forbids in quantity; above it the second
+moment equals the square of the first and says nothing. Define the pair deficit `D₂ = N((1 − δ)² − ρ)`, positive below Johnson. The two
+deficits `D₂` (pairs, points) and `D = ab − NH(δ)` (first moment, bits) are the two coefficients that change sign; the first at Johnson,
+the second at the counting threshold; the rung series lives between them.
+
+**Consistency of the structured law with Johnson `[D]`.** `log L = b_G h_G/g` is the `g → 0` asymptotics of the exact horizon count
+`[Y^{t_h/2}] P_G(Y)^{N_h/|G|}` with `N_h = b_G/g`. For `g` of order one the horizon is a bounded conductor, the coefficient is `O(1)`, and the
+horizon pencil is itself a Johnson-regime pencil at the same `(ρ, δ)`, so its count obeys Johnson's bound. Hence no family can have `c`
+growing without bound: a sequence of families with `c_M → ∞` would give unbounded lists at fixed `g > g_J`, contradicting Johnson.
+
+**Base margins from the row action `[D]`, with one gap.** Rotation by `μ_M` kills the rows `j ≢ 0 mod M` (`⌈a/M⌉` survive; one survives
+iff `a ≤ M`: the cyclic families, `b = M`, pull-backs, `c = 2H`). A reflection pairs row `j` with row `a − 1 − j` and kills the central
+row when its sign is `−1`: one fixed direction iff `a ∈ {2, 3}`, so `b_R ≤ 3`. Klein: even rows then reflection, one direction iff
+`⌈a/2⌉ ∈ {2, 3}`, i.e. `a ∈ {3, …, 6}`; the size parity (the even family needs even `t` at its level, and `a` fixes the parity of `t`) removes
+`4` and `6`, leaving `3` (mixed) and `5` (even). For `D_M` with `M ≥ 4` the row count allows `b ≤ 3M`, but on the span of `μ_M`-closed
+locators the joint rank-one condition with a point-mass `u` forces `Σ_i (s_{Mi+r} − x₀^r s_{Mi})·c_{Mi}(T) = 0` for all such `T`, hence
+`s_{Mi+r} = x₀^r s_{Mi}`: `w` is itself point-mass-like at `x₀` up to words invisible on the span. At `M = 2` the invisible words are the
+two-term words that supply the class congruence; whether any survive at `M ≥ 4` is the one gap. If none do, the Landau list is exactly
+§189's, and Conjecture A's structure half reduces to the global assembly of ties.
+
 ## 5. Horizon ↔ singularity: what moves in which direction
 
 | statement | where it is proved | direction | what transports it |
