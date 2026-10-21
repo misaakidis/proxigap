@@ -1,0 +1,4 @@
+task 0 leaves 130666452 hits 0
+task 1 leaves 73270086 hits 0
+task 2 leaves 40016384 hits 0
+task 3 leaves 21229603 hits 0

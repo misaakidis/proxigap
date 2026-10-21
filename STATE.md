@@ -1,3 +1,16 @@
+## 2026-10-21 (session wozniak, CA18) — Green's theorems: a link's resolvent has at most one pole on the 2-adic unit circle; rigid sets are isolated
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA18 (harness `experiments/cA12_green.py`, about 50 s; exhaustive `N = 32` margin-2 census, about 3 min of CPU, sources and
+logs in `notes/o026_scripts/cA_green_20261021/`). **Proved:** the resolvent `q(z) = D(T₀ ∪ {z})` of a face is the bordered determinant `det[r₁; r₂; (1, −z, z²)]`
+of its margin-3 window. With a repeated row this gives an identity, and that identity plus `C(M − 1, k)` odd (Lucas) shows that its Newton polygon has at most
+one unit root of residue 1. Hence at margin 2 every face has 0, 1 or all bad completions, on every line, and every rigid bad set has no bad neighbour. The same
+holds at every margin on untruncated lines, via the secant of the rational normal curve. For antipodal sets the second pole is at `0` or `∞`, and the rigid
+antipodal sets are counted exactly by a recursion through `N/2`. The sign layer obeys a Fredholm alternative, and `e_k(T) = (−1)^k h_k(T^c)` (complement
+reciprocity). **Exact at `N = 32`:** 56 lines, 5 589 376 zeros, matching the independent census. Rigid sets have no bad neighbours. The sporadic rigid sets number at
+most 6 528 per untruncated line, and the second roots of their faces have valuation `±4, ±6, ±10, ±14`. **Open for monomial lines:** the rigidity conjecture
+CA17(e), and a bound for the sporadic rigid sets at margin 2. These are the fixed points of the completion map `T₀ ↦ T₀ ∪ {x₀(T₀)}`, where `x₀` is the unique
+2-adic unit root. Conjecture A is not proved in general. The prize is not proved.
+
 ## 2026-10-21 (session wozniak, CA17) — graph theory: Johnson-graph links, cylinders, lifts; CA15(d) retracted
 
 **Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA17 (harness `experiments/cA11_johnson.py`, about 45 s). **Proved:** in the Johnson graph, every

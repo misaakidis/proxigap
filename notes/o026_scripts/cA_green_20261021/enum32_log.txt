@@ -1,0 +1,5 @@
+task 0 leaves 96816226 hits 911236
+task 1 leaves 57396366 hits 628340
+task 2 leaves 33253702 hits 419548
+task 3 leaves 18786781 hits 486228
+false positives (mod-P candidates failing the exact check) 0

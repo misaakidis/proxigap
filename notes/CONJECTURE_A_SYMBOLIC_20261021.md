@@ -710,3 +710,125 @@ minor at the base point, is an invariant of the fold. A fold carries no bad set 
 
 **Status.** (a)–(c) `[P]`; (d) `[X]` of CA15(d), checked `[T]`; (e) `[C]` with `[T]` evidence; (f) `[D]`. Harness `experiments/cA11_johnson.py` (about 45 s). Conjecture A is not
 proved in general. The prize is not proved.
+
+## CA18. Green's theorems: the resolvent of a link has at most one pole on the 2-adic unit circle `[P]`, `[T]`
+
+Notation of CA17. At margin 2 the line `(c₁, c₂)` is the single window `D_{j,j′} = e_j e_{j′} − e_{j−1}e_{j′+1}` with `j = t + 1 − c₂`, `j′ = t − c₁` (so `d = j′ − j + 1`).
+A **face** is a `(t−1)`-set `T₀`; its **link** is the clique `{T₀ ∪ {z}}` of `J(N, t)`; the face is **free** when every completion is bad (CA17(a): exactly when `T₀` is
+bad one margin up). Write `v` for the `π`-adic valuation, `π = 1 − ζ`, normalized by `v(π) = 1` (so `v(2) = N/2`).
+
+**(a) The resolvent of a link is a bordered determinant `[P]`.** Put `q_{T₀}(z) := D(T₀ ∪ {z})`; its reciprocal is the Green's function of the link, and the bad
+completions are its poles on `μ_N ∖ T₀`. Since `e_k(T₀ ∪ z) = e_k + z·e_{k−1}` (the e's of `T₀`), the window of `T₀ ∪ z` is `[c₁ + zc₀, c₂ + zc₁]`, where
+`c₀, c₁, c₂` are the columns of the margin-3 window of `T₀` with rows `r₁ = (e_{j′−1}, e_{j′}, e_{j′+1})`, `r₂ = (e_{j−2}, e_{j−1}, e_j)`. Expanding,
+
+> `q_{T₀}(z) = det [ r₁ ; r₂ ; ν(z) ] = αz² + βz + γ`,  `ν(z) = (1, −z, z²)`,
+> `α = D_{j−1,j′−1}(T₀)`, `β = D_{j,j′−1}(T₀) + D_{j−1,j′}(T₀)`, `γ = D_{j,j′}(T₀)`,
+
+the three Plücker coordinates of the window (the Pieri rule for `D_{j,j′} = s_{(2^j 1^{j′−j})}`). Geometrically, `z` is a bad completion iff the point `ν(z)` of the conic
+lies on the line `P(row space) ⊂ P²`; `T₀` is free iff `q ≡ 0`. Since `deg q ≤ 2 < N`, Gauss's mean value holds on the circle:
+`(1/N)·Σ_{x∈μ_N} x^{−m} D(T₀ + x) = [z^m]q` (multisets when `x ∈ T₀`); in particular the mean of `D` over the link is `D(T₀)`.
+
+The same determinant with a repeated row vanishes identically. This bordered-determinant identity plays the role of Green's identity, pairing the resolvent with the window:
+
+> `α·e_{j′+1} − β·e_{j′} + γ·e_{j′−1} = 0`,  `α·e_j − β·e_{j−1} + γ·e_{j−2} = 0`  (e's of `T₀`, every `T₀`, every window).   (G)
+
+**(b) Parity lemma `[P]`.** For a multiset `U` of 2-power roots of unity, `e_k(U) ≡ C(|U|, k) (mod π)` (reduce `ζ ↦ 1`). By Lucas, `C(M − 1 − b, k)` is odd iff
+`k ∧ b = 0` (`0 ≤ k < M`). The next-submask step `k ↦ ((k ∨ b) + 1) ∧ ¬b` moves by at most `b + 1`. Hence **among any `b + 1` consecutive `k ∈ [0, M − 1 − b]` some
+`e_k(U)` of an `(M − 1 − b)`-multiset is a `π`-adic unit.** For `b = 0`: every `C(M − 1, k)` is odd, so no multiset of `M − 1` roots of unity has a vanishing `e_k`.
+
+**(c) Theorem (one pole on the 2-adic unit circle) `[P]`.** *For every window `D_{j,j′}` (`0 ≤ j ≤ j′ ≤ M − 2`) and every multiset `T₀` of `M − 3` roots of unity
+with `q_{T₀} ≢ 0`, the resolvent has at most one root, counted with multiplicity in `Q̄₂`, that is a unit with residue 1.* In particular it has at most one root in
+`μ_{2^∞}`.
+
+*Proof.* Let `m = min(vα, vβ, vγ)`. The unit roots are counted by the horizontal part of the Newton polygon at height `m`. Two of them need `vα = vγ = m`. If moreover
+`vβ > m`, divide (G) by `π^m` and reduce mod `π`; with (b), `α/π^m ≡ γ/π^m ≡ 1` and `e_k(T₀) ≡ C(t − 1, k)` give
+
+> `0 ≡ C(t−1, j′+1) + C(t−1, j′−1) ≡ C(t+1, j′+1) = C(M−1, j′+1) ≡ 1 (mod 2)`,
+
+a contradiction. If `vβ = m`, the reduction is `z² + z + 1`, whose roots have residues in `F₄ ∖ F₂`, not 1. ∎
+
+**Corollary (isolation).** At margin 2 every face has **0, 1 or `N − t + 1`** bad completions, on every line. Hence:
+1. every edge of `Z(N, 2)` in `J(N, t)` lies in the link of a free face;
+2. a rigid bad set has **no bad neighbour at all**;
+3. each face of a rigid set `T` has exactly one bad completion, `T` itself, and the second root of `q_{T∖x}` is `0`, `∞`, or a number of valuation `≠ 0`.
+
+CA17(a) said "at most two" bad completions; the parity of `C(M − 1, k)` brings this down to one. The proof uses only the first digit `ζ ≡ 1 (mod π)`.
+
+**Every margin.** For `a ≥ 2` let `T₀` be a non-free face with two distinct bad completions `x ≠ x′`. By CA17(a) the row space of its `(a+1)`-column window is the
+secant through `ν(x), ν(x′)` of the rational normal curve `ν(z) = (1, −z, …, (−z)^a)`. Vectors on that secant satisfy `ρ_{i+2} + (x+x′)ρ_{i+1} + xx′ρ_i = 0`. For
+row 1 this reads
+
+> `e_m(T₀ ∪ {x, x′}) = 0` for the `a − 1` consecutive `m = p+1, …, p+a−1`  (`p = t − c₁`),
+
+and row 2 gives the same run shifted by `−d`. Here `|T₀ ∪ {x,x′}| = M − 1 − (a − 2)`, so (b) with `b = a − 2` forbids either run once it lies in `[0, t + 1]`. Hence:
+
+> **at margin `a ≥ 2`, on every line with `c₁ ≥ a − 2` or `a − 2 ≤ c₂ ≤ t + 1`** (every untruncated line, and at margin 2 every line), **every face has 0, 1 or all bad
+> completions, and rigid bad sets are isolated vertices of `Z(N, a)`.**
+
+**(d) Antipodal links: the second pole is at `0` or `∞` `[P]`.** Let `T` be antipodal on a line with `j + j′` odd; every antipodal set is bad there, because the odd `e_k(T)`
+vanish. For `x ∈ T` put `A = T ∖ {±x}`, `a_k = e_k(A)` (so `a_odd = 0` and `a_{2m} = (−1)^m e_m(Q)`, `Q = A² ⊂ μ_{N/2}`, `|Q| = M/2 − 2`). Then
+`e_k(T∖x ∪ z) = a_k + (z − x)a_{k−1} − xz·a_{k−2}`, and in `D` the `xz` terms cancel:
+
+> `q_{T∖x}(z) = (z − x)·c`  (`j` even),  `c = (−1)^{(j+j′−1)/2} D_{j/2, (j′−1)/2}(Q)`;
+> `q_{T∖x}(z) = −xz(z − x)·c′`  (`j` odd),  `c′ = (−1)^{(j+j′−3)/2} D_{(j−1)/2, (j′−2)/2}(Q)`.
+
+So `T ∖ x` is free iff `Q` is a margin-2 zero, at `N/2`, of the half-window `(J, J′)` above. With `∂⁺` the upper shadow in `J(N/2, M/2 − 1)`, this gives an exact
+recursion:
+
+> `Rigid_anti(N, 2; j, j′) = { lifts of Q′ ⊂ μ_{N/2}, |Q′| = M/2 − 1, with Q′ ∉ ∂⁺Z(N/2, 2; J, J′) }`,  `|Rigid_anti| = C(M, M/2 − 1) − |∂⁺Z(N/2, 2; J, J′)|`.
+
+The antipodal half of the rigid core is therefore counted exactly, and it is at most `C(N/2, t/2)`.
+
+**(e) Census at `N = 32`, margin 2 `[T]`.** Exhaustive over all `14`-subsets and all 120 windows (scratch run `enum32.c` + `green32.c`, about 3 min of CPU; sources and
+log in `notes/o026_scripts/cA_green_20261021/`).
+* 56 lines carry zeros, all with `d` even, for 5 589 376 (set, line) pairs. Line by line this equals the independent census `notes/o026_scripts/census32_20261020`.
+* With `Z = Cyl ⊔ Rigid_anti ⊔ Rigid_spor`:
+
+| `d` | lines | zeros per line | cylinders | rigid antipodal | rigid sporadic |
+|---|---|---|---|---|---|
+| `≡ 2 mod 4` | 32 | 11 440 | 0 | 11 440 | 0 |
+| `≡ 4 mod 8` | 16 | 21 776 – 28 048 | 10 640 (`= 𝓕_4`) | 10 880 | 256 – 6 528 |
+| `8` | 8 | 555 600 – 723 280 | 544 464 – 572 432 | 9 280 – 10 240 | 0 – 6 016 (untruncated), 141 568 (the truncated `e_7` lines) |
+
+* Every rigid set has 0 bad neighbours. No face has 3–18 bad completions, and no face has exactly 2: no 15-subset of `μ_32` has a vanishing `e_k`, which is the case
+  `b = 0` of (b), checked directly over all 265 182 525 sets through 0 (`enumU32.c`).
+* On the faces of the sporadic rigid sets the second root is `∞`, `0`, or a non-unit with `v = ±4, ±6, ±10, ±14`.
+* The rigid antipodal counts agree with the recursion (d), computed at `N = 16`.
+* At `N = 16` the untruncated lines have no sporadic rigid set; all 192 sit on the truncated lines `e_3 = 0`.
+
+**(f) Fredholm alternative for the sign layer `[P]`, `[T]`.** In CA16 a fold `F` that survives mod 2 carries bad sets iff `Λ_F β = τ_F` is solvable over `F₂`. By Green's
+identity `⟨Λβ, φ⟩ = ⟨β, Λᵀφ⟩` (the discrete Neumann condition), this holds iff `⟨τ_F, φ⟩ = 0` for every adjoint-harmonic `φ` (`Λ_Fᵀφ = 0`).
+
+The **universal** harmonic functionals `H = (Σ_F im Λ_F)^⊥` do not depend on the fold; the augmentation of CA17(g) is one of them. At `N = 32`:
+
+| line, margin | flip span | inconsistent folds | detected by `H` |
+|---|---|---|---|
+| `(2,6)`, 3 | 16 of 48 | 256 | all 256 |
+| `(3,11)`, 4 | 30 of 96 | 2 684 | all 2 684 |
+| `(4,12)`, 3 | 27 of 48 | 26 640 | 24 304 |
+
+On `(4,12)`, 2 336 folds are inconsistent only through fold-specific harmonic functionals.
+
+**(g) Complement reciprocity `[P]`.** `Π_{x∈μ_N}(1 + xy) = 1 − y^N` gives `E_T(y)E_{T^c}(y) = 1 − y^N`. So for `k < N`
+
+> `e_k(T) = (−1)^k h_k(T^c)`,  `D_{j,j′}(T) = (−1)^{j+j′} s_{(j′,j)}(T^c)`
+
+(dual Jacobi–Trudi): the two-column window on the `t` error points is the two-row Schur function on the `M + a` agreement points. In Green's form, for `s ∈ T^c`,
+`1/P′_{T^c}(s) = s·P_T(s)/N`: the residue weights of the complement are the values of the locator of `T`.
+`[D]` With the residue theorem `Σ_{s∈S} f(s)/P′_S(s) = 0` (`deg f ≤ |S| − 2`), this turns the window back into the interpolation problem on `T^c`. That is the definition of
+a bad set, so (g) is a consistency check of the formalism and adds no new constraint.
+
+**(h) Reading `[D]`.** Green's function of a link: at most one pole on the 2-adic unit circle.
+* *What is now proved.* `Z(N, a) = ⋃_k Cyl^k(Rigid(N, a + k))` (CA17), and every rigid set is an isolated vertex, each of whose faces has a unique bad completion. At
+  margin 2 the rigid core splits into:
+  - the antipodal part, counted exactly by the recursion (d) through the upper shadow of `Z(N/2, 2)`, and below `C(N/2, t/2)`;
+  - the sporadic part: none on untruncated lines at `N = 16`, at most 6 528 per untruncated line at `N = 32` (below `C(16, 7) = 11 440`).
+* *What is left for monomial lines.* (i) the rigidity conjecture CA17(e) at margins `≥ 3`; (ii) a bound for the sporadic rigid sets at margin 2.
+* *The reformulation (ii) points to.* By (c), a non-free face has at most one unit root `x₀(T₀)` of its resolvent. When it exists it lies in `Q₂(ζ_N)` (a root of a
+  valuation that no other root has is Galois-fixed), and `T₀` has a bad completion exactly when `x₀(T₀) ∈ μ_N ∖ T₀`. So **the rigid core is the set of fixed points of the
+  completion map `T₀ ↦ T₀ ∪ {x₀(T₀)}`, and counting it means counting the faces whose 2-adic unit root is a root of unity.**
+* *The next digit.* Isolation used only the first digit `ζ ≡ 1`. The condition `x₀ ∈ μ_N` is a condition on all the further digits of `x₀`, which the flip operators of
+  CA9–CA10 compute. That is the next step.
+
+**Status.** (a)–(d), (g) `[P]`; (e) `[T]`; (f) `[P]` with `[T]` data; the interpolation remark in (g) and (h) `[D]`. Harness `experiments/cA12_green.py` (about 50 s;
+the `N = 32` census is a scratch run with logs). Conjecture A is not proved in general. The prize is not proved.
