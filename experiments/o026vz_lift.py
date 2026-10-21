@@ -3,7 +3,7 @@
 o026vz — the lift theorem: the zeros of the middle window with reflection-symmetric singles are exactly lifts of the whole zero set of the
 same window one level down (round note §217).
 
-Runtime: about 3 min.  numpy (imports o026vw for the exhaustive census).
+Runtime: about 7 min.  numpy (imports o026vw for the exhaustive census).
 
 Setting.  N = 2^m >= 16, t = N/2 - 2, j = t/2 = N/4 - 1 (odd), the window e_j on t-subsets of mu_N.  Shape: T = R ⊔ ±sqrt(Q), R an antipodal-
 free 4-set (the singles), Q ⊂ mu_{N/2} with |Q| = j - 2 (the squares of the pairs), Q disjoint from R^2.  k1 = (j-1)/2, k0 = k1 - 1.
@@ -26,6 +26,11 @@ Claims.
     sets with their orbit weights), no singles set is reflection-symmetric and no W_R (the roots of the singles' odd part) is a set of
     roots of unity: 4 singles 952 (W_R unimodular, non-torsion); 6 singles 1 176 unimodular + 448 off the circle; 8 singles 448 + 1 120;
     10 singles 448 off the circle.  So the zeros explained by the lift (torsion W_R) and the sporadic zeros are disjoint.
+(6) [T] The non-torsion zeros of the 4-singles shape at N = 32 are associate coincidences.  For all 5 376 of them (classes "one parity class"
+    2 816 and "R^2 reflection-symmetric" 2 560 of §214), u = e_2(Q) and v = e_1(R) satisfy u = omega·lambda·v with omega a root of unity and
+    lambda real of 2-power norm (norms 2^-2, 1, 2^2, 2^4, 2^6 over Q(zeta_32)): the two have the same odd divisor.  For 1 664 of them
+    lambda = (1 + zeta^a) for a single a (a rotated chord).  With h^+ = 1, every such lambda is a root of unity times a product of chord
+    ratios and powers of (1 - zeta), so the sporadic layer of this shape is the associate-class problem of Conjecture U.
 
 The prize is not proved.
 """
@@ -165,7 +170,67 @@ def main():
     assert st == {(4, "unimodular"): 952, (6, "off circle"): 448, (6, "unimodular"): 1176, (8, "off circle"): 1120,
                   (8, "unimodular"): 448, (10, "off circle"): 448}, st
     print("(5) the 26 sporadic e_7 representatives at N = 32: no reflection-symmetric singles, no torsion W_R:", st)
+    ac = associates32()
+    assert ac == {("one parity class", True): 1280, ("one parity class", False): 1536, ("R^2 refl", True): 384, ("R^2 refl", False): 2176}, ac
+    print("(6) N = 32 non-torsion zeros: u/v = root of unity x real of 2-power norm in all 5376; single chord in %d" % (ac[("one parity class", True)] + ac[("R^2 refl", True)]))
     print("The prize is not proved.")
+
+
+def associates32():
+    N, h = 32, 16
+    P = census.P
+
+    def emb(S, k, n):
+        z = np.exp(2j * np.pi / n)
+        ks = np.arange(1, n, 2)
+        E = np.zeros((k + 1, len(ks)), complex)
+        E[0] = 1
+        for a in S:
+            x = z ** (ks * a)
+            for i in range(k, 0, -1):
+                E[i] = E[i] + E[i - 1] * x
+        return E[k]
+
+    z32 = np.exp(2j * np.pi / N)
+    ks = np.arange(1, N, 2)
+    chords = [1 + z32 ** (ks * a) for a in range(1, N) if a != N // 2]
+    out = {}
+    for klass in ("one parity class", "R^2 refl"):
+        keys = defaultdict(list)
+        for cls in itertools.combinations(range(h), 4):
+            for sg in itertools.product((0, 1), repeat=4):
+                R = tuple(a + h * s for a, s in zip(cls, sg))
+                if census.classify(R) != klass:
+                    continue
+                key = []
+                for i in range(2):
+                    e = census.esym_mod(R, 3, i)
+                    key.append(e[3] * pow(e[1], P[i] - 2, P[i]) % P[i])
+                keys[tuple(key)].append((set(cls), R))
+        for Q in itertools.combinations(range(h), 5):
+            key = []
+            for i in range(2):
+                e = census.esym_mod([2 * s for s in Q], 3, i)
+                if e[2] == 0:
+                    key = None
+                    break
+                key.append(e[3] * pow(e[2], P[i] - 2, P[i]) % P[i])
+            if key is None:
+                continue
+            u = None
+            for c, R in keys.get(tuple(key), ()):
+                if c & set(Q):
+                    continue
+                if u is None:
+                    u = emb([2 * s for s in Q], 2, N)
+                lam = u / emb(R, 1, N)
+                om2 = lam / np.conj(lam)
+                assert np.allclose(om2 ** (2 * N), 1, atol=1e-6)          # lambda = omega x real
+                nm = float(np.prod(np.abs(lam)))
+                assert abs(np.log2(nm) - round(np.log2(nm))) < 1e-9, nm     # 2-power norm
+                single = any(np.allclose(np.abs(lam / c), 1, atol=1e-7) and np.allclose((lam / c) ** (2 * N), 1, atol=1e-6) for c in chords)
+                out[(klass, single)] = out.get((klass, single), 0) + 1
+    return out
 
 
 def sporadic_branch():
