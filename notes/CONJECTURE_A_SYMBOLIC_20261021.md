@@ -1090,3 +1090,80 @@ instances, with `s = 5 = a + 2`.
   for growing degree (round note §211(f)).
 
 **Status.** (a)–(d) `[P]`; (e) `[D]`. Harness `experiments/cA15_separation.py` (about 35 s). Conjecture A is not proved in general. The prize is not proved.
+
+## CA22. Bekenstein–Hawking: the gap is a horizon, free points are its radiation `[P]`
+
+Notation of CA19–CA21: a monomial line `(c₁, c₂)`, `d = c₂ − c₁`, margin `a`, `|T| = t = M − a`, `p = t − c₁`. For a bad `T` with left kernel `(λ : μ)` of its window,
+
+> `F(y) = (λ + μ y^d)·E_T(y) = L(y) + y^{p+a}·H(y)`,  `deg L ≤ p − 1`,  `deg H ≤ c₂ − a`.
+
+**Dictionary `[D]`.**
+* *Horizon:* the gap, the `a` vanishing coefficients of `F` at `y^p, …, y^{p+a−1}`.
+* *Inside and outside:* the two sides `L` and `H`.
+* *Radiation:* the free points, which are the factors `1 + xy` shared by both sides.
+* *Black hole:* the rigid core, which is what is left when the radiation is gone.
+* *Area:* the number of nodes at a level of the 2-adic tree. The `μ_L`-cosets of `μ_N` number `A_L = N/L`.
+
+**(a) The window always has rank one; free points are seen from both sides `[P]`.** For every bad set on every line, both window rows are nonzero.
+* Row 2 contains `e_0 = 1`, or `e_t ≠ 0`, or lies inside `[1, t − 1]`, where a run of `a` zeros on `M − 1 − (a − 1)` points is forbidden by CA18(b). Row 1 is nonzero likewise.
+* Hence `λ ≠ 0` and `μ ≠ 0`, `L(0) = F_0 = λ ≠ 0`, and when `c₂ ≥ a` the side `H` has degree exactly `c₂ − a`, with leading coefficient `μ e_t`.
+
+By the free-point formula CA20(d), `[y^{p−1}]F/(1 + xy) = (−x)^{p−1}L(−1/x)`. Since `F(−1/x) = 0` for `x ∈ T`,
+
+> **`x` is free ⟺ `L(−1/x) = 0` ⟺ `H(−1/x) = 0`.**
+
+**(b) Bekenstein bound `[P]`.** *Every bad set satisfies*
+
+> `#free(T) ≤ R(ℓ, a) := min(t − c₁ − 1, c₂ − a)`  (only the first term when `c₂ < a`).
+
+The radiation must be visible from both sides of the horizon, and the sides have room for `deg L ≤ p − 1` and `deg H = c₂ − a` quanta. Neither side vanishes, by (a). The
+bound is sharp: at `N = 16` it is attained by 744 of the 2 032 bad sets; at `N = 32` on 22 of the 136 (line, margin) pairs of the census.
+
+**(c) The black hole is what the radiation leaves `[P]`.** Let `F_T` be the free set and `f = |F_T|`. Distinct free points give coprime factors, so `E_{F_T}` divides both sides:
+`L = E_{F_T}·L′`, `H = E_{F_T}·H′`, and
+
+> `(λ + μ y^d)·E_R(y) = L′(y) + y^{p+a}·H′(y)`,  `deg L′ ≤ p − 1 − f`,  `R = T ∖ F_T`.
+
+So the core `R` has a gap of width at least `a + f` at its own window `[p − f, p + a − 1]`, with the same multiplier: `R` is bad at margin `a + f`. This is the existence
+half of the unique-core theorem CA19(d) in two lines, without the distance theorem. Emission shrinks the black hole and widens its horizon one step per quantum.
+
+**(d) Evaporation law `[P]`.** Every `T₀ ∈ Z_{a+1}` has `N − t + 1 = M + a + 1` completions, all bad, and the added point is free in each. Hence
+
+> `Σ_{T∈Z_a} #free(T) = (M + a + 1)·|Z_{a+1}|`,  so  `|Z_{a+1}| ≤ R(ℓ, a)/(M + a + 1) · |Z_a ∖ Rigid_a|`.
+
+Consequences:
+* The counts decay at least by the factor `R/(M + a + 1)` per unit of margin.
+* `Z_a = ∅` for `a > a_max := min(M − c₁ − 1, c₂)`, a maximal mass.
+* The exact count of CA19(d) is a finite sum:
+  > `|Z(N, a)| = Σ_{k=0}^{R(ℓ,a)} C(M + a + k, k)·|Rigid(N, a + k)|`.
+
+Checked exactly at `N = 16`, and at `N = 32` on the census log.
+
+**(e) Area law for the horizon states `[P]`.** For `L = 2^j`, the rigid cores obtained by lifting `j` times from margin 1 (CA19(e)) are unions of `N/(2L) − 1` cosets of
+`μ_L`, so they are points of the level-`L` horizon. Their number is at most `C(N/L, N/2L − 1) = 2^{A_L − O(log A_L)}`, and
+
+> `log₂|𝓕_L| = A_L + log₂ C(M + L, L − a) − O(log N)`:  **entropy = horizon area + radiation.**
+
+Lifting `N/2 → N` maps level `L` to level `2L`, with the same number of nodes `N/2L`: the lift preserves both the area and the entropy of a horizon state (CA19(e)).
+
+**(f) The holographic form of Conjecture A `[D]`.** With (d), Conjecture A for monomial lines (CA20(f)) reads
+
+> `S(Spor(N, a + k)) + log₂ C(M + a + k, k) ≤ max_L (A_L + S_rad(L)) + O(log N)` for `0 ≤ k ≤ R(ℓ, a)`, and the same after lifts:
+
+no sporadic black hole, together with its radiation, carries more entropy than the largest horizon.
+* The structured black holes, the coset cores, saturate the area law.
+* The sporadic ones measured so far are far below it: none on untruncated lines at `N = 16`; at most 6 528 (margin 2) at `N = 32`, against `2^{A_2} ≈ 2^{16}`; at `N = 64`,
+  margin 3, `s = 5`, at most 25 600 per line, against `|𝓕_8| ≈ 2^{25}`.
+
+**(g) Reading `[D]`.** Black-hole thermodynamics fits the window as a dictionary between the two settings:
+* the window's gap is a horizon separating two polynomials;
+* a free point is a quantum that both sides see;
+* the number of quanta is bounded by the room on each side (Bekenstein);
+* removing the quanta leaves a core with a wider gap (evaporation);
+* counts fall with the margin at a rate set by the room (the evaporation law);
+* the coset families are the horizon states, with entropy equal to the number of nodes at their level of the 2-adic tree (Bekenstein–Hawking).
+
+What the dictionary does not supply is a microscopic count of the sporadic black holes. That is the open input (S)/(D) of CA20–CA21.
+
+**Status.** (a)–(e) `[P]`; (f), (g) `[D]`. Harness `experiments/cA16_horizon.py` (about 10 s; the `N = 32` checks use the census log of CA19). Conjecture A is not proved in
+general. The prize is not proved.

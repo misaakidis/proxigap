@@ -1,3 +1,14 @@
+## 2026-10-21 (session wozniak, CA22) — Bekenstein–Hawking: the gap is a horizon, free points are its radiation
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA22 (harness `experiments/cA16_horizon.py`, about 10 s). **Proved:** for every bad set on every monomial line
+the window has rank exactly one, and with `F = (λ + μy^d)E_T = L + y^{p+a}H`, a point `x` is free iff `L(−1/x) = 0` iff `H(−1/x) = 0`. Hence:
+- **Bekenstein bound:** `#free ≤ min(t − c₁ − 1, c₂ − a)` (sharp: attained on 744 of 2 032 sets at `N = 16`, on 22 of 136 pairs at `N = 32`).
+- **Core:** dividing the free points out of both sides leaves the core, with a gap widened by their number (a two-line proof of the unique core).
+- **Evaporation law:** `Σ #free = (M + a + 1)|Z_{a+1}|`, so `|Z_{a+1}| ≤ R/(M + a + 1)·|Z_a ∖ Rigid_a|`, no bad set above `min(M − c₁ − 1, c₂)`, and the exact count is a finite sum
+  over `k ≤ R`.
+- **Area law:** coset families have entropy = horizon area `N/L` + radiation `log₂ C(M + L, L − a)`.
+Conjecture A in holographic form: no sporadic core plus radiation exceeds the largest horizon. Conjecture A is not proved in general. The prize is not proved.
+
 ## 2026-10-21 (session wozniak, CA21) — singles and doubles separate; the structure theorem for monomial lines, consolidated
 
 **Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA21 (harness `experiments/cA15_separation.py`, about 35 s). **Proved:** for `T = lift(Q) ⊔ S` (doubles one
