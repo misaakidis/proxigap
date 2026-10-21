@@ -3,7 +3,7 @@
 o026wd — the complete zero set of the middle window e_7 on 14-subsets of mu_32 (723 280 sets) and its classification by mechanism
 (round note §220).
 
-Runtime: about 4 min.  numpy.  Data: notes/o026_scripts/middle32_20261021/zeros_e7_n32_t14.npz (the zero set as 32-bit masks), produced by
+Runtime: about 5 min.  numpy.  Data: notes/o026_scripts/middle32_20261021/zeros_e7_n32_t14.npz (the zero set as 32-bit masks), produced by
 notes/o026_scripts/middle32_20261021/enumerate_e7_n32.py (about 10 min; the configuration-lift enumeration of §217(f) modulo two primes).
 
 Claims.
@@ -22,6 +22,11 @@ Claims.
     zeros at N = 16, for s = 4 one of the 48 degenerate bulks (the mu_4-cosets plus one point), for s = 6 a mu_4-coset.
 (3) [T] The 26 sporadic representatives of §198 in this window all lie in class (c); every class is invariant under Aff(Z/32), so their
     whole orbits do.
+(4) [T] Class (c) on positive-dimensional cosets (scratch run coset_mechanisms_class_c.py, about 97 min; labels in class_c_mechanisms.npz):
+    9 216 have a free point (e_6(T∖x) = e_7(T∖x) = 0), 30 592 a mirror pair (e_6(T∖{x, x'}) = 0, the inverse tie x u, x'/u), and 10 496 have
+    neither, nor a charge of 3 or 4 points, nor a tie of at most 4 points.  The last number is exactly the count of sporadic sets of §198,
+    found independently by lane L's census.  Checked here: the label file covers class (c) exactly, 300 random labels re-verified, the
+    26 sporadic representatives labelled sporadic.
 
 The prize is not proved.
 """
@@ -181,6 +186,51 @@ def classify(M):
     return cls, s
 
 
+def _evals(pts, k):
+    z = np.exp(2j * np.pi / N)
+    ks = np.arange(1, N, 2)
+    sh = pts.shape[:-1]
+    E = np.zeros(sh + (k + 1, len(ks)), complex)
+    E[..., 0, :] = 1
+    for i in range(pts.shape[-1]):
+        x = z ** (pts[..., i, None] * ks)
+        for r in range(k, 0, -1):
+            E[..., r, :] = E[..., r, :] + E[..., r - 1, :] * x
+    return E
+
+
+def coset_mechanism(T):
+    """1 free point, 2 mirror pair, 3 charge (w = 3, 4), 4 tie (|A| <= 4), 0 none"""
+    T = np.array(T)
+    z0 = lambda v: np.abs(v).max(axis=-1) < 1e-7
+    for i in range(14):
+        E = _evals(np.delete(T, i)[None, :], 7)[0]
+        if z0(E[6]) and z0(E[7]):
+            return 1
+    pairs = np.array(list(itertools.combinations(range(14), 2)))
+    if z0(_evals(np.array([np.delete(T, p) for p in pairs]), 6)[:, 6, :]).any():
+        return 2
+    for w in (3, 4):
+        subs = np.array(list(itertools.combinations(range(14), w)))
+        ER = _evals(np.array([np.delete(T, sb) for sb in subs]), 7)
+        EQ = _evals(T[subs], w)
+        gap = np.ones(len(subs), bool)
+        for l in range(8 - w, 7):
+            gap &= z0(ER[:, l, :])
+        if (gap & z0(ER[:, 7, :] + EQ[:, w, :] * ER[:, 7 - w, :])).any():
+            return 3
+    for a in (1, 2, 3, 4):
+        subs = np.array(list(itertools.combinations(range(14), a)))
+        EA = _evals(T[subs], a)
+        EB = _evals(np.array([np.delete(T, sb) for sb in subs]), 7)
+        ok = np.ones(len(subs), bool)
+        for i in range(a + 1):
+            ok &= z0(EA[:, i, :]) | z0(EB[:, 7 - i, :])
+        if ok.any():
+            return 4
+    return 0
+
+
 def main():
     M = np.load(DATA)["masks"].astype(np.uint64)
     assert len(M) == 723280 and len(np.unique(M)) == len(M)
@@ -213,6 +263,20 @@ def main():
         m = sum(1 << a for a in T)
         assert m in idx and cls[idx[m]] == "c", T
     print("(3) the %d sporadic representatives of section 198 in this window all lie in class (c)" % len(reps))
+    lab = np.load(os.path.join(os.path.dirname(DATA), "class_c_mechanisms.npz"))
+    assert np.array_equal(np.sort(lab["masks"].astype(np.uint64)), np.sort(M[cls == "c"]))
+    codes = lab["codes"]
+    assert [int((codes == k).sum()) for k in (0, 1, 2)] == [10496, 9216, 30592]
+    lm = {int(m): int(c) for m, c in zip(lab["masks"], codes)}
+    for T in reps:
+        assert lm[sum(1 << a for a in T)] == 0
+    rng2 = random.Random(4)
+    picks = rng2.sample(range(len(codes)), 300)
+    for i in picks:
+        T = bits(int(lab["masks"][i]))
+        got = coset_mechanism(T)
+        assert got == int(codes[i]), (T, got, int(codes[i]))
+    print("(4) class (c): free point 9216, mirror pair 30592, sporadic 10496 (= lane L's count); 300 labels re-verified")
     print("The prize is not proved.")
 
 
