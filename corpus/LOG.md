@@ -9236,3 +9236,25 @@ Source: `notes/MOD_FOLD_PLANE_20261011.md` M6 and M17, together with the M20 aud
 - **The lift part lives below one turn** (MEASURED). The committee expansion carries the whole depth, and the five-point units are not phases. Lifts are invisible in characteristic 2 [P].
 
 The places and phase-matrix notes were checked: their uncited sections are expository or already banked under other anchors, and one is withdrawn (M.rung_complex_uct_and_tor_reading_of_orphans).
+
+## Batch 149 — catch-up from the new HEAD: Conjectures A/B/U, the chain statements, round note §176–§186 (2026-10-21)
+
+Source: `notes/DIRECTION_FIVE_STATEMENTS_20261020.md` (the statement of record), `notes/CONJECTURES_A_B_STRATEGY_20261020.md` §1–2, and round note §176–§186. Rule for this catch-up: one node per section. The audit row is the source, because it is the latest statement and already carries its [X]s. Retractions go into the holds_when text; nothing retracted is banked as live.
+
+- **Questions:**
+  - Q.conjecture_A_structure — in its surviving inequality form; (M2) and the subexponential sporadic count are [X] per §198;
+  - Q.conjecture_B_reduction — with the random term;
+  - Q.conjecture_U_associate_classes.
+- **Formulas:**
+  - the secant-flat incidence (any MDS code);
+  - one-point rigidity (d(C) ≥ t + 3);
+  - the subgroup, mirror and support lemmas — the two-position lemma is [X];
+  - pull-back monotonicity (§176): a* = 8193 is now conditional on the 256-gon mixed-stratum count;
+  - attack exponents and the structured count (§177, §189), with the conditional window δ* ∈ [0.4842, 0.4883];
+  - the height lemma and the Markov transfer (§178, §180);
+  - the initial-form theorem and the tie lemma (§179, §197, §213);
+  - the Klein-four-group counts and their factorisation (§181, §184);
+  - the parity and 2-adic descents (§182, §185);
+  - the adjacency inequality and the second moment over primes (§183);
+  - the free-fermion form (§186).
+- **[X] update:** M.local_rule_g1_tested_at_conductor_16 — G1's rate claim is retracted by §190.
