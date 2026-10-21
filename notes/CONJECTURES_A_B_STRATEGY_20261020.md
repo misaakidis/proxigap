@@ -637,7 +637,7 @@ The whole gap is `ε` against a constant.
 gain more as the number of variables grows. A bound whose saving is linear in the number of window conditions is exactly AB_θ, so the
 target is a multilinear exponential-sum estimate over subsets of a small subgroup with that saving. The fold tower already isolates the
 input: randomness of the genuine `p`-conditions on the generic stratum. That stratum is where no symmetry acts, and where §213's
-tie-or-charge structure is absent.
+tie-or-charge structure is absent. `[X]` *(2026-10-21, round note §219)* As worded this route fails. By Parseval, once `p^a > |X|` (always true at the threshold) some window character sum is at least `√(|X|/2)`, so no estimate for individual sums saves more than `√|X|`. At the threshold B is a coprimality statement (no accidents). The saving must come from higher energies `E_k` or from arithmetic rigidity (heights, elimination, the gcd structure); multilinear estimates work only below the barrier (§218).
 
 *One line.* A large prime cannot resonate with `μ_N`: the only resonances are symmetries of the circle, and those exist in
 characteristic zero already. A counterexample would be one prime dividing an exponentially large family of values that share no
