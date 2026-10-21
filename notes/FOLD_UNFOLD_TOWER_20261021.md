@@ -12,6 +12,36 @@ that fixed point with the field size.
 
 ---
 
+## 0. The parametric skeleton (2026-10-21, latest) `[D]`
+
+Eight mechanisms, each with its one-line reason; `(N, ρ, δ, b, λ)` free, `g = 1 − ρ − δ`, `a = gN`, `t = δN`.
+
+1. **One object** `[P]` (tube reduction): `ε(δ) ≤ poly(N)·max_j #{A ⊂ μ_N : |A| = j, e_1(A) = ⋯ = e_h(A) = 0}`. Lines are gone.
+2. **Count law** `[P]`: for fixed `T` the map `(u, w) ↦ (H_uσ_T, H_wσ_T) ∈ F_p^{2a}` is onto, and rank `≤ 1` pairs number `p^{a+1} + p^a − p`,
+   so `Pr_line[T bad] = p^{−(a−1)}(1 + O(1/p))` exactly; `E L = C(N, t)·p^{−(a−1)}`.
+3. **Pair law** `[P]`: `span_T ∩ span_{T′}` has dimension `max(0, |T ∩ T′| − (t − a))`, so two sets are exactly independent iff they
+   overlap in at most `t − a` points; Johnson is `t²/N = t − a`; random lines are Poisson above it.
+4. **Fold law** `[P]`: a line that is a function of `x^M` keeps only the rows `j ≡ 0 mod M`, so level `N` with margin `a` is level `N/M`
+   with margin `a/M`; `log L / a` is invariant; the random exponent flows as `b − D/2^j`, `D = ab − NH(δ)`.
+5. **Alphabet law** `[D]`, lower bound `[P]`: for an isotropy group `H` of the dihedral group, distinct challenges are words over the
+   orbit alphabet `A_H` with silent completions, `h_H = |H|^{−1} min_Y log₂ P_H(Y)/Y^{s(ρ)}`, base margin `b_H` where the `H`-fixed row space
+   is one-dimensional; `c*(ρ) = max_H 2 b_H h_H(ρ)`, `(5/2)log₂3` at rate ½ from Klein-even `1 + Y + Y²`.
+6. **Threshold** `[D]`: `b − λ ≥ c*(ρ)/(2g)`, i.e. `δ* = 1 − ρ − c*(ρ)/(2(b − λ)) + O(log b/b)`, the log term from the `N_h^{−1/2}` of the
+   horizon coefficient.
+7. **Characteristic zero** `[P]` in parts: isolated zeros are antipodal balances (Lam–Leung), accidents at small primes obey the budget
+   `N𝔩 ≤ N_odd(E)` from the product formula, mirror forms have square odd norm, the budget is a monotone function of the fold profile.
+8. **Field prime** `[C]` = Conjecture B: torsion points within `1/p` of `X_h` number `2^{o(N)}·C(N, j)·p^{−h}` beyond those on it;
+   mechanism: a prime field has no additive subspaces (sum-product at `|μ_N| ≈ p^{0.08}`); must be an incidence proof.
+
+**The one sentence.** The list of a line is the free energy of its isotropy group: every term of `L(u, w)` is a fold (rows killed), an
+alphabet (orbit spins), or the random rate, and the two conjectures say there is nothing else, in characteristic zero (A) and at `p` (B).
+
+**Generalization** `[D]`: for any evaluation set and field, `c* = max_H 2 b_H h_H` over window-preserving isotropy subgroups `H` of
+`Aut(code) ⋊ ⟨Frobenius⟩` with a one-dimensional fixed row space. A chain of subgroups (`μ_{2^k}` over a prime field) gives a finite
+`c*`; the Frobenius of an extension field adds families; a Gaussian-binomial lattice of subspaces (characteristic 2) gives `log L ≍ N` just
+past Johnson. The structured exponent is monotone in the automorphism group, which is the structural content of "prime fields are
+different".
+
 ## 1. The tower, fold, unfold, horizon, singularity
 
 **The tower.** `π : μ_N → μ_{N/2}`, `π(x) = x²`, kernel `{±1}`. Iterated, `μ_N → μ_{N/2} → … → μ_2 → μ_1`. The levels are the
