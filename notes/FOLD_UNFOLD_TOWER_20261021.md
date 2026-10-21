@@ -184,6 +184,35 @@ object; it is where the pairwise argument (a positive-semidefinite Gram matrix) 
 
 ---
 
+## 4½. One series for Johnson, capacity and the structured threshold `[D]` + `[C]`
+
+**The deficit series (adversary side) `[D]`.** With `D = a·b − N·H(δ)` the slack below the counting bound in bits, a fold-symmetric line
+folded `j` times is a generic pencil at level `N/2^j` with margin `a/2^j`, so its count is the random rate there:
+> `log₂ L_j = b − D/2^j`: **the deficit halves per octave.** Rung 0 is the first moment over lines (the Elias side, `D ≥ λ`);
+> the worst line is the deepest reachable rung, `log₂ L = b − D·b_G/a`; the gap holds iff `D ≥ λ·2^j` for every reachable rung,
+> i.e. `D ≥ λ·a/b_G`. The limit `j → ∞` is `2^b = p`, every challenge bad; `D = 0` saturates every rung at once.
+
+**The power-mean series (decoder side) `[D]`, literature.** The classical radii are power means of the multiset `(k, …, k, N)` with
+`M − 1` copies of `k`:
+- arithmetic, `((M−1)k + N)/M`: the generalized Singleton bound for list size `M − 1`, `δ = (1 − 1/M)(1 − ρ)`; `M = 2` is unique decoding;
+- geometric, `(k^{M−1}N)^{1/M}`: the Guruswami–Rudra radius of folded Reed–Solomon with block size `M`, `δ_M = 1 − ρ^{1 − 1/M}`;
+  `M = 2` is Johnson `1 − √ρ`, and the gap to capacity `g_M = ρ^{1−1/M} − ρ ≈ ρ·ln(1/ρ)/M` **halves per octave** `M = 2^j`;
+- both tend to `k`, capacity, as `M → ∞`.
+So Johnson is one fold on the decoder side exactly as it is pairs on the moment side and the antipodal fold on the adversary side,
+and capacity is the infinite tower on every side.
+
+**Where the structured threshold sits `[D]`.** Equating the conditional threshold `g* = c*(ρ)/(2(b − λ))` with the geometric series:
+> `M* ≈ 2(b − λ)·ρ·ln(1/ρ)/c*(ρ)`, i.e. the field buys `M*` folds at `c*(ρ)/(2ρ ln(1/ρ))` bits per fold (`5.7` bits at rate ½, `M* ≈ 22`
+> at the prize's `b − λ = 126.86`),
+against the list-size series, which at `M = 2^{b−λ}` is capacity minus `2^{−127}`. The truth for `μ_N` lies on the geometric series
+because the symmetric lines realize the folds.
+
+**What would make it literally one series `[C]`.** A fold decoder for plain Reed–Solomon on `μ_N` whose radius at block size `M` is
+`δ_M`, with the polyphase stacking (stacked key equations along the tower) replacing Guruswami–Rudra's Frobenius correlation, which
+is unavailable over `F_p` with `p ≫ N`. Then achievability and converse would be the two sides of one statement: the code is
+fold-decodable to the depth the field affords, and the orbit alphabets at that depth show it is not decodable beyond. The depths do
+not yet match (`M* ≈ 22` against the adversary's horizon depth `a/b_G`), which is the content of the open item.
+
 ## 5. Horizon ↔ singularity: what moves in which direction
 
 | statement | where it is proved | direction | what transports it |
