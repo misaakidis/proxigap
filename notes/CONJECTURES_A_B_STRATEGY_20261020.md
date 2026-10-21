@@ -582,6 +582,29 @@ Conway–Jones / Lam–Leung apply only to unit relations, i.e. to (B) and colla
 none at present — (E) is a margin-2 family with exponent `c = 2·2·0.30 ≈ 1.2`, below the coset families' `≈ 3.2`; `c*(ρ)` must range over five sources.
 *Open:* a tie lemma for `s`-term windows, and an exponent bound for (E).
 
+**Erasure descent for B (2026-10-21, owner) `[P]`/`[D]`.** Round note §215–§216 hold over every field containing `μ_N`.
+- *Descent `[P]`.* Write `T = π^{−1}(Ū) ⊔ S`, with `S` the complement of the maximal antipodal part. Then `T` is bad modulo `𝔭` exactly when `Ū` is
+  bad modulo `𝔭`, with the same challenge, for the stacked pencil of the polyphase components of `(Q_uσ_S, Q_wσ_S)` at level `N/2`.
+- *Families are preserved `[P]`.* If `Ū` lies on a characteristic-0 torsion-coset family of its pencil, then `T` lies on one at level `N`: pull it
+  back with `S` fixed. So off-family sets at level `N` map to off-family sets one level down.
+- *Additivity `[P]`.* The fibres `X(S)` over the defects partition `X`, so `Σ_S |X(S)| = |X|`. A bound of the form `|X(S)|·p^{−θ(a−1)}·N^{O(1)}` per fibre
+  therefore sums to AB_θ at level `N`.
+
+*Consequence: AB_θ inducts along the tower.* Fix a defect fraction `ε₀ > 0`.
+- *Pair-rich sets* (`|S| ≤ ε₀N`): their fibres are exponentially large, and AB_θ for them follows from AB_θ at level `N/2` for stacked pencils on
+  punctured domains (error sets avoiding `π(S)`).
+- *Large-defect sets* must be handled at level `N`. Their fibres can be tiny, down to the empty bulk, and a per-fibre power saving would then be a
+  false pointwise claim. There the randomness is carried by the defect.
+
+So **AB_θ for every pencil ⟸ AB_θ on the large-defect layer at every level, for the fold- and erasure-closed class of stacked pencils**. The
+characteristic-0 sporadic clause has the same locus (apolar note §3¾ item 5).
+
+*The square-root form does not induct `[D]`.* For B in the form "random term `+ C√|X|`" the fibre errors add up to `C·√(#defects)·√|X|`
+(Cauchy–Schwarz), an exponential loss. This is one more reason to make AB_θ, not the square-root form, the target.
+
+*The open input of the fold-tower induction, restated.* It was "randomness of the genuine `p`-conditions on the generic stratum", for pull-back
+lines. It is now, for every pencil, **AB_θ on error sets with a positive fraction of points outside antipodal pairs**.
+
 **Intuition and the proof route I would bet on (2026-10-21, owner) `[D]`/`[C]`.**
 
 *Why B should hold.*
