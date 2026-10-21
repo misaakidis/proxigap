@@ -125,6 +125,14 @@ rank-deficient core Hankel window: an induction on the margin, with the far-pair
 | strong clause at density one | a pencil whose locus contains every coset-union divisor is a pull-back pencil (slice lemma + rank-≤1 subspaces) | `[P]`; Statement S open |
 | attack | families of size `≥ 2^{b−λ}` give `δ* ≤ 1 − ρ − a/N*`; transfer of values to all primes outside an explicit set; certificates at named primes | `[P]` (§176, §180, `(256, 2)` at `r`) |
 | reduction, averaged | for a fixed pencil over `Z[ζ_N]`, excess divisors are within the bound at all but an explicit fraction of primes; second moment: near pairs and orbits | `[P]` (Statement 5(iii), `M.mass_theorem_horizon_average`; §183) |
+| reduction, second moment | diagonal, pairs at bounded Johnson distance (`d`-point rigidity), orbit pairs; Chebyshev leaves `≤ 2^{18.9}` bad primes in the octave given the far-pair input | `[P]` (§183) |
+| gcd structure | equivariance and mirror law; core–quotient factorisation `D = ε·s_core(S)·Π s_{λ^{(r)}}(A^M)` of near-periodic sets (Littlewood's skew theorem) | `[P]` (§190) |
+| descent of accidents | on factorized families an accident at `𝔭_p` is an accident of a quotient minor one level down | `[P]` (strategy note) |
+| list decomposition | `Λ_mca ≤ Σ_s ⌊(t+s)/s⌋·Λ_list(N, a − s) + max|Γ_sep|` for every MDS code; pairing family separated, Klein family collinear | `[P]` (§192) |
+| fold step, pair-rich | at most `2a` half fibres: the same challenge is bad one level down | `[P]` (strategy note, fold tower) |
+| fold step, singles-rich | both polyphase components in one downstairs ruling; Pell equation `A_H² − yB_H² = σ_H` in the contracted apolar space | `[D]` (verification running) |
+| characteristic-0 structure | (M2) false, replaced by (M2′) barycentric charges; sporadic zeros `≈ 2^{0.36N}` (A_spor′ false); A's first clause survives in inequality form | `[P]`/`[M]` (§198) |
+| evidence for AB / AB_θ | `N = 32`: `K ≤ 0.0017`, `θ ≥ 0.28` at margins `≥ 3`; sweep Poisson in orbit units; G4′ and far-pair energy at chance | `[T]`/`[M]` |
 | reduction, one field | AB at a named field | `[C]` — the open core, with S |
 
 Classical theorems of the same shape: Evertse–Schlickewei–Schmidt — for `z ∈ μ_{2N} ∖ μ_N` the values `σ_T(z)` are `{(1 − ζ_{2N})}`-units
