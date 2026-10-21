@@ -213,6 +213,40 @@ is unavailable over `F_p` with `p ≫ N`. Then achievability and converse would 
 fold-decodable to the depth the field affords, and the orbit alphabets at that depth show it is not decodable beyond. The depths do
 not yet match (`M* ≈ 22` against the adversary's horizon depth `a/b_G`), which is the content of the open item.
 
+## 4¾. The Landau dictionary `[D]`
+
+**Partition function and exact mean field.** The number of `t`-sets with window vector `c ∈ F_p^d` is the Fourier inversion over the
+conjugate fields `ξ`:
+> `𝒩(c) = p^{−d} Σ_ξ ψ(−ξ·c)·Z(ξ)`, `Z(ξ) = e_t(w_ξ) = [Y^t] Π_{x∈μ_N} (1 + Y·ψ(f_ξ(x)))`, `f_ξ(x) = Σ_j ξ_j x^{k+j}` (§218 V2).
+The sites decouple at fixed `ξ`, so
+> `−log Z(ξ)/N = F(Y; ξ) = −Σ_{k≥1} (−1)^{k+1} (Y^k/k)·m_k(ξ)`, `m_k(ξ) = N^{−1} Σ_x ψ(k f_ξ(x))`:
+a **Landau expansion in the fugacity `Y`** (`δ = Y/(1+Y)` at the saddle) whose coefficients are the moments of the phase distribution on
+`μ_N`. The `ξ = 0` term is the random rate (mean field); `Σ_{ξ≠0}` is the fluctuation sum. The order parameters conjugate to `ξ` are the
+power sums `p_j(T)`, the Fourier coefficients of `1_T`.
+
+**Landau's symmetry rule = the structured families.** `Z(ξ)` is large when the phases align, i.e. `f_ξ` is constant on the cosets of a
+subgroup `H ≤ μ_N` (`ξ` in the `H`-isotropy subspace of the window): the soft modes. The families of §189 are the isotropy subgroups of the
+dihedral group acting on the window rows; the base margin `b_H` is where the `H`-fixed row space is one-dimensional, which is Landau's
+"single irreducible component" and is the same as `a_eff = 1` of §188(a). The alphabet `A_H` is a local order parameter per `H`-orbit
+(spin-1 for the antipode, `{0, ±}`, and for Klein-even, `{0, 1, 2}` pairs), and `h_H` is its free energy at the saddle. **The wild Galois
+part `x ↦ x^m` does not act on the window rows of an `F_p`-line at all**: it conjugates the field, so over a split prime it generates no
+family. This closes the open item of §4 and §6.1 in the negative for the prize prime; at a non-split prime the Frobenius is a genuine
+symmetry of Frobenius-rational lines (experiment E1).
+
+**Exponents.** Johnson's `L ≤ 1/(1 − x)` is a Curie–Weiss divergence of `L` (`γ = 1`) at the pair radius; the structured law `log L = c*/(2g)`
+is a Curie–Weiss divergence of `log L` at capacity, one exponential level up: an infinite-order singularity of Kosterlitz–Thouless type,
+which no Landau expansion produces.
+
+**Ginzburg criterion = the square-root barrier.** Mean field is justified iff `Σ_{ξ≠0}|Z(ξ)| ≪ Z(0)·2^{−λ}`. With square-root cancellation
+per `ξ` the left side is `≈ p^{a−1}·√Z(0)`, and at the threshold `Z(0) ≈ p^{a−1}2^{b−λ}` this never holds: the problem is always below its
+upper critical dimension, and the only known way through is the renormalization group, here the fold.
+
+**Goldstone modes = silent ties; defects = charges.** One-parameter ties are flat directions of the window on the torus; silent ties
+leave the challenge invariant (exact zero modes), active ties rotate it. Laurent's theorem is the statement that the flat directions of a
+torus-invariant potential are subtori. The isolated zeros and the mod-`p` accidents carry no local order parameter: they are the
+topological defects, charges with logarithmic energy (heights), neutrality (product formula) and screening (budget), bound in neutral
+pairs `𝔩𝔩̄` for mirror-symmetric forms, and their unbinding at capacity is the non-Landau half of the problem.
+
 ## 5. Horizon ↔ singularity: what moves in which direction
 
 | statement | where it is proved | direction | what transports it |
