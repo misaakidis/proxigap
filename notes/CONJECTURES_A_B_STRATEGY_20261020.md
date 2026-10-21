@@ -550,6 +550,17 @@ Hamming perturbation), a pull-back at a common level `M` — the residues may di
 containing a word on two residues has 0 bad sets at `N = 16` (all 256 sparse lines) and 22 or 15 at `N = 32`, against 63 challenges and 11 440 sets for
 pull-backs.
 
+**Sparse pencils in characteristic 0 (2026-10-21; lane K, `…/lanes/K/DRAFT_S_sparse.md`, k19–k20).** **`[X]` (S_sparse) as first worded**, three ways:
+(1) it counted bad *sets* — coset unions can make the `u`-window vanish, giving exponentially many sets with the single challenge `γ = 0`, so the count must
+be of distinct challenges; (2) the "iff" fails — monomial × pull-back needs `M | t` and alignment (the coordinate line at odd `t` has no bad sets);
+(3) full syndrome support is the wrong notion, **window-visible support** is the right one: `u = δ₅ + δ₆`, `w = δ₉`, `a = 2` is a pull-back at no level, yet
+position 6 is invisible on `μ₄`-coset unions, so every such union is bad with `γ = −v₄/v₈` (6/6 at `N = 16`, 56/56 at `N = 32`, distinct challenges
+5 → 24), while a misaligned `w` gives none. *Proved `[P]` ⟨0⟩:* the exact classification of bad coset unions, the record-row charge family, and an
+orbit lemma for the remaining sets. **(S_sparse″) `[C]`:** a sparse pencil has exponentially many *distinct* bad challenges only through aligned
+window-visible coset families or a charge; otherwise `2^{o(N)}` (not `N^{O(1)}`, given the super-polynomial unit counts of §182). The per-word
+Statement S is to be read the same way: window-visible support, distinct challenges. *Open:* one odd-gap pencil at `t = N/2` grows from 40 to 565
+distinct nonzero challenges between `N = 16` and `32`, not yet attributed to a mechanism.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
