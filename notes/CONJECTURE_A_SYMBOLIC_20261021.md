@@ -637,7 +637,8 @@ exceptions, for example `μ_4`-cosets on lines whose family needs `μ_8`-cosets.
 
 **(d) Why a proof must use the rate `[T]`.** The line-free "gap lemma" (a run of `r ≥ 3` interior zeros of `E_T` forces `T` to be antipodal, or a `μ_L`-invariant part plus
 points whose gap contains the run) holds on every subset of `μ_16`. **It fails** on subsets of `μ_32`. For `|T| ≤ 16` there are 40 runs of length 3 outside both classes,
-for example `T = {1, 17, 6, 22, 12, 28} ∪ {−2, 0, 2, 4}` with `e_4 = e_5 = e_6 = 0` (`|T| = 10`). These sets have the wrong size for a rate-½ line at margin 3 (`t = 13`).
+for example `T = {1, 17, 6, 22, 12, 28} ∪ {−2, 0, 2, 4}` with `e_4 = e_5 = e_6 = 0` (`|T| = 10`). All 40 have `|T| = 10`, and runs of length `≥ 4` have no exceptions at all. Runs of length 2 have 2 316 exceptions, at `|T| = 9, 11, 13` (log
+`notes/o026_scripts/cA_mod4_20261021/gap32_runs_by_size.txt`). These sets have the wrong size for a rate-½ line at margin 3 (`t = 13`).
 The structure of CA15 therefore depends on `t = N/2 − a`, not on the run alone.
 
 **(e) Where this leaves the proof `[D]`.** With CA13–CA15, Conjecture A for monomial lines at margin `≥ 3` is reduced to the converse of CA15(d). At `N = 16, 32` the converse
