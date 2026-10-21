@@ -489,6 +489,19 @@ is an accident at `𝔭_p` ⟺ one of its quotient minors `s_{λ^{(r)}}(A^M)` is
 to accidents one level down, times the number of defect choices. Conjecture B is needed directly only for error sets whose minor does not
 factorize; with the polyphase–apolar lemma this is the shape of the fold-tower induction for B.
 
+**Physics equations for the fold step and the charge bound (2026-10-21) `[D]`.** Polyphase–apolar lemma verified `[P]` by lane K with four
+corrections (Pell sign `A_H² − yB_H² = (−1)^hσ_H`; row parity with the engine's exponent `j + 1`; random count `2^h/p^{2a−1}` per `(G, H)`; unit entries of the
+contracted catalecticant make some conditions **charges**, root-of-unity conditions costing `≈ 1/N` instead of `1/p`); at `16 → 32` no unexplained
+obstruction: singles-rich bad sets are degenerate contractions (structure), random-rate, or random-rate with one charge (two-term line, `≈ p/32`).
+*Noether / Ward:* charges are the conserved quantities of the line's symmetry — total momentum `Q(T) = Σ_{x∈T}log_ζx (mod N)` with holonomy `e_t(T) = ±ζ^{Q}`
+(the class congruence of every known family) and the half-fibre parity `e_h(P_H^s) = Π_y s_yr_y`. A condition is a charge only if it reads end
+coefficients alone; interior coefficients are sums of many sign monomials. With the Hankel structure, only extreme rows can do so —
+**target: #charges ≤ 2 per polyphase component, `θ_eff ≥ (2a − 1 − 4)/(2a − 1)`** on the non-degenerate singles-rich stratum (`≈ 0.43` at `a = 4`, `→ 1`), the
+remaining conditions being B's input. *Bogoliubov / BCS:* fibres `{x, −x}` are momentum pairs `(k, −k)`; full fibres are Cooper pairs (the common factor
+`σ_G`), half fibres unpaired quasiparticles; the Pell identity is the product of the per-mode Bogoliubov normalisations, and parity
+superselection is the exactness of the parity charge. *Hermite–Biehler / Lee–Yang:* `P_H^s` has its roots on the unit circle, so `A_H`, `B_H` have
+interlacing roots (Schur–Cohn form) — archimedean, hence a tool for the characteristic-0 singles-rich part only.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
