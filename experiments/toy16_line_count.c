@@ -8,7 +8,8 @@
 #include <stdint.h>
 typedef int64_t i64;
 static i64 P;
-static i64 pw(i64 b, i64 e) { i64 r = 1; b %= P; if (b < 0) b += P; while (e) { if (e & 1) r = r * b % P; b = b * b % P; e >>= 1; } return r; }
+static inline i64 mm(i64 a, i64 b) { return (i64)((unsigned __int128)a * (unsigned __int128)b % (unsigned __int128)P); }
+static i64 pw(i64 b, i64 e) { i64 r = 1; b %= P; if (b < 0) b += P; while (e) { if (e & 1) r = mm(r, b); b = mm(b, b); e >>= 1; } return r; }
 static int cmp64(const void *a, const void *b) { i64 x = *(const i64 *)a, y = *(const i64 *)b; return x < y ? -1 : x > y; }
 int main(int argc, char **argv) {
     P = atoll(argv[1]); int N = atoi(argv[2]), a = atoi(argv[3]), m = N / 2, t = m - a;
@@ -22,22 +23,22 @@ int main(int argc, char **argv) {
     for (uint64_t v = (1ULL << t) - 1; v < lim;) {
         i64 c[40] = {1}; int len = 1;
         for (int i = 0; i < N; i++) if (v >> i & 1) {
-            for (int j = len; j >= 1; j--) c[j] = ((c[j - 1] - X[i] * c[j]) % P + P) % P;
-            c[0] = (P - X[i] * c[0] % P) % P; len++;
+            for (int j = len; j >= 1; j--) c[j] = (c[j - 1] - mm(X[i], c[j]) + P) % P;
+            c[0] = (P - mm(X[i], c[0])) % P; len++;
         }
         i64 av[40], bv[40]; int bnz = 0;
         for (int r = 1; r <= a; r++) {
             i64 sa = 0, sb = 0;
-            for (int q = 0; q < nu; q++) { int i = ju[q] - r; if (i >= 0 && i <= t) sa += cu[q] * c[i] % P; }
-            for (int q = 0; q < nw; q++) { int i = jw[q] - r; if (i >= 0 && i <= t) sb += cw[q] * c[i] % P; }
+            for (int q = 0; q < nu; q++) { int i = ju[q] - r; if (i >= 0 && i <= t) sa = (sa + mm(cu[q], c[i])) % P; }
+            for (int q = 0; q < nw; q++) { int i = jw[q] - r; if (i >= 0 && i <= t) sb = (sb + mm(cw[q], c[i])) % P; }
             av[r - 1] = sa % P; bv[r - 1] = sb % P; if (bv[r - 1]) bnz = 1;
         }
         int ok = bnz;
-        for (int r = 0; r < a && ok; r++) for (int r2 = r + 1; r2 < a && ok; r2++) if ((av[r] * bv[r2] - av[r2] * bv[r]) % P) ok = 0;
+        for (int r = 0; r < a && ok; r++) for (int r2 = r + 1; r2 < a && ok; r2++) if ((mm(av[r], bv[r2]) - mm(av[r2], bv[r]) + P) % P) ok = 0;
         if (ok) {
             int r0 = 0; while (!bv[r0]) r0++;
             if (ng == cap) { cap *= 2; gam = realloc(gam, cap * sizeof(i64)); }
-            gam[ng++] = (P - av[r0] * pw(bv[r0], P - 2) % P) % P; nb++;
+            gam[ng++] = (P - mm(av[r0], pw(bv[r0], P - 2))) % P; nb++;
         }
         uint64_t cc = v & -v, rr = v + cc; v = (((rr ^ v) >> 2) / cc) | rr;   /* Gosper */
     }

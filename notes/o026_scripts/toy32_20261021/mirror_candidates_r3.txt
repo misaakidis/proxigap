@@ -1,0 +1,16 @@
+line 0: p 5440012289 N 32 a 3 t 13 bad sets 12707 Lambda 2678
+line 1: p 5440012289 N 32 a 3 t 13 bad sets 5821 Lambda 4890
+line 2: p 5440012289 N 32 a 3 t 13 bad sets 7414 Lambda 4558
+line 3: p 5440012289 N 32 a 3 t 13 bad sets 8120 Lambda 4588
+line 4: p 5440012289 N 32 a 3 t 13 bad sets 5091 Lambda 4822
+line 5: p 5440012289 N 32 a 3 t 13 bad sets 5123 Lambda 4850
+line 6: p 5440012289 N 32 a 3 t 13 bad sets 242068 Lambda 3826
+line 7: p 5440012289 N 32 a 3 t 13 bad sets 10880 Lambda 2134
+line 8: p 5440012289 N 32 a 3 t 13 bad sets 1558 Lambda 1138
+line 9: p 5440012289 N 32 a 3 t 13 bad sets 2180 Lambda 702
+line 10: p 5440012289 N 32 a 3 t 13 bad sets 792 Lambda 114
+line 11: p 5440012289 N 32 a 3 t 13 bad sets 76 Lambda 46
+line 12: p 5440012289 N 32 a 3 t 13 bad sets 102 Lambda 38
+line 13: p 5440012289 N 32 a 3 t 13 bad sets 104992 Lambda 3922
+line 14: p 5440012289 N 32 a 3 t 13 bad sets 5005 Lambda 2059
+line 15: p 5440012289 N 32 a 3 t 13 bad sets 5105 Lambda 4860

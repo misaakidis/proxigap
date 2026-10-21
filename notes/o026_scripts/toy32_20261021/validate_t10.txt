@@ -1,0 +1,2 @@
+p 5440012289 N 32 a 6 t 10: bad sets 1104, Lambda 4
+p 5440012289 N 32 a 6 t 10: bad sets 1104, Lambda 4
