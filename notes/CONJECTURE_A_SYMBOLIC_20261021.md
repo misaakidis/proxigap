@@ -1030,3 +1030,63 @@ The antipodal rigid sets are the coset families, term by term (CA19(g)). What re
 
 **Status.** (a) `[X]` with exact checks; (b)–(d), (f) `[P]`; (e) `[T]`; (g) `[D]`. Harness `experiments/cA14_degenerate.py` (about 30 s; the `N = 64` slice search is a
 scratch run with logs). Conjecture A is not proved in general. The prize is not proved.
+
+## CA21. Singles and doubles separate; the structure theorem for monomial lines, consolidated `[P]`
+
+Notation of CA19–CA20, with `d` even. Every `T` splits as `T = D ⊔ S`: `D` is the doubles (antipodal, `D = {x : x² ∈ Q}`, `Q ⊂ μ_{N/2}`) and `S` is the `s` singles,
+with squares `w_x = x²`.
+
+**(a) Separation lemma `[P]`.** By CA19(a), `W_a(T) = W_{a+s}(D)·B(S)`. The odd `e_m(D)` vanish and `d` is even, so both rows of `W_{a+s}(D)` live on one parity class of
+its `a + s` positions. Restricted there, they are, up to signs, the window of `Q` at `N/2` for the half-line with `(a+s)/2` columns, the **half-window** `H(Q)`.
+
+Let `ν(x) = (1, −x, x², …)` and
+
+> `V(S) = { right-parity part of ρ : ρ = Σ_{x∈S} c_x ν(x), ρ vanishing at every wrong-parity position }`.
+
+*Then `T` is bad iff either `rank H(Q) ≤ 1` (so `D` is bad at margin `a + s`, and `T` is a cylinder over `D`), or the row space of `H(Q)` meets `V(S)` nontrivially.*
+
+*Proof.* `T` is bad iff some nonzero combination `ρ` of the rows of `W_{a+s}(D)` lies in `S(S) = span ν(S)`, or the rank is at most 1 (CA19(a)). Such a `ρ` vanishes off the right
+parity class, so it is exactly an element of `V(S)` read in the row space of `H(Q)`. ∎
+
+**(b) The dimension of the singles' space `[P]`.** *`dim V(S) = max(0, (s − a)/2)`.*
+
+The wrong-parity conditions say `Σ_x c_x x^{ε} w_x^i = 0` for `(a + s)/2` consecutive `i`, with `ε ∈ {0, 1}`. On the distinct squares these are independent moment
+conditions. The map from the kernel to the right-parity part is injective, since `x^k` for `k < a + s` span all functions on `S`. Consequences:
+* **`s ≤ a` ⟹ `V(S) = 0`**, so a bad set with at most `a` singles is a cylinder over its doubles. This reproves CA19(f)(1) without the superset argument.
+* A rigid set therefore has `s = 0` or `s ≥ a + 2`.
+* Each extra pair of singles adds one dimension to `V(S)`.
+
+**(c) Two extra singles add one virtual row `[P]`.** For `s = a + 2`, `V(S)` is the line spanned by the divided differences
+
+> `v(S)_i = Σ_{x∈S} x^{∓1} w_x^i / W′(w_x)`,  `W(z) = Π_{x∈S}(z − w_x)`,
+
+the sign of the exponent being fixed by the parity class. (Lagrange: the kernel of `s − 1` moment conditions on `s` nodes is `c_x ∝ 1/W′(w_x)`.) So
+
+> **`T = lift(Q) ⊔ S` is bad iff `rank H(Q) ≤ 1`, or `rank [H(Q); v(S)] ≤ 2`**:
+
+two extra singles are one extra row on the half-window of `Q`. This is the twisted form of the lift lemma. The degenerate and the Galois-descended rigid sets of CA20 are
+instances, with `s = 5 = a + 2`.
+
+**(d) The structure theorem, consolidated `[P]`.** Take a monomial line at rate ½, with `d` even, margin `a ≥ 2`, on the lines named in CA18–CA19 (every untruncated line).
+1. *Isolation.* A face has 0, 1 or all bad completions (CA18). More generally, two bad sets differing in `k < a` points are `k`-fold cylinders over their common part
+   (CA19(b)).
+2. *Unique core and exact count.* Every bad set is uniquely a rigid core plus free points, and
+   `|Z(N, a)| = Σ_{k≥0} C(M + a + k, k)·|Rigid(N, a + k)|` (CA19(d)).
+3. *Rigid cores.* Antipodal rigid cores are exactly the lifts of the rigid cores of the half-line at `N/2` (CA19(e)). A non-antipodal rigid core has `s ≥ a + 2` singles,
+   with each exponent-parity class empty or of size at least `a` (CA19(f), (b) above). Rigid cores are pairwise at least `a` apart, and every face of one has a unique
+   bad completion.
+4. *Separation.* `T = lift(Q) ⊔ S` is bad iff `Q` is bad at `(N/2, (a+s)/2)` for the half-line, or the row space of `H(Q)` meets `V(S)`, with `dim V(S) = (s − a)/2`
+   ((a), (b) above).
+5. *Reduction.* Conjecture A for monomial lines is equivalent, up to `N^c`, to `C(M + a′, a′ − a)·|Spor(N/2^j, a′/2^j)| ≤ N^c·max|𝓕|` for all `a′ ≥ a` and `j ≥ 0`
+   (CA20(f)). The antipodal terms are the coset families.
+
+**(e) Reading `[D]`.** After (d), the open part of Conjecture A for monomial lines has a single shape:
+* *The object.* Count the pairs `(Q, S)`: `Q ⊂ μ_{N/2}` (the doubles, one level down) and `S` a signed set of `s ≥ a + 2` singles, such that the 2-plane `rowspace H(Q)` meets
+  the `(s − a)/2`-dimensional space `V(S)`. This is a Schubert condition of codimension `a − 1`.
+* *The regime.* Pairs with boundedly many singles are cheap (CA2(b)); the whole difficulty is `s = Θ(N)`.
+* *What the conjecture says.* Such pairs are as rare as if each of the `a − 1` conditions, which live in a field of degree `N/2`, cost half the bits of a random `t`-set.
+* *Where structure stops.* Every structural input is now used. The parity of binomials gave isolation, the distance theorem and the singles bounds; the lift lemma gave
+  the antipodal recursion; Galois gave the flip constraints. What remains is arithmetic: the second and later digits (CA9–CA10) or an archimedean energy bound valid
+  for growing degree (round note §211(f)).
+
+**Status.** (a)–(d) `[P]`; (e) `[D]`. Harness `experiments/cA15_separation.py` (about 35 s). Conjecture A is not proved in general. The prize is not proved.

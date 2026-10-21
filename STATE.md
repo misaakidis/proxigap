@@ -1,3 +1,13 @@
+## 2026-10-21 (session wozniak, CA21) — singles and doubles separate; the structure theorem for monomial lines, consolidated
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA21 (harness `experiments/cA15_separation.py`, about 35 s). **Proved:** for `T = lift(Q) ⊔ S` (doubles one
+level down, `s` singles) on a `d`-even line, `T` is bad iff `Q` is bad at `(N/2, (a+s)/2)` for the half-line, or the row space of `Q`'s half-window meets a subspace
+`V(S)` made by the singles. Here `dim V(S) = max(0, (s − a)/2)`. Hence at most `a` singles force a cylinder over the doubles (new proof of CA19(f)), and
+rigid sets have `s = 0` or `s ≥ a + 2`. Two extra singles act as one extra row on the half-window: a divided-difference vector `Σ x^{∓1} w^i/W′(w)`.
+(d) collects everything proved for monomial lines: isolation and distance, unique core and exact count, lifts of rigid cores, separation, and the reduction. **Open:**
+count the pairs `(Q, S)` with `s = Θ(N)` that satisfy the codimension-`(a−1)` Schubert condition; that is all of Conjecture A for monomial lines. Conjecture A is not
+proved in general. The prize is not proved.
+
 ## 2026-10-21 (session wozniak, CA20) — the rigidity conjecture is false at N = 64; Conjecture A for monomial lines is now a count of sporadic rigid cores
 
 **Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA20 (harness `experiments/cA14_degenerate.py`, about 30 s; the complete `s = 5` slice search at `N = 64`,
