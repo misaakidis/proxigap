@@ -872,6 +872,35 @@ pair-rich stratum of a pull-back line is the quotient at effective margin `⌊(a
   small-prime coincidence count predicts the sporadic count one level up. What remains to prove: the fold law (proxigap-fb), and a spreading
   estimate for the defects' divisors that turns the collision count into an exponent.
 
+**Wave functions and resonance formulas for the sporadic layer (2026-10-21, owner) `[D]`/`[M]`.** Data:
+`notes/o026_scripts/spread_20261021/participation.log`.
+- *Wave function.* `Ψ_T(θ) = Π_{x∈T}(1 + x·e^{iθ})` is a product of single-point factors, and its Fourier modes are the `e_m(T)`. A bad set is a
+  wave with a gap in its momentum spectrum.
+- *Fabry–Perot resonance.* For `T = bulk ⊔ singles`, `Ψ_T = Ψ_bulk·Ψ_singles`, with the bulk at doubled frequency (`1 − x²z²`). The zero condition
+  `e₃(U)/e₂(U) = e₃(S)/e₁(S)` is impedance matching of two lossless reflection coefficients (unimodular by the mirror law), i.e. a Fabry–Perot
+  resonance `φ_bulk ≡ φ_singles (mod 2π)`, imposed at every Galois embedding. Kronecker turns this into equality of anti-real divisors plus one
+  root of unity.
+- *Fermi's golden rule.* The anti-real divisor is a conserved charge. Then
+  > `#sporadic ≈ #bulks · #singles · ⟨P_U|P_S⟩ · P_excl · 1/|μ|`,
+
+  with `P_U` and `P_S` the charge distributions (the wave functions), `P_excl` a Pauli-type exclusion (the singles avoid the pairs) and `1/|μ|`
+  the phase-locking matrix element. At `N = 32` this predicts `≈ 2 690` against 2 176 observed; with the exact count of disjoint matching pairs,
+  2 408.
+- *Delocalization.* The charge distributions spread out going up the tower:
+
+  | non-torsion charge distribution | `N = 32` | `N = 64` |
+  |---|---|---|
+  | bulk participation ratio | 21 | 385 |
+  | single-set participation ratio (small-prime part at 64, a lower bound) | 273 | 688 |
+  | overlap `⟨P_U|P_S⟩` | `1.9·10^{−3}` | `1.3·10^{−4}` |
+
+  By Cauchy–Schwarz the overlap is at most `(IPR_U·IPR_S)^{1/2}`, with no positivity needed. An exponent bound for the sporadic layer is
+  therefore a delocalization estimate: the inverse participation ratios must decay exponentially in `N`. They are the self-collision counts
+  of each population.
+- *Breit–Wigner for B.* In characteristic 0 the charge is conserved: resonances have infinite Q, and only exact coincidences (sporadics)
+  occur. Modulo `p` the phase lives in `F_p^×`, the charge is broken to a cyclic group of order `p − 1`, and resonances get width `≈ 1/p`. The
+  off-shell transitions at that rate are the accidents, B's random term.
+
 **Intuition and the proof route I would bet on (2026-10-21, owner) `[D]`/`[C]`.**
 
 *Why B should hold.*
