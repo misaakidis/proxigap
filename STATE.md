@@ -1,3 +1,15 @@
+## 2026-10-21 (session wozniak, CA20) — the rigidity conjecture is false at N = 64; Conjecture A for monomial lines is now a count of sporadic rigid cores
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA20 (harness `experiments/cA14_degenerate.py`, about 30 s; the complete `s = 5` slice search at `N = 64`,
+margin 3, `rsearch.c`, about 7 h of CPU, source and logs in `notes/o026_scripts/cA_rigid64_20261021/`). **Retracted `[X]`:** CA17(e) and (R) of CA19(g). At `N = 64`
+there are rigid, non-antipodal bad sets at margin 3 on untruncated lines, with `s = 5 = a + 2` singles. They are of two kinds:
+- degenerate: two `μ_8`-cosets times a 13-set with `e_6 = e_7 = 0`, so two window columns vanish (generalized Bloch family `[P]`);
+- Galois-descended, not degenerate: five `μ_4`-cosets plus 9 points of `μ_16`, fixed by `σ₁₇`.
+**Proved:** the free-point formula `[y^{p−1}](λ + μy^d)E_T/(1 + xy) = 0`, and parity extremality (degenerate cores sit exactly at the Lucas gaps, so the distance
+theorem is sharp). **Unconditional reduction:** by CA19(d), (e), Conjecture A for monomial lines is equivalent to bounding
+`C(M + a′, a′ − a)·|Spor(N/2^j, a′/2^j)|` by `N^c·max|𝓕|`. **Measured:** the slice holds 5.08·10⁹ sets and 2 164 rigid (set, line) hits; per untruncated line at most
+25 600, against `|𝓕_8| = 36 848 448`. Conjecture A is not proved in general. The prize is not proved.
+
 ## 2026-10-21 (session wozniak, CA19) — the distance theorem; unique rigid core; exact count; Conjecture A for monomial lines ⟸ (R) + (S)
 
 **Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA19 (harness `experiments/cA13_distance.py`, about 10 s; `N = 32` test `core32.c`, about 10 min of CPU,

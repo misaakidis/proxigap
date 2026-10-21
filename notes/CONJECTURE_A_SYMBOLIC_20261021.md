@@ -694,6 +694,9 @@ fixed coset unions, so they could not see lifts of sporadic sets.
   Every bad set is then an antipodal core lifted from `μ_{N/2}`, plus free points; at odd margins there are no rigid sets at all. Cylinders and lifts of families
   are families, so **Conjecture A at margins `≥ 3` follows from Conjecture A at margin 2 for every smaller `N`.**
 
+`[X]` (CA20(a)): the rigidity conjecture is false at `N = 64`. There are rigid, non-antipodal bad sets at margin 3 on untruncated lines, both degenerate ones (runs of
+vanishing `e_k`) and non-degenerate ones (Galois-descended). The consequence above is therefore unproved. CA20(f) replaces it with an unconditional count.
+
 **(f) Reading `[D]`.** In graph terms, the families are the "thick" part of the bad sets: whole links of the Johnson graph (free points) stacked on antipodal cores
 (lifts). The entire difficulty of Conjecture A for monomial lines is the **rigid core at margin 2**: bad sets each of whose `(t−1)`-subsets has at most two bad
 completions. These are the antipodal family and the sporadic sets (192 at `N = 16`). The sporadic sets propagate upward only through lifts and cylinders, as in (d).
@@ -921,6 +924,9 @@ For `a′ = 2` this is CA18(d), with margin 1 at `N/2` read as "no face in `Z(N/
   - **(R)** the rigidity conjecture for `s ≥ a + 2`;
   - **(S)** `|Spor(N′, 2)| ≤ N^c·max|𝓕|` at every scale `N′ ≤ N`, for the sporadic rigid sets at margin 2.
 
+  `[X]` (CA20(a)): (R) is false at `N = 64`, with `s = 5 = a + 2` at margin 3. The implication stands but has a false hypothesis. CA20(f) gives the unconditional form:
+  a bound on the non-antipodal rigid sets at every margin.
+
 **(h) Census at `N = 32` `[T]`.** Scratch run `core32.c`, about 10 min of CPU, using the margin-2 hits of CA18(e); source and log in
 `notes/o026_scripts/cA_distance_20261021/`.
 * `Z_3, …, Z_8` are derived from `Z_2` by the link lemma. They equal the CA15 census on every line at margins 3–7 (1 391 872; 341 568; 64 768; 8 832; 768).
@@ -944,4 +950,83 @@ For `a′ = 2` this is CA18(d), with margin 1 at `N/2` read as "no face in `Z(N/
 * For (S), the measured sporadic counts are below the bound at `N = 16, 32`: on untruncated lines, 0 and at most 6 528 against `C(16, 7) = 11 440`.
 
 **Status.** (a)–(f) and the reduction in (g) `[P]`; (R) and (S) `[C]`; (h) `[T]`; (i) `[D]`. Harness `experiments/cA13_distance.py` (about 10 s; the `N = 32` test is a
+scratch run with logs). Conjecture A is not proved in general. The prize is not proved.
+
+## CA20. The rigidity conjecture fails at `N = 64`; the reduction becomes a count `[X]`, `[P]`, `[T]`
+
+Notation of CA19. A bad set is **degenerate** on a line if `a − 1` consecutive columns of its window vanish in both rows; the rank is then `≤ 1` without a multiplier.
+`Spor(N, a)` denotes the non-antipodal rigid sets at margin `a`.
+
+**(a) `[X]` of CA17(e) and of (R) in CA19(g).** Exponents of `ζ_64` throughout; all checks below are exact in `Z[ζ_64]`.
+* **A degenerate counterexample.**
+
+  > `T₁ = {0,1,2,3,4,5,6,8,9,11,12,16,17,19,25,27,28,33,35,37,41,43,44,48,49,51,57,59,60}`
+
+  `T₁` has 29 points, five of them singles (`0, 2, 4, 6, 8`). It is bad at margin 3 on the untruncated lines `(7,15)`, `(7,23)`, `(8,16)`, `(8,24)` and `(15,23)`, and has
+  no free point on any of them. Exactly `e_6 = e_7 = e_14 = e_15 = e_22 = e_23 = 0`; on `(8,16)` the window is `[(e_21, 0, 0); (e_13, 0, 0)]`.
+* **A non-degenerate counterexample.**
+
+  > `T₂ = {0,2,3,4,5,6,7,8,12,16,18,19,20,21,22,23,24,34,35,37,38,39,44,50,51,52,53,54,55}`
+
+  `T₂` has five singles (`0, 4, 8, 16, 24`), no vanishing `e_k`, and is bad and rigid at margin 3 on the untruncated lines `(3,27)` and `(4,28)`. It is five `μ_4`-cosets
+  plus 9 points of `μ_16`, so `σ₁₇ : ζ ↦ ζ¹⁷` (order 4) fixes it and `E_{T₂}` has coefficients in `Q(ζ_16)`. Its window conditions live over a field of degree 8 instead of
+  32, which is why an accident becomes affordable.
+
+The bound `s ≥ a + 2` of CA19(f) is attained in both examples (`s = 5`). Everything in CA19 except (R) stands.
+
+**(b) Generalized Bloch families `[P]`.** *Let `L | d` be a power of 2 and `T = U ⊔ T″`, with `U` a union of `μ_L`-cosets. Suppose the polyphase components of `E_{T″}`
+mod `L` vanish at `a − 1` cyclically consecutive residues. Then `T` is bad at margin `a`.*
+
+*Proof.* `E_T = Q(y^L)·E_{T″}`, so the component at residue `ρ` is `Q·E″_ρ`. Both rows read the same residues, since `L | d`, and `a` consecutive indices meet at most one
+active residue. ∎
+* The coset family `𝓕_L` is the case where the residues are inactive by degree (`|T″| = L − a`, every point of `T″` free).
+* `T₁` is `L = 8`: `U` is the cosets of residues 1 and 3, and `T″` has 13 points with `e_6(T″) = e_7(T″) = 0`. Nothing in `T″` is free.
+
+**(c) Parity extremality `[P]`.** A degenerate window needs runs of `a − 1` vanishing `e_k` on a set of size `M − 1 − (a − 1)`. The parity lemma CA18(b) forbids runs of
+length `a` and allows length `a − 1` only inside the gaps of the Lucas pattern `{k : k ∧ (a − 1) = 0}` (for `a = 3`: `k ≡ 2, 3 mod 4`; here `k = 6, 14, 22`). The distance
+theorem forces a run one longer than the gaps allow; degenerate cores fill a gap exactly. That theorem is sharp.
+
+**(d) Free-point formula `[P]`.** *If `T ∈ Z_a` has a rank-one window with left kernel `(λ : μ)` and `F(y) = (λ + μy^d)E_T(y)`, then `x ∈ T` is free iff*
+
+> `[y^{p−1}] F(y)/(1 + xy) = Σ_{i<p} F_i(−x)^{p−1−i} = 0`.
+
+*Proof.* The `(a+1)`-column window of `T ∖ x` has columns `c_j = (−x)^j c_0 + φ_j(x)·v`, where `v` spans the column space of `W_a(T)` and the `φ_j` are not all zero. So
+the rank is at most 1 iff `(λ, μ)·c_0 = 0`. ∎
+
+`T` is rigid iff this polynomial in `x`, of degree `< p`, has no zero on `T`. Checked on 11 968 (set, point) pairs at `N = 16`.
+
+**(e) The complete `s = 5` slice at `N = 64`, margin 3 `[T]`.** By CA19(f), five singles must share one exponent parity. So `T = S ⊔ D`, with `S` five even-exponent singles
+up to symmetry (292 representatives) and `D` any 12 antipodal pairs, is the whole `s = 5` case: 5 076 087 120 sets.
+* Scratch run `rsearch.c` (about 7 h of CPU), validated at `N = 32`, where it returns exactly the truncated-line rigid sets of CA19(h). Source and logs in
+  `notes/o026_scripts/cA_rigid64_20261021/`.
+* Rigid (set, line) hits: 2 164, of which 296 are on untruncated lines. All are degenerate except the two hits of the orbit of `T₂`.
+* Every rigid set found has a nontrivial Galois stabilizer: `⟨σ₃₃⟩`, `⟨σ₁₇⟩` or `⟨σ₃₁, σ₃₃⟩`.
+* **Sizes.** Per untruncated line, the rigid `s = 5` sets number 25 600 on `(7,15)`, `(8,16)`, `(15,23)`, `(16,24)`; 19 968 on `(7,23)`, `(8,24)`; and 512 on `(3,27)`, `(4,28)`.
+  On the same lines the family `𝓕_8` has 36 848 448 members (`𝓕_16` has `7.7·10^{11}` when `16 | d`). The new cores are about `1/1400` of the families.
+
+**(f) The unconditional reduction `[P]`.** CA19(d) and (e) need no conjecture:
+
+> `|Z(N, a)| = Σ_{k ≥ 0} C(M + a + k, k)·( [a + k even]·|Rigid(N/2, (a+k)/2)| + |Spor(N, a + k)| )`,
+
+and the first term recurses through the half-lines. So **Conjecture A for monomial lines is equivalent, up to the factor `N^c` and the number of terms, to**
+
+> `C(M + a′, a′ − a)·|Spor(N/2^j, a′/2^j)| ≤ N^c·max|𝓕|` for every margin `a′ ≥ a` and every lift level `j`.
+
+The antipodal rigid sets are the coset families, term by term (CA19(g)). What remains is a single kind of object: rigid non-antipodal sets, at all margins and scales.
+* *What is known about them* (all proved): no singles or at least `a + 2` of them; odd and even singles each 0 or at least `a`; pairwise at least `a` apart; no other
+  bad set of margin `≥ a` within `a − 1` points; every face has a unique bad completion.
+* *Measured:* none on untruncated lines at margin `≥ 3` up to `N = 32`. At `N = 64`, margin 3, `s = 5`: at most 25 600 per untruncated line, about `1/1400` of `𝓕_8`.
+
+**(g) Reading `[D]`.**
+* *What changed.* Structure stops at the rigid cores. The hope that cores at margin `≥ 3` are antipodal is false. They also come from accidents: degenerate ones (a
+  coset union times a set with a maximal run of vanishing `e_k`, at the parity boundary) and Galois-descended ones (sets fixed by `σ_{1+N/4}`, whose conditions live over
+  `Q(ζ_{N/4})`).
+* *What a proof must do.* Count these sporadic cores against the cylinder weights `C(M + a′, a′ − a)`. A bound like `|Spor(N, a′)| ≤ 2^{(1/2 − ε)N}` at every margin would
+  suffice for the margins where `max|𝓕| ≍ 2^{N/2}` up to polynomial factors. At `N = 64` the measured cores are far below any family.
+* *How many Galois-descended sets there are.* A set fixed by `σ_{1+N/4}` is a subset of `μ_{N/4}`, plus antipodal pairs among the exponents `≡ 2 mod 4`, plus
+  `μ_4`-cosets of odd exponents: `N/2` orbits, so at most `2^{N/2}` sets. That is the same order as the antipodal family, so these cores need a polynomial saving, not an
+  exponential one.
+* *The degenerate cores* are single-window objects (maximal runs of `e_k`). They join (S) as the sporadic problem of the round note (§197, §209, §211).
+
+**Status.** (a) `[X]` with exact checks; (b)–(d), (f) `[P]`; (e) `[T]`; (g) `[D]`. Harness `experiments/cA14_degenerate.py` (about 30 s; the `N = 64` slice search is a
 scratch run with logs). Conjecture A is not proved in general. The prize is not proved.
