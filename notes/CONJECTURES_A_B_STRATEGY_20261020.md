@@ -483,6 +483,12 @@ pattern — the containment families, i.e. structure; a non-degenerate one impos
 evaluations of `P_H^s` are products of independent two-valued factors. General `M`: `σ_T = Σ_{r<M} z^rA_r(z^M)`, all `M` components in one ruling,
 norm form `Π_{ω∈μ_M}P_H(ωz) = σ_H(z^M)`.
 
+**Accidents on factorized families descend one level (2026-10-21) `[P]`, from §190.** On a near-periodic family in the collapse range,
+`D = ε·s_core(S)·Π_r s_{λ^{(r)}}(A^M)` with `s_core(S)` a unit times a power of `(1 − ζ)`, which never lies in an odd degree-one prime. Hence such an error set
+is an accident at `𝔭_p` ⟺ one of its quotient minors `s_{λ^{(r)}}(A^M)` is an accident at level `N/M`: accidents on factorized families reduce exactly
+to accidents one level down, times the number of defect choices. Conjecture B is needed directly only for error sets whose minor does not
+factorize; with the polyphase–apolar lemma this is the shape of the fold-tower induction for B.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma

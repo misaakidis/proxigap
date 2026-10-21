@@ -1,3 +1,18 @@
+## 2026-10-21 (session f8) — Conjecture B frontier after the counterexample round
+
+**Read first:** `notes/APOLAR_FORM_20261020.md` (the prize as divisors of `z^N − 1` on a catalecticant locus; robust Statement S, Conjecture AB, the
+power-saving form AB_θ with `θ*(δ) = H(δ)/((1 − ρ − δ)b)` — `θ = 1/4` reaches the frontier, `θ = 0.05` gives `δ ≈ 0.42`), then
+`notes/CONJECTURES_A_B_STRATEGY_20261020.md` from "The circle-method form of B" to the end. **Banked this round:** §190 (gcd structure, `o026uz`),
+§192 (line decodability and the list decomposition, `o026va`), §198 (counterexamples in Conjecture A: (M2) false, sporadic zeros `≈ 2^{0.36N}`,
+`o026vb`); Lean `Proxigap/ApolarWindow.lean`, `RSParity.lean`, `SubgroupLocator.lean` (key equation, one-point and padding lemmas, subgroup
+mechanism; sorry-free). **Counterexample searches, all clean:** conductor-32 sweep (Poisson in orbit units, Porter–Thomas, `K(p) = 1 ± 2·10^{−5}`),
+small-field laboratory (`K ≤ 0.0017`, `θ ≥ 0.28` at margins ≥ 3), G4′ at `N = 32` (`10^8` pairs at chance; amended to G4″), far-pair energy (at or below
+random). **Running:** margin-5 certificate at `r` (`…/c8845839-…/scratchpad/lanes/G/even512/status82.sh`; if `run82_bkz60/progress.log` ends with
+COMPLETE and `findings.log` has no vector, bank `δ* < 0.490234` with `harness_even512.py`); conductor-32 sweep (lane B, resumable); polyphase–apolar
+lemma verification (lane K). **Next:** robust S at high margin via fold invariance + the polyphase–apolar lemma; the induction for separated
+families (§192); any per-condition saving `θ > 0` at one field. The lattice-reduction counterexample task was stopped by a safety classifier and
+is not to be resumed in this session. The prize is not proved.
+
 ## 2026-10-20 (late night, session proxigap-05) — CHECKPOINT: Conjecture A assembled as the equivariant count; §§187–196 banked
 
 **Read first:** the direction note's Statement 4 paragraphs "The equivariant count" and "Programme for Statement 4, restated", then round
