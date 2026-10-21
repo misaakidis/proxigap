@@ -543,6 +543,32 @@ over-predicts pair repulsion (`1.73×`); the budget is a constraint, not the who
 A full bypass would need the prize statement not to depend on the field, which it does; the structured half is unconditional and
 already an attack, the field half is B.
 
+## 6.9. Reframing the field half `[D]`
+
+**The quantifier lemma.** Two averaged statements are provable in shape: for every prime, all but a `2^{−(b−λ)}` fraction of lines
+(pair law, Poisson); for every integer line, all but a small fraction of primes (heights, once the minors of a set are shown coprime on
+average, the arithmetic degree of `G2`). The prize needs the corner "every prime, every line". No averaging reaches it: with `2^{2nb}`
+integer lines of height below `2^b` and `2^b/(bN)` primes, a per-line exceptional fraction `f` allows every prime to own a bad line unless
+`f < 2^{−2nb}`. So the corner is B, and it is reached only by structure (an inverse theorem) or by changing the question.
+
+**Reframing 1, the mathematical content is characteristic zero.** Over `Q(ζ_N)`, with integer words of height `≤ H` and challenges in
+`[0, 2^b)`, badness is an exact polynomial identity, so the bad challenges are the characteristic-zero zeros: Laurent's torsion cosets
+and the Lam–Leung isolated points, nothing else. The proximity gap over `Q` is therefore exactly the structured theorem, Conjecture A
+alone, with threshold `δ* = 1 − ρ − c*(ρ)/(2(b − λ))` and no field half. The statement over `F_p` equals this plus the reduction layer.
+This is the theorem to state and prove in full generality; it is the information-theoretic content of the prize.
+
+**Reframing 2, the reduction layer as a falsifiable assumption.** In the Forney language the field half is one property of the prime:
+> `(Gen_p)`: no configuration of locators has a Forney partition over `F_p` more unbalanced than over `Q` by more than the random rate.
+Equivalently the gapped counts `N(p; N, j, h)` equal their characteristic-zero part plus `C(N, j)p^{−h}·2^{o(N)}`. `(Gen_p)` is
+line-free, stated for one explicit variety `X_h`, implied by B and implying it, and of the same type as the collision-resistance of
+algebraic hashes over `F_p`: a property that is tested, not proved. For deployed security the computational form suffices: no efficient
+algorithm finds a line whose bad-challenge count exceeds the structured bound, since an accidental excess has no structure to search by.
+The TOY32 runs are tests of `(Gen_p)` at small conductor for a prize-shaped prime.
+
+**What is not a reframing.** Extension fields (the trivial `p^{1−f}` for base-field words stops after one batching round), product
+rings (coincident accidents still need a pointwise bound at each prime), moments over lines (the third moment is the problem), lifting
+to a chosen integer line (every lift carries its own accidents).
+
 ## 7. Status
 
 The mechanism is fold/unfold; the recursion is exact at every level and over every field; the structured law is its RG
