@@ -526,6 +526,20 @@ points) find no accident `[T]`. The failures are genuine: characteristic-0 torsi
 identically vanishing condition lowering the effective margin. Single-charge families: the same method, with an `N`-independent size.
 Multi-group cosets need multihomogeneous elimination; the generic stratum is out of reach of elimination.
 
+**Generalizations of the fold-step results (2026-10-21).** *(1) Block-circulant catalecticant, every line `[P]` (index bookkeeping; verification by
+lane K):* write the syndrome as interleaved polyphase components `s^{(0)}, …, s^{(M−1)}` and `σ_T = Σ_r z^rA_r(z^M)`; a window row of residue `ρ` reads
+`Σ_r Cat(F^{(ρ+r)})·A_r`, so **`T` is bad ⟺ one `γ` makes the block-circulant catalecticant `𝒞_M(F_γ) = [Cat(F_γ^{(ρ+r mod M)})]_{ρ,r}` annihilate
+`(A_0, …, A_{M−1})`**; pull-back lines have only `s^{(0)} ≠ 0` (each row reads one component: §204), cofactor lines give block shifts. This suggests the
+**polyphase-support form of Statement S `[C]`:** a line whose syndrome has at least two nonzero polyphase components at every level `M` has few bad
+challenges; pull-backs (support 1) are the only exponential sources. *(2) Syndrome-gap principle, every line `[P]`:* a row reads only `σ_0, σ_t` iff the
+syndrome vanishes on the `t − 1` positions between; two such rows closer than `t` make every row between them vacuous; so charges occur only at
+syndrome gaps of length `≥ t − 1`, at most one per gap — the general form of §205. *(3) Descent, any number field `[P]`:* `β = u·γ` with `u` an
+`S`-unit and `𝔭 ∉ S` gives `β ∈ 𝔭 ⟺ γ ∈ 𝔭`. *(4) Elimination, any family `[P]`:* on a `d`-dimensional family at margin `a ≥ d + 2` with no common zero, the
+arithmetic Nullstellensatz (Krick–Pardo–Sombra) bounds `log|m|` in the degrees, heights and `d`, so the exceptional primes in the octave number
+`≤ log|m|/b` explicitly — for every such family, not only torsion cosets. *(5) Equivariant codes `[D]`:* for a code invariant under a group `G` of the
+evaluation points and `H ≤ G`, the `H`-isotypic decomposition of the locator data replaces the polyphase decomposition; the polyphase lemma, the
+syndrome-gap principle and fold invariance hold for such codes, with the `H`-invariant subcode as the pull-back case.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
