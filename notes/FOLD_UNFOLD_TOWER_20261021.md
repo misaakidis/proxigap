@@ -147,6 +147,23 @@ give only `c = 2H(ρ)`: the factor between `2H` and `c*` is the richer alphabets
 what doubles the exponent. `[D]`, with the ingredients `[P]`/`[T]` in §189. Lower bound by explicit families; upper bound is
 Conjectures A and B.
 
+**Closed form at every rate `[D]`, checked against all sixteen entries of the §189 table.** With `P_G(Y)` the generating function of
+the alphabet (`Y` marking the unit of size a symbol carries) and `s_G(ρ)` the size exponent per orbit,
+> `h_G(ρ) = |G|^{−1}·min_{Y>0} log₂ [ P_G(Y) / Y^{s_G(ρ)} ]`, `c(a, ρ) = 2·b_G·h_G(ρ)` at `a = b_G·2^j`, `c*(ρ) = max_G 2·b_G·h_G(ρ)`.
+
+- Trivial `G`: `P = 1 + Y` per point, `s = 1 − ρ`: `h = H(ρ)`, `c = 2H(ρ)` = `2.00, 1.62, 1.09, 0.67`.
+- Antipode, `b = 2`, challenge `= e_1(T)`, badness = one class congruence (§177.2): a diameter is silent (empty or full, `e_1`
+  unchanged) or signed; `k` signed diameters admit a size-`t` completion iff `k ≤ Nρ`. So `h₂ = ½[H₂(q) + q]` at `q = min(2ρ, ⅔)`,
+  `c(2) = 2[H₂(q) + q]` = `3.17, 3.00, 2.12, 1.34`.
+- Klein even, `b = 5`, challenge modulo `μ_N` = multiplicity vector over Klein orbits, `P₅ = 1 + Y + Y²` per 4-orbit (`Y` a pair),
+  `s = 2(1 − ρ)`: the saddle point solves `(1 + 2Y)Y = 2(1−ρ)(1 + Y + Y²)`, giving `h₅ = ¼·log₂[(1+Y+Y²)/Y^{2(1−ρ)}]` at
+  `Y = 1, (1+√13)/2, (3+√37)/2, (7+√109)/2` and `c(5) = (5/2)·log₂[…]` = `3.96, 3.25, 2.22, 1.41`.
+- Klein mixed, `b = 3`, `P₃ = 1 + 3Y + Y²`: `h₃ = ¼·log₂5` at `ρ = ½`, `c(3) = 3.48`; the folds give `c(6) = 3.48`, `c(7) = c(8) = 3.17`,
+  `c(4) = 3.17` (antipode folded once).
+
+Every entry agrees to the printed precision. So the structured exponent is a Legendre transform of the orbit alphabets, one
+line per subgroup, and the only inputs are `(b_G, P_G)`.
+
 **The random field.** `log R = N·H(δ) − (a − 1)·b` is not invariant: one octave sends it to `(log R + b)/2`. Its fixed point is
 `log R = b`, reached at margin 1, where every challenge is bad. The random field is irrelevant in the RG sense: it flows to the
 field size and cannot set the exponent above the horizon; only the structured invariant can.
