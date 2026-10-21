@@ -1,0 +1,201 @@
+# FOLD / UNFOLD: THE TOWER AS THE MECHANISM (2026-10-21, session f8)
+
+Discussion note, parametric throughout in `(N, ρ, δ, b, λ)`. No subfamilies, no censuses. Status tags as in the round note:
+`[P]` proved (with the section that proves it), `[D]` derived reading, `[C]` conjecture, `[M]` measured. Terms are the
+established ones: fold = the squaring map and its polyphase decomposition (FRI folding), Graeffe iteration, Forney erasure,
+renormalization group, Frobenius lift. "Horizon" and "singularity" are defined in §1 and used only in that sense.
+
+The claim of the note: the one mechanism is fold and unfold along the 2-adic tower of `μ_N`. Statements at the singularity
+are proved by folding down to the horizon; statements at the horizon are read off by unfolding the limit. The count of bad
+sets obeys an exact recursion along the tower; its fixed point is the structured law; the prize threshold is the crossing of
+that fixed point with the field size.
+
+---
+
+## 1. The tower, fold, unfold, horizon, singularity
+
+**The tower.** `π : μ_N → μ_{N/2}`, `π(x) = x²`, kernel `{±1}`. Iterated, `μ_N → μ_{N/2} → … → μ_2 → μ_1`. The levels are the
+octaves: one octave = one squaring.
+
+**Fold acts on every object of the problem.**
+- *Words.* `f(x) = f₀(x²) + x·f₁(x²)`: the polyphase decomposition. `RS[μ_N, k]` folds to two interleaved copies of
+  `RS[μ_{N/2}, k/2]`. This is the FRI fold.
+- *Locators.* `σ_T(X)·σ_T(−X) = ±σ_{π(T)}(X²)` as multisets: the Graeffe root-squaring step. The gcd `h(X²) = gcd(F(X), F(−X))`
+  of the lending theorem (§223) is the fold-invariant part of `F`.
+- *Sets.* Every `T ⊂ μ_N` decomposes uniquely as `T = π⁻¹(Ū) ⊔ S`, `Ū ⊂ μ_{N/2}` the folded bulk and `S` the defect, which
+  contains no antipodal pair. (§215)
+- *Pencils.* A pencil `(u, w)` with margin `a` and a defect `S` fold to the stacked pencil `Π_S = (P_{u,r}, P_{w,r})_{r<2}` at
+  level `N/2`: two Hankel blocks, `a` rows in total, words twisted by `σ_S` (the Forney erasure of `S`). (§215, §216)
+
+**Unfold is the inverse direction.**
+- A `2^j`-block stacked pencil at level `N/2^j` is the polyphase form of exactly one ordinary pencil at level `N` (interleaving).
+  So the class `𝒞(a)` of stacked pencils of total margin `a` is the class of ordinary pencils seen at a lower octave. `[P]`, by
+  definition of the polyphase decomposition.
+- A set `Ū` at level `N/2` unfolds to the single coset-closed set `π⁻¹(Ū)`, and to the sets `π⁻¹(Ū) ⊔ S` once a defect is
+  chosen. The choice of defect is the only freedom in unfolding, and it is what the defect entropy `H(ε)` counts.
+
+**Horizon and singularity.** Fix a pencil of margin `a` at level `N` and fold it; each octave halves `N` and, for a pencil whose
+words are functions of `x²`, halves the margin. The fold stops being informative when the margin reaches 2. Call that level the
+**horizon** of the pencil:
+> `N_h = 2N/a = 2/(1 − ρ − δ)`.
+
+The horizon is a conductor, and it depends on the gap `g = 1 − ρ − δ` only. The **singularity** is `g → 0`, equivalently
+`N_h → ∞`, equivalently the pole of the count at capacity. So:
+- the singularity is far from the horizon exactly when the gap is small, which is the prize regime;
+- at the prize threshold the horizon conductor is `N_h ≈ (b − λ)/H(δ)`, a few hundred points (see §4). The prize at `N ≈ 2^{24}`
+  is decided at conductor a few hundred, seen through `a/2 ≈ 2^{14}` unfoldings.
+
+---
+
+## 2. Octaves and orbits: are they a symmetry?
+
+The endomorphisms of `μ_N` are `x ↦ x^m`, `m ∈ Z/N`, the monoid `(Z/N, ·)`. It splits:
+- **units** `m` odd: the Galois automorphisms; with the rotations `x ↦ ζx` they form `Aff(Z/N)`, the automorphism group of the
+  pair (code, evaluation set). Its orbits on `t`-sets are the **orbits**.
+- **non-units** `m = 2^j·m′`: the **octaves** composed with units. They are not invertible: an octave is not a symmetry of a
+  level.
+
+**Answer.** Orbits are the symmetry of each level. Octaves are the symmetry of the tower, not of a level: they are the structure
+maps of the inverse system `(μ_{2^j})_j`. Two facts make them behave like a symmetry anyway:
+
+1. **They commute with the orbits.** `π(ζx) = ζ²·π(x)` and `π(x^m) = π(x)^m`. So `Aff(Z/N)` acts on the whole tower compatibly,
+   and every tower-statement can be made orbit-wise. `[P]`, trivial.
+2. **They become invertible in the limit.** On the Tate module `T_2 μ = Z_2(1)` the octave is multiplication by 2, an
+   isomorphism after inverting 2. So the octave is a genuine symmetry of the limit object and a symmetry "up to isogeny" at
+   every finite level. This is the sense in which the fold is the Frobenius lift of the cyclotomic tower: `ζ ↦ ζ²` is the
+   canonical `δ`-ring structure on `Z[ζ_{2^∞}]`, and the mod-fold-plane lane's "fold = Frobenius lift" is this fact.
+
+**The invariant of the full monoid.** The orbit of a set under all of `(Z/N, ·)` is determined by its **fold profile**: how much of
+`T` is coset-closed at each octave, equivalently the 2-adic tree of the exponent differences. This is the ultrametric structure
+of `μ_N`, and it is the *only* invariant of the pair (code, evaluation set) beyond the orbit itself. Every statement that is
+not an orbit-statement is a statement about the fold profile. `[D]`
+
+**The operators.** Fold and unfold act on functions on sets: `π_*π^* = 2` (degree of the cover) and `π^*π_*` = averaging over
+the antipodal fibre, with eigenvalues `0` and `2` on the odd and even parts. The "fold doubling" `H_I = K ⊕ K` of the apolar
+note is the splitting of `π^*π_*` into these two eigenspaces. So the octaves generate an operator algebra on the counts, and
+the constants in the laws below (`κ = 2`) are its eigenvalues. `[D]`
+
+---
+
+## 3. The two inductions
+
+### 3.1 Descent (fold): the exact recursion `[P]`
+
+By §215/§216, over **any** field containing `μ_N` and with challenges preserved:
+> **`bad_N(Π) = ⨆_S bad_{N/2}(Π_S)`**, the disjoint union over defects `S` of the bad sets of the twisted stacked pencils.
+
+Consequences, all `[P]` modulo the identity:
+- *Counts.* `#bad_N(Π) = Σ_S #bad_{N/2}(Π_S)`, and the same for distinct challenges per defect.
+- *Random rates match.* `Σ_S #{Ū avoiding π(S), |π⁻¹(Ū) ⊔ S| = t} = C(N, t)` by uniqueness of the decomposition. So if every
+  twisted pencil at level `N/2` has accidents at its own random rate `#Ū / p^{a−1}`, the pencil at level `N` has accidents at
+  `C(N, t)/p^{a−1}`. **Conjecture B descends exactly**: B at level `N` for all pencils is implied by B at level `N/2` for all
+  twisted two-block pencils, uniformly over the twist.
+- *Exponents.* `h_E(a, δ) ≤ H(ε) + h(a, [δ − ε, δ])/2`: a defect extension carries half the exponent of one octave down plus the
+  defect entropy (§215(b)).
+- *Iterated to the horizon.* B at level `N` is implied by B at the horizon `N_h = 2N/a`, for `a/2`-block stacked pencils whose
+  words are Forney twists of the polyphase components of `u, w`, **uniformly over all twists**. This is the honest residual of
+  B in tower form: not a large conductor, but a small conductor with a large family of words. `[P]` for the reduction, `[C]`
+  for the residual.
+
+So "prove at the singularity by folding to the horizon" is a theorem for the *reduction*. What the fold cannot do is remove the
+uniformity over twists; that is where the arithmetic of the prime must enter.
+
+### 3.2 Lift (unfold): structure comes from below `[P]` locally, `[C]` globally
+
+- Every coset-closed family at level `N` is the unfolding of a family at level `N/2` (trivial direction of the decomposition).
+- The tie lemma (§213) says that on every positive-dimensional coset of bad sets the window degrees are tropically rank one and
+  every lost degree is a tie or a charge; the affine ties are free points, free cosets `Z^M − s` and mirror pairs. Free cosets are
+  unfoldings; mirror pairs are the dihedral part of the orbits. The local statement is therefore: **positive-dimensional
+  structure is generated by unfolding and by the orbits.** `[P]`
+- The global assembly, that every positive-dimensional component of the bad locus over `C` is such an unfolding, is the
+  structure half of Conjecture A. In torus language it is Laurent's theorem for the determinantal variety; in tower language it
+  is: **the only fixed points of the fold are the folds.** `[C]`
+
+### 3.3 Reading the horizon from the limit `[C]`
+
+The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
+strategy note: archimedean phase density times a product over primes of local densities, each prime entering at its rung
+`v₂(ℓ − 1)`. The limit `N → ∞` of the tower is where the product is an Euler product over all rungs. A finite level is its
+truncation at rung `log₂ N`, and the truncation error is a geometric series in the rung (Chebotarev gives density `2^{1−m}` to
+rung `m`). This is the "unfold from the singularity" direction: the law is exact in the limit by self-similarity, and each
+finite horizon is the limit cut at its rung. Stated, not proved.
+
+---
+
+## 4. The renormalization-group reading `[D]`
+
+Treat one octave as one RG step and the count of bad challenges `L` as the observable.
+
+**The invariant.** For a pencil whose words are functions of `x²`, one octave sends `(N, a, log L) ↦ (N/2, a/2, log L)`. So
+> **`log L / a` is invariant under the fold.**
+
+Evaluate it at the horizon, margin 2, where the structured pencil has every set bad (this is the content of fold doubling: at
+margin 2 on an antipodal core the two rows coincide up to the `±` eigenspaces): `log L(N_h) = log C(N_h, δN_h) = N_h·H(δ)`. Carry
+back up with the invariant:
+> **`log₂ L_worst(δ) = N_h·H(δ) = 2·H(δ)/(1 − ρ − δ)`.**
+
+The worst line has as many bad challenges as there are `δ`-sets at the horizon. This is the structured law; it is `[P]` as a
+lower bound by the explicit coset families (the conditional formula's `c*(ρ) ≈ 4H(ρ)` of §189 is this law within five
+percent), and its upper bound is Conjectures A and B.
+
+**The random field.** `log R = N·H(δ) − (a − 1)·b` is not invariant: one octave sends it to `(log R + b)/2`. Its fixed point is
+`log R = b`, reached at margin 1, where every challenge is bad. The random field is irrelevant in the RG sense: it flows to the
+field size and cannot set the exponent above the horizon; only the structured invariant can.
+
+**The threshold** is the crossing of the invariant with the allowance:
+> **`b − λ ≥ 2·H(δ)/(1 − ρ − δ)`**, i.e. `N_h ≤ (b − λ)/H(δ)`.
+
+In words: the proximity gap holds exactly while the horizon conductor is below the field's bit length per unit of entropy. The
+two conjectures in this language:
+- **A**: the only RG fixed points are the folds (no structured family other than unfoldings and orbits), so the invariant is
+  the whole structured exponent.
+- **B**: at one prime the random field takes its random value, uniformly over twists at the horizon.
+
+**Three universality classes**, by the subgroup lattice of the evaluation set: a chain (`Z/2^k`) gives `log L ≍ 1/g`, the pole
+in the exponent above; no subgroups (random codes) gives `log L ≍ log(1/g)`; a Gaussian-binomial lattice (`F_2^m`, the
+Ben-Sasson–Kopparty–Radhakrishnan examples) gives `log L ≍ N` just past Johnson. Johnson itself is not a transition of the
+object; it is where the pairwise argument (a positive-semidefinite Gram matrix) loses stability.
+
+---
+
+## 5. Horizon ↔ singularity: what moves in which direction
+
+| statement | where it is proved | direction | what transports it |
+|---|---|---|---|
+| exact recursion of bad sets, challenges included | every level `[P]` §215/216 | down | fold (polyphase + Forney twist) |
+| exponent bound `h_E ≤ H(ε) + h/2` | every level `[P]` §215(b) | down | fold |
+| B averaged over primes, B at bounded window degree | horizon `[P]` | needs up | heights do not survive unfolding past `N ≲ 2√b` |
+| B at the threshold | open | down to horizon done; residual = uniformity over twists | fold `[P]`, residual `[C]` |
+| local structure (ties, charges) | every level `[P]` §213 | up | unfold + orbits |
+| global structure (fixed points are folds) | open `[C]` | up | Laurent / Manin–Mumford form |
+| structured law `log L = 2H/g` | lower bound `[P]` §189 | invariant | RG invariant `log L / a` |
+| sporadic count | horizon `[M]`, limit `[C]` | down from the limit | mass law truncated at the rung |
+
+---
+
+## 6. Open lemmas, in fold/unfold form (general and parametric)
+
+1. **Last-rung lemma.** At margin 2, the `a/2`-fold stacked pencil of a fold-symmetric line has every set bad, with
+   distinct challenges. This is the statement that fixes `κ = 2` in the
+   law; it is a statement about the `±` eigenspaces of `π^*π_*` on a 2-row window, not about any family.
+2. **Uniformity over twists at the horizon.** For every prime above its horizon and every Forney twist, the `a/2`-block stacked
+   pencil at conductor `N_h` has accidents at its random rate up to `2^{o(N)}`. This *is* Conjecture B; the fold has moved it to
+   a small conductor and a large family of words. Any proof must use `b ≫ log N_h`.
+3. **Unfolding theorem.** Every positive-dimensional component of the bad locus over `C` is an unfolding composed with an orbit.
+   Local half proved (§213); global half is Laurent's theorem specialised to the Hankel determinantal variety.
+4. **Truncation law.** The sporadic count at level `N` equals the limit mass law truncated at rung `log₂ N`, with a geometric
+   error in the rung. The local densities `d_ℓ` across all primes at conductors 16 and 32 are being measured for this
+   (experiment lane, task of 2026-10-21).
+5. **Density recursion.** Since the descent identity holds modulo every prime, the local density of a pencil at level `N`
+   is the twist-average of the local densities of its folds at level `N/2`: `d_ℓ(Π, N) = Σ_S w_S·d_ℓ(Π_S, N/2)` with weights
+   `w_S = #Ū_S / C(N, t)`. This is exact `[P]` and is the form in which the mass law should be proved: by induction on the
+   octave, with the prime fixed.
+
+---
+
+## 7. Status
+
+The mechanism is fold/unfold; the recursion is exact at every level and over every field; the structured law is its RG
+invariant evaluated at the horizon; the threshold is `b − λ ≥ 2H(δ)/(1 − ρ − δ)`. Conjecture A is the statement that the folds
+are the only fixed points; Conjecture B is the statement that the random field is random at one prime, uniformly over twists at
+the horizon. The prize is not proved.
