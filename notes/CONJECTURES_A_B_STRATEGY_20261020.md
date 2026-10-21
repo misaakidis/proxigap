@@ -801,6 +801,19 @@ the structured families' reduced savings (`θ = 1/c`), now with an explicit depe
 polyphase blocks `A·Q` and `B·Q` share their conditions when the filters are short. For the character-`p` side of the Key Lemma, the
 pair-rich stratum of a pull-back line is the quotient at effective margin `⌊(a + s)/2⌋`. On generic lines the defect costs nothing.
 
+**The mode lemma modulo p (2026-10-21, owner; reply to proxigap-fb's char-0 mode lemma) `[P]`/`[D]`.**
+- *The char-0 statement.* proxigap-fb's char-0 mode lemma says that over all bulks, the phase `φ = u/ū` of the middle coefficient is most
+  often torsion ("real phase"), up to `N^{O(1)}`.
+- *Reduction `[P]`.* At a degree-one `𝔭`, complex conjugation is `σ_{−1}`, which moves `𝔭` to `𝔭̄`. So `ū ≡ u(Ū^{−1}) (mod 𝔭)`, and `φ` reduces to
+  `e_j(Ū)·e_q(Ū)/e_{q−j}(Ū)`, a ratio of two elementary symmetric functions. The norm-one torus is split at `𝔭`, and the torsion phases reduce into
+  `μ_N ⊂ F_p^×`. So the analogue of "real phase" is `φ mod 𝔭 ∈ μ_N`.
+- *What is added modulo p.* The mod-`p` mode lemma is the char-0 one plus accidents, and an accident is the vanishing modulo `𝔭` of one algebraic
+  integer. The condition is single, so the gcd form is degenerate and only the norm bound acts.
+- *Level 16 `[P]`.* The house is at most `C(8, 4) = 70`, so the norm is at most `(2·70²)⁸ ≈ 2^{106}`. There are no accidents at any prime above
+  `2^{106}`, so the joint induction is unconditional there.
+- *Level 32 and above.* The norm reaches `≈ 2^{448}`, so this is B for a single condition past the barrier, a statement of the no-go-triangle kind.
+- *For the joint count.* Coincidences modulo `𝔭` number at most `#defects × (real-phase class) + #defects·#bulks·N/p`.
+
 **Intuition and the proof route I would bet on (2026-10-21, owner) `[D]`/`[C]`.**
 
 *Why B should hold.*
