@@ -418,6 +418,38 @@ rotating-group criterion with `L^{(k)} = e_{r−k}` a rotating pair-free pattern
 pair-free zeros of one record form no positive-dimensional family, and Laurent makes them finite per conductor. The exact nonvanishing
 remains open; its counting form is what the exponent-level theorem uses, and it is within reach of this recursion.
 
+### 3.2.11 The counting form made explicit: the two-record reduction, the charge cores, and the sheet-balance form of `(K1)`
+
+**Two-record reduction `[P]`.** Let a product torsion coset of pair-free zeros of `e_r` have patterns `ω_v` (pair-free, since subsets of
+pair-free sets) and core `B`. The coproduct with `L = e_r`, `L^{(k)} = e_{r−k}`, gives `Π_v e_{r_v}(ω_v)·e_{r−Σr_v}(B) = 0` for all `(r_v)`.
+Taking all `r_v = 0` gives `e_r(B) = 0`; taking one `r_v = 1` and using `e_1(ω_v) ≠ 0` for pair-free patterns (the maximal-bit argument,
+proved) gives `e_{r−1}(B) = 0`. So **every product family of pair-free zeros of one record has a strictly smaller pair-free core with two
+consecutive vanishing records**, and nesting families adds one consecutive vanishing record per level, bounded by `e_1 ≠ 0`. Hence the
+statement "no pair-free set has two consecutive vanishing records" (a special case of `(K1)`) already forbids all product families of
+pair-free zeros; the extreme-layer theorem forbids them when `r ≤ 3` or `r ≥ g − 2`.
+
+**Charge cores for mixed families `[P]`.** With character relations, the weight-zero coefficient acquires extra terms: for a mirror pair
+of product `c`, `e_r(B) + c·e_{r−2}(B) = 0`. So mixed families of pair-free zeros need cores satisfying a two-term window with a
+root-of-unity coefficient, a pinned ratio `e_r(B)/e_{r−2}(B) ∈ −μ_N`. The recursion therefore does not close on records alone; it
+closes on the class of **short linear windows with cyclotomic coefficients**, which is the general tie problem of §3.2⅞. This is the
+precise sense in which the base conjecture and the global assembly are one induction: on the size of the set and the length of the
+window.
+
+**Isolated points.** Laurent makes the isolated pair-free zeros of `e_r` finite per conductor, but the known effective bounds
+(Aliev–Smyth, `c_1(g)·d^{c_2(g)}` with `c_2` exponential in the number of variables `g ≈ N/2`) are far beyond `2^{o(N)}`. So the counting
+form rests on the exact statement after all, unless the telescope classification (§3.2¾) is proved complete for pair-free sets, where no
+example is known.
+
+**The sheet-balance form of `(K1)` `[P]` as a reformulation.** Write a pair-free `G = {ζ^{b_i + (N/2)ε_i}}`, `b_i ∈ [0, N/2)` distinct,
+`ε ∈ F_2^g`. For an `r`-subset `S` the exponent sum is `Σ_S b_i + (N/2)Σ_S ε_i`, so its sheet (which half of `μ_N` it lands in) is
+`β(S) = carry(S) + ⟨1_S, ε⟩ mod 2`, with `carry(S) = ⌊Σ_S b_i/(N/2)⌋ mod 2` depending on `B` alone. Lam–Leung then reads:
+> **`e_r(G) = 0` iff on every fibre `F_c = {S : |S| = r, Σ_S b ≡ c mod N/2}` of the folded subset-sum map, the twisted carry
+> `carry(S) + ⟨1_S, ε⟩` takes the values 0 and 1 equally often.**
+`(K1)` says no linear twist `ε` balances the carry on all fibres at once. The parity route of §3.2.10 is the case of an odd fibre; the
+open case is when every fibre is even and the carry pattern itself must be shown unbalanceable. This is the corpus's sheet-bit picture
+(records as Reed–Muller codewords in the sheet bits) in its sharpest form, and it is a finite combinatorial statement about one set
+`B ⊂ [0, N/2)` and the carries of its subset sums: no roots of unity remain in it.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
