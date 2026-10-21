@@ -186,6 +186,17 @@ prefactors, which decide the rounding to the `1/N` grid, not the exponent.
 theorems (Statement 5, the second moment over primes). The conjecture's role is to extend it from almost every field to every field; the
 quantity it extends is the computable function of `(ρ, b, λ)` given by the extremal problem of item 2.
 
+**A fifth source; the four-source per-word S refuted (2026-10-21; lane L, `…/lanes/L/DRAFT_S_s_sparse.md`).** *Extends to every `s` `[P]`:* (A) the
+visible reduction, (B) charges, (C) the reflection transforms and (D) in its collapse range carry over to `s`-sparse pencils for every `s` (their proofs
+never use `s`); collapse-range zeros lie on positive-dimensional cosets. **`[X]` the four-source form of the per-word Statement S:** a fifth source
+**(E) — defect extensions of an (A)-family outside the collapse range** — exists already at `s = 1`: a bulk `A·μ_M` plus a small defect `S` where the window is
+a coincidence of two or more terms between bulk and defect functions; its zeros are isolated. Instance: the one-hot pencil `u = δ_{t/2}`, `w = δ_{t+1}` at
+rate ½ is bad ⟺ `e_{t/2}(T) = 0`, with `γ = −e_{t/2+1}(T)`; at `N = 32` (exhaustive) 10 496 isolated bad sets and 1 280 distinct challenges, at `N = 64` (one
+sampled shape) `≈ 7·10^5` distinct challenges `[M]`, i.e. `≈ 2^{0.30N}`. (S_sparse″), which fixes positions relative to the window ends, is not refuted.
+Conway–Jones / Lam–Leung apply only to unit relations, i.e. to (B) and collapse-range (D). *Effect on the conditional form (§3¾ of the apolar note):*
+none at present — (E) is a margin-2 family with exponent `c = 2·2·0.30 ≈ 1.2`, below the coset families' `≈ 3.2`; `c*(ρ)` must range over five sources.
+*Open:* a tie lemma for `s`-term windows, and an exponent bound for (E).
+
 ## 4. What is proved, in this language
 
 | piece | statement | status |

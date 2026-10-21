@@ -571,6 +571,17 @@ complement-bad) are not attributed further. *Visible support `[P]`:* on `μ_M`-c
 exponentially many distinct challenges arise only through (A) one common visible residue, recursively down the tower; (B) charges; (C) reflection
 subcubes; (D) bulk-plus-defect families; generic dense pencils give `2^{o(N)}`.
 
+**A fifth source; the four-source per-word S refuted (2026-10-21; lane L, `…/lanes/L/DRAFT_S_s_sparse.md`).** *Extends to every `s` `[P]`:* (A) the
+visible reduction, (B) charges, (C) the reflection transforms and (D) in its collapse range carry over to `s`-sparse pencils for every `s` (their proofs
+never use `s`); collapse-range zeros lie on positive-dimensional cosets. **`[X]` the four-source form of the per-word Statement S:** a fifth source
+**(E) — defect extensions of an (A)-family outside the collapse range** — exists already at `s = 1`: a bulk `A·μ_M` plus a small defect `S` where the window is
+a coincidence of two or more terms between bulk and defect functions; its zeros are isolated. Instance: the one-hot pencil `u = δ_{t/2}`, `w = δ_{t+1}` at
+rate ½ is bad ⟺ `e_{t/2}(T) = 0`, with `γ = −e_{t/2+1}(T)`; at `N = 32` (exhaustive) 10 496 isolated bad sets and 1 280 distinct challenges, at `N = 64` (one
+sampled shape) `≈ 7·10^5` distinct challenges `[M]`, i.e. `≈ 2^{0.30N}`. (S_sparse″), which fixes positions relative to the window ends, is not refuted.
+Conway–Jones / Lam–Leung apply only to unit relations, i.e. to (B) and collapse-range (D). *Effect on the conditional form (§3¾ of the apolar note):*
+none at present — (E) is a margin-2 family with exponent `c = 2·2·0.30 ≈ 1.2`, below the coset families' `≈ 3.2`; `c*(ρ)` must range over five sources.
+*Open:* a tie lemma for `s`-term windows, and an exponent bound for (E).
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
