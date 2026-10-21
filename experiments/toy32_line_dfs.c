@@ -13,8 +13,8 @@ static i64 P; static int N, T, A, M;
 static inline i64 mm(i64 a, i64 b) { return (i64)((unsigned __int128)a * (unsigned __int128)b % (unsigned __int128)P); }
 static i64 pw(i64 b, i64 e) { i64 r = 1; b %= P; if (b < 0) b += P; while (e) { if (e & 1) r = mm(r, b); b = mm(b, b); e >>= 1; } return r; }
 #define MAXLINES 64
-static int NLn, nu[MAXLINES], nw[MAXLINES], ju[MAXLINES][4], jw[MAXLINES][4];
-static i64 cu[MAXLINES][4], cw[MAXLINES][4];
+static int NLn, nu[MAXLINES], nw[MAXLINES], ju[MAXLINES][16], jw[MAXLINES][16];
+static i64 cu[MAXLINES][16], cw[MAXLINES][16];
 static u64 *gb[MAXLINES]; static size_t gl[MAXLINES], gc[MAXLINES]; static long long nb[MAXLINES];
 static i64 X[32], sig[40][40];
 static int outsets; static uint32_t curmask;

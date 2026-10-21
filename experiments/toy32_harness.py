@@ -18,6 +18,8 @@ Claims (asserted below):
        threshold); sanity A(24,8,8) = 759, A(24,8,12) = 2576, A(23,8,7) = 253; rung 3: A(32, 6, 13) <= 1264544.
   (H7) [P] RM(2,5) has 13888 weight-12 words (pairwise intersections <= 8), so A(32, 8, 12) >= 13888.
   (H8) [T] Rung 4: the 16 inversion-symmetric rung-3 leaders give at most 14 (mirror_candidates_r4.txt); best known line 449.
+  (H9) [T] The level-2 line of lane F (o026gb.line_for(32, 16)), recomputed at the toy prime: rung 3: 6271 challenges (55310 sets),
+       rung 4: 280, rung 5: 167, rung 6: 0 (level2_r*.txt from toy32_line_dfs.c); the rung-3 leader, 3.56 bits below the threshold.
 Runtime: about 1 minute. Needs gcc.
 """
 import math, os, subprocess, collections
@@ -116,4 +118,13 @@ print("(H7) RM(2,5) weight distribution verified: 13888 weight-12 words, so 1388
 lam4 = [int(l.split("Lambda")[1]) for l in open(os.path.join(OUT, "mirror_candidates_r4.txt")) if l.startswith("line")]
 assert len(lam4) == 16 and max(lam4) == 14
 print("(H8) rung 4: inversion-symmetric rung-3 leaders give at most 14; best known rung-4 line 449 (7.4 bits below the threshold)")
+# (H9) the level-2 line of lane F (o026gb.line_for(32, 16)) recomputed at the toy prime (level2_r*.txt from toy32_line_dfs.c)
+want = {3: (55310, 6271), 4: (4284, 280), 5: (189, 167), 6: (0, 0)}
+for a, (nsets, lam_) in want.items():
+    txt = open(os.path.join(OUT, f"level2_r{a}.txt")).read()
+    assert f"bad sets {nsets} Lambda {lam_}" in txt, (a, txt)
+U = "16 " + " ".join(f"{2 * i + 1} {i} {2 * i + 2} {i + 16}" for i in range(8))
+assert open(os.path.join(OUT, "level2_args.txt")).read().split() == (U + " 4 1 0 2 16 15 7 16 23").split()
+assert 6271 < TH and abs(math.log2(TH / 6271) - 3.56) < 0.01
+print("(H9) level-2 line: rung 3 6271 (55310 sets), rung 4 280, rung 5 167, rung 6 0; rung-3 leader 3.56 bits below the threshold")
 print("all toy32 claims hold")

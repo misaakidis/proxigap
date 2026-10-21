@@ -24,6 +24,8 @@ Claims (asserted below):
        symmetry reduction exact on 194 random pencils (symmetry_check.txt, toy16_symmetry_check.py).
   (H10) [T] The whole census at 296 primes (sweepC_*.txt, toy16_census_sweep.c, 46 s per prime): class maxima equal char 0 except in
        small fields; highest rung attacked within the class is 4 at p = 17, 3 below 484, 2 elsewhere.
+  (H11) [T] The tube reduction's gapped counts N(p; 16, j, j - 8) vanish for j = 9..15 while the rung-2 attack line has 449: the
+       reduction bounds the model lines only (section 7b).
 Runtime: about 1 minute (the C search dominates). Needs gcc.
 """
 import itertools, json, math, os, subprocess, sys
@@ -189,4 +191,15 @@ top = collections.Counter(max([a for a in (2, 3, 4, 5, 6) if rows[q][a][0] > mat
 assert top == {4: 1, 3: 10, 2: 285}
 print("(H10) census at 296 primes: rung-3 max 22 except p = 17, rungs 4-6 unchanged, rung-2 max 449 above 30000; highest attacked rung"
       " 4 (once), 3 (10 primes < 484), 2 (285)")
+# (H11) the tube reduction's gapped counts vanish at the toy while the attack line has 449 bad challenges (section 7b)
+def elem_sym(A):
+    e = [1] + [0] * len(A)
+    for i in A:
+        for kk in range(len(A), 0, -1):
+            e[kk] = (e[kk] + e[kk - 1] * X[i]) % p
+    return e
+for j in range(9, 16):
+    h = j - 8
+    assert not any(all(elem_sym(A)[i] == 0 for i in range(1, h + 1)) for A in itertools.combinations(range(16), j)), j
+print("(H11) N(p; 16, j, j-8) = 0 for j = 9..15, against 449 bad challenges at j = 10: the tube reduction is model-case only")
 print("all toy16 claims hold")
