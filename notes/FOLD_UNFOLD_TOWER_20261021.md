@@ -358,6 +358,38 @@ already bounds by `H(ε) + h/2`. Laurent's finiteness therefore applies to a pol
 Venn forcing was the wrong tool for cosets: it classifies configurations of several sets; for one family the right invariant is the
 relation lattice of the characters, which is what produced the criterion above.
 
+### 3.2.9 The nested-core recursion in general: every record is the radix-2 convolution of its rung defects `[P]`, and the one base conjecture
+
+**The canonical decomposition.** Every set has one tower decomposition: `B_0 = T`, and at each rung `B_j = S_j ⊔ π^{−1}(B_{j+1})` with `S_j`
+the pair-free part of `B_j` (the rung-`j` **defect**, a subset of `μ_{N/2^j}`) and `B_{j+1}` the squares of its antipodal pairs. No core,
+no moving part: the "core" at each rung is the next bulk, and nesting is the tower itself.
+
+**The identity `[P]`.** Iterating the peeling identity `e_m(B_j) = Σ_i (−1)^i e_i(B_{j+1}) e_{m−2i}(S_j)` down the tower gives
+> **`e_m(T) = Σ_{r_0 + 2r_1 + 4r_2 + ⋯ = m} (−1)^{r_1 + r_2 + ⋯} · Π_j e_{r_j}(S_j)`**:
+the record of a set is the radix-2 convolution of the records of its rung defects, the index `m` read in binary with digit `r_j` at rung
+`j` (digits may exceed 1; they are the record indices). A linear window is then
+`L(T) = Σ_{(r_j)} ± β_{Σ 2^j r_j} Π_j e_{r_j}(S_j)`, a multilinear form in the defect records with the syndromes read in radix 2.
+Special cases: `S_0 = ∅` gives `e_m(T) = ±e_{m/2}(B_1)` for even `m` and `0` for odd `m`, the fold law; one rung gives the descent lemma;
+the sporadic identity `e_4 = e_4(F) − e_1(X²)e_2(F) + e_2(X²)` is the two-rung case.
+
+**The mechanism, once `[D]`.** Along a family only defects move. The window vanishes identically iff, for each moving defect, the
+rotating-group criterion holds against the twisted window formed by the other rungs. Hence there are exactly three ways a window
+vanishes on a family, and they are the three mechanisms found piecemeal above:
+1. **absent digits**: a defect is empty at a rung, so every index with a nonzero digit there is killed: the fold, free of rows;
+2. **vanishing twisted windows**: a moving defect with nonzero records forces the other rungs' convolution to vanish at every index it
+   touches: free points, one row each;
+3. **cross-rung identities**: cancellation inside the convolution between products of records from different rungs: charges when the
+   line is geometric (the pins), telescopes when the defects are arcs (the sporadics), both distribution relations of cyclotomic units.
+Within one rung no cancellation is available if the defect is pair-free and record-free, which is the next point.
+
+**The base conjecture `[C]`, with its standing.** *Pair-free records are nonzero:* for `G ⊂ μ_{2^K}` with no antipodal pair,
+`e_r(G) ≠ 0` for `0 ≤ r ≤ |G|`. Equivalently (bialternant) a specific minor of the `2^K`-point DFT with fold-injective rows is nonzero, which
+is Chebotarev's theorem at 2-power order on the fold-injective locus; the corpus notes it is false off that locus (combs) and that
+Frenkel's `p`-adic proof fails here because the residue field is `F_2`. It holds when `C(|G|, r)` is odd (reduce modulo `1 − ζ`), and
+exhaustively for all `G` with `|G| ≤ 8` at `N = 32, 64` and all sizes at `N ≤ 16`. It is a statement about one set, one record, no line
+and no prime, and it is the base case of the whole recursion: given it, mechanisms 1–3 are the complete list of ways a family can be
+bad in characteristic zero, and the structured theorem reduces to the entropy accounting of §189 plus the finiteness of telescopes.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
