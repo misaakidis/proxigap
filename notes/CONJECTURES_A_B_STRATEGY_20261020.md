@@ -749,6 +749,23 @@ the uniform test passed. A proper null model is a hierarchical sum over cores: f
 core's modified window. "No other saddles" is not contradicted. Its quantitative form now needs that hierarchical prediction, which is
 the Forney/erasure tower of §215–§216 read on pairs.
 
+*Correction and mechanism (same day, `inspect577.py`) `[P]`+`[M]`.*
+- **Correction.** "Large overlap" alone does not produce an excess. If the values are random, every overlap class collides at
+  `≈ p^{−4}`, since a rank drop of `H_I` costs what it gains.
+- **What the colliding pairs show.** At `p = 577`, every colliding pair with `d ≤ 6` has an antipodally closed core `I` and
+  `rank_p H_I = 2`; the differences `δ = e(A) − e(B)` have forced zero coordinates.
+- **Fold-doubling lemma `[P]`.** For an antipodally closed core, `e_odd(I) = 0`. So odd window rows meet only odd columns and even rows
+  only even ones, and
+  > `H_I = K ⊕ K`, with `K = (e_{3−j+…}(U_I))` the quotient's `2 × ⌈d/2⌉` Hankel window on the squared pairs `U_I` at level `N/2`.
+
+  Hence `rank H_I = 2·rank K`: ranks drop in steps of two.
+- **The mechanism.** A single level-`N/2` accident, `det K = e₃e₁ − e₂²(U_I) ≡ 0 (mod 𝔭)` (probability `≈ 1/p`), removes two
+  conditions at level `N` at once. The forced zeros of `δ` remove more.
+- **Reading.** The excess is lower-level accidents amplified by the fold: "attacks travel up" at the level of pairs. It is the pair-rich
+  stratum, which the erasure descent already sends to level `N/2`. So it is accounted for by AB_θ one level down, not a new saddle.
+- **What a quantitative null model must include.** Ranks of the cores' quotient windows, in pairs, together with the zero pattern of the
+  structured differences.
+
 **Intuition and the proof route I would bet on (2026-10-21, owner) `[D]`/`[C]`.**
 
 *Why B should hold.*
