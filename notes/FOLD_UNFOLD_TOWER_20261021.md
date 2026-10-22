@@ -932,6 +932,40 @@ Experiment agent, scratch `ci_circle/`, exact arithmetic, `N = 16` and `32` exha
 So the two targets of §3.2.18 now read: `(CL)` is the archimedean statement `|e_r| ≠ |e_(r−1)|` off the complementary position, with
 the ideal half known to fail on its own; `(RR_mid)` is the chord statement above. The prize is not proved.
 
+### 3.2.24 Two routes closed by measurement, and the base conjecture in Frégier form `[M]` + `[P]`
+
+**Closed `[M]`.** (i) Fibre norms (scratch `fn_fibre/`): for `g ≤ 5` and every `1 ≤ r < g`, `R_r(S) = F_r(S)²` with `F_r` a single
+irreducible polynomial over `Z` of degree `2^(g−2)` in each `s_i`, no discriminant factors for `g ≥ 3`; `F_1` is the Cayley–Menger
+form at `g = 3` and an iterated resultant of Heron forms at `g = 4, 5`; the complement law is `R_(g−r)(S) = (∏s)^(2^(g−1)) R_r(1/S)`.
+At `M = 8, 16` (all subsets) and `M = 32` (sampled) no fibre norm vanishes, `v(R_r(S)) ≥ 2^(g−1) κ(g,r)` with
+`κ = min{k : C(g−k, r−k) odd}` attained for every `g < M`, and the valuation vector is determined by nothing short of the affine
+orbit (not by size, pair count, gap multiset, 2-adic distances or tree shape). So the cofactor route of §3.2.14 is closed: there is
+no product formula for the fibre norm, and `(K1)` cannot be read factor by factor. (ii) Coordinate norms (scratch `cn_arch/`):
+`|e_r|² = |e_(r−1)|²` as algebraic numbers happens only at the complementary position (`0` exceptions at `N = 16, 32`, exhaustive),
+but the coordinate norm `Q_k = (1/M) Σ_σ |e_k|_σ²` ties off the complementary position in `2 293 504` set-positions at `N = 32` and
+`k ↦ Q_k` is not unimodal for `20–40%` of sets from `g = 10` on; `E[Q_k] = C(g, k)` exactly over the sign fibre. So `(CL)` is exact
+and archimedean but does not follow from any mean-square counting.
+
+**The base conjecture in Frégier form `[P]`.** With `P_k = −e_k/e_(k−1)` and `P_(g+1−k) = 1/conj(P_k)`,
+`e_k e_(g−k)/(e_(k−1) e_(g−k+1)) = P_k conj(P_k) = |P_k|²`, so
+
+    (CL)  ⟺  no Frégier point of a pair-free set lies on the unit circle, except the forced middle point of an odd set;
+    (RR_mid)  ⟺  the middle Frégier point of an odd pair-free set is an algebraic integer only when it is the antipode of a point of the set.
+
+For `(CL)`, adding `z` gives `|P_k(A ∪ z)| = |P_(k−1)(A)| · |P_k(A) − z| / |P_(k−1)(A) − z|`, so `|P_k(A ∪ z)| = 1` iff `z` lies on
+the Apollonius circle of `(P_k(A), P_(k−1)(A))` with ratio `1/|P_(k−1)(A)|`; that circle is the unit circle exactly when the two points
+are inverse in it, the central pair of an even `A` (the Blaschke step), and otherwise meets the unit circle in at most two points.
+So off the centre at most two points of the circle can put a Frégier point on the circle, and `(CL)` says they are never lattice points
+outside `±A`; all such intersection points lie in `Q(ζ_N)` with every conjugate of modulus one, so each is a root of unity iff it is an
+algebraic integer. For `(RR_mid)`, `P_mid conj(P_mid) = 1` and conjugation preserves `π`, so `v_π(P_mid) = 0` always: **the prime
+above 2 never decides the middle statement**; integrality of `P_mid` can fail only at odd primes `𝔩 ≠ conj(𝔩)`, i.e. `(RR_mid)`
+says that for a non-symmetric odd pair-free set the finite-field zero set of the middle record is conjugation-asymmetric at some
+odd prime. Equivalently: writing `e_r(A') = η ρ` whenever the middle record is real up to a phase `η ∈ μ_(2N)`, one has
+`P_mid = −η²/e_g`, and the statement is `η²/e_g(A') ∈ A'`. By Lam–Leung, "real up to the phase `η`" means the `r`-subsets of `A'`
+can be perfectly matched so that each matched pair has `y_T = −y_(T')` or `y_T y_(T') = η²`: internal antipodes or `η²`-mirror pairs
+of subsets. The mirror set realises the second kind with `η² = c^r`, the charge core the first kind plus one point. The prize is not
+proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
