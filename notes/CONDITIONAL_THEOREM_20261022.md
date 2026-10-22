@@ -328,6 +328,19 @@ nor, by dilation, in any rank-one progression of that size. (At `N = 16`, `p = 9
 bound `3.9`.) This is the dual face of the heights argument and it is tight in the same sense: it reaches arcs of relative length `p^{−2h_o/N}·n^{−1}`
 and says nothing about arcs of relative length `½`, which is where tilted codewords live.
 
+**(d′) Dual heights for progressions of bounded rank `[P]`.** Suppose the values of a nonzero odd window codeword all lie in a generalised
+arithmetic progression `{Σ_{i≤r} k_i q_i : |k_i| ≤ K_i}` of rank `r`, `q_i ∈ F_p`. Lift the `q_i` to integers and write
+`α = Σ_y a_y ζ^{e_y} = Σ_i q̃_i β_i` with `β_i = Σ_y k_{y,i} ζ^{e_y}`, `|σ(β_i)| ≤ nK_i` in every embedding. Then `α ∈ 𝔞_{W^c}` says the reductions
+of the `β_i` modulo `𝔞_{W^c}` are `F_p`-dependent, so every `r × r` minor `Δ_M = det(σ_m(β_i))_{i, m∈M}`, `M ⊂ W^c`, lies in `𝔭`. Galois moves
+minors to minors, `σ_u(Δ_M) = Δ_{uM}`, so `Δ_M ∈ Π_{u : uM ⊂ W^c} 𝔭_{u^{−1}}`, an ideal of norm at least `p^{n − r h_o}`. If the progression has
+genuine rank `r` (the `β_i` are `Q`-independent; otherwise lower `r`), some `Δ_M ≠ 0`, and comparing with `|N(Δ_M)| ≤ (r!·n^r·Π K_i)^n` gives
+> **`r!·n^r·Π_i K_i ≥ p^{1 − r h_o/n}`:** no odd window codeword has all its values in a progression of rank `r` and size below `p^{1 − 2rh_o/N}/(r! n^r)`.
+At the prize this excludes rank `2` up to size `2^{200}` and ranks up to about `9`; for `r = 1` it is (d). This is the form in which inverse
+Littlewood–Offord produces structure (rank `O_A(1)`, size `n^{O(A)}`), so the only obstacle left in (e) is the exceptional-coordinate clause, not
+the rank. `[D]` A version of inverse Littlewood–Offord with **no** exceptional coordinates for `n`-term sums of a vector whose entries are the values
+of a low-degree polynomial on a subgroup would, with (d′), give polynomial anti-concentration for every odd codeword; the exponential statement
+would still be out of reach.
+
 **(e) Where (c) and (d) meet, and the gap between them `[D]`.** If a codeword had polynomial zero-sum concentration, inverse Littlewood–Offord would
 put almost all of its values into a small progression, and (d) forbids a codeword with **all** values in a progression of size below `2^{229}`. The
 clause "all but `n^{o(1)}`" is exactly what (d) cannot absorb: the few exceptional values can be as large as `p/2` and the norm bound is then empty.
