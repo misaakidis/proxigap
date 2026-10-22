@@ -1025,6 +1025,29 @@ square* (stronger than `(RR_mid)`, to be tested), and its tools are those of one
 which is a function of finitely many `π`-adic digits of the record (a square is `≡ 1 (8)`, and that is the whole 2-adic square test),
 and Jacobi symbols at auxiliary primes. The prize is not proved.
 
+### 3.2.27 The square criterion is sufficient only, and the 2-adic square test is empty `[M]` + `[P]`
+
+**Measured (task SQ, scratch `sq_square/`, exhaustive at `N = 16, 32`).** Torsion ⟹ square odd norm holds in every case. The converse
+fails: `157 760` non-torsion sets at `N = 32` (`0.74%`) and `672` at `N = 16` (`23.6%`) have a square odd part of `|N(e_r)|`, by two
+mechanisms: a prime of even residue degree (`ℓ ≢ 1 (N)`, every prime above it has norm `ℓ^f` with `f` even), or a split prime hit by
+two different degree-one ideals on `e_r` and two others on `e_(r−1)`. So the stronger statement proposed in §3.2.26 is refuted `[X]`,
+and the square criterion covers `99.26%` of the non-torsion sets at `N = 32` without being a proof. Jacobi symbols of the odd part at
+auxiliary primes behave like a random quadratic character (smallest non-residue prime `3` in half the cases, halving thereafter).
+
+**The 2-adic square test is empty `[P]`.** `N(e_r)/2^(v_π(e_r)) ≡ 1 (mod N)` for every set, torsion or not. This is local class field
+theory: the norm group of `Q_2(ζ_(2^K))/Q_2` is `⟨2⟩ × (1 + N Z_2)` and `N(π) = 2`, so the norm of every `π`-unit of `Z[ζ_N]` is
+`≡ 1 (mod N)`. In particular the unit part of the norm is always `≡ 1 (8)`, and no `π`-adic digit of a record can decide squareness.
+This is the exact 2-adic form of the fact that the place above 2 is blind to the middle statement (§3.2.25).
+
+**Where the middle statement stands.** By Hilbert 90, `P_mid = −e_g^(−1) · e_r/conj(e_r)`, so `(RR_mid)` is precisely: *the phase of
+the middle record of a non-symmetric odd pair-free set is not in `(π/2N) Z`*; equivalently `(e_r(A))` is not an ambiguous ideal;
+equivalently some non-mirror prime divides `e_r(A)` asymmetrically. For Gauss sums the analogous irrationality of the phase is a theorem
+because Stickelberger gives the prime factorisation; for records no factorisation is known, the witnessing prime is structural (often a
+single prime of size `2^60` at `N = 32`), and every invariant coarser than the factorisation itself (depth, norm, squareness of the
+norm, residues mod 8) has now been shown not to decide it. The structured part of Conjecture A therefore closes modulo two statements
+about the records of pair-free sets, `(CL)` archimedean and `(RR_mid)` arithmetic, both exact, both verified exhaustively to `N = 32`,
+neither proved. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
