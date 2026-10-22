@@ -621,6 +621,35 @@ collapsed base is the deepest point of the diagonal, where every fibre point is 
 twist by a base of distinct 2-power roots of unity moves every Krawtchouk zero off `0`: the diagonal is where the zeros live, and
 distinctness is what resolves them. The prize is not proved.
 
+### 3.2.16 Ratio rigidity: the exact equivalent of `(K1)`, and the mirror theorem `[P]`
+
+**The one-step form `[P]`.** For any `G'` and `x`, `e_r(G' ∪ {x}) = e_r(G') + x e_(r−1)(G')`. So a pair-free `G = G' ∪ {x}` has
+`e_r(G) = 0` iff `x = −e_r(G')/e_(r−1)(G')`. Hence, by induction on `g`,
+
+    (K1)  ⟺  (RR) for every pair-free G' and every r: if e_r(G')/e_(r−1)(G') is a root of unity, it lies in ±G'.
+
+(If the ratio is `ω ∈ μ_N ∖ ±G'`, then `G' ∪ {−ω}` is pair-free with a vanishing record; if `ω ∈ ±G'`, adding `−ω` repeats a point or
+creates a pair.) By Kronecker, "the ratio is a root of unity" is the same as "the two consecutive records have the same absolute value
+at every embedding", a statement with no roots of unity in it. `(RR)` has no families: it asks where, on a pair-free set, two
+consecutive records can have equal size at all places.
+
+**The mirror theorem `[P]`.** Let `G` be mirror-symmetric, `G = c/G` for some `c ∈ μ_N`. Then `∏_(x∈G)(1 + (c/x)X) = E_G(X)` gives
+the palindromic law `e_r(G) = c^r e_(g−r)(G)/e_g(G)` for all `r`. If moreover `G` is pair-free of odd size `g = 2r − 1`, the mirror has
+exactly one fixed point `x_f ∈ G` (the two square roots of `c` are antipodal), `e_g = c^(r−1) x_f`, and
+
+    e_r(G) / e_(r−1)(G) = c / x_f = x_f  ∈ G.
+
+So the middle ratio of an odd mirror-symmetric pair-free set is a root of unity, namely the fixed point of the mirror, and the unique
+point whose addition kills the record is its antipode `−x_f`. This is the whole content of the mirror ties of the structured theorem
+in one line, and it is exactly the case `(RR)` allows. For an arc `A_n` the ratio `ζ^(r−1)[n−r+1]_ζ/[r]_ζ` is a root of unity iff
+`n − r + 1 ≡ ±r (mod N)`, precisely iff `n + 1 = 2r`, the mirror case; no other arc ratio is torsion.
+
+**The closing statement `[C]`.** Strong ratio rigidity: for pair-free `G ⊂ μ_(2^K)`, `e_r(G)/e_(r−1)(G)` is a root of unity only when
+`G` is mirror-symmetric of size `2r − 1`, and then it is the fixed point. This is `(K1)` plus a converse, a rigidity theorem of
+Kronecker type one level up: a torsion ratio of consecutive records forces a symmetry of the set, as unit-modulus conjugates force
+torsion. It is the statement a closing proof of `(K1)` would prove, and the first thing to test, since a single non-mirror torsion
+ratio at `N = 16` or `32` would show that the mechanism is not symmetry alone. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
