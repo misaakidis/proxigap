@@ -682,6 +682,45 @@ at non-complementary positions would give two vanishing records at once in `G �
 **Status.** `(K1)` is confirmed exhaustively to `N = 32` by both measurements; the rung-indexed route is closed; the closing statement
 is the rational-line law for the middle record, whose two known sources are symmetries. The prize is not proved.
 
+### 3.2.18 The two exact targets: the complementarity law and the middle record as a cosine sum `[P]` reductions, `[C]` targets
+
+**Complement symmetry `[P]`.** `e_(g−r)(G) = e_g(G) · e_r(G^(−1)) = e_g · conj(e_r)` at the identity embedding, and the same at every
+embedding. So complementary records always have equal size at every place, archimedean and finite, and a zero record always comes
+with its complement: a zero of a set of size `g'` at `r ≠ g'/2` is two zeros.
+
+**The reduction `[P]`.** Write `(CL)` for the complementarity law: *two consecutive records of a pair-free set have equal size at every
+place only if they are complementary, `r − 1 = g − r`*; and `(RR_mid)` for: *if the middle record of an odd pair-free set lies on a
+rational line, the ratio `e_r/e_(r−1)` is a point of the set*. Then
+
+    (K1)  ⟺  (CL) + (RR_mid).
+
+Proof. A zero of a pair-free `G'` at `r ≠ g'/2`: remove any point `x`; the ratio `e_r/e_(r−1)` of `G' ∖ x` is the root of unity `−x`,
+at positions that are not complementary since `g' ≠ 2r`; `(CL)` forbids it (a torsion ratio is a unit with all conjugates of modulus one,
+so equality of sizes at every place). A zero at `r = g'/2`: remove any `x`; `G' ∖ x` is odd with a torsion middle ratio `−x`;
+`(RR_mid)` puts `−x` in `G' ∖ x`, so `G'` has the pair `{x, −x}`. Conversely `(K1)` gives both by the one-step identity. `(CL)` is
+measured with no exception and no near miss at `N ≤ 32` exhaustively (§3.2.17: torsion consecutive ratios occur only at `g = 2r − 1`);
+`(RR_mid)` holds there with the two sources mirror and charge core.
+
+**The middle record of an even set is a cosine sum `[P]`.** Let `|G| = 2r`, `x_i = e^(iθ_i)`, and for a balanced bipartition
+`T ⊔ T^c` of `G` let `D(T) = Σ_T θ − Σ_(T^c) θ` be its angular dipole, a rotation-invariant quantity. Then
+
+    e_r(G) = e_g^(1/2) · Σ_({T, T^c}) 2 cos(D(T)/2),        e_g^(1/2) = e^(i Σ θ_i / 2),
+
+so the middle record is a root of unity times a totally real algebraic integer of `Q(ζ_(2N))^+`, the sum over the `C(2r, r)/2`
+bipartitions of the cosine of half the dipole. The dipoles are lattice angles, `D(T)/2 ∈ (π/N) Z`, and the numbers `2 cos(πκ/N)`,
+`0 ≤ κ < M`, are a `Z`-basis of `Z[ζ_(2N)]^+` (they are the Chebyshev polynomials of `2cos(π/N)`), while `cos(π(κ+N)/N) = −cos(πκ/N)`
+and `cos(π/2) = 0`. Hence the real Lam–Leung law: *the middle record of an even set vanishes iff the dipole distribution of its balanced
+bipartitions is balanced class by class*, `#{T : D(T)/2 ≡ ±κ (2N)} = #{T : D(T)/2 ≡ ±κ + N (2N)}` for every `κ < M`. This is the
+sheet-balance form of §3.2.11 in the coordinates where complement symmetry is built in: every term is already paired with its
+complement, and the only relations among the terms are the sign flips `cos(θ + π) = −cos θ`. The pair mechanism in these coordinates:
+a pair `{x, −x} ⊂ G` matches each bipartition with the one obtained by swapping the pair, which changes the dipole by `±2π`, hence
+the sign of the cosine; the matching is fixed-point-free, so the sum vanishes. `(K1_even-mid)` says that no other involution of the
+bipartitions of a pair-free set shifts every dipole by an odd multiple of `π`.
+
+**What the closing proof now has to be.** Two rigidity statements about sizes of records at all places, `(CL)` and `(RR_mid)`, or one
+statement about the dipole distribution of balanced bipartitions. Neither is a congruence, neither is a dominance, and neither is
+indexed by a rung. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
