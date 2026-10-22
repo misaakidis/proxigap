@@ -540,6 +540,11 @@ One harness, stdlib plus numpy, runtime under three minutes, docstring with the 
     elements `θ_c` must annihilate `Cl^−`; the norm element must act as zero on `Cl^−`. Also report, for a few primes `p ≡ 1 mod 2^v` of 20–30 bits, whether
     the degree-one prime `𝔭` above `p` is principal and whether `𝔭^{θ_W}` is principal (`bnfisprincipal`). Purpose: the size of `ker θ_W` governs for how many
     primes the edge instance `𝔞_W` is principal; small kernels at `v = 6, 7` are evidence for the pattern at `v = 9`.
+13. **`ν(N, p)`, the maximal number of odd-frequency DFT zeros of a pair-free ternary vector (conditional note §9.7).** Exhaustive at
+    `N = 32` (supports and signs, `3^{16}` vectors) for primes `p ≡ 1 mod 32` with `b = 7..40` bits (several per bit size); by random and
+    annealed search at `N = 64, 128` for `b = 10..60`. Report `ν(N, p)`, the weight attaining it, the heights value `(N/4)log₂(s)/b`, the random
+    prediction (solve `#T·C(N/2, m) p^{−m} = 1`), and `2N/b`. Purpose: the constant `c` in `ν ≈ cN/b` and whether `ν` ever exceeds the random
+    value; the conjecture (U) is `ν < 2N/b`.
 
 ## 6. Status
 
