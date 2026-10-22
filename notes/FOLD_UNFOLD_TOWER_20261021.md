@@ -1500,6 +1500,18 @@ Mean `log₂ N_odd` of `D` for a random set: `48, 220, 852, 3005` bits.
 theorem by heights, and for general lines it is random-rate as measured; the structured half is the whole content. The prize regime is the one where `N ≫ 4b/log₂N`, and nothing measurable at `N ≤ 64` can
 speak to it; the toy's job is to test the structured theorem, which it does.
 
+## 6.985. Random pencils at the TOY32 primes are Poisson (experiment lane, 2026-10-22) `[M]`
+
+Requested by session f8 before it ended, delivered to the direction-space session. `RS[F_p, μ_32, 16]`, margin 2, `t = 14`, pencils
+`s_u = s_{u0} + λ s_e` with `s_w` fixed; each of the `471 435 600` sets is bad for exactly one `λ_T = −D_0/D_1`, so one enumeration gives the bad-set
+count of every line of the pencil. At `p_1 = 5 440 012 289` (two pencils) and `p_2 = 5 574 230 017` (one pencil), the number of lines with `k` bad sets
+against `p·Poisson(k; μ)`, `μ = C(32,14)/p = 0.08666` and `0.08457`: ratios `1.000001` and `0.99997–1.00001` at `k = 0, 1`; `1.00034, 1.00033,
+0.99994` at `k = 2`; `1.0009, 0.9992, 0.9992` at `k = 3`; `1.002, 1.010, 1.006` at `k ≥ 4`; maximum multiplicity `6` in each pencil (about `3` lines
+expected). Colliding pairs against `C(D, 2)/p`: `1.00038, 1.00027, 0.99990` (`z = +1.7, +1.2, −0.4`); the two `p_1` pencils' `2·10^7` colliding pairs
+have empty intersection (`0.004` expected); no degenerate sets; nothing different at `p ≡ 1 mod 3`. Validated against a full census at `p = 12289`
+and a Python recheck of `10^5` sets. Random one-parameter families only, not adversarial lines. Report and code in the experiment lane's
+scratchpad (`pencil_toy32/REPORT.txt`, `pencil.c`, `check.py`). The prize is not proved.
+
 ## 7. Status
 
 The mechanism is fold/unfold; the recursion is exact at every level and over every field; the structured law is its RG

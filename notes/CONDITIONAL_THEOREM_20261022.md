@@ -525,6 +525,9 @@ The field prime `p` has `r(p) ≥ n` (`32` for BLS12-381): it attaches at the le
 **The fence in the tree of primes `[P]`.** For a ternary element `V` of weight `s`, heights give `|N(V)| ≤ s^{N/4}`, so a prime above `ℓ` of rung `r`
 can divide `V` only if its norm fits: `ℓ^{N/2^r} ≤ s^{N/4}`, i.e.
 > **`log₂ ℓ ≤ 2^{r−2}·log₂ s`.**
+`[X]` (2026-10-22, §9.8) This fence is not sharp: the primes above a rung-`r` prime are **extended** from `Q(ζ_{2^r})` (inert in the rest of
+the tower), so divisibility descends fibrewise and the relevant weight is that of a fibre, `≤ 2^{r−1}`, not `s`. The sharp fence is
+`log₂ ℓ ≤ (r−1)·2^{r−2}`, independent of `N` and `s`; see §9.8. At 255 bits the fence is between rungs 7 and 8, not 5 and 6.
 At `s = N/4 = 2^{22}` the allowance is `22, 44, 88, 176, 352, …` bits at rungs `2, 3, 4, 5, 6, …`. **For 255-bit primes the fence is between rungs 5
 and 6**: no 255-bit prime `≡ 1 mod 32` but `≢ 1 mod 64` divides any ternary element of weight `≤ 2^{22}`, while primes `≡ 1 mod 64` can. By
 Chebotarev, primes at rung `≥ r` have density `2^{1−r}`, so the accident-capable 255-bit primes are a `1/32` fraction, and the field prime sits far
@@ -583,6 +586,44 @@ conjugate primes dividing `p_1(T)` by a factor `2.8`, which cannot come from the
 must use that the divisor's points are all **degree-one primes above the same `p`**: `Π_{k∈Z}𝔭_k | p_1(T)` with `|Z| = m` means `p_1(T) ∈ 𝔞_Z`, and
 the question is whether `𝔞_Z` for `|Z| ≥ 2N/b` can contain a ternary element at all, for any `Z`. This is cube emptiness for every window of size
 `2N/b`, the union over `C(N/2, 2N/b)` windows of the statements of §9.2; the random model says the union has `2^{−1.2N}` expected members.
+
+### 9.8 (U) across the tree: it is not a property of the split prime; what the split prime alone has is the interval (2026-10-22) `[P]` unless marked
+
+**Non-split primes have only ball windows.** For `ℓ` of rung `r < n` (`ℓ ≡ 1 mod 2^r`, `≢ mod 2^{r+1}`), `⟨ℓ⟩ = U_r = {k ≡ 1 mod 2^r}` in `G = (Z/N)^×`,
+the primes above `ℓ` in `Q(ζ_N)` are indexed by `G/U_r`, and `σ_k(V) ∈ 𝔩_c ⟺ k ∈ cU_r`: the zero set of `V_T` at `ℓ` is a union of cosets of the
+ball subgroup. **A non-split prime cannot see an interval; its only windows are balls.** Moreover `ℓ` splits completely in `Q(ζ_{2^r})` into the
+degree-one primes `𝔮_c`, each inert up the rest of the tower, so `𝔩_c = 𝔮_c O_N` and, by the basis `{ζ^e : e < N/2^r}` over `Z[ζ_{2^r}]`,
+> `V_T ∈ 𝔩_c ⟺ every fibre sum `c_e = ζ^{−e}Σ_{x∈T∩ζ^eμ_{2^r}} x ∈ Z[ζ_{2^r}]` lies in `𝔮_c`,`
+a pair-free sum of `2^r`-th roots of unity of weight `≤ 2^{r−1}` lying in a degree-one prime of norm `ℓ`. So **"`𝔩 ∤ V_T` for all pair-free
+`T ⊂ μ_N`" is exactly the one-condition statement at conductor `2^r` for the prime `ℓ`, which is a leaf prime of conductor `2^r`.** The tree of primes
+of conductor `N` is self-similar: its rung-`r` primes are the leaves of conductor `2^r`, and the statement at rung `r` is the leaf statement there.
+Pair-free sets also have full Frobenius period at every rung (their Frobenius orbits are maximal), so the descent law's enhancement never applies
+to them: there is no structured excess at non-split primes beyond the fold.
+
+**The fence, corrected `[P]`.** Heights at conductor `2^r`: `|N(c_e)| ≤ (2^{r−1})^{2^{r−2}}`, so a rung-`r` prime can divide a ternary `V_T` only if
+> **`log₂ ℓ ≤ (r−1)·2^{r−2}`:** `1, 4, 12, 32, 80, 192, 448, 1024, 2304` bits at rungs `2..10`.
+Checked exactly at `N = 16` for `ℓ = 5, 13, 29, 37` (rung 2, fence 1 bit): no pair-free `T` has `V_T` in a prime above `ℓ`, via the relative norm to
+`Z[i]`. So the "random count" `3^{N/2}/ℓ^{N/4}` of §9.6-style reasoning is wrong for non-split primes: the descent forces structure, and e.g. `ℓ = 5`
+is accident-free although that count is exponentially large. For 255-bit primes: **rungs `≤ 7` are accident-free for every ternary element; rung 8
+is the open tail (the conductor-256 instance of §5.9999); rungs `≥ 9` are major-arc at a single prime** (conductor-512 one-condition problem,
+`3^{256}/2^{255} ≈ 2^{151}` accidents expected), as is the leaf.
+
+**(U) across the tree.** For the leaf prime of conductor `2^r`, (U) reads `ν < 2·2^r/b`, heights give `ν ≤ (2^r/4)(r−1)/b`, so
+> **heights prove (U) at conductor `2^r` for every prime, for all `r ≤ 9`;** the ratio heights/needed is `(r−1)/8`: `1` at conductor 512, `1.125`
+> at 1024, `2.75` at `2^{24}`.
+For a rung-`r` prime `ℓ` of conductor `N` the same statement bounds the number `m` of primes above `ℓ` dividing `V_T`: `m ≤ (r−1)2^{r−2}/log₂ ℓ`,
+and (U) asks `m < 2^{r+1}/log₂ ℓ`; these agree for `r ≤ 9`. **The first open instance of (U) in the prize tree is rung 10:** a 255-bit prime
+`ℓ ≡ 1 mod 1024`, `≢ mod 2048`, with heights allowing `9` of its `512` primes to divide a pair-free sum of 1024th roots of unity and (U) requiring at
+most `8`; the slack is `9` bits, the weight must exceed `ℓ^{9/256} ≈ 499` of `512`, the full section is excluded by the 2-adic bit, and the survivors
+force `𝔞_Z (1−ζ)^j` principal for a 9-set `Z` of conjugate primes, `j ≤ 9` (the only ideals of norm below `12289 = 12·1024+1` are powers of `(1−ζ)`):
+the same shape as the B knife-edge of §9.2–9.4, one conductor higher.
+
+**So: is (U) a property of the split prime?** No. (U) is a property of pairs (conductor, leaf prime of that conductor), self-similar down the tree,
+proved by heights for conductors `≤ 512` at every prime, with difficulty ratio `(r−1)/8` growing with the conductor. **What is special to the fully
+split prime is not (U) but the existence of windows that are not balls.** Every non-split prime is forced into a ball window, which descends to its
+rung and is governed there by (U) at that conductor; the field prime, split to the top, is the only place where the Reed–Solomon interval window
+can be imposed, and the interval does not descend. (U) at the leaf implies B at the prize ratio (§9.7); the interval enters only through the
+knife-edge correction (`ν ≤ h_o − 1` versus `ν ≤ h_o`) and through nothing else.
 
 **Consequences.** If B holds: a Sanov theorem for Reed–Solomon codes on 2-power subgroups, hence value-set statistics of odd polynomials on `μ_N`
 at exponential precision, equidistribution of ternary vectors modulo the interval ideals, a sum-product statement for 2-power subgroups at
