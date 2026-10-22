@@ -523,6 +523,11 @@ One harness, stdlib plus numpy, runtime under three minutes, docstring with the 
    w^m = w′^m, m ∈ supp ξ} + Weil error`, printing the error against `(h−1)√p + 1`.
 9. **Exchange lower bound (§5.99), exact.** `N = 16`, `p = 17`, `h = 2`, `j = 4`: `Σ_ξ |Z_j(ξ)|⁴` against `p^h·Σ_d C(16, d)C(16−d, 8−2d)C(8−2d, 4−d)²`
    (must be `≥`) and against the Gaussian `C⁴ + (p^h − 1)·2C²`.
+10. **Stickelberger membership (conditional note §9.2), exact integer computation.** `G = (Z/512)^×` (order 256), `θ = Σ_{a∈G} {a/512}·σ_a^{−1}`
+    the Stickelberger element, `S` the Stickelberger ideal, generated over `Z` by `512·θ` and `θ_c = (c − σ_c)θ = Σ_a ⌊ca/512⌋ σ_a^{−1}` for `c ∈ G`
+    (Washington §6.2). Decide whether `θ_W = Σ_{k∈{1,3,5,7}} σ_k^{−1}` lies in `S`, and in `S + Z·(Σ_a σ_a)`: Hermite normal form of the 257 generator
+    vectors in `Z^{256}`, then membership. Report yes/no and, if yes, the coefficients. Then the same for the ball window `U_7 = {k ≡ 1 mod 128}`
+    (frequencies `1, 129, 257, 385`), which §5⅞ proves empty by descent, as a control.
 
 ## 6. Status
 
