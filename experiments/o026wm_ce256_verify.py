@@ -33,7 +33,7 @@ out = subprocess.run([sys.executable, "verify.py", "c128", "--enum", "--radius2"
 assert "|det| == p: True" in out and "COMPLETE (unpruned) enumeration: 0 vectors" in out, out
 print("c128: rows generate L; complete enumeration below norm^2 64 is empty")
 
-out = subprocess.run([sys.executable, "verify.py", "r256"], cwd=PKG, capture_output=True, text=True).stdout
+out = subprocess.run([sys.executable, "verify.py", "r256", "--enum"], cwd=PKG, capture_output=True, text=True).stdout  # refuses above 2^40 nodes, prints the estimate
 assert "|det| == p: True" in out, out
 vecs = [list(map(int, l.split())) for l in open(os.path.join(PKG, "r256_vectors.txt")) if l.strip() and not l.startswith("#")]
 omega = pow(5, (r - 1) // 256, r)
@@ -42,5 +42,5 @@ assert all(member(v, omega) for v in vecs) and not any(all(abs(c) <= 1 for c in 
 assert norms[0] == 242, norms[:3]
 est = float(out.split("node estimate 2^")[1].split()[0]) if "node estimate 2^" in out else None
 print(f"r256: {len(vecs)} short vectors in L, none ternary, shortest norm^2 {norms[0]} (GH 124.1); enumeration estimate 2^{est}")
-if est is not None: assert est > 95
+assert est is not None and est > 95 and "refused" in out, out[-300:]
 print("o026wm: conductor-128 emptiness below 64 re-verified; conductor 256: no ternary vector found, nothing certified")
