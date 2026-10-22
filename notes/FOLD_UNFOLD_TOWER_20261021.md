@@ -1162,6 +1162,47 @@ the ambiguity about which structure the proof must use. Cross-reference: the con
 primes (rungs `r(ℓ) = v_2(ℓ ∓ 1)`, non-split primes see only ball windows, the leaf statement `(U)`) on the Conjecture-B side; §3.2.25
 here is the Conjecture-A side of the same tree. The prize is not proved.
 
+### 3.2.31 Mechanism 3 decided: the hypothesis is fold-injectivity at every prime, zeros are two points in one fibre `[T]` + `[P]`
+
+**Measured (task KP, scratch `kp_oddprime/`).** `(K1)_p` with the coset-free hypothesis is **false**: at `p = 3`, `N = 27`, exhaustively,
+there are `1944` zero records, all middle records of even sets of size `10` and `12`, e.g. `{0,1,2,3,4,5,6,10,15,20}` (`e_5 = 0`) and
+`{0,1,2,3,4,5,6,7,10,13,15,20}` (`e_6 = 0`), every one with two elements in some `μ_3`-coset (profiles `(2,2,2,1,1,1,1)` and
+`(2,2,2,2,1,1,1,1)`), none reflection-symmetric; they lift to every `3^k`, `k ≥ 3`, by `j ↦ 3j`; `N = 9` has none. The fold-injective
+hypothesis (at most one point per coset, i.e. `x ↦ x^p` injective on `G`, which is pair-freeness at `p = 2`) has **no zero anywhere
+tested**: exhaustive at `p = 3, N = 27`; `p = 5, N = 25`; `p = 7, N = 49` (`2 097 151` sets); sampled at `p = 3, N = 81`. Moreover in
+every exhaustive odd case the fold-injective records have `v_π < φ(N) = v_π(p)`: no fold-injective record is divisible by `p` there
+(maxima `8` of `18`, `4` of `20`, `6` of `42`; sampled `30` of `54` at `N = 81`).
+
+**The corrected statement.** `(K1)_FI`: *if `x ↦ x^p` is injective on `G ⊂ μ_(p^k)`, then `e_r(G) ≠ 0` for every `r`.* The zeros of
+coset-free sets at `p = 3` are the odd-prime form of the pair mechanism: two points of one fibre of the fold, `{x, xω}` in place of
+`{x, −x}`, and the agent's reading of them is the middle-record mechanism of §3.2.17–3.2.18 (`e_(g−r) = e_g conj(e_r)` makes the middle
+record real up to a phase and halves the number of conditions). So the universal statement is: **a zero needs two points in one fibre of
+the single fold; a section of the fold has no zeros.** This settles the branch of §3.2.29: the proof cannot be a prime-power Chebotarëv
+theorem on the coset-free locus, and it cannot rest on signs or antipodes either; it must use fold-injectivity as such, i.e. the structure
+of `G` as a section over its base `S = G^p ⊂ μ_(N/p)` with fibre coordinates in `Z/p`.
+
+**The fibre-distribution form, uniform in `p` `[P]`.** Write `b_i = β_i + (N/p) τ_i` with `β_i ∈ [0, N/p)` distinct (this is
+fold-injectivity) and `τ_i ∈ Z/p`, `w = t^(N/p)` the generator of the fibre subgroup `H ≅ Z/p`, `δ = w − 1`. In `F_p[Z/N]`, a free
+`F_p[H]`-module on `{t^β : β < N/p}`, the subset-sum element is
+
+    Ψ_r = Σ_(m < N/p) t^m · f_m(w),      f_m(w) = Σ_(c ∈ Z/p) n_m(c) w^c,      n_m(c) = #{T : |T| = r, β(T) ≡ m (N/p), τ(T) + ⌊β(T)p/N⌋ ≡ c (p)},
+
+the fibre distribution over the base class `m`, with the carry of the integer base sum. Then: `e_r(G) = 0` over `Z` iff every `n_m` is
+uniform (Lam–Leung); `Z[ζ_N]/(p) = F_p[Z/N]/(δ^(p−1))` with `δ = −π^(N/p)`, so for `1 ≤ j ≤ p − 1`,
+`v_π(e_r(G)) ≥ j N/p` iff every `f_m` is divisible by `(w − 1)^j` iff every fibre distribution has its first `j` moments
+`Σ_c n_m(c) c^i`, `i < j`, zero mod `p`; and `e_r(G) ≡ 0 (mod p)` iff every fibre distribution is constant mod `p`. At `p = 2` the
+fibre has two points and `p − 1 = 1`: the mod-`p` analysis stops at depth `M` (the parity condition) and everything beyond is the
+2-adic carry structure of the counts. At odd `p` it reaches depth `(p−1)N/p = v_π(p)`.
+
+**Why `p = 2` is the hard prime, and a caution for odd `p`.** Counting: fold-injective sets number about `(p+1)^(N/p)` and the mod-`p`
+constancy of all fibre distributions is `(p−1)N/p` conditions mod `p`; at `p = 2` that is `3^M` against `2^M` (underdetermined, and
+indeed pair-free records divisible by 2 and by 4 exist), at `p = 3` it is `4^(N/3)` against `3^(2N/3)` (overdetermined, and indeed no
+fold-injective record divisible by 3 was found). But the corpus's middle-layer maximum law at `p = 2`, `v = (a+1)2^(k−1) − 2^a` for the
+flipped wall pairs (`160` at conductor `128`, `M.K1pp_ceiling` refuted), gives pair-free depth of order `(M/2) log_2 M`: no fixed power
+of `2` ever bounds it, so at `p = 2` the base conjecture is irreducibly `2`-adic to unbounded depth. If the same flip mechanism acts at odd
+`p` the depth of fold-injective records would pass `v_π(p)` at `k` of order `2p`, and the mod-`p` statement `(S_p)` would be a small-`k`
+accident; task FD tests this at `p = 3`, `N = 81, 243`, on sections over arcs with all fibre patterns. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
