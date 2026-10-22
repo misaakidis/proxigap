@@ -528,6 +528,12 @@ One harness, stdlib plus numpy, runtime under three minutes, docstring with the 
     (Washington §6.2). Decide whether `θ_W = Σ_{k∈{1,3,5,7}} σ_k^{−1}` lies in `S`, and in `S + Z·(Σ_a σ_a)`: Hermite normal form of the 257 generator
     vectors in `Z^{256}`, then membership. Report yes/no and, if yes, the coefficients. Then the same for the ball window `U_7 = {k ≡ 1 mod 128}`
     (frequencies `1, 129, 257, 385`), which §5⅞ proves empty by descent, as a control.
+11. **Flatness of ternary sequences (conditional note §9.3), search, evidence only.** Over ternary sequences `x ∈ {0,±1}^{256}` of weight
+    `250 ≤ s ≤ 255`, minimise the negaperiodic AM–GM defect `D(x) = Σ_{k odd < 512} log₂(s/|Σ_e x_e ζ^{ke}|²)` (equivalently minimise
+    `Σ_{τ≠0} C(τ)²`, `C` the negaperiodic autocorrelation) by simulated annealing or tabu search from many random starts, several CPU-hours. Report the
+    best `D` found, its `Σ_{τ≠0} C(τ)²`, the sequence, and the distribution of `D` over random sequences for scale. The threshold of interest is
+    `D ≤ 3.9` bits (`Σ C² ≲ 1350`); a best value far above it is evidence for the flatness lemma. Also run the same for length 128 (conductor 256,
+    weights `≥ 124`) as a calibration where the lemma is known to hold at 255 bits by §9.2.
 
 ## 6. Status
 

@@ -384,6 +384,30 @@ at `r`*, and for every 256-bit prime the instance is closed.
 the first conductor past the edge reduces to principality of a product of four conjugate primes. Past that, at conductor 1024 and beyond, the AM–GM
 slack is hundreds of bits and no principality conclusion follows; that is where B proper begins.
 
+### 9.3 At the edge: the balanced generator and the near-perfect-sequence form (2026-10-22) `[P]` + `[D]`
+
+Continuing §9.2 at conductor 512, `W = {1, 3, 5, 7}`, prize prime, surviving weights `250 ≤ s ≤ 255`.
+
+- **The unit argument (`j = 0`) `[P]`.** If `𝔞_W = (γ)` with `|σ(γ)|²` constant (`= p^{1/32}`), a ternary `x ∈ 𝔞_W` of weight `s` is `x = γu` with `u` a unit and
+  `|σ(u)|² = |σ(x)|²/p^{1/32}`; Parseval and the defect bound force all `|σ(u)|` within about `1 %` of `1`, so the Mahler measure of `u` is below
+  `e^{3}`, while Amoroso–Dvornicich gives `M(u) ≥ e^{256·(log 5)/12} = e^{34}` for a non-torsion unit of an abelian field. Hence `u` is a root of unity and
+  **the ternary vector, if it exists, is the balanced generator of `𝔞_W` up to a root of unity**: one explicit element, uncomputable at `r` (it is a
+  product of Jacobi sums over `F_r`), whose coordinates in the power basis would have to be `0, ±1`. For `j ≥ 1` the factor `(1−ζ)^j` destroys balance and
+  the unit `u` must compensate it; whether `(1−ζ)^j` has a nearly balanced generator is a question about the torsion point `Log(1−ζ)` modulo the log-unit
+  lattice (its order divides 256), not settled here.
+- **The prime-free form `[P]` for the identity.** `Σ_{k odd} |σ_k(x)|⁴ = 256·Σ_τ C(τ)²` with `C` the negaperiodic autocorrelation of the ternary
+  sequence `x` (`C(0) = s`). To second order the AM–GM defect is `(128/(s² ln 2))·Σ_{τ≠0} C(τ)²`, so a ternary vector in `𝔞_W` would be a ternary
+  sequence of length 256, weight `≥ 250`, with `Σ_{τ≠0} C(τ)² ≲ 1350`: RMS negaperiodic autocorrelation about `2.3` at nonzero shifts. **A lower bound
+  `Σ_{τ≠0} C(τ)² > 1400` for all such sequences would close conductor 512 at every prime whose AM–GM slack is below the corresponding defect, the prize
+  prime included, with no class group involved.** This is a relaxed Ryser (circulant-Hadamard) problem in the negaperiodic, non-self-conjugate setting
+  (`p ≡ 1 mod 512` is never self-conjugate), the classically hardest case; the exact perfect case is excluded for binary sequences of length `> 2`, the
+  relaxed ternary case with up to six zeros is open to my knowledge.
+- **How to continue (assessment).** Induction along the tower is exact bookkeeping and cannot cross the edge `N_v = 2^{b/32+1}`, because the per-level
+  input is scale-invariant. Contradiction works exactly to the edge and reduces the edge to (i) non-principality of `𝔞_W(1−ζ)^j`, `j ≤ 3`, or (ii) the
+  flatness lemma above. Beyond the edge (conductor 1024, slack 264 bits) nothing in the toolkit applies; that is B proper, localised by §9 to the
+  exceptional-coordinate clause of inverse Littlewood–Offord. Recommended: close the edge, by (ii) if a field-descent argument can be made to work in the
+  non-self-conjugate case, else by (i) through the Stickelberger test; then the conditional theorem is the deliverable above the edge.
+
 **Consequences.** If B holds: a Sanov theorem for Reed–Solomon codes on 2-power subgroups, hence value-set statistics of odd polynomials on `μ_N`
 at exponential precision, equidistribution of ternary vectors modulo the interval ideals, a sum-product statement for 2-power subgroups at
 exponential strength, the prize's safety half, and FRI soundness up to the structured threshold. If B fails: a prime `p` and a conductor `N` at
