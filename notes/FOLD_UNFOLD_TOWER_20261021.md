@@ -855,6 +855,60 @@ chord a diameter (the charge), and chords with an endpoint in `±G''`. Poonen–
 the regular `N`-gon (via Conway–Jones on vanishing sums of roots of unity) is the classification of points on *several* lattice chords;
 the base conjecture needs the finer statement that the specific points `P(G'')` are on *none*. The prize is not proved.
 
+### 3.2.22 The Frégier sequence, the Blaschke step, the mirror reduction to cosine coordinates, and a uniform theorem at size 6 `[P]`
+
+**The Frégier sequence `[P]`.** For a set `A` of size `n` put `P_k(A) = −e_k(A)/e_(k−1)(A)`, `k = 1, …, n`. Then
+`e_k(A) = (−1)^k P_1 P_2 ⋯ P_k`, complement symmetry reads `P_(n+1−k) = 1/conj(P_k)` (the sequence is symmetric under inversion in
+the unit circle; for odd `n` the middle point lies on the circle), and adding a point `z` updates every level by one rule,
+
+    P_k(A ∪ {z}) = P_(k−1)(A) · (P_k(A) − z) / (P_(k−1)(A) − z).
+
+`(K1)` says that for pair-free sets no `P_k` is ever `0` or `∞`: the point added never coincides with a current Frégier point
+(`P_k(A ∪ z) = 0 ⟺ z = P_k(A)`, `= ∞ ⟺ z = P_(k−1)(A)`).
+
+**The Blaschke step `[P]`.** For even `A` with central pair `Q = P_(n/2+1)(A)`, `P_(n/2)(A) = 1/conj(Q)`, the new middle point of
+`A ∪ {w}` is
+
+    P_mid(A ∪ {w}) = (Q − w)/(1 − conj(Q) w) = −B_Q(w),
+
+minus the Blaschke factor with zero at `Q`, a hyperbolic isometry of the disc; and by the chord equation `z + wy conj(z) = w + y` the
+second endpoint of the chord through `Q` and `w` is exactly `−B_Q(w)`. So the Frégier involution of §3.2.21 on the circle is
+`w ↦ −B_Q(w)`, its fixed points are `w² = β` (the charge), and `(K1)` at the even middle says: for `w ∈ μ_N ∖ ±A`, `−B_Q(w) ∈ μ_N` only
+when `−B_Q(w) = −w` or `−B_Q(w) ∈ ±A`.
+
+**Cosine coordinates for mirror-symmetric sets `[P]`.** Let `G = c/G`, `c = e^(iφ_c)`, `|G| = 2r`, pair-free, hence fixed-point-free
+with `r` mirror pairs `{x_i, c/x_i}`. Put `γ_i = cos(θ_i − φ_c/2) ∈ R`, a lattice cosine (`θ_i − φ_c/2 ∈ (π/N)Z`). Then
+`(1 + x_i X)(1 + cX/x_i) = 1 + 2c^(1/2) γ_i X + cX²`, and with `Y = c^(1/2)X + c^(−1/2)X^(−1)`,
+
+    E_G(X) = (c^(1/2) X)^r ∏_i (Y + 2γ_i),      e_r(G) = c^(r/2) · ⟨∏_i (2cos ψ + 2γ_i)⟩_ψ = c^(r/2) Σ_(j even) 2^(r−j) C(j, j/2) e_(r−j)(γ),
+
+the mean over the circle of a product of `r` shifted cosines: the records of a mirror set are the cosine-moment transform of the
+elementary symmetric functions of its cosine coordinates (the real Pell/Chebyshev form of the campaign). In these coordinates
+*pair-free* is exactly: `γ_i ∉ {0, ±1}` and `|γ_i|` pairwise distinct (`γ_i = 0` is `x_i = −c/x_i`, `|γ_i| = |γ_j|` is `x_j = −x_i`
+or `x_j = −c/x_i`, `γ_i = ±1` is a fixed point). For a general set, pairing its `2r` points arbitrarily gives
+`W(φ) = ∏_k (2cos(φ + m_k) + 2γ_k)` with `m_k` the pair midpoints and `γ_k` the cosine of the half-separation; the mirror case is
+`m_k` all equal, and then the midpoint sums of balanced sign patterns collapse to `0` and the `C(2r, r)` bipartitions fall into words
+with weights `C(j, j/2)`.
+
+**Theorem (mirror sets of size 6) `[P]`, uniform in `N`.** A pair-free mirror-symmetric subset of `μ_(2^K)` of size 6 has
+`e_3 ≠ 0`. Proof. `e_3 = 4c^(3/2) (2γ_1γ_2γ_3 + γ_1 + γ_2 + γ_3)`, and with `A = e^(ia_1)`, `B = e^(ia_2)`, `C = e^(ia_3)`
+(`γ_i = cos a_i`), `8γ_1γ_2γ_3 + 4(γ_1+γ_2+γ_3) = Σ_(ε ∈ {±1}³) A^(ε_1) B^(ε_2) C^(ε_3) + 2 Σ_(U ∈ {A,B,C}) (U + U^(−1))`, a sum of
+20 roots of unity of 2-power order. By Lam–Leung it vanishes only if the multiset is a union of antipodal pairs. The element `A`
+has multiplicity at least 2. Its antipode `−A` is not `A^(−1)` (that is `cos a_1 = 0`), not `B^(±1)` or `C^(±1)` (that is
+`|γ_1| = |γ_2|` or `|γ_1| = |γ_3|`), not `A B^(±1) C^(±1)` (that is `|γ_2| = |γ_3|`), so it can only be `A^(−1) B^(ε_2) C^(ε_3)`,
+and two different `(ε_2, ε_3)` would give `B^(±2) = 1`, `C^(±2) = 1` or `(BC^(±1))^(±2) = 1`, each excluded. Hence `−A` has
+multiplicity at most 1, the multiset is not balanced, and `e_3 ≠ 0`. ∎ The same computation shows that the only solutions of
+`2γ_1γ_2γ_3 + γ_1 + γ_2 + γ_3 = 0` in lattice cosines are the paired ones, which is `(K1)` at size 6 on the mirror class for every `N`.
+
+**What the proof used, and why it does not extend as it stands.** The symmetry collapsed the `C(6,3) = 20` bipartitions into words of
+length 3 (weight 1) and length 1 (weight 2); Lam–Leung then compares multiplicities of an element and its antipode, and the weight
+imbalance between word lengths is the obstruction. For general `r` the mirror system is
+`2^r F_r = Σ_(j even) C(j, j/2) Σ_(|S| = r−j) Σ_(ε) e^(i Σ_S ε a)`, with weights `1, 2, 6, 20, …`, and from `r = 4` on the heaviest
+weight can be matched by several lighter words, so the argument needs the coincidence structure of the words. For a set with no
+symmetry every bipartition is its own word with weight 1 and no imbalance exists at all; that is the precise sense in which the general
+case is harder than every symmetric case, and the reason the Klein configurations (two pairs with one midpoint) are the first
+non-mirror structures to appear in the alphabet law of §4. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
