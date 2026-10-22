@@ -1335,6 +1335,44 @@ truncations of a complete section at its own roots, and its first open step is a
 carry the arithmetic `E_Ĝ(X) E_Ĝ(−X) = 1 − X^N`, `E_Ĝ ≡ (1 + X)^M (mod π)`, and `e_k(Ĝ)` of depth `< M`; the step has to turn these into
 a separation of the values of a truncation at distinct roots. The prize is not proved.
 
+### 3.2.35 Odd primes measured along the tower: the mod-`p` statement survives, with a two-thirds margin `[T]` + `[M]` + `[P]`
+
+**Measured (task FD, scratch `fd_depth/`, `p = 3`).** No fold-injective record is divisible by 3 anywhere: exhaustive over all `4^27`
+fold-injective sets at `N = 81`, and in `≈ 4·10^8` annealer evaluations plus exact near-full-base searches at `N = 243` and `729`. The
+maximal depth is `2, 8, 30` (exact at `N = 9, 27, 81`) and `102, 318` (best found at `243, 729`), i.e. `(4/9)N − 6 = (2/3)φ(N) − 6`
+from `N = 81` on, attained by the full base minus two points `9` apart at `r = (Q − 3)/3` with `τ = 0`, and never above `0.654 φ`;
+the `×3` lift multiplies depth by `3`, so `max v/φ` is non-decreasing in `k` and the conjectured law is `v ≤ (2/3)φ − 6` for `k ≥ 4`
+`[C]`. Arc bases are `τ`-blind (every fibre pattern over an arc has the same depth, `≤ N/p − 1`, by the Kummer formula), so the deep
+records are not arcs with flips but near-full bases. For comparison at `p = 2` the pair-free depth passes `M = v_π(2)` from `N = 16`
+(`3, 8, 30, ≥ 64, ≥ 102` at `N = 8..128`, the corpus value `160` at `128`). So the odd-prime and the `p = 2` behaviours differ, and the
+theorem candidate at odd `p` is the mod-`p` statement
+
+    (S_p)   for p odd and x ↦ x^p injective on G ⊂ μ_(p^k):   e_r(G) ≢ 0 (mod p)   for every r,
+
+`[T]` for `p = 3, N ≤ 81`, `[M]` at `243, 729`, which implies `(K1)_FI` at `p = 3` outright.
+
+**The mod-3 structure is affine-linear in the fibre coordinates `[P]`.** In `Z[ζ]/(3) = F_3[s]/(s^(2Q))`, `ζ = 1 + s`, the fibre
+generator `u = s^Q = ζ_3 − 1` satisfies `u² = 0`, so `ζ^(β + Qτ) = (1+s)^β (1 + τu)` and
+
+    e_r(G_τ) ≡ e_r(x) + u · Σ_i τ_i x_i e_(r−1)(x ∖ x_i)      (mod 3),   x_i = ζ^(β_i) the τ = 0 section,
+
+with `e_r(x) = Ψ̄_r(S̄) + u·K`, `Ψ̄_r(S̄) = Σ_m |𝒯_m| t^m` the base's subset-sum element and `K = Σ_m K_m t^m` the class-carry element,
+both in `F_3[Z/Q] = F_3[s]/s^Q`. Hence `3 | e_r(G_τ)` iff layer 1 (`Ψ̄_r = 0`, all class sizes `≡ 0 (3)`) and the linear system
+`K + Σ_i τ_i V_i = 0`, `V_i = Σ_(T ∋ i) t^(m(T))`, `Q` equations over `F_3` in `g ≤ Q` unknowns. In the basis of binomial moments
+`φ_j(f) = Σ_m C(m, j) f_m`, equation `j` reads `Σ_T C(m(T), j) σ(T) ≡ 0` with `σ(T) = κ(T) + τ(T)`; by Lucas the equations
+`j = 0, 1, 2` are the first moments of the fibre coordinate on the three bottom-digit classes `β(T) ≡ a (3)` and involve the unknowns
+only through the three sums `σ_b = Σ_(β̄_i = b) τ_i`, equation `3` first involves the second digit, and so on up the digits of the base
+class. The measured satisfiable prefix is `J = 3` at `N = 81` but `21` at `243` and `75` at `729`, i.e. `J ≈ Q/3 − 6`: the obstruction
+to divisibility by `3` is **not** at bounded depth but a margin of two thirds of the equations, growing with `Q`. So `(S_3)` is a
+statement that the class-carry element `K` lies at distance about `2Q/3` from the span of the class–point incidence vectors `V_i`, a
+rank-type statement about one matrix over `F_3` built from the base's subset sums and carries, uniform in `k`.
+
+**Reading.** At `p = 2` the fibre has no room: `u² = 0` kills the `τ`-dependence mod 2 entirely (`(1 + τu)` with `u = s^M`, and
+`Z[ζ]/(2) = F_2[s]/s^M` does not even contain `u`), which is why divisibility by 2 depends on the base alone and the problem is pushed
+to the 2-adic digits. At odd `p` the first digit already carries a linear layer in `τ`, and the data say that layer is never fully
+solvable. The base conjecture therefore has two faces: at odd primes a linear-algebra statement over `F_p` with a large structural
+margin, at `p = 2` an unbounded 2-adic tower. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
