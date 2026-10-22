@@ -650,6 +650,38 @@ Kronecker type one level up: a torsion ratio of consecutive records forces a sym
 torsion. It is the statement a closing proof of `(K1)` would prove, and the first thing to test, since a single non-mirror torsion
 ratio at `N = 16` or `32` would show that the mechanism is not symmetry alone. The prize is not proved.
 
+### 3.2.17 Two measurements: the no-tie lemma is false, and torsion ratios live only at complementary positions `[M]` + `[P]`
+
+**(NT) of §3.2.13 is retracted `[X]`.** Exhaustive at `N = 16` (6 560 sets) and `N = 32` (all 43 046 720 pair-free sets, every `r`),
+sampled at `N = 64` (133 537 sets plus 59 665 arc unions), exact arithmetic (experiment agent, scratch `nt_notie/`): the twisted
+convolution identity holds everywhere and `e_r ≠ 0` everywhere, but the minimal-valuation terms of the convolution cancel exactly in
+128 (`N=16`), 156 160 (`N=32`) and 151 (`N=64`) cases, and in a quarter of all tied cases the excess exceeds the twist separation; when
+the tie cancels, finiteness comes from the untied terms. So the mechanism of `(K1)` is not dominance of a term in any rung-indexed
+expansion; the valuation of a record is a global quantity. Smallest instance: `B = {3, 4, 6, 15} ⊂ Z/16`, `r = 2`, two tied terms
+`ζ² , −ζ²` cancel, the untied term has valuation 6. Maximal depth `v_π(e_r(G))`: `8 = M` at `N = 16` (`g = 6`), `30 < 2M` at `N = 32`
+(`g = 10`), `64 = 2M` at `N = 64` (`g = 30`, `r = 15`, `B = {15, …, 45} ∖ {30}`, the 31-arc without its midpoint, a fixed-point-free
+mirror-symmetric set), so records of pair-free sets are divisible by 4 from `N = 64` on; depth `≥ M` always comes with two `r`-subsets
+of equal integer exponent sum, but pigeonhole forces that in almost every case, so it is not a criterion.
+
+**Ratio rigidity, measured `[M]`.** Exhaustive at `N = 16, 32`, sampled at `64` (scratch `rr/`): every torsion ratio
+`e_r(G)/e_(r−1)(G) ∈ μ_N` on a pair-free set has (i) `g = 2r − 1`, a middle ratio, never otherwise, at even `g` none at all; (ii) the
+root of unity in `G`, never in `−G`, never outside; (iii) the set mirror-symmetric with the ratio its fixed point, except for exactly four
+affine orbits at `N = 32`, `g = 9`, `r = 5` (`2048` sets): `G = C ∪ {ω}` with `C` one of the two charge cores of size 8
+(`{0,1,2,3,4,6,8,13}`, `{0,2,3,5,10,11,14,17}`) and `ω² = e_5(C)/e_3(C)` their pinned ratio. Counts at `N = 32` by `g = 3, 5, …, 15`:
+`448, 2688, 8960, 19968, 21504, 14336, 4096`, of which non-mirror only the `2048` at `g = 9`.
+
+**The law behind (i) `[P]` for the position, `[C]` for the exclusion.** Complex conjugation is inversion, `e_r(G^(−1)) = conj(e_r(G))`,
+and `e_(g−r)(G) = e_g(G) · conj(e_r(G))`. Hence `e_r/e_(g−r) = (e_r/conj(e_r))/e_g` is a root of unity iff the record `e_r` lies on one
+of the `2N` rational lines `R · μ_(2N)` through the origin. A torsion ratio between consecutive records at `g = 2r − 1` is this
+statement for the middle record; a torsion ratio at any other pair of positions `(r, r')` would be equality of `|e_r|` and `|e_r'|` at
+every place, archimedean and finite, which never occurs in the data. So the step `g → g + 1` of `(K1)` is exactly: **the middle record
+of an odd pair-free set lies on a rational line only if the line's root of unity is a point of the set**, and the two ways it happens are
+the two mechanisms of the structured theorem, a mirror (the fixed point, §3.2.16) and a charge core (the pinned ratio). Torsion ratios
+at non-complementary positions would give two vanishing records at once in `G ∪ {−ω}`, the two-record situation of §3.2.11.
+
+**Status.** `(K1)` is confirmed exhaustively to `N = 32` by both measurements; the rung-indexed route is closed; the closing statement
+is the rational-line law for the middle record, whose two known sources are symmetries. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
