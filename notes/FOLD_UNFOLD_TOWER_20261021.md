@@ -1412,6 +1412,48 @@ layer 1) and the Galois vector `β̄` (bottom digits), and the spaces of `n`-th 
 `dim span{t^(n β_i)} ≤ Q/p^(v_p(n))`. `(S_p)` says the class-carry element `K` is never in the image for a fold-injective base with
 layer 1; task RK measures the rank and the distance. The prize is not proved.
 
+### 3.2.37 Consolidated status of the base conjecture, and the two exact targets that remain `[P]`/`[T]`/`[C]` as marked
+
+**The statement.** `(K1)_FI`: if `x ↦ x^p` is injective on `G ⊂ μ_(p^k)` then `e_r(G) ≠ 0` for every `r`. At `p = 2` this is the
+pair-free base conjecture; the coset-free weakening is false at `p = 3` (§3.2.31). Equivalent forms: `(CL) + (RR_mid)` (§3.2.18,
+§3.2.24); the Frégier point of an even fold-injective set lies on no lattice chord but the forced diameter (§3.2.21); the subset-sum
+distribution of a partial transversal of the order-`p` subgroup is never coset-constant (§3.2.33); the layer tower in the fibre
+coordinates is empty for every base (§3.2.32); `Φ_N ∤ Σ_T t^(b(T))` in `Z[t]` (§3.2.12).
+
+**Proved this session, uniform in `N` (and in `p` where stated).** Arc theorem (Kummer with fold weights, every `p`, §3.2.13, §3.2.30);
+scale lemma; mirror theorem and palindromic law (§3.2.16); one-step, two-point and Frégier laws, circle lemma, Blaschke step
+(§3.2.19–22); fibre identities and the `p`-th moment law (§3.2.14, §3.2.32); the truncation law `Z[ζ]/π^(p^j) ≅ F_p[Z/p^j]` and the
+layer tower with its explicit layers 1 and 2, verified exactly (§3.2.32, §3.2.34); **the full-base theorem**, every section of
+maximal size `N/p` has all records nonzero with depth `< N/p`, every `p`, every `k`, every `r` (§3.2.32); **the size `N/p − 1` case**
+by Lucas, and every `(g, r)` with `p ∤ C(g, r)` (§3.2.33); mirror sets of size 6 at `p = 2` (§3.2.22); the divided-difference form of
+the defect induction (§3.2.34); the four polynomial forms of the mod-`p` statement (§3.2.36).
+
+**Measured, exhaustive unless stated.** `(K1)` at `p = 2` to `N = 32`; `(K1)_FI` at `p = 3, 5, 7` to the sizes of §3.2.31; no
+fold-injective record divisible by `3` to `N = 81` (sampled to `729`), depth law `(2/3)φ − 6`; at `p = 2` depth passes every fixed
+power of 2 (corpus law `(M/2) log_2 M`); torsion ratios only at complementary positions, only mirror and charge cores; the circle lemma
+sharp; ideal equality without torsion exists but never with equal moduli; fibre norms irreducible squares; layer 2 consistent only at
+even `g ≥ 18` at the middle at `N = 64`, tower dead by layer 4 there.
+
+**Closed routes (do not retry).** Rung dominance and the two-lemma shape; archimedean positivity; coordinate norms and mean squares;
+fibre-norm factorisation; squareness of the norm and all residue tests mod 8; the squared balance (it is Parseval); the coset-free
+hypothesis at odd `p`; Chebotarëv-at-prime-order methods (they are Lucas); bounded-layer arguments at `p = 2`.
+
+**The two targets.**
+1. **Odd `p`, `(S_p)`:** for a fold-injective base in layer 1, the class-carry element `K` (the second `(t^Q − 1)`-adic digit of the
+   base polynomial `Σ_T t^(β(T))`) is not in the `F_p`-span of the class–point incidence vectors `V_i = Σ_(T ∋ i) t^(m(T))`. A sufficient
+   condition in `s`-adic terms: `min_i D(B̄ ∖ β_i, r − 1) > D(B̄, r) − Q`, where `D(B, r) = ord_(t=1) Σ_(|T|=r) t^(β(T))` in `F_p[t]`
+   is the intrinsic depth of an integer set, since `v_s(K) = D(B̄, r) − Q` and `v_s(V_i) = min(D(B̄∖β_i, r−1), Q)`; the measured margin
+   (two thirds of the equations) says the true obstruction is a rank statement about the map `τ ↦ Σ_(n≥1) (−1)^(n−1) Ψ̄_(r−n) p_n^(τ)`.
+   Proving `(S_3)` closes `(K1)_FI` at `p = 3` outright; the same shape at every odd `p`.
+2. **`p = 2`, defect two:** for every complete section `Ĝ` (every square-root factor of `1 − X^N`) and every `r`, the map
+   `x ↦ x^(r+1) E_Ĝ^(≤ r)(−1/x)` is injective on `Ĝ`; equivalently `e_r(Ĝ ∖ {x_1, x_2}) ≠ 0`. This is the regime of the deepest
+   records and the first rung of the defect induction that is open; its `d`-defect generalisation is that `d` points of `Ĝ` never see
+   `x^(d−1)(−x)^r E_Ĝ^(≤r)(−1/x)` as a polynomial of degree `d − 2`.
+
+Neither target is proved. What is now settled is that any proof must use fold-injectivity as the section structure over the base, not
+signs, not antipodes, not coset-freeness, not any invariant coarser than the layer tower; and that at odd primes the whole statement
+lives in the finite ring `Z[ζ]/(p)` while at `p = 2` it does not. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
