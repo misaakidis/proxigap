@@ -1086,6 +1086,44 @@ down the tower it reproduces only the parity `2 | C(2r, r)` at the bottom and ne
 The squared balance is therefore a new exact system with weights, closing size 4 uniformly and giving the necessary condition above
 for every size; it is not a proof of `(K1)`. The prize is not proved.
 
+### 3.2.29 Correction: the squared balance is Parseval; and the uniform mechanisms that remain `[X]` + `[D]`
+
+**Correction `[X]`.** At the even middle `e_r = e_g conj(e_r)`, so `e_r² = e_g |e_r|²` and the weighted profile `F` of §3.2.28 is
+the coefficient function of `|e_r|² = Σ_k c_k ζ^k`: `c_0 = C(2r,r) − Σ_t C(2r−2t, r−t)(A_t − E_t) = Q_r` (the coordinate norm) and
+`c_k = F(ζ^k) − F(−ζ^k)` (experiment agent, exact, every even pair-free set at `N = 16, 32`). The "top equation" is `Q_r = 0 ⟺ e_r = 0`,
+the two-line proof at size 4 is the computation `Q_2 > 0`, and nothing in §3.2.28 is a mechanism beyond Parseval. Measured for the
+record: `Q_r/C(2r,r)` has minimum `2/70, 4/252, 4/924, 24/3432, 118/12870` at `g = 8, …, 16` (`N = 32`), attained at sets whose
+`|e_r|²` is nearly a rational integer; charge zeros have `Σ = C(2r,r)` exactly.
+
+**What a mechanism must be.** By §3.2.18–3.2.19 the base conjecture is `(CL)` + `(RR_mid)`, and both are statements of the form
+"an algebraic quantity attached to a pair-free set by its consecutive records (a Frégier point, a Hermitian line, a middle phase) avoids
+the lattice except through a symmetry". Every route that classifies by `r`, by rung, or by family is excluded by construction; every
+coarse invariant (depth, norm, squareness, residues, coordinate norm, fibre norm, mean square) is measured not to decide it. The
+uniform mechanisms that are not killed are these, each with the exact statement it needs:
+
+1. **Induction on size through the Frégier sequence.** The rule `P_k(A ∪ z) = P_(k−1)(A)(P_k(A) − z)/(P_(k−1)(A) − z)` and
+   `P_(g+1−k) = 1/conj(P_k)` are uniform in `k` and `g`; the ambiguity defect of every record is a product of central Frégier points,
+   `(e_k/conj(e_k)) = (P_(k+1) ⋯ P_(g−k))^(−1)`. Needed: an invariant of pair-free sets, monotone or conserved under adding a point,
+   that is incompatible with `|P_k| = 1` off the centre and with `P_mid ∈ μ_N ∖ (−A)`. Not found.
+2. **Induction on the conductor through the fibre.** `G = G_0 ⊔ ζ G_1` with `G_0, G_1` pair-free in `μ_M`, and a zero at level `N` is
+   the pair of level-`M` equations `Σ_(j even) e_(r−j)(G_0) ζ_M^(j/2) e_j(G_1) = 0 = Σ_(j odd) e_(r−j)(G_0) ζ_M^((j−1)/2) e_j(G_1)`,
+   conjugate to each other when `|G_0|, |G_1|` are odd. Needed: a level-`M` theorem about twisted convolutions of two record
+   sequences, i.e. `(K1)` for the two-set object `A ⊔ τB` with `τ² ∈ μ_M`, `τ ∉ μ_M`; it is the same statement one level up, so
+   the induction closes only with a strengthening that is not yet formulated.
+3. **Generalisation to every prime power.** `(K1)_p`: a subset of `μ_(p^k)` containing no coset of `μ_p` has all records nonzero.
+   For `k = 1` it is Chebotarëv (the only coset is `μ_p` itself); for `p = 2` it is `(K1)`; arcs satisfy it for every `p` by the
+   `q`-Lucas factorisation; Lam–Leung for prime powers has the same shape (minimal vanishing sums are cosets). If it holds for odd `p`
+   the mechanism is uniform in `p` and cannot use anything special to signs; if it fails, the proof must use the degree-two Kummer
+   algebra. Decided by one experiment (`p = 3, N = 27`: `7^9` coset-free sets, exhaustive; `p = 5, N = 25`: `31^5`).
+4. **A Stickelberger-type factorisation of records.** `(RR_mid)` is the non-ambiguity of `(e_r(A))`; Gauss sums have it from an
+   explicit factorisation. Needed: any formula or lower bound for `v_𝔩(e_r(A))` at a non-mirror prime that is not symmetric under
+   `𝔩 ↦ conj(𝔩)`. No such formula is known for sums without multiplicative structure.
+5. **A depth bound by tower induction**, the pattern that proved `v(e_2(A)) ≤ H/2 − 4` in the corpus. Needed: `v_π(e_r(G)) ≤ Λ(N)`
+   for all pair-free `G` (measured maxima `M, 2M−2, 2M` at `N = 16, 32, 64`). The doubling identity gives only lower bounds for the
+   base from the top, and the corpus records that its minimal terms always tie, so the step is a cancellation; no mechanism.
+
+The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
