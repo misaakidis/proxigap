@@ -1543,6 +1543,35 @@ pair), so the law there must be false or must take the `|𝒯_m|/2` term into ac
 holds at odd `p`, then `(S_p)` and hence `(K1)_FI` at odd `p` reduce to one `τ`-free inequality about subset-sum polynomials of integer
 sets in `F_p[t]`. The prize is not proved.
 
+### 3.2.41 The depth-increment law holds at `p = 3` everywhere tested and fails at `p = 2`: the odd-prime case is now one `τ`-free lemma `[T]` + `[P]`
+
+**Measured (task GC, scratch `gc_increment/`).** `(G*)`, `D(B̄, r) < Q + min_β D(B̄∖β, r)`, holds in every `p = 3` pair: all `1620`
+layer-1 pairs at `N = 81` (margin `1–4`), the `4482` near-full pairs at `243` (margin `3–6`), the `16 524` at `729` (margin exactly `4`),
+and `10^6` random bases at `N = 81` across all `r` (off layer 1 it is automatic, since layer 1 is `D ≥ Q`). In every pair
+`J = v_s(K) = D − Q` and `min_β D(B̄∖β, r) = min_i v_s(V_i)`: the carry is shallower than every column, which pins the depth of every
+section over the base to `D(B̄, r)`. At `p = 2` the same inequality fails in most layer-1 pairs (`408` of `564` at `N = 32`, including
+the wall pairs, where the right-hand side `K + |𝒯|/2` vanishes identically and the tower climbs), and even where it fails the true
+criterion is membership of the mod-4 right-hand side in the column space, so `(G*)` is specific to odd `p`, as predicted.
+
+**The puncture ladder `[M]`.** For a layer-1 base at `p = 3`, `D(B̄∖β, r)` is never constant in `β`: it equals `D_0 · 3^(v_3(β))`
+capped at `D(B̄, r)`, with `D_0 = min_β D(B̄∖β, r)` attained on the `2Q/3` points prime to `3` (`7, 21, 30` at `N = 81` in the deepest
+family; `25, 75, 99–102` at `243`; `79, 237, 315–318` at `729`). Removing a point multiplies the puncture depth by the `p`-adic size of the
+point, the order of `ζ^β − 1`, the same quantity that governs the Frenkel expansion of §3.2.36.
+
+**Where the odd-prime case stands `[P]` for the reduction.** By §3.2.40, `(G*)` ⟹ layer 2 inconsistent for every section over every
+layer-1 base ⟹ `(S_p)` ⟹ `(K1)_FI` at odd `p`. So the base conjecture at odd primes is reduced to a single statement with no fibre,
+no signs and no `τ`:
+
+    (G*)   for a set B ⊂ [0, Q) of integers (Q = N/p, p odd) and any β ∈ B:   D(B, r) < Q + D(B ∖ β, r),
+
+`D(·, r)` the order at `t = 1` in `F_p[t]` of the `r`-subset-sum polynomial; equivalently, *adding a point of the sector to a canonical
+section raises the depth of its `r`-record by less than `Q`*; equivalently, the consecutive-record ratio of a set is never
+`≡ −t^β (mod (t − 1)^Q)` for a point `β` outside it. It is a Lipschitz law for depth under one-point extension, the mod-`(t−1)^Q` shadow of
+the ratio rigidity `(RR)`, and it is exactly the statement that at odd `p` the carry digit is never reachable by the fibre. The known
+inputs for a proof are the one-point recursion `Π_r(B) = Π_r(B∖β) + t^β Π_(r−1)(B∖β)`, the equality `D(B∖β, r) = D(B∖β, r−1)` forced
+by cancellation, the truncation law (digits below `Q` are the fold), the arc depths `v_π([Q choose j]_ζ) = Q − p^(v_p(j))`, and the
+puncture ladder. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
