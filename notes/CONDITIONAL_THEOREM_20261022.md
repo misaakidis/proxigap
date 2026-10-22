@@ -155,6 +155,32 @@ closer to capacity than about `1/64` in `δ`. **The gap does not reach capacity 
 The one coset, the interval shape of the window, and the first moment are the three faces of the same missing input. The smallest instance
 carrying all of it is the one-condition problem at conductor 512 at the prize prime, a count of about `2^{151}` ternary vectors of an ideal lattice.
 
+## 7′. Routes to a proof by contradiction, and the wall of each (2026-10-22) `[P]` for the walls
+
+Assume many non-closed bad sets and try to derive a contradiction. Every known route converts the hypothesis into one of three objects,
+and each object has an exactly located wall.
+
+| route | what the hypothesis becomes | the wall | reach |
+|---|---|---|---|
+| **product formula / heights** | a nonzero `±1`-vector `V_T ∈ Z[ζ_N]` in `h_o` conjugate primes above `p`: `p^{h_o} ≤ |N(V_T)| ≤ s^{N/4}` | the archimedean bound is tight for typical sets (conjugates are Fourier coefficients of size `≈ √s`); heights bound the **number** of conjugate primes dividing `V_T`, `|Z(T)| ≤ N log₂ s/(4b) ≈ N/46`, and are blind to their **arrangement**; B needs: no interval of length `N/128` in `Z(T)` | horizon, `h_o ≥ N/46`; factor `≈ 2.8` short |
+| **algebraic geometry over `F_p`** | points of a zero-dimensional variety with all `N`-torsion rational | Frobenius trivial at a split prime: no cohomology, Weil and Deligne count nothing | none |
+| **incidence / sum–product** | the zero set `Z(T) ⊂ (Z/N)^×` is multiplicatively structured (Galois acts on `(T, k)`) and must contain no long additive progression | Bourgain–Chang-type savings are `p^{−ε}`, the prize needs `2^{−Θ(N)}` | `≈ 11` conditions by compounding |
+| **lattice point counting** | ternary vectors are the integer points of the cube `[−1,1]^{N/2}`; B is `#(𝔞_W ∩ cube) ≈ vol/det` for the ideal lattice `𝔞_W` of index `p^{h_o}` | Schmidt–Davenport error terms need `λ_n ≪ 1/n`; an integral lattice has `λ_n ≥ 1`; only Siegel's mean value holds, which is the average over primes | average only |
+| **transference / ideal structure** | `λ_1(𝔞_W) ≥ 1/λ_n(𝔞_W^*)`; AM–GM on the ideal | transference loses the dimension; AM–GM is heights | horizon |
+| **pigeonhole / differencing** | two ternary vectors agreeing on `m` further coordinates differ by a `{−2..2}`-vector in `𝔞_{W∪W″}` | alphabet doubling cancels the coordinate gain exactly; the chain ends at the trivial bound `p^{N/2−h_o}` | none |
+| **moments over directions or primes** | `k`-fold collisions of window vectors | each moment is B for a larger alphabet (spectral §5.99); the second reaches half the counting margin | half of `h_c` |
+| **Hecke-orbit / Siegel genericity** | B ⟺ the specific lattice `𝔞_W(p)` is Siegel-generic for the cube; the family `{𝔞_W(p) : p ≡ 1 mod N}` is a Hecke-type orbit, its classes equidistribute in `Cl(Q(ζ_N))` (Chebotarev), and each class has one shape | equidistribution theorems for Hecke orbits are statements about the **set**, never about one point; the set statement is the averaged theorem already proved | average only |
+
+**What a contradiction must use.** The two extremes are theorems: a 2-adic ball of frequencies is a coset of a Galois subgroup, descends to a
+subfield and heights finish it; an interval contains no coset of any nontrivial subgroup (for `k < 2h_o ≤ N/2`, `−k` and `k + N/2` leave the
+window) and nothing descends. The proof has to use the **carries** that the interval forces between the fibres of `Z[ζ_N]` over `Z[ζ_{2^m}]`, the
+Lucas–Kummer structure of the prime above 2, read modulo `p`. That algebra is exact in characteristic zero (the 2-adic lanes) and has no analogue
+at the field prime; supplying one is the missing input, and no listed route supplies it.
+
+**Verdict.** B at the prize scale has the logical shape of "this specific large prime is not exceptional": proved on average, supported by every
+measurement, out of reach for an individual prime by every current method. The deliverables stand: the conditional theorem with B as the single
+hypothesis (§4), the averaged theorem, the proved regimes (§6), the attack (§5).
+
 ## 8. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
