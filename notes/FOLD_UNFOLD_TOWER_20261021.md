@@ -760,6 +760,51 @@ the subgroup `μ_((ℓ−1)N)` of index `(ℓ+1)/N`, a power-residue condition; 
 makes a zero extension rigid; and the obstruction in every case is the equality of valuations of two records at all finite primes. The
 prize is not proved.
 
+### 3.2.20 Corrections and three exact forms: angle doubling on the dipole distribution, the Hankel inversion, the rotation sum `[P]`
+
+**Correction to §3.2.18 `[X]`.** The sentence "the matching is fixed-point-free, so the sum vanishes" is wrong for `r ≥ 2`. The swap
+involution of a pair `{x, −x} ⊂ G` is fixed-point-free only on the bipartitions that separate the pair; those cancel, and what remains
+is the fold identity `e_r(G) = e_r(G') − x² e_(r−2)(G')`, `G' = G ∖ {x, −x}`, which vanishes only under the further pinned-ratio
+condition `e_r(G') = x² e_(r−2)(G')`. Check: `G = {x, −x, y, z}` has `e_2 = yz − x² ≠ 0`. A single pair does not kill a middle
+record; a pair plus a pinned ratio does (the charge), and a mirror of odd size plus the antipode of its fixed point does (§3.2.16).
+
+**Angle doubling `[P]`.** For `|G| = 2r` with integer exponents `b_i` and dipoles `d(T) = Σ_T b − Σ_(T^c) b` over the `r`-subsets `T`,
+let `n(d) = #{T : d(T) ≡ d (mod 2N)}`, the dipole distribution on `Z/2N`, symmetric and supported on one parity class. Then for every
+rung `j = 0, 1, …, K`
+
+    e_r(G^(2^j)) = e_g(G)^(2^(j−1)) · Σ_T ζ_(2N)^(2^j d(T)) = e_g^(2^(j−1)) · n̂(2^j),
+
+the Fourier transform of one fixed combinatorial object at the frequencies `2^j`. At `j = K` the right side is `± C(2r, r)`; at `j = 0`
+it is the top record. The fold tower acting on a set is angle doubling acting on its dipole distribution, and the base conjecture at the
+even middle says the top character `n̂(1)` is nonzero when `G` is pair-free, equivalently `n` is not `N`-periodic. This is the
+sheet-balance form once more, now with the whole tower in one line.
+
+**The Hankel inversion `[P]`.** With `m = −e_(r−1)(G'')/e_(r−2)(G'')` and `Δ_r = e_(r−1)² − e_r e_(r−2)`, the two-point law reads
+
+    e_r(G'' ∪ {x, y}) = 0   ⟺   (x − m)(y − m) = Δ_r / e_(r−2)²,
+
+an inversion centred at the Newton midpoint `m` with radius² the Turán determinant of three consecutive records; equivalently `x, y` are
+harmonic conjugates with respect to the two roots `(−e_(r−1) ± √Δ_r)/e_(r−2)` of `e_(r−2) t² + 2 e_(r−1) t + e_r = 0`, the condition
+`e_r(G'' ∪ {t, t}) = 0` for a double point. The mirror is the case `m = 0`, impossible for pair-free `G''` since `e_(r−1)(G'') ≠ 0` by
+induction, so for pair-free `G''` the inversion is never centred at the origin. At the even middle the inversion preserves the unit circle
+and is of hyperbolic type (two fixed points on the circle) iff `|e_(r−1)(G'')| ≤ |e_(r−2)(G'')|`, of elliptic type (a half-turn about an
+interior point, no fixed point on the circle) iff the middle record of `G''` dominates its neighbours.
+
+**The rotation sum `[P]`.** For any `G` and `r`, from `e_r = N^(−1) Σ_c ζ^(−rc) E_G(ζ^c)` and `1 + ζ^a = ζ_(2N)^a · 2cos(πa/N)`,
+
+    e_r(G) = (ζ_(2N)^(b(G)) / N) · Σ_(c ∈ Z/N) ζ_N^((g/2 − r) c) · W(c),        W(c) = ∏_(i=1)^g 2 cos(π (b_i + c)/N) ∈ R.
+
+So the records of `G` are the discrete Fourier transform of the real sequence `W` of cosine products over the `N` lattice rotations of
+`G`, and the middle record of an even set is the plain sum `Σ_c W(c)`. `W` vanishes exactly at the `g` rotations `c ∈ M − B`, has sign
+`(−1)^(#(ζ^c G in the open left half-plane))`, and is band-limited to `g + 1` frequencies: as a trigonometric polynomial of degree `g/2`
+it has the maximal number `g` of real zeros, all at lattice points, a pair-free set of them. Real-rootedness alone allows vanishing
+coefficients (`sin(rφ)`), whose zero sets are the coset structures; the arithmetic of the lattice zero set is what the base conjecture
+is about.
+
+**Status.** The base conjecture now has four equivalent exact forms with no families in them: dipole distribution not `N`-periodic;
+no torsion harmonic pair for the Hankel quadratic of a pair-free set off the trivial ones; the rotation sum of cosine products nonzero;
+equal ideals of consecutive records only at the mirror and charge configurations. None is proved. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
