@@ -966,6 +966,40 @@ can be perfectly matched so that each matched pair has `y_T = −y_(T')` or `y_T
 of subsets. The mirror set realises the second kind with `η² = c^r`, the charge core the first kind plus one point. The prize is not
 proved.
 
+### 3.2.25 The primes at the rungs: what each place of `Q(ζ_N)` can and cannot see of the base conjecture `[P]`
+
+**The place above 2 is the tree.** `v_π(x − y) = 2^(v_2(b − b'))` for `x, y ∈ μ_N`: the 2-adic ultrametric on the set *is* the
+fold tree, pair-free means no two points at the horizon distance `M`, and the records' depths are the subject of §3.2.13 and §3.2.17.
+But `P_mid · conj(P_mid) = 1` and conjugation preserves `π`, so `v_π(P_mid) = 0`: **the 2-adic place is blind to `(RR_mid)`**. The
+same holds for every statement of the form "a torsion ratio", because torsion ratios are units.
+
+**An odd prime sits at a rung and is a fold-fibre rotation.** For an odd prime `ℓ`, put `j = v_2(ℓ − 1)` if `ℓ ≡ 1 (4)` and
+`j = v_2(ℓ + 1)` composed with the mirror if `ℓ ≡ 3 (4)` (§6¾). The decomposition group is `D_ℓ = ⟨ℓ⟩ = 1 + 2^j Z/N` (times `−1` in the
+mirror case), the residue field `F_(ℓ^f)` with `f = 2^(K−j)` contains `μ_N`, and Frobenius `x ↦ x^ℓ = x · ζ^(b(ℓ−1))` rotates each
+fold fibre of depth `K − j`, so its orbits on `μ_N` are the fibres of `μ_N → μ_(2^j)`; the tower `F_ℓ ⊂ F_(ℓ²) ⊂ …` adds one rung per
+squaring. The primes above `ℓ` are `𝔩_u`, `u ∈ (Z/N)^*/D_ℓ ≅ (Z/2^j)^*`, with `v_(𝔩_u)(e_r(A)) = v_𝔩(e_r(σ_u A))`: the valuations at
+the rung-`j` primes are the vanishing orders, at one prime, of the records of the rung-`j` Galois conjugates of the set. Conjugation
+acts as `u ↦ −u`; `𝔩_u = conj(𝔩_u)` iff `−1 ∈ D_ℓ` iff `ℓ ≡ −1 (mod N)`. So the **mirror primes `ℓ ≡ −1 (N)` are blind to `(RR_mid)`**
+too, and every other odd prime can see it. No odd prime sees the tree: distinct roots of unity are distinct mod `𝔩`.
+
+**What `(RR_mid)` says place by place.** `(e_r(A)) = (e_(r−1)(A))` for odd `A` ⟺ the ideal `(e_r(A))` is ambiguous,
+`𝔟 = conj(𝔟)` ⟺ at every rung `j` and every non-mirror prime `ℓ` at that rung the asymmetry `a_ℓ(u) = v_(𝔩_u)(e_r) − v_(𝔩_(−u))(e_r)`
+vanishes on `(Z/2^j)^*`. The rung-`j` relative norm `N_j(e_r) = N_(Q(ζ_N)/Q(ζ_(2^j)))(e_r(A)) ∈ Z[ζ_(2^j)]`, the record folded down to
+rung `j` multiplicatively, sees the coarse-grained asymmetry `Σ_(u ≡ 1 (2^j)) a_ℓ(u)` at the completely split primes of the rung-`j`
+field; at rung 2 it is a Gaussian integer and ambiguity means `N_2(e_r)` is real or imaginary up to powers of `1 + i`. The two middle
+records of an odd set always have equal norms (`N(e_r) = ±N(e_(r−1))`), equal archimedean size at every embedding (`(CL)` is the
+statement that this never happens elsewhere), and by the product formula equal total finite mass; `(RR_mid)` says the finite mass is
+distributed asymmetrically between `𝔩` and `conj(𝔩)` at some non-mirror prime unless the set is a mirror or a charge core plus its
+point. So the structured theorem's last statement is: **a non-symmetric odd pair-free set has, at some rung `j ≥ 2`, a prime at which
+exactly one of its two middle records vanishes modulo the prime.** Ultrametricity at that prime is the whole content of "vanishes":
+the record is a sum of `C(g, r)` units of `F_(ℓ^f)`, and `|e_r|_𝔩 < 1` is a cancellation, the accident of Conjecture B seen at a
+single prime; the base conjecture asks for one accident at one prime that its conjugate does not share.
+
+**What is missing, named.** Gauss sums have a rung formula: Stickelberger, in Gross–Koblitz form, gives `v_𝔩(g(χ^a))` as an `ℓ`-adic
+digit sum, a carry count, and that formula is never conjugation-symmetric, which is why Gauss-sum ideals are never ambiguous. Records
+have no multiplicative structure and no such formula, and that absence is exactly the gap: the experiment of task OP measures which
+rung and which prime first witness the asymmetry, and a proof of `(RR_mid)` is a reason that some rung must. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
