@@ -721,6 +721,45 @@ bipartitions of a pair-free set shifts every dipole by an odd multiple of `π`.
 statement about the dipole distribution of balanced bipartitions. Neither is a congruence, neither is a dominance, and neither is
 indexed by a rung. The prize is not proved.
 
+### 3.2.19 The two-point law: an involution of the line, the circle lemma, and phases as ideals `[P]`
+
+**Two-point extensions `[P]`.** For any `G''` with `e_(r−2)(G'') ≠ 0` put `α = e_(r−1)(G'')/e_(r−2)(G'')`, `β = e_r(G'')/e_(r−2)(G'')`. Then
+
+    e_r(G'' ∪ {x, y}) = 0   ⟺   xy + α(x + y) + β = 0   ⟺   (x + α)(y + α) = α² − β   ⟺   y = μ(x) := −(αx + β)/(x + α).
+
+`μ` is a Möbius map of trace zero, hence an involution of the projective line; its fixed points are `−α ± √(α² − β)`; its antipodal
+solutions `y = −x` are `x² = β`, the pinned ratio of the charge mechanism. The zeros of a record are therefore described, two points
+at a time, by one involution of `P¹` attached to three consecutive records of the rest, and a zero set `G` at position `r` is a set every
+two of whose points are exchanged by the involution of the other `g − 2`.
+
+**The circle lemma `[P]`.** For `x` on the unit circle, `μ(x)` is on the unit circle iff `|αx + β| = |x + α|`, that is
+
+    |e_r|² − |e_(r−2)|² + 2 Re(H_r x) = 0,        H_r(G'') := e_(r−1) conj(e_r) − conj(e_(r−1)) e_(r−2),
+
+a line in the `x`-plane. Hence: if `H_r(G'') ≠ 0`, at most two points of the unit circle are sent to the unit circle, forming at most
+one unordered pair `{x, μ(x)}`; if `H_r = 0` then `|e_r| = |e_(r−2)|` follows and `μ` preserves the circle, so every `x` on it has
+`μ(x)` on it. At the even middle, `|G''| = 2r − 2`, complement symmetry gives `e_(r−2) = e_(g'') conj(e_r)` and
+`e_(r−1) = e_(g'') conj(e_(r−1))`, so `H_r = 0` identically: the middle zeros of even sets come in one-parameter circle families, and
+torsion is a question of which points of `μ_N` the involution keeps in `μ_N` (a Möbius map not in the dihedral group `x ↦ ηx^(±1)` keeps
+only finitely many). Off the middle, `H_r ≠ 0` generically and a two-point zero extension on the circle is unique if it exists at all:
+this is why `(CL)` shows no near miss in the data while `(RR_mid)` has whole families (mirror: `μ(x) = c/x` keeps all of `μ_N`).
+
+**Phases are ideals `[P]`.** For `0 ≠ z ∈ Z[ζ_N]`, `z/conj(z)` has modulus one at every archimedean place, so by Kronecker it is a root
+of unity iff it is an algebraic integer, iff `(z) = (conj z)` as ideals, iff `v_𝔭(z) = v_(conj 𝔭)(z)` for every prime `𝔭`. The prime
+above 2 is conjugation-stable; a prime `𝔩_a = (ℓ, ζ − a)`, `ℓ ≡ 1 (N)`, has conjugate `𝔩_(a^(−1))`, and `e_r(G) mod 𝔩_a` is the
+record of the reduced set `{a^(b_i)} ⊂ F_ℓ`. Since `e_(g−r)(G) = e_g conj(e_r(G))`, the ideal `(e_r(G))` is conjugation-stable iff
+`e_r` and `e_(g−r)` have equal valuation at every finite prime. So every "rational line" statement of §3.2.17–18 is an exact statement
+about valuations of records at finite primes, and the base conjecture reads: **(i) off the middle, two consecutive records of a pair-free
+set never generate the same ideal while having equal archimedean sizes; (ii) at the odd middle, if `e_r` and `e_(r−1) = e_(g−r)`
+generate the same ideal, the resulting root of unity `e_r/e_(r−1)` is a point of the set.** At an inert prime `ℓ ≡ −1 (N)`, where
+Frobenius is complex conjugation and the residue field is `F_(ℓ²)`, the hypothesis of (ii) says the residue of the middle record lies in
+the subgroup `μ_((ℓ−1)N)` of index `(ℓ+1)/N`, a power-residue condition; the mirror sets satisfy it identically because
+`e_r = x_f e_g conj(e_r)` there.
+
+**Status.** Three exact structures, no proof: the involution describes all zeros two points at a time; off the middle the circle lemma
+makes a zero extension rigid; and the obstruction in every case is the equality of valuations of two records at all finite primes. The
+prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
