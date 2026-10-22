@@ -1203,6 +1203,63 @@ of `2` ever bounds it, so at `p = 2` the base conjecture is irreducibly `2`-adic
 `p` the depth of fold-injective records would pass `v_π(p)` at `k` of order `2p`, and the mod-`p` statement `(S_p)` would be a small-`k`
 accident; task FD tests this at `p = 3`, `N = 81, 243`, on sections over arcs with all fibre patterns. The prize is not proved.
 
+### 3.2.32 The fibre-distribution form developed: the layer tower in the fibre coordinates, and the full-base theorem `[P]`
+
+**Sections as points of a torsor.** Fix a prime `p`, `N = p^k`, `Q = N/p`, a base set `S̄ = {β_1, …, β_g} ⊂ Z/Q` (distinct) and fibre
+coordinates `τ ∈ (Z/p)^g`; the section is `G_τ = {ζ^(β_i + Q τ_i)}`, and every fold-injective set is one `G_τ` over its base. With
+`β(T) = Σ_T β_i ∈ Z`, `κ(T) = ⌊β(T)/Q⌋` the carry and `m(T) = β(T) mod Q` the base class,
+
+    e_r(G_τ) = Σ_(|T| = r) ζ^(β(T)) · ζ_p^(⟨1_T, τ⟩),
+
+the Fourier transform on `(Z/p)^g`, at the point `τ`, of the function `1_T ↦ ζ^(β(T))` supported on the weight-`r` slice of the cube.
+`(K1)_FI` says this transform has full support for every base: an uncertainty principle on `(Z/p)^g` for functions on a Hamming slice
+with multiplicative values `∏_(i∈T) x_i`. Two exact consequences: the `p`-th moment over the fibre is the base record,
+`Σ_τ e_r(G_τ)^p = p^g e_r(S)`, `S = G^p` (only `T_1 = ⋯ = T_p` survives), and the Galois group of `Q(ζ_N)/Q(ζ_Q)` acts on sections by
+`τ ↦ τ + c β̄`, `β̄_i = β_i mod p`, the bottom digit of the base exponent, so that
+
+    e_r(G_τ) = Σ_(a ∈ Z/p) ζ^a E_a(τ),   E_a(τ) = Σ_(T : β(T) ≡ a (p)) ζ_Q^((β(T) − a)/p) ζ_p^(κ(T) + ⟨1_T, τ⟩) ∈ Z[ζ_Q],
+
+and since `{ζ^a}_(a<p)` is a `Z[ζ_Q]`-basis, `e_r(G_τ) = 0` iff all `p` components `E_a(τ)` vanish: the record vanishes iff its
+decimations by the bottom digit of the base sum vanish, each a sum of `Q`-th roots of unity twisted by the same characters of the fibre.
+Iterating over the digits of `β(T)` ends at the base classes `𝒯_m = {T : m(T) = m}` and the fibre distributions
+`n_m(c) = #{T ∈ 𝒯_m : κ(T) + ⟨1_T, τ⟩ ≡ c}` of §3.2.31.
+
+**The layer tower `[P]`.** For `p` odd and `1 ≤ j ≤ p − 1`, `v_π(e_r(G_τ)) ≥ jQ` iff for every base class `m` the first `j` moments
+`Σ_(T ∈ 𝒯_m) (κ(T) + ⟨1_T, τ⟩)^i`, `i < j`, vanish mod `p`. For `p = 2`, `v_π(e_r) ≥ jM` iff every sheet difference
+`d_m(τ) = Σ_(T ∈ 𝒯_m) (−1)^(κ(T) + |T ∩ U|)` (`U = supp τ`, the flip set) is `≡ 0 (mod 2^j)`. In both cases **layer `j` is a system of
+polynomial equations of degree `j − 1` in the fibre coordinates over `F_p`, one equation per base class**:
+
+* layer 1: `|𝒯_m| ≡ 0 (mod p)` for every `m`, a condition on the base alone (the base's `r`-subset-sum distribution mod `Q` is
+  identically `0` mod `p`; equivalently `Ψ̄_r(S̄) = 0` in `F_p[Z/Q]`, equivalently `v_π(e_r) ≥ Q` for one, hence every, section);
+* layer 2: the linear system `⟨w_m, τ⟩ ≡ −K_m` (odd `p`), `⟨w_m, τ⟩ ≡ K_m + |𝒯_m|/2` (`p = 2`), with `w_m = Σ_(T∈𝒯_m) 1_T` the
+  class–point incidence vector and `K_m = Σ_(T∈𝒯_m) κ(T)` the class carry, both read mod `p`; its solutions form an affine subspace of
+  `(Z/p)^g`, and only sections in it can have depth `≥ 2Q`;
+* layer `j`: forms of degree `j − 1` on that subspace; a zero of the record is a common solution of all layers.
+
+So the zeros of a record over a fixed base are the points of a tower of polynomial systems in the fibre coordinates, one degree higher
+per layer, and `(K1)_FI` says the tower is empty for every base. At `p = 2` the corpus's depth law (`(M/2) log_2 M` on flipped wall
+pairs) shows that `Θ(log M)` layers can be consistent, so no bounded number of layers suffices there; at odd `p` the measured absence
+of records divisible by `p` says layers `1..p−1` are already inconsistent at small `k` (task FD tests larger `k`).
+
+**Theorem (full-base sections) `[P]`, every `p`, `k ≥ 2`, every `r`.** *Every section over the full base `S̄ = Z/Q`, i.e. every
+fold-injective `G ⊂ μ_(p^k)` of maximal size `|G| = Q`, has `e_r(G) ≠ 0`, and in fact `v_π(e_r(G)) < Q`.* Proof. Translation by `1`
+is a bijection `𝒯_m → 𝒯_(m+r)`, so `|𝒯_m|` is constant on the cosets of `⟨r⟩ = p^a Z/Q`, `a = v_p(r)`; there are `p^a` cosets of size
+`Q/p^a`, and summing over one representative per coset gives `p^a C(Q, r)/Q`, whose `p`-adic valuation is `a + (k − 1 − a) − (k − 1) = 0`
+by Kummer (adding `r` and `Q − r` in base `p` carries exactly `k − 1 − a` times). A sum of `p^a` integers prime to `p` has a term prime
+to `p`, so some class has `|𝒯_m| ≢ 0 (mod p)`, its fibre distribution cannot be uniform, nor constant mod `p`, and layer 1 fails for
+every `τ`. ∎ At `p = 2` these are the pair-free sets of size `M`, the sets with `G ∪ (−G) = μ_N`; the measured maxima agree
+(`7 < 8` at `N = 16`, `15 < 16` at `N = 32`). More generally, **the layer-1 criterion**: if the base's `r`-subset-sum distribution mod `Q`
+has any value prime to `p`, no section over that base has a vanishing `e_r`; the bases that escape it are the "`r`-null" ones, and the
+deep records live over near-full arcs with two defects, where layer 1 holds and the carries decide.
+
+**The zero mechanism in these coordinates `[P]`.** Two points of one fibre, `β + Qτ` and `β + Q(τ + 1)` (and their `p − 2` siblings),
+give a fixed-point-free involution (a free `Z/p`-action) on the subsets that separate them, preserving `m(T)` and `κ(T)` and shifting
+the fibre coordinate: every fibre distribution is balanced on the separating subsets exactly, leaving the fold identity on the rest. A
+section has no two points in one fibre, so no local involution exists, and a zero would need a global matching of each class `𝒯_m` by
+*base collisions*, distinct `r`-subsets of the set `S̄` with equal sums mod `Q`, arranged so that the carries and the flips make every
+fibre distribution uniform. The additive structure of the base (its collision graph) is the only resource, and the full-base theorem is
+the case where that structure is maximal and still insufficient by a parity. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
