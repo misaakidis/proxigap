@@ -1487,6 +1487,28 @@ equal-sum subsets are not disjoint and no reflection appears, and at `p = 2` the
 contradiction. The closing proof is not found; the nullity tower is the right object to attack layer 1 with, and layer 1 is only the first
 of the layers. The prize is not proved.
 
+### 3.2.39 The layer-2 map measured at `p = 3` and `p = 2`: not a rank bound, the carry element is simply never in the image `[M]`
+
+Task RK (scratch `rk_rank/`), exact over `F_p`, conventions cross-checked by an independent DP (`0` failures on `22 626` layer-1 pairs
+at `p = 3`). (i) `V β̄ = 0` in every case, at both primes: the Galois vector is in the kernel, as proved in §3.2.36. (ii) At `p = 3` the
+class-carry element `K` is **never** in `col(V)` (all `1620` pairs at `N = 81`, exhaustive over bases; `4482` near-full pairs at `243`;
+`16 524` at `729`), with exact distance `4` to `11` at `N = 81`. (iii) The rank is **not** bounded by `Q/3`: `rank/Q` has minimum `0.26,
+0.37, 0.35` and maximum `0.63, 0.82, 0.88` at `N = 81, 243, 729`; along the deepest family (full base minus two points `9` apart,
+`r = (Q − 3)/3`) the rank is exactly `Q/3 + 3`, the folded matrix has rank `1`, the satisfiable prefix is `J = Q/3 − 6`, and the kernel has
+dimension `g − Q/3 − 3`. So at `p = 3` the obstruction is not "too few equations are independent" but "the carry element lies outside a
+column space of substantial rank", and the deepest records come from the lowest-rank systems. (iv) At `p = 2` the minimal `rank/Q`
+falls with the conductor (`0.19, 0.13, 0.09` at `N = 32, 64, 128`, minimum `6` of `64` at `g = 60, r = 30`), and these low-rank systems are
+exactly where consistent layer-2 sections appear (§3.2.34): the 2-adic tower is deep because the layer-2 map degenerates, the 3-adic one
+is shallow because it does not. (v) The folded identity (rows `m, m + Q/3, m + 2Q/3` sum to the class matrix of the folded base) holds
+and is automatic; `rank(V)` exceeds the folded rank by `6–14, 29–50, 83–155` at the three conductors, so no induction on the rank
+through the fold is available.
+
+**Consequence for target 1 of §3.2.37.** `(S_3)` is the statement `K ∉ col(V)` with `V` of rank about `Q/3` to `0.9 Q`; the proof has
+to be about `K` and `V` jointly, through their common origin in the base polynomial `Π_r(t) = Σ_T t^(β(T))` (`K` its second
+`(t^Q − 1)`-adic digit, `V_i = t^(β_i) Π_(r−1)^((i))` the first digits of the punctured polynomials), not about the rank. The family where
+everything is explicit, the full base minus a partial coset, has `rank = Q/3 + 3` and `J = Q/3 − 6` exactly, and is the place to find the
+mechanism. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
