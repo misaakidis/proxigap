@@ -581,6 +581,46 @@ alone, in the way Heron's form is a formula for `R_1` at `g = 3`: a cofactor `w_
 of §3.2.13 computes the valuation of one factor of `R_r` when the base is an arc of `μ_M` lifted to an arc; the fibre form asks for the
 product over all lifts, which is a symmetric function of the base and so has no lifts to classify. The prize is not proved.
 
+### 3.2.15 The fibre as a group of hyperbolic angles, the twisted cube, and the cofactor at `r = 2` `[P]`
+
+**The hyperbolic form `[P]`.** Write `C(X) = E_S(−X²) = ∏ (1 − s_i X²)` for the base and, for a fibre point `εy`,
+`Θ_ε(X) = Σ_i ε_i artanh(y_i X)`, an odd power series whose coefficients are the odd power sums
+`q_j(ε) = Σ_i ε_i s_i^j y_i = p_(2j+1)(εy)`, `Θ_ε = Σ_j q_j X^(2j+1)/(2j+1)`. Then
+
+    E_(εy)(X) = √C(X) · exp Θ_ε(X),      A = √C cosh Θ_ε,      X B = √C sinh Θ_ε,      A² − X² B² = C.
+
+The Pell identity of the records is `cosh² − sinh² = 1`; the fibre is the set of `2^g` hyperbolic angles `Θ_ε`, and it is closed under
+addition on agreeing coordinates: `exp(Θ_ε + Θ_ε') = E(εy|agree)(X)/E(εy|agree)(−X)`, `Θ_(−ε) = −Θ_ε`. The even power sums of a
+fibre point are base quantities, `p_(2k)(εy) = p_k(S)`; the odd ones are the fibre coordinates `q_j`. By Newton, `e_r(εy)` is a fixed
+polynomial in `q_0, …, q_(⌊(r−1)/2⌋)` with coefficients in the base: `e_1 = q_0`, `2 e_2 = q_0² − P_1`,
+`6 e_3 = q_0³ − 3 q_0 P_1 + 2 q_1`, `24 e_4 = q_0⁴ − 6 q_0² P_1 + 3 P_1² + 8 q_0 q_1 − 6 P_2` with `P_k = p_k(S)`, and the recursion
+`(r+1) e_(r+1) = Σ_k q_k e_(r−2k) − Σ_k P_(k+1) e_(r−2k−1)`. So `(K1)` says: on the fibre, the odd power sums never satisfy any of
+these base-coefficient relations. Fibre averages: `2^(−g) Σ_ε exp Θ_ε = 1/√C` (so the average of `E_(εy)` is `1`) and
+`2^(−g) Σ_ε exp 2Θ_ε = E_S(X²)/E_S(−X²)` (so the average of `E_(εy)²` is `E_S(X²)`, the second-moment identity of §3.2.14).
+
+**The cofactor at `r = 2` `[P]`.** `2 e_2(εy) = q_0(ε)² − e_1(S)`, hence
+
+    R_2(S) = 2^(−2^g) · Q_S(e_1(S))²,      Q_S(T) = ∏_(ε mod ±) (T − (Σ_i ε_i √s_i)²),
+
+where `Q_S(T²) = ∏_ε (T − Σ ε_i √s_i)` is the Swinnerton-Dyer polynomial of the base, the norm form of a sum of square roots. So a record
+`e_2` vanishes on the fibre iff the base record `e_1(S)` is the square of a signed sum of square roots of `S`, the Pythagorean condition
+`(Σ ε_i y_i)² = Σ y_i²`. Check at `g = 2`: `Q_S(s_1 + s_2) = −4 s_1 s_2`, `R_2 = s_1² s_2²`. The layer `e_2` of the corpus is the
+statement that a signed sum of distinct 2-power roots of unity never squares to the sum of their squares.
+
+**The norm forms of the base `[P]` for `g ≤ 4`.** With `e_k = e_k(S)`: `R_1 = e_1² − 4e_2` at `g = 2`; `R_1 = (e_1² − 4e_2)²` at
+`g = 3` (Heron); `R_1 = (e_1² − 4e_2)² − 64 e_4` at `g = 4` (checked at `S = (1,1,1,1)`, `(1,1,4,4)`, `(1,4,9,16)`, all zero as they
+must be). The last is a difference of two squares over the half-fibre ring `Z[ζ_M][√e_4]`, `e_4 = (y_1 y_2 y_3 y_4)²`: the fibre norms
+factor along the subgroup lattice of the sign group, each factor a norm from a smaller Kummer extension. That is the structure the
+cofactor formula for general `r` has to follow.
+
+**The twisted cube `[P]`.** In the monomial basis `y_U`, `U ⊂ [g]`, multiplication by `e_r(y)` has matrix
+`M_r[U,V] = s_(U∖V)` if `|U Δ V| = r`, else `0`: the distance-`r` adjacency operator of the `g`-cube, twisted by the base. Its
+eigenvalues are the fibre values `e_r(εy)` and `R_r(S) = det M_r`. At the collapsed base `S = (1, …, 1)` the eigenvalues are the
+Krawtchouk values `K_r(k; g)` with multiplicity `C(g, k)`, whose integer zeros are Lloyd's theorem and an open problem in general; the
+collapsed base is the deepest point of the diagonal, where every fibre point is a multiset of `±1`. `(K1)` is the statement that the
+twist by a base of distinct 2-power roots of unity moves every Krawtchouk zero off `0`: the diagonal is where the zeros live, and
+distinctness is what resolves them. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
