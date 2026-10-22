@@ -42,6 +42,71 @@ vectors of weight `s` are equidistributed modulo the product `𝔞_W` of the con
 enumerator of `RS_{h′+1}(μ_{N′})` is random-like at `z_v = 1 + Yψ(v)` (§5.98). `(H)` is Conjecture B of the campaign in its sharpest known form; it
 implies Conjecture AB_θ of the apolar note with `θ = 1`.
 
+## 3′. The conjecture, posed (2026-10-22)
+
+Two registers, one statement. The mathematician's form is a counting statement about subsets of a cyclic group with no code and no
+protocol in it; the cryptographer's form is an assumption on the Reed–Solomon family that STARK soundness analyses can cite, with the
+term the current "up-to-capacity" heuristics are missing. Everything is parametric; `P(N)` denotes an absolute polynomial (the cryptographic
+form) or `2^{o(N)}` (the asymptotic form).
+
+### Mathematician's form: independence of the odd and even moment conditions
+
+Let `N = 2^n`, `p` a prime with `N | p − 1`, `h ≥ 1`, `0 ≤ j ≤ N`. Write `p_m(A) = Σ_{x∈A} x^m ∈ F_p` and
+> `𝒩(p; N, j, h) = #{A ⊂ μ_N : |A| = j, p_m(A) = 0 for 1 ≤ m ≤ h}`,
+> `𝒩_even(p; N, j, h) = #{A ⊂ μ_N : |A| = j, p_m(A) = 0 for even m ≤ h}`.
+Both are well-defined counts. For `A` antipodally closed (`A = −A`) the odd conditions hold automatically and the even ones are the conditions
+of the quotient: `#{A = −A, |A| = j, even conditions} = 𝒩(p; N/2, j/2, ⌊h/2⌋)` (zero for `j` odd), exactly (spectral note Law 2).
+
+**Conjecture B (recursive form).** For all `N, p, h, j`:
+> **`𝒩(p; N, j, h) ≤ P(N) · [ 𝒩(p; N/2, j/2, ⌊h/2⌋) + p^{−⌈h/2⌉} · 𝒩_even(p; N, j, h) ].`**
+
+In words: *on sets that are not antipodally closed, the odd moment conditions hold at the random rate `p^{−⌈h/2⌉}` and independently of the
+even ones.* Iterated down the tower it bounds `𝒩(p; N, j, h)` by the fold-closed solutions plus the random rate at every level, and the
+iteration terminates at the horizon where the window has one odd condition and the statement is a theorem (§6). Equivalent exact
+reformulations, proved in the spectral note: the ternary vectors of weight `s` are equidistributed modulo the product `𝔞_W = Π_{k∈W} 𝔭_k` of the
+conjugate primes above `p` indexed by the odd window `W` (§5⅞); the first moment over the non-fold directions of `F_p^h` is at most `P(N)·C(N,j)p^{−h}`
+(§5); the complete weight enumerator of `RS_{h+1}(μ_N)` at `z_v = 1 + Yψ(v)` is random-like (§5.98). Over `C` the right side is exactly the first
+term (Lam–Leung), so B says the field prime adds only the random rate. The ball-window analogue (odd frequencies in a 2-adic ball instead of an
+interval) is a theorem up to conductor 128 by heights; the interval is the content.
+
+**What it is not.** It is not a statement about one line, one prime, or one `N`: it is uniform in all of them with the same `P`. It is not
+"the count is random": the first term is an exact structured excess, exponentially above the random rate near capacity, and it is the source
+of the attack. It is falsifiable at every scale: a counterexample is a set `A`, not antipodally closed, satisfying the window at a rate above
+`P(N)p^{−⌈h/2⌉}` of its even-conditioned peers, and at the horizon it is a ternary vector of an ideal lattice (§5.999). Every exhaustive census
+at conductors 16 to 64, every random-line experiment at toy primes, the lumpiness census and the conductor-256 reduction are consistent with it.
+
+### Cryptographer's form: the structured-plus-random proximity gap
+
+For the code `𝒞 = RS[F_p, μ_N, k]`, rate `ρ = k/N`, gap `g = 1 − ρ − δ`, agreement margin `a = gN`, let `ε_mca(𝒞, δ)` be the mutual
+correlated agreement error of ePrint 2026/680 (the fraction of `γ ∈ F_p` at which `u + γw` is `δ`-close while the line is not), and let
+> `𝒮(ρ, g, N) = max_G 2^{N h_G(ρ)/2^{j_G}}`, `2^{j_G} = a/b_G` (the structured census, `= 2^{c*(ρ)/(2g)}` up to polynomial factors),
+> `ℛ(ρ, δ, N, p) = C(N, δN) · p^{−(a−1)}` (the random census).
+
+**Assumption SR (structured-plus-random gap).** For every `δ` with `g > 0` and every affine line,
+> **`ε_mca(RS[F_p, μ_N, k], δ) ≤ P(N) · max( 𝒮(ρ, g, N), ℛ(ρ, δ, N, p) ) / p`.**
+
+Consequences a designer can use:
+1. **Parameter rule.** `ε_mca ≤ 2^{−λ}` iff `g ≥ c*(ρ)/(2(b − λ)) + O(log N/(b−λ))` and `g ≥ (H(δ) + λ/N)/b`; the first dominates. Security of
+   the gap step: `λ ≤ b − c*(ρ)/(2g)`, with `c*(ρ)` the structured exponent (`3.17` proved modulo distinctness, `3.96` conjectured, at rate ½).
+2. **The term is necessary.** Without `𝒮` the assumption is false: the two-monomial line attacks rung `a* = 8193` at the menu
+   (`[P mod ★]`, PRIZE_GRAPH §1, §3½), and the Klein family reaches rung `≈ 12288` if its challenges are distinct. Any analysis that assumes
+   `ε ≈ P(N)/p` up to capacity is off by the factor `2^{c*(ρ)/(2g)}`.
+3. **Batching and rounds.** For `k` batched words the structured term is raised to the batch (fold note 2 3/4: `k` times the correction in bits);
+   over FRI rounds the errors add, and the gap `g` of each round is the one of its own rate.
+4. **Field choice.** Only `b = log₂ p` enters. Keep the evaluation domain a 2-power subgroup of the base field and sample the challenge in an
+   extension if the base field is small; a domain inside an extension adds Frobenius families and raises `c*`.
+
+### How it fits the prize
+
+- The prize asks for `δ*` two-sided at `ε* = 2^{−128}`. Its **attack half** is the structured census: rung `8193` at the menu row, proved modulo
+  the distinctness ★ (O4), with the Klein family as the conjectural sharper bracket. Its **safety half** (O2, the uniform bound over all lines)
+  **is Assumption SR**, and Assumption SR follows from Conjecture B through the tube reduction and the shell law (§4 above). Under B the answer
+  point is pinned: `a* = ⌈c*(ρ) n / (2A)⌉` up to the polynomial, `A = log₂(ε*|F|)`; under Conjecture A (completeness of the structured list in
+  characteristic zero) the constant `c*(ρ)` is the finite variational formula of round note §189.
+- Where B is proved (§6) the prize's safety half is proved: below Johnson, for one odd condition, for ball windows to conductor 128, over the whole
+  group `F_p^×`, and on average over primes. Where it is not, the obstruction is the one described in §7: the cancellation among tilted directions
+  that no absolute bound sees, equivalently the count of ternary vectors in an ideal lattice of index `p^{⌈h/2⌉}`, first open at conductor 256.
+
 ## 4. The theorem
 
 **Theorem (conditional on (H)).** For `RS_k(μ_N)` over `F_p`, `b = log₂ p`, and every `λ`,
