@@ -408,6 +408,59 @@ Continuing §9.2 at conductor 512, `W = {1, 3, 5, 7}`, prize prime, surviving we
   exceptional-coordinate clause of inverse Littlewood–Offord. Recommended: close the edge, by (ii) if a field-descent argument can be made to work in the
   non-self-conjugate case, else by (i) through the Stickelberger test; then the conditional theorem is the deliverable above the edge.
 
+### 9.4 The edge, corrected and sharpened; and what is above it (2026-10-22) `[P]` unless marked
+
+**Two corrections to §9.3 `[X]`.**
+- *No balanced generator exists.* A balanced element `γ` (all `|σ(γ)|²` equal) has `γγ̄ = c ∈ Z`, so `N(γ) = c^{128}` is a 128th power; `𝔞_W(1−ζ)^j` has
+  norm `p^4·2^j`, never a 128th power. The bullet "if `𝔞_W = (γ)` with `γ` balanced" is vacuous, and the unit argument built on it proves nothing.
+  (Gauss and Jacobi sums are balanced, which is exactly why they generate products of about `128` conjugate primes, never four.)
+- *The Stickelberger test is decided by weight, and the answer is no.* Every element of the Stickelberger ideal of `Q(ζ_{512})` has coefficient sum
+  divisible by `128 = φ/2` (`θ_c = (c − σ_c)θ` has sum `128(c − 1)`, `512θ` has sum `128·512`; checked for `c = 3, 5, 7, 9, 255`), and the norm element
+  has sum `256`; the window indicator `θ_W` has sum `4`. So `θ_W ∉ S + Z·norm`: `𝔞_W = 𝔭^{θ_W}` is **not** principal for every prime, only for those `𝔭`
+  whose class lies in the proper subgroup `ker(θ_W) ⊂ Cl⁻`. Experiment item 10 of the spectral note is therefore resolved without computation.
+- *The defect factor.* The AM–GM defect is `D(x) = 2·log₂(s^{128}/N(x))`, twice the slack quoted in §9.3, so the autocorrelation thresholds there are low
+  by a factor two. Correct table below.
+
+**The edge at the prize prime, exactly.** `x ∈ 𝔞_W(1−ζ)^j` ternary of weight `s`, `N(x) = p^4 2^j`. Parity: `x ≡ s mod (1−ζ)`, so `s` even ⟺ `j ≥ 1`.
+Slack: `D(x) = 2(128 log₂ s − 4b) − 2j ≥ 0`. The full section `s = 256` is excluded by `v_{(1−ζ)} = 255`. What remains, with the second-order
+autocorrelation threshold `Σ_{τ≠0} C(τ)² ≲ D·ln 2·s²/128`:
+
+| `(s, j)` | `D` (bits) | `Σ_{τ≠0} C(τ)² ≲` | RMS `|C(τ)|` |
+|---|---|---|---|
+| (251, 0) | 1.86 | 634 | 1.6 |
+| (252, 1) | 1.33 | 456 | 1.3 |
+| (253, 0) | 4.79 | 1660 | 2.6 |
+| (254, 1) / (254, 2) / (254, 3) | 4.25 / 2.25 / 0.25 | 1484 / 785 / 86 | 2.4 / 1.8 / 0.6 |
+| (255, 0) | 7.70 | 2711 | 3.3 |
+
+`s = 250` is excluded outright (even, so `j ≥ 1`, but `D(250, 1) < 0`). Every surviving case requires **`𝔞_W` principal at `r`**, i.e. `[𝔭_r] ∈ ker(θ_W)`, a
+class-group coincidence of heuristic probability `1/|θ_W·Cl⁻|`, and in addition a generator of defect at most `7.7` bits, a near-odd-perfect ternary
+sequence of length 256 (binary parity: for a `±1` sequence `C(τ) ≡ 2 mod 4` at odd `τ`, giving `Σ ≥ 512`; with zeros this constraint disappears). So:
+> **cube emptiness at `(512, {1,3,5,7}, r)` holds unless `𝔞_W` is principal at `r` with a near-flat ternary generator; for every 256-bit prime it holds
+> unconditionally (§9.2); deciding principality at `r` is a class-group computation in degree 256 that is out of reach.**
+
+**Above the edge.** Fix the prize ratio `h_o = N_v/128` and let the conductor grow.
+- *AM–GM is scale-invariant and the cube is not.* The bound `s ≥ p^{4h_o/N_v} = p^{1/32} ≈ 250` does not move; the cube's circumradius² `N_v/2` grows. The
+  required improvement over AM–GM is a factor `N_v/500` in norm²: `2` at conductor 1024, `4` at 2048, `3·10^4` at the prize conductor. The Gaussian
+  heuristic for `λ_1(𝔞_W)²` is `≈ 7N_v`, so B_odd says `λ_1 ≥ GH/3.7` for the ideal lattice, a weak SVP lower bound that no theorem provides.
+- *Archimedean information dies at about conductor 1600.* Excluding a ternary `x` by its norm needs AM–GM defect `≥ (N_v/4) log₂(N_v/500)`, i.e.
+  geometric-mean spectral flatness `≤ √(500/N_v)`. Random ternary sequences have geometric-mean flatness `e^{−γ} ≈ 0.56`, so for `N_v > 1600` **typical**
+  ternary vectors have norm above `p^{h_o}` and nothing archimedean can exclude them. What excludes them must be the arrangement of their zeros among
+  the conjugate primes, i.e. `p`-adic structure, which is B.
+- *The class-group framing and its margin.* A ternary `x ∈ 𝔞_W` has `(x) = 𝔞_W 𝔟` with `N(𝔟) = N(x)/p^{h_o} ≤ 2^{slack}`, slack `(N_v/4) log₂(N_v/500)`
+  bits (`264` at 1024). So B_odd(`N_v`) says no smooth twist `𝔞_W 𝔟` of that size is principal with a ternary generator. The number of ideals of norm
+  `≤ 2^{slack}` against `h⁻(Q(ζ_{N_v}))` (about `2^{420}` at 1024) gives a heuristic margin of order `150` bits at conductor 1024, shrinking with the
+  conductor and gone at the prize conductor, where smooth ideals cover every class; there only the ternary-generator condition remains, which is
+  Siegel-type equidistribution of the ternary cube across the Arakelov class group, not a counting statement.
+- *Field size does not move the ratio.* Heights cover `g ≥ log₂(N/2)/(2b)` and the structured threshold is `g* = c*(ρ)/(2(b−λ))`; their ratio
+  `log₂(N/2)/c*(ρ) ≈ 6` at `N = 2^{24}`, rate ½, is independent of `b`. A larger field raises the edge conductor `2^{b/32+1}` but not the fraction of the
+  margin that heights control.
+
+**How to work with it `[D]`.** Below the edge: theorems (§9.2). At the edge: the residual is one class-group statement; the honest options are to
+leave it as the single named coincidence or to attack principality of `𝔭^{θ_W}` for `θ_W` of weight 4 by the Iwasawa-module structure of `Cl⁻`, which would
+settle it for all primes if `θ_W·Cl⁻` could be shown to be all of `Cl⁻`-sized, i.e. if the kernel is small. Above the edge: the problem is `p`-adic and
+Siegel-type, and the conditional theorem is the deliverable; the one quantitative handle is the class-group margin, which is a heuristic, not a proof.
+
 **Consequences.** If B holds: a Sanov theorem for Reed–Solomon codes on 2-power subgroups, hence value-set statistics of odd polynomials on `μ_N`
 at exponential precision, equidistribution of ternary vectors modulo the interval ideals, a sum-product statement for 2-power subgroups at
 exponential strength, the prize's safety half, and FRI soundness up to the structured threshold. If B fails: a prime `p` and a conductor `N` at
