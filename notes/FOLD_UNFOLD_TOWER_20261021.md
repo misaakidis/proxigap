@@ -1048,6 +1048,44 @@ norm, residues mod 8) has now been shown not to decide it. The structured part o
 about the records of pair-free sets, `(CL)` archimedean and `(RR_mid)` arithmetic, both exact, both verified exhaustively to `N = 32`,
 neither proved. The prize is not proved.
 
+### 3.2.28 Squared balance: multiplicities for every set from the doubling, and the two-line proof at size 4 `[P]`
+
+**The problem with the plain balance.** `e_r(G) = 0` is, by Lam–Leung, a perfect antipodal matching of the `C(2r, r)` subset
+products `y_T`, all with weight one; the mirror theorem of §3.2.22 closed because the symmetry collapsed subsets into words of
+different weights. The doubling supplies weights for every set: `e_r(G)² = Σ_(T,T') y_T y_(T')`, and the monomial `x^m`,
+`m ∈ {0,1,2}^(2r)`, `|m| = 2r`, is reached by `C(|U|, |U|/2)` ordered pairs, `U = {i : m_i = 1}`.
+
+**Theorem (squared balance) `[P]`.** Let `|G| = 2r` and, for disjoint `t`-subsets `T_0, T_2 ⊂ G`, let `R_t(v) = #{(T_0, T_2) :
+y_(T_2)/y_(T_0) = v}` (so `R_0(v) = [v = 1]`, `R_1(v)` the quotient multiplicity `#{(j,i) : x_i = v x_j}`, and `R_t(v) = R_t(1/v)`).
+Put
+
+    F(v) = Σ_(t=0)^(r) C(2r − 2t, r − t) · R_t(v),      v ∈ μ_N.
+
+Then `e_r(G) = 0  ⟺  F(v) = F(−v) for every v  ⟺  F factors through the fold μ_N → μ_N/±1`. (The weight of `x^m` is
+`F(x^m/y_G)` with `|T_0| = |T_2| = t` the zero and two positions of `m`; apply Lam–Leung to `e_r² = Σ_m wt(m) x^m`, all weights
+positive, and use `e_r² = 0 ⟺ e_r = 0`.) In words: *a zero of the middle record requires the weighted quotient-representation profile
+of disjoint subset pairs to be the same on the two lifts of every base quotient*; the weights fall from `C(2r, r)` at `t = 0` by a
+factor about `4` per step.
+
+**The top equation `[P]`.** At `v = ±1`, with `A_t` (resp. `E_t`) the number of ordered disjoint `t`-pairs with antipodal (resp.
+equal) products,
+
+    Σ_(t=1)^(r) C(2r − 2t, r − t) · (A_t − E_t) = C(2r, r),
+
+and for pair-free `G` the `t = 1` terms vanish. **Size 4 in two lines:** for pair-free `{a, b, c, d}` the equation reads
+`A_2 − E_2 = 6`, so all three bipartitions into pairs are antipodal, `ab = −cd`, `ac = −bd`, `ad = −bc`; multiplying the first two
+gives `a² = d²`, a pair or a repeat. Hence `(K1)` at the even middle of size 4, for every `N`, from the top equation alone. At the
+quotient points `v = x_a/x_b ≠ 1` the equation is `C(2r−2, r−1) R_1(v) = Σ_(t≥2) C(2r−2t, r−t)(R_t(−v) − R_t(v))`, so every
+quotient of two points must be compensated by antipodal relations among larger disjoint subsets; summing over the `2r(2r−1)`
+quotients gives a counting contradiction at `r = 2` for sets with no antipodal 2-products, and no contradiction by counting alone
+from `r = 3` on, where the compensating terms are more numerous than the quotients.
+
+**What the doubling tower gives and does not.** The identity `e_r(G)² = e_r(S) + 2X`, `S = G²`, `X ≡ P(r) (mod π)` with `P(r)` odd
+iff `r` is a power of 2, forces `v_π(e_r(S)) = M` exactly for a zero `G` when `r` is a power of two and `≥ M + 1` otherwise; iterated
+down the tower it reproduces only the parity `2 | C(2r, r)` at the bottom and never a contradiction, in agreement with the corpus.
+The squared balance is therefore a new exact system with weights, closing size 4 uniformly and giving the necessary condition above
+for every size; it is not a proof of `(K1)`. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
