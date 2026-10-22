@@ -1373,6 +1373,45 @@ to the 2-adic digits. At odd `p` the first digit already carries a linear layer 
 solvable. The base conjecture therefore has two faces: at odd primes a linear-algebra statement over `F_p` with a large structural
 margin, at `p = 2` an unbounded 2-adic tower. The prize is not proved.
 
+### 3.2.36 The mod-`p` statement in the polynomial ring: four exact forms of `(S_p)` and the structure of the layer-2 map `[P]`
+
+**Form 1, divisibility.** Let `b_i ∈ [0, N)` be the exponents of a fold-injective set (distinct mod `Q`) and
+`Ψ_r(t) = Σ_(|T|=r) t^(b(T)) ∈ Z[t]`. Since `Z[ζ_N]/(p) = F_p[t]/Φ_N(t)` and `Φ_N(t) ≡ (t − 1)^(φ(N)) (mod p)`,
+
+    (S_p)   ⟺   ord_(t=1) Ψ_r(t) < φ(N) = (p − 1)Q   in F_p[t].
+
+The order of vanishing at `t = 1` is the first `j` with a nonzero binomial moment `Σ_T C(b(T), j) (mod p)`, and by Lucas these moments
+for `j < N` depend on `b(T) mod N` only; the moments with top digit `j_(k−1) ≤ p − 2` are exactly those required, and the functions
+`c ↦ C(c, e)`, `e ≤ p − 2`, span the complement of the constants on `Z/p`, so **`ord ≥ φ(N)` iff every fibre distribution
+`c ↦ c_r(m' + Qc)` is constant mod `p`**, the criterion of §3.2.31 recovered from the polynomial side.
+
+**Form 2, the two-variable expansion.** With `b_i = β_i + Q τ_i`, `T := t^Q`, `T − 1 = (t−1)^Q` in `F_p[t]`, and `τ(T) = Σ_(i∈T) τ_i`
+as an integer,
+
+    Ψ_r(t, T) = [u^r] ∏_i (1 + u t^(β_i) T^(τ_i)) = Σ_(j ≥ 0) (T − 1)^j A_j(t),      A_j(t) = Σ_T C(τ(T), j) t^(β(T)),
+
+and writing each `A_j` in base `t^Q − 1` with digits `A_(j,i)` of degree `< Q`, the `(t^Q − 1)`-adic digits of `Ψ_r` are
+`B_n = Σ_(i+j=n) A_(j,i)`; layer `n + 1` of §3.2.32 is `B_0 = ⋯ = B_n = 0`. In particular `B_0 = Ψ̄_r(S̄)` (the base's subset-sum
+element), the class-carry element is the second digit of the base polynomial, `K = A_(0,1) = (Π_r/(t^Q − 1)) mod (t^Q − 1)` where
+`Π_r = Σ_T t^(β(T))`, and `B_1 = K + Π_r^τ mod (t^Q − 1)` with `Π_r^τ = Σ_T τ(T) t^(β(T))`. For `p = 3`: `(S_3) ⟺ (t^Q − 1)²` never
+divides `Π_r + (t^Q − 1) Π_r^τ`.
+
+**Form 3, the Frenkel expansion mod `p`.** With `t = 1 + s` and `δ_i = (1+s)^(b_i) − 1`, `ord_s δ_i = p^(v_p(b_i)) =: ν_i`,
+
+    Ψ_r(1 + s) = Σ_(k=0)^(r) C(g − k, r − k) e_k(δ_1, …, δ_g)   in F_p[s],
+
+where the binomial coefficients are `0` or units. Fold-injectivity in these terms: at most `Q/p^a` of the `ν_i` are `≥ p^a` for
+`a ≤ k − 2`, and at most one is `≥ Q`. The leading form of `e_k(δ)` at its minimal order is the `k`-th elementary symmetric function of
+the leading digits of the minimal-order points, `[u^k] ∏_(c=1)^(p−1) (1 + cu)^(n_c) (mod p)` with `n_c` the number of such points with
+leading digit `c`: a Krawtchouk value mod `p` (`(1+u)^(n_1)(1−u)^(n_2)` at `p = 3`). Ties between different `k` are the whole
+difficulty, exactly as at `p = 2`, but the target here is only `ord < (p−1)Q`, not finiteness.
+
+**Form 4, the layer-2 map.** `Σ_i τ_i V_i = Σ_(n ≥ 1) (−1)^(n−1) Ψ̄_(r−n)(S̄) · p_n^(τ)`, with `p_n^(τ) = Σ_i τ_i t^(n β_i) ∈ F_p[Z/Q]`
+the `τ`-weighted power sums of the base. The kernel of `τ ↦ Σ τ_i V_i` contains the all-ones vector (`Σ_i V_i = r Ψ̄_r = 0` under
+layer 1) and the Galois vector `β̄` (bottom digits), and the spaces of `n`-th powers shrink along the tower,
+`dim span{t^(n β_i)} ≤ Q/p^(v_p(n))`. `(S_p)` says the class-carry element `K` is never in the image for a fold-injective base with
+layer 1; task RK measures the rank and the distance. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
