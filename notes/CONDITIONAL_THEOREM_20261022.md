@@ -351,6 +351,39 @@ still far from the exponential statement, but the first anti-concentration resul
 controlled by complete sums, and the Sanov statement is the Konyagin–Pappalardi count; (d) becomes vacuous there (`n = p − 1`). The subgroup is
 precisely the case where (d) has content and Weil has none.
 
+### 9.2 The knife-edge at conductor 512: heights plus one 2-adic bit (2026-10-22) `[P]`
+
+Setting: `d` a 2-power conductor, `W` **any** set of `h_o` odd frequencies modulo `d` (interval or not), `p ≡ 1 mod d`, `𝔞_W = Π_{k∈W} 𝔭_k ⊂ Z[ζ_d]`
+of norm `p^{h_o}`, degree `φ = d/2`. A pair-free set `T` is a ternary vector `x` of weight `s ≤ d/2` with Parseval `Σ_σ |σ(x)|² = φ·s`.
+
+**Theorem (heights to the full section).** If `x ∈ 𝔞_W` is nonzero then AM–GM gives `s ≥ p^{4h_o/d}`. Hence, whenever
+> **`p^{4h_o/d} ≥ d/2`**, i.e. `h_o·b ≥ (d/4)·log₂(d/2)`,
+the only possible ternary vectors in `𝔞_W` are the **full sections** (`s = d/2`, every diameter a singleton), and these are excluded by the
+prime above 2: a full section `x = Σ_{e<d/2} s_e ζ^e` satisfies `x ≡ Σ_{e<d/2} ζ^e = 2/(1−ζ) mod 2`, so `v_{(1−ζ)}(x) = φ − 1` exactly and
+`N(x) ≥ 2^{φ−1} p^{h_o} > (d/2)^{φ/2} ≥ N(x)`, a contradiction. **So `𝔞_W` contains no nonzero ternary vector: no nonempty pair-free subset of
+`μ_d ⊂ F_p` has vanishing power sums at the frequencies in `W`.** (Checked at `d = 32`, `h_o = 1`: at `p = 97` the count is `443 776`, the random
+value; at the first prime `≡ 1 mod 32` above `2^{32}`, where the theorem applies, the count is `0`.)
+
+**At the prize ratio** `h_o = d/128` the condition reads `p^{1/32} ≥ d/2`, i.e. **`d ≤ 2^{b/32 + 1}`**: conductor `512` for `b ≥ 256`, conductor `256` for
+`b = 255`. For any 256-bit prime with `μ_{512} ⊂ F_p` the odd prize-ratio window at conductor 512 is therefore **proved empty**, interval or ball alike.
+At BLS12-381 (`b = 254.86`) the bound is `p^{1/32} = 249.7`, and weights `250` to `255` survive AM–GM by at most `3.9` bits.
+
+**What survives forces principality.** For a surviving `x` (weight `250 ≤ s ≤ 255` at the prize prime), `N(x) = p^4·m` with `m ≤ 2^{3.9} < 15`, so
+`(x) = 𝔞_W·𝔟` with `N(𝔟) = m < 15`; the only ideals of `Z[ζ_512]` of norm below `7681 = 15·2^9 + 1` are the powers of `(1−ζ)` (an odd `ℓ` has
+residue degree `ord_{512}(ℓ)`, so norm `≥ min(7681, 3^{128})`). Hence
+> **a ternary vector in `𝔞_W` at conductor 512 at the prize prime exists only if `𝔞_W·(1−ζ)^j` is principal for some `j ≤ 3`, with a generator whose
+> conjugates are nearly balanced (AM–GM defect `≤ 3.9` bits over 256 embeddings).**
+In class-group terms `𝔞_W = 𝔭^{θ_W}`, `θ_W = Σ_{k∈W} σ_k^{−1} ∈ Z[G]`, `G = (Z/512)^×`. If `θ_W` lies in the Stickelberger ideal `S` (modulo the norm
+element), `𝔞_W` is principal for **every** prime, with a generator that is a product of Jacobi sums (whose prime factorisations are the carry sets
+`{t : {at/d} + {bt/d} ≥ 1}`); if not, `𝔞_W` is principal only when the class of `𝔭` lies in a proper subgroup of `Cl⁻`, which for one prime is a
+class-group statement we cannot decide. Membership of `θ_W` in `S` is a finite integer-lattice question in `Z^{256}` (experiment request below).
+Either way the first open ball-free instance at the prize ratio is now: *a near-balanced ternary generator of `𝔞_{1,3,5,7}(1−ζ)^j` in `Z[ζ_512]`
+at `r`*, and for every 256-bit prime the instance is closed.
+
+**Reading.** The heights regime for the odd window ends exactly at `d = 2^{b/32+1}`, the full section is always one 2-adic bit beyond its edge, and
+the first conductor past the edge reduces to principality of a product of four conjugate primes. Past that, at conductor 1024 and beyond, the AM–GM
+slack is hundreds of bits and no principality conclusion follows; that is where B proper begins.
+
 **Consequences.** If B holds: a Sanov theorem for Reed–Solomon codes on 2-power subgroups, hence value-set statistics of odd polynomials on `μ_N`
 at exponential precision, equidistribution of ternary vectors modulo the interval ideals, a sum-product statement for 2-power subgroups at
 exponential strength, the prize's safety half, and FRI soundness up to the structured threshold. If B fails: a prime `p` and a conductor `N` at
