@@ -480,6 +480,68 @@ condition of §3.2.10 is its reduction modulo 2, where the signs disappear.
 a tie; the base conjecture is the one statement that is not an identity but the absence of one. Its honest standing: extreme layers
 proved, all sizes `≤ 8` at `32` and `64` exhaustive, the alternating-sheet form as the object on which an invariant has to be found.
 
+### 3.2.13 The technique to invent: a carry calculus at the horizon (Kummer for pair-free sets) `[P]` for arcs, `[C]` in general
+
+**The thinking model in one sentence.** A record of a set of `2^K`-th roots of unity is divisible by the uniformiser `π = 1 − ζ` once
+for every carry in a binary addition, each carry at rung `j` costing `2^(j−1)`; the record vanishes only when a carry reaches the
+horizon rung `K`, whose cost is infinite; a pair-free set is exactly a set with no horizon rung. The elegant proof of `(K1)` is the
+calculus that makes the first clause true for every pair-free set and not only for arcs.
+
+**The arc theorem, proved.** Let `ζ` be a primitive `N = 2^K`-th root of unity, `M = N/2`, `π = 1 − ζ`, so `v_π(2) = M` and
+`v_π(1 − ζ^b) = 2^(v_2(b))` for `b ≢ 0 (N)`. For the arc `A_n = {1, ζ, …, ζ^(n−1)}` the `q`-binomial theorem gives
+`e_r(A_n) = ζ^(r(r−1)/2) [n choose r]_ζ`, and the cyclotomic factorisation
+`[n choose r]_q = ∏_d Φ_d(q)^(ε_d)`, `ε_d = ⌊n/d⌋ − ⌊r/d⌋ − ⌊(n−r)/d⌋ ∈ {0,1}`, evaluated at `q = ζ`, has `Φ_d(ζ)` a `π`-unit unless
+`d = 2^j`, where `v_π(Φ_(2^j)(ζ)) = 2^(j−1)` for `1 ≤ j ≤ K−1` and `Φ_(2^K)(ζ) = 0`. Since `ε_(2^j) = 1` exactly when the binary
+addition `r + (n−r)` carries into bit `j`,
+
+    v_π(e_r(A_n)) = Σ_(j=1)^(K−1) 2^(j−1) · c_j(r, n−r),      c_j = carry into bit j,      e_r(A_n) = 0  ⟺  c_K = 1  ⟺  n ≥ N.
+
+Three readings. (i) It is Kummer's theorem with the integer weight of a carry, `v_π(C(n,r)) = M · Σ_j c_j`, replaced by the fold weight
+`2^(j−1)`: the integer binomial sees every carry at horizon weight `M = 2^(K−1)`, the record at `ζ` sees rung `j` at weight `2^(j−1)`,
+the two agree at the horizon, and the ratio `2^(K−j)` is the fold multiplicity of rung `j`. (ii) The rung weights form the geometric
+series `1 + 2 + … + 2^(K−2) = M − 1 = v_π(2) − 1`: a pair-free arc (`n ≤ M < N`) can carry at every rung below the horizon and its
+record is then exactly one step short of being even, `e_1(A_M) = 2/(1−ζ)`; summed to infinity the series is the 2-adic zero. This is the
+geometric-series thesis of the campaign in valuation form. (iii) Chebotarëv at prime order `p` is the one-rung case: `v_π(1 − ζ_p^b) = 1`
+for every `b ≢ 0`, all root differences sit on the same rung, and Frenkel's expansion has a single leading form, a Vandermonde in
+exponents that are distinct mod `p`. At `2^K` the differences `x/x_0 − 1`, `x ∈ G`, sit on rungs `1, …, K−1` (valuations
+`1, 2, …, M/2`), the leading form at rung 1 is a Vandermonde in exponents mod 2, which vanishes, and one has to descend the ladder.
+That is the whole difficulty of the prime-power case, and the reason the pair-free condition is the right hypothesis: it says the
+ladder stops one rung below the horizon.
+
+**The scale lemma `[P]`.** For pair-free `G` and any base point `x_0 ∈ G`, every `x ∈ G ∖ {x_0}` has `v_π(x/x_0 − 1) = 2^(v_2(b−b_0))
+≤ M/2`, and at most `M/2^j − 1` points have valuation `≥ 2^j`. Proof: pair-free means the exponents are distinct mod `M`, so
+`v_2(b − b_0) ≤ K−2`, and residues mod `2^j` have at most `M/2^j` representatives among exponents distinct mod `M`. So the Newton
+polygon of `E_G` expanded at any of its own roots is known exactly: its slopes are the rung weights, none is the horizon, and the
+roots of a pair-free set are all closer to one another than `2` is to `0`.
+
+**The twisted convolution and the tie problem.** Decimation in frequency (§3.2.12) writes `G = G_0 ⊔ ζ G_1` with `G_0, G_1 ⊂ μ_M`
+pair-free in `μ_M`, and
+
+    e_r(G) = Σ_i e_i(G_0) · ζ^(r−i) · e_(r−i)(G_1).
+
+By induction every term is nonzero; the record vanishes only if the terms of minimal valuation cancel. The twist `ζ^(r−i)` is a unit,
+so it does not move valuations; it moves leading digits, and `ζ^j − 1` has valuation `2^(v_2(j))`: two tied terms with twists `ζ^j`,
+`ζ^j'` are separated at depth `2^(v_2(j−j'))`, one rung down. This is the unfold step: a tie at rung `j` is decided at rung `j−1`.
+
+**The two lemmas the proof needs.** (S) the scale lemma, proved; (NT) the no-tie lemma `[C]`: in the twisted convolution of a pair-free
+set, the terms of minimal valuation either are unique or are separated by the twist strictly before the horizon, so that
+`v_π(e_r(G)) < ∞`. When `G` has an antipodal pair the tie is exact and is never separated, which is the fold identity
+`e_r = e_r(G') − x² e_(r−2)(G')`; (NT) says pair-freeness is the only way a tie survives to the horizon.
+
+**What the general carry calculus has that the arc does not.** Writing `e_r(G) = Σ_m c_r(m) ζ^m`, a multiplicity `c_r(m) ≥ 2`
+(two `r`-subsets with the same exponent sum) is an integer carry of weight `M`; the arc hides these in its product formula, which is why
+its depth stays below `M`, while the corpus has pair-free records divisible by 4, depth `≥ 2M`, for non-arcs. So the formula to
+invent has two kinds of carries, cyclotomic carries at weights `2^(j−1)` from the exponent arithmetic and integer carries at weight `M`
+from coincident subset sums, and the statement to prove is that their total is finite exactly when no exponent coincidence is antipodal.
+The right coordinates are the sheet polynomials of §3.2.12: the 2-adic digits of `Ψ_r(z) mod (z^M + 1)` reduced mod 2 are polynomials
+in `F_2[z]`, `z^M + 1 ≡ (1+z)^M`, and `v_π(e_r(G)) = min_k [kM + v_(1+z)(digit_k)]` as long as the minimiser's digit is not divisible by
+`(1+z)^M`; a digit divisible by `(1+z)^M` is a carry into the next 2-adic digit. The pair-free arc is the case where no digit beyond the
+first is ever needed.
+
+**Status.** Arc theorem `[P]` (it is the cyclotomic factorisation of the Gaussian binomial, read at `q = ζ`); scale lemma `[P]`;
+the no-tie lemma `[C]` is the one technique to invent, and it is a statement about one rung at a time, so it is the kind of statement
+the fold/unfold induction can carry. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
