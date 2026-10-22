@@ -1572,6 +1572,38 @@ inputs for a proof are the one-point recursion `Π_r(B) = Π_r(B∖β) + t^β Π
 by cancellation, the truncation law (digits below `Q` are the fold), the arc depths `v_π([Q choose j]_ζ) = Q − p^(v_p(j))`, and the
 puncture ladder. The prize is not proved.
 
+### 3.2.42 The two-defect sector sets in closed form, the ratio form of `(G*)`, and where the odd-prime proof now stands `[P]` + `[T]`
+
+**Proposition (two defects in the sector) `[P]`.** Let `B = [0, Q) ∖ {a, b}`, `δ = a − b`, `p` any prime. By partial fractions
+`S_r(B) = Σ_(j=0)^(r) (−1)^j h_j(t^a, t^b) S_(r−j)([0, Q))`, where `S_s([0,Q)) = t^(s(s−1)/2) [Q choose s]_t` has
+`ord_(t=1) = Q − p^(v_p(s))` for `0 < s < Q` (the arc theorem in `F_p[t]`: `Φ_(p^i)(t) ≡ (t−1)^(φ(p^i))`, every other `Φ_d(1)` is a unit),
+hence `≥ Q − Q/p` for `0 < s < Q`, while the `j = r` term is the `q`-integer `t^(br) [r+1]_(t^δ)` of order
+`p^(v_p(δ)) (p^(v_p(r+1)) − 1)`. Therefore
+
+    D(B, r) = p^(v_p(δ)) · (p^(v_p(r+1)) − 1)      whenever this is  < Q − Q/p,
+
+and otherwise `D(B, r) ≥ Q − Q/p` is decided by cancellation among the `q`-binomial terms (the carry regime). Measured at `p = 3`,
+`N = 81`: the formula holds for every pair `(a, b)` and every `r` with value below `Q` (`8721` values), and the sole carry-regime case,
+`v_3(δ) = 2`, `r ∈ {8, 17}`, is exactly the deepest family with `D = Q + Q/3 − 6`. So the deep records of the sector arise when both
+the defect separation and `r + 1` are highly `p`-divisible, the `q`-integer term sinks below the `q`-binomial floor, and the depth is
+set by the carries of the `q`-binomials: the `q`-integer analogue of the arc depth `Q − p^(v_p(r))`.
+
+**The ratio form, measured to be exact `[T]`.** In every `(pair, β)` at `p = 3` (`26 352` at `N = 81`, `350 730` at `243`,
+`3 982 284` at `729`), `ord S_r(B∖β) = ord S_(r−1)(B∖β)`, so `ρ_β = S_r(B∖β)/S_(r−1)(B∖β)` is a unit power series and
+`ord_s(ρ_β + t^β) = D(B, r) − D(B∖β, r)` exactly; its maximum is `0.963Q, 0.963Q, 0.984Q`, always below `Q`: this is `(G*)`, with
+margin `Q − max`. The puncture ladder holds exactly after re-centring at a defect point on near-full bases (`D(B∖β, r) = D_0 p^(v_p(β−a))`
+until capped at `D`), and not on small bases where the minimum spreads over several `p`-adic classes; the margin at `N = 81` depends only
+on the `(g, r)` class, takes the values `1, 2, 3, 4`, and `D_0 = g mod 9` in every class. So the only general statement is margin `≥ 1`,
+and `1` is attained (`g = 22`).
+
+**Where the odd-prime proof stands.** `(K1)_FI` at odd `p` ⟸ `(S_p)` ⟸ `(G*)`: *for `B ⊂ [0, Q)` and `β ∈ B`,
+`ord_(t=1) S_r(B) < Q + ord_(t=1) S_r(B ∖ β)` in `F_p[t]`*, equivalently `ord_s(ρ_β + t^β) < Q`. It is proved in the formula regime of
+the two-defect sector sets (there `D < Q`), it is measured without exception to `N = 729`, its sharp constant is `1`, and the structure
+behind it in the explicit families is the competition between a `q`-integer term carrying `p^(v_p(δ))(p^(v_p(r+1)) − 1)` and the
+`q`-binomial floor `Q − Q/p`. A proof for every `B` would have to control `ord(ρ_β + t^β)` for a unit ratio of consecutive records of
+an arbitrary sector set; the inputs are now all exact: one-point recursion, equal punctured depths at `r` and `r − 1`, the arc depths, the
+truncation law, the ladder on near-full bases. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
