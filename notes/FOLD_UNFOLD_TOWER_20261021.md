@@ -1299,6 +1299,42 @@ divisibility `E_Ĝ^(≤ r) ≡ (defect polynomial) · R (mod X^(r+1))`, against 
 truncation divisible by any product of its own linear factors with a small quotient, is the statement in its most concrete form; it is
 not proved. The prize is not proved.
 
+### 3.2.34 The layer tower measured, and the horizon induction as Newton divided differences `[T]` + `[P]`
+
+**Measured (task LT, scratch `lt_tower/`).** The three layer formulas of §3.2.32 hold with `0` counterexamples at `N = 16, 32, 64`
+(every pair-free set at `32`; every base and section at `64` for `g ≤ 8`, every base for `g ≤ 10` and `g ≥ 27`, sampled between), and
+the full base `Z/M` never reaches depth `M` (maxima `7, 15, 31`), the full-base theorem confirmed. Structure of the tower: layer 1 is rare
+(`0.108%` of `(base, r)` pairs at `N = 32`, never at `g = 2^k − 1`); at `N ≤ 32`, and at `N = 64` for `g ≤ 10`, **every** layer-1 system
+has an inconsistent layer 2 (ranks `3–9`), so no section reaches depth `2M`; consistent layer-2 systems occur **only at even `g ≥ 18` and
+only at the middle `r = g/2`**, with ranks `6–14`, and then exactly `2^(g − rank)` sections reach depth `2M`; layer 3 is reached by
+exactly one base at `N = 64` (`g = 24`, tower `2^24 → 2^15 → 32 → 0`, depth `102 = 3M + 6`), and every other consistent base dies at
+layer 3 (`2^g → 2^(g−rank) → 0`). The deepest sections are the near-full middles: `Z/32 ∖ {15, 31}` at `r = 15` (depth `64`) and
+`Z/32 ∖ {13, 27, 29, 31}` at `r = 14` (depth `78`). So at `p = 2` the whole difficulty sits in near-full bases at the middle record,
+exactly the regime of the prize (`|T| ≈ M`), and everywhere else the tower is empty by layer 2 at the sizes tested.
+
+**The horizon induction as divided differences `[P]`.** Let `Ĝ` be a complete section (`|Ĝ| = M`, a square-root factor of `1 − X^N`)
+and `D ⊂ Ĝ` a defect set of size `d`. Partial fractions `1/∏_(δ∈D)(1 + δX) = Σ_δ λ_δ/(1 + δX)`, `λ_δ = δ^(d−1)/∏_(δ'≠δ)(δ − δ')`, give
+
+    e_r(Ĝ ∖ D) = Σ_(δ ∈ D) λ_δ e_r(Ĝ ∖ δ) = f_r[D],      f_r(x) = x^(d−1) e_r(Ĝ ∖ x),
+
+the `(d−1)`-th Newton divided difference over the nodes `D` of the one-defect record function, and
+`e_r(Ĝ ∖ x) = Σ_n (−x)^n e_(r−n)(Ĝ) = (−x)^r E_Ĝ^(≤ r)(−1/x)`: **the one-defect records are the truncations of the complete
+section's polynomial evaluated at its own roots `−1/x`**, and they are `π`-units because `C(M − 1, r)` is odd. Hence:
+
+* `d = 0`: the full-base theorem (orbit parity), depth `< M`;
+* `d = 1`: `e_r(Ĝ ∖ x) ≡ 1 (mod π)`, Lucas;
+* `d = 2`: `e_r(Ĝ ∖ {x_1, x_2}) = (x_1 e_r(Ĝ∖x_1) − x_2 e_r(Ĝ∖x_2))/(x_1 − x_2)`, so `(K1)` at size `M − 2` is the statement that
+  **`x ↦ x^(r+1) E_Ĝ^(≤ r)(−1/x)` is injective on `Ĝ`** for every complete section and every `r`; equivalently the polynomial
+  `P_(r+1)(y) = Σ_(k ≤ r+1) e_k(Ĝ) y^(r+1−k)` takes distinct values at the points `−δ`, `δ ∈ Ĝ`. This is the regime of the deepest
+  records (flipped wall pairs), open;
+* general `d`: `e_r(Ĝ ∖ D) = 0` iff the interpolation polynomial of `f_r` at the `d` nodes has degree `≤ d − 2`, i.e. iff `d` points of
+  `Ĝ` see the degree-`(r+d−1)` polynomial `x^(d−1)(−x)^r E_Ĝ^(≤ r)(−1/x)` as a polynomial of degree `d − 2`.
+
+So the induction from the horizon is an induction on the defect size through Newton divided differences of one proved object, the
+truncations of a complete section at its own roots, and its first open step is an injectivity statement at `d = 2`. The complete sections
+carry the arithmetic `E_Ĝ(X) E_Ĝ(−X) = 1 − X^N`, `E_Ĝ ≡ (1 + X)^M (mod π)`, and `e_k(Ĝ)` of depth `< M`; the step has to turn these into
+a separation of the values of a truncation at distinct roots. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
