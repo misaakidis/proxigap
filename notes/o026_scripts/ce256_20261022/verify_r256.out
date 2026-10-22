@@ -1,0 +1,15 @@
+[r256] N=256 K=128 p=52435875175126190479447740508185965837690552500527637822603658699938581184513 (255 bits) omega=21071158244812412064791010377580296085971058123779034548857891862303448703672
+(i)  all 128 rows in L: True;  |det| = 52435875175126190479447740508185965837690552500527637822603658699938581184513;  |det| == p: True
+(ii) full enumeration at radius^2 128.0: Gaussian-heuristic node estimate 2^100.67
+     refused: infeasible (pass --force to try anyway). NOTHING CERTIFIED by enumeration.
+(iii) shortest vectors found by reduction (19 listed):
+     norm2=242 weight=87 maxabs=3 ternary=False member=True
+     norm2=242 weight=89 maxabs=4 ternary=False member=True
+     norm2=247 weight=96 maxabs=4 ternary=False member=True
+     norm2=247 weight=96 maxabs=4 ternary=False member=True
+     norm2=254 weight=96 maxabs=3 ternary=False member=True
+     norm2=263 weight=97 maxabs=3 ternary=False member=True
+     norm2=280 weight=90 maxabs=6 ternary=False member=True
+     norm2=283 weight=96 maxabs=4 ternary=False member=True
+     norm2=300 weight=99 maxabs=4 ternary=False member=True
+     norm2=300 weight=101 maxabs=4 ternary=False member=True

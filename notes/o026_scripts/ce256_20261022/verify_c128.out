@@ -1,0 +1,6 @@
+[c128] N=128 K=64 p=52435875175126190479447740508185965837690552500527637822603658699938581184513 (255 bits) omega=3535074550574477753284711575859241084625659976293648650204577841347885064712
+(i)  all 64 rows in L: True;  |det| = 52435875175126190479447740508185965837690552500527637822603658699938581184513;  |det| == p: True
+(ii) full enumeration at radius^2 64.0: Gaussian-heuristic node estimate 2^5.53
+     COMPLETE (unpruned) enumeration: 0 vectors (up to sign) with ||v||^2 <= 64.0, all members of L; ternary among them: 0; nodes 91
+(iii) shortest vectors found by reduction (1 listed):
+     norm2=1162 weight=56 maxabs=9 ternary=False member=True

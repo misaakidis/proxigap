@@ -448,6 +448,26 @@ and nothing about the major-arc conductor `512`, where `2^{151}` ternary vectors
 ternary vector of `𝔮`, an accident at conductor 256 where the random count is `2^{−52}`: a genuine anomaly of the prime `r` and the first
 counterexample to the random model at a prize-shaped prime. No computation is proposed in this note; whether to run one is the user's decision.
 
+**Measured, 2026-10-22 `[T]`/`[M]` (experiment lane, package `notes/o026_scripts/ce256_20261022/`, harness `o026wm`; an independent run in this
+session with a different `ω` gave the same trajectory, `338` at BKZ-40).** `ω = 5^{(r−1)/256}`.
+- Pipeline: at a 40-bit prime `≡ 1 mod 256` BKZ-40 finds a ternary vector of norm² `8` (GH `12`), as it must.
+- Conductor 128 (dim 64): complete unpruned enumeration certifies **no nonzero vector of norm² `≤ 700`** (`2^{29.9}` nodes, 137 s; heights give
+  `> 64`); best found `1162` against GH `1017`.
+- Conductor 256 (dim 128): BKZ trajectory of the best norm² `1500, 640, 482, 365, 342, 263, 247, 242` at LLL and blocksizes `20, 30, 40, 50, 60, 65, 70`
+  (`9013` s), on the Chen–Nguyen model (`251` predicted at 70; GH reached only at blocksize `≈ 128`). **No ternary vector anywhere; two independent
+  vectors of norm² `242`, `1.95 × GH`.** Full unpruned enumeration at radius² `128` needs `2^{100.7}` nodes from the BKZ-70 basis (`2^{91.9}` from an
+  HKZ basis), about `1.6·10^{16}` CPU-years at the measured `3.9·10^6` nodes/s; the shift symmetry saves at most `2^7`; ternary meet-in-the-middle costs
+  `3^{64}`. Pruned runs found nothing (probabilistic only). **Nothing is certified at conductor 256; no counterexample exists among the short
+  vectors seen.** Expected points with norm² `≤ 128`: `7.2`, hence about `2.4 %` chance that any exist (they come in orbits of 256); expected ternary
+  vectors `2^{−52}`.
+- The same report measured the coset lumpiness of §5.97/§5.9995 at 33-bit primes: `max_y (1/N) Σ_{z∈yμ_N} log₃|1 + 2cos(2πz/p)|` over **all** cosets is
+  `0.897, 0.739, 0.557, 0.415, 0.299, …, 0.003` for `N = 32, 64, 128, 256, 512, …, 2^{22}`, with `sd/√N = 1.348` as for i.i.d. angles and the maximum
+  following `1.348·√(2 ln(p/N)/N)`: the tilted cosets are exactly as numerous as the independent-phase model predicts, no more. The crossing of `½`
+  is at `N ≈ 14.5 ln(p/N)`, about `2600` at 255 bits.
+
+The first open ball instance therefore stands as stated: decided for conductor 128, undecidable by enumeration at 256 on any machine, with the
+random model confirmed at every measurable point.
+
 ## 5.9995. Where the absolute-value method breaks: exact thresholds `[P]` for the identities, `[D]` for the random-model values
 
 **The method.** Bound `|Σ_{ξ≠0} Z(ξ; 1)| ≤ Σ_{ξ≠0} Π_x |1 + ψ(f_ξ(x))| = Σ_{ξ≠0} Π_x |2cos(πf_ξ(x)/p)|` and compare with the main term `2^N`. The first

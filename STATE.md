@@ -1,3 +1,11 @@
+## 2026-10-22 — Conductor-256 lattice at the prize prime: run, not certified (spectral note §5.9999, harness `o026wm`)
+
+**Read first:** `notes/SPECTRAL_TOWER_20261021.md` §5⅞, §5.999, §5.9999 and `notes/CONDITIONAL_THEOREM_20261022.md`. **Result (experiment lane, package
+`notes/o026_scripts/ce256_20261022/`):** `L = (r, ζ_256 − ω)`, dim 128, BKZ-70 best norm² `242` vs GH `124`, no ternary vector, full enumeration `2^{100.7}`
+nodes (infeasible), conductor 128 certified empty below norm² `700`. The prize-size ball window (`h_o = N/128`, conductor 128) is settled by heights;
+the interval window is the open problem; the smallest instance with the whole difficulty is the one-condition major-arc count at conductor 512
+(`≈ 2^{151}` ternary vectors expected). Absolute-value Fourier reaches `h ≤ N ln(π/2)/ln p = N/391` against `h* = N/64`. The prize is not proved.
+
 ## 2026-10-21 CHECKPOINT (session f8, end) — Conjectures A and B: what is ≥ 90 % sure, the core problem, and how to continue
 
 **Read first.**

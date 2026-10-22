@@ -1,0 +1,78 @@
+Lattice-reduction experiment on L(p, omega) = (p, zeta - omega) in Z[zeta_N], power basis, K = N/2.
+Tools: fpylll 0.6.4 (single thread). The wheel ships no BKZ strategies file; dl/default.json is fplll's
+strategies/default.json (downloaded from github fplll/fplll master). g6k: only an sdist on PyPI (needs
+gmp/mpfr/fplll headers, absent) -> no sieving. Machine shared (load 7-20): each job got ~45-65% of a core;
+times below are wall-clock.
+
+omega: least g with g^((p-1)/N) primitive; for p = r, g = 5 at both N = 256 and N = 128.
+  N=256: omega = 5^((r-1)/256) mod r = 21071158244812412064791010377580296085971058123779034548857891862303448703672
+  N=128: omega = 5^((r-1)/128) mod r = 3535074550574477753284711575859241084625659976293648650204577841347885064712
+
+1(a) Pipeline check, p = 549755818753 = 256*2147483667+1 (40 bits), N = 256, omega = 5^((p-1)/256) = 167619250665.
+  GH lambda_1^2 = 11.98. LLL: 13 (ternary, 12 ternary rows); BKZ-20: 10; BKZ-30: 10; BKZ-40: 8 (120 of 128 rows
+  ternary). Ternary vector of norm^2 8, membership checked (sum v_i omega^i = 0 mod p):
+  v = +z^1 - z^13 + z^16 + z^27 - z^35 - z^41 - z^57 + z^112   (all ternary rows: p40_ternary.txt)
+  Exactness of lambda_1^2 = 8 NOT certified (full enumeration at radius^2 7, GH estimate 2^31.7 nodes, killed
+  after 46 CPU-min).
+
+1(b) Control, N = 128 (dim 64), p = r. GH lambda_1^2 = 1016.8. LLL 2579 -> BKZ-20 1473 -> 30 1261 -> 40 1254
+  -> 50 1162 -> 55/60/64 1162 (BKZ-64 = full-dimension pruned SVP; heuristically lambda_1^2 = 1162, not certified).
+  Certified by COMPLETE unpruned enumeration: no nonzero vector with ||v||^2 <= 64 (91 nodes, <1 s; agrees with the
+  heights argument) and none with ||v||^2 <= 300 (2.4e5 nodes) or <= 700 (9.97e8 nodes = 2^29.89 vs GH prediction
+  2^29.88, 137 s). So lambda_1^2(c128) > 700 [enumeration certificate]; found 1162 (ratio 1.14 to GH).
+
+2. N = 256, p = r (dim 128). GH lambda_1^2 = 124.1. BKZ 2.0, default strategies, auto-abort, <= 8 tours, progressive:
+   stage    best ||v||^2  weight  max|c|  ternary  stage time
+   LLL        1500          68     12      no        2 s
+   BKZ-20      640          93      7      no        2 s
+   BKZ-30      482          86      5      no        5 s
+   BKZ-40      365          88      5      no        7 s
+   BKZ-45      347          90      5      no       25 s
+   BKZ-50      342          96      4      no      109 s
+   BKZ-55      303          96      4      no      215 s
+   BKZ-60      263          97      3      no      650 s
+   BKZ-65      247          96      4      no     3178 s
+   BKZ-70      242          87      3      no     4812 s   (total 9013 s)
+  Two independent (not shift-related) vectors of norm^2 242 in the BKZ-70 basis. No ternary vector anywhere.
+  Best = 1.95 x GH. (Chen-Nguyen simulator predicts b1^2 ~ 251 at BKZ-70, so the run is on-model; it predicts
+  b1^2 reaches ~GH only at block size ~128, i.e. a full SVP-128.)
+
+3. Certification cost: full unpruned enumeration at radius^2 128 (Gaussian-heuristic node count
+   sum_k V_k(R)/prod_{i>n-k}||b_i*||, halved for +-v; validated: predicted 2^29.88 vs measured 2^29.89 in dim 64,
+   and 2^25.60 vs 2^25.51 in dim 128 (pruned)):
+     basis    nodes (log2)
+     LLL      139.4
+     BKZ-20   121.6
+     BKZ-40   114.0
+     BKZ-50   113.8 (simulated 106.8)
+     BKZ-60   104.9
+     BKZ-65   102.5
+     BKZ-70   100.7   (peak level k=59, 2^96.7 nodes)
+     simulated BKZ-80/100/128(~HKZ): 97.5 / 93.9 / 91.9
+  Measured fplll enumeration speed in dim 128 on this machine: 3.9e6 nodes/s wall (~7e6 per full core).
+  BKZ-70 basis: 2^100.7 / 3.9e6 = 1.4e20 CPU-hours (~1.6e16 CPU-years). Best conceivable HKZ basis: 2^91.9 nodes
+  ~ 3e17 CPU-h. Shift symmetry: the group <-zeta> of order 256 acts freely on nonzero vectors, so short vectors come
+  in orbits of 128 up to sign; this can cut the count by at most 2^7 (e.g. require the orbit representative with
+  a normalised coordinate), leaving >= 2^84.9 nodes. Ternary-specific meet-in-the-middle (Schroeppel-Shamir on
+  {-1,0,1}^128) costs ~3^64 = 2^101.4. => INFEASIBLE; full enumeration NOT run; NOTHING CERTIFIED at N=256.
+  Heuristic context: expected #{v in L : ||v||^2 <= 128} = V_128(sqrt 128)/r = 7.18 (incl. 0 and +-), and since
+  nonzero ones come in sets of 256, P(any) ~ 6.2/256 ~ 2.4%; expected #ternary in L = 3^128/r = 2^-52.
+
+  PROBABILISTIC (PRUNED) RUNS -- NOT CERTIFICATES:
+   - BKZ-60 basis, radius^2 128, fplll-optimised pruning for per-vector success 3.1e-8 (orbit-amplified ~4.0e-6),
+     predicted 2^34.50 nodes, 4581 s wall: 0 solutions. (fplll's node counter wrapped in this run and printed
+     2^64; time x rate gives ~2^34.) Log: cert/probabilistic/pruned_r256_b60.out
+   - BKZ-65 basis, per-vector success 3.1e-10, 2^25.51 nodes, 12 s: 0 solutions (rate measurement).
+     Log: cert/probabilistic/rate_r256_pruned.out
+   Pruned-cost table on the BKZ-60 profile (per-vector success -> nodes): 1e-8->2^32.6, 1e-7->2^36.5, 1e-6->2^40.6,
+   1e-5->2^44.9, 1e-4->2^49.5, 1e-3->2^54.4. Even orbit-amplified, a meaningful detection probability is out of reach.
+
+No ternary vector found at N = 256, p = r. No counterexample. Nothing certified at N = 256.
+
+Package (cert/): verify.py PREFIX [--enum] [--force] [--radius2 R2]
+  (i) rows in L and |det| = p (exact Bareiss); (ii) full enumeration with GH estimate first, refused above 2^40
+  nodes unless --force; (iii) best vectors with membership. Outputs: verify_r256.out, verify_c128.out.
+  r256_basis.txt (BKZ-70), r256_profile.txt (||b_i*||^2), r256_params.json (p, omega, radius2), r256_vectors.txt
+  (best per stage + 10 shortest final rows); c128_* likewise (c128 enumeration at 64 runs and certifies);
+  scripts common.py run_bkz.py enum_full.py enum_pruned.py estimate.py simulate.py (+simulate.out); run_bkz.py
+  expects the strategies file at ../dl/default.json relative to the main directory (copy dl/ alongside).
