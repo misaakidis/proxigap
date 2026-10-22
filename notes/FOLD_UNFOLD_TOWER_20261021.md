@@ -909,6 +909,29 @@ symmetry every bipartition is its own word with weight 1 and no imbalance exists
 case is harder than every symmetric case, and the reason the Klein configurations (two pairs with one midpoint) are the first
 non-mirror structures to appear in the alphabet law of §4. The prize is not proved.
 
+### 3.2.23 Measurement: the circle lemma is sharp and the complementarity law is archimedean `[M]`
+
+Experiment agent, scratch `ci_circle/`, exact arithmetic, `N = 16` and `32` exhaustive (all pair-free sets), `N = 64` sampled
+(`10^5`). Three results.
+
+* **`H_r` vanishes only at the even middle.** `H_r = (e_(r−1) e_(g−r) − e_(g−r+1) e_(r−2))/e_g` is `0` in every one of the
+  `21 523 360` even-middle cases at `N = 32` and in none of the off-middle cases at any `N`. So off the middle the two-point zero
+  extension of a pair-free set is rigid (at most one chord of the circle), and at the middle it is always a Frégier family.
+* **Ideal equality without torsion exists, archimedean equality never.** At non-complementary consecutive positions,
+  `(e_r) = (e_(r−1))` as ideals happens (`31 808` of about `4·10^8` positions at `N = 32`, mostly unit pairs, some with norm up to
+  `4096`, e.g. the arc `{0, …, 8}` at `r = 3`), but in none of them is `|e_r| = |e_(r−1)|`, and the torsion ratio `e_r/e_(r−1) ∈ μ_N`
+  never occurs off the complementary position. Since `|e_r|² − |e_(r−1)|² = e_r conj(e_r) − e_(r−1) conj(e_(r−1))` is an algebraic
+  number, equality at one embedding is equality at all; so the content of `(CL)` is archimedean: *two consecutive records of a
+  pair-free set never have the same modulus unless they are complementary*. For arcs this is the strict monotonicity of `sin` on
+  `(0, π/2)`, since `|e_r/e_(r−1)| = sin(π(n−r+1)/N)/sin(πr/N)`.
+* **Torsion pairs at the even middle.** Every torsion pair `(x, μ(x))`, `μ(x) ≠ −x`, of the involution of a pair-free set of size
+  `2r − 2` has `x` or `μ(x)` in `G ∪ −G` (all `21 523 360` cases at `N = 32`), which is `(K1)` at size `2r` in the chord form of
+  §3.2.21. Pairs per set at `N = 32`: `0` for `96%` of sets, at most `6` against `N − 2` for a dihedral involution: the Frégier
+  involution of a pair-free set is far from dihedral.
+
+So the two targets of §3.2.18 now read: `(CL)` is the archimedean statement `|e_r| ≠ |e_(r−1)|` off the complementary position, with
+the ideal half known to fail on its own; `(RR_mid)` is the chord statement above. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
