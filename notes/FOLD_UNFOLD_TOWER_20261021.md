@@ -1509,6 +1509,40 @@ to be about `K` and `V` jointly, through their common origin in the base polynom
 everything is explicit, the full base minus a partial coset, has `rank = Q/3 + 3` and `J = Q/3 − 6` exactly, and is the place to find the
 mechanism. The prize is not proved.
 
+### 3.2.40 The mechanism in the deepest family, and the depth-increment law that would close the odd-prime case `[T]` + `[P]` + `[C]`
+
+**Measured (task XF, scratch `xf_family/`).** In the family `B̄ = Z/Q ∖ {0, Q/3}`, `r = (Q−3)/3`, at `N = 81, 243, 729`: the class sizes
+depend only on `v_3(m)` and are all divisible by 3 (closed form by inclusion–exclusion from the cyclic-sieving counts); in the `s`-basis
+the carry element `c = PK` is zero up to degree `Q/3 − 7` and nonzero at degree `j* = Q/3 − 6`, with the same leading digit pattern at all
+three conductors; **every column of the layer-2 matrix has `s`-depth `≥ Q/3 − 2`**, so the first `j* + 1` rows of `W` are identically
+zero, the obstruction is the single equation `e_(j*)` with `λ·c = 1`, and `v_π(e_r(G_τ)) = Q + Q/3 − 6` for **every** `τ`: the fibre
+coordinates cannot reach the carry's leading digit. The full-coset defect `{0, Q/3, 2Q/3}` behaves the same (columns `≥ Q/3 − 3`, carry at
+`Q/3 − 6`, `λ·c = 2`); the one-point defect is not in layer 1. At `p = 2` the wall pair `Z/M ∖ {0, M/2}` has layer-2 right-hand side
+`K_m + |𝒯_m|/2 ≡ 0` identically, so `τ = 0` solves layer 2 and the solution set is the whole kernel (`2^24` at `N = 64`, `2^52` at `128`):
+same geometry, carry zero, tower climbs.
+
+**The criterion, exact `[P]`.** Under layer 1, `V_i = t^(β_i) Ψ̄_(r−1)(B̄∖β_i) = −Ψ̄_r(B̄∖β_i)` (from `Ψ̄_r(B̄) = Ψ̄_r(B̄∖β_i) +
+t^(β_i) Ψ̄_(r−1)(B̄∖β_i) = 0`), so `v_s(V_i) = min(D(B̄∖β_i, r), Q)` and `v_s(K) = D(B̄, r) − Q`, where
+`D(B, r) := ord_(t=1) Σ_(|T|=r) t^(β(T))` in `F_p[t]` is the depth of the canonical section of `B`. If
+
+    (G*)      D(B̄, r)  <  Q + min_(β ∈ B̄) D(B̄ ∖ β, r),
+
+then no `τ` cancels the leading digit of `K`, layer 2 is inconsistent, and `e_r(G_τ) ≢ 0 (mod p)` for every section over `B̄`; the depth
+is then exactly `D(B̄, r)` for every `τ`, as measured in the family. **The fibre coordinates disappear:** `(G*)` is a statement about the
+canonical sections alone. Rewritten through the one-point recursion with `d_β = D(B̄∖β, r) = D(B̄∖β, r−1)` (equal when the leading
+parts cancel, which layer 1 forces): `D(B̄, r) = d_β + ord_s(ρ_β + t^β)`, `ρ_β = Π_r(B̄∖β)/Π_(r−1)(B̄∖β)` a unit power series, so
+
+    (G*)  ⟺  for every β ∈ B̄ the consecutive-record ratio of the punctured base is not ≡ −t^β modulo (t − 1)^Q,
+
+the mod-`(t−1)^Q` form of the torsion-ratio rigidity `(RR)` of §3.2.16, now in `F_p[[s]]` and with no sign structure. In words: *adding
+one point to a set raises the depth of its `r`-record by less than `Q`*, a Lipschitz law for depth under one-point extension.
+
+**Status.** `(G*)` is verified in the deepest family at three conductors and is consistent with every measured prefix (`J = v_s(K)`);
+whether it holds for every layer-1 base at odd `p` is task GC; at `p = 2` the analogous right-hand side can vanish identically (the wall
+pair), so the law there must be false or must take the `|𝒯_m|/2` term into account, which is exactly the extra 2-adic digit. If `(G*)`
+holds at odd `p`, then `(S_p)` and hence `(K1)_FI` at odd `p` reduce to one `τ`-free inequality about subset-sum polynomials of integer
+sets in `F_p[t]`. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
