@@ -295,6 +295,49 @@ over at most `h_o` coordinates, and a type is a product test over all `n`. Known
 programme localises B into one positive counting problem per level, with Konyagin–Pappalardi as the whole-field prototype, and leaves that
 problem open for the subgroup. No new inequality is claimed.
 
+### 9.1 Derivations in the positive sector (2026-10-22) `[P]` unless marked
+
+Notation: `n = N/2`, `x_y` the chosen root over `y ∈ μ_n`, `C_o` the odd window code (dimension `h_o`), `κ = 2Y/(1+Y²)`,
+`Acc(Y) = Σ_{A not closed, odd sums vanish} Y^{|A|}`, `A_k^{pf} = #{pair-free T, |T| = k, odd sums vanish}`.
+
+**(a) The random count is a lower bound.** Dropping all terms but `η = 0` in the positive sum,
+> `N_odd(Y) ≥ (1 + Y)^{2n}/p^{h_o}`, i.e. **`Acc(Y) ≥ (1 + Y)^{2n} p^{−h_o} − (1 + Y²)^n`.**
+In the major-arc regime (random count above the closed count) the odd accidents are at least `random − closed`; B_odd says they are at most
+`P(N)·random`. **B_odd is two-sided and its lower half is a theorem.** (At `N = 16`, `p = 17`, `Y = 0.7`: `N_odd = 28.47 ≥ 16.84`.) In the tail
+regime the bound is vacuous, as it must be. Nothing of the kind holds for the interval window, whose Fourier sum is not positive.
+
+**(b) The exponential moment is `1 + O(κ^{h_o+1})` exactly.** `E_η[Π_y (1 + κ cos θ_y(η))] = Σ_{T pair-free, odd sums vanish} (κ/2)^{|T|} = 1 + Σ_{k>h_o} A_k^{pf} (κ/2)^k`,
+since `A_k^{pf} = 0` for `k ≤ h_o` by the Vandermonde in the distinct `y`. The accident generating function is the Taylor remainder of the
+positive moment beyond the independence degree, with nonnegative coefficients; the random value of each coefficient is `C(n, k) p^{−h_o}`.
+
+**(c) Galois orbits are Littlewood–Offord.** For a fixed codeword `g` with value vector `(g_y)_y`, summing the positive term over its dilates,
+> `Σ_{c∈F_p^×} Π_y (1 + κ cos(2π c g_y/p)) = p·Z_g(κ) − (1 + κ)^n`, `Z_g(κ) = Σ_{(R, ε) : Σ_{y∈R} ε_y g_y = 0} (κ/2)^{|R|}`,
+the `κ`-weighted number of **zero-sum signed subsets of the codeword's values** (checked at `N = 16`, `p = 97`). Hence
+> **B_odd ⟺ `E_{g ∈ C_o ∖ 0}[Z_g(κ)] ≤ 1 + P(N)·((1 + κ)^n − 1)/p`:**
+the value vectors of nonzero odd Reed–Solomon codewords have, on average, no more zero-sum signed subsets than random vectors (for which the
+expectation is exactly `1 + ((1+κ)^n − 1)/p`). This is the Littlewood–Offord concentration of the signed sums `Σ ε_y g_y` at `0`, averaged over the
+code. The inverse Littlewood–Offord theorem (Tao–Vu) says polynomial concentration `≥ n^{−A}` forces all but `n^{o(1)}` of the values into a generalised
+arithmetic progression of rank `O_A(1)` and size `n^{O(A)}`; the exponential concentration `≈ 1/p` that B needs is far below that theory's reach.
+
+**(d) Dual heights: no concentrated codeword.** If a nonzero odd window codeword has all its values represented by integers `|a_y| ≤ L`, then
+`α = Σ_y a_y ζ^{e_y} ∈ Z[ζ_N]` is nonzero and lies in the complementary ideal `𝔞_{W^c} = Π_{m odd ∉ W} 𝔭_m`, of norm `p^{n − h_o}`, so
+`(nL)^{N/2} ≥ |N(α)| ≥ p^{n−h_o}` and
+> **`max_y |a_y| ≥ p^{1 − 2h_o/N}/n`.**
+At the prize (`h_o = N/128`, `b = 255`) this is `2^{228}`: no odd window codeword has all its values in an interval of length `2^{229} ≈ p/2^{26}`,
+nor, by dilation, in any rank-one progression of that size. (At `N = 16`, `p = 97`, `h_o = 2`: minimum over codewords of the largest value `22`,
+bound `3.9`.) This is the dual face of the heights argument and it is tight in the same sense: it reaches arcs of relative length `p^{−2h_o/N}·n^{−1}`
+and says nothing about arcs of relative length `½`, which is where tilted codewords live.
+
+**(e) Where (c) and (d) meet, and the gap between them `[D]`.** If a codeword had polynomial zero-sum concentration, inverse Littlewood–Offord would
+put almost all of its values into a small progression, and (d) forbids a codeword with **all** values in a progression of size below `2^{229}`. The
+clause "all but `n^{o(1)}`" is exactly what (d) cannot absorb: the few exceptional values can be as large as `p/2` and the norm bound is then empty.
+Closing that clause, a version of (d) robust to `n^{o(1)}` exceptional coordinates, would prove polynomial anti-concentration for every odd codeword,
+still far from the exponential statement, but the first anti-concentration result on the subgroup beyond the compounding reach. I do not have it.
+
+**(f) The whole-field prototype `[D]`.** For `μ_N` replaced by `F_p^×` the Galois-orbit identity is the same, the Littlewood–Offord average is
+controlled by complete sums, and the Sanov statement is the Konyagin–Pappalardi count; (d) becomes vacuous there (`n = p − 1`). The subgroup is
+precisely the case where (d) has content and Weil has none.
+
 **Consequences.** If B holds: a Sanov theorem for Reed–Solomon codes on 2-power subgroups, hence value-set statistics of odd polynomials on `μ_N`
 at exponential precision, equidistribution of ternary vectors modulo the interval ideals, a sum-product statement for 2-power subgroups at
 exponential strength, the prize's safety half, and FRI soundness up to the structured threshold. If B fails: a prime `p` and a conductor `N` at
