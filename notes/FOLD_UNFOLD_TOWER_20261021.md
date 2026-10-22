@@ -1260,6 +1260,45 @@ section has no two points in one fibre, so no local involution exists, and a zer
 fibre distribution uniform. The additive structure of the base (its collision graph) is the only resource, and the full-base theorem is
 the case where that structure is maximal and still insufficient by a parity. The prize is not proved.
 
+### 3.2.33 Induction from the horizon in the fibre form: complete sections, defects, and what the step must be `[P]` + `[D]`
+
+**The combinatorial statement, final form `[P]`.** Let `H = {0, Q, …, (p−1)Q}` be the subgroup of order `p` of `Z/N`. Fold-injective
+means `G ⊂ Z/N` is a partial transversal of the `H`-cosets. Lam–Leung gives: `e_r(G) = 0` iff the `r`-subset-sum distribution
+`c_r(m) = #{T ⊂ G : |T| = r, ΣT ≡ m (N)}` is constant on every `H`-coset. So
+
+    (K1)_FI  ⟺  the r-subset-sum distribution of a partial transversal of the order-p subgroup of Z/p^k is never H-coset-constant.
+
+Two points in one coset `{x, x+Q}` make the separating subsets `H`-balanced by the swap; a transversal has no swap and would need
+global collisions. `H`-constancy on the coset of `m` with `c_r` summing to `|𝒯_(m mod Q)|` over the coset forces `p | |𝒯_m|` for
+every base class (layer 1) and in particular `p | C(g, r)`: **whenever `C(g, r) ≢ 0 (mod p)` (Lucas: no carry adding `r` and
+`g − r` in base `p`) every fold-injective set of size `g` has `e_r ≠ 0`, a `π`-unit.** This covers all `r` at `g = Q − 1` (`Q − 1` is all
+ones in base... at `p = 2`; in general `C(Q−1, r) ≡ (−1)^r (mod p)`), so with the full-base theorem the two largest sizes are closed
+for every prime, every `k`, every `r`.
+
+**Complete sections and defects `[P]`.** At `p = 2` every pair-free `G` lies in `2^(M−g)` complete sections `Ĝ` (one point per antipodal
+pair, `|Ĝ| = M`, `Ĝ ∪ (−Ĝ) = μ_N`), and `E_G = E_Ĝ / ∏_(δ ∈ D)(1 + x_δ X)` with `D = Ĝ ∖ G` the defect set, so
+
+    e_r(G) = Σ_(n=0)^(r) (−1)^n h_n(x_D) e_(r−n)(Ĝ),
+
+the complete homogeneous transform of the complete section's records by the defect points; all `e_k(Ĝ)` are nonzero of depth `< M`
+by §3.2.32. For one defect, `e_r(G) = 0` iff `−x_δ` is a root of the reversed `r`-truncation of `E_Ĝ`; for `d` defects, iff the
+`r`-truncation of `E_Ĝ` is divisible by the defect polynomial modulo `X^(r+1)`. The class sizes and layer data of a near-full base are
+inclusion–exclusion sums over subsets `E ⊂ D` of the full-base data at sizes `r − |E|` and classes `m − β(E)`, and the full-base class
+sizes are explicit by cyclic sieving, `N_s(m) = Q^(−1) Σ_(d | gcd(Q,s)) (−1)^(s + s/d) C(Q/d, s/d) c_d(m)` with Ramanujan sums `c_d`.
+So the layer tower over a base with defect set `D` is an explicit finite object, uniform in `N` and `r`, built from binomials, Ramanujan
+sums and the carries of `D`: this is the horizon induction (from `d = 0` upward in the defect size) in the fibre coordinates.
+
+**What the closing proof must be, and why it is not yet one `[D]`.** `(K1)_FI` is the emptiness of the layer tower for every base. The
+horizon (`d = 0`) is closed by a parity of orbit sums; `d = 1` by Lucas; at `d = 2` the flipped wall pairs already reach depth
+`(M/2) log_2 M`, so the tower is `Θ(log M)` layers deep and the step `d → d + 1` cannot be a bounded-layer argument. Removing a point
+is the inverse of the one-point extension of §3.2.16, so a step "all records of `G` nonzero ⟹ all records of `G ∖ x` nonzero" is the
+ratio statement `(RR)` for `G ∖ x` and is circular; the step has to use the defect structure itself, i.e. the truncation
+divisibility `E_Ĝ^(≤ r) ≡ (defect polynomial) · R (mod X^(r+1))`, against the known arithmetic of the complete section
+(`E_Ĝ(X) E_Ĝ(−X) = 1 − X^N`, since `Ĝ ∪ −Ĝ = μ_N`: **the complete sections are exactly the square-root factors of `1 − X^N`**, and
+`E_Ĝ(X) ≡ (1 + X)^M (mod π)`). That a `2^M`-element family of polynomials, all dividing `1 − X^N` in pairs `E(X)E(−X)`, has no
+truncation divisible by any product of its own linear factors with a small quotient, is the statement in its most concrete form; it is
+not proved. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
