@@ -1454,6 +1454,39 @@ Neither target is proved. What is now settled is that any proof must use fold-in
 signs, not antipodes, not coset-freeness, not any invariant coarser than the layer tower; and that at odd primes the whole statement
 lives in the finite ring `Z[ζ]/(p)` while at `p = 2` it does not. The prize is not proved.
 
+### 3.2.38 Fold-injectivity pushed by hand: the first two conductors at every prime, and the nullity tower `[P]`
+
+**Theorem (conductor `p²`, every prime).** `(K1)_FI` holds at `N = p²` for every `p`, in the strong form `e_r(G) ≢ 0 (mod p)`. Proof.
+The base lives in `Z/p`, so a fold-injective `G` has `g ≤ p`; if `g < p` then `C(g, r) ≢ 0 (mod p)` and `e_r ≡ C(g, r) (mod π)` is a unit;
+if `g = p` the base is full and the full-base theorem (§3.2.32) applies. ∎
+
+**Theorem (`p = 3`, conductor `27`), by hand.** Every fold-injective `G ⊂ μ_27` has all records `≢ 0 (mod 3)`, hence nonzero. Proof. The
+base is a set `B̄ ⊂ Z/9`. Sizes `g = 9, 8` are the full-base theorem and Lucas. For `g ≤ 7` the pairs `(g, r)` with `3 | C(g, r)`, the only
+ones where layer 1 can hold, are `(3, 1), (3, 2), (4, 2), (6, 1), (6, 2), (6, 4), (6, 5), (7, 2), (7, 5)`; `r = 1` never has layer 1
+(class sizes are `0` or `1`), and `r = g − 2` is the complement of `r = 2`. For `r = 2` the class of sum `s` consists of pairs
+`{β, s − β}`, which are pairwise disjoint (two pairs with one common element and the same sum coincide), so `|𝒯_s| ≤ ⌊g/2⌋` and layer 1
+forces `|𝒯_s| ∈ {0, 3}`: at `g = 3, 4` impossible (`C(g,2) = 3, 6` would need a class of three disjoint pairs among `≤ 4` points); at
+`g = 6` all `15` pairs fall into five classes of size `3`, each a perfect matching of `B̄` by a reflection `β ↦ s_j − β`, and two such
+reflections compose to a translation by `s_1 − s_2 ≠ 0` under which `B̄` is invariant, so `B̄` is a union of two cosets of `3Z/9`, whose
+reflections preserving it all have `s ∈ a + b + 3Z`, three values, not five; at `g = 7` the seven classes of size `3` are matchings of
+six points each, again giving a translation invariance incompatible with `|B̄| = 7`. So layer 1 never holds for `g ≤ 7` and every
+record is a unit or of depth `< 9 = Q`. ∎ (This matches the measured maximum depth `8` at `N = 27` exactly.)
+
+**The mechanism exposed: nullity descends the tower.** Layer 1 is "`B̄` is `r`-null mod `p`": `Ψ̄_r(B̄) = e_r(t^(β_1), …, t^(β_g)) = 0` in
+`F_p[Z/Q]`. Frobenius is a ring endomorphism in characteristic `p`, so `e_r(t^(pβ_1), …) = Ψ̄_r^p = 0`: **the fold of an `r`-null set is
+`r`-null** (as a multiset in `F_p[pZ/Q] ≅ F_p[Z/(Q/p)]`), down to the bottom, where it reads `p | C(g, r)`. So an `r`-null base carries a
+whole tower of nullity conditions, one per level, the bottom one being Lucas and the next one a finite system on the bottom-digit profile
+`(n_0, …, n_(p−1))` of the base (e.g. at `p = 3`: `3 | C(g,r)`, `C(g−1, r−1) Σ_i β̄_i ≡ 0`, and a third condition in `C(g−2, r−2)`).
+The known `r`-null sets are the full base minus a coset or a partial coset of a subgroup (`Z/8 ∖ {3, 7}` at `r = 3`, `Z/M ∖ {0, M/2}`,
+`Z/27 ∖ {a, a + 9}`), i.e. defects aligned with the tower, which is the structural reason the deep records live over near-full bases.
+
+**What this does and does not give.** It proves `(K1)_FI` at `N = p²` for all primes and at `N = 27` by a mechanism (disjointness of
+equal-sum pairs ⟹ reflections ⟹ translations ⟹ coset structure ⟹ size contradiction) rather than by enumeration; the same
+disjointness gives, for odd `p` and `g < 2p`, that layer 1 fails at `r = 2` outright. It does not give a general argument: from `r = 3` on
+equal-sum subsets are not disjoint and no reflection appears, and at `p = 2` the parity version of the pair argument has no size
+contradiction. The closing proof is not found; the nullity tower is the right object to attack layer 1 with, and layer 1 is only the first
+of the layers. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
