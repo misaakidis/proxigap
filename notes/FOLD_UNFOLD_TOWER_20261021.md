@@ -805,6 +805,56 @@ is about.
 no torsion harmonic pair for the Hankel quadratic of a pair-free set off the trivial ones; the rotation sum of cosine products nonzero;
 equal ideals of consecutive records only at the mirror and charge configurations. None is proved. The prize is not proved.
 
+### 3.2.21 The Frégier point: every zero of the even middle is a chord through one point `[P]`, and the corpus cross-references
+
+**What the corpus already had.** The circle lemma of §3.2.19 is in the orthocentre note (§252, geometry lane G27, reviewer R14),
+where it refuted `(Inv)`, "no record-ratio involution has three incidences off the dihedral cases": a Möbius involution with three
+incidences on the unit circle is real, hence the Frégier involution of a point, and three incidences are three concurrent chords, whose
+census (Theorem O) contains the altitude family (orthocentres `a + b + c` of lattice triangles, chords `{a, −bc/a}`) and the mirror
+family. The one-point and two-point shift recursions are §169 of the round note ("a Littlewood–Offord problem on a conic"). The
+endgame shape of every closed layer is one mechanism (round note audit): the pair equations plus duality force a symmetric function of
+a half to have unit modulus at every place, Kronecker makes it a root of unity, and pair-freeness computes its coordinate norm above 1;
+it fires when a half's record is a unit (`j = 3`, the split `(3,6)`), not when both halves have size `≥ 4`. `(TOE)`, nonvanishing of
+all Toeplitz minors of records, is refuted by a parity-imbalance rectangle, but its `Q = 2` cells need `|G| ≥ M − 1`, so the Turán
+determinant `Δ_r` of §3.2.20 is unconstrained by that refutation for smaller sets. Archimedean positivity is TERMINAL (vanishing middle
+hafnians on real lines). The two-lemma shape (dominant term after one Frobenius layer) is REFUTED, matching §3.2.17.
+
+**The Frégier point `[P]`.** Let `|G''| = 2r − 2` be pair-free, so the involution `μ` of §3.2.19 preserves the unit circle. A projective
+involution of a conic is the Frégier involution of a point: its pairs are the chords through one point `P`. Writing the chord through
+`x, y` on the unit circle as `z + xy · conj(z) = x + y` and substituting `x + y = −(xy + β)/α` gives, for all `xy` at once,
+
+    P = −β/α = −e_r(G'')/e_(r−1)(G''),
+
+the consistency condition `conj(P) = −1/α` being exactly `β = α/conj(α)`, the circle-preserving condition. So:
+
+* the one-point zero of `e_r` is the point `P` itself (`e_r(G'' ∪ {x}) = 0 ⟺ x = P`);
+* the two-point zeros of `e_r` are exactly the chords of the unit circle through `P`;
+* the antipodal solution `x² = β` is the diameter through `P` (`P` lies on the ray of `−√β`, since `α/√β` is real);
+* the mirror family is `P = ∞` (parallel chords), excluded for pair-free `G''` because `e_(r−1)(G'') ≠ 0`;
+* `P` is on the circle iff `|e_(r−1)(G'')| = |e_(r−2)(G'')|` (then `Δ_r = 0`, the map degenerates to the constant `P`), and
+  `P ∈ μ_N` is a torsion ratio at non-complementary positions, which `(CL)` forbids.
+
+For a fixed-point-free mirror set `G''` the point `P` lies on the diameter through the mirror's fixed directions `±x_f` (because
+`e_k ∈ x_f^k R` for every `k`), and the diameter gives the mirror zero `G'' ∪ {x_f, −x_f}`; the mirror pairs `{x, c/x}` themselves are
+not zeros.
+
+**The chord form of the base conjecture `[P]` equivalence.** `(K1)` at the even middle, size `2r`, is the statement
+
+    for pair-free G'' of size 2r − 2, the point P(G'') = −e_r(G'')/e_(r−1)(G'') lies on no chord of the N-gon
+    whose two endpoints both avoid ±G'' and are not antipodal with x² = β.
+
+A lattice chord `{ζ^a, ζ^b}` with `a + b ≡ s` is one of the parallel family perpendicular to `ζ_(2N)^s`, so `P` is on it iff its
+projection on that direction is a lattice cosine: `Re(P ζ_(2N)^(−s)) = cos(π(a − b)/N)`. Clearing denominators, with `k = a − b`:
+
+    e_r conj(e_(r−1)) ζ_(2N)^(−s) + conj(e_r) e_(r−1) ζ_(2N)^(s) + e_(r−1) conj(e_(r−1)) (ζ_(2N)^k + ζ_(2N)^(−k)) = 0,
+
+a vanishing sum of `2 C(g'', r) C(g'', r−1) + 2 C(g'', r−1)²` roots of unity of order `2N`, to which Lam–Leung applies: the terms
+`ζ^(b(T) − b(T'))ζ_(2N)^(∓s)` and `ζ^(b(T') − b(T''))ζ_(2N)^(±k)` must match into antipodal pairs. This is the base conjecture written
+on `G''` alone, with two integer parameters `s, k` in place of the two added points. The structured solutions are: `k ≡ M` with the
+chord a diameter (the charge), and chords with an endpoint in `±G''`. Poonen–Rubinstein's classification of concurrent diagonals of
+the regular `N`-gon (via Conway–Jones on vanishing sums of roots of unity) is the classification of points on *several* lattice chords;
+the base conjecture needs the finer statement that the specific points `P(G'')` are on *none*. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
