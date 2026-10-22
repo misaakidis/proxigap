@@ -505,6 +505,41 @@ Above the edge the ternary condition itself is needed and the lattice is one poi
 structures above the edge are fully named, each reduces either to the prime average or to the arrangement statement, and none supplies the
 arrangement.** The conditional theorem stands as the deliverable there.
 
+### 9.6 Ultrametricity, equidistribution, and where the problem sits in the tree of primes (2026-10-22) `[P]` for the fence, `[D]` for the reading
+
+**Two trees.** The fold tower `μ_N → μ_{N/2} → ⋯ → μ_1` is the 2-adic tree of the problem (the place above 2: Lucas–Kummer carries, exact). Every
+odd prime `ℓ` attaches to it at its **rung** `r(ℓ) = v_2(ℓ − 1)` (for `ℓ ≡ 3 mod 4`, `v_2(ℓ + 1)` with the mirror): Frobenius `x ↦ x^ℓ` is
+multiplication by `ℓ` on exponents, its orbits on `μ_N` are the fold fibres over level `2^{r}`, the primes above `ℓ` in `Q(ζ_N)` number `2^{r−1}` with
+residue degree `f = N/2^{r}` (`r < n`), and `F_ℓ ∩ μ_N = μ_{2^r}`: the levels `≤ r` of the fold tree are rational at `ℓ`, the levels above are not.
+The field prime `p` has `r(p) ≥ n` (`32` for BLS12-381): it attaches at the leaves, every level is rational, Frobenius is trivial.
+
+**Does ultrametricity give equidistribution? No; it gives rigidity where the two trees are aligned, and nothing where they are not.**
+- At the place above 2, the valuations of window entries are determined by carries (Lucas, Kummer): exact, not random.
+- At a prime of rung `r < n`, the window conditions live in `F_{ℓ^f}` and the Frobenius descent law (fold note §6⅞, exact) gives the accident rate
+  `ℓ^{−d}` for sets of Frobenius period `d`, an **exact structured deviation** from the naive `ℓ^{−f}`: the `ℓ`-adic tree, through Frobenius, reproduces
+  the fold tree from rung `r` up, and equidistribution fails in a computable way.
+- At the field prime, rung `≥ n`, the Frobenius orbit of a point is the point: the residue field contains the whole fold tree as rational points, the
+  `p`-adic tree (Teichmüller digits of `ω^k`) carries no information about the arrangement of the `N/2` conjugate primes among the Galois group, and the
+  residues `V(ω̄^k)` have no ultrametric structure in `k`. Equidistribution there is a sum-product question, not an ultrametric one.
+
+**The fence in the tree of primes `[P]`.** For a ternary element `V` of weight `s`, heights give `|N(V)| ≤ s^{N/4}`, so a prime above `ℓ` of rung `r`
+can divide `V` only if its norm fits: `ℓ^{N/2^r} ≤ s^{N/4}`, i.e.
+> **`log₂ ℓ ≤ 2^{r−2}·log₂ s`.**
+At `s = N/4 = 2^{22}` the allowance is `22, 44, 88, 176, 352, …` bits at rungs `2, 3, 4, 5, 6, …`. **For 255-bit primes the fence is between rungs 5
+and 6**: no 255-bit prime `≡ 1 mod 32` but `≢ 1 mod 64` divides any ternary element of weight `≤ 2^{22}`, while primes `≡ 1 mod 64` can. By
+Chebotarev, primes at rung `≥ r` have density `2^{1−r}`, so the accident-capable 255-bit primes are a `1/32` fraction, and the field prime sits far
+below the fence (rung `32`). Small primes sit above their rung's fence only when `ℓ ≤ s^{2^{r−2}}`: this is the fold note's "sporadics are small-prime
+coincidences" with the exponent made explicit.
+
+**Where the problem sits.** The divisor of `V_T` is one object spread over the tree: its total mass is capped by the archimedean size (product
+formula), each prime point at rung `r` costs `(N/2^r) log ℓ`, low rungs are expensive and host accidents only for small `ℓ`, and the leaves (`r ≥ n`)
+host them cheaply, at most `N log₂ s/(4b) ≈ N/46` points per element. **The averaged theorem is the statement about the ensemble of leaves**
+(Chebotarev over primes of rung `≥ n`, Poisson statistics measured); the mass law of the fold note is the Euler product over rungs, truncated at
+rung `log₂ N` with geometric error. **B is the statement about one leaf**: that its `N/2` cheap prime points, which the budget allows in number,
+are not arranged in an interval of length `N/128`. Nothing in the tree above the leaf constrains the arrangement at the leaf: the lower rungs are
+explained by the fold, the leaves are mutually independent in every proved sense, and the one leaf we need has no Frobenius, no descent, and no
+ultrametric handle. That is the precise location of the conjecture: at a leaf of the prime tree, below the fence, in the arrangement variable.
+
 **Consequences.** If B holds: a Sanov theorem for Reed–Solomon codes on 2-power subgroups, hence value-set statistics of odd polynomials on `μ_N`
 at exponential precision, equidistribution of ternary vectors modulo the interval ideals, a sum-product statement for 2-power subgroups at
 exponential strength, the prize's safety half, and FRI soundness up to the structured threshold. If B fails: a prime `p` and a conductor `N` at
