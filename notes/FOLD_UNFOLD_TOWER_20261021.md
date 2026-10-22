@@ -1000,6 +1000,31 @@ digit sum, a carry count, and that formula is never conjugation-symmetric, which
 have no multiplicative structure and no such formula, and that absence is exactly the gap: the experiment of task OP measures which
 rung and which prime first witness the asymmetry, and a proof of `(RR_mid)` is a reason that some rung must. The prize is not proved.
 
+### 3.2.26 The witness measured, and the square criterion: the middle statement is a statement about one integer `[M]` + `[P]`
+
+**Measured (task OP, scratch `op_witness/`, exhaustive by affine orbits at `N = 16, 32`).** Every non-torsion odd pair-free set has
+an odd prime at which exactly one of its two middle records vanishes; `2` is never a witness and `ℓ ≡ −1 (N)` is never a witness,
+both as predicted in §3.2.25 (such `ℓ` do divide the norms, always to an even power). The witness is `≡ 1 (mod N)` in `96%` of sets at
+`N = 32`, otherwise at a lower rung (`17, 15, 7, 3, 23 mod 32`), and it is the smallest odd prime of the norm in `99.2%` of sets; the
+primes it skips are `≡ −1 (N)` or split primes with symmetric valuations, always squared. The odd part of `|N(e_r)|` is a single prime
+power in every orbit at `N = 16` and has on average `1` to `2.2` distinct prime factors at `N = 32`, often a single large prime
+(`≈ 2^60` at `g = 15`), so a witness below `N²` exists in only `42%` of sets: the witness is not small, it is *structural*.
+
+**The square criterion `[P]`.** Let `𝔟 = (e_r(A))` for odd pair-free `A`. If `𝔟` is ambiguous, `𝔟 = conj(𝔟)`, then its prime
+factorisation pairs every non-self-conjugate prime with its conjugate, and the self-conjugate primes are `π` (norm `2`) and the primes
+above `ℓ ≡ −1 (N)` (norm `ℓ²`). Taking norms,
+
+    (e_r(A)) ambiguous   ⟹   |N(e_r(A))| = 2^(v_π(e_r)) · (an odd perfect square).
+
+Since `(RR_mid)` fails at `A` only when `(e_r(A))` is ambiguous (§3.2.19), we get a sufficient condition for the middle statement:
+**if the odd part of the integer `N(e_r(A)) = Res(Φ_N, Ψ_r)` is not a perfect square, then the middle Frégier point of `A` is not a
+root of unity, and `A` admits no pair-free one-point zero extension at the middle.** The torsion sets (mirrors, charge cores plus
+point) necessarily have square odd norms. In the measured data the odd part of the norm is typically a prime to the first power, hence
+not a square. The statement to prove therefore becomes: *for a non-symmetric odd pair-free set the odd part of `N(e_r)` is not a
+square* (stronger than `(RR_mid)`, to be tested), and its tools are those of one integer: the unit part `N(e_r)/2^(v_π)` modulo 8,
+which is a function of finitely many `π`-adic digits of the record (a square is `≡ 1 (8)`, and that is the whole 2-adic square test),
+and Jacobi symbols at auxiliary primes. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
