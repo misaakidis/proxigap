@@ -542,6 +542,45 @@ first is ever needed.
 the no-tie lemma `[C]` is the one technique to invent, and it is a statement about one rung at a time, so it is the kind of statement
 the fold/unfold induction can carry. The prize is not proved.
 
+### 3.2.14 The fibre form: the condition becomes a symmetry, and the only forbidden locus is the diagonal `[P]` identities, `[C]` target
+
+**The move.** A pair-free set is a condition on a subset of `μ_N`; conditions breed families. Replace it by a symmetry. Fix the base
+`S = G² ⊂ μ_M`, `|S| = g`, with square roots `y_i` fixed once. The pair-free sets with base `S` are exactly the `2^g` points
+`εy = (ε_1 y_1, …, ε_g y_g)`, `ε ∈ {±1}^g`, of the fibre of the fold `μ_N → μ_M` over `S`, and every subset `S ⊂ μ_M` has such a fibre.
+So `(K1)` is a statement about all subsets of `μ_M` with no condition at all: the record `e_r` has no zero on any fibre. Equivalently,
+in the Kummer algebra `A_S = Z[ζ_M][y_1, …, y_g]/(y_i² − s_i)`, whose points are the fibre, the element `e_r(y)` is never a zero
+divisor.
+
+**The identities on a fibre `[P]`.** With `|y_T| = 1` and `y_T² = s_T`,
+
+    Σ_ε e_r(εy) · conj(e_r'(εy)) = 2^g · C(g, r) · δ_(r r')          (records are orthogonal on the fibre, mean square C(g, r))
+    Σ_ε e_r(εy) · e_r'(εy)       = 2^g · e_r(S) · δ_(r r')            (the second moment of a record is the record of the base)
+    Π_ε E_(εy)(X)                = E_S(−X²)^(2^(g−1))                 (the fibre product of the record polynomials)
+    σ_(1+M)(e_r(G))              = e_r(ε^∘ y),  ε^∘_i = (−1)^(b_i)    (the Galois element ζ ↦ −ζ is the butterfly sign flip)
+
+The last line says half of the fibre symmetry is arithmetic: the Galois group of `Q(ζ_N)/Q(ζ_M)` flips the signs of the odd-exponent
+elements, and a zero of a record on a fibre comes with its flipped partner. The other sign flips are not Galois; they are the symmetry
+the fibre form adds.
+
+**The invariant.** The fibre norm
+
+    R_r(S) = Π_(ε ∈ {±1}^g) e_r(ε_1 √s_1, …, ε_g √s_g) = det_(A_S)(multiplication by e_r(y)) ∈ Z[s_1, …, s_g]
+
+is a symmetric polynomial with integer coefficients, one for each `(g, r)`, and `(K1)` for all `K` at once reads: `R_r` has no zero at a
+point of `μ_(2^∞)^g` with distinct coordinates. For `r = 1` it is the norm of a sum of square roots, `R_1 = (s_1 − s_2)²` at `g = 2`
+and the square of Heron's form `s_1² + s_2² + s_3² − 2s_1 s_2 − 2s_2 s_3 − 2s_3 s_1` at `g = 3`; its zeros at roots of unity are the
+vanishing signed sums of square roots, which by Lam–Leung are the doubled multisets, so `R_1 ≠ 0` on sets is the proved layer `e_1`.
+Complement symmetry: `R_(g−r)(S) = e_g(S)^(2^g) R_r(S^(−1))`.
+
+**Why this is the right place.** The zero set of `R_r` in the torus is the image of `{e_r = 0}` under coordinatewise squaring; by
+Laurent's theorem its torsion points lie on finitely many torsion cosets; `(K1)` says that the cosets carrying 2-power torsion all lie in
+the diagonals `s_i = s_j`. There is nothing to classify: the diagonal is the only allowed locus, the sets with antipodal pairs are
+exactly its 2-power torsion points, and every other torsion coset of `{R_r = 0}` must be 2-power-torsion-free (as the `μ_3` cosets of
+`{e_1 = e_2 = 0}` are). The technique to invent is a formula for `R_r(S)`, or for its `π`-adic valuation, as a function of the base
+alone, in the way Heron's form is a formula for `R_1` at `g = 3`: a cofactor `w_r ∈ A_S` with `e_r(y) w_r ∈ Z[ζ_M] ∖ 0`. The arc theorem
+of §3.2.13 computes the valuation of one factor of `R_r` when the base is an arc of `μ_M` lifted to an arc; the fibre form asks for the
+product over all lifts, which is a symmetric function of the base and so has no lifts to classify. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
