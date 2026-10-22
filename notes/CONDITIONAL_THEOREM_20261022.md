@@ -243,7 +243,69 @@ known exactly and the conjecture is about the primitive ones.
 measurement, out of reach for an individual prime by every current method. The deliverables stand: the conditional theorem with B as the single
 hypothesis (§4), the averaged theorem, the proved regimes (§6), the attack (§5).
 
-## 8. Status
+## 9. A technique: positivity of the odd sector, and B as a Sanov theorem for codes (2026-10-22) `[P]` for the lemma, `[D]`/`[C]` for the programme
+
+**The lemma `[P]`.** For a direction `η` supported on odd frequencies (`g_η(−x) = −g_η(x)`) and real `Y > 0`, pairing `x` with `−x` gives
+> `Z(η; Y) = Π_{y∈μ_{N/2}} |1 + Y ψ(g_η(x_y))|² > 0`,
+and summing over the `p^{h_o}` odd directions,
+> **`Σ_{η odd} Z(η; Y) = p^{h_o} · N_odd(Y)`, `N_odd(Y) = Σ_{A : p_k(A) = 0, k odd ≤ 2h_o−1} Y^{|A|}`,**
+a sum of **positive** terms. The antipodally closed sets contribute exactly `(1 + Y²)^{N/2}` to `N_odd`, the direction `η = 0` contributes `(1 + Y)^N`,
+and `E_{i.i.d.}[Π_y (1 + Y² + 2Y cos θ_y)] = (1 + Y²)^{N/2}` exactly. (Checked at `N = 16`, `p = 17`, `h_o = 2`: every term real and positive,
+the identity exact.) Hence, writing `κ = 2Y/(1 + Y²) ∈ (0, 1]` and `n = N/2`,
+> **B_odd ⟺ `Σ_{η ≠ 0} Π_{y} (1 + κ cos(2π g_η(x_y)/p)) ≤ P(N)·p^{h_o}`,**
+the **exponential moment of the tilt functional** `L(η) = n^{−1} Σ_y log(1 + κ cos θ_y(η))` over the nonzero odd codewords is at most polynomial;
+for i.i.d. phases it is exactly `1`. Since every term is positive, Markov converts this into a large-deviation statement and back:
+> `#{η ≠ 0 : L(η) ≥ t} ≤ P(N)·p^{h_o}·e^{−nt}` for all `t ∈ (0, L_max]`,
+with no cancellation anywhere. **In the odd sector with doubles, B is a statement about the size of the terms, not their phases.** This sharpens
+§7 and spectral §5.97: the cancellation diagnosis is correct for the full complex partition function and for the sign problem conditioned on a
+fixed singleton set (the pair-free alphabet `1 + 2Y cos θ` changes sign), and it disappears exactly when the doubles are left free, because
+`1 + 2Y cos θ + Y² = |1 + Ye^{iθ}|²`. The same holds on every pure shell: for `ξ ∈ V_v ∖ V_{v+1}`, `Z(ξ; Y) = Z_{N/2^v}(ξ↓; Y)^{2^v}` with `ξ↓` odd, hence real,
+hence positive for `v ≥ 1`. Mixed-shell directions are the only complex ones.
+
+**The statement in the language of types.** A codeword `g` of the odd window code `C_o = {Σ_{k odd ≤ 2h_o−1} η_k x^k}` has an empirical value
+distribution `ρ_g` on `F_p` (its type), and `Π_y (1 + κ cos θ_y) = exp(n ∫ log(1 + κ cos 2πv/p) dρ_g(v))`. B_odd says
+> **the number of codewords of type `ρ` is at most `P(N)` times the fair share `|T_ρ|·|C_o|/p^n`**, for every tilted type `ρ`
+(`|T_ρ| ≈ e^{nH(ρ)}` the size of the type class), i.e. **a Sanov theorem for the uniform distribution on `C_o`**: the probability that a random
+codeword has type `ρ` is `≤ P(N) e^{−n·KL(ρ ‖ uniform)}`. The `h_o`-wise independence of the code gives the first `h_o` cumulants of `L` exactly
+(the i.i.d. values); the MDS property gives the exact weight distribution, i.e. the type of the zero value; the full Sanov statement is the content.
+For the **whole field** as evaluation set this is a theorem: the count of permutation polynomials and of polynomials with prescribed value-set
+statistics (Konyagin–Pappalardi; Cohen; Wan) is the fair share up to Weil error, via complete character sums. For the subgroup `μ_N` it is B_odd.
+
+**The technique (programme) `[D]`.**
+1. *Fold martingale.* A uniform random `j`-set is a nested hypergeometric refinement along the tower (binomial splitting of each multiplicity into
+   its two fibres); the window conditions split by shells, and `M_v = Pr[A bad | depth-v quotient]` is a martingale whose increments B predicts.
+2. *Per level, the new input is the positive odd sector*: the Sanov statement above for `C_o(N/2^v, h_v)`. It is the one place where the
+   difficulty is a pure large deviation of types, provable in principle by the method of types if the type-class intersections of `C_o` are
+   controlled.
+3. *Independence of the completion.* Given the odd accidents, the even conditions (the lower level) must hold at their random rate. This is the
+   residual signed statement; it is a conditional Sanov theorem for the joint type of the odd and even parts, and it is where mixed-shell
+   directions, the only complex ones, enter.
+4. *The induction closes* at the horizon, where the odd window has one frequency and Sanov is the one-condition theorem.
+
+**Why I believe the Sanov statement.** The exponential moment is exactly `1` for i.i.d. phases; the code matches the i.i.d. cumulants to order `h_o`;
+the structured excess lives entirely on lower shells, which the odd sector excludes by construction; the measured maximum tilt over all cosets
+(experiment lane, `N` up to `2^{22}`) is the i.i.d. extreme value `1.348√(2 ln(p/N)/N)` with no excess; and the only tilted codewords with a
+mechanism (`c·x^{N/2^k}` at depth `k ≥ log₂(1/g)`, §5.97) are imprimitive. The intuition is that a tilted codeword of an RS code on a
+subgroup is an unexpectedly short vector of an ideal lattice (§5.999), and ideal lattices of prime norm have no mechanism for short vectors other
+than the fold, which the odd sector has removed.
+
+**What a proof would need, and the honest wall.** The method of types needs `#(C_o ∩ T_ρ)` for tilted `ρ`; `h_o`-wise independence controls products
+over at most `h_o` coordinates, and a type is a product test over all `n`. Known results that fool product tests with `k`-wise independence lose
+`2^{−Θ(k)}`, not `2^{−Θ(n)}`; the exact quantity is the complete weight enumerator at the positive point `z_v = 1 + κ cos(2πv/p)`. So the
+programme localises B into one positive counting problem per level, with Konyagin–Pappalardi as the whole-field prototype, and leaves that
+problem open for the subgroup. No new inequality is claimed.
+
+**Consequences.** If B holds: a Sanov theorem for Reed–Solomon codes on 2-power subgroups, hence value-set statistics of odd polynomials on `μ_N`
+at exponential precision, equidistribution of ternary vectors modulo the interval ideals, a sum-product statement for 2-power subgroups at
+exponential strength, the prize's safety half, and FRI soundness up to the structured threshold. If B fails: a prime `p` and a conductor `N` at
+which the odd Reed–Solomon code has exponentially many tilted codewords, i.e. an exceptional ideal lattice with short vectors beyond the fold, a
+finite-field analogue of a Pisot phenomenon for the root of unity `ζ̄_N` (the balanced-ternary expansions in base `ζ̄_N` modulo `p` would fail to
+equidistribute), an attack on the proximity gap beyond the structured families at that prime, and the collapse of the random model for small
+subgroups at exponential scale. The distributions in play: Bernoulli for the signs, hypergeometric and binomial for the tower refinement and the set
+sizes, Poisson for accident counts across primes, normal for the archimedean side (the Gaussian spectrum of a generic direction, which is heights),
+log-normal for the products, and Sanov's large deviations of types for the per-level input, which is the right one.
+
+## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
 its `c*(ρ)` form; the regimes of §6 are proved; the limits of §7 are proved. The prize is not proved.
