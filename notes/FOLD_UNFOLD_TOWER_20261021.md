@@ -1124,6 +1124,44 @@ uniform mechanisms that are not killed are these, each with the exact statement 
 
 The prize is not proved.
 
+### 3.2.30 Mechanism 3 set up: the base conjecture at every prime power, what transfers and what disappears `[P]` + `[C]`
+
+**Statement.** `(K1)_p`: a subset `G ⊂ μ_(p^k)` containing no coset of `μ_p` has `e_r(G) ≠ 0` for every `r`. For `k = 1` the only coset is
+`μ_p` itself and the statement is Chebotarëv, which at prime order is nothing but Lucas: a proper subset has `g ≤ p − 1`, so no binomial
+`C(g, r)` is divisible by `p`, and `e_r ≡ C(g, r) ≢ 0 (mod π)`. For `p = 2` it is `(K1)`. The two hypotheses "no full coset" and "at most
+one point per coset" (fold-injective) coincide at `p = 2` and differ for odd `p`; task KP tests both.
+
+**What transfers verbatim (no use of `p = 2`) `[P]`.** Complement symmetry `e_(g−r) = e_g conj(e_r)`; the one-step and two-point laws,
+the involution `μ`, the circle lemma, the Frégier point `P = −e_r/e_(r−1)` and the Blaschke step; the Frégier sequence and its inversion
+symmetry; the equivalence `(K1)_p ⟺ (CL)_p + (RR_mid)_p` with the same proof; Lam–Leung in its prime-power form (a vanishing sum of
+`p^k`-th roots of unity with non-negative coefficients is a sum of rotated `μ_p`-cosets), so a zero record is a partition of the subset
+products `{y_T}` into cosets and the subset-sum distribution mod `N` is `N/p`-periodic; the arc theorem with fold weights
+`v_π(Φ_(p^j)(ζ)) = φ(p^j)`, `j < k`, giving `v_π(e_r(arc_n)) = Σ_(j<k) φ(p^j) c_j(r, n−r)` with base-`p` carries, maximum
+`p^(k−1) − 1 < v_π(p) = (p−1)p^(k−1)`, zero iff a carry reaches the horizon iff `n ≥ N`, and every coset-free arc has `n ≤ (p−1)N/p`;
+and the truncation law: `Z[ζ_(p^k)]/π^(p^j) ≅ F_p[t]/(t^(p^j) − 1)` with `ζ ↦ t`, so `e_r(G) mod π^(p^j)` is the image of the
+`r`-subset-sum distribution of the exponents mod `p^j` in the group algebra `F_p[Z/p^j]`, for every `p^j ≤ v_π(p)`: the first `p^j`
+digits of a record see only the fold tree to depth `j` from the bottom, and `v_π(e_r) ≥ p^j` iff all `r`-subset-sum counts mod `p^j`
+are divisible by `p`.
+
+**What disappears for odd `p` `[P]`.** `−1 ∉ μ_N`. Hence: there are no antipodal pairs and no charge zeros (the diameter solution
+`y = −x` of the involution leaves `μ_N`); a mirror `G = c/G` has exactly one fixed point `x_f = c^(1/2)` (squaring is a bijection of
+`μ_N`), the mirror theorem still gives `e_r/e_(r−1) = x_f ∈ G` at the middle of an odd mirror set, but the one-point zero `−x_f` lies in
+`−μ_N`, outside the lattice, so mirrors produce no zeros either; a torsion ratio produces a zero in `μ_N` only if it lies in `−μ_N`, a
+root of unity of even order `2p^j`. **The only structured zeros at an odd prime power are the folds**, `G ⊇ x μ_p`, where
+`E_G = (1 + x^p X^p) E_(G')` and `e_r(G) = e_r(G') + x^p e_(r−p)(G')` vanishes under the pinned ratio `e_r(G')/e_(r−p)(G') = −x^p`.
+So `(K1)_p` for odd `p` has no near-miss families at all, and the Frégier form reads: *the Frégier point of a coset-free even set lies on
+no lattice chord whatsoever*, the diameter being the one exception that exists only because `−1 ∈ μ_(2^K)`. Also, for odd `p` the
+self-conjugate primes (blind to `(RR_mid)_p`) are all `ℓ` of even order mod `N`, a positive-density set, against the single class
+`ℓ ≡ −1 (N)` at `p = 2`.
+
+**Reading.** If `(K1)_p` holds for odd `p` (task KP), the base conjecture is a prime-power Chebotarëv theorem on the coset-free locus
+and its proof cannot use signs, the Kummer algebra of degree 2, or antipodes; the diameter/charge and mirror zeros of `p = 2` are then
+the artefacts of `−1 ∈ μ_N`, and the right proof treats them as the unique exception forced by the group, not as mechanisms. If it fails,
+the failure exhibits a new vanishing mechanism beyond folds, and `(K1)` at `p = 2` is a statement about signs. Either outcome removes
+the ambiguity about which structure the proof must use. Cross-reference: the conditional theorem note §9.6–9.8 places the same tree of
+primes (rungs `r(ℓ) = v_2(ℓ ∓ 1)`, non-split primes see only ball windows, the leaf statement `(U)`) on the Conjecture-B side; §3.2.25
+here is the Conjecture-A side of the same tree. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
