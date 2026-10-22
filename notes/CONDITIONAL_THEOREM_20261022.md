@@ -540,6 +540,50 @@ are not arranged in an interval of length `N/128`. Nothing in the tree above the
 explained by the fold, the leaves are mutually independent in every proved sense, and the one leaf we need has no Frobenius, no descent, and no
 ultrametric handle. That is the precise location of the conjecture: at a leaf of the prime tree, below the fence, in the arrangement variable.
 
+### 9.7 At the leaf: the arrangement variable disappears in the tail, and the leaf problem is a quantitative uncertainty principle over `F_p` (2026-10-22) `[P]` unless marked
+
+**The reduction `[P]`.** For a pair-free ternary `T` let `ν(T) = |Z(T)| = #{k odd : p_k(T) ≡ 0 mod p}`, the number of odd-frequency zeros of the
+`F_p`-DFT of `1_T − 1_{−T}`, and `ν(N, p) = max_T ν(T)` over nonzero pair-free `T`. If `ν(N_v, p) < h_o,v = N_v/128` at a level, then no non-closed set
+satisfies the odd window there, so the shell recursion is **exact**: `𝒩(p; N_v, j, h_v) = 𝒩(p; N_v/2, j/2, ⌊h_v/2⌋)`. Hence
+> **if `ν(N_v, p) < N_v/128` for every level `N_v ≤ N`, then `𝒩(p; N, j, h)` equals its characteristic-zero value (the fold-closed sets) exactly, and
+> B holds at the prize ratio with no error term and no independence hypothesis.**
+In the tail regime the window shape, the runs, the dilates and the interval structure all drop out; what remains is one Galois-invariant number per
+level, the maximal number of conjugate primes above `p` dividing a ternary sum of roots of unity. The arrangement variable was the right description
+of the major-arc regime (counting bad sets above one); at the prize ratio every level is in the tail and the problem is a size statement after all.
+
+**The three values of `ν`.**
+| | `ν(N, p)` | at `b = 255`, `N = 2^{24}`, `s = N/4` |
+|---|---|---|
+| over `C` | `0` (Lam–Leung) | `0` |
+| heights (Parseval, AM–GM) | `≤ N log₂ s / (4b)` | `N/46` |
+| random model (where `#T·C(N/2, m)p^{−m} ≈ 1`) | `≈ 0.8 N/b` | `N/320` |
+| needed for B at the prize ratio | `< 2N/b` (`= N/128`, since `c*/(4(b−λ)) ≈ 2/b`) | `N/128` |
+Exhaustive at `N = 16`: `ν = 2, 1, 0, 0, 0` at `p = 17, 97, 257, 7681, 65537`, each at or below the heights value, zero once `b ≥ 8`.
+
+**The conjecture in this form.** **(U)** For every 2-power `N`, every prime `p ≡ 1 mod N` with `b = log₂ p`, and every nonzero pair-free ternary `T ⊂ μ_N`:
+`ν(T) < 2N/b`. Equivalently: *the `F_p`-DFT of a `±1/0` pair-free vector of length `N` has fewer than `2N/log₂ p` zeros among the odd frequencies.*
+(U) at all levels implies B at the prize ratio exactly. Heights prove (U) when `N log₂(N/2)/(4b) < 2N/b`, i.e. `log₂(N/2) < 8`, **conductor `≤ 256`**;
+at conductor 512 the heights value is `4.0` against the threshold `4.01` (the knife-edge of §9.2), and from 1024 on (U) is open. The random model
+has a factor `2.5` of room. (U) is the uncertainty principle of the problem: over `C` a pair-free ternary vector has no odd-frequency zeros at all;
+over `F_p` with `N | p − 1` the Vandermonde minors can vanish, intervals of zeros are bounded by MDS (`< 2s` consecutive), coset indicators reach
+`N − w` zeros but are excluded by pair-freeness, and the truth for pair-free ternary vectors sits between `N/320` and `N/46`.
+
+**The ramification form `[P]`.** With `φ_T(X) = Π_{x∈T}(1 − xX)/(1 + xX)`, a rational function of degree `s` with `φ_T(−X) = 1/φ_T(X)`,
+`log φ_T = −2Σ_{k odd} p_k(T) X^k/k`, so the number of leading vanishing odd power sums is `(e_0 − 1)/2` with `e_0` the ramification index of
+`φ_T` at `X = 0` over the value `1`; over `C`, `e_0 = 1`. Riemann–Hurwitz gives total ramification `2s − 2`; B for the interval from `1` says the
+fibre over `1` carries less than `1/32` of it at the single point `0`, modulo `p`. The ideals `I_m(T) = (p_1, p_3, …, p_{2m−1})(T)` increase with `m` from
+`(p_1(T))`, of norm `≤ s^{N/4}`, to the full odd window, where the ideal is a power of `(1−ζ)`: no odd prime divides all odd power sums of a pair-free
+set (the `±1`-vector argument works modulo every odd prime). B interpolates between these two exact endpoints.
+
+**What is tractable here `[D]`.** (U) is a statement about one integer-valued function of `T`, invariant under Galois and rotation, with proved
+value at conductors `≤ 256`, a measured value at tiny conductors, and a clean random prediction. The lane can measure `ν(N, p)` exhaustively at
+`N = 32` and by search at `N = 64, 128` over many primes to find the constant in `ν ≈ cN/b` and whether it ever exceeds the random value; that is the
+first time the leaf problem has a single number to compare. On the proof side the target is any improvement of the heights bound on the number of
+conjugate primes dividing `p_1(T)` by a factor `2.8`, which cannot come from the archimedean size of `p_1(T)` alone (it is tight for typical `T`) and
+must use that the divisor's points are all **degree-one primes above the same `p`**: `Π_{k∈Z}𝔭_k | p_1(T)` with `|Z| = m` means `p_1(T) ∈ 𝔞_Z`, and
+the question is whether `𝔞_Z` for `|Z| ≥ 2N/b` can contain a ternary element at all, for any `Z`. This is cube emptiness for every window of size
+`2N/b`, the union over `C(N/2, 2N/b)` windows of the statements of §9.2; the random model says the union has `2^{−1.2N}` expected members.
+
 **Consequences.** If B holds: a Sanov theorem for Reed–Solomon codes on 2-power subgroups, hence value-set statistics of odd polynomials on `μ_N`
 at exponential precision, equidistribution of ternary vectors modulo the interval ideals, a sum-product statement for 2-power subgroups at
 exponential strength, the prize's safety half, and FRI soundness up to the structured threshold. If B fails: a prime `p` and a conductor `N` at
