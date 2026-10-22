@@ -208,6 +208,37 @@ product formula, i.e. heights; the Boolean cube has no Lipschitz structure for t
   an implication: there is no `L`-function with an Euler product whose zeros encode the bad sets, since the direction sum `Σ_ξ Z_j(ξ)` has no
   multiplicative structure in `ξ`, and B is square-root cancellation in that sum with the exceptional directions removed.
 
+**The Siegel-zero dictionary in torsion and square-root terms (2026-10-22) `[D]`, with the one structural difference.**
+Write the partition function of a direction as a characteristic polynomial, `Z(ξ; Y) = Π_{x∈μ_N}(1 + Yψ(f_ξ(x))) = det(1 + Y·U_ξ)`,
+`U_ξ = diag(ψ(f_ξ(x)))_{x∈μ_N} ∈ U(N)`. Then:
+
+| Dirichlet / Siegel | torsion / square roots |
+|---|---|
+| primes `p`, of varying norm | torsion points `x ∈ μ_N`, all of "norm one" (every local factor has degree one) |
+| modulus `q`; characters `χ mod q` | level `N`, window `h`; directions `ξ ∈ F_p^h`; in the sign sector, sign vectors `s ∈ {±1}^S` |
+| real characters `χ_D`, `χ_D(p) = (D/p)` = whether `D` has a square root mod `p` | sign vectors = the choice of square root `±√y` at each diameter; `Z` real; the odd sector |
+| principal character; pole of `ζ` at `s = 1` | `ξ = 0`; the main term `C(N, j)` |
+| imprimitive characters induced from `q′ ∣ q` | fold-invariant directions `V_v`, induced from level `N/2^v`: `Z = Z_lower^{2^v}`; their contribution is the structured law |
+| `L(s, χ) = Π_p (1 − χ(p)p^{−s})^{−1}` | `Z(ξ; Y) = Π_x (1 + Yψ(f_ξ(x)))`; the "Riemann hypothesis" (zeros on `|Y| = 1`) holds trivially |
+| explicit formula `log L = Σ_p Σ_m χ(p)^m p^{−ms}/m` | `log Z = Σ_m (−1)^{m+1} Y^m S(mξ)/m`; the "prime sums" `S(mξ)` are the Galois conjugates of `S(ξ)` |
+| `L(1, χ) ≠ 0` for `χ ≠ χ_0` (Dirichlet) | `p_1(T) ≠ 0` over `C` for nonempty pair-free `T` (Lam–Leung, the `±1` basis argument, §5½) |
+| Siegel zero: `L(1, χ_D)` archimedean-small | accident: `p_k(T)` `p`-adically small, i.e. `∈ 𝔭`, for `k` in the window |
+| class number formula; Siegel's ineffective `L(1, χ_D) ≫ D^{−ε}` | product formula; heights, which reach the horizon and no further |
+| Landau–Page: at most one exceptional modulus up to `Q` | the averaged theorem: all but a `2^{−(b−λ)}` fraction of primes |
+| GRH: no exceptional zero for this modulus | B at the prize prime |
+| Deuring–Heilbronn repulsion | measured repulsion of accidents between primes (fold note §6¾, §6⅞) |
+| Katz–Sarnak: `L`-functions ↔ CUE matrices, **repelling** eigenvalues, secular coefficients `O(1)` (`E|Sc_j|² = 1`) | `U_ξ` is diagonal with eigenvalues the values of a polynomial mod `p`: **Poisson** statistics for a generic direction (`E|e_j|² = C(N, j)`), exact multiplicity `2^v` (eigenvalue attraction) for `ξ ∈ V_v` |
+
+The last row is the structural difference and it is the whole difficulty. An `L`-function has repelling zeros, so its coefficients are small
+termwise and the hard part is the family average; our "zeros" `ψ(f_ξ(x))` have no repulsion, so a generic direction is subexponential by the
+log-normal effect (spectral §5.97) while rare tilted directions carry coefficients of size up to `C(N, j)`, and all the cancellation must come across
+the family. In this dictionary B reads: **for primitive real characters (sign vectors on sets that are not antipodally closed), the window
+`L`-values `p_k(T)`, `k` odd `≤ 2h_o − 1`, are simultaneously `p`-adically small only at the random rate.** Dirichlet's non-vanishing is the
+characteristic-zero statement and is a one-line theorem here; Siegel's ineffective bound is the heights argument and stops at the horizon;
+Landau–Page is the prime average and is proved; the individual-modulus statement is B. Nothing in the dictionary is an implication; it is the
+reason the problem has the texture of an exceptional-zero problem, with the twist that the exceptional terms (the imprimitive directions) are
+known exactly and the conjecture is about the primitive ones.
+
 **Verdict.** B at the prize scale has the logical shape of "this specific large prime is not exceptional": proved on average, supported by every
 measurement, out of reach for an individual prime by every current method. The deliverables stand: the conditional theorem with B as the single
 hypothesis (§4), the averaged theorem, the proved regimes (§6), the attack (§5).
