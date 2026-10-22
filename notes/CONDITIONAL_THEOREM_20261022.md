@@ -461,6 +461,50 @@ leave it as the single named coincidence or to attack principality of `𝔭^{θ_
 settle it for all primes if `θ_W·Cl⁻` could be shown to be all of `Cl⁻`-sized, i.e. if the kernel is small. Above the edge: the problem is `p`-adic and
 Siegel-type, and the conditional theorem is the deliverable; the one quantitative handle is the class-group margin, which is a heuristic, not a proof.
 
+### 9.5 Above the edge: the `p`-adic and Siegel-type structures, derived (2026-10-22) `[P]` unless marked
+
+Objects: conductor `N_v = 2^v`, window `W` of `h_o` odd frequencies, `𝔞_W^{(v)} = Π_{k∈W} 𝔭_k^{(v)} ⊂ Z[ζ_{2^v}]`, ternary `x` of weight `s`.
+
+**(a) The window ideals form a norm-compatible tower, and the relative norm is the Pell form.** `Gal(Q(ζ_{2N})/Q(ζ_N)) = {1, ζ ↦ −ζ}`, and the
+degree-one prime `𝔭_k^{(N)}` splits into `𝔭_k^{(2N)}, 𝔭_{k+N}^{(2N)}`, each of relative norm `𝔭_k^{(N)}`. For an interval `W` with `2h_o ≤ N/2`
+(no wrap), `N_{2N→N}(𝔞_W^{(2N)}) = 𝔞_W^{(N)}` with the **same** `W`. For `x = E(ζ²) + ζ·O(ζ²)`,
+> `N_{2N→N}(x) = x(ζ)x(−ζ) = E(Y)² − Y·O(Y)²`, `Y = ζ²`,
+the Pell form of §5.95, with coefficients bounded by `s`. So **a ternary vector in `𝔞_W` at conductor `2N` descends to a small-coefficient vector
+(entries `≤ s`) in `𝔞_W` at conductor `N`**, same window. Checked at `p = 193`, conductors 64 → 32, `W = {1}` and `{1, 3}`: all relative norms land in
+the lower window ideal, entries `≤ 15`. The descent amplifies the alphabet (ternary → `[−s, s]`), so heights at the lower level gain nothing (the
+product formula is level-independent), and the descended statement is B for a larger alphabet, the circularity of the moment method in tower form.
+In the limit the classes `[𝔞_W^{(v)}] = θ_W·[𝔭^{(v)}]` form a norm-compatible element of the Iwasawa module `X⁻ = lim Cl_v^−` of the cyclotomic
+`Z_2`-tower, and `θ_W ∉ S` by weight (§9.4), so `θ_W·X⁻ ≠ 0` unless `Ann(X⁻)` is strictly larger than the Stickelberger ideal, which the main
+conjecture (Mazur–Wiles) makes unlikely at the level of characteristic ideals `[D]`.
+
+**(b) The arrangement statement, three ways.** Let `Z(x) = {k odd : σ_k(x) ∈ 𝔭}` be the support of the divisor of `x` on the Galois orbit of `𝔭`.
+- *Runs.* Heights give `|Z(x)| ≤ N log₂ s/(4b)` (density `≤ 1/23` at the prize). B_odd says **`Z(x)` contains no run `{k, k+2, …, k+2h_o−2}` of
+  `h_o` consecutive odd frequencies**, i.e. the complement of `Z(x)` has no gap of length `N/128` among the odd frequencies. A random set of density
+  `1/23` has runs of length `O(log N)`; the structured sets (fold-closed) have `Z ⊇` a whole shell. The statement is about arrangement, which the
+  archimedean side cannot see.
+- *`q`-Pochhammer.* In `F_p[X]`, `Λ_W(X) = Π_{j<h_o} (X − ω̄·β^j)`, `β = ω̄²` of order `N/2`: the window polynomial is a **`q`-shifted factorial at
+  `q = β`**, its coefficients are Gaussian binomials `[h_o choose i]_β` up to monomials, and B_odd says no nonzero ternary polynomial of degree
+  `< N/2` is divisible by it. The `q`-Lucas theorem at roots of unity is the fold law in this language; for `h_o < N/2` it does not reduce `Λ_W`.
+- *`p`-adic non-vanishing.* With `ω` the Teichmüller lift, B_odd says: for ternary `v ≠ 0`, the `h_o` `p`-adic integers `Σ_e v_e ω^{ke}`, `k ∈ W`, are
+  not all in `pZ_p`. This is a `p`-adic non-vanishing statement for **additive** combinations of roots of unity with coefficients `0, ±1`. The
+  theory of `p`-adic linear forms (Yu) concerns multiplicative combinations `α_1^{b_1}⋯α_n^{b_n} − 1`; for additive sums of roots of unity the only
+  known `p`-adic input is the norm bound, i.e. heights, which reach the edge and stop.
+
+**(c) Siegel-type: what averaging can and cannot do `[D]`.** The ideal lattices of a fixed field lie on a finite union of compact torus orbits
+(one per ideal class; the Arakelov class is the position on the orbit) in the space of lattices `SL_{N/2}(Z)\SL_{N/2}(R)`: a submanifold of
+dimension about `N/4` inside a space of dimension about `N²/8`. Siegel genericity in the usual sense is therefore meaningless for them, and the three
+averages that exist are: over the **torus orbit** (the Littlewood-type case, no theorem), over the **class group** at fixed field (Chebotarev in `p`,
+which is the proved prime average), and over **fields** (Duke, ELMV, which needs the discriminant to grow and does not apply). For the specific
+lattice `𝔞_W(r)` no average applies. The compact phase torus `U(1)^{N/4}` preserves the canonical norm but not the coefficient cube, so even the
+phase average of the cube count is a different quantity from the lattice-point count.
+
+**(d) What is left to work with above the edge `[D]`.** The arrangement statement (b) has one algebraic handle: the Iwasawa module. If `θ_W` acts with
+small kernel on `Cl_v^−` for the relevant levels, then `𝔞_W` is non-principal for all primes outside a small subgroup, and the edge instance becomes
+"is `[𝔭_r]` in that small kernel", which is still a per-prime class-group statement. For one prime nothing decides it short of the Hilbert class field.
+Above the edge the ternary condition itself is needed and the lattice is one point on one torus orbit. **Conclusion: the `p`-adic and Siegel-type
+structures above the edge are fully named, each reduces either to the prime average or to the arrangement statement, and none supplies the
+arrangement.** The conditional theorem stands as the deliverable there.
+
 **Consequences.** If B holds: a Sanov theorem for Reed–Solomon codes on 2-power subgroups, hence value-set statistics of odd polynomials on `μ_N`
 at exponential precision, equidistribution of ternary vectors modulo the interval ideals, a sum-product statement for 2-power subgroups at
 exponential strength, the prize's safety half, and FRI soundness up to the structured threshold. If B fails: a prime `p` and a conductor `N` at

@@ -534,6 +534,12 @@ One harness, stdlib plus numpy, runtime under three minutes, docstring with the 
     best `D` found, its `Σ_{τ≠0} C(τ)²`, the sequence, and the distribution of `D` over random sequences for scale. The threshold of interest is
     `D ≤ 3.9` bits (`Σ C² ≲ 1350`); a best value far above it is evidence for the flatness lemma. Also run the same for length 128 (conductor 256,
     weights `≥ 124`) as a calibration where the lemma is known to hold at 255 bits by §9.2.
+12. **The window indicator on small class groups (conditional note §9.5), exact, PARI/GP.** For `K_v = Q(ζ_{2^v})`, `v = 6, 7` (`h = 17`,
+    `h = 359057`), compute `Cl(K_v)` with its `Z[G]`-action (`bnfinit`, then the action of `σ_u` on the class group generators), and for the interval
+    indicators `θ_W = Σ_{k∈W} σ_k^{−1}` with `W = {1}, {1,3}, {1,3,5}, {1,3,5,7}` report `|ker(θ_W | Cl^−)|` and `|θ_W·Cl^−|`. Controls: the Stickelberger
+    elements `θ_c` must annihilate `Cl^−`; the norm element must act as zero on `Cl^−`. Also report, for a few primes `p ≡ 1 mod 2^v` of 20–30 bits, whether
+    the degree-one prime `𝔭` above `p` is principal and whether `𝔭^{θ_W}` is principal (`bnfisprincipal`). Purpose: the size of `ker θ_W` governs for how many
+    primes the edge instance `𝔞_W` is principal; small kernels at `v = 6, 7` are evidence for the pattern at `v = 9`.
 
 ## 6. Status
 
