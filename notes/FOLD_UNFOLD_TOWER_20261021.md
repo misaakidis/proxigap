@@ -2675,6 +2675,32 @@ layer, the plateau, the floor, all cases with `v_2(r+1) ≤ 2` at two defects, a
 nonvanishing is the conjecture. What is measured and credible: the canonical law, the rank laws, the cubic cut-off. What is missing is
 (D3) and its analogues one defect-level up. The prize is not proved.
 
+### 3.2.69 CS measured: the carry formulas hold exactly, the partial alternating cotangent sums climb a ruler in `v_2(J)`, the two-layer cancellation is confirmed, and the column formula of §3.2.67 is corrected `[T]` + `[X]` + `[P]`
+
+**Correction `[X]`.** The column formula stated in §3.2.67 carried two spurious factors. Correct (CS4, exact for every `a` at `N = 64,
+128`): `V_a = ζ^a Σ_(n=0)^(r−1) (−1)^n h_n(i, ζ^a) R_(r−n)`, from `e_(r−1)(A_0 ∖ x) = Σ_n (−x)^n e_(r−1−n)(A_0)` and `e_k(ζ·arc_(M−1)) =
+R_(k+1)` (the shift `ζ` cancels the `ζ^(−k)` of the arc). Likewise `e_k(A_0) = Σ_n (−i)^n R_(k−n+1)`.
+
+**Task CS (scratch `cs_canon/`, exact in `Z[ζ_N]`) `[T]`.** CS1: `e_k(arc_(M−1)) = ζ^(−k) R_(k+1)`, `e_k(A_0) = Σ_j (−i)^(k+1−j) R_j` and
+`2K = Σ_(j ≤ M/2) i^j R_j = −i Σ_(j ≤ M/2) (−1)^j C_j` hold for every `k` at `N = 32, 64, 128` (and `2K` recomputed directly through `N = 256`).
+CS2: `v_π(S(N)) = 24, 64, 154, 314, 634, 1274` at `N = 32, …, 1024`, the canonical depths. CS3, **the carry ladder**: with
+`S_J := Σ_(j ≤ J) (−1)^j C_j`, `v_π(S_J)` depends only on `t = v_2(J)`:
+`t = 0: 0;  t = 1: M/2;  t = 2: M;  3 ≤ t ≤ m − 2: M + 2^(t+1) − 6;  J = M/2: 5M/2 − 6`,
+the last `M/2` above the ruler's continuation. `T`-expansion: the `|T| = 1` and `|T| = 2` parts each have valuation `D_can − 2` and cancel to
+`D_can` (`152 | 152 → 154`, `312 | 312 → 314`); `|T| ≥ 3` enters `M/2` above the depth. Digits: the strings of `2K` stabilise as `N` doubles
+(common prefix `M/2 − 2` digits of the smaller `N` from `N = 256` on); for `N ≥ 512` every run in the first `160` digits has even length, so
+the expansion is effectively in `π²`; the halved run lengths at `N = 1024` are built from blocks `1, 3, 4, 7` with no period in `160` digits.
+
+**Reading `[P]` + `[D]`.** Truncating the `T`-expansion at `J` gives, exactly,
+`S_J = −[J]_i R_J + Σ_(∅≠T⊂[1,J)) 2^|T| q_T [max T]_i`,
+and `[J]_i ∈ {1, 1+i, 0}` with valuation `0, M/2, ∞` for `J` odd, `≡ 2`, `≡ 0 (mod 4)`: this is the `t = 0, 1` part of the ladder, the
+unit term `−[J]_i R_J` dominating. For `4 | J` the ladder is the valuation of the truncated `T`-sum, a ruler `M + 2^(t+1) − 6` in the
+`2`-adic valuation of the cut-off, the same shape as the column valuations `2^(v_2 x)(2^ν − 2)` and the Kummer carries: the canonical
+law is the statement that the full sum `J = M/2` gains an extra `M/2` over the ruler, which must come from a symmetry of the complete
+range `[1, M/2)` absent from every proper initial segment. So the `τ`-free target (A) of §3.2.68 is now two statements: the ruler for
+`4 | J < M/2` (a structural law of the truncated `T`-sums, presumably provable from `v_π(q_l) = −2^(v_2 l)` and the `[·]_i` weights by the
+same tie-and-cancel argument as the odd-multiplicity law) and the extra `M/2` at the full sum. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
