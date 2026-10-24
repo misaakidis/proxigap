@@ -1,3 +1,12 @@
+## 2026-10-24 — Parametric safety: everything is a function of `β = g·b` (STARK safety note §7–§8, harness `o026xd`)
+
+**Result `[P]`/`[D]`:** heights prove level `d` iff `d < 2^{2β}`; knife edge iff slack `d(½log₂d − β) ≤ ~13` bits (BLS: 4.6 bits at `d = 256`, a coincidence of
+`2β ≈ 8`); hard odd phase iff `β > log₂ 3`; full proof iff `β ≥ ½log₂(N/2)`; proved-or-`λ`-protected iff `C(2^{⌊2β⌋+1}, β) ≥ 2^λ` (`β ≥ 4.5` for 128 bits).
+`[X]` §9.23's 288/320-bit costs `2^{119}/2^{229}` assumed weight 251; with the floor `2^{2β}` they are `2^{133}/2^{273}`; BLS numbers unchanged. Frontier
+designs have `β* → c*/2 = 1.98`: protection is bought with `β`, not `b`; at BLS `g = 1/32` makes every level proved (to `2^{16}`) or protected. Table of
+22 framings of B with parameter, what each proves, where each stops. Small base fields (`β < log₂3`) are outside the odd-sector reduction. The prize is
+not proved.
+
 ## 2026-10-24 — Consolidated: `notes/STARK_SAFETY_20261024.md` — what is proved, the computational residue, why the rest is believed (harness `o026xc`)
 
 **Read first for the STARK-safety thread.** B at the prize ratio ⟸ `P_v = ∅` at every level (exact shell recursion); proved for conductors `≤ 256` (heights +

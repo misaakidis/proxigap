@@ -124,3 +124,80 @@ with no known mechanism.
 Assumption SR of the conditional note is, in this language, the single statement `P_{1024} = ∅` at the deployed prime (plus `P_{2048} = ∅` against quantum
 adversaries). It can be bought three ways: a 992-bit field (theorem), a 320-bit field (theorem or `2^{229}` lattice problem at every level), or the random model
 with the evidence of §5 at 255 bits. The prize is not proved.
+
+## 7. The parametric statement: everything is a function of `β = g·b` and the level `d`
+
+**Parameters.** Field bits `b = log₂ p`; gap `g = 1 − ρ − δ`, which is also the number of odd window conditions per spin (`m/d = g` at every level); domain
+`N = 2^n`; level dimension `d = N_v/2`; security parameter `λ`. The one combination that matters is the number of constraint bits per spin,
+```
+β := g·b ,        κ := β / log₂ 3 .
+```
+At the prize `β = 254.857/64 = 3.98`, `κ = 2.51`, the same at every level. Harness `o026xd`.
+
+**Per level `d`, three regimes `[P]`.**
+- *Heights* prove the odd sector empty iff `d < 2^{2β}` (weight `s ≥ p^{2g} = 2^{2β}` is forced and `s ≤ d`). The slack is `d(½ log₂ d − β)` bits.
+- *Knife edge* iff `0 ≤ d(½ log₂ d − β) ≤ ~13` bits (the cofactor's norm is then below the smallest non-`(1−ζ)` ideal norm, `7681`–`12289`, so the cofactor
+  is a power of `(1 − ζ)` and the residue is principality of `𝔞_W`, decided by the class-group lift of §3 for all but a `1/ℓ_1` fraction of primes, and for one
+  prime by one computation). This happens only when `2β` is within a few hundredths of an integer `log₂ d`; BLS12-381 (`2β = 7.96`) is such a case, with
+  `4.6` bits of slack at `d = 256`.
+- *Open* otherwise, with exploitation cost `C(d, β)` from the planted-uSVP estimate (lightest accident `s = 2^{2β}`, heaviest `s = d`).
+
+**Global conditions.**
+- *Hard odd phase*: `β > log₂ 3` (`b > 101.4` bits at `g = 1/64`). Below it the odd-sector reduction is not sharp and accidental odd parts exist at every level
+  (small base fields: `b = 64`, `g = 1/64` gives `β = 1`); the count must then be handled in its full form, exponent `N(H(τ) − β)` per level.
+- *Full proof*: `β ≥ ½ log₂(N/2)`, i.e. `b ≥ log₂(N/2)/(2g)`: `992` bits at `g = 1/64`, `496` at `g = 1/32`, `1984` at `g = 1/128`, for `N = 2^{32}`.
+- *Proved or λ-protected at every level*: `C(d_1, β) ≥ 2^λ` at the first open level `d_1 = 2^{⌊2β⌋+1}`. For `λ = 128`: `β ≥ 4.5` (first open `d_1 = 1024`, `2^{133}`);
+  `β = 5` gives `2^{273}`; `β = 6` gives `2^{1118}`.
+  `[X]` §9.23 of the conditional note quoted `2^{119}` and `2^{229}` for 288 and 320 bits using the BLS floor `s = 251`; the lightest accident at those sizes has
+  `s = 2^{2β} = 512, 1024`, and the costs are `2^{133}` and `2^{273}`. The BLS12-381 numbers (`2^{65}` at 1024, `2^{134}` at 2048) are unchanged.
+- *Expected accidents at level `d` (interval window)*: `2^{d(log₂ 3 − β)}`; all windows: `2^{d(log₂ 3 + H(g) − β)}`. At the prize: `2^{−1.2d}`.
+
+**Designs.** (`g`, `b`) → `β`, and the consequences:
+
+| design | `β` | `κ` | heights to conductor | first open level, exploit cost |
+|---|---|---|---|---|
+| BLS12-381, `g = 1/64` | 3.98 | 2.51 | 256 (512 knife edge) | 1024, `2^{65}` |
+| 288 bits, `g = 1/64` | 4.50 | 2.84 | 1024 | 2048, `2^{133}` |
+| 320 bits, `g = 1/64` | 5.00 | 3.15 | 2048 | 4096, `2^{273}` |
+| 992 bits, `g = 1/64` | 15.5 | 9.78 | `2^{32}` | none |
+| BLS12-381, `g = 1/32` | 7.96 | 5.02 | `2^{16}` | `2^{17}`, beyond estimate (`> 2^{2000}`) |
+| BLS12-381, `g = 1/128` | 1.99 | 1.26 | 32 | 64, exhaustive `2^{25}` |
+| 128 bits, `g = 1/64` | 2.00 | 1.26 | 32 | 64, `2^{51}` |
+| 64 bits, `g = 1/64` | 1.00 | 0.63 | — | easy odd phase |
+
+**The frontier `[D]`.** The attack half of the conditional theorem puts the conjectured frontier at `g* = c*(ρ)/(2(b − λ))`, `c*(½) = 3.96`, so a design *at*
+the frontier has `β* = c* b/(2(b − λ))`: `3.98, 3.30, 2.64, 2.26` at `b = 255, 320, 512, 1024`, tending to `c*/2 = 1.98` (`κ* → 1.25`). Designs at the frontier
+stay in the hard phase with a thin margin at every field size, heights cover almost nothing, and the first open level is tiny and exhaustively searchable.
+**Protection is bought with `β`, not with `b`:** a larger field helps only if the gap is held fixed (or widened). At 255 bits, giving up `1/64` of proximity
+(`g = 1/32`) makes every level proved to conductor `2^{16}` and lattice-protected above it.
+
+## 8. The framings and identifications of B, with their parameter and their stopping point
+
+| framing | B becomes | parameter / threshold | proves | stops at |
+|---|---|---|---|---|
+| counting (prize statement) | `𝒩(p; N, j, h) = 𝒩_0(N, j, h)` | `(N, j, h, p)` | exhaustive at `N ≤ 32` | everything else |
+| direction space, Laws 1–4 (spectral §1–5) | `Σ_{ξ≠0} Z_j(ξ) = p^h 𝒩_0 − C(N, j)`: first-moment cancellation among tilted directions | second moment = projective collisions | half the margin | the first moment |
+| odd sector, (U), shell recursion (§9.7, §2 here) | `P_v = ∅` at every level; `ν(T) < 2N/b` | `β`, levels `d` | conductors `≤ 2^{2β}` | the first open level |
+| Galois-prime / window form (spectral §5⅞, §9.8) | `T ∉ 𝔞_W`; ball windows descend fibrewise, the interval does not | ball vs interval | balls at every prime | the interval |
+| lattice / gap-SVP (§9.10) | `λ₁(𝔞_W) > GH/3.82` suffices; AM–GM floor `p^{2g}` is the free certificate | gap `3.82`, constant in `d` | AM–GM = heights | certification `2^{150}` at `d = 512` |
+| powerful value (§9.10) | `p^{gd} ∤ N(T)` through `gd` distinct degree-one primes | cofactor norm `≤ s^{d/2}/p^{gd}` | knife edge | cofactor free above |
+| class group / Stickelberger (§9.11, §9.12) | `𝔞_W 𝔟^{−1}` not principal; `c_ℓ(W) = Σ_W ψ_ℓ^{−1}(k)` on each component | components `17, 21121, c₃, …`; shadow `2^{−208}` | knife edge via `Cl(Q(ζ_64))` | `𝔟` ranges over all classes |
+| polynomial / code (§9.10) | no ternary multiple of degree `< d` of the `q`-Pochhammer `R_W`; negacyclic BCH | Hamming distance `m + 1` (MDS) | weight `> h_o` | Euclidean minimum |
+| Pell / relative norm / fold (spectral §5.95, §9.14) | `T(ζ)T(−ζ) = E² − ζ′O²`, the fold as a difference of squares | descent | ball windows | the interval |
+| positivity / Sanov (§9, §9.1) | odd directions positive; exponential moment of the tilt `≤ P(N) p^{h_o}`; types | large deviations | random count is a lower bound | the type-class bound |
+| number partitioning / REM (§9.15) | the cyclotomic instance is a random energy model (quenched = annealed) | `κ = β/log₂ 3`, `κ_c = 1` | random weights (BCP), measured at `N ≤ 32` | fixed weights |
+| local limit theorem / aperiodicity (§9.17, §9.19) | `S = Σ_{θ≠0}(φ − 1) = 1 − 3^d`; one-coset gap `η < 1 − τ` | easy phase `β < log₂ 3` | bounded conditions, every prime | the hard phase |
+| equidistribution / Arakelov (§9.9) | packet `{𝔞_W}` out of the cusp; exact membership in `Pic⁰` | error `2^{−0.116 d}` needed | random model | measure-blind to one point |
+| Siegel zeros / GRH (§7′, §9.12) | silent below `√p`; no Siegel zeros for complex characters; components generic | `h⁻` sizes, Hecke degree `2^{484}` | component sizes exactly | one prime |
+| tree of primes / ultrametric (§9.6, §9.8) | rung `r = v₂(ℓ−1)`; non-split primes see only balls; (U) self-similar | `(r − 1)/8` | `r ≤ 9` | rung 10 |
+| crystal / glass (§9.14, §9.19) | Fermat primes: `ν ≡ 0` by digit uniqueness; generic: REM | `2 ∈ μ_{2^k}` iff `ℓ ∣ F_{k−1}` | Fermat primes | none at `2^{32}` |
+| automata, Rule 30, the carry (conditional note §9.16, §9.18, parallel agent) | the `qr` carry term as the source of complexity | — | dictionary | — |
+| across moduli (conditional note §9.22, parallel agent) | one ternary integer and its accidents at all primes | — | — | — |
+| fold/unfold tower (`FOLD_UNFOLD_TOWER_20261021.md`, parallel agent) | fold-injectivity `(K1)_FI`, layers, depth laws | odd `p`, `p = 2` | layer theorems | the closing lemma |
+| conditional theorem (§4–§7) | `δ* = 1 − ρ − c*(ρ)/(2(b − λ))` under (H); attack half `[P]` | `c*(½) = 3.96` | the attack half | (H) |
+| the unproved window (§9.21) | `log₂ 3 < β < ½ log₂ d` | `β`, width `½ log₂(d/9)` | both edges | the inside |
+| computational (§9.23, §4 here) | exploit cost `C(d, β)` per level; 320-/992-bit rules | `λ` | protected levels | conductor 1024 at BLS |
+
+Every row is the same statement — a named deterministic object has no additive relation with `≥ 2^{2β}` ternary terms beyond the symmetry-forced ones —
+seen through one structure; each proves the part of the window its structure controls and stops where the other structure takes over (§9.21). The prize
+is not proved.
