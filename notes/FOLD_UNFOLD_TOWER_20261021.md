@@ -3645,6 +3645,36 @@ classes cancel; the inconsistency lemma is the statement that the classes `Π_c`
 arbitrary order. The data to make this parametric is the `(μ, a, c)` of each `Π_c` for canonical factors (added to task ΛA). The prize is not
 proved.
 
+### 3.2.92 ΛA (5) measured: the class pairings of the canonical section are fixed Λ-elements — every class string is `N`-independent, with valuations `5M/2 − 6`, `3M − 12`, `7M/2 − 24`, `7M/2 − 28`, `7M/2 − 12 − 2^(c+1)`, and the top class `3M − 12 = v(ω) + φ(5M′/2 − 6)` settling from `N = 512`; the canonical depth is the even class; on a top section the odd classes are the wall factor's and only the even class sees both factors `[T]` + `[D]`
+
+**Measured (scratch `lam_a5/`, in `Z[X]/(X^M + 1)` modulo `2^64`, digits from `Π_c/2^J (mod 4)`) `[T]`.** For the canonical section, `Π_c := Σ_(v_2(j+1) = c)
+x_j conj(ζ^j y_(j+1))`, at `N = 128, 256, 512, 1024` (valuation; `16`-digit string):
+`c = 0`: `5M/2 − 6`; `1000001010000000` at all `N` — **the canonical depth is the even class.**
+`c = 1`: `3M − 12`; `1111111111110000` at all `N`.
+`c = 2`: `7M/2 − 24`; `1100001100001100` at all `N`.
+`c = 3`: `7M/2 − 28`; `1111111100001111` from `256`.
+`4 ≤ c ≤ K − 4`: `7M/2 − 12 − 2^(c+1)`; `1111111111110000` from each class's first non-top appearance.
+Top class `c = K − 3` (the lower-middle term): `3M − 12` for `N ≥ 256` (`160` at `N = 128`, where the level-`64` canonical depth is `64`, not `74`);
+string `1111111111110000` from `512`. **For `N ≥ 512` the classes `c = 1` and `K − 3` share valuation and string and cancel by `≥ 16` further
+digits.** The only `N`-dependence is at the horizon and in the top class before it settles. One-factor variants on three `406`-sections at
+`N = 256`: the odd classes `c = 1..5` depend only on `G_e` to `16` digits (`(top G_e, canonical A″)` matches the full top; `(canonical G_e, top A″)`
+matches the canonical table, the full-base theorem again), with valuations `356, 376, 392, 388, 356` against the canonical `372, 424, 420,
+404, 372`, `Π_1` and `Π_5` sharing `356` and their string and cancelling; **only `c = 0` sees both factors**: `(canonical G_e, top A″)` keeps `v = 314`
+but changes the string from digit `8` (and on one section `Π_0 = 0` exactly), `(top G_e, canonical A″)` reaches `v = 406` with a string differing
+from the full top's from digit `8`; on the full top, `depth = 406 = v(Π_0)`, the odd classes cancelling among themselves above it.
+
+**Reading `[D]`.** (1) **The picture of §3.2.89 holds for the class pairings:** each `Π_c` of the canonical section is a fixed element of `Λ[1/s]`
+times the level's `ω`-powers, and its valuation is `μM + a·M/2 − c′`: `Π_0 = (2, 1, 6)`, `Π_1 = (3, 0, 12)` or `(2, 2, 12)`, `Π_c = (3, 1, 12 + 2^(c+1))` for
+`c ≥ 3` — a pole order `12 + v(ω_(c+1))`, i.e. **`Π_c ∝ 8·ω·s^(−12)/ω_(c+1)`, a pseudo-measure with poles at the characters of conductor `≤ 2^(c+1)`**
+(the class `c` of the index is the conductor `2^(c+1)` of `j + 1`); `c = 2` is off this pattern by `4` and should be understood. (2) The top class
+is `ω·φ(e_(r′)(G_e^((0))))` with `v = M/2 + 2(5M′/2 − 6) = 3M − 12` — the fold recursion applied to the lower canonical law, confirming the
+Frobenius pullback reading of §3.2.91 and explaining the horizon exception at `N = 128` (the lower canonical law fails at `N = 64`). (3) The
+canonical record is `Σ_c Π_c` with `Π_0` shallowest: the canonical law `5M/2 − 6` is the even class alone, consistent with EL's "`2C_r` alone"
+and with `K = ω³ s^(−6) u_K` (`Π_0/2`). (4) On a top section the wall factor changes every odd class and the complete factor only the even
+one, so the two factors act on disjoint parts of the class decomposition except at `c = 0`: **the inconsistency lemma for the pairing is a
+statement about the even class `Π_0(G_e, A″)`, bilinear in the two factors, against the odd classes, which are functions of the wall factor
+alone** — a cleaner object than the Boolean quadratic of (D3). The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
