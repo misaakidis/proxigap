@@ -1,3 +1,14 @@
+## 2026-10-24 — Safety as a computational problem: attack cost per level, the 320-bit rule (conditional note §9.23, harness `o026xb`)
+
+**Result `[D]`:** at level `2d` a bad odd part is a planted vector (norm² `s ∈ [251, d]`) in `𝔞_W` with `det^{1/d} = p^{1/32} = 249.7` at every level; by the
+2016 uSVP estimate the attack costs at BLS12-381 are `2^{30}` (512), `2^{65}–2^{76}` (1024), `2^{134}–2^{170}` (2048), `≥ 2^{273}` (4096 on); certifying
+emptiness at 512 costs `2^{150}`. So every level `≥ 4096` is lattice-protected at 128 bits, 2048 classically, `≤ 256` proved, 512 the knife edge (item 15),
+and **conductor 1024 (dimension 512) is the single level neither proved nor protected**, resting on the random model and the class-group shadow.
+First open level = conductor `2^{⌊b/32⌋+2}`: a 320-bit field makes every level proved-or-protected (`≥ 2^{229}`); 288 bits gives `2^{119}` at the first
+open level; 992 bits gives a full proof (§9.13). Remaining assumption `S`: no structured family of bad odd parts beyond the fold-closed ones at the
+unprotected levels. Challenge instance: ternary vector of weight `≥ 251` in `𝔞_{{1,…,15}} ⊂ Z[ζ_{1024}]` at `r`. **Do not repeat:** certification by
+enumeration above the knife edge. The prize is not proved.
+
 ## 2026-10-24 — Across moduli: the accidents of a ternary vector at all primes are the factorization of its norm; complete table at conductor 16; two dependences, size and class group (conditional note §9.22, harness `o026xa`)
 
 **Result `[P]`/`[T]`/`[D]`:** `v_q N(α) ≥ c_q(t)` at every prime, so B at all moduli is the value distribution of the norm form on ternary vectors and B at `r`

@@ -1469,6 +1469,56 @@ beyond any horizon.
 **Status.** Across moduli the problem is the factorization statistics of a norm form on ternary vectors; two dependences are theorems (size, class
 group), both exhausted at `r` above 512; the rest is local independence, which is B. The prize is not proved.
 
+### 9.23 Safety as a computational problem: certifying B against breaking it, level by level (2026-10-24) `[P]` for the reductions, `[D]` for the estimates
+
+**Two computations.** For a configuration `(p, N, ρ, δ)` the proximity gap at the prize ratio is B at every level `N_v ≤ N` (§9.7), and each level is a
+finite statement: no ternary vector of weight `≥ p^{1/32}` in the ideal lattice `𝔞_{W_v} ⊂ Z^{d_v}`, `d_v = N_v/2`. Two different computations attach to it.
+*Certification*: prove the lattice has no such vector — exact-SVP-sized, `2^{150}` at `d = 512` (§9.10), beyond any budget above the heights edge.
+*Attack*: if a bad odd part exists at level `v`, an adversary must find it — the attack words of §5 are built from the bad set `[P]`, and the bad set is
+recovered from attack words by decoding the combinations `[D]` — and that is a planted-short-vector problem in `𝔞_{W_v}`, the planted vector of norm²
+`s ∈ [251, d_v]` against `det^{1/d} = p^{1/32} = 249.7`, the same at every level. Finding is far cheaper than certifying. With the standard unique-SVP
+estimate (BKZ-`β` succeeds iff `√s·√(β/d) ≤ δ_β^{2β−d−1}·p^{1/32}`; core-SVP cost `2^{0.292β}` classical, `2^{0.265β}` quantum; harness `o026xb`), at BLS12-381:
+
+| conductor | `d` | B | attack on an accident, classical (lightest / full weight) | quantum |
+|---|---|---|---|---|
+| `≤ 256` | `≤ 128` | proved (heights) | — | — |
+| 512 | 256 | knife edge, item 15 | `2^{30}` | `2^{28}` |
+| 1024 | 512 | open | `2^{65}` / `2^{76}` | `2^{59}` / `2^{69}` |
+| 2048 | 1024 | open | `2^{134}` / `2^{170}` | `2^{121}` / `2^{154}` |
+| 4096 | 2048 | open | `2^{273}` / `2^{369}` | `2^{248}` / `2^{334}` |
+| `≥ 8192` | `≥ 4096` | open | `≥ 2^{553}` | `≥ 2^{502}` |
+
+**Reading.** Soundness against a `2^{128}`-bounded adversary — which a STARK assumes anyway through Fiat–Shamir and hash commitments — needs at each
+level either a proof of B or an attack cost above `2^{128}`. At BLS12-381 every level from 4096 on is protected by lattice hardness alone; 2048 is
+protected classically and marginally against quantum sieving for the lightest accidents; the levels `≤ 256` are proved; 512 is proved for `b ≥ 256` and
+at `r` pending one class computation (an accident there would be found in `2^{30}`, so it must be proved, not protected). **The residual risk of the
+configuration concentrates at conductor 1024, dimension 512: the one level that is neither proved nor computationally protected**, where B rests on the
+random model (`2^{−1228}`, §9.9) and the class-group shadow (`2^{−208}`, §9.12). The asymmetry is intrinsic to lattices: certifying emptiness at `d = 512`
+costs `2^{150}`, finding a planted vector `2^{65}`.
+
+**The field-size rule `[D]`.** The knife edge is `d = 2^{b/32}` and the first open level is conductor `2^{⌊b/32⌋+2}`, so the attack cost at the first open
+level is a function of `b` alone: `b ∈ [256, 288)`: conductor 1024, `2^{64}` down to `2^{58}`; `[288, 320)`: 2048, `2^{119}` to `2^{110}`; `[320, 352)`: 4096,
+`2^{229}` to `2^{215}`; `b ≥ 352`: 8192, `≥ 2^{446}`. Hence
+> **a scalar field of at least 320 bits makes every level of the prize-ratio proximity gap either proved by heights or protected by a planted-lattice
+> problem of cost `≥ 2^{229}` (`2^{208}` quantum); at 288 bits the first open level is protected at `2^{119}`; at 255 bits level 1024 is protected only by
+> the random model.**
+This is the companion of §9.13: 992 bits buys "proved at every level", 320 bits buys "proved or lattice-hard at every level".
+
+**The assumption that remains `[D]`.** The computational layer protects against *accidental* bad sets — the ones the random model prices at `2^{−1228}`,
+which, if they existed, would be unstructured and findable only by lattice reduction. It does not protect against a *structured* family of bad sets,
+which would be findable by its structure; the structured families known are the fold-closed sets, counted exactly, and the Fermat-type crystals, absent
+at `r` (§9.14). So the security statement for a configuration is
+```
+(proved levels)  ∧  (protected levels)  ∧  S,      S = "no algebraic family of bad odd parts beyond the fold-closed ones at the unprotected levels".
+```
+`S` is the mathematical content of B; at BLS12-381 it is needed at conductor 1024 and, quantum-marginally, at 2048. The class-group shadow (§9.12),
+the REM measurements (§9.15) and the Chebotarev density of the knife-edge test (§9.11) are the evidence for `S` at those levels; none is a proof. The
+layer can be made concrete as a challenge: *find a ternary vector of weight `≥ 251` in `𝔞_{{1,3,…,15}} ⊂ Z[ζ_{1024}]` at `r`* — the 512-dimensional
+lattice of §9.10 — *or exhibit a structured one.*
+
+**Status.** Safety per configuration is a computational statement at every level but one; at that level, and only there, it is the random model. The
+prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
