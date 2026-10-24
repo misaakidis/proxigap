@@ -2165,6 +2165,43 @@ the fine flips, identity (i), reduces to lower bounds on the middle records of c
 with `D = {1, i, ζ^x, −ζ^(−x)}`. (d) Beyond `3M`, the quadratic layer. None of (a)–(d) is proved; each is an explicit statement in the
 defect-completion calculus. The prize is not proved.
 
+### 3.2.56 PS measured: the pair-sum regime decides up to `N = 128` and its maximum is the mirror at `(M/2)(log₂M − 1)`, but at `N = 256` the deepest sections leave it; exact laws for the pair agreement and the anti-mirror four-defect records `[T]` + `[P]` + `[X]`
+
+**Task PS (scratch `ps_pairs/`, `REPORT_PS.txt`; exact in `Z[ζ_N]`, the carry pieces exact mod `2^64`, the pair-sum solution space
+enumerated exhaustively with exact records, so all quadratic and higher terms are included) `[T]`.**
+(P1) `w_x := v_π(V_x − V_(M−x))` is the same for every odd `x`: for the middle record `w_x = M + 2^ν − 2 = M + v_π(V_x)` (`46, 94, 190` at
+`N = 64, 128, 256`), far above the `3M/4` guessed in §3.2.54; for the non-middle `(64, 7)`, `(64, 23)`: `w_x = v_π(V_x) + 2^ν = 14`.
+`conj Φ(x) = (−1)^((x+1)/2) Φ(x)` is exact for the middle record and false otherwise; `V_(M−x) = −conj V_x` is exact always.
+(P2) For digits `< M` the pair-sum conditions are exactly linear mod `2`, one new independent equation every `4` digits from `2^ν − 2`.
+Rank over the `M/4` odd pair unknowns: `5/8`, `9/16`, `17/32` at `N = 64, 128, 256`: **rank `M/8 + 1`**, not `M/4`, because the classes
+`{x, −x, M/2 ± x}` pair two conjugate pairs. Exact depths over the full pair-sum solution space: `(64, 15)`: all `8` solutions at `32`,
+`d* + M = 64 = ` HR; `(128, 31)`: `66 (64 solutions), 70, …, 90, 96 (1)`, `d* + M = 160 = ` HR, **unique maximum = the mirror
+`σ ≡ 1`**; `(256, 63)`: `130 (16 384), …, 186, 256 (1)`, unique maximum the mirror, `d* + M = 384`, **but HR's sections at `≥ 406` are not
+pair-sum sections**. Non-middle `(64, 7), (64, 23)`: inconsistent at digit `17`, top `49 = ` HR. `σ ≡ 0` reproduces `v_π(K)`
+(`90`, `186`).
+(P3) `v_π(V_x − Φ(x)) = M − 2` for every odd `x` (so the Gaussian corrections to the columns sit at `K`-digit `M − 2`, `a_r`-digit `2M − 2`,
+as estimated in §3.2.55); the exact carry decomposition `K = S + Σ_(odd k) ε_k (R_k − 1)/(1 − ζ^k) − (1+i) Σ_(k ≡ 2 (4)) R_k/(1 − ζ^k)`
+holds, with all three pieces of valuation `≥ M` for the middle record at `N ≥ 64` (`S`: `36, 84, 180`; `R`-part: `32, 88, 184`; even
+part: `36, 84, 180`), so **layer 2 is homogeneous for the middle wall record** and the canonical depth is `≥ 2M` there.
+(P4) `R_k = i^(k−1) Π_(l<k) cot(πl/N)` and `c_k = i^(k−1) C_k (1 + i cot(πk/N))` confirmed numerically; the identity `c_k = R_k + R_(k+1)`
+(so `R_(k+1) = R_k (1 + ζ^k)/(1 − ζ^k)`) is the recursion form of §3.2.49.
+
+**Exact law for the anti-mirror four-defect records `[P]` from P1 and §3.2.55(i).** `V_x − V_(M−x) = (ζ^x + ζ^(−x)) e_(M/2−2)(ζ^(B∖{x,M−x}))`
+with `v_π(ζ^x + ζ^(−x)) = 2` gives, for every odd `x` and `N ≥ 64`,
+`v_π( e_(M/2−2)(ζ^(B ∖ {x, M−x})) ) = 3M/2 − 4`:
+the middle record of every canonical anti-mirror four-defect wall set has depth exactly `3M/2 − 4`, independent of `x`. (The bound
+`≥ 3M/2 − 1` claimed in §3.2.55 from hull constancy is **retracted `[X]`**: the fine flip enters `a_r` at digit `5M/2 − 2 = 158` at
+`N = 128`, and the constancy of the depth `160` across the choices of element must come from the quadratic terms, which the pair-sum
+enumeration includes.)
+
+**What this changes `[D]`.** (1) The corpus law `(k−2)N/4 = (M/2)(log₂M − 1)` is exactly the pair-sum maximum, attained uniquely by the
+mirror section for `N ≥ 128`; the deepest sections from `N = 256` on are **not** mirror and use the fine flips and the quadratic layer
+(`406 > 384 = 3M`). So the architecture "pair sums force the mirror, then an explicit real record" proves the depth bound only on the
+pair-sum slice; the general argument must handle the full tower beyond `3M`. (2) The spacing law (one equation per `4` digits) and the
+rank `M/8 + 1` are now data to prove from the Lucas structure of `t^x/[x]_(t²)` and the two symmetries; they give the pair-sum ladder
+exactly. (3) The screening of the fine flips is an exact statement about four-defect canonical records (law above), i.e. the same
+calculus one defect-level up, with `D = {1, i, ζ^x, −ζ^(−x)}` a union of two conjugate pairs. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
