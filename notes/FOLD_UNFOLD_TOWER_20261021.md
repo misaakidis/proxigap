@@ -2524,6 +2524,45 @@ statement**, provable by the computation above, and the plateau theorem rests on
 `D_can = 5M/2 − 6` (measured through `N = 1024`). The same window gives the valuations of the divided differences
 `V[x,y] = (V_x − Ψ(x,y))/ζ^x`, the objects that carry the depth above the plateau (§3.2.63). The prize is not proved.
 
+### 3.2.65 Exact closed form of the flipped record: `a_r(F) = 2K − 2 Σ_(a∈F) ρ_F(a) V_a` with cotangent-product weights; the record as a polynomial in the odd power sums of the flip set; QT-Q3 measured `[P]` + `[T]` + `[D]`
+
+**Theorem `[P]`.** For the wall base and any flip set `F ⊂ B`,
+`a_r(F) = 2K − 2 Σ_(a ∈ F) ρ_F(a) · V_a`, `ρ_F(a) := Π_(b ∈ F∖{a}) (1 + ζ^(b−a))/(1 − ζ^(b−a)) = Π_(b ∈ F∖{a}) i·cot(π(b−a)/N)`,
+exactly, for every `r`. Proof. In the Cayley form `a_r(F) = [X^r] E_(G_0)(X) Π_(a∈F)(1 − ζ^a X)/(1 + ζ^a X) / ((1+X)(1+iX))` expand the Cayley
+product in partial fractions: `Π_(a∈F) (1 − ζ^a X)/(1 + ζ^a X) = (−1)^|F| + 2 Σ_(a∈F) ρ_F(a)/(1 + ζ^a X)` (the residue at `X = −ζ^(−a)` is
+`2 Π_(b≠a)(1 + ζ^(b−a))/(1 − ζ^(b−a))`). Since `[X^r] E_(G_0)/((1+X)(1+iX)(1+ζ^a X)) = e_r(ζ^(B∖a)) = 2K − V_a`, this gives
+`a_r(F) = 2K[(−1)^|F| + 2 Σ_a ρ_F(a)] − 2 Σ_a ρ_F(a) V_a`; and evaluating the same partial fraction at `X = 0` gives the identity
+`Σ_(a∈F) ρ_F(a) = (1 − (−1)^|F|)/2`, so the bracket is `1`. ∎ Checks: `|F| = 1`: `2K − 2V_a`; `|F| = 2`: `2K − 2ρ(V_a − V_b)` with
+`ρ = (ζ^a + ζ^b)/(ζ^a − ζ^b)`, which equals `2K − 2V_a − 2V_b + 4Ψ(a,b)` by §3.2.63. The `2`-adic expansion `ρ_F(a) = Π_b (1 + 2q_(b−a))`,
+`q_l = ζ^l/(1 − ζ^l)`, reproduces the layers: the `|S| = k` terms of the flip expansion are the `2^(k−1)`-fold products of the `q`'s.
+
+**What the formula says `[D]`.** The weights `ρ_F(a)` are units, `≡ 1 (mod π^(M − 2^(v_2 (b−a))))` factor by factor, products of the same
+Cayley ratios `i cot` that make up the half Gaussian binomials (§3.2.49) and the complete-section records; the targets `V_a` and `K` are
+canonical, sign-free, with the class structure of §3.2.48–50 and §3.2.64. **The two-defect conjecture for the wall pair is exactly:
+`Σ_(a∈F) ρ_F(a) V_a ≠ K` for every `F ⊂ B`**, and its depth is `M + v_π(K − Σ_(a∈F) ρ_F(a) V_a)`: the sign-dependent depth is the order of
+contact between the carry and the column function weighted by the flip set's cotangent products. Equivalently, with
+`Θ_F(X) := Π_(b∈F) (X + ζ^b)/(X − ζ^b) = Σ_k θ_k(F) X^(−k)` and `g(X)` the polynomial of degree `r − 2` with `g(ζ^a) = e_(r−1)(ζ^(B∖a))`
+(a divided difference of the canonical Horner truncation), `Σ_a ρ_F(a) V_a = ½ [X^(−1)] Θ_F(X) g(X) = ½ Σ_j g_j θ_(j+1)(F)`, and
+`Θ_F = exp(2 Σ_(m odd) p_m(ζ^F) X^(−m)/m)`: **the record is `2K` minus an explicit polynomial in the odd power sums of the flipped points**,
+the Newton form of §3.2.43 with the canonical section as base point.
+
+**Task QT, part Q3 (scratch `qt_q3/`) `[T]`.** (1) Two premises of NM corrected: the "`406`" dumps hold `406` pair patterns with random
+element choices, of which about `1/64` reach `406` (`55` exact `406`-sections were used); and the choice part `Ch` and `L_2` cancel only
+through digit `363` or `371`, the rest to `405` being supplied by the pair-sum part `L_0 + L_1^σ`. (2) In divided-difference coordinates,
+`a_r = 2K + 2(|F|−2) S_1 − 2 S_2` holds modulo the cubic layer (`v_π ≥ 446` on the `406`-sections), `|F|` is even in all `55`, so the
+`S_1` term is irrelevant, and **`v_π(2K) = v_π(2S_2) = 314` in every section, cancelling through digit `405`** (`383` at the mirror): the
+climb above the plateau is the carry against the weighted divided-difference sum. By pairs: same-rung non-self-conjugate pairs carry the
+`314` part; cross-rung pairs enter at `364/372`; self-conjugate pairs at `380–456` (absent at the mirror); the odd–odd classes start at
+`254` and cancel among themselves down to `314`. (3) The choice columns `E_x = V_x − V_(M−x)` have rung valuations `190, 252, 312, 324,
+340, 372` at `N = 256` (NM's four-defect values plus `2^(v_2 x + 1)`), their digit matrix over `318..406` has rank `23` growing every `4`
+digits, `Ch` lies in its span on every section, `L_2` never does (it need not), and the quadratic window digits of the odd–odd classes
+lie outside the `E`-span except for the self-conjugate class. (4) `Ψ = V_x − ζ^x V[x,y]` holds exactly on all pairs at `N = 64, 128, 256`.
+
+**Status `[D]`.** With the closed form the problem for two defects is a statement about one unit-weighted sum against the canonical
+carry; everything in it is explicit, and the layers are its `2`-adic expansion. The finiteness of the depth is the statement that the
+cotangent products of a flip set, applied to the column function, cannot reproduce the carry's digits indefinitely. Q1–Q2 (exact top
+and growth law) are still running. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
