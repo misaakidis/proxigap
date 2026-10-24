@@ -1,3 +1,14 @@
+## 2026-10-24 — Fermat primes are the characteristic-zero primes of the tower; the dictionary of prime ideals, coprimality, gaps, automata, physics (conditional note §9.14, harness `o026ws`)
+
+**Result `[P]`:** at a Fermat prime `F_k`, `N = 2^{k+1}`, every odd window condition alone forces the odd part to vanish (signed binary sums with distinct
+positions below `p`), so `ν ≡ 0`, (U) is exact at every level and B holds exactly for every window; checked at 257 and 65537. The primes with this
+structure at conductor `2^k` are the prime divisors of `F_{k−1}`; none is usable at `2^{32}` (`F_{31}`), and `r` has none (`2^{2^{32}} ≢ 1`). Cofactor of a
+failure at 1024 is coprime to 3, 5, 7, 11, 13 (residue degrees too large), admissible primes explicit (579 below `10^5`): empty constraint. Gaps
+(Maier) = fold-closed sets, removed exactly; automata = irreducible modular multiplier; physics: Lee–Yang direction functions, number partitioning
+(Borgs–Chayes–Pittel is the random model for random weights, missing input = one-coset equidistribution), primon gas (class-group shadow as a charge
+sector), GUE irrelevant (Poisson here). **Do not repeat:** generalized-Fermat constructions at 255 bits; coprimality sieves on the cofactor.
+The prize is not proved.
+
 ## 2026-10-24 — B at the prize ratio is a theorem for every prime with `b ≥ 32·log₂(N/2)` (992 bits for `N = 2^32`); what one prime can be known to have (conditional note §9.13, harness `o026wr`)
 
 **Result `[P]`:** corollary of the knife-edge theorem (§9.2) and the exact shell recursion (§9.7): if `log₂ p ≥ 32·log₂(N/2)`, every level is emptied by

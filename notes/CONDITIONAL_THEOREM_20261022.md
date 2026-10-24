@@ -968,6 +968,55 @@ checklist is: small-lift roots of unity (clear), short vectors in the window ide
 class of `𝔭` in `Cl(Q(ζ_64))` (item 15), and the fold-closed sets (present at every prime, counted exactly). Everything above conductor 512 at `r`
 is the uncheckable middle. The prize is not proved.
 
+### 9.14 Prime ideals, coprimality, cyclotomic numbers, Fermat primes, automata, physics: the dictionary and what it yields (2026-10-24) `[P]`/`[T]`/`[D]` as marked
+
+**Fermat primes are the characteristic-zero primes of the tower `[P]`.** Let `p = F_k = 2^{2^k} + 1` be prime and `N = 2^{k+1}`, so
+`μ_N = {±2^i : i < 2^k} ⊂ F_p`. For every nonzero pair-free ternary `T` and every odd `m`,
+```
+Σ_x T(x) x^m = 2 Σ_{i<2^k} t_i 2^{im} ≠ 0 mod p :
+```
+for odd `m` the map `i ↦ im mod 2^k` is a bijection and `2^{im} ≡ (−1)^{⌊im/2^k⌋} 2^{im mod 2^k}`, so the sum is a signed binary number with distinct
+positions below `2^k`, of absolute value `< 2^{2^k} < p`; it vanishes mod `p` only if it is `0`, and a signed binary sum with distinct positions
+vanishes only trivially (its lowest nonzero digit would have to be even). Hence `ν_p(T) = 0`, (U) holds at every level with no accidents, and the
+line-free count equals its characteristic-zero value for every window, every `j`, every `h`. Checked exhaustively at `F_3 = 257` (`N = 16`) and by
+the inequality at `F_4 = 65537` (`N = 32`) `[T]`, harness `o026ws`. The mechanism is heights in its most explicit form, distinct powers of 2 below
+`p`; at `F_4` it proves with 16 bits what heights need 128 bits for, the one case where special shape beats size. *Cyclotomic numbers* locate these
+primes exactly: `2` has 2-power order `2^k` mod `ℓ` iff `ℓ | F_{k−1}`, so the primes with Fermat structure at conductor `2^k` are the prime divisors
+of the Fermat number `F_{k−1}`. For the prize conductor that is `F_{31}`, composite, `6.5·10^8` digits, no usable prime factor known; a generalized
+Fermat base `b` gives distinct lifts `b^i` only for `i < log_b ℓ`, a `2^{−24}` fraction of the domain at 255 bits. At `r`, `2^{2^{32}} ≢ 1` and the order
+of 2 has 2-adic valuation 28 with a nontrivial odd part: no Fermat structure `[T]`.
+
+**Prime ideals and coprimality `[P]`, and why it is empty `[D]`.** A failure at conductor 1024 has `(T) = 𝔞_W 𝔟` with `N(𝔟) ≤ 2^{264}`, so every prime
+`𝔩 | 𝔟` has `N𝔩 = ℓ^{f_ℓ} ≤ 2^{264}`, `f_ℓ = ord_{1024}(ℓ)`: `T` is coprime to every prime of larger norm. In particular `T mod ℓ` is coprime to
+`x^{512} + 1` over `F_ℓ` for `ℓ = 3, 5, 7, 11, 13` (residue degrees `256, 256, 128, 256, 256`), and the admissible odd rational primes are those with
+`f_ℓ log₂ ℓ ≤ 264`: `17` (`f = 64`, `261.6` bits, alone exhausting the budget), `31, 97, 191, 193, 223, 449, 577, …` (282 with residue degree `≥ 16` below `10^5`, 579 admissible in all), and the
+degree-one primes `ℓ ≡ 1 mod 1024` up to `2^{264}`. This is the whole coprimality structure of a failure, and it constrains nothing: a ternary `T`
+read mod 3 is a polynomial over `F_3`, divisible by a given degree-256 irreducible with probability `3^{−256}`.
+
+**Gaps between primes `[D]`.** The gap theorems (Baker–Harman–Pintz, Zhang–Maynard, Maier) are averages or existence statements with nothing to
+say about one prime. Their lesson is Maier's: the Cramér model fails at scales `(log x)^λ` through local correlations at small moduli. The exact
+analogue here is the fold-closed sets, the correlations at small conductors, which the shell recursion removes exactly; B asserts no further
+Maier-type irregularity, which is the random model.
+
+**Automata `[D]`.** At a Fermat prime the window conditions are carry-free signed-digit equations, a trivial automaton, hence the theorem above. At
+`r` the roots of unity are the orbit of a 255-bit modular multiplier, an irreducible computation, and B asserts the absence of accidental invariants:
+the epistemic situation of the Rule 30 conjectures, where only structural or exhaustive proofs exist.
+
+**Physics `[D]`.** Four dictionaries, one of them a theorem about the random case. (i) *Lee–Yang*: every direction function
+`Z(ξ; Y) = Π_x (1 + Yψ(f_ξ(x)))` has all its zeros on the unit circle; the count law averages Lee–Yang polynomials over an `h`-wise independent
+phase ensemble (the window code is MDS), which is why the moments of order `≤ h` are exact and those above are B itself. (ii) *Number partitioning
+and the random energy model*: B at `r` is a structured instance of modular number partitioning (ternary signs `t_e`, weights `a^{ke} mod r`, `m`
+constraints), whose random-weight version is a theorem (Borgs–Chayes–Pittel: the number of perfect partitions is Poisson at the random rate and the
+landscape is Derrida's REM). Their proof is the local limit theorem, which needs Fourier decay of the weight distribution; for the deterministic
+progression `a^{ke}` that decay is the one-coset equidistribution we lack (§7). So the spin-glass theorem is the random model, proven exactly where
+the weights are random. (iii) *Bost–Connes, the primon gas of `Q(ζ_{1024})`*: integral ideals are states of energy `log N𝔟`, the class group is the
+charge; the class-group shadow of §9.12 says a failure needs a state of energy `≤ 264 ln 2` in the charge sector `−θ_W[𝔭_r]`, one sector in `2^{484}`,
+carried by the partial zeta function `ζ_K(s; c)`, which no theorem controls at that energy. (iv) *GUE, Montgomery–Odlyzko*: about zeta zeros; the
+statistics seen here (fold note §6.985) are Poisson with no repulsion, and a proof of Poisson for the structured instance would be the random
+model once more.
+
+**Status.** Nothing here moves a level above 512 at `r`. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
