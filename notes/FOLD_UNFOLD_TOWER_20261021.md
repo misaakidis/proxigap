@@ -3300,6 +3300,51 @@ middle index with a window of length `M/4`: the rank law of (D1) in this range i
 carry's digits in this range are `𝔟_M`'s. Beyond `7M/4 − 2` the corrections `R_k − 1` enter (the first at `l = M/4`, valuation `3M/4`),
 and beyond `2M − 4` the even rung. The prize is not proved.
 
+### 3.2.83 The bracket is a square: `𝔟_M ≡ Q² (mod s^(M/2−3))` with `Q = M/16 + s^(M/2)·(pair sum)`, hence `v(K) ≥ 3M/4 − 1` for `N ≥ 64` and `v(K) = M/2` at `N = 32`; every depth is even; in the first quarter block the depth is `3M/2 + ord_s(λ_F² + λ_F)` with `λ_F = Σ_(x ∈ F odd) 1/(1 + t^x)`, an Artin–Schreier law whose kernel is empty `[P]` + `[D]`
+
+**Theorem 1 (the bracket) `[P]`.** Put `m = M/2`, `β_k = 1 + t^k ∈ F_2((s))`, `t = 1 + s`, so `β_m = s^m`, `β_(2k) = β_k²`. Let `B := Σ_(k≡1(4), k<m)
+1/β_k`, `B′ := Σ_(k≡3(4), k<m) 1/β_k`, `C := Σ_(k≡2(4), k<m) 1/β_k`, `O(n) := Σ_(k odd < n) 1/β_k`, `A := Σ_(k odd < m/2) 1/(β_k β_(m−k))`, and
+`𝔟_M = A + B + C` as in §3.2.82. (i) `C = O(m/2)²` (Frobenius). (ii) The exact pair identity `1/β_k + 1/β_(m−k) = 1 + s^m/(β_k β_(m−k))` gives
+`A = s^(−m)(O(m) + m/4) = s^(−m)(B + B′)` (`m/4` even). (iii) Since `k ↦ m − k` maps class `1` onto class `3`, and `1/β_(m−k) = t^k/(β_k + s^m) =
+(1/β_k + 1)·Σ_(j≥0)(s^m/β_k)^j`, summing over the `m/4` (even) values of `k ≡ 1 (4)`:
+`B′ = B + s^m(B² + B) + O(s^(2m−3))`. (iv) Hence `𝔟_M = s^(−m)(B + B′) + B + C = B² + C + O(s^(m−3)) = (B + O(m/2))² + O(s^(m−3))`.
+(v) `Q := B + O(m/2) = Σ_(k≡1(4), m/2<k<m) 1/β_k + Σ_(k≡3(4), k<m/2) 1/β_k = Σ_(k≡3(4), k<m/2) (1/β_k + 1/β_(m−k)) = m/8 + s^m Σ_(k≡3(4), k<m/2)
+1/(β_k β_(m−k))`. So **`𝔟_M ≡ Q² (mod s^(m−3))`, `Q = M/16 + s^(M/2)·A_3`** with `ord(A_3) ≥ −2`. For `M ≥ 32`, `M/16` is even and `ord Q ≥ M/2 − 2`,
+hence **`𝔟_M ≡ 0 (mod s^(M/2−3))`**; for `M = 16`, `Q ≡ 1` and `𝔟_16 ≡ 1 (mod s^5)`. ∎
+**Corollary `[P]`.** With `K ≡ Σ_(k odd ≤ r) i^([k≡1(4)])/(1 − ζ^k) − (1+i) Σ_(k≡2(4), k≤r) 1/(1 − ζ^k) (mod π^(3M/4 − 1))` (the odd terms carry the
+binding error `(R_k − 1)/(1 − ζ^k)`, `v ≥ 3M/4 − 1`) and `K̄ ≡ s^(M/2) 𝔟_M`: **`v_π(K) ≥ 3M/4 − 1` for `N ≥ 64`**, and **at `N = 32`, `v_π(K) =
+M/2 = 8` exactly, so the canonical depth there is `3M/2 = 24`.** The first correction to the skeleton is `u_(M/4) − 1`, of valuation exactly
+`3M/4`, entering the `R_k` with `k > M/4`; the canonical law `3M/2 − 6` is the cancellation of the explicit skeleton `K^((0))` (which by (iv)
+has `v ≥ M − 3`) against the `|T| ≥ 1` terms of the `T`-expansion, now a computation modulo `4` (two `2`-adic digits, the Kummer carries)
+rather than modulo `2`; task EL's table is its guide.
+
+**Theorem 2 (every depth is even) `[P]`.** `e_r(G) = i^ε y` with `y ∈ Z[θ]` real (§3.2.73), and `π⁺ = 2 − θ` has `v_π(π⁺) = 2`, so
+`v_π(e_r) = v_π(y) = 2 v_(π⁺)(y)` is even for every section. (All measured depths — `46..64`, `160`, `318, 380, 388, …, 406`, `158`, `880` — are
+even.) So on every piece the digit at an odd position after an even one is forced to agree, and the flag advances in steps of `2`.
+
+**Theorem 3 (the quarter-block law) `[P]`.** For a wall section with flip set `F`, `F_o := {x ∈ F : x odd}`, let `λ_F := Σ_(x∈F_o) 1/(1 + t^x) ∈
+F_2((s))`. By §3.2.82 the digits of `a_r/2 ≡ K − Σ_(x∈F) V_x (mod 2)` at relative positions `p ∈ [M/2 − 2, 3M/4 − 1)` are those of
+`−Σ_(x∈F_o) V̄_x = s^(M/2) Σ_(x∈F_o) t^x/β_x²` (the carry's digits vanish there by Theorem 1, the even columns are invisible), and
+`t^x/β_x² = (1 + β_x)/β_x² = 1/β_x² + 1/β_x`, so `Σ_(x∈F_o) t^x/β_x² = λ_F² + λ_F`. Hence
+**`depth(F) = 3M/2 + ord_s(λ_F² + λ_F)` whenever the right side is `< 7M/4 − 1`,** and `depth ≥ 7M/4 − 1` otherwise. Explicitly:
+`ord(λ_F) = −1` iff `|F_o|` odd (then depth `3M/2 − 2`, the floor); if `|F_o|` is even, `λ_F = c + s^e u` with `c ∈ F_2`, `u` a unit, and
+`λ_F² + λ_F = s^e u + s^(2e) u²`, so **`depth = 3M/2 + ord_s(λ_F − λ_F(0))`**: the depth beyond `3M/2` is the order of contact of the odd flip sum
+with its own constant term. Checks: the `s^1`-coefficient of `1/β_x` is `C(x,2) + C(x,3) ≡ 0` for every odd `x` (Lucas), so depth `3M/2 + 1`
+never occurs, as Theorem 2 demands; depth `3M/2 − 1` never occurs since the `s^(−1)` and `s^(−2)` coefficients of `λ² + λ` are both `|F_o|`.
+**The kernel is empty:** `λ_F ∈ F_2` would force `Σ_(x∈F_o) 1/(1 + t^x)` to be a constant rational function of `t`; its residue at a primitive
+`d`-th root of unity (`d` odd) is `#{x ∈ F_o : d | x} (mod 2)`, and for `d = max F_o` this count is `1`. So no nonempty odd flip set has
+infinite depth in the quarter-block model, and the depth there is bounded by the degree of the common denominator, `≤ Σ_(x∈F_o) x`.
+This is the pair-sum regime of §3.2.54–56 in closed form at the middle index, with the Artin–Schreier map `λ ↦ λ² + λ` as its mechanism:
+the first block of the flag is the `F_2`-linear system "the Laurent coefficients of `λ_F − λ_F(0)` vanish", one coefficient per two digits.
+
+**What this changes `[D]`.** (1) The sign-free constants of the flag are zero from the floor up to `5M/2 − 7` (given the canonical law), so
+below `5M/2 − 6` the whole system is the homogeneous condition `Σ_(x∈F) V_x ≡ 0`, block by block with the base-point corrections; the
+canonical section is the first point where the carry's digit `1` appears, and the deep sections are those that reproduce the carry's digits
+from `5M/2 − 6` on — `92` of them at `N = 256`, `246` at `N = 512`. (2) The quarter-block law replaces the measured rank law (D1) on its range
+by a theorem, and the inconsistency lemma of §3.2.81 is now needed only beyond `7M/4 − 2`, where `R_k − 1` and the even rung enter. (3) In
+the pairing form the quarter-block law reads: for `A″` with even flip parity, the depth up to `7M/4 − 2` is determined by `λ_(F″)` alone and
+does not see `G_e` at all. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
