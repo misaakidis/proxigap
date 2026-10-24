@@ -1263,6 +1263,55 @@ fold/unfold note is exact while B is not: the carry it computes is the ramified 
 knife edge is "overflow impossible"; the equation of a diagonal is a pole order at the ramified point, resolved into distinct frequencies at every
 odd prime. Nothing moves a level above 512 at `r`. The prize is not proved.
 
+### 9.19 Aperiodicity, the local limit theorem, and the Gaussian/extreme dividing line (2026-10-24) `[P]`/`[D]` as marked
+
+**Tao's LLT and ours.** For an integer-valued step `X` with span 1 (aperiodic: not supported on a coset `a + qZ`, `q ≥ 2`), the local limit theorem
+`P(S_n = k) = (2πnσ²)^{−1/2} e^{−(k−nμ)²/2nσ²} + o(n^{−1/2})` is proved from `P(S_n = k) = (2π)^{−1}∫_{−π}^{π} φ(t)^n e^{−ikt} dt`: aperiodicity is exactly
+`|φ(t)| < 1` for `0 < |t| ≤ π`, compactness upgrades it to `sup_{δ≤|t|≤π}|φ| ≤ 1 − c`, and `(1 − c)^n` kills the integral away from `t = 0`, where the
+central limit expansion takes over. A periodic step confines the walk to a coset and the theorem holds only after removing that lattice part.
+The count law of §1 is the same integral over the finite dual group `(Z/p)^m`:
+```
+#bad + 1 = 3^d p^{−m} Σ_{θ∈(Z/p)^m} Π_{e<d} g(⟨θ, w_e⟩/p),     g(u) = (1 + 2cos 2πu)/3,
+```
+with `g` the characteristic function of one ternary step and `w_e = (a^{ke})_{k∈W}` the weights. Harness `o026wx` for the constants.
+
+**Where aperiodicity sits `[P]`.** (i) *The periodic part is the shell.* Directions supported on the even-frequency shell factor,
+`Z_N = Z_{N/2}²` (Law 2): the walk has a lattice component, the fold-closed sets, exactly as the coset-supported step in Tao's theorem; the shell
+recursion of §9.7 removes it exactly, so B is "exact periodic part plus aperiodic LLT". (ii) *The odd sector is aperiodic.* The weights `w_e` span
+`(Z/p)^m` (the window code is MDS), so for every `θ ≠ 0` some `|g(⟨θ, w_e⟩/p)| < 1` and the walk is irreducible; over `C` a pair-free ternary vector has
+no odd-frequency zero (Lam–Leung): qualitative aperiodicity is free. (iii) *Quantitative aperiodicity is the one-coset gap.* Tao's uniform gap
+`1 − c` comes from compactness with the step fixed; here the step sequence is one specific instance and the gap must hold uniformly over the `p^m − 1`
+nontrivial directions: `Π_e |g(⟨θ, w_e⟩/p)| ≤ (1 − c)^d` for all `θ ≠ 0`, which is the saving `η < 1 − τ` of round note §218 and the one-coset
+equidistribution of §7 and §9.17. Bourgain's sparse-sum bound supplies it for a bounded number of conditions, nothing supplies it for `m` growing with
+`N`, and for `m ≥ N/161` the concentrated directions make it false.
+
+**The proof aperiodicity gives `[P]`.** Exactly §218 and Theorem A of §9.17: with the gap, the error is at most `p^m(1 − c)^d` against the main term
+`3^d p^{−m}·p^m = 3^d`, so the LLT holds iff `m log p < d(log 3 + log(1−c)^{−1}·…)`, i.e. in the easy phase `κ < 1`, where the walk has mixed on `(Z/p)^m`.
+Aperiodicity proves B at the random rate for bounded `m` at every prime, after the shell recursion has removed the periodic part. It proves nothing
+in the hard phase: there `3^d < p^m`, the walk occupies fewer than `p^m` positions and has not mixed, the uniform local limit is false by counting,
+and any per-direction bound gives `#bad ≤ 3^d p^{−m} + max|φ|` with `max|φ| ≥ 3^{d/2}` (§9.17, Theorem B).
+
+**Notes 4 against Notes 5: the dividing line is the phase transition `[D]`.** The direction sum `S = Σ_{θ≠0}(φ(θ) − 1)` has `p^m − 1` terms of variance
+`3^d − 1` (exact under B′), each capped by `3^d`. The Gaussian scale is `3^{d/2}p^{m/2}`; the sum is in the Gaussian domain of Notes 4 iff the cap is below
+that scale, `3^d < 3^{d/2}p^{m/2} ⟺ 3^d < p^m`: **exactly the hard phase.** In the i.i.d. model the Lyapunov ratio is `(E|1+2cos|³/3^{3/2})^d p^{−m/2} = 1.404^d p^{−m/2}`,
+`2^{−769}` at the prize level 1024. In the easy phase the cap exceeds the scale and the sum can be dominated by its largest terms, the concentrated
+directions: the extreme-value regime of Notes 5, where the LLT must control `max|φ|`, which is aperiodicity, and does (Theorem A). The stable laws of the
+generalized CLT never enter: the direction functions are bounded by `3^d`, and the number of directions `p^m` exceeds every moment ratio
+(`E(1+2cos)^4 = 19` per step is the count of coordinatewise-trivial quadruples `a + b = c + d`, so the fourth moment over directions is the trivial
+`19^d`, not an LLT). Measured at `N = 16`: `|S|` is between `0.34` and `0.84` of the Gaussian scale in both phases, and in the hard case `(p, m) = (97, 2)`
+`S = 1 − 3^8` exactly, the equation of B. The sharp hard-phase condition is `|S − (1 − 3^d)| < p^m`; §9.17's `|S| < p^m − 3^d + 1` is the sufficient form.
+
+**Crystal, glass, and the failure of Lindeberg `[D]`.** Unreduced geometric steps `±2^e` (a Fermat prime) are a walk with one dominant step: the
+Lindeberg condition fails, there is no central limit, the sum is a signed binary integer, and `P(S = 0) = 3^{−d}` exactly by digit uniqueness, the
+crystal of §9.14. Reduction mod a generic `p` makes the steps comparable in size (Lindeberg holds mod `p`), the walk is aperiodic and mixes in
+`m log_3 p` steps; B says the reduced walk, stopped before it has mixed, still returns to `0` only trivially, as the crystal does. Aperiodicity is
+what distinguishes the glass from the crystal; it is not what proves B in the glass.
+
+**Verdict.** Aperiodicity enters as the uniform gap in the one-coset characteristic functions after the shell (periodic) part is removed; it proves the
+easy-phase LLT for bounded `m` at every prime; in the hard phase, where the prize sits at every level, the walk has not mixed, the maximal direction
+function is below the Gaussian scale, and B is the Gaussian-scale cancellation `|S − (1 − 3^d)| < p^m`, which no aperiodicity statement reaches. The
+prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

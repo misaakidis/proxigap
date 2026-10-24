@@ -1,3 +1,14 @@
+## 2026-10-24 — Aperiodicity, the LLT, and the Gaussian/extreme dividing line (conditional note §9.19, harness `o026wx`)
+
+**Result `[P]`/`[D]`:** the count law is Tao's LLT integral over `(Z/p)^m` with step characteristic function `(1 + 2cos 2πu)/3`; the periodic part of the
+walk is the frequency shell (fold-closed sets, removed exactly by the shell recursion), the odd sector is aperiodic (MDS span, Lam–Leung), and quantitative
+aperiodicity is the uniform one-coset gap `Π_e|g| ≤ (1−c)^d` over all `p^m` directions, i.e. §218's `η < 1 − τ`. It proves exactly the easy-phase LLT
+(bounded `m`, every prime) and nothing in the hard phase (walk not mixed; `max|φ| ≥ 3^{d/2}`). The direction sum is in the Gaussian domain (Notes 4) iff
+`3^d < p^m`, the hard phase (Lyapunov `2^{−769}` at the prize), and potentially extreme-dominated (Notes 5) in the easy phase; stable laws never enter
+(cap `3^d`, fourth moment `19^d` = trivial quadruples). Sharp hard-phase form: `|S − (1 − 3^d)| < p^m`. Crystal (Fermat, Lindeberg fails, digit
+uniqueness) vs glass (reduced, Lindeberg holds, unmixed). **Do not repeat:** aperiodicity/compactness arguments for the hard phase; stable-law
+heuristics for the direction sum. The prize is not proved.
+
 ## 2026-10-24 — The carry: `qr` in B is the Boolean constraint plus the wrap; the equation of a diagonal is a pole order at the ramified point (conditional note §9.18, harness `o026ww`)
 
 **Result `[P]`/`[T]`/`[D]`:** Rule 30 in sign form is `P(Q + R + QR − 1)/2` (Walsh `−½, ½, ½, ½`), linear × bent: the carry `qr` is the two-variable bent
