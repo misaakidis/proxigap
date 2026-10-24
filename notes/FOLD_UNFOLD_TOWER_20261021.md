@@ -3263,6 +3263,43 @@ even wall records (units), and the even-parity condition is the first row. The s
 the carry's digits (Theorem 1 gives the first; the canonical law `3M/2 − 6` is task EL's target) and the ruler elements of §3.2.79. The
 prize is not proved.
 
+### 3.2.82 The sign-free skeleton to `π^(3M/4)`: the canonical columns and the carry in closed form beyond the window, `v(K) ≥ M/2`, and the first quarter of the flag past the floor as `N`-independent series in `F_2((s))` `[P]` + `[D]`
+
+**Columns beyond the window `[P]`.** `V_x = ζ^x e_(r−1)(ζ^(B∖x)) = ζ^x [X^(r−1)] P_(A_0)(X)/((1+X)(1+iX)(1+ζ^xX))` with `A_0` the canonical
+complete section, so `V_x = ζ^x [ h_(r−1)(1, i, ζ^x) + Σ_(n<r−1) (−1)^n h_n(1, i, ζ^x) c_(r−1−n) ]`, `c_k = e_k(A_0) = 2R_k/(1 − ζ^k)`. For
+`1 ≤ k ≤ r − 1 ≤ M/2 − 2`, `v(c_k) = M − 2^(v_2 k) ≥ 3M/4`, so **`V_x ≡ ζ^x h_(r−1)(1, i, ζ^x) (mod π^(3M/4))`**, not only modulo `π^(M/2)`
+as in §3.2.48. With `[n]_(ζ^(4x)) = (1 − i^x)/(1 − ζ^(4x))` and `1 − ζ^(4x) = (1 − ζ^x)(1 + ζ^x)(1 + ζ^(2x))`:
+`V_x ≡ (1 − i)·i^([x ≡ 3 (4)])·ζ^x (i + ζ^x)/((1 − ζ^x)(1 + ζ^(2x)))` for odd `x` (valuation `M/2 − 2`);
+`V_x ≡ 2 ζ^x (1 + ζ^x)(i + ζ^x)/(1 − ζ^(4x))` for `x ≡ 2 (mod 4)` (valuation `M − 4`);
+`V_x ≡ 0 (mod π^(3M/4))` for `4 | x`.
+In `F_2((s))` (`ζ = t = 1 + s`, `i = 1 + s^(M/2)`, `1 − i = 1 + i = s^(M/2)`, `β_x = 1 + t^x`, `1 + ζ^(2x) = β_x²`): for odd `x`,
+**`V̄_x ≡ s^(M/2) · t^x/β_x² (mod s^(3M/4))`**, i.e. the digits of the odd columns from the floor position `M/2 − 2` to `3M/4 − 1` are the
+first `M/4 + 2` coefficients of the fixed Laurent series `t^x/(1 + t^x)²`, independent of `N` — the limit columns of §3.2.52/54, now valid
+at the middle index for a quarter of a block rather than in an empty window.
+
+**The carry beyond the window `[P]`.** From `2K = Σ_(k ≤ r) w_(r−k) c_k` (§3.2.70) and `R_k ≡ 1 (mod π^(3M/4))`,
+**`K ≡ Σ_(k odd ≤ r) i^([k ≡ 1 (4)])/(1 − ζ^k) − (1 + i) Σ_(k ≡ 2 (4), k ≤ r) 1/(1 − ζ^k) (mod π^(3M/4 − 2))`.**
+In `F_2((s))`, with the exact pair identity `Σ_(k odd ≤ r) 1/β_k = M/8 + s^(M/2) P̄`, `P̄ := Σ_(k odd < M/4) 1/(β_k β_(M/2−k))`, and `M/8` even:
+**`K̄ ≡ s^(M/2) · [ P̄ + Σ_(k ≡ 1 (4), k ≤ r) 1/β_k + Σ_(k ≡ 2 (4), k ≤ r) 1/β_k ] (mod s^(3M/4 − 2))`.**
+The bracket `𝔟_M ∈ F_2((s))` has order `≥ −2`; its coefficient at `s^(−2)` vanishes (Theorem 1 of §3.2.81, three contributions of `M/8` terms
+each), and its coefficient at `s^(−1)` vanishes because `1/(β_k β_(M/2−k)) ≡ s^(−2)(1 + s)` and `1/β_k ≡ s^(−2)` (`k ≡ 2 (4)`), `≡ s^(−1)`
+(`k` odd) modulo one more digit, each class again with an even count. Hence **`v(K) ≥ M/2` for `N ≥ 32`.** The canonical law `v(K) = 3M/2 − 6`
+(`N ≥ 128`, measured) requires `𝔟_M ≡ 0 (mod s^(M/4 − 2))`: the carry's digits from `M/2` to `3M/4 − 3` must all vanish, an identity in
+`F_2((s))` between the pair sum and the two class sums, provable by the bitmask calculus (Lucas: `β_k = Σ_(j ⊂ k) s^j`). By hand at `M = 16`
+(`N = 32`): `𝔟_16 ≡ 1 (mod s²)`, so there `v(K) = M/2 = 8` exactly and the canonical depth is `3M/2 = 24` `[D]`, to be checked by the
+experiment session; for `M ≥ 64` the law predicts `𝔟_M ≡ 0 (mod s^(M/4−2))`.
+
+**Consequence: the flag is `N`-independent for the first quarter past the floor `[P]` + `[D]`.** In the first block the digit at relative
+position `p` of `a_r/2 ≡ K − Σ_(x∈F) V_x (mod 2)` is, for `M/2 − 2 ≤ p < 3M/4 − 2`, the `s^p`-coefficient of
+`s^(M/2) [ 𝔟_M − Σ_(x ∈ F, x odd) t^x/β_x² ] − Σ_(x ∈ F, x ≡ 2 (4)) V̄_x`,
+with the `2 (mod 4)` columns entering only from `p = M − 4`, i.e. not at all in this range for `M ≥ 16`. So **for absolute depths in
+`[3M/2 − 2, 7M/4 − 2)` the flag is the affine system over `F_2` whose rows are the coefficients of the fixed series `t^x/(1 + t^x)²`, `x` odd,
+and whose constants are the coefficients of `𝔟_M`**; the even rung is invisible there. This is the `2`-adic limit problem of §3.2.52 at the
+middle index with a window of length `M/4`: the rank law of (D1) in this range is the statement that the coefficient vectors of
+`t^x/(1 + t^x)²` over odd `x < M` span `F_2`-rank `M/8 + 1` on each run of `4` digits, which is now a finite Lucas computation, and the
+carry's digits in this range are `𝔟_M`'s. Beyond `7M/4 − 2` the corrections `R_k − 1` enter (the first at `l = M/4`, valuation `3M/4`),
+and beyond `2M − 4` the even rung. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
