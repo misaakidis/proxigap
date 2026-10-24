@@ -1663,6 +1663,54 @@ theorem at every prime, the two-defect dichotomy at every prime with the hard re
 `Q − Q/p`, the unit even records and unit Hankel determinant in the hard regime at `p = 2`. Open: the hard regime (`U + 2U′ ≠ 0` at two
 defects; `(G*)` beyond the two-defect formula regime at odd `p`). The prize is not proved.
 
+### 3.2.44 Two defects at `p = 2`: a zero forces `u^(r+1) = v^(r+1)`, the open regime is exactly "layer 1 passes", the tie structure there, and the sheet determinant `[P]` + `[D]`
+
+**Setting.** `G ⊂ μ_N` a complete section, `u ≠ v ∈ G`, `A = G ∖ {u, v}`, `a_r = e_r(A)`, `ω = u/v` (a `2`-power root of unity, `ω ≠ ±1`),
+`2^ν ∥ r + 1`, `2^α = v_π(u − v)`. Quotient recurrence: `a_r = Σ_(k=0)^r (−1)^(r−k) H_(r−k)(u, v) c_k`, `H_s = v^s [s+1]_ω`,
+`c_k = e_k(G)` with `v_π(c_k) = M − 2^(v_2 k)` for `0 < k < M` (full-base theorem, sign-independent), `c_0 = 1`.
+
+**Theorem `[P]`.** If `u^(r+1) ≠ v^(r+1)` then `a_r ≠ 0`, and for every sign vector
+`v_π(a_r) = v_π(u^(r+1) − v^(r+1)) − v_π(u − v)`.
+Proof. The `k = 0` term is `H_r = (u^(r+1) − v^(r+1))/(u − v) ≠ 0`. Case `ω^(r+1) ∉ {±1}`: `v_π(H_r) = 2^α(2^ν − 1) < M/2 ≤` every
+other term (§3.2.42, §3.2.43). Case `ω^(r+1) = −1` (`ω` of order exactly `2^(ν+1)`, `α + ν = m`): `H_r = 2u^(r+1)/(u − v)`,
+`v_π(H_r) = M − 2^α`. A term `k ≥ 1` has valuation `v_π(H_(r−k)) + M − 2^(v_2 k)`; if `v_2(k) < ν` then `v_2(r+1−k) = v_2(k)` and
+`v_π(H_(r−k)) = 2^(α + v_2 k) − 2^α > 2^(v_2 k) − 2^α` since `α ≥ 1`; if `v_2(k) ≥ ν` then `ω^(r+1−k) ∈ {±1}`, so `H_(r−k)` is `0`
+or has valuation `M − 2^α`, and the term is absent or deeper by `M − 2^(v_2 k) > 0`. So `k = 0` is the unique minimum. ∎
+
+Hence **a zero two-defect record forces `u^(r+1) = v^(r+1)`**, i.e. `ω ∈ μ_(2^ν) ∖ {±1}` (so `ν ≥ 2`, `r ≡ 3 (mod 4)`), and not only
+the fold collision `y_1^(2^ν) = y_2^(2^ν)` of §3.2.43: the boundary sub-case `ω` of order `2^(ν+1)` (the wall pairs at `r ≡ 1 (mod 4)`,
+depth exactly `M/2`; `ω = ζ_8` at `r = 3`, depth `M − 4`) is closed by the unique minimum. In the one-defect map
+`Φ(g) = e_(r+1)(G ∖ g) = (−g)^(r+1)(1 + O(π^(M/2)))`, equal values force equal leading terms exactly. At odd `p` the analogous boundary
+(`ω^(r+1) ∈ μ_p ∖ {1}`) is **not** closed this way: there `v_π(H_r) = Q − p^a ≥ Q − Q/p` ties with the `q`-binomial floor, and the
+deepest family of §3.2.42 (`δ = Q/3`, `3 ∥ r + 1`) lives exactly there. The `p = 2` statement is special because `v_π(−1 − 1) = v_π(2) = M`
+is the largest value a difference of roots of unity can take.
+
+**The open regime is exactly "layer 1 passes" `[P]`.** Let `ω` have order `2^j`, `2 ≤ j ≤ ν`, so `H_s = 0 ⟺ 2^j | s + 1 ⟺ 2^j | k`
+(`k = r − s`, using `2^j | r + 1`). The surviving terms have `v_2(k) < j ≤ ν`, hence `v_2(r+1−k) = v_2(k)` and valuation
+`M − 2^α + 2^(v_2 k)(2^α − 1)`, with `α = m − j + 1 ≥ 2`. So: **all odd `k` tie at `M − 1`** (there `H_(r−k) = v^(r−k)[odd]_ω` is a
+unit and `c_k = (1 − ζ)^(M−1) · (1 + O(π))`), their number `(r+1)/2` is even, so they cancel modulo `π^M`; every even `k` is at
+`≥ M + 2^α − 2 ≥ M + 2`. Therefore `D(B, r) ≥ M` in the open regime and `< M` outside it: for two defects at `p = 2`,
+**layer 1 passes ⟺ `u^(r+1) = v^(r+1)`**, and the whole difficulty is the second and later digits of the tied odd-`k` sum
+`U_1 = Σ_(k odd ≤ r) v^(r−k) [r−k+1]_ω c_k`, whose sign dependence enters from digit `M` on (`c_k = c_k^(0) + π^M·(flip terms)`,
+`c_k^(0) = ζ^(k(k−1)/2) [M choose k]_ζ` the Gaussian binomial of the canonical section). This is the exact form of the refuted no-tie
+lemma of §3.2.13: the ties are precisely the odd `k`, always an even number of them.
+
+**Sheet determinant `[P]`.** Choose the signs of `u, v` so that `a, b ∉ F` (`a_r` does not depend on them). With `f = E_(ζ^F)`,
+`g = E_(ζ^(B∖F))` (canonical records of the two sheets, `B = Z/M ∖ {a, b}`), `E_A(X) = g(X) f(−X)` and `E_(A_0)(X) = g(X) f(X)`
+for the canonical two-defect set `A_0 = ζ^B`. Writing `f = f_e(X²) + X f_o(X²)` etc.,
+`E_o^(A) = f_e g_o − f_o g_e`, `E_o^(A_0) = f_e g_o + f_o g_e`, `E_e^(A) = f_e g_e − Y f_o g_o`, `E_e^(A_0) = f_e g_e + Y f_o g_o`,
+so the odd records of `A` are the coefficients of a `2 × 2` determinant of the sheets' Pell coordinates, and
+`a_r = a_r^(0) − 2 Σ_(n odd) e_n(ζ^F) e_(r−n)(ζ^(B∖F))`, `a_r = −a_r^(0) + 2 Σ_(n even) e_n(ζ^F) e_(r−n)(ζ^(B∖F))`.
+The two-defect statement in the open regime is therefore the sign-free statement
+**`2 Σ_(n odd) e_n(ζ^F) e_(r−n)(ζ^(B∖F)) ≠ e_r(ζ^B)` for every bipartition `F ⊔ (B ∖ F)` of the base**: the canonical record of the
+base is never twice the odd cross-correlation of the canonical records of a bipartition. The Gram form: with `W_f = f_e² − Y f_o²`,
+`W_g = g_e² − Y g_o²`, `W_f W_g − (E_e^(A))² = −Y (E_o^(A))²`; the `2 × 2` matrix `Ω = [[f_e, f_o], [g_e, g_o]]` has `det Ω = E_o^(A)`
+and permanent `E_o^(A_0)`.
+
+**Status `[D]`.** Two defects at `p = 2` are now closed outside the regime `u^(r+1) = v^(r+1)`, with the exact sign-independent
+valuation; inside it layer 1 passes, the leading ties are the odd-`k` terms, and the statement is the bipartition inequality above.
+The closing mechanism for that inequality is not found. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
