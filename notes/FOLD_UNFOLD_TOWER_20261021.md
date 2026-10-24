@@ -1711,6 +1711,53 @@ and permanent `E_o^(A_0)`.
 valuation; inside it layer 1 passes, the leading ties are the odd-`k` terms, and the statement is the bipartition inequality above.
 The closing mechanism for that inequality is not found. The prize is not proved.
 
+### 3.2.45 The open regime at `p = 2` is a coset problem: `i`-doubled quarter-transversals, the Pell-coordinate Wronskian for the wall case, and the group-ring form `[P]` + `[D]`
+
+**Coset structure `[P]`.** By §3.2.44 a two-defect pair `{u, v} ⊂ G` is open for `r` iff `u/v ∈ μ_(2^ν)`, `2^ν ∥ r + 1`, i.e. iff `u, v`
+lie in the same coset `K = u μ_(2^ν)`. Since `−1 ∈ μ_(2^ν)`, `G ∩ K` is a complete section of `K` (`2^(ν−1)` points), and **every pair
+inside `G ∩ K` is open, every pair across cosets is closed.** So the two-defect statement at `p = 2` is: for every complete section `G`,
+every `r`, and every coset `K` of `μ_(2^ν)`, the one-defect map `Φ_G(x) = e_(r+1)(G ∖ x)` is injective on `G ∩ K`. On `K` the leading
+term `(−x)^(r+1) = x^(r+1)` is constant, so with `T = E_G^(≤ r+1)` and `T(ηy_0) = Σ_(ρ mod 2^ν) T_ρ(y_0) η^ρ`, `T_ρ = Σ_(k ≡ ρ, k ≤ r+1)
+c_k y_0^k`, the statement is the injectivity of a polynomial of degree `< 2^ν` in `η ∈ μ_(2^ν)` on a complete section of `μ_(2^ν)`.
+Each `T_ρ`, `ρ ≢ 0`, is a sum of exactly `(r+1)/2^ν` terms (an **odd** number), all at valuation `M − 2^(v_2 ρ)` with leading digit `1`,
+so `v_π(T_ρ) = M − 2^(v_2 ρ)` exactly; `T_0 = 1 + O(π^(M − 2^ν))`. The difference `T(ηy_0) − T(η′y_0)` has its `2^(ν−1)` odd-`ρ` terms
+tied at `M + 2^(m+1−i) − 1` (`η′/η` of order `2^i`), an even number, which is the odd-`k` tie of §3.2.44 seen on the small group.
+
+**`i`-doubled transversals `[P]`.** In every `μ_4`-coset `C ⊂ μ_N` a complete section is an adjacent pair `{x_C, i x_C}` for a unique
+`x_C ∈ C`. Hence, for an open pair with `u/v ∈ μ_4` (the wall pairs up to rotation, the only open pairs when `ν = 2`, i.e. `r ≡ 3 (mod 8)`):
+`A = G ∖ {u, v} = S ⊔ iS`, `S = {x_C : C ≠ uμ_4}` a **`μ_4`-transversal** of `μ_N ∖ uμ_4` (`|S| = M/2 − 1`, `S⁴ = μ_(M/2) ∖ {u⁴}`
+a one-defect set two rungs down, `S² = ` a complete section of `μ_M ∖ {±u²}`, a wall set one rung down); for a general open pair
+(`u/v ∈ μ_(2^ν) ∖ μ_4`): `A = S′ ⊔ iS′ ⊔ {p_u, p_v}` with `S′` a `μ_4`-transversal of `μ_N` minus the two cosets and `{p_u, p_v}` =
+the partners of `u, v`, itself an open pair. The sign bits become rotation classes: rotating `x_C` by `i` flips `x_C` in `A`, by `i³`
+flips `i x_C`, by `−1` flips both. **All records of a `μ_4`-transversal are units**: `e_j(S) ≡ e_j(S_0) (mod 1 − i)` with `S_0` the
+canonical arc of length `M/2` minus a point, whose `j`-record is `(−ζ^(a_0))^j + O(π^(M/4))`.
+
+**The wall case as a Pell Wronskian `[P]`.** With `E_S = E_e(X²) + X E_o(X²)` (so `E_e² − Y E_o² = E_(S²)(−Y)`), and `E^((c))` the
+decimations of `E_S` by `j mod 4`, `E_A = E_S(X) E_S(iX)` gives for `k ≡ 0, 1, 2, 3 (mod 4)`:
+`e_k(S ⊔ iS) = [X^k](E^((0))² − E^((2))²)`, `(1+i)[X^k](E^((0))E^((1)) − E^((2))E^((3)))`, `i[X^k](E^((1))² − E^((3))²)`,
+`(1−i)[X^k](E^((0))E^((3)) − E^((1))E^((2)))`. For `r = 2s + 1 ≡ 3 (mod 4)` the last is the determinant of the `2 × 2` matrix of
+decimations, and in Pell coordinates
+`(1 + i) a_r = [Y^s] ( E_e(−Y) E_o(Y) − E_e(Y) E_o(−Y) ) = 2 Σ_(k=0)^s (−1)^k e_(2k)(S) e_(r−2k)(S)`,
+equivalently `(1+i) a_r = 2 [X^r] E_S(X) E_e(−X²)`. So the wall problem at conductor `N` is: for a square-root factorisation
+`E_e² − Y E_o² = E_(S²)(−Y)` of a wall set `S²` at conductor `M`, the odd coefficients of the Wronskian-type form `E_e(−Y)E_o(Y)` do not
+vanish. All `e_j(S)` are units, the `(r+1)/2` terms of the alternating sum have leading digit `1`, their number is even, and the
+cancellation of the first digit is layer 1. For `r ≡ 1 (mod 4)` the corresponding form `E^((0))E^((1)) − E^((2))E^((3))` is a unit
+(§3.2.44, depth exactly `M/2`).
+
+**Group-ring form `[P]` + `[D]`.** For a base `B` of size `g`, `Θ_r := e_r(ζ^(β_1) x_1, …, ζ^(β_g) x_g) ∈ O[x]/(x_i² − 1)`,
+`O = Z[ζ]_((π))`, has evaluations `a_r(τ)` at `x_i = (−1)^(τ_i)`, so `(K1)` at `p = 2` says **`Θ_r` is a non-zero-divisor of the Boolean
+group algebra** (a unit of `Q(ζ)[F_2^g]`). In `y_i = x_i − 1` (`y_i² = −2 y_i`): `Θ_r = Σ_(S ⊂ B) Ψ_r(⊇ S) y^S` with `Ψ_r(⊇ S) =
+ζ^(σ(S)) e_(r−|S|)(ζ^(B∖S))` the canonical records of the punctured base, the flip-set expansion `a_r(F) = Σ_(S ⊂ F) (−2)^|S| Ψ_r(⊇S)`
+being Möbius-invertible. With the weight `w(y_i) = M = v_π(2)` the relation is homogeneous, `gr_w` is `F_2[π̄, ȳ]/(ȳ_i(ȳ_i + π̄^M))`
+(reduced, not a domain), and `v_π(a_r(τ)) = w(Θ_r) = min_S (D(B∖S, r−|S|) + M|S|)` exactly when the number of minimising `S ⊂ F` is
+odd, deeper otherwise: the layer tower is the initial-form filtration of `Θ_r`, and `Θ_r` is a unit of `O[F_2^g]` iff `C(g, r)` is odd
+(the Lucas case); otherwise it lies in the maximal ideal and the question is zero-divisor or not.
+
+**Status `[D]`.** The open two-defect regime at `p = 2` is now a problem on `μ_4`-transversals with unit records, in the wall case the
+non-vanishing of odd coefficients of `E_e(−Y)E_o(Y)` for Pell coordinates of a square root of a wall set one rung down. This is a genuine
+descent in the conductor (`S² ` is the same kind of object at `M`), but the induction hypothesis (records of `S²` nonzero) constrains
+`E_e² − Y E_o²`, not `E_e(−Y)E_o(Y)`; the step is not found. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
