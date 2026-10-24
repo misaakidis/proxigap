@@ -1,3 +1,13 @@
+## 2026-10-24 — The exact per-line count of bad challenges; orbit lines carry one genuine factor `n` (`notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md` §6, harness `o026xu`)
+
+**Result `[P]`:** a bad challenge determines its witness and every bad challenge has a witness of the single size `m` (shrinking lemma), so the per-line
+count is the number of distinct challenges over size-`m` witnesses — no sum over agreement sizes; base-field words have base-field bad challenges. Monomial
+pencils `(x^m, x^{m−s})`: witnesses ⟺ `Π(1 − az) ≡ 1 + γz^s mod z^{h+1}`. **Orbit lines:** for `s + 1 ≤ k ≤ n/2`, `δ ≥ ½ − s/n`, the line `(x^{n/2+s}, x^{n/2})`
+has `n/s` bad challenges `−c^s` at every prime — a genuine factor `n` at rates `≤ ¼` beyond `δ = ½`. `[T]` at `n = 16`: for every monomial pencil and
+every `h ≥ 3` the maximum is exactly the orbit count (+1 at rate ⅛); rungs exceed it only at `h = 2`; orbit and rung do not multiply. `[C]` (G0′): per line
+`≤ n/s_min(δ)·Γ(ρ, g)` + accidents. Quintic 31-bit budgets then hold at the protected radius (8 bits at rate ½, 21–24 at rate ¼ of 27). `[X]` §5's
+"quintic needs τ = 0". The prize is not proved.
+
 ## 2026-10-24 — The right goal for small-field STARKs (`notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md` §5, harness `o026xs`)
 
 **Result:** two field sizes, two roles: `b_dom` prices accidents, `b_line − λ` (27 bits for 31-bit quintic) prices bad challenges per line. (G0) the

@@ -111,3 +111,71 @@ is available on every Ethereum field with no further arithmetic; (G1) the exact 
 budget can push δ; (G2) Conjecture B at `κ ≈ 1.25–1.5` is needed only to go beyond the protected radius toward the crystal frontier, and is harder there
 than at the prize because the transition is closer. `[X]` The suggestion in conversation that small fields need "few accidents rather than none" is
 withdrawn: by (G2) it moves δ by less than `10^{−6}`. The prize is not proved.
+
+## 6. The exact per-line count (2026-10-24) `[P]` unless marked; harness `o026xu`
+
+Setting: `C = RS[F_q, D, k]`, `|D| = n`, a line `f₁ + γf₂` with `f₁, f₂ ∈ F_q^D`, `0 < δ < 1 − ρ`, `m = ⌈(1−δ)n⌉ ≥ k + 1`, `h = m − k ≥ 1`. A set `A ⊂ D`
+with `|A| ≥ m` is a **witness** for `γ` when `f₁ + γf₂` agrees on `A` with a codeword while `(f₁, f₂)` does not agree on `A` with any pair of codewords;
+`γ` is **bad** when it has a witness. For `|A| = j ≥ k` the syndrome `σ_A(f) ∈ F_q^{j−k}`, `σ_A(f)_i = Σ_{a∈A} f(a) a^i / z_A′(a)` (`z_A = Π_{a∈A}(x − a)`),
+vanishes iff `f|_A ∈ C|_A` (the dual of a GRS code is the GRS code with multipliers `1/z_A′`).
+
+**Lemma 1 (witnesses).** `A` is a witness for `γ` iff `σ_A(f₁) + γσ_A(f₂) = 0` and `σ_A(f₂) ≠ 0`. *Proof.* Joint agreement on `A` is
+`σ_A(f₁) = σ_A(f₂) = 0`; if `σ_A(f₂) = 0` the first condition forces `σ_A(f₁) = 0`. ∎
+
+**Lemma 2 (one challenge per set).** A witness determines its challenge, `γ = −σ_A(f₁)_r / σ_A(f₂)_r` for any `r` with `σ_A(f₂)_r ≠ 0`; distinct bad
+challenges have distinct witnesses. ∎
+
+**Lemma 3 (one size suffices).** If `A` is a witness for `γ` with `|A| = j > m`, some `(j−1)`-subset of `A` is a witness for `γ`; hence every bad
+challenge has a witness of size exactly `m`. *Proof.* `f₁ + γf₂` agrees with the same codeword on every subset. If `f₂` agreed with a polynomial `P_a`
+of degree `< k` on `A ∖ {a}` for every `a ∈ A`, then for `a ≠ b` the polynomials `P_a, P_b` agree on `A ∖ {a, b}`, which has `j − 2 ≥ m − 1 ≥ k` points, so
+all `P_a` coincide and `f₂` agrees with that polynomial on `A`, contradicting `σ_A(f₂) ≠ 0`. So some `A ∖ {a}` has `σ_{A∖{a}}(f₂) ≠ 0` and is a witness. ∎
+
+**Lemma 4 (base-field words).** If `D ⊂ F_p` and `f₁, f₂ ∈ F_p^D`, every bad `γ ∈ F_q` lies in `F_p`: both syndromes lie in `F_p^h`. ∎
+
+**Corollary 5.** `#bad(f₁, f₂) = |{γ_A : A ⊂ D, |A| = m, A a witness}|`. The number of bad challenges on a line is the number of *distinct* challenges
+carried by its witnesses of the single size `m`; no sum over agreement sizes enters, and on the first FRI round (base-field trace) it is at most `p`.
+So the polynomial factor `poly(n)` of the tube reduction (corpus `M.mca_bounded_by_gapped_set_count`) does not come from the agreement sizes; it can only
+come from translating an arbitrary line to the model line `f₁ = x^m`.
+
+**Proposition 6 (monomial pencils).** For `D = μ_n` and `f = x^t`, `σ_A(x^t)_i = h_{t+i−m+1}(A)` (complete homogeneous symmetric polynomials; the classical
+`Σ_{a∈A} a^r/z_A′(a) = h_{r−m+1}(A)`). For the pencil `(x^m, x^{m−s})`, `1 ≤ s ≤ h`: `A` is a witness for `γ` iff
+```
+Π_{a∈A} (1 − a z) ≡ 1 + γ z^s   (mod z^{h+1}),
+```
+and `σ_A(x^{m−s}) ≠ 0` always (its entry `i = s − 1` is `h₀ = 1`). *Proof.* The conditions read `h_r = −γ h_{r−s}` for `1 ≤ r ≤ h`, i.e.
+`Σ_r h_r z^r ≡ (1 + γz^s)^{−1}`, and `Σ h_r z^r = Π(1 − az)^{−1}`. ∎ In characteristic 0 the family `A = cμ_s ⊔ A′`, with `c ∈ μ_n`, `s` a power of 2 and `A′` a union of `μ_{2^v}`-cosets, `2^v > h`, disjoint from
+`cμ_s`, gives `γ = −c^s`: up to `n/s` bad challenges on one line.
+
+**Theorem 7 (orbit lines).** Let `s` be a power of 2 with `s + 1 ≤ k ≤ n/2` and `δ ≥ ½ − s/n`. Over every field containing `μ_n`, the line
+`(x^{n/2+s}, x^{n/2})` has at least `n/s` bad challenges, namely `−c^s` for `c ∈ μ_n`. *Proof.* For `c ∈ μ_n` let `A_c = cμ_s ⊔ A′`, `A′` the coset of
+`μ_{n/2}` not containing `c` (it does not meet `cμ_s ⊂ cμ_{n/2}`). Then `Π_{a∈A_c}(1 − az) = (1 − c^s z^s)(1 ∓ z^{n/2})`; with `m′ = n/2 + s` and `h′ = m′ − k`,
+`k ≥ s + 1` gives `h′ + 1 ≤ n/2`, so the product is `≡ 1 − c^s z^s` modulo `z^{h′+1}`, and `k ≤ n/2` gives `s ≤ h′`. By Proposition 6 `A_c` is a witness
+for `−c^s` at agreement `m′ ≥ m` (that is `δ ≥ ½ − s/n`), and Lemma 3 shrinks it to size `m`. The values `c^s` run over `μ_{n/s}`. ∎ So a factor `n` in the
+per-line count is real: at rates `ρ ≤ ¼`, for every `δ ≥ ½` (`s = 1`), one line carries `n` bad challenges at every prime, an MCA error of at least
+`n/q`. At rate ½ the family needs `s ≥ (½ − δ)n`, i.e. `n/s ≤ 1/g`. The old tube factor `poly(n)` is therefore partly genuine — one power of `n`,
+attained by the orbit lines — and partly an artifact of summing over sizes, which Lemma 3 removes.
+**The monomial pencils at `n = 16`, exactly `[T]`** (all ordered pairs `(x^a, x^b)`, `k ≤ a ≠ b < n`, all `m`; prime `p = 1073741857`, where B holds at every
+level by heights; run `notes/o026_scripts/per_line_20261024/perline2.py`, log beside it, 291 s; harness `o026xu` re-asserts the orbit counts and the 40):
+
+| rate | `h = 2` (gap `2/n`) | every `m` with `h ≥ 3` |
+|---|---|---|
+| ½ (`k = 8`) | 40 | 4, 4, 0, 0, 0 for `δ = 0.3125 … 0.0625` |
+| ¼ (`k = 4`) | 89 | 16, 16, 16, 8, then 0 for `δ = 0.5625 … 0.0625` |
+| ⅛ (`k = 2`) | 97 | 17, 16, 16, 16, 16, then 0 for `δ = 0.6875 … 0.0625` |
+
+For every `m` with `h ≥ 3` the maximum is exactly the orbit count `n/s_min` of Theorem 7, `s_min` the least power of two with `δ ≥ ½ − s/n` and `s + 1 ≤ k`
+(zero when none exists), plus at most one (the challenge `0`, at rate ⅛). Orbit and rung structures do not multiply: at rate ¼, `δ = 0.5625`, the count is
+16, not `16 × 6`. Only the rung just below capacity (`h = 2`) exceeds the orbit count, through the rung scaffold (sets of antipodal pairs indexed by
+subsets of `μ_{n/2}`: 40 distinct values of `e_2` at rate ½), whose size depends on the gap alone.
+
+**Where the per-line count stands `[D]`/`[C]`.** The monomial pencils carry `max(n/s_min, rung(ρ, g))`: one orbit factor, at most `n`, and a gap-only rung
+term. This is the shape the earlier campaign found for rich lines ("rich lines are torus lines", `PEEL_TO_PENCIL_FREE`), and the torsion-points principle
+explains it: a line in the space of symmetric functions meets the image of `μ_n^s` in a bounded number of points unless it is a translate of a subtorus
+(Lang; Beukers–Smyth bounds), and the subtorus lines are the orbit lines. **Refined goal (G0′) `[C]`:** for every line, the bad challenges number at most
+`n/s_min(δ) · Γ(ρ, g)` plus accidents, with `Γ` independent of `n`. Under (G0′), summed over the FRI rounds (domains `n, n/2, …`, so at most `2n` orbit
+challenges in all), the quintic 31-bit budget of 27 bits holds at the proved-or-protected radius: rate ½ needs about 8 bits (orbit factor 4 per round, rung term at most 4, 20 rounds),
+rate ¼ needs 21 bits if orbit and rung terms do not multiply, as for every monomial pencil above, and 24 bits if they do (orbit factor `n_i` per round
+because `δ = 0.604 ≥ ½`, summing to `2n`; rung term 6) — 3 to 6 bits of margin. The earlier statement of §5 that quintic
+extensions need `τ = 0` is replaced: they need (G0′), whose one factor of `n` is genuine and attained.
+
+The prize is not proved.
