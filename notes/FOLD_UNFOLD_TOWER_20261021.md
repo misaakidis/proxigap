@@ -3509,6 +3509,37 @@ corrections `h_j c_k` of §3.2.86 (odd `x`, from `M − 2`) and the exact forms 
 `Ψ(x,y) = V_x − ζ^x V[x,y]` (§3.2.63) with the class law of §3.2.64, restricted to the pieces, where it is measured to stay affine for `15`
 further digits. The inconsistency lemma lives in this block and the next; the first block is now closed. The prize is not proved.
 
+### 3.2.88 EL3 measured: the anatomy of the first correction. `K_1 ≡ −Σ_l 2q_l S_l` is the convolution of the cotangent ruler with the partial-sum ruler; the tails are `N`-independent by class of `l`; the classes `v_2 l = t` cancel to `3M/2 − 6 − 2^(t+1)` and the lone top term `l = M/4` cancels their sum to `3M/2 − 8` with digits `1, 1, 1`; hence `v(K) = 3M/2 − 6`, and the canonical law is reduced to two explicit class cancellations `[T]` + `[P]` + `[D]`
+
+**Exact bookkeeping `[P]`.** `K = Σ_(k=1)^(r) w_(r−k) R_k/(1 − ζ^k)` (the `k = 0` term has `w_r = w_3 = 0`), `R_k = Π_(1≤l<k)(1 + 2q_l)`, so
+`K = Σ_(T ⊂ [1, r−1]) 2^(|T|) q_T · T_(max T)`, `T_l := Σ_(l<k≤r) w_(r−k)/(1 − ζ^k)`, `T_0 = K^((0))`,
+and `K_1 = Σ_(l=1)^(m−2) 2q_l T_l`. With the partial sums `S_J := Σ_(k=1)^(J) w_(r−k)/(1 − ζ^k)`, `T_l = K^((0)) − S_l`, and since `v(2K^((0)) Σ_l q_l) ≥
+9M/4 − 8`, **`K_1 ≡ −Σ_(l=1)^(m−2) 2 q_l S_l (mod π^(9M/4 − 8))`: the first correction is the convolution of the cotangent ruler `v(2q_l) = M − 2^(v_2 l)`
+with the partial-sum ruler of the skeleton.**
+
+**Measured (scratch `el3/`), identical at `N = 128, 256, 512` `[T]`.** *Tails* (valuation; first eight `π`-digits): `l ≡ 1, 2 (16)`: `−1`; `10000000`.
+`l ≡ 5, 6 (16)`: `−1`; `11000001`. `l ≡ 9, 10 (16)`: `−1`; `10000001`. `l ≡ 13, 14 (16)`: `−1`; `11000000`. `l ≡ 3, 4 (8)`: `0`; `10110110`.
+`l ≡ 2^u − 1, 2^u (mod 2^(u+1))`, `u ≥ 3`: `2^(u+1) − 6`; `11111100`. (Pairs `2j − 1, 2j` agree because they differ by the term `w_(r−2j)/(1 − ζ^(2j))`,
+of valuation `M/2 − 2` or absent.) *Partial sums*: `v(S_J)` depends on `t = v_2(J+1)` of the odd member of the pair: `−1` (`t = 1`), `0` (`t = 2`),
+`2^(t+1) − 6` (`t ≥ 3`), and `v(S_r) = 3M/2 − 8 = v(K^((0)))`; for `t ≥ 3` this is the CS ruler of §3.2.69 shifted down by exactly `M`. *Single
+terms*: `v(2q_l T_l) = v(T_l) + M − 2^(v_2 l)`, all between `M − 4` and about `3M/2`, none at `3M/2 − 8`. *Class sums* `K_1^((t)) := Σ_(v_2 l = t) 2q_l T_l`:
+`t = 0` at `≥ 2M + 8`; `t = 1` at `3M/2 − 12`; `2 ≤ t ≤ K − 4` at `3M/2 − 6 − 2^(t+1)`; the top class `t = K − 3` is the single term `l = M/4`, at
+`5M/4 − 6`, the same valuation as class `K − 4`. *Partial sums over classes* (`N = 256`): `296, 180, 178, 170, 154`, then `184`: **the lower classes
+sum to `5M/4 − 6` and the lone term `l = M/4` cancels them to `3M/2 − 8`.** *Higher parts*: `v(K_2) = 112, 248, 504` (`3M/2 + M/2 − 8` from `N = 256`),
+`v(K_3) = 164, 336, 696`, `v(K − K^((0)) − K_1) = v(K_2)`. *Digits from `3M/2 − 8`*: `K_1 = 1111111111111111 00000000 11111111 0` (`N`-independent
+from `256`, differing at `N = 128` in the ninth digit only); `K^((0)) = 11000000 11000000 11000000 000000000` (three periods, then zeros, so
+not periodic); `K^((0)) + K_1 = 00111111 00111111 11000000 11111111 0`. **Therefore `v(K) = 3M/2 − 6` exactly, and the statement is: `K^((0)) + K_1`
+has digits `0, 0, 1` at `3M/2 − 8, −7, −6` and `K_2` lies at `3M/2 + M/2 − 8`.**
+
+**The canonical law reduced `[D]`.** Two cancellations remain to be proved, both of the class-pairing type of §3.2.85 (twists `l ↦ l + 2^j`,
+`β_(l+2^j) = β_l + t^l s^(2^j)`), now applied to the products `2q_l S_l` with `S_l` the partial sums rather than to `1/β_l` alone:
+(C1) within each class `v_2 l = t`, `Σ_(v_2 l = t) 2q_l S_l` climbs from its termwise level `≈ M + 2^t − 6` to `3M/2 − 6 − 2^(t+1)`;
+(C2) across classes, `Σ_(t ≤ K−4) K_1^((t)) ≡ −2 q_(M/4) S_(M/4) (mod π^(3M/2 − 8))` with the residual's digits `1, 1, 1`.
+The `N`-independence of all tails, class levels and digit strings says that (C1)–(C2) are identities in the `2`-adic limit (fixed `l`,
+`N → ∞`): the elements `T_l`, `S_l`, `q_l` and the digit strings of `K_1` are limit objects, and the law holds at every `N ≥ 256` with the same
+strings. With (C1)–(C2): the canonical law `[P]`, the plateau theorem unconditional, `(K1)` for all mirror-symmetric sections, the flag's
+constants known to `5M/2 + 24`, and the second block's carry digits available. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
