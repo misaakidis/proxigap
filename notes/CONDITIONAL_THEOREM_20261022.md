@@ -2148,6 +2148,48 @@ is decided by the lowest digit.
 **Reading.** Rule 60 is the Pascal-triangle equivalent of §9.27 as a machine, and it closes the family: Rule 60 (additive, binary) is the ramified
 place; Rule 150 (additive, ternary) is the alphabet's carry-free world; Rule 30 (Rule 150 plus the carry) is the prize prime. The prize is not proved.
 
+### 9.40 The algebra of `1 + z` and `(1 + z)²`: local ring, Frobenius layers, the involution, Weierstrass invariants, Euler products of digit systems, the chain of rules, the Chebyshev variable (2026-10-24) `[P]` for every identity, `[D]` for the readings
+
+Every identity below is checked at the horizon (harness `o026ya`, `N = 16`, `d = 8`).
+
+**The local ring and its nilpotent `[P]`.** `F_2[z]/(1 + z)^d = Z[ζ_{2d}]/(2)` is local with maximal ideal `(1 + z)`, the augmentation ideal of the group
+ring `F_2[Z/2d]`, nilpotent of index `d`. The depth of §9.20 is the position in this filtration, so the depth of every nonzero pair-free ternary vector
+is below `d` (all `6560` at `d = 8`): the 2-adic calculus has a horizon, the Loewy length, and nothing 2-adic sees beyond it. The Frobenius
+`(1 + z)^{2^k} = 1 + z^{2^k}` carries the ideal `(1+z)^{2^k}` to the subgroup `μ_{2d/2^k}`: Jennings' filtration of the 2-group by the powers of the
+augmentation ideal is the fold tower, and Rule 60 (§9.39) runs through it one power at a time.
+
+**The involution `[P]`.** The Rule 60 matrix `S = ([j ⊆ e])_{e,j}`, Pascal modulo `2`, the zeta matrix of the Boolean lattice, satisfies `S² = I` over
+`F_2`: Möbius inversion modulo `2` is the zeta transform itself. The support indicator `s` of a ternary vector and its binomial-moment vector
+`μ = sS` are exchanged by the same matrix, and `depth(t) = min{j : μ_j = 1}`: the depth filtration is the algebraic-normal-form filtration of the support
+as a Boolean function of the exponent bits, the same transform that in §9.20 carried the LSB pattern of the orbit.
+
+**Weierstrass preparation, the Iwasawa reading `[P]`+`[D]`.** Write `z = 1 + T`. The series `T_t(1 + T) = Σ_j (Σ_e t_e C(e, j)) T^j ∈ Z_2[[T]]` has
+`μ`-invariant `0` (some coefficient is odd) and `λ`-invariant equal to the depth, for every vector: the vector's content is `μ = 0`, its depth is
+`λ`. The variable `T` is the Iwasawa variable of the cyclotomic `Z_2`-tower, `1 + T` the generator of `Γ`, and `ω_k(T) = (1 + T)^{2^k} − 1 ≡ T^{2^k}` the
+layer polynomial: the fold tower is the tower of layers, Rule 60's time is the `T`-adic valuation, and the relative class numbers of §9.12 are the
+`λ, μ, ν` of that tower, with `μ = 0` by Ferrero–Washington, already in the bibliography. `[D]`
+
+**Euler products of digit systems, and Stern's sequence `[P]`.** `Π_{i<k}(1 + z^{2^i}) = Σ_{n<2^k} z^n` is the uniqueness of the binary expansion, and
+`Π_{i<k}(z^{−3^i} + 1 + z^{3^i}) = Σ_{|n| ≤ (3^k−1)/2} z^n` the uniqueness of balanced ternary (§9.32), both checked at `k = 8`. The digit system of the
+problem, base `diag(a^k)` with digits `{0, ±𝟙}`, has no such product identity: B says only that `0` has a unique expansion. The instructive middle case is
+signed binary, digits `{0, ±1}` in base `2`, the Fermat-prime window sums: `0` has a unique expansion (the Fermat theorem), the other integers do not,
+and the multiplicities obey Stern's recursion `a_k(2n) = a_{k−1}(n)`, `a_k(2n+1) = a_{k−1}(n) + a_{k−1}(n+1)`: at a Fermat prime the pair statistics
+of the window sums (the Fejér side, §9.30) are Stern's diatomic sequence, exactly.
+
+**The chain of rules `[P]`.** `(1 + z) → (1 + z)² = 1 + z² → (1 + z)² + z = Φ_3(z) → Φ_3 ⊕ carry`: Rule 60 → Rule 90 (one Frobenius) → Rule 150 (plus the
+identity) → Rule 30 (plus the carry `qr`), checked as maps on rows. The binary alphabet, its fold, the ternary alphabet, the prize prime.
+
+**The Chebyshev variable `[P]`.** With `x_e = 2cos(2π u_e(ξ)/p)` the ternary direction factor is `1 + x_e` (the binary one has `|1 + ζ^u|² = 2 + x_e`), so
+the direction function is the elementary symmetric generating function at `1`,
+> `F(ξ) = Π_e (1 + x_e) = Σ_k e_k(x_1, …, x_d)`,  and  `Σ_ξ e_k(x(ξ)) = p^h · 𝒩_k`,
+`𝒩_k` the accidents of weight exactly `k`: the weight grading of B. `𝒩_k = 0` for `k ≤ h` always (any `h` columns of the Vandermonde are independent), so
+the first `h` elementary symmetric functions of the cosines have mean exactly `0` over direction space, and the lemma is the same statement for every
+`k > h`. At `p = 17`, `W = {1}`, the weight profile is `0, 0, 32, 80, 96, 96, 64, 16` for `k = 1…8`; at `p = 97`, `W = {1, 3}`, it is zero throughout.
+
+**Reading.** `1 + z` is the uniformiser, the augmentation generator, the Iwasawa variable shifted by one, the binary alphabet, the Chebyshev
+kernel of order one and the step of Rule 60, and all of these are the same object; `(1 + z)²` is its Frobenius, the fold and Rule 90; `Φ_3 = (1+z)² + z`
+is the ternary alphabet and Rule 150; and the one thing none of this algebra contains is the carry. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

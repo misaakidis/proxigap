@@ -1,3 +1,11 @@
+## 2026-10-24 — The algebra of `1 + z`: local ring `F_2[z]/(1+z)^d = Z[ζ]/(2)` (depth < d, Jennings = fold), involution `S² = I` (support ↔ moments), Weierstrass `μ = 0`, `λ = depth` (Iwasawa reading), Euler products (binary, balanced ternary) with Stern's recursion for signed binary at Fermat primes, the chain 60 → 90 → 150 → 30, and `F = Σ_k e_k(2cos)` with `Σ_ξ e_k = p^h 𝒩_k` (weight grading of B) (conditional note §9.40, harness `o026ya`)
+
+**Result `[P]`/`[D]`:** all identities checked at `N = 16`: `S² = I`, depth = first odd moment = `v_2(norm)`, depth `< d` (Loewy length), `T_t(1+T)` has
+`μ = 0`, `λ = depth`; `Π(1 + z^{2^i}) = Σ z^n`, `Π(z^{−3^i} + 1 + z^{3^i}) = Σ_{|n|≤…} z^n`, signed-binary multiplicities = Stern recursion with `a(0) = 1`;
+Rule 150 = Rule 90 ⊕ identity, Rule 30 = Rule 150 ⊕ carry; `Σ_ξ e_k(x(ξ)) = p^h 𝒩_k`, zero for `k ≤ h` (Vandermonde), the weight-graded lemma (17: profile
+`0,0,32,80,96,96,64,16`; 97, W = {1,3}: all zero). **Do not repeat:** Iwasawa-invariant framings beyond `λ = depth`; Stern-sequence computations off the
+Fermat case. The prize is not proved.
+
 ## 2026-10-24 — Rule 60 is the ramified place as an automaton: step = multiplication by `1 + z` (the uniformiser `1 − ζ` mod 2), spacetime = Pascal mod 2 = the Möbius matrix `[j ⊆ e]`, column depth `x + 1`, period `2^{⌈log₂(x+1)⌉}`, no transient; depth of a ternary vector = first odd Rule-60 moment = `v_2(norm)`; left-permutive like Rule 30 (metric entry identical, seed fully periodic) (conditional note §9.39, harness `o026xz`)
 
 **Result `[P]`/`[T]`:** Rule 60 = Pascal mod 2; columns periodic from `t = 0`, depth `x+1`, density `2^{−popcount x}`; symbols: 60 = `1+z` (binary alphabet),
