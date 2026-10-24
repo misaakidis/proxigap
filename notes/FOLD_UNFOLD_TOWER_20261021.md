@@ -2098,6 +2098,39 @@ are the only sign-dependent data, i.e. that the odd-rung system `Σ_(x∈F) ω_x
 `2M − 2` for every `F`, or else leaves a sign-independent nonzero digit there. In the limit language of §3.2.52 it is the finiteness of
 `d*`; in the data it is the constancy of the depth on the top hull. The prize is not proved.
 
+### 3.2.54 The limit columns are polynomials, the complete-section records are cotangent products, the pair-sum regime and the escape mechanism; correction to the rung-separation reading `[P]` + `[X]` + `[D]`
+
+**Correction `[X]`.** §3.2.53 read the ladder as rungs acting in disjoint windows of `M/2` digits. The DT ladder at `(128, 31)` has
+odd-rung equations from `94` to `154`, well past `2M − 2 = 126` where rung 2 (`A_0`'s flips) enters at `124`: the rungs **overlap**,
+and the exhaustion is a joint statement, not rung by rung. The floors and the first-entry digits of §3.2.53 stand; the bound
+`M + m·M/2` is a count of digits available, not a proof.
+
+**Limit columns are polynomials `[P]`.** With `t = 1 + s` and `1 + t^(4x) = (1 + t^x)^4` in characteristic two, the window column of
+§3.2.50 is `V̂_x = t^x (1 + t^(x(r+1)))/(1 + t^x)² = t^x (1 + t^(x(r+1)))/(1 + t^(2x)) = Σ_(j odd, 1 ≤ j ≤ r) t^(jx)`,
+for every `x` (odd or even; the even rungs are the Frobenius twists automatically). Hence, with the indicator polynomial
+`P_F(q) = Σ_(x∈F) q^x`, the layer-2 limit system of §3.2.52 is
+`Σ_(j odd ≤ r) P_F(t^j) ≡ Σ_(k odd ≤ r) 1/(1 + t^k)` in `F_2[[s]]`:
+**a sum of Adams operations of the indicator polynomial against the carry**, and `d*(r)` is the supremum of the order of contact at
+`t = 1` between the polynomial space `T_r(qF_2[q])`, `T_r(P) := Σ_(j odd ≤ r) P(t^j)`, and the rational function `K̂_r`. Since
+`1/(1 + t^k) = [r+1]_(t^k) / (1 + t^(k(r+1)))` and `[r+1]_q = (1+q)[(r+1)/2]_(q²)`, each carry summand is a column times the twist
+`(1 + t^k)/(t^k (1 + t^(k(r+1))))`. For the middle record (`r + 1 = M/2`): `V̂_x = t^x (1 + t^x)^(M/2 − 2)`.
+
+**Complete-section records are cotangent products `[P]`.** `(1 + ζ^l)/(1 − ζ^l) = i cot(πl/N)`, so the unit of §3.2.49 is
+`R_k = i^(k−1) Π_(l=1)^(k−1) cot(πl/N)` and `c_k = 2R_k/(1 − ζ^k) = i^(k−1) C_k (1 + i cot(πk/N))`, `C_k := Π_(l<k) cot(πl/N)`:
+every `cot(πl/N)` is a `2`-adic unit `≡ −i (mod π^(M − 2^(v_2 l)))`, and the real/imaginary parts of the half-records `c_k/2` in the
+cotangent basis are `±C_k/2` and `±C_k cot(πk/N)/2`. The carry and all columns are explicit expressions in these cotangents.
+
+**The pair-sum regime `[P]`.** `conj Φ(x) = −i ζ^(−x(r+1)) Φ(x)`, a unit multiple `≡ 1 (mod π^(min(M/2, 2^ν)))`; for the middle record and
+odd `x`, `−i ζ^(−x(r+1)) = (−1)^((x+1)/2)`, so `Φ(x)` is real or purely imaginary and `V_(M−x) = −conj(V_x) ≡ V_x` modulo the Gaussian
+corrections `2Γ_x` (`v_π ≥ 3M/4`). Hence in layer 2 the conjugate pair `{x, M − x}` enters only through the pair sum
+`σ_x := τ_x + τ_(M−x)` up to `a_r`-digit `≈ 7M/4`, and the odd-rung system is a system in the `M/4` unknowns `σ_x`; at `(128, 31)` these
+are the sixteen equations that end in `σ_x = 1` for all `x` (mirror). **Escape mechanism `[D]`:** once the `σ_x` are all determined, every
+further digit in the pair-sum regime is sign-independent on the hull and must agree with the carry's digit; the ladder ends at the first
+digit `d*` where the forced combination `Σ_x σ_x^(forced) V_x` differs from `K`, which is what DT sees as the constant depth on the top
+hull (`160`, then four constant digits). The exhaustion lemma is therefore: **the forced pair-sum combination disagrees with the carry
+before the fine structure (which element of each pair; the deeper rungs' fine flips) can enter**, a statement about the cotangent
+expansions of `K` and of the `M/4` column classes. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
