@@ -2375,6 +2375,50 @@ coordinates of MR. So the recursion is the structure of the pair-sum slice, exac
 has to control the full sum over `j ≡ 0 (mod 4)` of `ρ_j e_(r−j)(A_0)`: the autocorrelation of the quarter set against the open records
 of the even part, one rung down. The prize is not proved.
 
+### 3.2.61 NF and C1–C2 measured: the norms factor as predicted, the canonical law `5M/2 − 6` holds to `N = 1024`, the symmetric pair column equals the carry in depth by an exact identity, the plateau theorem is proved modulo two canonical inputs, and only rungs one and two can pass the canonical depth `[T]` + `[P]` + `[D]`
+
+**Task NF (scratch `nf_norms/`, exact, python-flint) `[T]`.** F1: `𝔑_k(G_0) = 2^(M − 2^(v_2 k))` for `N = 16, 32, 64` and all `k`, no odd
+factor (53/53). F4: the circulant factorisation `det Circ_N(q) = Π_j N(e_r(G^(2^j)))` holds (250/250 at `N = 16, 32`); on the canonical
+wall set the `j = 1` factor vanishes for **every odd `r`**, since `A_0² = μ_M ∖ {±1}` has generating polynomial `1 + X² + … + X^(M−2)`. F5:
+the Pell descent `E² − ζ_M O²` down to `x² + y²` reproduces `𝔑` (125/125). F2, canonical wall norms: `v_2 = ` the canonical depth in every
+case (`24; 42, 64, 42; 74, 90, 154`); the `v_2`-pattern by `r` at `N = 64` is `16 0 32 0 16 0 42 0 16 0 32 0 16 0 64`, i.e. `M/2` at
+`r ≡ 1 (4)` (§3.2.44), `M` at `r ≡ 3 (8)` (§3.2.52), `M + 10` at `ν = 3`, `2M` at the middle; **every odd prime of a canonical wall norm
+lies on the top rung (`p ≡ ±1 (mod N)`) and appears squared** (`a_r(A^((0)))` is real up to a unit, so the norm is a square in the real
+subfield); the norms are tiny (`86` digits at `(128, 31)` against `≈ 1140` for the bound). F3, 320 random sections: odd primes almost
+only on the top rung, split primes with exponent `1`, lower rungs only `3⁴, 7², 7⁴, 17², 31²`; `𝔑 = 0` never. The rule "exponent `∈ f_p Z`"
+of §3.2.58 (F5) is automatic for unramified primes (`v_p(𝔑) = Σ_(𝔭|p) f_𝔭 v_𝔭`) and is a consistency check, not a constraint `[X]`.
+
+**Tasks C1–C2 (scratch `c12_canon/`) `[T]`.** C1: the canonical middle wall depth is `24, 64, 154, 314, 634, 1274` at `N = 32, …, 1024`:
+**`D_can = 5M/2 − 6` from `N = 128` on**, the conjecture of §3.2.59. C2: for every odd `x`, `v_π(V_x + V_(M−x)) = v_π(V_x − conj V_x) =
+D_can` exactly (`64, 154, 314`), not `2M`; `w_x = v_π(V_x − V_(M−x)) = 3M/2 − 2`; the quadratic coefficients have a single valuation per
+`2`-adic class, `min v_π(Ψ) = M/2 − 3`, `min v_π(Ψ ± conj Ψ) = M/2 − 2`, and `Ψ(x, M−x)` is purely imaginary with `v_π ≥ M/2 − 2`.
+
+**The identity behind `v_π(V_x + V_(M−x)) = D_can` `[P]`.** With `C = B ∖ {x, M−x}` (anti-mirror, `ζ^C = −conj ζ^C`), the one-point
+formulas give `2K = e_r(ζ^B) = e_r(ζ^C) + (ζ^x − ζ^(−x)) e_(r−1)(ζ^C) − e_(r−2)(ζ^C)` and `V_x + V_(M−x) = (ζ^x − ζ^(−x)) e_(r−1)(ζ^C) −
+2 e_(r−2)(ζ^C)`, hence
+`V_x + V_(M−x) = 2K − e_r(ζ^C) − e_(r−2)(ζ^C)`,
+and `V_x − V_(M−x) = (ζ^x + ζ^(−x)) e_(r−1)(ζ^C)` (§3.2.55). The odd records of the anti-mirror set are purely imaginary; C2 says the
+sum of its two records adjacent to the middle is deeper than `D_can`, so the symmetric pair column is the carry to leading order.
+
+**Plateau theorem `[P]` modulo two canonical inputs.** Let `F = −F` (anti-mirror flip set; the mirror locus is its translate by the
+half-rotation). Grouping the flip-set expansion by `S ↔ −S` (§3.2.59): the linear terms are `−2 Σ_(pairs ⊂ F) (V_x + V_(M−x))`, of
+valuation `≥ M + D_can`; the quadratic terms are `4(Ψ(⊇S) − conj Ψ(⊇S))` and the self-conjugate `4Ψ(⊇{x, M−x})`, of valuation
+`≥ 2M + M/2 − 2 = 5M/2 − 2`; every term with `|S| ≥ 3` has valuation `≥ 3M`. If `D_can = 5M/2 − 6` (C1, `N ≥ 128`; `2M` at `N = 64`), all of
+these exceed `D_can`, so `a_r(F) = 2K + O(π^(D_can + 1))` and **`v_π(a_r(F)) = D_can` for every symmetric `F`**, which is MR's constancy on
+`M_all` and on the anti-mirror locus. The two inputs are `τ`-free statements of the calculus: the canonical law, and `v_π(Ψ(⊇S) ± conj
+Ψ(⊇S)) ≥ M/2 − 2` for `|S| = 2`.
+
+**Who can pass the canonical depth `[P]` + `[D]`.** For arbitrary `F`, split each conjugate pair's contribution as
+`τ_x V_x + τ_(M−x) V_(M−x) = (P_x/2)(V_x + V_(M−x)) + ((τ_x − τ_(M−x))/2)(V_x − V_(M−x))`: pairs with `P_x ∈ {0, 2}` contribute only the
+symmetric column (`≥ M + D_can` in `a_r`), pairs with `P_x = 1` contribute a single column `V_x` or `−conj V_x`, at `a_r`-valuation
+`M + v_π(V_x)`: `3M/2 − 2` on the odd rung, `2M − 4` on rung `2`, `3M − 8` on rung `3`, and deeper beyond. Since `D_can = 5M/2 − 6` and
+the quadratic terms sit at `≥ 5M/2 − 3`, **a record can exceed the canonical depth only if the `P = 1` columns of rungs one and two
+cancel the carry's three digits `5M/2 − 6, −5, −4`**, having first cancelled among themselves (the odd ladder from `3M/2 − 2`, the rung-2
+ladder from `2M − 4`); rungs `≥ 3` and the quadratic layer cannot reach `D_can`. Above `5M/2 − 3` the quadratic terms join, which is why
+pair flips stop being invisible there (MR) and why the `N = 256` top is not a pair-sum object. So the structure above the plateau is: a
+linear matching problem in the pair sums of the first two rungs against three digits of the carry, followed by the full quadratic
+layer. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
