@@ -1075,6 +1075,87 @@ statistical statement in its natural form.
 **Status.** The dictionary and the doublets are exact; the REM statistics are measured at `N = 16, 32`; the conjecture is restated, not proved. The
 prize is not proved.
 
+### 9.16 The Rule 30 prize problems as the dictionary for B at one prime: three exact entries, one exact difference (2026-10-24) `[P]`/`[T]`/`[M]`/`[D]` as marked
+
+**The objects `[P]`.** Rule 30 maps three cells to `p ⊕ (q ∨ r) = p + q + r + qr mod 2`; Rule 150 is the carry-free sum `p + q + r` and
+Rule 90 is `p + r`, and **Rule 30 = Rule 150 ⊕ carry(q, r)**, the `qr` term being the carry bit of `q + r` (checked on the eight
+neighbourhoods; Wolfram's own remark is that `qr` is the source of the complexity). Rule 30 is left-permutive: `p ↦ output` is a bijection for
+every `(q, r)`. The 2019 prize problems concern the centre column `c(t)` of the single-seed pattern: (1) `c` is not eventually periodic;
+(2) the two colours have density ½; (3) no finite machine computes `c(n)` with `limsup effort/n < ∞`. None is proved; `10^9` cells are
+computed (the colours occur `500 025 038` and `499 974 962` times), every block of length `≤ 22` occurs. Harness `o026wu` for every number below.
+
+**The dictionary `[D]`.**
+
+| Rule 30 | Conjecture B at `r` |
+|---|---|
+| the rule, 3 bits | the multiplier `a` of order `2^{32}` in `F_r`, 255 bits |
+| the single seed | the single prime `r`, the single coset `μ_N` |
+| the centre column `c(t)` | the odd window sums `Σ_e t_e a^{ke}` of the pair-free ternary `t` at level `N_v` |
+| the additive rules 90, 150 (no carry) | Fermat primes: signed binary sums with distinct positions (§9.14) |
+| the carry `qr` | the reduction of `a^{ke}` modulo `r`: the carries of the multiplier |
+| the periodic left diagonals, 2-power periods | the fold-closed sets, `μ_{2^v}`-invariant, counted exactly by the shell recursion |
+| uniform measure on seeds: the trace is i.i.d. | the count law over challenges: each `T` bad with probability `p^{−(a−1)}` (§2, item 2) |
+| Jen 1986: no two columns both periodic | characteristic zero: a bad set is fold-closed (§2, item 6) |
+| Problem 1 (no hidden period) | no accidental invariant: no ternary relation among the orbit elements beyond the fold-closed ones |
+| Problem 2 (density ½) | (U): the odd sums equidistributed modulo `p` at one coset (§3, equivalent form; §9.15's local limit theorem) |
+| Problem 3 (`O(n)` effort) | no certificate shorter than exhaustion (§9.10: the first open level is a `2^{150}` computation) |
+| the ordered front, `0.748` cells per step | heights: the knife edge at conductor 512 for 255 bits (§9.2, §9.13) |
+| the random numbers of the Wolfram Language | the proximity gap of deployed STARKs: both run on the unproved statement |
+
+**Three theorems transfer, and they are the three already proved here `[P]`.**
+(a) *The metric theorem.* Left-permutivity makes the time trace of a uniformly random configuration i.i.d. uniform: `F^t(x)_0` is a bijection of
+`x_{−t}` for fixed `x_{−t+1..t}`, and the latter determines the earlier trace; so every `(t+1)`-bit trace is realised by exactly `2^t` of the
+`2^{2t+1}` windows (checked `t ≤ 9`). This is Wolfram's "equal frequencies when all initial conditions are weighted equally", and it is the count
+law: each averages over the one variable its problem lets one average (seeds, challenges) and says nothing about one seed or one prime.
+(b) *The left edge is a one-sided recursion with a carry.* With `d_k(t)` the cell at distance `k` from the left edge,
+> `d_k(t) = d_{k−2}(t−1) ⊕ (d_{k−1}(t−1) ∨ d_k(t−1))`, `d_{−1} = d_{−2} = 0`,
+so the first `K` diagonals form a closed system (checked against the direct simulation). *Doubling lemma:* if `d_{k−1}, d_{k−2}` are eventually
+`P`-periodic, then `d_k` is eventually `P`-periodic when `d_{k−1}` is not eventually `0` (every `1` of `d_{k−1}` resets `d_k` to `¬d_{k−2}`), and
+when `d_{k−1}` is eventually `0` it is an integrator, `d_k(t) = d_k(t−1) ⊕ d_{k−2}(t−1)`, so `d_k(t+P) = d_k(t) ⊕ (parity of d_{k−2} over a
+period)`: period `P` or `2P`, doubling iff the parity is odd. By induction every left diagonal is eventually periodic with a 2-power period, the
+order Jen and Wolfram describe; the integrator is a carry, a mod-2 accumulator whose overflow doubles the period: Kummer in automaton form.
+Checked `[T]` for `k < 512` over `2^{18}` steps: periods in `{1, 2, 4, 8, 16}`, the lemma predicting each one; preperiod `pre(k) ≈ 1.26 k` `[M]`
+(Wolfram's boundary drifts left `0.252` cells per step against the edge's `1`, so the ordered width grows at `0.748` per step, `pre(k) ≈ 1.34 k`).
+(c) *Carry-free rules have trivial centre columns:* Rule 90 gives `c(t) = [t = 0]` (`C(2s, s)` is even for `s ≥ 1`: adding `s + s` carries,
+Kummer), Rule 150 gives `c ≡ 1` (the central trinomial coefficients are odd). The Fermat theorem of §9.14 is this statement: no carry, the lowest
+digit decides, every window condition is trivially nonzero.
+
+The fold tower is object (b): level `2^{v+1}` is driven by level `2^v`, the fold-closed sets are the periodic diagonals, the shell recursion is
+the lemma's bookkeeping, and the odd Lucas lemma, the Gaussian binomials and the carry element of `FOLD_UNFOLD_TOWER_20261021.md` §3.2.48–3.2.50
+are its digits. In Rule 30 the ordered region is *all* the structure there is, and it never reaches the centre: `c(t) = d_t(t)` samples diagonal
+`t` at time `t`, and `pre(k) > k` for every `k` in `[64, 512)` `[T]`: the centre column runs `≈ 0.26 t` ahead of the front. That is why the
+left-edge theorems prove nothing about Problems 1–3, as the fold tower proves nothing about the non-fold directions (§7).
+
+**Where the dictionary breaks, and it breaks in our favour: the third structure `[P]`/`[T]`.** Rule 30 has two structures, the 2-adic one (the
+left edge) and the metric one (the uniform measure). B has a third, archimedean: heights. Conductor 16 shows it whole. A zero of an odd window sum
+of `t` at a prime `p ≡ 1 mod 16` is exactly a degree-one prime above `p` dividing `t(ζ_{16}) ∈ Z[ζ_{16}]` (identity checked for the `6560`
+pair-free ternary vectors and the `81` such primes below `5000`). The norms of the `6560` elements are `≤ 2401 = 7^4` (median `128`), so **no
+accident exists at any prime above `2401`**; none occurs at any `p ≥ 929`. Below the norm scale the random model `8/p` per vector is within 11% at
+`17, 97, 113, 193`, while single primes range from `0` (`449, 593, 641, 673`; and `257` by the Fermat mechanism although `257 < 2401`) to `2.15×`
+(`881`): the one-seed variability Problem 2 asks about, at a conductor where it is computable whole; every count is a multiple of
+`128 = |Gal × ⟨ζ⟩|`. The ratio to the random model over the 81 primes is `0.731`: the deficit is heights, not noise. At the prize this structure
+reaches conductor 512 at 255 bits (§9.2, §9.13), 992 bits would carry it to `2^{32}`, and above the knife edge at `r` B is a Rule 30 statement with
+no edge to lean on.
+
+**Problem 3 and the cryptographic reading `[D]`.** Problem 3 is a lower bound on computation, a different logical type from B, which is a truth
+statement; the prize asks for truth, and Assumption SR (§3′) is a soundness statement, not a hardness one. The computational relaxation of B, that
+no efficient prover finds a bad line, would be its Problem 3; Wolfram's remark that an NP-complete inversion problem would make Rule 30 a provably
+secure cryptosystem is the same move. The prize does not accept it; deployed STARKs live on it, as the Wolfram Language's random numbers lived on
+Rule 30.
+
+**What the two problems share, as a lesson `[D]`.** Forty years, a 3-bit rule, and the proofs that exist are of two kinds only: structural (the left
+edge, Jen) and exhaustive (`10^9` cells, blocks to length 22). For B at `r` the same two: structural (the fold tower, heights to 512, Fermat and
+the other special shapes of §9.13) and exhaustive (the levels `≤ 512` through the class of `𝔭` in `Cl(Q(ζ_{64}))`, §9.11; the first open level a
+`2^{150}` computation, §9.10). The genericity §9.13 says B needs above 512 is the genericity Problems 1–2 need for the centre column, and the
+irreducibility suspicion of Problem 3 is its formal content: a certificate shorter than the orbit would be a hidden regularity. Wolfram's warning
+about transients (Rule 150898; `Li(n) − π(n)` changing sign only below `10^{317}`) is §9.9's: B can hold at every computable level at `r` and fail
+at `2^{20}` with nothing in the data to show it. Mahler's `(3/2)^n` and Erdős's ternary digits of `2^n` are the number-theoretic members of the same
+family: one deterministic multiplier orbit, metric theorems for almost every start, nothing for the one that is asked.
+
+**Status.** A dictionary with three exact entries (metric theorem, carry recursion, carry-free triviality) and one exact difference (heights); no
+theorem transfers in either direction, since no map between the objects exists, and none is expected. Nothing moves a level above 512 at `r`.
+The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

@@ -1,3 +1,16 @@
+## 2026-10-24 — The Rule 30 prize problems as the dictionary for B at one prime: three exact entries, one exact difference (conditional note §9.16, harness `o026wu`)
+
+**Result `[P]`/`[T]`/`[D]`:** Rule 30 = Rule 150 ⊕ carry(q, r), left-permutive. Three theorems transfer and are the three proved here: (a) the trace of a
+uniform configuration is i.i.d. (= the count law over challenges; Wolfram's "all initial conditions weighted equally"; says nothing about one seed/prime);
+(b) the left edge is the one-sided recursion `d_k(t) = d_{k−2} ⊕ (d_{k−1} ∨ d_k)` with the doubling lemma (reset vs integrator; the period doubles iff the
+parity over a period is odd) ⟹ 2-power periods (= the fold tower; checked `k < 512`: periods `{1,…,16}`, `pre(k) ≈ 1.26 k`, the centre column always ahead
+of the front); (c) carry-free rules 90/150 have trivial centre columns (= the Fermat-prime theorem §9.14). Dictionary: Problem 1 = no accidental invariant,
+Problem 2 = (U) at one coset, Problem 3 = no certificate shorter than exhaustion (a hardness statement; the prize asks for truth). **The one exact
+difference, in our favour:** B has a third, archimedean structure, heights. At conductor 16 every accident at a leaf prime is a degree-one prime dividing
+`t(ζ_16)`, norms `≤ 2401 = 7^4` (median 128), no accident at any prime above 2401 (none seen `≥ 929`), random model within 11% at 17, 97, 113, 193, single
+primes from 0 to `2.15×`, overall ratio `0.731` = heights; at `r` this reaches 512 and stops. **Do not repeat:** importing Rule 30 techniques (only the two
+kinds exist there too); Rule 30 statistics as evidence for B. The prize is not proved.
+
 ## 2026-10-24 — Conjecture B is the random-energy-model statement for the cyclotomic number-partitioning problem (conditional note §9.15, harness `o026wt`)
 
 **Result `[P]`/`[M]`/`[C]`:** the odd sector of B at conductor `N = 2d` is modular ternary number partitioning with weights `(a^{ke})_{k∈W}`; control
