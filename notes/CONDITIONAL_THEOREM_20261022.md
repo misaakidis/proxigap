@@ -854,6 +854,78 @@ non-principal the instance is closed for those `Z`; the remaining 9-sets need th
 one class computation. Levels 1024 to `2^{32}` are untouched: there the cofactor `𝔟` of a failure has norm up to `2^{264}` and its class ranges over all of
 `Cl` (§9.10), so principality is not forced and the components give no condition. The prize is not proved.
 
+### 9.12 Siegel zeros, prime theorems, cyclotomic structure, divisibility: what each does above the knife edge (2026-10-24) `[P]`/`[T]`/`[D]` as marked
+
+**Exact class numbers `[T]`** (harness `o026wq`; `h⁻(2^n) = 2^n Π_{s≤n} N_{Q(χ_s)/Q}(−½B_{1,χ_s})`, one Galois orbit of new odd characters per
+conductor, the norms as exact integer determinants; the three known values are reproduced):
+
+| conductor | `h⁻` | bits | new primes |
+|---|---|---|---|
+| 64 | 17 | 4.1 | 17 |
+| 128 | 359057 | 18.5 | 21121 |
+| 256 | 10449592865393414737 | 63.2 | `c₃ = 29102880226241` |
+| 512 | 6262503984490932358745721482528922841978219389975605329 | 182.0 | `76532353 · 7830753969553468937988617089` |
+| 1024 | 146 digits (harness) | 483.6 | new part 301.6 bits, not factored |
+
+None of `17, 21121, c₃` divides the new parts at 512 or 1024: the three small components are the same groups `Z/17, Z/21121, Z/c₃` at every
+conductor up to 1024 (for the full class group modulo `h⁺ = 1`, known to 256, GRH at 512). Washington's theorem (for odd `ℓ` the `ℓ`-part of the
+class number is bounded along the cyclotomic `Z_2`-tower) says this persists: each odd prime contributes a bounded, eventually stable component,
+and the growth of `h⁻` (`×2^{119}` at 512, `×2^{302}` at 1024) is entirely new primes.
+
+**Siegel zeros `[P]`, standard.** Exceptional zeros exist only for real characters; the real odd characters of 2-power conductor are `χ_{−4}` and
+`χ_{−8}`, whose fields have class number 1. Every other odd character here is complex, and for complex `χ` one has `L(1, χ) ≫ 1/log f` effectively
+(Landau–Page: no exceptional zero). So every new component has its generic size: `log₂(h⁻(2^s)/h⁻(2^{s−1}))` is `44.7, 118.8, 301.6` at
+`s = 8, 9, 10` against the model `2^{s−3}(s/2 − log₂ 2π) + 1 = 44.2, 119.3, 301.7`. No component is small by accident; the computable ones are the
+arithmetic accidents of small conductor (`17 | h⁻(64)` is the irregular-prime phenomenon of this tower). A Siegel zero would have made a component
+small, hence computable; there are none. This is the mechanism behind the §7′ verdict "GRH is silent": the class groups are exactly as large as the
+formula says.
+
+**Prime theorems `[P]`/`[D]`.** (a) The pattern of primes `r ≡ 1 mod 2^{32}` is effectively equidistributed: Siegel–Walfisz is ineffective only
+through a possible exceptional zero of a real character mod the modulus, and mod `2^{32}` those have conductor `≤ 8`. (b) Chebotarev in the Hilbert
+class field gives the density of primes failing a component test: `1/17` for the 17-test, effective under GRH at 255 bits since the field has
+degree 544 over `Q`. For the big components the class field has degree `h⁻ ≈ 2^{182}` (conductor 512) or `2^{484}` (1024), and no prime-counting
+theorem, GRH included, says anything at 255 bits (`√x log D_H ≫ x`). So the prime-average form of the class-group argument is rigorous exactly for
+the small components, which is what the knife edge uses and nothing above it does.
+
+**Where the components see the interval `[T]`.** `c_ℓ(W) = Σ_{k∈W} ψ_ℓ^{−1}(k)` for the interval windows of successive levels:
+
+| `ℓ` (conductor) | `{1,3,5,7}` (512) | `{1..15}` (1024) | `{1..63}` (4096) | `{1..127}` (8192) |
+|---|---|---|---|---|
+| 17 (64) | 9 | 0 | 0 | 0 |
+| 21121 (128) | 18729 | 10097 | 0 | 0 |
+| `c₃` (256) | 8619613113108 | 10186939291857 | 0 | 0 |
+| 76532353 (512) | 61937098 | 9667000 | 28334144 | 0 |
+| 7830753969553468937988617089 (512) | 1418505610385162784811976986 | 6566860286765092065900779352 | 3625219098104042357490995550 | 0 |
+
+The 17-component is already blind to the level-1024 window; a component of conductor `2^s` is blind to intervals of length `≥ 2^{s−3}`. The two new
+components at 512 cover, with the three old ones, every window at conductor 512 except the `8128` real-descending ones (`8064` antipodal, `64` Klein
+cosets), where `𝔞_W` is principal for every prime. With the full class group of `Q(ζ_512)` one would have (U) at conductor 512 at `r` for every
+non-real-descending window as soon as `[𝔭]` is nonzero in all five components; the two new components live in a degree-256 computation, out of
+reach. The interval needs only the 17-component (§9.11).
+
+**Divisibility: the class-group shadow of a failure above the knife edge `[D]`.** At level `2d ≥ 1024` a failure `T` has `(T) = 𝔞_W 𝔟` with
+`N(𝔟) ≤ X := d^{d/2}/r^{d/64}`, so `−θ_W[𝔭_r] ∈ S_X := {[𝔟] : 𝔟 integral, N𝔟 ≤ X}`. Since `#{𝔟 : N𝔟 ≤ X} ≤ X·exp(Σ_{N𝔩≤X} 1/N𝔩 + O(1)) ≤ 2^{log₂ X + 10}`
+(the prime-ideal sum is `≈ log log X + ½ ≈ 4`), while `|Cl| ≥ h⁻`:
+
+| level | `X` | `h⁻` | `|S_X|/|Cl| ≤` |
+|---|---|---|---|
+| 1024 | `2^{265}` | `2^{484}` (exact) | `2^{−208}` |
+| 2048 | `2^{1042}` | `2^{1213}` (model) | `2^{−162}` |
+| 4096 | `2^{3109}` | `2^{2927}` (model) | vacuous |
+
+A failure at level 1024 or 2048 at `r` requires the single class `−θ_W[𝔭_r]` to lie in a subset of relative size `2^{−208}`, resp. `2^{−162}`, of
+`Cl(Q(ζ_{2d}))`; from 4096 on the cofactor set exceeds the class group and the condition is empty, the class-group form of the archimedean death
+near conductor 1600 (§9.4), since the cofactor bound is the heights bound. The computable components (total `2^{63}`) are far too small to constrain
+`𝔟` (`2^{265}` ideals meet every class of them), and no Chebotarev reaches the big ones. This is the class-group shadow of the random model: a
+necessary condition of weight `2^{−208}` for an event the random model prices at `2^{−1228}`, the rest being the generator having to be ternary.
+Quantified, unverifiable at `r`.
+
+**Verdict.** Siegel zeros: absent, so neither help nor harm; they would have made components computable. Prime theorems: rigorous for the small
+components only, i.e. exactly for the knife edge. Cyclotomic structure (Stickelberger, Mazur–Wiles, Washington, the exact `h⁻`): the full picture
+of which components exist and which windows they see; it closes the knife-edge level at `r` pending item 15 and is blind to the interval above
+level 2048. Divisibility: the cofactor's class is a necessary condition of weight `2^{−208}` at level 1024 and `2^{−162}` at 2048, in groups of
+`10^{145}` and `10^{365}` elements that no one can compute. Levels 1024 to `2^{32}` of B at `r` remain open. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

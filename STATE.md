@@ -1,3 +1,14 @@
+## 2026-10-24 — Exact `h⁻` of the 2-power tower through 1024; what Siegel zeros, prime theorems and divisibility give above the knife edge (conditional note §9.12, harness `o026wq`)
+
+**Result `[T]`/`[P]`/`[D]`:** `h⁻(Q(ζ_{2^n}))` exact for `n ≤ 10` (4.1, 18.5, 63.2, 182.0, 483.6 bits); new primes at 512: `76532353 · 7830753969553468937988617089`;
+the 17-, 21121-, `c₃`-components are stable through 1024 (Washington's boundedness) and every new component has generic size (no Siegel zeros for complex
+characters; model `2^{s−3}(s/2 − log₂2π) + 1` within one bit). Window sums: the 17-component is blind to the level-1024 interval, all five computable
+components blind from level 8192; at conductor 512 the five cover every window except the `8128` real-descending ones (principal for every prime).
+Class-group shadow of a failure: `−θ_W[𝔭_r]` must lie in the classes of ideals of norm `≤ X`, a `2^{−208}` subset at level 1024, `2^{−162}` at 2048,
+vacuous from 4096 (the archimedean death in class-group form); uncomputable (degree 512). Chebotarev rigorous (GRH) only for the small components.
+**Do not repeat:** Siegel-zero or GRH routes to the big components; class-group constraints at levels `≥ 4096`; factoring the 1024 new part (302 bits)
+for its own sake. Pending: lane item 15 (class of the prime above `r` in `Q(ζ_64)`). The prize is not proved.
+
 ## 2026-10-24 — Level 512 of B at BLS12-381 reduces to one class in `Cl(Q(ζ_64)) ≅ Z/17` (conditional note §9.11, harness `o026wp`)
 
 **Result `[P]`+`[T]`:** the knife-edge residue (§9.2–9.4: `𝔞_W` principal, `W = {1,3,5,7}`) lifts to the subfields: `𝔞_W` principal ⟹
