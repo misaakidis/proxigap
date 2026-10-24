@@ -1,3 +1,16 @@
+## 2026-10-25 — Conjecture P′: no pair-free subset of `μ_{2^n}` is a zero of any two-column window (exact: all 6544 pair-free sets at N = 16, 81 648 incidences, 0 zeros; N = 32 sizes ≤ 4 exact, ≤ 9 numeric, census to 16 running); = `(K1)_FI` at the infinite place; depths finite (max 15 at 16, 26 at 32); Lucas shadow decides depth 0; with P′ the pair polynomial is nonzero and A's sporadic clause reduces to P′ + a torsion count (conditional note §9.44, harness `o026ye`)
+
+**Result `[T]`/`[P]`/`[C]`:** Lemma P is vacuous; P′ is the lemma; the closing structure of A: peel pairs, nonzero pair polynomial over a fold-injective
+core, isolated torsion points = sporadics (all with pairs), Laurent/Aliev–Smyth count summed over ≤ 3^d cores vs Burnside 0.455. **Do not repeat:**
+Lemma P tests (pair-free zeros do not exist in the computed range); finite Lucas-type checks for P′ (depths grow with the level). The prize is not proved.
+
+## 2026-10-25 — Correction to Ethereum note §12: the mixed stratum (reflections × antipodes on Klein orbits) breaks the sum form (G0″) and the uniform product form (G0′) near capacity (§12.10)
+
+**Result `[X]`/`[D]`:** if the ungated mixed-stratum law (06dd051c, `o026gb`) holds, at rate ½, `h = 3` it exceeds `n + Γ_per` from `n = 128` and `n·Γ_per` at
+`n = 256` (`2^{143.08}/s` vs `2^{132.15}`). Reflections `x ↦ ζ^c x^{−1}` are a sixth symmetry missing from §12's five axes. At `N* ≤ 16` (all STARK
+configurations) every known family sits under `Γ_per`; (G0′) should be restated for that region with a dihedral shape term. 12.4 = round note §176.
+**Do not repeat:** a shape envelope over rotation-periodic sets only. The prize is not proved.
+
 ## 2026-10-25 — The per-line count across orbits, harmonics, rungs, octaves and folds: positions plus shapes (`notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md` §12; harness requested, spectral note item 18)
 
 **Result `[P]`/`[T]`/`[C]`:** record form (harmonic `x^t` reads `e_j(T)`, `j ∈ [t−m+1, t−k]`, of the disagreement set); five laws proved: orbits (graded

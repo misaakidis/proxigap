@@ -2297,6 +2297,38 @@ place where the calculus is trivial. The programme for B remains the specificati
 **Status.** A reduced to two characteristic-zero statements in the carry framework, one supported by exhaustive data at the horizon; B unchanged.
 The prize is not proved.
 
+### 9.44 Conjecture P′: pair-free sets are never zeros; Lemma P is vacuous; the closing structure of A (2026-10-25) `[T]` for the census, `[P]` for the shadow and the reduction, `[C]` for P′
+
+**The finding `[T]`.** Lemma P of §9.43 asked that a pair-free zero of a two-column window lie on a positive-dimensional torsion coset. The exact
+census says more: **there is no pair-free zero at all.** At `N = 16`, all `6544` pair-free sets of sizes `2…8` (the whole range), every window: `0` exact zeros
+among `81 648` (set, window) incidences, exact in `Z[ζ_16]`. At `N = 32`: all pair-free sets of sizes `2…4` exactly (`0` zeros among `188 640` incidences),
+and sizes `5…9` numerically (`0` zeros among more than `10^7` incidences; the census to size `16` is running, `notes/o026_scripts`). Harness `o026ye`.
+
+**Conjecture P′ (pair-free non-vanishing) `[C]`.** For `N = 2^n`, no pair-free `T ⊂ μ_N` (one element per antipodal class) satisfies `D_{j,j′}(T) = 0`
+for any `1 ≤ j ≤ j′ ≤ t − 1`. Equivalently, since pair-free means fold-injective (`T ↦ T²` injective), **fold-injective sets have no exact zero**: this is
+the statement `(K1)_FI` of the fold/unfold lane at the infinite place, which that lane pursues through exact `2`-adic valuations of records.
+
+**The depths `[T]`.** The window elements of pair-free sets are deep but finite: at `N = 16` the valuation `v_π(D(T))` reaches `15` (at `t = 8`), at `N = 32`
+it reaches `16` for `t ≤ 4` and `26` at `t = 5`; the histograms are in the harness. These are the record depths of the fold/unfold note (its HR levels `22`,
+`38`, `46`), and the Lucas shadow decides depth `0` window by window: `D(T) ≡ C(t,j)C(t,j′) − C(t,j−1)C(t,j′+1) (mod π)`, independent of `T`, so depth `0`
+occurs iff that binomial expression is odd (checked for every window). A proof of P′ by the carry calculus has to bound the depth of `D(T)` for
+fold-injective `T` at every level, which is exactly the lane's programme; the depths grow with the level, so no finite Lucas-type check closes it.
+
+**The closing structure of A with P′ `[P]` for the reduction.** Take a zero `T` of a two-column window and peel its antipodal pairs (§9.43):
+`T = T′ ∪ {±x_i}`, `Y = {x_i²} ⊂ μ_{N/2}`, and `D_{j,j′}(T) = P_{T′}(e_1(Y), …, e_m(Y))`, a polynomial whose constant term is `D_{j,j′}(T′)`.
+1. By P′ the core `T′` is not a zero, so `P_{T′}` is a nonzero polynomial and its zero set in `Y` is a proper hypersurface of degree `≤ 2m` in `G_m^m`.
+2. The positive-dimensional torsion cosets of that hypersurface are the structured zeros with pairs (the antipodal coset of §202(b) is the case
+   `T′ = ∅`, `P_∅ ≡ 0` for `j + j′` odd); its isolated torsion points are the sporadic zeros, which therefore all contain a pair, as observed in §9.37.
+3. Their number is bounded by the uniform torsion-point bounds for hypersurfaces in `m` variables of degree `≤ 2m` (Laurent, Aliev–Smyth), summed over
+   the pair-free cores `T′`, which are at most `3^{d}` in number; the sporadic exponent of A is the exponent of this sum against the Burnside exponent
+   `0.455` of the symmetric families.
+So **A's sporadic clause reduces to P′ and to the torsion count on the pair polynomial**, and the structured clause and the counts are theorems.
+The descent is the carry descent: a sporadic zero is a torsion point of a polynomial over a fold-injective core, one level down, and the horizon
+(`N = 16`) is where the census is complete and P′ is exhaustively true.
+
+**Status.** One lemma, P′, now carries the sporadic clause of A; it is exact at the horizon and identified with `(K1)_FI`. B is untouched. The prize is
+not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
