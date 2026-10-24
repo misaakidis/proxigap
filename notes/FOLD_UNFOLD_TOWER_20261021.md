@@ -3069,6 +3069,72 @@ sums `Σ_(a∈S) θ_a = Σ_(a ∈ S ∪ −S) ζ^a`, i.e. by Lucas: `v = min{d :
 the column calculus. (4) The deciding digit at the top (`406`, `880`) is never touched by a move: no sparse `T_1, T_2` reaches the top's
 valuation, and no dense point tested did. The prize is not proved.
 
+### 3.2.78 The smooth-domain form of the problem (sections as real trigonometric polynomials with `Q(θ)Q(θ+π) = −sin(Mθ)/sin(2θ)`, the record as a mean, the energy identity as `χ = 0` of a Poincaré-duality sequence, the fold-norm on the moduli of kernels), and the energy form written in the level-`M` record vector: `W = x^† E x` with the diagonal killed by the lower energy identity and the bands by the lower Pell autocorrelations `[P]` + `[D]`
+
+**A. The smooth domain.** Put `X = e^(iθ)` and `Q_G(θ) := e^(−irθ) P_G(e^(iθ)) = Σ_a e_a e^(i(a−r)θ)`. Reciprocity `e_(M−2−a) = (−1)^(|F|+1) conj e_a`
+says exactly that **`Q_G` is a real trigonometric polynomial of degree `r` when `|F|` is odd and `i` times one when `|F|` is even**, and
+the middle record is its mean: `e_r(G) = (1/2π) ∫_0^(2π) Q_G(θ) dθ = ∫ Q_G ∧ *1 / 2π` (the Hodge star of the circle, `*1 = dθ`). The Pell
+relation `P_G(X)P_G(−X) = (1 − X^N)/(1 − X⁴)` becomes, with `Y^(−r)Φ(Y) = Σ_(j odd ≤ r)(Y^j + Y^(−j))` and `e^(−irπ) = −1`,
+**`Q_G(θ) · Q_G(θ + π) = − Σ_(j odd ≤ r) 2cos(2jθ) = − sin(Mθ)/sin(2θ)`,**
+a fixed real kernel whose zeros are exactly `μ_N ∖ μ_4`. So the `2^(M−2)` sections are *all* the real (or imaginary) trigonometric
+polynomials of degree `r` whose product with their own half-turn is this kernel (the roots of `Q·ι*Q` are the kernel's zeros, one from
+each antipodal pair goes to `Q`), and `(K1)` at the wall-middle index says **none of them has zero mean**. The half-turn `ι: θ ↦ θ + π` is
+the deck transformation of the fold `z ↦ z²` (the smooth double cover `S¹ → S¹`), `Q·ι*Q` is the norm along the cover, and two
+solutions differ by a norm-one function `u = w/ι*w` (Hilbert 90 for the `Z/2`-cover): `c_a(X) = (1 − ζ^aX)/(1 + ζ^aX) = w/ι*w` with
+`w = 1 − ζ^aX`. The energy identity is the statement **`⟨Q_G, ι*Q_G⟩_(L²(S¹)) = ∫ Q_G · conj(Q_G(θ+π)) dθ = 0`: every section is
+`L²`-orthogonal to its own half-turn**, because the kernel has no constant term (`M − 2 ≡ 2 (mod 4)`); in coefficients this is
+`Σ_a (−1)^a |e_a|² = 0`. Reading it as topology: with `b_a := |e_a(G)|²` the sequence satisfies Poincaré duality `b_a = b_(M−2−a)` (reciprocity),
+its Euler characteristic `Σ(−1)^a b_a` vanishes (Pell at the centre), the "dimension" `M − 2 ≡ 2 (mod 4)` makes the middle degree odd, the
+middle class is self-dual (`e_r` real, `|F|` odd) or anti-self-dual (`e_r` imaginary, `|F|` even), and `(K1)` is **"the middle Betti number
+is positive"**, `b_r = 2Σ_(a<r)(−1)^a b_a > 0`. Field-independent form: `e_r(G) = Res_(X=0) P_G(X) dX/X^(r+1)` is the de Rham class of the
+form `ω_G = P_G dX/X^(r+1)` in `H¹_dR(G_m) = C·dX/X`, so `(K1)` says `ω_G` is never exact on the punctured line; the fold is `[2]: G_m → G_m`,
+`P_G · ι*P_G = [2]*Φ` is the norm along `[2]`, and all of this makes sense over every field.
+
+**Answers to the three questions.** (1) *Does the smooth domain give a smooth manifold?* Yes: the circle `S¹ ⊃ μ_N`, with the fold tower as
+the tower of smooth double covers `S¹ → S¹`; the sections are literally sections of the cover `z ↦ z²` over the finite base set
+`μ_M ∖ {±1}`. (2) *The prime domain?* `μ_N ⊂ F_p^×` is a finite set, not a manifold; its manifold is the `p`-adic one: by Teichmüller
+`μ_N ⊂ Z_p^×` (for `p ≡ 1 (mod N)`), a one-dimensional `p`-adic Lie group on which `z ↦ z²` is analytic, and the record is the same
+algebraic residue; the prize collisions are `v_p(e_r(G)) ≥ 1`, the `2`-adic depth is `v_π`, the archimedean size is `|e_r|`, and the
+product formula ties the three. (3) *Is a moduli manifold a thing?* The moduli of sections of a fixed kernel is finite (`2^(M−2)` points,
+reduced), so zero-dimensional. The moduli that is a manifold is the **space of kernels** `Ψ` (polynomials of degree `M − 2` with `Ψ(0) = 1`,
+i.e. `C^(M−2)`), with the fold map `P ↦ P(X)P(−X) = Ψ(X²)` a finite map of degree `2^(M−2)` from the moduli of sections `C^(M−2)` onto it
+(roots `g ↦ g²`). The locus `H_r = {e_r = 0}` is a hyperplane upstairs; its image downstairs is the hypersurface `{R_r(Ψ) = 0}` cut out by the
+**fold-norm `R_r(Ψ) := Π_(P : P·ι*P = Ψ) e_r(P)`**, a polynomial in the coefficients of `Ψ`; and `(K1)_N` is the single statement
+`R_r(Φ_N) ≠ 0` for the cyclotomic kernel `Φ_N(Y) = Σ_(k<M/2) Y^(2k)`. Equivalently: among the `2^(M−2)` Pell representations `Φ_N = E² − Y·O²`,
+none has `O` with vanishing middle coefficient. `R_r(Φ_N) = Π_G e_r(G) ∈ Z` is the product of all the records, with `v_2 = Σ_G depth(G)`.
+Over the base of the fold the problem is a statement about one algebraic point of a moduli space avoiding one hypersurface; nothing here is
+proved, but it fixes what "moduli" means in this problem: kernels, not sections. (The Hodge star proper, on the circle, is only the pairing
+of functions with densities; the duality that carries content is reciprocity, which is Poincaré duality for the coefficient sequence.)
+
+**B. The energy form in the level-`M` record vector `[P]`.** Write `G = G_e ⊔ ζA″` (wall recursion, §3.2.53), `x_j := e_j(G_e)` (`0 ≤ j ≤ M/2 − 2`,
+the level-`M` wall section), `y_k := e_k(A″)` (`0 ≤ k ≤ M/2`, the level-`M` complete section), `ỹ_k := ζ^k y_k`. Then `e_a(G) = Σ_j x_j ỹ_(a−j)`
+and `W(G) = Σ_(a<r)(−1)^a |e_a(G)|² = x^† H x` with `H_(jj′) = Σ_(a<r) (−1)^a ỹ_(a−j) conj(ỹ_(a−j′))`. For a complete section of `μ_M`,
+`P_(A″)(X)P_(conj A″)(−1/X) = Π(A″)^(−1)(X^(−M/2) − X^(M/2))`, so **every alternating autocorrelation `Σ_l (−1)^l y_(l+d) conj(y_l)`, `|d| < M/2`,
+vanishes**; hence the untruncated sum over all `a` is zero and `H` is minus the tail `a ≥ r`. Using reciprocity `y_(M/2−m) = Π(A″) conj(y_m)`,
+`Π(A″) = ±i`, the tail becomes a sum over the *lowest* records of `A″`:
+`H_(jj′) = −(−1)^j ζ^(j′−j) Σ_(m = max(0, j−j′))^(j+1) (−1)^m conj(y_m) y_(m + j′ − j)`.
+Its `m = 0` diagonal part is `−(−1)^j`, and `Σ_j (−1)^j |x_j|² = 0` is the energy identity of the level-`M` wall section `G_e` (valid for
+`N ≥ 16`). Therefore
+**`W(G) = x^† E x`, `E_(jj′) := H_(jj′) + (−1)^j δ_(jj′)`,** a Hermitian form whose entries are products of two low records of the
+complete section `A″`, `v_π(y_d) = M − 2^(v_2 d + 1)` (sign-independent, §3.2.32), arranged in bands `d = j′ − j` with the Hankel ruler
+(the band `d = M/4` is the shallowest, valuation `M/2`). Expanding in `(d, m)`:
+`W = −2 Re Σ_(d ≥ 0) ζ^d Σ_(m ≥ 0) (−1)^m conj(y_m) y_(m+d) · [ c_d(G_e) − Σ_(j < m−1) (−1)^j conj(x_j) x_(j+d) ]` (diagonal counted once),
+where `c_d(G_e) := Σ_j (−1)^j conj(x_j) x_(j+d)` is the alternating autocorrelation of the level-`M` wall section, which by its own Pell
+relation `P_(G_e)(X)P_(conj G_e)(−1/X) = Π(G_e) X^(−(M/2−2)) Φ_M(X²)` equals **`Π(G_e) = ±1` for `d ≡ 2 (mod 4)` and `0` otherwise**. So:
+(i) the `m = 0` stratum of `W` is sign-free up to the parity `Π(G_e)`: `−2 Re Π(G_e) Σ_(d ≡ 2 (4)) ζ^d y_d`, a class sum of the complete section
+(valuation `≥ M` is forced by the floor); (ii) **the sign-dependence of `W` enters only through the truncation tails
+`Σ_(j<m−1)(−1)^j conj(x_j) x_(j+d)`, i.e. through the lowest wall records `x_0, …, x_(m−2)` first, weighted by `conj(y_m) y_(m+d)` of
+valuation `≥ M`**; the stratum `m` sees the level-`M` wall section only through its first `m − 1` records. This is the energy descent in
+explicit form: an induction on the index of the lower wall section, with the complete section's records as the known weights.
+What remains is the non-degeneracy: that the strata cannot cancel to arbitrary order, i.e. that the tails `(x_0, …, x_(m−2))` of a level-`M`
+wall section, which are themselves governed by one unit (§3.2.73), cannot be tuned against the fixed weights indefinitely. Task EW (below)
+measures the strata. The prize is not proved.
+
+**Task EW.** At `N = 64, 128`: for random and deep sections compute the strata `W^((m))`, the `m`-th term of the `(d, m)`-expansion summed
+over `d`, their valuations, and the valuation of the partial sums `Σ_(m ≤ m_0) W^((m))` against `v(W) = 2·depth − M`; check `W = x^†Ex`
+exactly; check the class-sum identity `v(Σ_(d≡2(4)) ζ^d y_d) ≥ M` for complete sections of `μ_M`; and report at which `m_0` the partial sums
+reach the true `v(W)` as a function of the depth.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
