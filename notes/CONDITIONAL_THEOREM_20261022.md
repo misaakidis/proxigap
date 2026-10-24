@@ -1204,6 +1204,65 @@ statement about any one coset. The expansion of `S` in `λ = 1 − ζ_p` to orde
 with `N ≥ p^ε` (Theorem A, §218), with an ineffective exponent. It is conjectural in the rest of the easy phase, and in the hard phase — the prize at
 every level, `κ = 2.51` — it is not a one-coset statement but the cross-direction cancellation of Theorem C, which is B. The prize is not proved.
 
+### 9.18 The carry: what `qr` is in B, the equation of a diagonal, and the wrap form of an accident (2026-10-24) `[P]`/`[T]`/`[D]` as marked
+
+**Randomness is kept overflow, not lost information `[P]` for the identities, `[D]` for the reading.** Rule 150 is the low digit of `p + q + r`
+with the carry discarded; the discarded carries are what Kummer counts and Lucas reads, so the pattern is nested and Frobenius-compatible:
+`(1 + x + x^{−1})^{2t} = (1 + x^2 + x^{−2})^t` over `F_2`, time doubling is Frobenius is the fold, and the centre column is the constant term of
+`(1 + 2cos θ)^t`, the `t`-th moment of the symbol. Rule 30 is the low digit of `p + q + r + qr`: the carry of `q + r` is folded back into the
+digit. Nothing is lost (left-permutive, hence surjective; the single-seed pattern has entropy zero). What the kept carry does is couple the digit
+positions that the additive rule keeps separate, so there is no symbol and no Frobenius compatibility. In sign variables (`P = (−1)^p`, the bits as
+the characters `e^{iπb}`): Rule 150 is `O = PQR`, one character, a pure tone; Rule 90 is `PR`; Rule 30 is
+> `O = P (Q + R + QR − 1)/2`, Walsh weights `−½, ½, ½, ½` on `P, PQ, PR, PQR`.
+The carry alone is `(−1)^{qr} = (1 + Q + R − QR)/2`, every Walsh coefficient of modulus `½ = 2^{−n/2}`: the two-variable bent function, flat
+spectrum, square-root cancellation on every character, the Boolean Gauss sum. Rule 30 is linear × bent: the carry is the quadratic form, and
+since a pointwise product in position is a convolution in frequency, the carry spreads the spectrum at every step: overflow in frequency space.
+Problem 1 in this language: the 2-adic number `Σ c(t) 2^t` is irrational (eventually periodic digits are the rationals); by Christol the left edge
+is the algebraic part of the pattern, and the sharper expectation is that `Σ c(t) x^t` is transcendental over `F_2(x)`. Harness `o026ww`.
+
+**What `qr` is in B `[P]` for the identities, `[D]` for the roles.** Two objects share the carry's two roles. (i) *The Boolean constraint*
+`1_A^2 = 1_A`, in frequency space the self-convolution identity `p_m(A) = N^{−1} Σ_j p_j(A) p_{m−j}(A)` on the power sums: quadratic, the only
+reason `𝒩(p; N, j, h)` is a counting problem and not linear algebra; over `C`, together with the gap, it produces the whole structured family
+(§2 item 6): the ordered left edge. (ii) *The reduction* `Z[ζ] → F_r`, `ζ ↦ a`: the wrap. With `A_{ke} ∈ (−r/2, r/2)` the symmetric lift of
+`a^{ke}`, an odd window sum vanishes iff
+> `Σ_e t_e A_{ke} = m_k r` for an integer `m_k`, `|m_k| ≤ d/2`:
+`m_k = 0` is an integer relation among the lifts, `m_k ≠ 0` a wrap, the quotient of the adder by `r`, the overflow. At a Fermat prime the lifts
+are `±2^i` with distinct `i`: no carry in the addition, no relation, no wrap, hence §9.14. At `r` the multiplier is a 255-bit number of weight
+`≈ 127`, `a·x mod r` is a 127-term adder followed by a reduction, and a typical wrap has `|m| ≈ √(d/18) ≈ 2^{13.4}` at `d = 2^{31}`. In this
+language: *characteristic zero* (§2 item 6) = no accident with every `m_k = 0` beyond the fold-closed ones; *Fermat* = `m_k = 0` forced and no
+relation; *heights* (§9.2, §9.13) = the norm of a ternary element is below `r^h`, so it cannot be divisible by the `h` window primes unless it is
+`0`: **overflow is impossible, in `h` conditions at once, exactly when `b ≥ 32 log₂(N/2)`**; *B above the knife edge* = the wrap counts of the
+orbit's ternary combinations hit multiples of `r` only at the random rate `[C]`. Conductor 16, the 81 primes below 5000 `[T]`: `5376` accidents with
+wrap counts `{−2: 24, −1: 1088, 0: 3152, 1: 1088, 2: 24}`; `58.6%` are integer relations (`61.8%` at `p ≥ 97`), because `3^8 ≫ 4p` there: the easy
+phase of §9.17, pigeonhole over `Z`. At the prize ratio the expected number of integer relations on a window is `2^{d(1.585 − 4.19)}`, so every
+accident would be a wrap: the overflow regime proper, where the `m_k` carry `(d/64)·log₂ d` bits of freedom and the random model is B.
+
+**The equation of a diagonal `[P]` for the theorem, `[T]` for the data.** Over `F_2`, `x^{2^j} − 1 = (x − 1)^{2^j}`: the tower `μ_{2^j}` collapses
+to the one point `x = 1`, and an eventually periodic sequence of 2-power period has generating function
+> polynomial `+ N(x)/(1 + x)^m`, `N(1) = 1`,
+with `m`, the *depth*, the least number of differences `d(t) + d(t+1)` after which the sequence is eventually `0`; the period is `2^{⌈log₂ m⌉}`.
+The integrator `d_k(t) = d_k(t−1) + d_{k−2}(t−1)` is division by `1 + x` (prefix sums, `x D/(1 + x)`), so it raises the depth by exactly one; the
+parity of `d_{k−2}` over its period is odd iff its depth equals its period (the numerator does not vanish at `1`); so the doubling lemma of §9.16
+is a carry in the exponent, period `= 2^{⌈log₂ depth⌉}`. Data, `k < 512`, `2^{18}` steps: period `= 2^{⌈log₂ depth⌉}` for every `k`; the
+pure-integrator diagonals are exactly `k = 3, 8, 29, 400` and they are exactly the four doublings (periods `2, 4, 8, 16`); depths `0`–`16`, with
+the mass at `8` (`200` diagonals) and `16` (`56`). Trigonometrically the depth is the order of the pole at the frequency `θ = 0`, and at the place
+above `2` every 2-power frequency *is* `θ = 0` with multiplicity (`π = 1 − ζ`, the ramified place, the `π`-adic digits of the fold/unfold note).
+A diagonal of depth `m` is a trigonometric polynomial on `μ_{2^j}`, `j = ⌈log₂ m⌉`; an unfolding at odd parity adjoins the odd sector of
+`μ_{2^{j+1}}`: antiperiodicity `d(t + P) = ¬d(t)` is the odd window sector, the one that is new at each level (the antipodally closed `A = −A`
+have the odd conditions for free, §3′).
+
+**How it behaves with primes `[P]`.** At an odd prime `ℓ` the tower does not collapse: `x^{2^j} − 1` is separable with `gcd(2^j, ℓ − 1)` rational
+roots, all of them iff `2^j | ℓ − 1`, the rung of §9.6, the rest in Frobenius orbits of length `ord_{2^j}(ℓ)`. A diagonal of depth `m`, one pole of
+order `m` at the ramified place, becomes `2^j` distinct simple poles at `ℓ`, distinct frequencies, rational up to the rung and permuted by
+Frobenius above it. At `r ≡ 1 mod 2^{32}` every frequency of the prize tower is rational: the window sums `p_m(A)` are evaluations at the distinct
+points `a^m`, the depth (the 2-adic carry) has no meaning, the tower is fully resolved and yields exactly the fold-closed sets and nothing else;
+the only carry left at `r` is the wrap. That is the two-trees statement of §9.6 in the carry language, and why the 2-adic calculus of the
+fold/unfold note is exact while B is not: the carry it computes is the ramified one, the carry B needs is the archimedean one.
+
+**Status.** Identities and one classification: the carry is the bent quadratic part (Rule 30) and is the Boolean constraint plus the wrap (B); the
+knife edge is "overflow impossible"; the equation of a diagonal is a pole order at the ramified point, resolved into distinct frequencies at every
+odd prime. Nothing moves a level above 512 at `r`. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

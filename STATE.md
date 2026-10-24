@@ -1,3 +1,16 @@
+## 2026-10-24 — The carry: `qr` in B is the Boolean constraint plus the wrap; the equation of a diagonal is a pole order at the ramified point (conditional note §9.18, harness `o026ww`)
+
+**Result `[P]`/`[T]`/`[D]`:** Rule 30 in sign form is `P(Q + R + QR − 1)/2` (Walsh `−½, ½, ½, ½`), linear × bent: the carry `qr` is the two-variable bent
+function, flat spectrum, the Boolean Gauss sum; randomness is kept overflow (the carry folded back into the digit), not lost information. In B the two
+roles split: the Boolean constraint `1_A² = 1_A` (self-convolution of the power sums; makes the structured family over `C`) and the wrap
+`Σ_e t_e A_{ke} = m_k r` on the symmetric lifts (`m_k = 0` relation, `m_k ≠ 0` overflow). Fermat = lifts `±2^i` distinct, no carry; heights/knife edge =
+overflow impossible in `h` conditions at once iff `b ≥ 32 log₂(N/2)`; B above = wraps at the random rate (typical `|m| ≈ 2^{13.4}` at `d = 2^{31}`).
+Conductor 16: 5376 accidents, `58.6%` integer relations (`3^8 ≫ 4p`, the easy phase), `|m| ≤ 2`. Equation of a diagonal over `F_2`: polynomial `+
+N(x)/(1+x)^m`, depth `m` = pole order at `x = 1` (all 2-power frequencies collapse there), period `= 2^{⌈log₂ m⌉}`; the integrator divides by `1 + x`
+(depth + 1), doubling iff depth = period; `k < 512`: pure integrators exactly `k = 3, 8, 29, 400` = the four doublings, depths mass at 8 and 16. At odd
+`ℓ` the pole resolves into `gcd(2^j, ℓ−1)` rational frequencies (rung) and Frobenius orbits; at `r` all are rational, the 2-adic carry is gone, only the
+wrap remains. **Do not repeat:** digit/carry statistics of `a^k mod r` as evidence; Walsh analysis of larger CA rules. The prize is not proved.
+
 ## 2026-10-24 — The local limit theorem at one coset: proved in the easy phase (bounded conditions, every prime, §218 + BGK), impossible as a one-coset statement in the hard phase (conditional note §9.17, harness `o026wv`)
 
 **Result `[P]`:** Theorem A: for `m = 1` and `N ≥ p^ε` every direction function is `e^{o(N)}` (BGK + Erdős–Turán + Koksma on `log|1 + 2cos|`, Mahler
