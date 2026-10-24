@@ -4070,6 +4070,31 @@ exactly whether it is a root of unity (integrality of `e²/|e|²` in `Z[ζ]`); l
 image; for those, verify the finite check (`−Π(H)/g ∉ μ_N ∩ G`-admissible positions). Then the same for other odd-cardinality pair-free sets
 (one and three defects in general position) and other indices. The prize is not proved.
 
+### 3.2.102 ΓB measured: the `(1 − i)`-adic second coordinates of the columns and of the carry are not fixed elements (retracted: only the leading coefficient of each sign-free object is `N`-independent); on every top section every rung saturates the first-block flag of its own level, saturation is necessary but not sufficient, and the saturated first-block budget `S(N) = 162, 386, 898` is within `5%` of the exact tops `160, 406, 880` `[T]` + `[X]` + `[D]`
+
+**Measured (scratch `gam_b/`) `[T]`.** (1) Canonical `ϖ`-adic expansion (`e = M/2` digits per block, `w = 1 − i`) at `N = 256, 512, 1024`: for the
+columns, `X_0` agrees with `s²t^x/(1 + t^x)²` on `e − 1` digits only (the last digit of the block is `N`-dependent), `X_1` is not `N`-independent
+(common prefixes `0`–`32`, the strings differing along their whole length), and `ord(X_1(x + 2^j) − X_1(x))` follows no `2^j` law; for the carry,
+`Y_0` is fixed to `e − 2` digits (`111111001111111100000011111111000000001100000011111111001111…`), `Y_1` and `Y_2` to `6`–`24` digits only.
+**Retraction `[X]`:** the claim of §3.2.95 that every sign-free object is a fixed series `Σ_a ϖ^a f_a(s)` with `N`-independent `f_a`; only the
+leading coefficient `f_(a_0)` is fixed (to about one ϖ-block), and the higher coefficients depend on the level. The dictionary of valuations
+`(a, c)` stands, as does everything proved about first blocks; the "finite list of fixed elements" for the whole flag does not.
+(2) Per-rung first-block flags: at level `N′` the flag has `M′/8 − 1` conditions with step `4` (`31, 15, 7, 3` at `N′ = 512..64`), one condition with
+step `2` at `N′ = 32`, none at `16, 8`. Placing the odd parts of the rung-`j` flips on the odd coordinates of level `N/2^j`, **every top section has
+every rung saturated: `(k_j) = (7,3,1,0,0)`, `(15,7,3,1,0,0)`, `(31,15,7,3,1,0,0)` at `N = 128, 256, 512`** (`200/200`, `755/755`, `88/88`). The EG3 controls
+and `343/636` QT points from all levels are saturated too: **saturation is necessary for the top and not sufficient.** Random sections at `256`:
+`240` distinct vectors, none saturated, each rung's marginal halving, `k_0 = k_1` at the independence rate. Below saturation the depth is fixed
+by `k_0` alone (`depth = 3M/2 − 2 + 4k_0`, no failures). The saturated budget `S(N) := 3M/2 − 2 + Σ_j (step_j)·k_j = 162, 386, 898` against
+`d_max = 160, 406, 880`: `d_max − S(N) = −2, +20, −18`.
+
+**Reading `[D]`.** (i) The tops are the sections on which **all** per-rung Artin–Schreier flags are full — the Frobenius-pulled-back first-block
+law at every level of the tower — and the last `±5%` of the depth is decided by the conditions outside these flags (cross-rung and even-
+coordinate conditions of blocks two and three). The budget architecture of §3.2.96 is therefore quantitatively right to leading order:
+`d_max = S(N) + O(M)` with `S(N) = (M/2)log₂M − M + O(1)`, and the run lemma is needed only for the `O(M)` correction. (ii) Since the higher
+ϖ-coefficients are not fixed elements, the Λ-adic description of blocks `≥ 2` must be level-dependent; what is uniform is the leading
+coefficient of each object and the first-block flags. (iii) None of this bears on the phase-rigidity prediction of §3.2.101, which is a
+statement in characteristic zero about ideals and symmetry; it is the pending task PR. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
