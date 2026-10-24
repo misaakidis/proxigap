@@ -1,3 +1,12 @@
+## 2026-10-24 — Ergodic readings: ergodic decomposition = shells (Burnside); `A` has order `N` and `S` is `A²`-invariant so `|S ∩ A^iS|` alternates `|S|, 𝒩`: the lemma is one odd step, not a limit; hard phase = entropy-deficient (`1/κ = 0.398`), the finite twin of the zero-entropy case of measure rigidity (conditional note §9.35, harness `o026xt`)
+
+**Result `[P]`/`[D]`:** time/space averages = count law, prime average, orbit identities; the value at the point `r` is the lemma. Burnside orbit count
+`= Σ_v f_v 2^v/N` (N = 16, all `j`). Torus criterion: all eigenvalues of `A` are roots of unity (period `N`); `S` invariant under `A²`; correlations
+`81, 1, 81, 1, …`; mixing/recurrence vacuous. Entropy: `H(ν_N) ≤ d log 3`, ambient `κ d log 3`; easy phase full entropy (`p = 17`), hard phase deficient
+(`0.978/0.970` at 97/113 with `κ = 1.04/1.08`; `1/κ = 0.398` at the prize) — the open regime of Furstenberg/Margulis rigidity (positive entropy needed,
+Lindenstrauss); two multipliers present but skew (index vs argument); BLMV effective results at log savings. **Do not repeat:** mixing or
+recurrence arguments at fixed `p`; rigidity routes without an effective, entropy-free input. The prize is not proved.
+
 ## 2026-10-24 — Quantum inspiration: the Bernoulli-convolution state has amplitude `𝒩/3^{d/2}` at 0, norm `pairs/3^d`, QFT amplitudes `F(ξ)/(p^{h/2}3^{d/2})`, sampling probabilities `F²` (Fejér); the lemma is an amplitude, Grover `2^{0.79d}`; structured = abelian HSP, free = dihedral/lattice; Biasse–Song computes the class-group shadow, CDW reaches `2^{Õ(√d)}` against gap 3.82 (conditional note §9.34, harness `o026xq`)
 
 **Result `[P]`/`[D]`:** exact state identities at the horizon; Fourier sampling sees only `F²` (second moment, proved), the signed sum is an amplitude of

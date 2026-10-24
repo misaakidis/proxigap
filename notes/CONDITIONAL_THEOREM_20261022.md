@@ -2007,6 +2007,45 @@ quantity is a probability, i.e. a second moment, i.e. the proved side. The map: 
 free shell is the dihedral and lattice regime, and the quantum number-theory algorithms compute the class group and unit group of the problem's
 own rings, which decides the knife edge and nothing above it. The prize is not proved.
 
+### 9.35 Inspiration from ergodic theory: the shells are the ergodic decomposition, the lemma is one step rather than a limit, and the open case is the entropy-deficient one (2026-10-24) `[P]` for the identities, `[D]` for the readings
+
+**Time average, space average, and which average we have `[P]`+`[D]`.** The page's theorem: for an ergodic measure-preserving `T`, the time average
+`f̂(x) = lim (1/n) Σ f(T^k x)` equals the space average `∫ f dμ` for almost every `x`. The campaign has exactly this statement three times and no more.
+The count law (§2 item 2) is the space average over challenges. The prime average (§9.9) is Birkhoff for the family of primes: it holds for almost
+every prime and says nothing about one, as the page's "almost everywhere" says nothing about a chosen `x`. The orbit identities of §9.24 are the
+multiplicative time averages along `⟨3⟩`-orbits, exactly zero in the log. The lemma is the value at one point, the prime `r`, of a quantity whose
+average is known.
+
+**Ergodic decomposition is the shell law `[P]`.** The rotation group `Z/N` acts on the `j`-subsets of `μ_N`; the ergodic components of the uniform
+measure are the orbits, and grouping them by stabiliser gives the shells `f_v(j)` of §9.27: Burnside's count of orbits `(1/N) Σ_g fix(g)` equals
+`Σ_v f_v(j)·2^v/N` for every `j` (checked at `N = 16`). On each component the time average of the bad-set indicator is its space average over the
+shell, and the quotient law transports it one level down: the shell law is the ergodic decomposition of the count. Harness `o026xt`.
+
+**The page's torus criterion, and why the finite system is not a dynamical system in time `[P]`.** A toral automorphism is ergodic iff no eigenvalue
+is a root of unity. Our map `A = diag(a^k)` on `F_p^h` has every eigenvalue a root of unity, of order `N`: it is periodic, maximally non-ergodic, and
+there is no `n → ∞`. Sharper: the level-`d` image set `S` is invariant under `A²` (multiplication by `b^k` shifts the level-`d` exponent, with the sign
+wrap at the end), so the correlation `|S ∩ A^i S|` alternates between `|S|` for even `i` and the count `𝒩` for odd `i` (`81, 1, 81, 1, …` at `p = 97`,
+`W = {1, 3}`). Mixing, recurrence and sojourn times are vacuous: **the lemma is the single odd step of a period-two structure**, the twist of
+§9.31, and the only "time" in the problem is the level of the tower. Ergodic theory's limits are not available at fixed `p`; they appear only along
+`p → ∞` or `N → ∞`, which is the prime average and the characteristic-zero limit.
+
+**Where single orbits are theorems, and why not here `[D]`.** The page's examples where every point behaves are the uniquely ergodic ones, the
+irrational rotation and Furstenberg's horocycle flow, and Ratner's unipotent flows: polynomial divergence. Multiplication maps are hyperbolic,
+and for diagonalizable actions the page records the state of the art: Furstenberg's and Margulis's conjectures, with Lindenstrauss's partial result
+**assuming positive entropy**. The finite analogue of entropy is exact here: the pushforward `ν_N` has Shannon entropy at most `d log 3` while the
+ambient group has `log p^h = κ · d log 3`, `κ = (h/d) log_3 p`; the easy phase `κ < 1` is full entropy (`H/log p^h = 1` at `p = 17`, `W = {1}`, and
+the measure is uniform), the hard phase `κ > 1` is entropy-deficient, ratio `1/κ = 0.398` at the prize (`0.978` and `0.970` of `log 3^d` at the horizon
+primes `97`, `113`, where `κ = 1.04, 1.08`). The open case of measure rigidity is the zero-entropy case; the open phase here is the entropy-deficient
+one. The problem has the two commuting multipliers that rigidity needs, `×2` on the exponent index (the fold) and `×3` on the argument (the alphabet),
+but they act on the two coordinates of the Riesz product, index and argument, a skew structure and not Furstenberg's two actions on one circle; and
+the effective equidistribution results for `×a, ×b` orbits of `1/p` (Bourgain–Lindenstrauss–Michel–Venkatesh) reach logarithmic savings, the
+Bourgain wall of §9.13. So the architecture that proves individual equidistribution for diagonal actions, extra symmetry plus positive entropy plus
+rigidity, is the right shape and is unavailable twice over: ineffective, and in the wrong entropy regime.
+
+**Reading.** Ergodic theory gives the campaign its cleanest self-description: the known theorems are averages, the lemma is a value at a point, the
+ergodic decomposition is the shell law, and the finite system has no time, only levels. The one inspiration with teeth is negative and precise: the
+hard phase is the entropy-deficient phase, which is where rigidity is open in the continuous theory as well. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
