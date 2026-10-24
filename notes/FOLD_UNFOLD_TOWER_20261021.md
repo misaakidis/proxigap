@@ -1927,6 +1927,50 @@ which each bit of `x` first enters), (b) that the carry's digit sequence `Σ_k 1
 from the submask structure, uniformly in `N`, (c) the same two statements for the next rungs (`x ≡ 2 (mod 4)` etc., which are
 Frobenius twists of the odd rung) and for the quadratic layer `Ψ(x, x′) ≡ ζ^(x+x′) h_(r−2)(1, i, ζ^x, ζ^(x′))`. The prize is not proved.
 
+### 3.2.50 The odd-rung digit matrix in closed form, the rungs as Frobenius twists, the pair identity for the carry, and the pairing principle `[P]` + `[D]`
+
+Throughout: `t = 1 + s` in `F_2[[s]]` (the reduction of `ζ`), `β_y(s) = 1 + t^y = Σ_(∅≠j⊂y) s^j`, wall base, `r ≡ 3 (mod 4)`,
+`2^ν ∥ r + 1`, `n″ = (r+1)/2^ν` odd, "window" = digits below `min(2^ν, M/2)` relative to the leading digit, where neither the Gaussian
+corrections (absolute digit `≥ M/2`) nor the next rung enter.
+
+**Columns `[P]`.** From §3.2.48, `V̄_x ≡ t^x [n]_(t^(4x)) (1 + t^x)(t^(M/2) + t^x)` and `t^(M/2) ≡ 1 (mod s^(M/2))`, so
+`V̄_x ≡ t^x · β_(x n″)(s^(2^ν)) / β_x(s)²  (mod s^(M/2))`, and in the window, for odd `x = 1 + 2x_1`,
+`ω_x := V̄_x / s^(2^ν − 2) ≡ t^x / [x]_(t²) = (1+s)(1+s²)^(x_1) / b_x(s²) = (1+s) / Σ_(j=−x_1)^(x_1) t^(2j)`, `b_x = β_x / s`:
+the reciprocal of a characteristic-two Dirichlet kernel in `t²`. Checked by hand: `ω_1 = ω_7 = 1 + s`, `ω_3 = ω_5 = 1 + s + s⁴ + s⁵ + s⁶
++ s⁷ (mod s⁸)`, and `ω_x (mod s⁸)` depends on `x mod 8` only; in general digit `d` of `ω_x` depends on `x` through `x mod 2^(b(d))`
+with `b(d) ≤ ⌊log₂((d+1)/2)⌋ + 2`, and the first `x`-dependent digit is `d = 4`, equal to `bit_1(x) + bit_2(x)`. For
+`x = 2^a − 1`: `ω_x = (1+s)(1 + s^(2^a)) Σ_l s^(2(2^a−1) l)`, sparse.
+**Rungs are Frobenius twists `[P]`:** for `x = 2x′` with `x′` odd, `V̄_x ≡ s^(2(2^ν−2)) ω_(x′)(s²)`, and inductively the
+`x ≡ 2^i (mod 2^(i+1))` rung is `s^(2^i(2^ν−2))` times the `2^i`-th Frobenius power of the odd rung.
+
+**Pairing principle `[P]`.** Every odd column in its window is `(1+s)` times a series in `s²`, so any `{0,1}`-combination of odd
+columns has equal digits in each pair `(2j, 2j+1)` of relative positions; the `x ≡ 2 (mod 4)` rung is `(1+s²)` times a series in `s⁴`,
+with quadruples; and so on. A carry digit pair that is unequal inside the odd-rung window cannot be matched by any flip set: the depth
+is then bounded independently of `τ`.
+
+**The carry by the pair identity `[P]`.** Pair `k ≡ 3 (mod 4)` with `r + 1 − k ≡ 1 (mod 4)`. Since `β_k β_(r+1−k) = β_k + β_(r+1−k)
++ (1 + t^(r+1))` and `1 + t^(r+1) = β_(n″)(s^(2^ν))`,
+`1/β_k + 1/β_(r+1−k) = 1 + β_(n″)(s^(2^ν)) / (β_k β_(r+1−k))`, hence (with `(r+1)/4` pairs, even when `ν ≥ 3`)
+`K̄ ≡ β_(n″)(s^(2^ν)) · Π(s)`, `Π(s) := Σ_(pairs) 1/(β_k(s) β_(r+1−k)(s))  (mod s^(M/2 − 2))`.
+Each pair term has order `−2`, so `v_π(K) ≥ 2^ν − 2`: **the carry is never shallower than the odd columns**, which is why layer 2 is
+consistent at its first digit for every wall record (HR: canonical depth `≥ M + 2^ν − 2` throughout; `= 46 = M + 14` at `N = 64, r = 15`
+means `Π` has order exactly `−2` there). Columns and carry share the factor `β_(·)(s^(2^ν)) = s^(2^ν)(1 + O(s^(2^ν)))`.
+
+**`N = 64, r = 7` reconstructed `[P]` + `[T]`.** `ν = 3`, window `8`. `sK̄ = Σ_(k ∈ {1,3,5,7}) 1/b_k ≡ s^11 + s^12 + s^13 + s^14 (mod
+s^15)`, so `v_π(K) = 10`; odd columns have relative digits `(1,1,0,0,0,0,0,0)` for `x ≡ ±1 (mod 8)` and `(1,1,0,0,1,1,1,1)` for
+`x ≡ ±3 (mod 8)` (absolute digits `6..13`); the `x ≡ 2 (mod 4)` columns start at absolute digit `12` with digit `1`. Hence: odd flip
+parity odd → depth `38`; even parity and an even number of flips on `x ≡ ±3 (mod 8)` → `42`; otherwise the carry's digits `11, 12, 13`
+(`1, 1, 1`) are matched automatically, the `x ≡ 2 (mod 4)` parity decides digit `12` → `44`, and the first `x`-dependent correction
+(`β_(xn″)(s^8)` at relative digit `8`, absolute `14`) decides `46`, the rest `49`. This is HR's `38/42/44/46/49` with shares
+`1/2, 1/4, 1/8, 1/16, 1/16`, derived. The canonical section sits at `42`.
+
+**What the window cannot see `[D]`.** For the middle record `r = M/2 − 1` (`ν = m − 1`, `n″ = 1`) the odd columns have valuation
+`M/2 − 2` and `K̄ ≡ s^(M/2) Π(s)` has valuation `≥ M/2 − 2`: both at the edge of the window. The deepest records are therefore decided
+entirely by the Gaussian corrections (the terms `Σ_(t≥1) (−1)^t h_t(D ∪ ζ^S) c^((0))_(r−|S|−t)` of §3.2.48, absolute digits `≥ M/2`) and
+by the quadratic layer. The next technique is the same calculus one level up: the `2`-adic expansion of the half Gaussian binomials
+`c_k/2 = R_k/(1 − ζ^k)` beyond `R_k ≡ 1`, i.e. of the cotangent products `R_k`, which is where the depth `(M/2) log₂ M` is made. The
+prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
