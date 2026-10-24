@@ -104,6 +104,8 @@ as a route (`m ≥ 5` is already random; the problem is `m = 1`). The prize is n
 
 ## 2026-10-24 — SESSION CLOSED (fold/unfold tower, structured half of Conjecture A). Read `notes/FOLD_UNFOLD_TOWER_20261021.md` §3.2.68 (backtrack) and §3.2.72 (intuitions and route) first; the exact closed form is §3.2.65
 
+**Addendum (same day, after the close):** §3.2.73 adds the one-unit calculus and the energy identity: every wall section has `p_1(G) = (1−i)γ_F`, `γ_F = γ_0 − (1+i)p_1(F)` a unit generating the whole record sequence; the Pell relations hold on the whole multiplicity lattice and the only Boolean input is reciprocity; at the middle index `|e_r|² = 2Σ_(a<r)(−1)^a|e_a|²`, so `(K1)` there is `W(G) ≠ 0` for a totally non-negative element of the real subfield built from lower-rung records. Proposed closing technique: energy descent on the rungs. Task EG (identities, lattice-zero test, energies of deep sections) is with the experiment session; its report decides whether the Boolean constraint is essential.
+
 **State `[P]`/`[T]`/`[D]`:** the structured half reduces exactly to `K − Σ_{a∈F} ρ_F(a) V_a ≠ 0` at two defects (carry against cotangent-weighted
 columns, all words in the Cayley units `i cot(πl/N)`), with the same architecture at more defects. Proved this session: Frobenius descent and the
 one-defect theorem at every prime; the two-defect dichotomy and the exact valuation whenever `u^{r+1} ≠ v^{r+1}`; all two-defect records with
