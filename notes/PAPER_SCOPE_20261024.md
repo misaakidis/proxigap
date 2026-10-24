@@ -68,3 +68,10 @@ moment of the number of roots of a ternary polynomial in `μ_N ⊂ F_r` at its r
 - Do not claim: B at `r` above 512; Assumption SR at 255 bits; a proximity gap at the prize instance; novelty of the attack without checking the
   literature on the capacity conjecture.
 - The one computation that strengthens the paper before submission: lane item 15, the class of the prime above `r` in `Cl(Q(ζ_64))`.
+
+## 6. Added to the paper (2026-10-24, later)
+
+`tex/sections/33-rule-30-dictionary.tex`, input from `main.tex` after the discussion: the Rule 30 dictionary as a section (three exact entries as
+theorems with proofs; the sporadic layer as the transients, with the inheritance inequality proved; the carry; the one difference, heights; the
+three problems; a status table). Sources §9.16–§9.18, §9.24–§9.30, §9.37, §9.38; harnesses `o026wu`, `o026ww`, `o026xe`, `o026xv`, `o026xy`.
+Builds clean (29 pages). Cross-references to the paper's own sections are marked `\todo` for alignment of notation.

@@ -1,0 +1,207 @@
+\section{A dictionary with Rule 30}
+\label{sec:rule30}
+
+The statement left open in this paper, that a count whose average over primes is understood
+takes its average value at one given prime, has the same logical shape as the three prize
+problems Wolfram posed for the cellular automaton Rule 30~\cite{Wolfram2019}. This section
+records the correspondence. Three of its entries are theorems on both sides and one entry is a
+theorem on one side only; the rest is a reading. Nothing here is used in the proofs of
+Parts~\ref{part:one} and~\ref{part:two}; the section is offered because the correspondence
+locates, in a system with three bits of local rule, exactly the division between what is proved
+and what is open in the arithmetic problem.
+\todo{Source: notes/CONDITIONAL\_THEOREM\_20261022.md \S\S9.16--9.18, 9.24--9.30, 9.37, 9.38;
+harnesses o026wu, o026ww, o026xe, o026xv, o026xy.}
+
+\subsection{The two systems}
+
+\paragraph{Rule 30.} Cells carry values in $\{0,1\}$ on a line; the cell at position $x$ and time
+$t+1$ is $a_{x-1}\oplus(a_x\lor a_{x+1})$, computed from the row at time $t$. The single-seed
+pattern starts from one cell equal to $1$. Its \emph{centre column} is $c(t)=a_0(t)$. The three
+prize problems~\cite{Wolfram2019} ask whether $c$ is not eventually periodic, whether its two
+values have asymptotic frequency $\tfrac12$, and whether computing $c(n)$ requires effort
+growing at least linearly in $n$. None is proved; about $10^9$ terms are computed, with the two
+colours occurring $500\,025\,038$ and $499\,974\,962$ times.
+
+\paragraph{The arithmetic problem.} With $n=2^v$, $d=n/2$, a prime $p\equiv1\pmod n$, and
+$a\in\Fp$ of order $n$, the odd sector of the window problem concerns \emph{pair-free ternary}
+vectors $t\in\{0,\pm1\}^d$ and their window sums $\sum_{e<d}t_e\,a^{ke}$ at odd frequencies
+$k$. An \emph{accident} is a nonzero $t$ whose window sums vanish at every frequency of a
+prescribed window $W$ of size $h$. Over $\mathbb C$, with $\zeta_n$ in place of $a$, there is no
+accident at all, since a nonzero pair-free ternary polynomial has degree below
+$\deg\Phi_n=d$. The conjecture of \S\ref{sec:conjecture} says, in this sector, that there is
+none modulo $p$ either, beyond the random count $3^d p^{-h}$.
+\todo{Align this paragraph with the notation of \S\ref{sec:system}; the odd/even sector
+decomposition is the fold of notes \S9.27.}
+
+\subsection{Three exact entries}
+
+\begin{theorem}[the metric entry]\label{thm:r30-metric}
+\status{proved} Rule 30 is left-permutive: for fixed $(a_x,a_{x+1})$ the map
+$a_{x-1}\mapsto a_{x-1}\oplus(a_x\lor a_{x+1})$ is a bijection. Consequently, for a
+configuration drawn from the uniform Bernoulli measure, the sequence $(a_0(t))_{t\ge0}$ is a
+sequence of independent fair bits.
+\end{theorem}
+
+\begin{proof}
+The value $a_0(t)$ depends on the initial cells at positions $-t,\dots,t$ and is a bijective
+function of $a_{-t}(0)$ once the others are fixed, by left-permutivity applied $t$ times; the
+earlier values $a_0(s)$, $s<t$, depend on positions $-s,\dots,s$ only. So $a_0(t)$ is uniform
+and independent of $(a_0(s))_{s<t}$. (Checked exhaustively for $t\le9$: each $(t+1)$-bit trace is
+realised by exactly $2^{t}$ of the $2^{2t+1}$ windows.)
+\end{proof}
+
+This is Wolfram's remark that equal frequencies hold ``when all initial conditions are
+weighted equally'' and do not settle the single seed. Its counterpart is the count law: on a
+random line every error set is bad with the random probability, which says nothing about one
+prime, exactly as \cref{thm:r30-metric} says nothing about the single black cell.
+
+\begin{theorem}[the structural entry]\label{thm:r30-diagonals}
+\status{proved} Write $d_k(t)$ for the cell at distance $k$ from the left edge of the single-seed
+pattern at time $t$. Then
+\[
+d_k(t)=d_{k-2}(t-1)\oplus\bigl(d_{k-1}(t-1)\lor d_k(t-1)\bigr),\qquad d_{-1}=d_{-2}=0,
+\]
+so the first $K$ diagonals form a closed one-sided system. If $d_{k-1},d_{k-2}$ are eventually
+$P$-periodic, then $d_k$ is eventually $P$-periodic when $d_{k-1}$ is not eventually $0$, and
+eventually $P$- or $2P$-periodic when $d_{k-1}$ is eventually $0$, the period doubling if and
+only if the parity of $d_{k-2}$ over one period is odd. Hence every left diagonal is eventually
+periodic with a power of two as period. Over $\mathbb F_2$ the generating function of $d_k$ is a
+polynomial plus $N(x)/(1+x)^m$ with $N(1)=1$; the depth $m$ is the least number of differences
+$d(t)+d(t+1)$ after which the sequence vanishes, and the period is $2^{\lceil\log_2 m\rceil}$.
+\end{theorem}
+
+\begin{proof}
+The recursion is the rule in the coordinates $x=-t+k$. When $d_{k-1}(t-1)=1$ the rule gives
+$d_k(t)=\lnot d_{k-2}(t-1)$, a reset independent of $d_k$'s past; when $d_{k-1}(t-1)=0$ it gives
+$d_k(t)=d_k(t-1)\oplus d_{k-2}(t-1)$, an integrator. In the first case $d_k$ is a function of the
+periodic drivers from its first reset on; in the second, $d_k(t+P)=d_k(t)\oplus\sum_{s=t}^{t+P-1}
+d_{k-2}(s)$. Integration is division by $1+x$ in $\mathbb F_2[[x]]$, which raises the depth by one,
+and $x^{2^j}-1=(x-1)^{2^j}$ over $\mathbb F_2$ turns the depth into the period. (Checked for
+$k<512$ over $2^{18}$ steps: the periods are $1,2,4,8,16$; the pure-integrator diagonals are
+exactly $k=3,8,29,400$ and are exactly the four doublings.)
+\end{proof}
+
+The counterpart is the fold tower: the sets closed under a subgroup $\mu_{2^j}$, counted
+exactly by the shell recursion, whose power sums are Dirac combs in frequency. The left edge is
+the only structure Rule 30 has, and it never reaches the centre: $c(t)=d_t(t)$ while diagonal $k$
+becomes periodic only after about $1.26\,k$ steps (Wolfram's front moves left $0.252$ cells per
+step against the edge's $1$). In the same way the fold tower proves nothing about the
+non-fold directions.
+
+\begin{theorem}[the carry-free entry]\label{thm:r30-carryfree}
+\status{proved} Rule 30 equals Rule 150 plus the carry of $q+r$:
+$p\oplus(q\lor r)=p\oplus q\oplus r\oplus qr$. The additive rules have trivial centre columns:
+Rule 90 gives $c(t)=[t=0]$, since $\binom{2s}{s}$ is even for $s\ge1$ (Kummer), and Rule 150
+gives $c\equiv1$, since the central trinomial coefficients are odd. In sign variables
+$P=(-1)^p$ the rule reads $P\,(Q+R+QR-1)/2$, with Walsh weights $-\tfrac12,\tfrac12,\tfrac12,\tfrac12$
+on $P,PQ,PR,PQR$; the carry alone, $(-1)^{qr}=(1+Q+R-QR)/2$, has every Walsh coefficient of
+modulus $\tfrac12$, the two-variable bent function.
+\end{theorem}
+
+The counterpart is the theorem that at a Fermat prime $p=2^{2^k}+1$ every window sum is a
+signed binary number with distinct digit positions, so that the lowest nonzero digit decides
+and there is no accident for any window: the carry-free case of the arithmetic problem, in
+which the multiplier $2$ is a shift. At a general prime the multiplier is a $\log_2 p$-bit
+number and the window sum is a many-term adder; its carry is the \emph{wrap}, the quotient
+$(\sum_e t_e A_{ke})/p$ of the signed sum of the symmetric lifts $A_{ke}\in(-p/2,p/2)$, and an
+accident is a wrap landing exactly on an integer in every coordinate of the window.
+\todo{notes \S9.18 for the wrap and \S9.24 for the sign form; the alphabet's multiplier is $3$,
+the domain's is $2$, and the two coincide only through $2\in\mu_n$, which is the Fermat case.}
+
+\subsection{The sporadic layer}
+
+Characteristic zero has, besides the structured families, a finite layer of \emph{sporadic}
+zeros: isolated torsion points of the incidence varieties, not on any positive-dimensional
+torsion coset. In the range computed exactly (all error sets of size at most $8$ at conductor
+$16$, and a sample at conductor $32$) every sporadic zero of a two-column window contains an
+antipodal pair $\{x,-x\}$, a fibre of the fold; the pair-free sector has none
+\status{measured}. The corresponding layer of Rule 30 is the set of \emph{transients}, the
+cells $(k,t)$ with $t<\mathrm{pre}(k)$ before diagonal $k$ settles into its period.
+
+\begin{proposition}[transients are the sporadic layer]\label{prop:r30-transients}
+\status{proved} for the inequality, \status{measured} for the rest.
+\begin{enumerate}[label=(\roman*)]
+\item Inherited from the rung below: $\mathrm{pre}(k)\le\max(\mathrm{pre}(k-1),\mathrm{pre}(k-2))
++\max(P_{k-1},P_{k-2})+1$.
+\item None at the horizon: $\mathrm{pre}(0)=0$; the first transients are $0,1,2,2,2,2,2,0$.
+\item Made of antipodal copies: a transient cell written by a reset carries $\lnot d_{k-2}(t-1)$,
+the sign-flipped copy of a cell two diagonals below.
+\item The centre column consists of transient cells: $\mathrm{pre}(t)>t$ for every $64\le t<512$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of (i)]
+After both drivers are periodic, say from time $t_0$, an integrator diagonal is periodic from
+$t_0$ on, and a reset diagonal is a function of the periodic drivers from its first reset after
+$t_0$, which occurs within one driver period. The remaining items are computations.
+\end{proof}
+
+So in Rule 30 the sporadic layer is the whole disordered region: the chaotic part of the
+pattern is the union of finite transients of provably periodic diagonals, and the three
+problems ask about the statistics of those transients along the line $k=t$. Rule 30 has two
+layers, structure and transients. The arithmetic problem has three: structure, sporadics, and the
+reduction modulo one prime. Its sporadics are exact and countable in principle, and carry no
+accident at any prime by themselves; the open statement is the third layer.
+
+\subsection{The one difference, and the three problems}
+
+Rule 30 has a $2$-adic structure, the left edge, and a metric structure, the uniform measure.
+The arithmetic problem has a third, archimedean structure: heights. The norm of an algebraic
+integer $T(\zeta_n)$ built from a ternary vector is at most $s^{d/2}$ for weight $s$, while
+divisibility by the $h$ window primes above $p$ forces a norm of at least $p^h$; so when
+$p^h>d^{d/2}$, that is $\log_2p>32\log_2(n/2)$ at the prize ratio $h=d/64$, there is no accident
+at any level \status{proved}. At conductor $16$ the norms are at most $2401=7^4$, and no
+accident exists at any prime above $2401$. This is the only lever the arithmetic problem has
+that Rule 30 lacks, and at $255$ bits it reaches conductor $512$ and stops.
+\todo{cross-reference to the dense-zone theorem of \S\ref{sec:dense-zone} and to notes \S9.2,
+\S9.13.}
+
+With these entries the three problems read as follows. Problem~1, that the centre column has
+no hidden period, is the statement that the orbit of the multiplier admits no accidental ternary
+relation beyond the structured ones; the primes with special shape (Fermat, Proth, roots of
+unity with small lifts) are the ``periodic centre columns'' of the arithmetic side, where the
+statement is decidable and holds. Problem~2, the density $\tfrac12$, is the one-coset
+equidistribution of the window sums at the given prime. Problem~3, no computation of $c(n)$ in
+effort $o(n)$, is a hardness statement rather than a truth statement; its arithmetic twin is the
+absence of a certificate shorter than exhaustion, which the proximity-gap question does not
+accept but on which deployed protocols rest, as the Wolfram Language's random numbers rested on
+Rule 30. In forty years the proofs that exist for Rule 30 are of two kinds, structural (the
+left edge, and Jen's theorem that no two columns can both be periodic~\cite{Jen1986}) and
+exhaustive; the arithmetic problem has the same two, and heights.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Rule 30 & arithmetic problem & status \\
+\midrule
+the rule, three bits & the multiplier $a$ of order $n$ in $\Fp$ & reading \\
+the single seed & the single prime $p$, the single coset $\mu_n$ & reading \\
+centre column $c(t)$ & odd window sums $\sum_e t_ea^{ke}$ at one level & reading \\
+additive rules (no carry) & Fermat primes (distinct digit positions) & theorem, both sides \\
+the carry $qr$ & the wrap, and the Boolean constraint & identities \\
+periodic left diagonals & fold-closed sets, shell recursion & theorem, both sides \\
+transients of the diagonals & sporadic zeros (contain an antipodal pair) & proved / measured \\
+uniform measure, i.i.d.\ trace & count law over challenges; prime average & theorem, both sides \\
+Jen: no two columns periodic & char.\ $0$: a bad set is fold-closed & reading \\
+Problem 1 & no accidental ternary relation & reading \\
+Problem 2 & one-coset equidistribution & reading \\
+Problem 3 & no certificate shorter than exhaustion & reading \\
+--- & heights (the knife edge at $32\log_2(n/2)$ bits) & theorem, one side \\
+\bottomrule
+\end{tabular}
+\caption{The dictionary. ``Theorem, both sides'' means the two statements are proved and the
+proofs have the same mechanism; ``reading'' means a correspondence of role, not a map between
+the objects.}
+\label{tab:r30}
+\end{table}
+
+\subsection{What the dictionary does and does not give}
+
+It does not transfer a technique: no map between the objects exists, and none is expected. It
+gives a self-description. The known theorems on both sides are averages, exact structures at
+the edge, and the carry-free case; the open statement on both sides is the value at one point of
+a quantity whose average is known; and the arithmetic side has one additional exact structure,
+heights, which is spent at the prize parameters. The epistemic claim that only structural or
+exhaustive proofs exist for either problem is a reading, not a theorem, and we present it as
+such. \status{outlined}
