@@ -1,3 +1,11 @@
+## 2026-10-24 — The lemma in ternary: window sums = the balanced-ternary integer re-read in base `a^k`; `3 ∈ μ_N` ⟹ count `2⌊(3^d−1)/(2p)⌋ + 1`; Gelfond identity; `κ = (h/d) log₃ p = 2.513` trits per trit; signs = first ternary digits of `u_e/p`; even number of 1-digits per period (conditional note §9.32, harness `o026xn`)
+
+**Result `[P]`/`[C]`:** `t ↔ n = Σ t_e 3^e`; `T_t(a^k) = Σ dig_e(n) a^{ke}` (transliteration); with `a^k = 3` the count is `#{p | n} = 2⌊(3^d−1)/(2p)⌋ + 1`
+(385 at 17, 33 at 193, same for every conjugate window: spread-to-base-`3^j` divisibility). Gelfond: `Σ_n e(ξ s_w(n)/p) = Π(1 + 2cos(2πξw_e/p))` exact;
+`κ = (h/d) log_3 p = 2.513`. Ternary expansion of `u/p` (period `ord_p(3)`): `D_1 < 0` iff first digit 1; `×3` = shift; theorem: the number of
+1-digits in a period of `u/p` is even for all `p ≠ 3`, `u ≠ 0` (and over the `d` fractions `u_e(ξ)/p`, for all `ξ`). Fold = base 9: `n = n_0 + 3n_1`.
+**Do not repeat:** transliteration counts at non-Fermat primes as a lever (it is B). The prize is not proved.
+
 ## 2026-10-24 — The proof in Dirac-measure and Kronecker-delta language: sifting, fold = convolution of point masses, combs = structured family, knife edge = a lattice point mass, dissociation; the lemma reduces exactly to the twist `S_d ∩ (−A S_d) = {0}` (conditional note §9.31, harness `o026xm`)
 
 **Result `[P]`/`[C]`:** `ν_N = V_*μ = ∗_e(δ_0 + δ_{v_e} + δ_{−v_e})/3`, lemma = `ν_N({0}) = 3^{−d}` (one atom of a singular measure, `3^d ≪ p^h`).

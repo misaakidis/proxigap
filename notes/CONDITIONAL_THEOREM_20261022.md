@@ -1886,6 +1886,47 @@ pushforwards, combs, sifting) and it expresses the missing step as one sentence,
 
 **Status.** Five propositions proved, one reduction proved, the lemma open and stated as the twist. The prize is not proved.
 
+### 9.32 The lemma in ternary (2026-10-24) `[P]` for every identity, `[C]` for the lemma
+
+A pair-free ternary vector is a balanced-ternary integer: `t ↔ n(t) = Σ_{e<d} t_e 3^e`, a bijection of `{0, ±1}^d` onto `|n| ≤ (3^d − 1)/2`. In this
+coordinate the whole problem is about `d`-digit balanced-ternary integers, their digit strings re-read in other bases, and the ternary expansions
+of fractions. Harness `o026xn`.
+
+**Transliteration.** The window sum is the digit string of `n` re-read in base `a^k`: `T_t(a^k) = φ_k(n) := Σ_e dig_e(n) a^{ke} mod p`. The lemma:
+> no nonzero `|n| ≤ (3^d − 1)/2` reads as `0` modulo `p` in every one of the `h` bases `a^k`, `k ∈ W`.
+When `3` is itself a window base, `a^k ≡ 3`, the reading is the identity, `φ_k(n) = n`, and the one-condition count is exactly the number of
+multiples of `p` among the `d`-digit balanced-ternary integers, `2⌊(3^d − 1)/(2p)⌋ + 1`: `385` at `p = 17`, `33` at `p = 193`, the exact instance of §9.24
+explained in one line. For the conjugate windows `{jk}` the count is the same by Galois symmetry: the number of `d`-digit balanced-ternary integers
+divisible by `p` equals the number whose digit string, spread to base `3^j`, is divisible by `p`, for every odd `j` (checked at `17`, `193`). At `r` no
+power of `a` is `3` (§9.24), and every window base is a 255-bit number: the `h` readings are `h` independent-looking "random-base" transliterations.
+
+**Gelfond form.** For weights `w_e ∈ F_p` the weighted digit sum `s_w(n) = Σ_e dig_e(n) w_e` over the complete range `|n| ≤ (3^d − 1)/2` has the
+exact exponential sum
+> `Σ_n e(ξ s_w(n)/p) = Π_{e<d} (1 + 2cos(2π ξ w_e/p))`,
+the direction function (Gelfond's identity for complete digit ranges). B says the `h` weighted digit sums `s_{w^{(k)}}`, `w^{(k)}_e = a^{ke}`, vanish
+simultaneously only at `n = 0`. Gelfond's theorem (equal weights, modulus coprime to `2`) is the Rule 150 / Pascal case, equidistribution by the
+uniform bound on every factor; the lemma has `3^d ≪ p^h`, the sparse side, and the information ratio is
+> `κ = (h/d) log_3 p = 2.513` constraint trits per trit at the prize ratio, at every level
+(the `κ` of §9.15: the `h` conditions cost `2.513` ternary digits per digit position, and `κ = 1` is the pigeonhole threshold).
+
+**The fractions.** `u/p` has a purely periodic ternary expansion of period `ord_p(3)`; the Dirichlet factor `D_1(2πx) = 1 + 2cos 2πx` is negative iff the
+first ternary digit of `x` is `1`; and the `×3` on directions is the ternary shift. Hence
+> `sign F(3^i ξ) = (−1)^{#\{e : the (i+1)-th ternary digit of u_e(ξ)/p equals 1\}}`,
+and the orbit identity `Π_i F(3^i ξ) = 3^{o|Z|} > 0` (§9.24) becomes an arithmetic theorem: **for every prime `p ≠ 3` and every `u ≠ 0` the number of
+digits equal to `1` in one period of the ternary expansion of `u/p` is even** (direct proof: `Π_{i<o} D_1(2π 3^i u/p) = sin(3^o πu/p)/sin(πu/p) =
+(−1)^{(3^o−1)u/p} = +1`, since `(3^o − 1)/p` is even; checked at `p = 5, 7, 11, 13, 97, 113` for all `u`), and for the `d` fractions `u_e(ξ)/p` the total number
+of `1`-digits over one period each is even for every direction `ξ`. The sizes `|D_1| = |sin 3πx / sin πx|` telescope under the shift. So the direction
+function is read off the `d × ord_p(3)` matrix of ternary digits of the fractions `u_e(ξ)/p`: the first column gives the sign, the shift moves along
+the `⟨3⟩`-orbit, and the column parities multiply to `+1`.
+
+**The fold in base 9.** `n = n_0 + 3 n_1` with `n_0, n_1` the even- and odd-position digit strings read in base `9` (sparse base-9 integers with digits
+`{0, ±1}`); the Pell pair `(T_0, T_1)` of §9.24 is `(n_0, n_1)`, and the tower of levels is the binary indexing of the ternary digit positions: a `d`-digit
+ternary string whose positions carry `log₂ d` binary digits, folded one binary digit at a time, read in `h` bases modulo one prime.
+
+**Reading.** In ternary the lemma is a digit-transliteration statement: a nonzero balanced-ternary integer of `d` digits cannot be divisible by `p`
+in all `h` re-readings; it is trivially true when one re-reading is the identity (`3 ∈ μ_N`), it is Gelfond's theorem when the readings are
+structured, and at `r` the `h` bases are generic. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
