@@ -1883,6 +1883,50 @@ HR sees constant depth on the top hull). That theorem, with the same calculus ap
 `p = 2`; and since every pair-free set is a complete section with a defect set `D`, the same calculus with `D` of any size is the base
 conjecture. The prize is not proved.
 
+### 3.2.49 The carry element in closed form, the kernel identity between carry and columns, and the bitmask calculus in `F_2[s]` `[P]` + `[D]`
+
+**Gaussian binomials of the canonical section `[P]`.** With `c_k = ζ^(k(k−1)/2) [M choose k]_ζ` and `ζ^M = −1`,
+`c_k = 2 Π_(l=1)^(k−1) (1 + ζ^l) / Π_(j=1)^k (1 − ζ^j)`, i.e. `c_k / 2 = R_k / (1 − ζ^k)`, `R_k = Π_(l<k) (1 + ζ^l)/(1 − ζ^l) =
+Π_(l<k) (1 + 2ζ^l/(1 − ζ^l))`, a unit with `R_k ≡ 1 (mod π^(M/2))` (and `≡ 1 + 2 Σ_(l<k) ζ^l/(1−ζ^l) (mod π^M)`). On the unit circle
+`(1 + ζ^l)/(1 − ζ^l) = i cot(πl/N)`: the half-Gaussian-binomial is a cotangent product over `1/(1 − ζ^k)`.
+
+**Theorem (carry element of the wall base) `[P]`.** For `r ≡ 3 (mod 4)`, `2K := a_r(A_0) = Σ_(k ≡ 3 (4)) c_k + i Σ_(k ≡ 1 (4)) c_k −
+(1+i) Σ_(k ≡ 2 (4)) c_k` (sums over `k ≤ r`), hence
+`K ≡ Σ_(k odd, k ≤ r) ε_k / (1 − ζ^k) (mod π^(M/2 − 2))`, `ε_k = 1` for `k ≡ 3`, `ε_k = i` for `k ≡ 1 (mod 4)`,
+the `k ≡ 2` part having valuation `≥ M/2 − 2` and the `R_k` corrections `≥ M/2 − 1`. The `(r+1)/2` terms each have valuation `−1`
+and leading digit `1`; their even number is the layer-1 cancellation.
+
+**Kernel identity `[P]`.** Put `Φ(j) := ζ^j [n]_(ζ^(4j)) (ζ^(2j) + i)`, `j ∈ Z/N`, `n = (r+1)/4`. Then `V_x ≡ Φ(x) (mod π^(M/2))`
+(the extra term `(1+i) ζ^(2x) [n]_(ζ^(4x))` of §3.2.48 is `≡ 0`), and, from `1/(1 − q) = −(1/N) Σ_(j<N) j q^j` and
+`Σ_(k odd ≤ r) ε_k ζ^(kj) = Φ(j)`, `K ≡ −(1/N) Σ_(j ∈ Z/N) j Φ(j) (mod π^(M/2−2))`: **the carry element is the first moment of the
+kernel whose values on the base are the layer-2 columns.** Layer 2 asks whether a `{0,1}`-combination of the kernel's values on `B`
+can reproduce the kernel's first moment, digit by digit.
+
+**Bitmask calculus `[P]`.** Reduce to `F_2[s]`, `t = ζ ↦ 1 + s`, `Z[ζ]/2 ≅ F_2[s]/(s^M)`. By Lucas, `1 + t^y = β_y(s) := Σ_(∅ ≠ j ⊂ y) s^j`
+(sum over the nonzero binary submasks of `y`), and `1 + t^(2^v y) = β_y(s)^(2^v)`. So every `q`-integer and every factor of the
+column and carry formulas is a product of Frobenius twists of submask polynomials, and all layer-2 digits are submask combinatorics.
+With `b_y := β_y / s = Σ_(j ⊂ y) s^(j−1)` and `x̃ := M/2 − x` (for odd `x < M/2`: the bitwise complement of `x` in bits `1..m−2`, bit
+`0` set), the relative digits of an odd column are
+`ω_x(s) := V̄_x / s^(2^ν − 2) ≡ (1+s)^(2x) · b_x̃(s) / b_x(s)³ (mod s^(2^ν))`
+(the `n′` part of `[n]` enters only at relative digit `2^ν`), and the carry is `s K̄ ≡ Σ_(k odd ≤ r) 1/b_k(s) (mod s^(M/2−1))`.
+By hand: `ω_x ≡ 1 + s + 0·s² (mod s³)` for every odd `x` (digit one: `bit_1(x) + bit_1(x̃) = 1`; digit two: `C(2x,2) ≡ x ≡ 1` and the
+`b` factors contribute `s + s²` with `b(1−b) = 0`), so the first three relative digits of all odd columns are universal and the only
+equation they carry is the odd-flip parity; the first `x`-dependent digit is relative digit `≥ 3`.
+
+**A falsifiable prediction `[D]`.** At `N = 64`, `r = 7`: `s K̄ ≡ 1 + 1/(1+s+s²) + 1/(1+s³+s⁴) + (1+s)/(1+s⁷) ≡ s^11 (mod s^12)`, so
+`v_π(K) = 10` and the canonical wall section should have depth `M + 10 = 42`, the second HR level, with the odd-parity half at
+`38 = M + 6 = M + v_π(V_x)` and the even-parity half at `≥ 42`; at `N = 32`, `r = 7`: `v_π(K) = 8` is required by HR (`24`). Sent to
+the experiment agent as a check (DT addendum 2) together with the digit tables of `ω_x`.
+
+**The digit-matrix theorem, now concrete `[D]`.** Within the window before the `x ≡ 2 (mod 4)` rung and the Gaussian corrections,
+the depth of the record with flip set `F` is `M + ord_s( s K̄ − s Σ_(x∈F) V̄_x ) − 1`, both sides explicit in `F_2[s]`. Digit `d` of
+`ω_x` is a function of the low bits of `x` (the submask structure of `b_x`, `b_x̃`, `(1+s)^(2x)`), so the row space of the digit matrix
+up to digit `d` is spanned by indicator functions of residue classes `x mod 2^(b(d))` with `b(d) = O(log d)`: a bounded number of new
+equations per doubling of the digit, which is the halving pattern of HR. What remains to prove is (a) the exact `b(d)` (the digit at
+which each bit of `x` first enters), (b) that the carry's digit sequence `Σ_k 1/b_k(s)` leaves the span at a digit `d*` computable
+from the submask structure, uniformly in `N`, (c) the same two statements for the next rungs (`x ≡ 2 (mod 4)` etc., which are
+Frobenius twists of the odd rung) and for the quadratic layer `Ψ(x, x′) ≡ ζ^(x+x′) h_(r−2)(1, i, ζ^x, ζ^(x′))`. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
