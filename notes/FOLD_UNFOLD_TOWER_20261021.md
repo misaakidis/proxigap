@@ -2625,6 +2625,56 @@ is the most concrete: an alternating sum of partial products of `2`-adic units w
 `3M/2 − 6` on, `1111110011111111000000…`, is the object to derive next, as the escape digit of the deepest sections is where the
 achievable column patterns and this string part ways. Q1–Q2 are still running. The prize is not proved.
 
+### 3.2.68 The closing proof, backtracked: what is proved, what is measured, what is missing, and the one technique that does not exist yet `[D]`
+
+**Target.** `(K1)`: every record of every pair-free `G ⊂ μ_N` is nonzero (the structured half of Conjecture A; B stays a conjecture).
+
+**Reduction by defects (proved).** Every pair-free `G` is a complete section `G_0^(flipped)` minus a defect set `D`; the record is the
+flip-set expansion `a_r(F) = Σ_(S⊂F) (−2)^|S| Ψ_r(⊇S)` over the canonical `d`-defect base, exact, and (§3.2.65) for two defects the
+closed form `a_r(F) = 2K − 2 Σ_(a∈F) ρ_F(a) V_a` with cotangent-product weights. Closed cases: `d = 0` (full-base theorem), `d = 1`
+(one line, every prime), `d = 2` with `u^(r+1) ≠ v^(r+1)` (unique minimum, every sign vector, exact valuation), `d = 2` with `v_2(r+1) ≤ 2`
+(pair identity, depth exactly `M`). **Open: `d = 2` with `v_2(r+1) ≥ 3`, i.e. pairs inside a coset of `μ_(2^ν)`; and `d ≥ 3`.** The
+analysis since §3.2.47 treats the wall pair `u/v = ±i`; the other open pairs (`u/v` of order `8, 16, …`) need the same calculus with
+`D = {1, ω}`, not yet done.
+
+**Backtrack from `(K1)` at two defects, middle record, wall pair.** Depth `= M + v_π(D(F))`, `D(F) = K − Σ_(a∈F) ρ_F(a) V_a`.
+(A) *Canonical law* `[M]`: `v_π(K) = 3M/2 − 6` for `N ≥ 128`, i.e. `v_2(Σ_(j ≤ M/2) (−1)^j Π_(l<j) cot(πl/N)) = 5M/2 − 6` (§3.2.67);
+measured to `N = 1024`. In the `T`-expansion `2K = −i Σ_T 2^|T| q_T [max T]_i` only `|T| = 1, 2` lie below the target (`|T| = 3` sits at
+`≥ 3M − 6`), so the law is a two-layer cancellation identity between `Σ_l [l]_i q_l` and `Σ_(l<l′) [l′]_i q_l q_(l′)`, `q_l = ζ^l/(1 − ζ^l)`.
+Not proved; tractable.
+(B) *Window laws* `[P]`: the columns `V_x ≡ Φ(x)`, the quadratic coefficients by class (§3.2.48, §3.2.64), the odd-multiplicity law for the
+weights (§3.2.66), the floor theorem (§3.2.53). Proved.
+(C) *Plateau* `[P mod A]`: every conjugation-symmetric flip set has depth exactly `D_can` (§3.2.61, §3.2.64). Proved modulo (A).
+(D) *Escape* `[missing]`: `sup_F v_π(D(F)) < ∞` with an explicit bound. Sub-steps:
+  (D1) pair-sum regime, linear mod `2`: rank `M/8 + 1` per rung, one new equation per `4·2^j` digits `[M]`; provable from `t^x/[x]_(t²)`
+  and its Frobenius twists (Lucas submasks), not yet written out;
+  (D2) the carry's digit string against that span `[M]`: at `N = 128` the pair-sum regime alone reaches the top `160`; needs the law of
+  `K`'s digits (task CS) and (D1);
+  (D3) the quadratic regime above `5M/2 − 3` `[missing]`: the Boolean quadratic `2K − 2⟨τ, V⟩ + 4 τ^T Ψ τ`, `Ψ` the divided differences of
+  `V`, reaches `≥ 406 = 5M/2 + 86` at `N = 256` and its top is not a pair-sum object. **No technique exists in this note to bound the
+  maximal `2`-adic valuation of an explicit Boolean quadratic over the cube**; every method tried (symmetrisation, mirror, rank of the
+  linear layer, Parseval, norms) is either closed or stops at the quadratic layer.
+  (D4) cubic cut-off `v_π(L_3) ≥ 3M + 60 > top` `[M]`; provable by the class valuations of five-defect canonical records in the window.
+(E) *Other open pairs and `d ≥ 3`* `[missing]`: the same architecture one level up; the recursion in defects (§3.2.62) says the
+`τ`-dependent depth at `d` defects is governed by the canonical records at `d + 1, d + 2` defects, so (A)–(D) recur at every level.
+
+**What the missing technique must do.** Given an explicit element `K` and explicit vectors `V_a`, `Ψ(a,b)` of `Z[ζ]` (words in the
+Cayley units `u_l` with the relations of §3.2.67), bound `max_(τ ∈ {0,1}^g) v_π(2K − 2⟨τ,V⟩ + 4 τ^T Ψ τ)` by a function of `N`. The linear
+part is understood (digit matrices, ranks, Frobenius twists); the quadratic part is where the deepest sections live from `N = 256` on.
+Candidate directions not yet tried: (i) linearise the quadratic layer in the pair variables `τ_a τ_b` and bound the rank of the joint
+digit matrix of all `Ψ(a,b)` in the window, which gives an upper bound on the number of digits any `τ` can match before the system's
+dimension is exhausted, a bound of the type `top ≤ 5M/2 + c·(dimension of the quadratic span)`; (ii) exploit that `Ψ` is the divided
+difference of `V`, so the quadratic form is `−Σ_(a<b) (ζ^a + ζ^b) τ_a τ_b V[a,b]` up to a multiple of the linear layer, a Hankel-type form
+in the column function, whose rank over `Z[ζ]/π^d` may be controlled by the degree of the polynomial `g` with `V_a = ζ^a g(ζ^a)`
+(`deg g = r − 1`): a Boolean quadratic built from a polynomial of degree `r − 1` on `M − 2` nodes cannot match an arbitrary element to
+more digits than its rank allows; (iii) the `2`-adic limit of §3.2.52 for fixed `r`, where all three objects are `N`-free series and
+`d*(r)` is a question about `F_2[[s]]`.
+
+**Honest status.** The structured half is not closed. What is closed: the reduction to `D(F) ≠ 0`, every statement about the linear
+layer, the plateau, the floor, all cases with `v_2(r+1) ≤ 2` at two defects, and the identification of the exact object whose
+nonvanishing is the conjecture. What is measured and credible: the canonical law, the rank laws, the cubic cut-off. What is missing is
+(D3) and its analogues one defect-level up. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
