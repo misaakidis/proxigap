@@ -1,3 +1,13 @@
+## 2026-10-24 — Quantum inspiration: the Bernoulli-convolution state has amplitude `𝒩/3^{d/2}` at 0, norm `pairs/3^d`, QFT amplitudes `F(ξ)/(p^{h/2}3^{d/2})`, sampling probabilities `F²` (Fejér); the lemma is an amplitude, Grover `2^{0.79d}`; structured = abelian HSP, free = dihedral/lattice; Biasse–Song computes the class-group shadow, CDW reaches `2^{Õ(√d)}` against gap 3.82 (conditional note §9.34, harness `o026xq`)
+
+**Result `[P]`/`[D]`:** exact state identities at the horizon; Fourier sampling sees only `F²` (second moment, proved), the signed sum is an amplitude of
+size `3^{−d/2}` (quantum counting `Θ(ε^{−1}√(M/k))`: `2^{406}` at `d = 512`). Free accidents have trivial stabiliser (not hidden-subgroup-periodic). Quantum
+number theory (Hallgren, EHKS, Biasse–Song) computes `Cl(Q(ζ_{2^s}))`, the class of `𝔭` and principality of `𝔞_W` at every level in quantum polynomial
+time: settles the knife edge everywhere, constrains nothing above; ideal-SVP (CDPR, CDW: Stickelberger + log-unit lattice of `Z[ζ_{2^n}]`) reaches factor
+`2^{Õ(√d)}` against the needed ~1; search gains only `0.292 → 0.265`; no quantum certificate for constant gap. Gauss-sum estimation / BQP-complete
+partition-function approximations are at polynomial precision, the lemma needs `3^{−d/2}`; quantum REM has a first-order transition.
+**Do not repeat:** quantum estimation of the direction sum; Fourier sampling for the first moment. The prize is not proved.
+
 ## 2026-10-24 — The lemma as NP: TERNARY-KERNEL is NP-complete (reduction from Equal Subset Sum, `h = 1`, `p > 2Σw`); the instance is a constant-gap SVP (gap 3.82) below the coNP certificate threshold `√d` (Aharonov–Regev); any proof must use the progression (conditional note §9.33, harness `o026xp`)
 
 **Result `[P]`/`[D]`:** Theorem 1: ternary kernel of an `h × d` matrix mod `p` is in NP and NP-complete for `h = 1` (certificate `t`; Equal Subset Sum with

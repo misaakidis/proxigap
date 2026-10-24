@@ -1964,6 +1964,49 @@ about Rule 30 inversion; it is based on the conjectured answer to one instance o
 
 **Status.** Two theorems and a proposition about the problem's complexity; the lemma itself unchanged. The prize is not proved.
 
+### 9.34 Inspiration from quantum algorithms: the lemma is an amplitude, Fourier sampling sees only the Fejér side, and the quantum number-theory toolkit computes the class-group shadow without reaching the gap (2026-10-24) `[P]` for the identities, `[D]` for the readings
+
+**The state `[P]`.** Put the pushforward measure of §9.31 into a register: `|ψ⟩ = 3^{−d/2} Σ_t |Vt mod p⟩` on `F_p^h`, the Bernoulli-convolution state of
+the orbit. Then, exactly (harness `o026xq`, `N = 16`, `p = 97, 113`, `W = {1, 3}`):
+> `⟨ψ|ψ⟩ = (pair count)/3^d`, `⟨0|ψ⟩ = 𝒩/3^{d/2}`, `QFT|ψ⟩ = p^{−h/2} 3^{−d/2} Σ_ξ F(ξ)|ξ⟩`, `Pr[ξ] = F(ξ)²/(p^h · pairs)`.
+The lemma says the amplitude at `|0⟩` is exactly `3^{−d/2}`. Fourier sampling of the state returns directions with probability proportional to
+`F(ξ)²`, the positive Fejér kernel of §9.30, the second moment, the proved side; it never sees the signed sum `Σ_ξ F(ξ)`, which is an amplitude.
+Reading that amplitude is amplitude estimation to precision `3^{−d/2}`, i.e. quantum counting with `Θ(ε^{−1}√(M/k))` queries at `k = 1`: `3^{d/2} = 2^{0.79 d}`,
+`2^{406}` at the first open level. Quantum mechanics separates the problem exactly where the dictionary does: probabilities are the Fejér side,
+observable; the lemma is interference, an amplitude of size `3^{−d/2}`.
+
+**Hidden subgroups `[P]`+`[D]`.** The page's abelian hidden-subgroup problem is solved by Fourier sampling; the structured family is exactly the
+family of indicators periodic under a subgroup of `Z/N`, so it is what Fourier sampling finds (Simon, Shor). A free accident is periodic under no
+subgroup (checked: the `64` accidents at `p = 97`, `W = {1}` have trivial stabiliser). The page's dihedral case, "no efficient algorithm is known,
+which would solve certain lattice problems", is our regime: an accident is a short vector in an ideal lattice (§9.10, §9.33), and the dihedral coset
+problem is where lattice problems sit on the quantum side (Regev's reduction of unique-SVP, Kuperberg's subexponential sieve). The free shell is,
+quantumly as classically, outside the structure that Fourier methods detect.
+
+**The quantum number-theory toolkit `[D]` with citations.** The page lists Pell's equation and testing principality of an ideal among the abelian
+hidden-subgroup problems; the algorithms are Hallgren's (unit group and principal ideal problem of real quadratic fields), extended to unit groups
+of arbitrary number fields (Eisenträger–Hallgren–Kitaev–Song 2014) and to class groups and the principal ideal problem in arbitrary degree
+(Biasse–Song 2016). So the class-group shadow of §9.11–§9.12, "groups no one can compute" at degree `512` and above, is computable in quantum
+polynomial time at every level: the class of `𝔭` in `Cl(Q(ζ_{2^s}))` for `s ≤ 32`, and the principality of `𝔞_W` (lane item 15 and its analogues). It
+settles the knife edge at every prime; above the knife edge principality constrains nothing (§9.12). The quantum algorithms for short vectors in
+ideal lattices use precisely the campaign's objects, the Stickelberger ideal and the log-unit lattice of the cyclotomic units in `Z[ζ_{2^n}]`
+(Cramer–Ducas–Peikert–Regev 2016 for short generators, Cramer–Ducas–Wesolowski 2017 for ideal-SVP), and they reach approximation factor
+`2^{Õ(√d)}`: against the constant gap `3.82` this is `√d = 23` at `d = 512` and `46 341` at the prize conductor in the exponent, exponentially short. The
+Pell pair `(T_0, T_1)` of §9.24 is a Pell-type object the quantum toolkit would handle if it were a unit-group question; it is a ternary-coefficient
+question, which it is not. On the search side the gain is the sieving exponent, `2^{0.292β}` to `2^{0.265β}` (§9.23); certification, the prize, is
+addressed by no quantum algorithm (GapSVP certificates, classical or quantum, start at gap of order `√d`, §9.33).
+
+**Estimation of sums `[D]`.** The page's Gauss-sum estimation (van Dam–Seroussi) estimates exponential sums "to polynomial precision in polynomial
+time"; the direction function is a product of cyclotomic units (§9.24), not a Gauss sum, and the precision the lemma needs is `3^{−d/2}` relative,
+exponentially small, as for the BQP-complete additive approximations of partition functions (Jones polynomial, Ising): the Lee–Yang ensemble of
+§9.14 is in that class, at the wrong precision. Fourier fishing finds the directions with large `|F(ξ)|`, the tilted ones, efficiently; the lemma is
+the signed sum over all of them. Adiabatic and QAOA approaches optimise the number-partitioning energy of §9.15, whose landscape is the random
+energy model, where the quantum version has a first-order transition and exponential time (Jörg–Krzakala–Kurchan–Maggs 2008).
+
+**Reading.** The quantum view adds one exact sentence and one map. The sentence: the lemma is an amplitude, and every efficiently observable
+quantity is a probability, i.e. a second moment, i.e. the proved side. The map: the structured family is the abelian hidden-subgroup problem, the
+free shell is the dihedral and lattice regime, and the quantum number-theory algorithms compute the class group and unit group of the problem's
+own rings, which decides the knife edge and nothing above it. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
