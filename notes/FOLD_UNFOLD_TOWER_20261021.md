@@ -2339,6 +2339,42 @@ closing argument must therefore bound the depth of odd-symmetric sets with free 
 with the odd rung frozen, which is the fold recursion of §3.2.53 with the symmetric odd rung as the induction's constant. The prize is not
 proved.
 
+### 3.2.60 The odd-symmetric reduction: phases cancel, the quarter-set form, the recursion term `ρ_(M/4) · e_mid(A_0)`, and the corpus law as the fixed point of `D(N) = M/2 + 2D(M)` `[P]` + `[T]` + `[D]`
+
+**Setting.** Middle record `r = M/2 − 1` of a wall set `A = A_0 ⊔ ζG_1` (§3.2.53), with the odd rung symmetric as MR requires at depth:
+`conj(ζG_1) = ε ζG_1`, `ε = ±1`, i.e. `conj(G_1) = ε ζ_M G_1`. The involution `ι(z) = ζ_M^(−1) conj(z)` of `μ_M` (`ι(ζ_M^b) = ζ_M^(−1−b)`)
+has no fixed points and commutes with `z ↦ −z`, so the `ε = 1` symmetric complete sections are `G_1 = H ⊔ ι(H)` with `H` one point from
+each `ι`-orbit of antipodal pairs: `2^(M/4)` of them (the sixteen free odd bits at `N = 128`); `ε = −1` is `G_1 = H ⊔ −ι(H)`.
+
+**Phases cancel `[P]`.** `conj(e_j(G_1)) = e_j(ε ζ_M G_1) = ε^j ζ^(2j) e_j(G_1)`, so `ρ_j := ζ^j e_j(G_1)` satisfies `conj(ρ_j) = ε^j ρ_j`:
+real for `ε = 1`, and for `ε = −1` real or imaginary with the parity of `j`. Hence
+`e_r(A) = Σ_j ζ^j e_j(G_1) e_(r−j)(A_0) = Σ_(j=1)^(M/2) ρ_j · e_(r−j)(A_0)`,
+**a combination of the records of the even part `A_0 ∈ 𝒲(M)` with real (or `i^j`-twisted) coefficients**: the symmetric odd rung
+contributes no phase. In quarter-set form, with `Q = ζH` (`M/4` odd-exponent points) and `A_odd = Q ⊔ ε conj(Q)`,
+`Σ_j ρ_j X^j = E_Q(X) · E_(ε conj Q)(X)`, so `ρ_j = Σ_i e_i(Q) · ε^(j−i) conj(e_(j−i)(Q))` is the (twisted) autocorrelation of the
+quarter set's records, and `E_A = E_(A_0) · E_Q · E_(ε conj Q)`.
+
+**Valuations of the terms `[P]`.** `v_π(ρ_j) = v_π(e_j(G_1)) = M − 2^(v_2 j + 1)` for `0 < j < M/2` (full-base theorem at conductor `M`),
+`ρ_(M/2)` a unit. The index `r − j = M/2 − 1 − j` of `A_0`'s record is even for odd `j` (unit records), `≡ 1 (mod 4)` for `j ≡ 2 (mod 4)`
+(valuation `M/2`), and `≡ 3 (mod 4)` for `j ≡ 0 (mod 4)` (the open records of `A_0`, its own ladder). The term `j = M/4` is distinguished:
+`ρ_(M/4) · e_(M/4−1)(A_0)`, **the quarter record of the symmetric odd rung times the middle record of the even part**, with
+`v_π(ρ_(M/4)) = M − M/2 = M/2`. So `e_mid(A) = ρ_(M/4) e_mid(A_0) + Σ_(j ≡ 0 (4), j ≠ M/4) ρ_j e_(r−j)(A_0) + (odd and ≡ 2 terms)`.
+
+**The recursion in the data `[T]` + `[D]`.** MR's exact flag on `M_odd` at `(128, 31)` has levels `124, 132, 140, 148, 152, 156, 160` (and
+`154`), and the `(64, 15)` ladder has levels `46, 50, 54, 58, 60, 62, 64`: **`level_128 = 2 · level_64 + 32 = 2 · level_64 + M/2`** for every
+listed level except `154`, and the flag on `M_odd` is "the `(64, 15)` odd-rung flag moved up one rung", i.e. the depth on the symmetric
+locus does not depend on the quarter set `Q` and reads the ladder of `A_0`. This is the statement
+`v_π(e_mid(A)) = M/2 + v_π(e_mid(A_0))` (`π = π_N` on both sides; `v_(π_N) = 2 v_(π_M)`),
+i.e. the recursion term dominates and the other `j ≡ 0 (mod 4)` terms (which individually can be shallower, e.g. `j = M/4 ± 4` at
+`v_π(ρ_j) + v_π(e_(r−j)(A_0)) = (M − 8) + 2M′` with `A_0`'s quarter-type records at their constant depth `M′`) cancel among themselves.
+Iterating, `D(N) = M/2 + 2 D(M)` with `D(32) = 24` gives `D(64) = 64`, `D(128) = 160`, `D(256) = 384`: **the corpus law
+`(M/2)(log₂ M − 1)` is the fixed point of the symmetric recursion**, the maximum over the pair-sum slice (PS), attained with `A_0`
+maximal at the lower conductor. At `N = 256` the true maximum `≥ 406` exceeds `384`: there the recursion term no longer dominates for the
+deepest sets, which are odd-equal but reach further through the `j ≡ 0 (mod 4)` terms with `A_0` not maximal, the non-pair-sum
+coordinates of MR. So the recursion is the structure of the pair-sum slice, exact there through `N = 128`, and the general argument
+has to control the full sum over `j ≡ 0 (mod 4)` of `ρ_j e_(r−j)(A_0)`: the autocorrelation of the quarter set against the open records
+of the even part, one rung down. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
