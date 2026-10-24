@@ -4130,6 +4130,41 @@ that at small `k` global coincidences can replace the involution; the central in
 Task PR2: the sample at `N = 128` (phase at the lower-middle index of punctured top and random sections), and for the `128` sporadics at `N = 32`
 the structure of their product distributions in form (iii), to see which coincidence replaces the involution there. The prize is not proved.
 
+### 3.2.104 Towards central phase rigidity: the equal-depth lemma (a root-of-unity phase with `w ≠ ±1` forces the two one-flip neighbours to have equal depth and a Cayley-unit ratio, impossible for an odd puncture by the floor theorem), the `μ_8` constraint on the column's phase, and the reconstruction form of the statement, which identifies the low-index sporadics as the homometric (Selfridge–Straus, beltway) phenomenon `[P]` + `[D]`
+
+**Equal-depth lemma `[P]`.** Let `H = G ∖ g`, `e = e_(r−1)(H)`, and suppose `e = ζ^j conj(e)`. With `w := g ζ^j/Π(H) ∈ μ_N`, the two neighbours
+`G_± = H ∪ {±g}` have `e_r(G_±) = Π(H) conj(e)·(1 ± w)`. If `w ≠ ±1`, write `w = ζ^k` with `k ∉ {0, M}`; then `v(1 + w) = v(1 − w) = 2^(v_2 k)`, so
+**`depth(G_+) = depth(G_−) = v(e) + 2^(v_2 k)` and `e_r(G_+)/e_r(G_−) = (1 + ζ^k)/(1 − ζ^k) = u_k`, a Cayley unit.** By the floor theorem with equality
+(§3.2.81), if `g` has odd exponent then exactly one of `G_±` has odd flip parity and depth exactly `3M/2 − 2`, the other depth `≥ 3M/2`; so
+**for an odd puncture `g`, a root-of-unity phase forces `w = ±1`, i.e. one of the two neighbours is a zero** (`w = −1`: `e_r(G_+) = 0`). This
+explains why both quarter families of §3.2.103 have even `g` (`g` in the classes `M/4`, `3M/4`), and reduces the odd-puncture case of phase
+rigidity to `(K1)` itself: for odd `g` the phase is a root of unity iff a neighbour is a zero. The even-puncture case is where the content is.
+Also, from the flip expansion `e_r(G_+) − e_r(G_−) = 2ge`: in the equal-depth case the two neighbours agree to `M − 2^(v_2 k)` digits beyond
+their common depth, i.e. the depth gap between a section and its one-flip neighbour is governed by `v(u_k − 1)` — a Cayley-unit ruler on
+the cube's edges.
+
+**The `μ_8` constraint `[P]`.** For any section, the column `V_g = g·e_(r−1)(G ∖ g)` satisfies `V_g ≡ C_g (mod π^(M−2))` for odd `g`, where `C_g = (1−i)
+i^ε ζ^g (i + ζ^g)/((1 − ζ^g)(1 + ζ^(2g)))` is the canonical closed form (§3.2.86), and `C_g ∈ μ_(2N)·R` since each factor is a real multiple of a
+`2N`-th root of unity (`i + e^(iφ) = e^(i(π/4 + φ/2))·2cos(π/4 − φ/2)`, etc.). If `V_g ∈ μ_(2N)·R` as well, then `V_g/C_g = 1 + O(π^(M/2))` is a real
+multiple of some `ω ∈ μ_(2N)`, and comparing with the conjugate gives `ω² ≡ 1 (mod π^(M/2))`, hence `ω ∈ μ_8`: **the phase of a column relative to
+the canonical column is an eighth root of unity whenever it is a root of unity at all.** The `2`-adic closeness of all columns to the
+canonical one pins the archimedean phase to eight values.
+
+**The reconstruction form `[P]` + `[D]`.** Since `e_k(λ·conj H) = λ^k conj(e_k(H))` for any `λ`, the phase condition `e_k(H) = ζ^j conj(e_k(H))` says
+**`e_k(H) = e_k(λ·conj H)` for any `λ ∈ μ_(2N)` with `λ^k = ζ^j`** (such `λ` exists since `k = r − 1` is even). So phase rigidity at index `k` is the
+statement that **two pair-free sets with the same `k`-th record, one a rotated reflection of the other, coincide** — a reconstruction
+statement about the signed `k`-subset-product distribution, and it follows from the injectivity of `H ↦ e_k(H)` on the relevant class of sets
+(sections of `μ_(2N)` with wall-type missing classes). Reconstruction of a set from its `k`-subset sums is the Selfridge–Straus problem: for
+real sets, the multiset of `k`-subset sums determines the set except for finitely many sizes `n` depending on `k`, the exceptions for `k = 2`
+being exactly `n = 2^m` (homometric sets, the beltway problem on `Z/N`). **The low-index sporadics of §3.2.103 (`k = 2, 3`, `N = 32`) are this
+phenomenon**: small-`k` subset sums do not determine a set on a cyclic group of `2`-power order; the central index `k = (n − 1)/2` is where the
+subset sums are a complete invariant, which is what the measured rigidity says. The proof of central phase rigidity is therefore a
+reconstruction theorem for the central signed subset-product distribution of a pair-free set, and the `2`-adic input available for it is
+the one-unit structure (`g_1(H) = (1 − i)γ_G − g`, a unit) and the fixed closed forms. Task PR3 (added to PR2): test the injectivity of
+`H ↦ e_(r−1)(H)` on all punctured wall sections at `N = 32` (collisions `e(H) = e(H′)`, `H ≠ H′`), and on sections themselves `G ↦ e_r(G)`; if the
+central record is injective the rigidity follows for `λ ∈ μ_N`, and the `μ_(2N) ∖ μ_N` case is the same question across the two cosets. The
+prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
