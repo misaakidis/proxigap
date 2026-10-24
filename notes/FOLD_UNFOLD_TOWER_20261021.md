@@ -3467,6 +3467,48 @@ same pairing calculus as for the full sum, now with a cut at `l`), the convoluti
 3M/2 − 5` (two `q`'s, `v ≥ 3M/2`, times a doubly cut tail). With it: the canonical law, the plateau theorem unconditional, the constants of
 the flag zero below `5M/2 − 6` and known there, and `(K1)` for the mirror-symmetric sections outright. The prize is not proved.
 
+### 3.2.87 The first-block flag in closed form: the odd flip sum `λ_F` is `F_2`-linear in the flip set, the readout is Artin–Schreier, and the rank law of (D1) is the symmetry `1/β_x` under `x ↦ M − x` (constant term only) and `x ↦ x + 2^j` (to order `2^j − 3`): at most one new condition per four digits; the deep sections' rigid class patterns are the balance conditions; what the second block needs `[P]` + `[D]`
+
+**The first block as a linear system `[P]`.** By §3.2.83–86, for `d < 2M − 4`: `depth(F) ≥ d` iff `λ_F² + λ_F ≡ 0 (mod s^(d − 3M/2))`, and for `|F_o|`
+even this is `λ_F ≡ λ_F(0) (mod s^(d − 3M/2))`, i.e. **the coefficients `c_p(λ_F)` of `s^p`, `1 ≤ p < d − 3M/2`, vanish.** Since `λ_F = Σ_(x∈F_o) 1/β_x`
+is `F_2`-linear in the indicator of `F_o`, the conditions are linear: `Σ_(x∈F_o) c_p(1/β_x) = 0`. The even flips are free below `2M − 4`. So
+`L_d ∩ {|F_o| even}` is the kernel of the `(d − 3M/2 − 1) × (M/2)` matrix `[c_p(1/β_x)]_(p, x odd)` (times the free even cube), and the rank law of
+(D1) is the rank of this matrix as a function of `P = d − 3M/2 − 1`.
+
+**Two symmetries `[P]`.** (i) `β_(M−x) = β_x/t^x + s^M t^(−x)`, so `1/β_(M−x) ≡ t^x/β_x = 1/β_x + 1 (mod s^(M−2))`: **`x` and `M − x` have the same
+coefficients `c_p` for all `1 ≤ p < M − 2`; they differ only in the constant term.** (ii) `β_(x+2^j) = β_x + t^x s^(2^j)`, so `1/β_(x+2^j) = 1/β_x +
+t^x s^(2^j)/β_x² + …`: **`x` and `x + 2^j` agree to order `2^j − 3`**, and two odd `x, x′` with `v_2(x − x′) = j′` differ first at order exactly
+`2^(j′) − 2`. Since `2^j | M`, (i) and (ii) together say that for `P ≤ 2^j − 3` the vector `(c_1(x), …, c_P(x))` depends only on the class of
+`±x` in `(Z/2^j)^×`, of which there are `2^(j−2)`. Hence
+**`rank(P) ≤ 2^(j−2)` for `P ≤ 2^j − 3`: the number of independent conditions on the odd flips grows by at most one every four digits,**
+which is the measured law "one new equation per `4` digits, rank `M/8 + 1` on the odd rung" (§3.2.50–51, §3.2.68 (D1)) as an upper bound;
+equality (the `2^(j−2)` class vectors independent) is measured and is the statement that no even sum of class representatives
+`Σ_(x∈S) 1/β_x` has order `> P`. Frobenius twists give the even rungs: `1/β_(2x) = 1/β_x²` doubles every order, so the `2 (mod 4)` columns (which
+enter at `2M − 4`) obey the same law with spacing `8`, and so on down the rungs — the Frobenius-twist structure of §3.2.50.
+
+**Dimension of the first-block flag `[P]` + `[M]`.** With `rank(P) = ⌈(P+3)/4⌉`-type growth, `dim L_(3M/2 + P) = (M/2 − 2) + (M/2 − rank(P)) − 1`
+(even flips free, odd flips constrained, the parity `|F_o|` even), reaching about `7M/8 − 2` at `2M − 4`; the four digits `2M − 4 .. 2M − 1`
+add the parity of `F_(2 mod 4)` and three more affine conditions (§3.2.86), so `dim L_(2M) ≈ 7M/8 − 6` (`≈ 106` at `N = 256`), to be compared with
+the measured `69` at `384` and `62` at `406`: the second block costs about `40` dimensions over `150` digits, i.e. the quadratic regime takes
+roughly one condition per four digits as well.
+
+**The rigid patterns of the deep sections `[P]` + `[D]`.** `λ_F ≡ λ_F(0) (mod s^(M/2 − 4))` means: for every `j ≤ log₂(M/2) − 1`, the odd flips are
+balanced on every class `±x (mod 2^j)` in the sense that the class sums of the vectors `c_p(1/β_x)` cancel; by (ii) the leading
+obstruction between two classes with `v_2(x − x′) = j′` is at order `2^(j′) − 2`, so the conditions are ordered by the dyadic distance: first
+the parity of `|F_o|` (order `−2`), then equal counts on `{x ≡ 1 (4)}` and `{x ≡ 3 (4)}` up to sign (order `2`), then the classes mod `8` (order
+`6`), and so on. This is exactly the measured necessary structure of the deep sections, "all odd pair sums equal, mirror on half of each
+even rung" (§3.2.59, §3.2.62, §3.2.74): **the deep sections are those whose odd flip set is balanced on the dyadic tree of residue
+classes, read through `1/(1 + t^x)`.** The plateau sections (`F = −F`) satisfy every balance condition trivially by (i), which is the first
+block's part of the plateau theorem.
+
+**What the second block needs `[D]`.** On `L_(2M)` the digit at relative position `p` of the second block is the `s^p`-coefficient of
+`(K − Σ_(x∈F) V_x)/2 + Σ_(a<b∈F) Ψ(a,b) (mod 2)`. The first term needs the second `2`-adic digit of the carry and of the columns, i.e. `K` and `V_x`
+modulo `4`: the carry's second digit is `K` at positions `M .. 2M − 1`, zero below `3M/2 − 6` and then the string `00111111 00111111 11 …`
+(§3.2.86, a mod-`4` lift of the skeleton beyond the reach of the `F_2` model, the next thing to derive); the columns' second digits are the
+corrections `h_j c_k` of §3.2.86 (odd `x`, from `M − 2`) and the exact forms for even `x`. The quadratic term is the divided-difference form
+`Ψ(x,y) = V_x − ζ^x V[x,y]` (§3.2.63) with the class law of §3.2.64, restricted to the pieces, where it is measured to stay affine for `15`
+further digits. The inconsistency lemma lives in this block and the next; the first block is now closed. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
