@@ -1,3 +1,11 @@
+## 2026-10-24 — Ethereum's STARKs at the proved radius: `HeightsProved` regime in `crystalline`, opt-in heights band in the linter (`notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md`, harness `o026xo`)
+
+**Result:** `δ_H = 1 − ρ − log₂(n/2)/(2b)` with `b` the bits of the prime holding the domain; it beats Plonky3's Johnson setting only when
+`b > log₂(n/2)/(2(√ρ − ρ))` (45.9 bits at `2^{20}`, ρ = ½). BabyBear quintic (the repo's Ethereum spec) and KoalaBear EF4: **no gain** at `n ≥ 2^{20}`
+(the code keeps Johnson). Goldilocks cubic: 205 vs 298 queries at `2^{20}`, ρ = ½ (17–31 % fewer over `2^{20}`–`2^{24}`, rates ½–⅛), commit ≥ 133.8 bits.
+254-bit fields: 143–147 vs 298. Code: `rust/crystalline/src/security.rs` (5 tests), `linter/stark_lint.py --accept-heights` (selftest extended). Caveats:
+not Lean-checked; tube factor τ unpinned (default 2); extension-field tube reduction `[D]`. The prize is not proved.
+
 ## 2026-10-24 — The lemma in ternary: window sums = the balanced-ternary integer re-read in base `a^k`; `3 ∈ μ_N` ⟹ count `2⌊(3^d−1)/(2p)⌋ + 1`; Gelfond identity; `κ = (h/d) log₃ p = 2.513` trits per trit; signs = first ternary digits of `u_e/p`; even number of 1-digits per period (conditional note §9.32, harness `o026xn`)
 
 **Result `[P]`/`[C]`:** `t ↔ n = Σ t_e 3^e`; `T_t(a^k) = Σ dig_e(n) a^{ke}` (transliteration); with `a^k = 3` the count is `#{p | n} = 2⌊(3^d−1)/(2p)⌋ + 1`

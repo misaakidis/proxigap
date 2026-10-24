@@ -1,0 +1,224 @@
+//! FRI parameter selection under three proximity regimes, including the heights-proved one.
+//!
+//! Deployed Ethereum-facing STARK stacks (Plonky3 and what builds on it) choose the FRI
+//! proximity radius `delta` from an assumption enum `{UniqueDecoding, JohnsonBound,
+//! CapacityBound}` and derive the query count from it. The capacity setting rests on a
+//! conjecture that is now known to be false near capacity. This module keeps the two
+//! proved settings and adds a third, [`SecurityAssumption::HeightsProved`]:
+//!
+//! > For a Reed–Solomon code on a 2-power domain `mu_n` inside a prime field of `b` bits,
+//! > the line-free count equals its characteristic-zero value at every level of the domain
+//! > whenever `delta <= 1 - rho - log2(n/2) / (2b)`
+//! > (`notes/CONDITIONAL_THEOREM_20261022.md` §9.2 knife-edge theorem with §9.7 exact shell
+//! > recursion; `notes/STARK_SAFETY_20261024.md` §§2–3, §9).
+//!
+//! Through the tube reduction (corpus `M.mca_bounded_by_gapped_set_count`) the per-round
+//! mutual-correlated-agreement error is then at most `2^{1/g} * n^tau / q_line`, where
+//! `g = 1 - rho - delta`, `2^{1/g}` bounds the fold-closed (characteristic-zero) sets and
+//! `n^tau` is the tube reduction's polynomial factor, which the corpus does not pin
+//! (default `tau = 2`). `b` is the size of the field that holds the domain; challenges from
+//! an extension enlarge `q_line` but not `b`.
+//!
+//! Consequence: the proved radius beats Johnson only when
+//! `b > log2(n/2) / (2 (sqrt(rho) - rho))`, about 46 bits at `n = 2^20, rho = 1/2`. On
+//! 31-bit fields (BabyBear, KoalaBear) at production domain sizes it does not, and
+//! [`SecurityConfig::recommend`] keeps the Johnson setting. On Goldilocks with a cubic
+//! extension it saves 17–31 % of the queries at `n = 2^20 … 2^24` (rates `1/2 … 1/8`); on
+//! 254-bit fields about half. Numbers: harness `experiments/o026xo_ethereum_fields_proved_delta.py`. Status: proved in the notes with asserted harnesses, not machine-checked in Lean.
+
+use diamantane::field::Field;
+
+/// Which proximity regime the query count is derived from.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SecurityAssumption {
+    /// `delta = (1 - rho) / 2`.
+    UniqueDecoding,
+    /// `delta = 1 - sqrt(rho) - eta`, `eta = sqrt(rho) / 20` (the deployed Plonky3 setting).
+    JohnsonBound,
+    /// `delta = 1 - rho - log2(n/2) / (2 b)`: the line-free count is the characteristic-zero
+    /// count at every level of the domain (heights plus the exact shell recursion).
+    HeightsProved,
+}
+
+/// A FRI configuration to be priced.
+#[derive(Clone, Copy, Debug)]
+pub struct SecurityConfig {
+    /// `log2 p` of the prime field that holds the evaluation domain.
+    pub field_bits: f64,
+    /// `v2(p - 1)`: the largest 2-power domain inside the field.
+    pub two_adicity: u32,
+    /// Challenges are drawn from `F_{p^ext_degree}`; `q_line = p^ext_degree`.
+    pub ext_degree: u32,
+    /// The top FRI layer is `mu_n`, `n = 2^log_n`.
+    pub log_n: u32,
+    /// Rate `rho = 2^-log_blowup`.
+    pub log_blowup: u32,
+    /// Target security `lambda` in bits.
+    pub security_bits: u32,
+    /// Query proof-of-work bits.
+    pub pow_bits: u32,
+    /// The tube reduction's polynomial factor `n^tau`.
+    pub tube_exponent: f64,
+}
+
+impl SecurityConfig {
+    /// A configuration over a concrete base field `F`, with `tau = 2`.
+    pub fn for_field<F: Field>(
+        ext_degree: u32,
+        log_n: u32,
+        log_blowup: u32,
+        security_bits: u32,
+        pow_bits: u32,
+    ) -> Self {
+        SecurityConfig {
+            field_bits: (F::MODULUS as f64).log2(),
+            two_adicity: (F::MODULUS - 1).trailing_zeros(),
+            ext_degree,
+            log_n,
+            log_blowup,
+            security_bits,
+            pow_bits,
+            tube_exponent: 2.0,
+        }
+    }
+
+    /// `rho = 2^-log_blowup`.
+    pub fn rate(&self) -> f64 {
+        (2.0f64).powi(-(self.log_blowup as i32))
+    }
+
+    /// The proximity radius of an assumption, or `None` when it does not apply.
+    pub fn delta(&self, a: SecurityAssumption) -> Option<f64> {
+        let rho = self.rate();
+        match a {
+            SecurityAssumption::UniqueDecoding => Some((1.0 - rho) / 2.0),
+            SecurityAssumption::JohnsonBound => Some(1.0 - rho.sqrt() - rho.sqrt() / 20.0),
+            SecurityAssumption::HeightsProved => {
+                if self.log_n == 0 || self.log_n > self.two_adicity {
+                    return None;
+                }
+                let d = 1.0 - rho - (self.log_n as f64 - 1.0) / (2.0 * self.field_bits);
+                if d > 0.0 { Some(d) } else { None }
+            }
+        }
+    }
+
+    /// Queries so that the query phase contributes at most `2^-lambda`:
+    /// `ceil((lambda - pow_bits) / -log2(1 - delta))`.
+    pub fn queries(&self, a: SecurityAssumption) -> Option<usize> {
+        let d = self.delta(a)?;
+        let bits = (self.security_bits.saturating_sub(self.pow_bits)) as f64;
+        Some((bits / -(1.0 - d).log2()).ceil() as usize)
+    }
+
+    /// Security of the commit phase in the heights regime, in bits:
+    /// `ext * b - 1/g - tau * log_n - log2(log_n)` (per-round bound summed over the rounds).
+    pub fn heights_commit_bits(&self) -> Option<f64> {
+        let d = self.delta(SecurityAssumption::HeightsProved)?;
+        let g = 1.0 - self.rate() - d;
+        Some(
+            self.ext_degree as f64 * self.field_bits
+                - 1.0 / g
+                - self.tube_exponent * self.log_n as f64
+                - (self.log_n as f64).log2(),
+        )
+    }
+
+    /// The heights regime is used only when its radius exceeds the Johnson setting and its
+    /// commit phase meets the security target.
+    pub fn heights_admissible(&self) -> bool {
+        match (
+            self.delta(SecurityAssumption::HeightsProved),
+            self.delta(SecurityAssumption::JohnsonBound),
+            self.heights_commit_bits(),
+        ) {
+            (Some(h), Some(j), Some(c)) => h > j && c >= self.security_bits as f64,
+            _ => false,
+        }
+    }
+
+    /// The proved assumption with the fewest queries: heights when admissible, else Johnson.
+    /// (Johnson's own commit-phase term is not modelled here.)
+    pub fn recommend(&self) -> (SecurityAssumption, f64, usize) {
+        let a = if self.heights_admissible() {
+            SecurityAssumption::HeightsProved
+        } else {
+            SecurityAssumption::JohnsonBound
+        };
+        (a, self.delta(a).unwrap(), self.queries(a).unwrap())
+    }
+
+    /// FRI parameters for [`crate::fri::prove`] under the recommended assumption.
+    pub fn params(&self) -> crate::fri::Params {
+        crate::fri::Params {
+            log_blowup: self.log_blowup,
+            num_queries: self.recommend().2,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use diamantane::field::{BabyBear, Goldilocks};
+
+    #[test]
+    fn goldilocks_cubic_uses_heights() {
+        let c = SecurityConfig::for_field::<Goldilocks>(3, 20, 1, 128, 0);
+        assert_eq!(c.two_adicity, 32);
+        let h = c.delta(SecurityAssumption::HeightsProved).unwrap();
+        assert!((h - 0.3516).abs() < 1e-4, "{h}");
+        assert_eq!(c.queries(SecurityAssumption::HeightsProved), Some(205));
+        assert_eq!(c.queries(SecurityAssumption::JohnsonBound), Some(298));
+        assert!((c.heights_commit_bits().unwrap() - 140.9).abs() < 0.2);
+        assert_eq!(c.recommend().0, SecurityAssumption::HeightsProved);
+        assert_eq!(c.params().num_queries, 205);
+    }
+
+    #[test]
+    fn babybear_quintic_keeps_johnson_at_production_size() {
+        let c = SecurityConfig::for_field::<BabyBear>(5, 20, 1, 128, 0);
+        let h = c.delta(SecurityAssumption::HeightsProved).unwrap();
+        let j = c.delta(SecurityAssumption::JohnsonBound).unwrap();
+        assert!(h < j, "{h} {j}");
+        assert_eq!(c.recommend().0, SecurityAssumption::JohnsonBound);
+        assert_eq!(c.recommend().2, 298);
+    }
+
+    #[test]
+    fn babybear_small_domain_fails_commit_budget() {
+        // delta_H beats Johnson at n = 2^12, rho = 1/4, but the commit phase is 121 bits < 128.
+        let c = SecurityConfig::for_field::<BabyBear>(5, 12, 2, 128, 0);
+        assert!(c.delta(SecurityAssumption::HeightsProved).unwrap()
+            > c.delta(SecurityAssumption::JohnsonBound).unwrap());
+        assert!(c.heights_commit_bits().unwrap() < 128.0);
+        assert!(!c.heights_admissible());
+    }
+
+    #[test]
+    fn large_field_halves_the_queries() {
+        // BLS12-381 scalar field (254.857 bits, v2 = 32), n = 2^20, rho = 1/2.
+        let c = SecurityConfig {
+            field_bits: 254.857,
+            two_adicity: 32,
+            ext_degree: 1,
+            log_n: 20,
+            log_blowup: 1,
+            security_bits: 128,
+            pow_bits: 0,
+            tube_exponent: 2.0,
+        };
+        assert_eq!(c.queries(SecurityAssumption::HeightsProved), Some(143));
+        assert_eq!(c.recommend().0, SecurityAssumption::HeightsProved);
+        // n = 2^32: delta_H = 0.4392 (the prize instance).
+        let top = SecurityConfig { log_n: 32, ..c };
+        assert!((top.delta(SecurityAssumption::HeightsProved).unwrap() - 0.4392).abs() < 1e-4);
+    }
+
+    #[test]
+    fn domain_larger_than_two_adicity_is_rejected() {
+        let c = SecurityConfig::for_field::<BabyBear>(5, 28, 1, 128, 0);
+        assert_eq!(c.delta(SecurityAssumption::HeightsProved), None);
+        assert!(!c.heights_admissible());
+    }
+}

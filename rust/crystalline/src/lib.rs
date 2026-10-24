@@ -41,6 +41,7 @@ pub mod air;
 pub mod fri;
 pub mod haar;
 pub mod merkle;
+pub mod security;
 pub mod sha256;
 pub mod spectrum;
 pub mod tomography;
@@ -67,5 +68,6 @@ pub use tomography::{
     SpectralRow, VerifierView,
 };
 pub use merkle::MerkleTree;
+pub use security::{SecurityAssumption, SecurityConfig};
 pub use sha256::{sha256, Digest};
 pub use transcript::Transcript;

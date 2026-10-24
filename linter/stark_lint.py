@@ -25,6 +25,19 @@ Every verdict is backed by something checkable in this repository:
                    (layers 1-2: PASS). Above the resulting floor the prize's
                    list predicate |Lambda| <= 2^-budget * p^ext provably FAILS.
 
+  GREEN (heights)  OPT-IN (--accept-heights). Paper-proved, NOT Lean-checked:
+                   for delta <= delta_H = 1 - rho - log2(n/2)/(2 log2 p), with
+                   p the prime holding the 2-power domain, the line-free count
+                   equals its characteristic-zero value at every level
+                   (notes/CONDITIONAL_THEOREM_20261022.md 9.2 + 9.7;
+                   notes/STARK_SAFETY_20261024.md 2-3, 9; harnesses o026wr,
+                   o026xg, o026xo). Through the tube reduction (corpus
+                   M.mca_bounded_by_gapped_set_count) the MCA error is at most
+                   2^(1/g) n^tau / q_line, g = 1 - rho - delta; the verdict also
+                   requires 1/g + tau log2 n + budget <= ext log2 p (tau is the
+                   tube reduction's unpinned polynomial factor, default 2).
+                   Beats Johnson only when log2 p > log2(n/2)/(2(sqrt(rho)-rho)).
+
   AMBER (gated)    The band [Johnson, unsafe floor): safety here is exactly
                    the open kernel. The printed delta* estimate is the
                    two-fluid prediction 1 - rho - c/log2(n) with c calibrated
@@ -40,7 +53,7 @@ Usage:
 import argparse
 import sys
 from fractions import Fraction
-from math import lgamma, log2, isqrt
+from math import ceil, lgamma, log2, isqrt
 
 LN2 = 0.6931471805599453
 
@@ -50,6 +63,11 @@ FIELDS = {
     "babybear":   (2**31 - 2**27 + 1, 6),
     "goldilocks": (2**64 - 2**32 + 1, 2),
     "m31":        (2**31 - 1, 4),
+    # large FFT primes (line field = base field): EIP-4844 BLS_MODULUS, Ethereum's
+    # BN254 precompile field, Starknet's STARK field
+    "bls12_381_fr": (0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001, 1),
+    "bn254_fr":   (21888242871839275222246405745257275088548364400416034343698204186575808495617, 1),
+    "stark252":   (2**251 + 17 * 2**192 + 1, 1),
     "f97":        (97, 1),
     "f193":       (193, 1),
 }
@@ -110,6 +128,26 @@ def calibrated_c() -> float:
     return (a0 / n - float(rho)) * log2n
 
 
+def heights_delta(p: int, log2n: int, rho: Fraction):
+    """delta_H = 1 - rho - log2(n/2)/(2 log2 p), or None if mu_n is not in F_p."""
+    if v2(p - 1) < log2n or log2n < 1:
+        return None
+    return 1 - float(rho) - (log2n - 1) / (2 * log2(p))
+
+
+def heights_budget_bits(p: int, log2n: int, rho: Fraction, delta: Fraction,
+                        ext: int, tau: float) -> float:
+    """ext*log2 p - 1/g - tau*log2 n: the bits left for the budget after the
+    fold-closed count 2^(1/g) and the tube factor n^tau."""
+    g = 1 - float(rho) - float(delta)
+    return ext * log2(p) - 1 / g - tau * log2n
+
+
+def queries_for(delta: float, budget_bits: int, pow_bits: int = 0) -> int:
+    """FRI queries so that (1 - delta)^t <= 2^-(budget - pow)."""
+    return int(ceil((budget_bits - pow_bits) / -log2(1 - delta)))
+
+
 def parse_frac(s: str) -> Fraction:
     return Fraction(s)
 
@@ -143,7 +181,8 @@ def band_edge_delta(n: int, k: int, p: int):
 
 
 def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
-         budget_bits: int, field_name: str = "custom") -> int:
+         budget_bits: int, field_name: str = "custom",
+         accept_heights: bool = False, tau: float = 2.0) -> int:
     n = 2 ** log2n
     k = rho.numerator * n // rho.denominator
     if Fraction(k, n) != rho:
@@ -168,6 +207,18 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
     print(f"thresholds: deep = (1-rho)/3 = {deep_delta} = {float(deep_delta):.5f}"
           f"   Johnson = 1-sqrt(rho) ~ {1 - float(rho) ** 0.5:.5f}"
           f"   capacity = 1-rho = {cap_delta} = {float(cap_delta):.5f}")
+
+    dH = heights_delta(p, log2n, rho)
+    jP3 = 1 - float(rho) ** 0.5 - float(rho) ** 0.5 / 20
+    if dH is None:
+        print("heights band: not applicable (no 2-power domain of this size in F_p)")
+    else:
+        print(f"heights band: delta_H = 1 - rho - log2(n/2)/(2 log2 p) = {dH:.5f}"
+              + ("" if dH > 1 - float(rho) ** 0.5 else
+                 "  (below Johnson: no gain at this field size)"))
+        print(f"  FRI queries at {budget_bits} bits: Johnson (Plonky3, eta = sqrt(rho)/20)"
+              f" {queries_for(jP3, budget_bits)}, heights {queries_for(dH, budget_bits)}"
+              if dH > 0 else "")
 
     floor_m = unsafe_floor_agreement(n, k, p, ext, budget_bits)
     floor_delta = None
@@ -245,6 +296,29 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
         print("  Note: this certifies the LIST side; an unconditional protocol-")
         print("  epsilon number is currently proved only in the deep regime.")
         return 0
+
+    if dH is not None and float(delta) <= dH:
+        left = heights_budget_bits(p, log2n, rho, delta, ext, tau)
+        fits = left >= budget_bits
+        g = 1 - float(rho) - float(delta)
+        if accept_heights and fits:
+            print(f"VERDICT: GREEN (heights, paper-proved, NOT Lean-checked) —"
+                  f" delta = {float(delta):.5f} <= delta_H = {dH:.5f}.")
+            print(f"  The line-free count equals the fold-closed count (<= 2^{1 / g:.1f})"
+                  f" at every level; MCA error <= 2^(1/g) n^{tau:g} / q_line"
+                  f" = 2^-{left:.1f} per code.")
+            print("  Backing: notes/CONDITIONAL_THEOREM_20261022.md 9.2 (heights +")
+            print("  2-adic bit) and 9.7 (exact shell recursion); tube reduction")
+            print("  M.mca_bounded_by_gapped_set_count; harnesses o026wr, o026xg, o026xo.")
+            print(f"  tau = {tau:g} is the tube reduction's polynomial factor, not pinned"
+                  " in the corpus: confirm it before deployment.")
+            return 0
+        print(f"note: delta <= delta_H = {dH:.5f}: the heights theorem (paper-proved,"
+              " not Lean-checked) covers this delta;")
+        print(f"  its budget check gives 2^-{left:.1f} against 2^-{budget_bits}"
+              f" ({'fits' if fits else 'DOES NOT FIT: enlarge the extension'});"
+              + (" rerun with --accept-heights to use it." if fits else ""))
+        print()
 
     print(f"VERDICT: AMBER (kernel-gated) — Johnson <= delta"
           + (f" < unsafe floor {float(floor_delta):.5f}." if floor_delta is not None
@@ -328,6 +402,23 @@ def selftest() -> int:
           f"delta=2/5: K = {float(K):.2f} => list <= 12 "
           f"(matches `F97.listSize_le_12_below_johnson`)")
 
+    print("heights band (notes/STARK_SAFETY_20261024.md 9; o026xg, o026xo):")
+    pbls, _ = FIELDS["bls12_381_fr"]
+    check("BLS12-381 delta_H at n=2^32, rho=1/2", heights_delta(pbls, 32, Fraction(1, 2)), 0.4392, 1e-4)
+    check("BLS12-381 delta_H at n=2^20, rho=1/2", heights_delta(pbls, 20, Fraction(1, 2)), 0.4627, 1e-4)
+    pgl, _ = FIELDS["goldilocks"]
+    check("Goldilocks delta_H at n=2^20, rho=1/2", heights_delta(pgl, 20, Fraction(1, 2)), 0.3516, 1e-4)
+    check("Goldilocks heights queries at n=2^20", queries_for(heights_delta(pgl, 20, Fraction(1, 2)), 128), 205, 0)
+    check("Plonky3 Johnson queries at rho=1/2", queries_for(1 - 0.5 ** 0.5 - 0.5 ** 0.5 / 20, 128), 298, 0)
+    good = heights_delta(pkb, 21, Fraction(1, 2)) < 1 - 0.5 ** 0.5
+    ok &= good
+    print(f"  [{'ok' if good else 'FAIL'}] KoalaBear n=2^21: delta_H below Johnson (no gain on 31-bit fields)")
+    good = heights_delta(pm31, 20, Fraction(1, 2)) is None
+    ok &= good
+    print(f"  [{'ok' if good else 'FAIL'}] M31: no multiplicative 2-power domain, band not applicable")
+    check("Goldilocks cubic budget left at delta_H, n=2^20",
+          heights_budget_bits(pgl, 20, Fraction(1, 2), Fraction(3516, 10000), 3, 2.0), 145.2, 0.2)
+
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
 
@@ -344,6 +435,10 @@ def main() -> int:
                     "(default: field-specific)")
     ap.add_argument("--budget-bits", type=int, default=128,
                     help="list budget exponent b in 2^-b * q_line (default 128)")
+    ap.add_argument("--accept-heights", action="store_true",
+                    help="accept the paper-proved (not Lean-checked) heights band")
+    ap.add_argument("--tube-exponent", type=float, default=2.0,
+                    help="polynomial factor n^tau of the tube reduction (default 2)")
     ap.add_argument("--selftest", action="store_true",
                     help="reproduce the audited rows and Lean-anchored numbers")
     args = ap.parse_args()
@@ -361,7 +456,7 @@ def main() -> int:
         ap.error("give --field or --p")
     ext = args.ext if args.ext is not None else default_ext
     return lint(p, args.log2n, args.rate, args.delta, ext,
-                args.budget_bits, name)
+                args.budget_bits, name, args.accept_heights, args.tube_exponent)
 
 
 if __name__ == "__main__":
