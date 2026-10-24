@@ -2052,6 +2052,52 @@ by finite sums of the fixed column series. The theorem above is the case `ν = 2
 `N`: for the middle record `2^ν = M/2` and the window is empty, so the depth is made entirely by the Gaussian corrections (the cotangent
 units `R_k`), where the law `(M/2) log₂ M` lives. The prize is not proved.
 
+### 3.2.53 Fold rigidities: anadromy of the defect kernel, complete-section rigidity at every rung, and the wall recursion; the ladder floors are theorems and the depth law is `m` rungs times `M/2` digits `[P]` + `[D]`
+
+**Three rigidities the fold provides.**
+(R1) *Anadromy of the defect kernel.* In the open regime `u^(r+1) = v^(r+1) =: w`, the kernel `H_s = (u^(s+1) − v^(s+1))/(u − v)` of
+`1/((1+uX)(1+vX))` is anti-palindromic with a geometric twist: `H_(r−s) (uv)^s = −w H_(s−1)` for `1 ≤ s ≤ r` (so `H_r = 0`). Hence for
+**every** complete section `G`,
+`a_r(G) = Σ_(k=1)^((r−1)/2) (−1)^(k−1) H_(k−1) · [ c_(r+1−k)(G) − w (uv)^(−k) c_k(G) ] + (middle term, present iff `u/v` has order exactly
+`2^ν`)`:
+the two-defect record is a weighted sum of anti-palindromic defects of the section's record sequence around `(r+1)/2`, i.e. it tests a
+palindromy of `G` at the wrong centre (`(r+1)/2` instead of the Hermitian centre `M/2`). The pair identity of §3.2.52 is the canonical
+case of this; the `ν = 2` theorem is its first consequence.
+(R2) *Complete-section rigidity at every rung.* Every complete section of `μ_(M/2^j)` has sign-independent record valuations
+(full-base theorem) and the sign enters first through the global flip parity, uniformly in the index (parity-digit lemma, §3.2.47).
+(R3) *The wall recursion.* A wall set at conductor `N` is a wall set at conductor `M` plus a complete section of `μ_M` on the odd
+exponents: `A = A_0 ⊔ ζG_1`, `A_0 ∈ 𝒲(M)`, `G_1 ∈ 𝒞(M)`, and `a_r(A) = Σ_j ζ^j e_j(G_1) a_(r−j)(A_0)`. The odd rung of `A` is `G_1`;
+the deeper rungs of `A` are the rungs of `A_0`, Frobenius-doubled (§3.2.50).
+
+**Theorem (floor of the ladder) `[P]`.** For every wall set at conductor `N` (`M ≥ 8`) and every open `r` (`2^ν ∥ r+1`, `ν ≥ 3`):
+`v_π(a_r(A)) ≥ M + 2^ν − 2`, and if the carry satisfies `v_π(K) > 2^ν − 2` then equality holds iff the odd-exponent flip parity
+`ε_1 = 1`. In particular for the middle record `v_π(a_mid(A)) ≥ 3M/2 − 2` for all signs.
+Proof. `a_r/2 ≡ K − Σ_(x∈F) V_x (mod 2)`. By §3.2.52 (pair identity, `n` even), `K ≡ 0 (mod π^(2^ν − 2))` within the window, so
+`v_π(K) ≥ 2^ν − 2`; by §3.2.48 `v_π(V_x) = 2^(v_2 x)(2^ν − 2)`, minimal exactly on odd `x`, all with leading digit `1`, so
+`Σ_(x∈F) V_x ≡ ε_1 π^(2^ν−2) (mod π^(2^ν−1))`. ∎ (Measured: `46`, `94` as the minima at `(64, 15)`, `(128, 31)`; `38` at `(64, 7)`.)
+Through (R3) the same statement holds one rung down for `A_0` in `π_M`-units, which after doubling is the rung-2 floor
+`M + 2(2^ν − 2)` of `A`; inductively **every rung's floor is a theorem**, and each rung's parity enters at its floor with the unit
+multiplier of §3.2.47 (`Ξ`, measured `v_π(Ξ) = 2^ν − 2`).
+
+**Rung separation and the depth law `[P]` + `[D]`.** For the middle record, write `a_mid(A) = Σ_(j odd) + Σ_(j ≡ 2) + Σ_(j ≡ 0 (4))`
+over `ζ^j e_j(G_1) a_(M/2−1−j)(A_0)`. Odd `j`: `v_π(e_j(G_1)) = M − 2` and `a_(even)(A_0)` is a unit congruent to `[M/2 − j]_i ∈ {1, i}`
+modulo `π^(M/2)`, sign-independent modulo `π^M`; `j ≡ 2`: valuation `≥ 3M/2 − 4`; `j ≡ 0`: `≥ 3M/2`. So up to digit `2M − 3` the record
+depends on the signs **only through the flips of `G_1`** (which enter `e_j(G_1)` at absolute digit `M`), while the flips of `A_0` first
+enter at `(M − 2) + M = 2M − 2`, through the even records of `A_0`. Hence the odd rung of the ladder lives in the window
+`[3M/2 − 2, 2M − 2)` of length `M/2`, and by (R3) the rung of `A_0` lives in the next window of the same length in `π_N`-units, and so
+on through the `m` rungs: **the maximal depth is bounded by `M + m·M/2` if no rung's flips can carry the depth past the entry of the
+next rung**, which is the depth law `(M/2) log₂ M` of the corpus read as `m` rungs of `M/2` digits each. The measured ladders fit
+(`(64, 15)`: odd rung `46..62`, rung 2 from `60`; `(128, 31)`: odd rung `94..154`, rung 2 from `124`), with the windows overlapping
+at their ends.
+
+**The closing shape and the one missing lemma `[D]`.** A telescoping induction over the rungs: at each rung the parity enters at its
+floor with a unit multiplier (proved), the flips of that rung act inside a window of `M/2` digits before the next rung's flips become
+visible (proved), and at the bottom rung the remaining digit is the record of a canonical set in `μ_8`, sign-free and nonzero. What is
+missing is the **within-rung exhaustion lemma**: that the flips of one rung cannot cancel the record beyond the window in which they
+are the only sign-dependent data, i.e. that the odd-rung system `Σ_(x∈F) ω_x ≡ (carry digits)` of §3.2.50 is inconsistent before digit
+`2M − 2` for every `F`, or else leaves a sign-independent nonzero digit there. In the limit language of §3.2.52 it is the finiteness of
+`d*`; in the data it is the constancy of the depth on the top hull. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
