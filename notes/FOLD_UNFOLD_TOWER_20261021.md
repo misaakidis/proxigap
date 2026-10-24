@@ -1842,6 +1842,47 @@ the multipliers' valuations are what they are (`q`-binomial arithmetic of the ca
 `τ`-independent digit left after the last rung. The depth is then bounded by a sum over the `log₂ M` rungs, which is the depth law
 `(M/2) log₂ M`, and the record cannot vanish. None of (i)–(iii) is done beyond rung one. The prize is not proved.
 
+### 3.2.48 New technique: the defect-completion calculus. Exact layer-2 columns of the wall base as products of `q`-integers; the rung structure, the classes and the first digits of HR are theorems `[P]` + `[T]` + `[D]`
+
+**The calculus `[P]`.** For a canonical base with defect set `D` (the removed points as roots of unity) and flip set `F`, the flip-set
+expansion of §3.2.45 reads `a_r(F) = Σ_(S ⊂ F) (−2)^|S| Ψ_r(⊇S)`, and by partial fractions
+`Ψ_r(⊇S) = ζ^(σ(S)) Σ_(t ≥ 0) (−1)^t h_t(D ∪ ζ^S) c^((0))_(r−|S|−t)`, `c^((0))_k = ζ^(k(k−1)/2) [M choose k]_ζ`,
+so **modulo `π^(M/2)` every coefficient is a complete homogeneous symmetric polynomial of the defects together with the flipped points**,
+`Ψ_r(⊇S) ≡ ζ^(σ(S)) h_(r−|S|)(D ∪ ζ^S)`, the Gaussian-binomial corrections starting at `M/2`. When `D` lies in a coset `u μ_(2^j)`,
+`1/Π_(d∈D)(1 − dX) = Π_(η ∈ μ_(2^j), ηu ∉ D)(1 − ηuX) / (1 − (uX)^(2^j))` (**coset completion**), which makes `h_t(D ∪ W)` a
+`2^j`-periodic sum of products of `q`-integers. This is the technique the rung-by-rung proof of §3.2.47 needs: it turns every layer's
+coefficients into explicit `q`-arithmetic.
+
+**Theorem (layer-2 columns of the wall base) `[P]`.** `B = Z/M ∖ {0, M/2}`, `D = {1, i}`, `r ≡ 3 (mod 4)`, `2^ν ∥ r + 1`,
+`n = (r+1)/4`. For `x ∈ B`, `V_x := ζ^x e_(r−1)(ζ^(B∖x))` satisfies
+`V_x ≡ ζ^x · [n]_(ζ^(4x)) · (1 + ζ^x)(i + ζ^x) (mod π^(M/2))`.
+Proof: `1/((1−X)(1−iX)) = (1+X)(1+iX)/(1−X⁴)`, so `h_(r−1)(1, i, w) = Σ_l (w^(r−1−4l) + (1+i) w^(r−2−4l) + i w^(r−3−4l)) =
+(w+1)(w+i) Σ_(l<n) w^(4l) = (w+1)(w+i)[n]_(w⁴)`. ∎ Consequences, all for `v_2(x) + ν ≤ m`:
+(i) `v_π(V_x) = 2^(v_2 x) · (2^ν − 2)`: **the valuation of a column depends only on the `2`-adic valuation of the exponent**, the
+odd exponents being shallowest; for `v_2(x) + ν ≥ m + 1` the column vanishes mod `π^(M/2)`.
+(ii) The leading digit of every `V_x` is `1` (each factor is `π^(2^(v_2 j))` times a unit `≡ 1`).
+(iii) `V_(x+M/2) = −i V_x` exactly (rotation by `i` of `B ∖ x`) and `V_(−x) = conj(V_x)` exactly, so inside a class
+`{x, −x, M/2 ± x}` the columns agree to `M/2` digits beyond the leading one across `x ↔ x + M/2` and in the leading digit across
+`x ↔ −x`: these are the HR classes, and the first equation beyond the canonical depth is the **parity of the flips on the odd
+exponents, at depth `M + 2^ν − 2`**, provided the carry element `K = Ψ_r(B)/2` is zero there.
+
+**Check against HR `[T]`.** `N = 32`: `r = 7` (`ν = 3`): `M + 6 = 22`, the HR level `22`, with the hyperplane "even number of minus
+signs on the odd exponents" and saturation at `24` because the next column digits are again class parities and `K` has digit `1` at
+`8`; `r = 3` (`ν = 2`): the canonical depth is `M`, `K` is a unit while every column is `≡ 0 (mod π²)`, so the depth is `16` for all
+`τ`. `N = 64`: `r = 7, 23` (`ν = 3`): `32 + 6 = 38`, the HR first level; `r = 15` (`ν = 4`): `32 + 14 = 46`, the HR first level.
+`N = 128, r = 31` (`ν = 5`): columns at `30`, `60`, `≥ 120` while `v_π(K) = 154 − 64 = 90 ≥ 64`, so layer 2 is homogeneous (HR:
+`τ = 0 ∈ S2`, `dim 52`), consistent. The digits at which the rungs of HR open are therefore theorems of the calculus.
+
+**The remaining technique `[D]`.** Reduced mod `2`, the columns are explicit polynomials of `F_2[t]/(t−1)^M`,
+`V̄_x = t^x [n]_(t^(4x)) (1 + t^x)(1 + t^(x+M/2)) + (Gaussian-binomial corrections beyond degree M/2)`, the carry element `K̄` is
+explicit, and layer 2 is the statement `K̄ ∈ span_(F_2){V̄_x}`; layer 3 adds `4 Σ_(pairs ⊂ F) Ψ_r(⊇{x, x′})` with
+`Ψ_r(⊇{x,x′}) ≡ ζ^(x+x′) h_(r−2)(1, i, ζ^x, ζ^(x′))` again a coset-completed `q`-expression. What is missing is a **digit-matrix
+theorem**: the `F_2`-span of the column digits, rung by rung, has an explicit basis indexed by the `2`-adic classes, its dimension grows
+by a bounded amount per rung, and the carry element's digit sequence leaves the span at a computable depth (the saturation level, where
+HR sees constant depth on the top hull). That theorem, with the same calculus applied to the quadratic layer, is the two-defect proof at
+`p = 2`; and since every pair-free set is a complete section with a defect set `D`, the same calculus with `D` of any size is the base
+conjecture. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
