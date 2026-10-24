@@ -2419,6 +2419,37 @@ pair flips stop being invisible there (MR) and why the `N = 256` top is not a pa
 linear matching problem in the pair sums of the first two rungs against three digits of the carry, followed by the full quadratic
 layer. The prize is not proved.
 
+### 3.2.62 NM measured: the four-defect law is exact, and above the plateau the record is a Boolean quadratic in the flips whose top is the quadratic layer cancelling the element-choice part of the linear layer `[T]` + `[P]` + `[D]`
+
+**Task NM (scratch `nm_anatomy/`, exact) `[T]`.**
+(1) The four-defect law of §3.2.55–56 is exact: `V_x − V_(M−x) = (ζ^x + ζ^(−x)) e_(M/2−2)(ζ^(B∖{x,M−x}))` in every case, and for every odd `x`
+`v_π(e_(M/2−2)(ζ^(B∖{x,M−x}))) = 3M/2 − 4` (`44, 92, 188`); on the even rungs the value is constant per rung (`N = 256`: `248, 304, 308,
+308, 308` for rungs `1..5`), giving the pair-agreement depths `w = v + 2^(v_2 x + 1)` (`252, 312, 324, 340, 372`).
+(2) The `4518` sections found at depth `406` at `N = 256` have pair-sum vectors in one `8`-dimensional affine family. Odd rung: all
+`32` pairs share one `P` (mirror or not, half each; element choices `50/50`). Even rungs: **exactly half the pairs of each rung are
+mirror**, in a rigid class pattern (rung `1`: two of the four classes `{±2}, {±6}, {±10}, {±14} (mod 32)` with `a_2 + a_14 = 1`; rung `2`:
+units locked with an odd number mirror; rung `3`: `P_8 + P_56 = 1`, `P_24 + P_40 = 1`; rung `4`: `P_16 = P_48`; rung `5`: `P_32 = 1 − P_odd`).
+(3) Loci: `σ ≡ 1` on every rung (`M_all`) gives `314 = D_can` for every element choice (the plateau); PS's section (odd rung mirror,
+even rungs canonical) gives `384` or `380` by one choice parity; at a fixed `406` pair pattern the element choices give `364 (1/2), 372, …,
+404, 406 (1/64)`: six choice parities.
+(4) Layers: with `L_k := Σ_(|S| = k) (−2)^k Ψ(⊇S)`, `v_π(L_3) ≥ 444` and `v_π(L_4) ≥ 572` on every section at `N = 256`, so
+`a_r ≡ L_0 + L_1 + L_2 (mod π^444)`; `L_0 + L_1` is wrong from digit `318–388` on (`= v_π(L_2)`); at the canonical mirror `L_2` enters at
+`378` and lifts `378 → 384`; at the `406`-sections `L_2` and the choice part of `L_1`, `−2 Σ_(P_x = 1) ±(V_(M−x) − V_x)`, both enter at
+`318–388` and **cancel each other through digit `405`**; digits `384..405` of every `406`-section are `0`; the canonical PS mirror is
+`π^384 (1 + O(π^28))`.
+
+**Reading `[P]` + `[D]`.** Above the plateau the record is, modulo the cubic cut-off `v_π(L_3) ≥ 3M + 60`, the Boolean quadratic
+`a_r(τ) ≡ 2K − 2 Σ_x τ_x V_x + 4 Σ_(x<y) τ_x τ_y Ψ(x, y)` on `{0,1}^(M−2)`, with canonical coefficients: `K` (two defects), `V_x` (three
+defects), `Ψ(x,y) = ζ^(x+y) e_(r−2)(ζ^(B∖{x,y}))` (four defects), all `τ`-free objects of the defect-completion calculus. Writing the linear
+layer per conjugate pair (§3.2.61), the part that survives the pair sums is `L_1^(choice) = −Σ_(P_x=1) χ_x (ζ^x + ζ^(−x)) e_(M/2−2)
+(ζ^(B∖{x,M−x}))`, `χ_x = ±1` the element choice: **the fine flips enter through the anti-mirror four-defect middle records, and the
+quadratic layer through the general four-defect records**, so the game above `5M/2 − 2` is a cancellation between two families of
+four-defect canonical records with `±1` and `0/1` coefficients. NM says this cancellation reaches `88` digits at `N = 256` and is never
+helped by the cubic layer. The closing statement is therefore: **the maximum over the cube of `v_π(2K − 2⟨τ, V⟩ + 4 τ^T Ψ τ)` is finite**,
+with the cubic layer provably below it; both `L_1^(choice)` and `L_2` live one defect-level up (`d = 4`) in the same calculus, which is the
+recursion in the number of defects: the `τ`-dependent depth at `d` defects is governed by the `τ`-free structure of the canonical records
+at `d + 1` and `d + 2` defects. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
