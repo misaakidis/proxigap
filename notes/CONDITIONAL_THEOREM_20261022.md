@@ -1746,6 +1746,51 @@ factor `1 + η_6(v)`, `η_6` the Gauss period of `μ_6` in `F_p`, is not a unit 
 unconditional region is `b ≥ log₂(N/2)/(4γ)`, the structured family is the divisor lattice, the alphabet enters only through a Kronecker unit
 (ternary) or a Mahler measure (otherwise), and the free shell at the field prime is untouched. The prize is not proved.
 
+### 9.29 The missing lemma in six languages (2026-10-24) `[P]` for the equivalences, `[C]` for the lemma
+
+**The lemma.** `N = 2d` a 2-power, `p ≡ 1 mod N`, `a ∈ F_p` of order `N`, `b = a²`, `W = {1, 3, …, 2h−1}` with `h = d/64`, and `3^d < p^h` (above the
+counting threshold; at the prize `3^d p^{−h} = 2^{−2.4 d}`). For pair-free ternary `t ∈ {0, ±1}^d`, `T(x) = Σ_e t_e x^e`:
+> **`𝒩 := #{t : T(a^k) ≡ 0 (mod p) for all k ∈ W} = 1`.**
+The odd sector has no structured part: every nonzero pair-free ternary `T` has `T(ζ_N) ≠ 0` over `C` (degree below `d = deg Φ_N`; all `6560` norms
+positive at `N = 16`), so the fold-closed family lives in the even sectors and the free shell is this count alone. B at `r` is this lemma at every level
+`1024 ≤ N_v ≤ 2^{32}`. Each form below equals `𝒩` exactly (harness `o026xk`, `N = 16`, `p = 97, 113`, `W = {1}` and `{1, 3}`).
+
+**1. Combinatorial.** No nonempty antipode-free subset `A ⊂ μ_N` (`A ∩ −A = ∅`) has `p_1(A) = p_3(A) = ⋯ = p_{2h−1}(A) = 0` in `F_p`. Equivalently
+the `h × d` Vandermonde `(a^{ke})` has no ternary kernel vector; equivalently no ternary polynomial of degree `< d` has the `h` roots `a^k`, `k ∈ W`;
+equivalently the BCH code of length `d` over `F_p` with zeros `b^0, …, b^{h−1}` (after `x ↦ ay`) has no ternary codeword.
+
+**2. Power series.** `Π_{e<d}(1 − b^e z) = 1 − z^d`, and
+> `Σ_{e<d} t_e a^e / (1 − b^e z) = Q_t(z)/(1 − z^d)`, `Q_t(z) = Σ_{m<d} T(a^{2m+1}) z^m`:
+a sum of `d` geometric series with ratios the `d`-th roots of unity and coefficients `t_e a^e` has a periodic Maclaurin series whose period block is
+the odd-frequency transform of `t`. The lemma: `z^h ∤ Q_t(z)` for `t ≠ 0`; the first `h` terms of the series never all vanish. Over `Z[ζ_N]` the same
+series with `ζ, ω` in place of `a, b` has `Q_t(0) = T(ζ) ≠ 0` always: the lemma is the mod-`p` persistence of that.
+
+**3. Trigonometric.** With `u_e(ξ) = Σ_{k∈W} ξ_k a^{ke}`,
+> `Σ_{ξ ∈ F_p^h} Π_{e<d} (1 + 2cos(2π u_e(ξ)/p)) = p^h`, equivalently `Σ_ξ Π_e sin(3π u_e(ξ)/p)/sin(π u_e(ξ)/p) = p^h`
+(factor `3` at `u_e = 0`): the Riesz product of the ternary alphabet along the `A`-orbit of the direction, summed over the finite torus, is exactly `p^h`.
+In unit form (§9.24): `Σ_{[ξ]} Tr_{Q(ζ_p)/Q} F(ξ) = p^h − 3^d`, a sum of traces of cyclotomic units.
+
+**4. Digits.** (i) Base `A = diag(a^k)_{k∈W}` with digit set `{0, ±𝟙}`: the expansion of `0` of length `d` is unique, `#{(t_0, t_1) : V_d t_0 = −A V_d t_1} = 1`.
+(ii) Wraps: with `A_{ke}` the symmetric lifts, `Σ_e t_e A_{ke} = m_k p` for all `k ∈ W` has the single solution `t = 0`, `m = 0`: the ternary signed
+addition of the lifts never produces a multiple of `p` in every window coordinate at once. (iii) The integer `Σ_ξ F(ξ)` is the single digit `1` at
+position `h` in base `p`. (iv) Its `𝔓`-adic digits agree with those of `p^h` to all orders, while each summand agrees with `3^d` only to the first
+octave resonance (§9.26).
+
+**5. Integral.** Let `Ṽ_e ∈ Z^h` be the lifted columns and `G(ξ) = Π_e (1 + 2cos 2π⟨ξ, Ṽ_e⟩)` on the real torus `T^h`, with Fourier coefficients
+`ĝ(n) = #{t : Σ_e t_e Ṽ_e = n}`. By Poisson summation the Riemann sum over the grid `(1/p)Z^h/Z^h` is the aliasing sum:
+> `𝒩 = Σ_{m ∈ Z^h} ĝ(pm) = ∫_{T^h} G(ξ) Σ_m e(−p⟨m, ξ⟩) dξ = 1`,
+the integral `ĝ(0) = ∫_{T^h} G` being the `m = 0` term, the integer relations among the lifts. Exact logarithmic companion:
+> `Σ_{ξ≠0} log|F(ξ)| = d (p^{h−1} − 1) log 3`
+(from the line identity, since `|Z|` is constant on lines and `Σ_{ξ≠0}|Z(ξ)| = d(p^{h−1} − 1)`), so the logarithmic mean of the direction function is
+positive while the lemma fixes its arithmetic mean at exactly `1`: for a positive function this is impossible by Jensen, and the lemma is therefore
+an exact statement about the signs of `F`, the parities of the first ternary digits of the window sums (§9.25), cancelling the positive excess to
+the last unit.
+
+**6. Characteristic zero, the model.** Over `Z[ζ_N]` all six statements hold with count `1` for every window and every `h ≥ 1`, by the norm; the
+lemma asks that the reduction `ζ ↦ a` modulo one prime of degree one preserve them above the knife edge, where the norm no longer can.
+
+**Status.** Six exact forms of one conjecture; the equivalences are theorems and the lemma is B. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

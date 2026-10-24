@@ -1,3 +1,12 @@
+## 2026-10-24 — The missing lemma in six languages: `𝒩 = 1` in the odd sector (no structured part), as antipode-free sets / ternary BCH codewords, as `z^h ∤ Q_t` for the geometric-series transform, as the Riesz product summing to `p^h`, as uniqueness of the base-`A` expansion of 0 and the wraps, as the Poisson aliasing sum, with `Σ_{ξ≠0} log|F| = d(p^{h−1}−1) log 3` exactly (conditional note §9.29, harness `o026xk`)
+
+**Result `[P]`/`[C]`:** the free shell at `r` is the statement `#{t pair-free ternary : T(a^k) ≡ 0 ∀k ∈ W} = 1` (every nonzero pair-free ternary `T` has
+`T(ζ_N) ≠ 0` over `C`, so no structured term). Equivalent exact forms, all checked at `N = 16`: combinatorial (antipode-free sets with vanishing odd power
+sums; ternary kernel of the Vandermonde; ternary BCH codewords), power series (`Π(1 − b^e z) = 1 − z^d`, `Σ_e t_e a^e/(1 − b^e z) = Q_t/(1 − z^d)`,
+`z^h ∤ Q_t`), trigonometric (`Σ_ξ Π(1 + 2cos) = p^h`; sine-ratio form; traces of units), digits (base-`A` uniqueness; wraps; `Σ_ξ F` a single base-`p`
+digit), integral (Poisson aliasing `Σ_m ĝ(pm) = 1`; `Σ_{ξ≠0} log|F| = d(p^{h−1} − 1) log 3` exactly, so arithmetic mean 1 against positive log-mean: the
+lemma is a sign statement). **Do not repeat:** further reformulations without a new mechanism. The prize is not proved.
+
 ## 2026-10-24 — Parametric formulas: designer's law `b ≥ log₂(N/2)/(4γ)`; line identity for every alphabet with the Mahler measure as growth rate; r-adic digits = octave coefficients of window-polynomial powers; shells over the divisor lattice for every conductor (conditional note §9.28, harness `o026xj`)
 
 **Result `[P]`/`[T]`/`[D]`:** F1 `b ≥ log₂(N/2)/(4γ)` ⟺ `N ≤ 2^{4γb+1}` (480…992 bits at `γ = 1/128`; 256 at 255 bits). F2 `Π_c F_D(cξ) = D(1)^{(p−1)|Z|}
