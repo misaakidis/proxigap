@@ -2294,6 +2294,51 @@ even (Lucas, the first digit); and `v_2(𝔑) = v_π(a_r)` is the full ladder.
 signed counts is nonzero for every pair-free `G`, i.e. that the negacirculant of the sheet-balanced counts is nonsingular. The prize is
 not proved.
 
+### 3.2.59 MR measured: the mirror is neither necessary nor sufficient; what is necessary at depth is the sign-free symmetry of the odd rung; the symmetric loci are plateaus at the canonical depth; a canonical law `5M/2 − 6` `[T]` + `[X]` + `[P]` + `[D]`
+
+**Task MR (scratch `mr_mirror/`, exact `mr.c`, reproduces HR and every canonical depth) `[T]`.** Wall pair, `P_x := τ_x + τ_(M−x)` the
+integer pair sum, `M_odd = {P_x = 1 ∀ odd x}` (odd part conjugation-closed), `M_all = {P_x = 1 ∀ x}` (`conj(A) = A`), anti-mirror
+`= {P_x ∈ {0,2} ∀ x}` (`conj(A) = −A`; contains `τ = 0`).
+(1) **No single pair sum is constant on any exact top level**, at any `(N, r)`. DT's reading "`τ_x + τ_(−x) = 1` for all odd `x`" at
+`(128, 31)` was an artefact of fixing the even rungs canonical: **retracted `[X]`** in §3.2.51 and §3.2.56. What is constant on the top
+levels are relations among pair sums: at `(32, 7)` the odd total; at `(64, 15)` `P_x = P_(M/2−x)`, the odd class total and the rung-2
+total (six equations, the whole top level); at `(128, 31)` all twenty-two equations are pair-sum relations: **all sixteen odd `P_x` equal**
+(fifteen relations), five in rung 2, one in rung 3, and the coupling `P_8 + P_16 + P_24 + P_31 = 1`.
+(2) **Necessity.** In the middle regime every point of depth `≥ D_can − 2` has all odd pair sums equal, i.e. `conj(A_odd) = ± A_odd`
+(threshold `152` at `N = 128`, `312` at `N = 256`, both `= D_can − 2`); on all `4518` points found at `406` at `N = 256` this holds, the
+strict mirror on about half. It is not sufficient.
+(3) **Sufficiency fails.** Depth on `M_odd`: `60 (1/2), 64` at `(64, 15)`; `124, …, 160 (1/128)` at `(128, 31)`; `252, …, ≥ 372` at
+`(256, 63)`. **Depth on `M_all` is constant and equals the canonical depth** (`24, 42, 64, 42, 154, 314`), with no further parities, and
+`τ = 0` (anti-mirror) and the half-rotation (in `M_all`) have equal depths everywhere. In the quarter regime (`(64, 7)`, `(64, 23)`,
+`(256, 31)`) mirror symmetry and maximal depth are incompatible (`42` on the mirror loci against `49`; `216` on a hull disjoint from all
+symmetric loci against canonical `186`).
+(4) Pair flips (both bits of a pair) leave the depth unchanged in the middle regime for `N ≤ 128`, fail at the `46 → 49` step of the
+quarter regime and at depth at `N = 256` (`360/1024` kept): the `N = 256` top is not a pair-sum object.
+(5) `N = 256`, `r = 63`: three independent chains stall at `406 = 3M + 22`, still a lower bound; `r = 31`: top `216` on an affine hull of
+dimension `45`.
+
+**Theorem sketch: the symmetric loci are plateaus at the canonical depth `[P]` + `[D]`.** For a symmetric flip set `F = −F`
+(anti-mirror), group the flip-set expansion by `S ↔ −S`: since `conj Ψ(⊇S) = −Ψ(⊇ −S)`, a pair `{S, −S}` contributes
+`(−2)^|S| (Ψ(⊇S) − conj Ψ(⊇S)) = (−2)^|S| · 2i·Im Ψ(⊇S)`, and a self-paired `S = −S` contributes an imaginary `Ψ(⊇S)`. Every
+sign-dependent term therefore gains the factor `2` and the imaginary part: for `|S| = 1`, `v_π(V_x − conj V_x) = v_π(V_x + V_(M−x)) = 2M`
+at `(64, 15)` (P3: `Γ_x` real to order `M` for `x ≡ 3 (mod 4)`), so the linear symmetric terms sit at `3M`, far above `D_can`; the quadratic
+ones at `2M + v_π(Ψ − conj Ψ)`. Whenever all these exceed `D_can`, `v_π(a_r(F)) = v_π(2K) = D_can` for every symmetric `F`, and the same
+argument around the half-rotated base point gives `M_all = F_h + (anti-mirror)`. This is the content of (3): **full conjugation symmetry
+freezes the record at the canonical depth**; the mechanism is the reality of the canonical punctured records. The general proof needs
+`v_π(Ψ(⊇S) − conj Ψ(⊇S)) > D_can − M|S|` for all `S`, which at `N = 128` is borderline for `|S| = 2` and is what the constancy measures.
+
+**A canonical law `[D]`.** The canonical middle depths are `24, 64, 154, 314` at `N = 32, 64, 128, 256`: `D_can = 5M/2 − 6` at `N = 128`
+and `256` (`154 = 160 − 6`, `314 = 320 − 6`), `2M` at `N = 64`, `3M/2` at `N = 32`. Conjecture: `D_can = 5M/2 − 6` for `N ≥ 128`, i.e. the
+canonical wall record's depth is `4` digits below the entry `5M/2 − 2` of the fine flips, which is exactly the margin that makes the
+symmetric loci plateaus. To be tested at `N = 512` (prediction `634`).
+
+**The architecture, corrected `[D]`.** Depth beyond `D_can − 2` requires the odd rung to be conjugation-symmetric up to a global sign
+(sign-free mirror), and then the extra depth is created by **asymmetric** configurations of the even rungs (and at `N = 256` by
+coordinates outside the pair sums): symmetry at the finest scale, broken symmetry below it. Fully symmetric sets gain nothing. The
+closing argument must therefore bound the depth of odd-symmetric sets with free even rungs, recursively the same problem one rung down
+with the odd rung frozen, which is the fold recursion of §3.2.53 with the symmetric odd rung as the induction's constant. The prize is not
+proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
