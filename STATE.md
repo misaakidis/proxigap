@@ -16,7 +16,7 @@ one-defect theorem at every prime; the two-defect dichotomy and the exact valuat
 `v_2(r+1) ≤ 2`; the defect-completion calculus (columns `ζ^x [n]_{ζ^{4x}} (1+ζ^x)(i+ζ^x)` mod `π^{M/2}`, quadratic class law, odd-multiplicity law of the
 weights); the floor theorem; the plateau theorem (symmetric flip sets have exactly the canonical depth) modulo the canonical law; the norm breakdown
 (`Res(T^M+1, Q_r)`, tower factorisation, Pell telescoping, pure `2`-power norm of the canonical section). Measured exactly (experiment agent
-`proxigap-d0`, scratch under `/tmp/claude-1000/-home-marios-source-proxigap/b89f3006-…/scratchpad/`): canonical ladder `M + 2^{v_2(j+1)+1} − 6`
+`proxigap-d0`, scratch under the experiment agent's scratchpad directory): canonical ladder `M + 2^{v_2(j+1)+1} − 6`
 (middle `5M/2 − 6`, to `N = 1024`), the pair-sum ladders and ranks, the tops `64, 160, ≥ 406` at `N = 64, 128, 256` (the last a lower bound, not a
 pair-sum object), the mirror as unique pair-sum maximum at `(M/2)(log₂M − 1)` and not the global one. Missing: the escape lemma in the quadratic
 regime (D3), i.e. a bound on the maximal `2`-adic valuation of the explicit Boolean quadratic over the cube; the Hankel-rank route is closed

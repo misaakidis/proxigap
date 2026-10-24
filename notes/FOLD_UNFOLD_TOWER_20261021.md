@@ -2777,6 +2777,62 @@ right digits thereafter, and above `2M − 1` the Gaussian corrections of the ca
 The D3 question is therefore about the vectors `p(F)` (equivalently the Cayley sequences) of flip sets, in a unimodular quadratic form,
 and the Hankel route is closed. The prize is not proved.
 
+### 3.2.72 End of session 2026-10-24: intuitions for the closing proof and the route to it `[D]`
+
+**What the problem is, after this session.** For two defects at `p = 2` (the first open rung of the structured half) the record of a
+flipped wall set is, exactly, `a_r(F) = 2K − 2 Σ_(a∈F) ρ_F(a) V_a` (§3.2.65): a sign-free carry `K` against the sign-free column function
+`V` weighted by the cotangent products `ρ_F(a) = Π_(b∈F∖a) i cot(π(b−a)/N)` of the flip set. Every ingredient is a word in the Cayley
+units `u_l = i cot(πl/N)` with `v_π(u_l − 1) = M − 2^(v_2 l)` (§3.2.67), and `(K1)` at this rung says the carry is never reproduced.
+Depth is `M + v_π(K − Σ ρ_F(a) V_a)`.
+
+**Intuition 1: the depth is a digit budget read along the dyadic tree.** The achievable agreement with the carry is bought with
+`F_2`-conditions on the flips, organised by the `2`-adic spheres around the two gaps: the odd exponents first (floor `M + 2^ν − 2`,
+one new condition every `4` digits), then the next sphere (Frobenius twist, every `8`), and so on. There are `M − 2` bits, the
+conditions have geometric spacing, and the carry's digit string is incompressible relative to this structure (blocks `1, 3, 4, 7` in
+`π²`, no period, stabilising as `N` doubles). The depth law `(M/2)(log₂ M − 1)` is the fixed point of the fold recursion
+`D(N) = M/2 + 2D(M)` on the one-sided (pair-sum) slice (§3.2.60), where it is exact through `N = 256`; the true top exceeds it from
+`N = 256` on by using the fine flips and the quadratic layer (§3.2.56, §3.2.62). So the closing proof is a budget argument whose
+only hard part is to show the carry's digits leave the span of the achievable patterns at a computable depth.
+
+**Intuition 2: the sign-free laws are Kummer carries of the Cayley units.** The canonical ladder `v_π(a_j^((0))) = M + 2^(v_2(j+1)+1) − 6`
+(§3.2.71), the carry ladder of the truncated alternating cotangent sums (§3.2.69), the column valuations `2^(v_2 x)(2^ν − 2)` (§3.2.48)
+and the odd-multiplicity law of the weights (§3.2.66) are all the same mechanism: products of units congruent to `1` modulo
+`π^(M − 2^(v_2 l))`, summed in dyadic blocks, cancel to a ruler. The constants (`−6`, `5M/2 − 6`, the extra `M/2` at the full range) are
+the signature of the defect pair `{1, i}` through the coset completion of `μ_4`. These laws are provable by block-pairing induction and
+are the right first targets, because the plateau theorem (§3.2.61) and the floors (§3.2.53) hang on them.
+
+**Intuition 3: the quadratic layer is not a new object.** It is the divided difference of the column function with cosine and
+sine weights (§3.2.63); its coefficient matrix is unimodular (§3.2.71), so no rank bound on coefficients helps; what is small is the set of
+power-sum vectors `p(F)` of the deep flip sets, which are forced into rigid class patterns (all odd pair sums equal, half-mirror even
+rungs, §3.2.59, §3.2.62). The bound must be a rank count on those vectors, not on the matrix. Below `2M − 1` the record has two channels
+only, the linear form `L(F) = Σ_(a∈F) λ(a)` and the even Cayley coefficients of class `2 (mod 4)`, and for a random flip set the depth is
+`M + v_π(L(F))` outright (§3.2.71).
+
+**Intuition 4: why `2` and why this domain.** The fold is the Frobenius at the one ramified prime (§3.2.57); the smooth domain makes the
+tower of folds a tower of Frobenii; a split prime sees only the odd part of the norm `Res(T^M + 1, Q_r)`, whose `2`-part is the depth
+(§3.2.58). The structured half lives entirely at `2`; the collisions at the prize prime are the other factor of the same integer.
+
+**The route (what gets us there), in order.**
+1. Prove the canonical ladder and the carry ladder (`τ`-free) by block-pairing induction on the Cayley units; this proves the plateau
+   theorem outright and fixes `v_π(K)` at every index.
+2. Prove the pair-sum rank law (one new equation per `4·2^j` digits, rank `M/8 + 1` per rung) from the window series `t^x/[x]_(t²)` and
+   its Frobenius twists by Lucas submask combinatorics; this proves the linear ladder and the tops for `N ≤ 64`.
+3. Prove the odd-symmetric recursion lemma: on the one-sided slice the term `ρ_(M/4) e_mid(A_0)` dominates (§3.2.60); by induction on
+   the conductor this gives the pair-sum top `(M/2)(log₂ M − 1)` as a theorem.
+4. Use the exact top from QT (Q1–Q2, still running: `N = 256`, `512`) to learn the growth of the excess over the pair-sum top. If it is
+   `O(M)`, bound the quadratic layer by a rank count on the rigid class patterns of the deep sections; if it grows faster, the
+   recursion must be rerun with the fine flips included, i.e. the recursion in defects (§3.2.62) with four-defect canonical records as
+   the new carries.
+5. Extend from the wall pair to the other open pairs (`D = {1, ω}`, `ω` of order `2^j`, coset completion of `μ_(2^j)`) and from two
+   defects to `d ≥ 3`, where the `τ`-dependent depth at `d` is governed by the sign-free records at `d + 1, d + 2`; every tool of this
+   session is uniform in `d`.
+6. Only then the other primes (`(G*)` at odd `p`, where the carry is shallower than the columns and the depth is `τ`-free, §3.2.51) and
+   the conditional theorem's assembly; B stays a conjecture.
+
+**Do not repeat.** Symmetrisation and the mirror as extremal configuration (§3.2.59); Hankel rank bounds on the coefficient matrix
+(§3.2.71); positivity, norms, Parseval; bounded-layer arguments (depth is unbounded in `N`); reading the tops from chain refinements as
+exact (they are lower bounds). The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
