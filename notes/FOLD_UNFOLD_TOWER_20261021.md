@@ -1799,6 +1799,49 @@ impossible is open (pairs with `ΠP = −ΠQ` exist from `N = 32` on).
 **Status `[D]`.** The wall case of the open regime is: `2` is never a root of `λ_r(w)`, a polynomial of degree `(r−1)/2` with unit
 leading coefficient whose values on `[0, 4]` are the records of the doubling family of `S`. Not proved. The prize is not proved.
 
+### 3.2.47 HR data: depth levels are a flag of parity conditions on flip classes, organised by the `2`-adic valuation of the exponents; the parity-digit lemma; the shape of a rung-by-rung proof `[T]` + `[P]` + `[D]`
+
+**Task HR (experiment agent, scratch `hr_hard/`, `REPORT_HR.txt`) `[T]`.** Two defects, `p = 2`, hard regime. Sanity checks S1–S4
+of §3.2.43–44 hold in every instance (`N = 32`: 13.8M, 11.5M, 2.2M, 2.2M checks; `N = 64` subsamples); the Hankel determinant `Δ_r` is
+a `π`-adic unit always but a global unit almost never (`|N(Δ)| = 1` in 29 of 34 814 at `N = 32`, 0 of 23 361 at `N = 64`), so §3.2.44's
+"unit" is to be read `π`-adically. Findings:
+(1) At `N = 32` the depth histogram over all `2^14` sign vectors depends only on `(α, r)`: `α = 1, r = 7`: `14` constant; `α = 2`:
+`12` (`r = 3, 11`), `20` (`r = 7`); wall `α = 3`: `8` at `r ≡ 1 (4)`, `16` at `r = 3, 11`, `22` or `24` (half each) at `r = 7`. On the
+boundary `α + ν = m` the formula `2^α(2^ν − 1)` holds with constant depth (§3.2.44 confirmed).
+(2) **The maximisers are not structured.** They form an affine subspace of `F_2^(M−2)` of large dimension (`N = 32`: all of the cube or
+a hyperplane; `N = 64` wall `r = 15`: exactly the layer-2 solution space, dim `24`, all `2^24` points at depth `64 = 2M`; `N = 128`
+wall `r = 31`: dim `40`, codim `22`, all sampled points at depth `160 = 2.5M`, the corpus value), with hundreds to millions of
+symmetry orbits. Symmetrisation is dead as a mechanism.
+(3) **The levels nest as a flag of affine subspaces**, each cut by sign-parity equations over unions of the classes
+`{x, −x, M/2 + x, M/2 − x}` (orbits of the stabiliser `x ↦ ±x + c`, `c ∈ {0, M/2}`, of the wall pair), **first on the odd exponents,
+then on the exponents `≡ 2 (mod 4)`, …**: the depth climbs by one rung of the `2`-adic valuation of the exponent classes at a time
+(`N = 64`, wall `r = 15`, depth `≥ 60`: even parity on each of `{1,15,17,31}, {3,13,19,29}, {5,11,21,27}, {7,9,23,25}`). Inside each
+hull the depth is constant. The canonical section is the minimiser except at the wall (`N = 32, r = 7`: a maximiser for four of the
+eight wall pairs; `N = 128, r = 31`: depth `154`, not a maximiser), so some equations are inhomogeneous.
+(4) At `N = 256`, wall, `r = 63`, the refinement reached `406 = 3M + 22` and the top level is no longer affine: beyond `3M` the
+quadratic terms of layer 3 decide.
+
+**Parity-digit lemma `[P]`.** Let `G_1` be a complete section of `μ_M` with flip set `F` relative to the canonical section
+`{ζ_M^a : a < M/2}`. Then for every `1 ≤ j ≤ M/2`,
+`e_j(G_1) ≡ e_j(G_1^((0))) + 2·(|F| mod 2) (mod 2π_M)`.
+Proof: mod `4`, `e_j(G_1) = e_j^((0)) − 2 Σ_(x∈F) x e_(j−1)(G_1^((0)) ∖ x)`, and mod `π_M` each summand is `C(M/2 − 1, j − 1) ≡ 1`
+(Lucas, `M/2 − 1` all ones). ∎ So the first sign-dependent digit of **every** record of a complete section is the flip parity,
+uniformly in `j`. With the frequency decimation `A = A_0 ⊔ ζG_1` (even/odd exponents; for the wall pair `A_0 = G_0 ∖ {1, i}` is a wall set
+at conductor `M` and `G_1` is complete), `e_r(A) = Σ_j ζ^j e_j(G_1) e_(r−j)(A_0)` gives
+`e_r(A) = e_r(A_0 ⊔ ζG_1^((0))) + 2 ε_1 Ξ(A_0) + O(2π_M)`, `Ξ(A_0) = Σ_(j=1)^r ζ^j e_(r−j)(A_0) = [X^r] E_(A_0)(X) ζX/(1 − ζX)`,
+`ε_1 = |F| mod 2`: the odd-exponent flip parity enters through the explicit multiplier `Ξ`, whose reduction mod `π` is
+`#{k < r even} = (r+1)/2`, a unit for `r ≡ 1 (4)` and `0` for `r ≡ 3 (4)`. The `O(2π_M)` term carries the finer data of `F`
+(which points, by class), and the recursion continues inside `A_0` at conductor `M`: `A_0 = A_(00) ⊔ ζ_M G_(11)` with `G_(11)` a complete
+section of `μ_(M/2)` whose flip parity is the parity on exponents `≡ 2 (mod 4)`, and so on down to the `μ_4`-level. This is the flag
+of (3), read as the decimation tower.
+
+**Shape of the proof `[D]`.** The data say the depth of a two-defect record is a function of the flip vector through class parities,
+rung by rung in the `2`-adic valuation of the exponents, with constant depth on each hull; a proof must (i) at each rung isolate the
+digit at which the rung's parity (and, beyond `3M`, its pair data) enters, with its canonical multiplier (`Ξ` at rung one), (ii) show
+the multipliers' valuations are what they are (`q`-binomial arithmetic of the canonical sets `A_0, A_(00), …`), and (iii) exhibit the
+`τ`-independent digit left after the last rung. The depth is then bounded by a sum over the `log₂ M` rungs, which is the depth law
+`(M/2) log₂ M`, and the record cannot vanish. None of (i)–(iii) is done beyond rung one. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
