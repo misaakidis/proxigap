@@ -1,3 +1,12 @@
+## 2026-10-24 — SESSION CLOSED (spectral-tower / safety thread). Read `notes/WRITERS_GUIDE_20261024.md` first when writing the papers
+
+**Where things stand.** Proved: exact shell recursion (§9.7), heights + 2-adic bit for every window at `d < 2^{2β}` (§9.2), the `δ`-form `δ ≤ 1 − ρ − log₂(N/2)/(2b)`
+(safety note §9), the knife-edge class criterion (§9.11), Theorem C (§9.17), the exact `h⁻` through 1024 (§9.12), Fermat exactness (§9.14). Measured: REM
+statistics of the cyclotomic instance (§9.15, §9.17). Derived: per-level exploit costs, the single unprotected level 1024 at BLS, the `β` rules (§9.23, safety
+note §7). Published page for designers: `https://claude.ai/artifact/NKrH2hMA6ySBMA7aYiLz6N` (Claude Docs; edit via the connector). **Pending:** lane items 15
+(PARI class of the prime above `r` in `Q(ζ_64)`) and 16 (REM at `N = 64, 128`); the challenge instance. **Do not repeat:** the pitfalls list in the writer's
+guide §4. Harness letters used through `xg` (peer: `x_`, `xa`, `xe`, `xf`); next free `xh`. The prize is not proved.
+
 ## 2026-10-24 — The Pascal triangle equivalent of the problem: shells = Lucas (random model + structured family), arcs = q-Pascal at ζ_N with q-Kummer, the orbit's trinomial triangle is an idempotent mod 2 iff `2 ∈ μ_N` (conditional note §9.27, harness `o026xi`)
 
 **Result `[P]`/`[T]`/`[D]`:** `C(N, j) = Σ_v f_v(j)` with `f_v = C(N/2^v, j/2^v) − C(N/2^{v+1}, j/2^{v+1}) ≡ 0 mod N/2^v`, `v_2 C(N,j) = n − v_2(j)`; the fold is
