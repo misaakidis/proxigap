@@ -4001,6 +4001,44 @@ step is the density of the carry's residual against the rows of the remaining co
 thing to write is (a), the first-action law of the fixed elements at every order, as one theorem about `f(t^(a+2^j)) − f(t^a)`. The prize is
 not proved.
 
+### 3.2.100 ΓA measured: the parity conductor is a sharp lower bound on the first-block depth, not its value (retracted: "depth is the conductor", "tops are high-conductor"); the exact depth is the flag position `4k` with the `k`-th condition at class level `⌈log₂k⌉ + 2`; what is forced on the tops is the evenness of every rung but the last and cross-rung equalities; the first-action law is exact for `φ_x` (`2^j − 2`) and `Ψ̄` (`2^j − 4`) and fails for the `2`-adic second Witt coordinate, which must be taken ϖ-adically `[T]` + `[X]` + `[P]` + `[D]`
+
+**Measured (scratch `gam_a/`) `[T]`.** `5000` random sections at `N = 64, 128, 256`, all QT top pieces at `64..512` with samples of every level, `500`
+chain sections at `406`, the EG3 lists, and mirror sets `F = −F`. With `F_j := {x ∈ F : v_2 x = j}` and `a = x/2^j` odd, the parity conductor
+`f_j = 2^t` is the least `t` at which some class of `a (mod 2^t)` is odd (`f_j = 1` iff `|F_j|` odd; `f_j = 2` never; `f_j = ∞` iff `F_j = ∅`).
+(1A) **Block one.** `f_0 = 1` gives exactly `3M/2 − 2`. For `f_0 = 2^t`, `t ≥ 2`: `depth ≥ 3M/2 − 2 + max(4, 2^(t−1))`, attained (random minima `194, 194,
+198, 206` at `N = 256` for `t = 2..5`), and each class spreads over many depths (`194..234` for `f_0 = 4`). **Exact mechanism:** the set `{depth ≥
+3M/2 − 2 + 4k}` is affine of codimension `k`, its equations involve only odd coordinates and lie in the span of the class indicators of `F_o`
+modulo `2^(s(k))`, `s(1) = 0`, `s(k) = ⌈log₂ k⌉ + 2` for `k ≥ 2`, identically at `N = 64..512`. So `f_0 = 2^t` fixes the conditions of class level `≤
+t − 1` (there are `2^(t−3)` of them, hence the bound `2^(t−1)`) and the finer conditions inside level `≥ t` decide the rest. The `g`-tuples (levels of
+`Γ`-invariance of the parity pattern) do not organise the depth. (1B) **Tops.** `f_0` has exponents `2–6` on the tops, distributed like random
+even sections (slightly heavier at `4, 5`); the top level is never reached; `f_1` alike; `g_j ∈ {2..5}`. **What is forced:** `|F_j|` even on every rung
+except the last (`755/755` at `256`, `88/88` at `512`, against `147/5000` random); at `512`, `f_0 = f_1` and `g_0 = g_1` on all `88` tops; at `256`, `g_3 = 2` on
+all `755`. The conductors do not separate the tops from the controls. (1C) **Mirror sets** have finite conductors on every non-empty rung
+(`t = 2..6`), always even rungs, and constant depth equal to the canonical `64, 154, 314, 634`.
+(2) **First-action law, exact in `F_2((s))`.** (a) `ord(φ_(x+2^j) − φ_x) = 2^j − 2` for all `j ≥ 2` and all odd `x` (proof: for `f = u/(1+u)²`, `f(u+δ) − f(u)
+= [δ(1+u)² + uδ²]/[(1+u)²(1+u+δ)²]`, numerator orders `2^j + 2` and `2^(j+1)`, separating iff `j ≥ 2`); at `j = 1` it is `x`-dependent (`2, 6, 2, 14`). The
+leading term is `s^(2^j) φ_x` and the remainder has order exactly `2^(j+1) − 4`. (c) `ord(Ψ̄(x+2^j, y) − Ψ̄(x, y)) = 2^j − 4` for all `j ≥ 1`, independent
+of `x, y`. (d) Digit vectors: `ord(d_(x+2^j) − d_x) = M/2 + 2^j − 2` (`φ`'s law at the column floor); the AND kernel `≥ M/2 + 2^j − 2` with equality where
+`d_y` has a `1`. (b) The `2`-adic second Witt coordinate `ψ_x = W_x (mod 2)` of ΛB obeys **no law** and is `N`-dependent: `W_x = (V_x − T_x)/2` uses
+the digits of `V_x` beyond its `N`-independent part (about `M/2` digits).
+
+**Retractions `[X]`.** "Depth is the parity conductor" (§3.2.99): the conductor is a sharp lower bound, `depth ≥ floor + 2^(t−1)`, not the value;
+the value is the flag position. "Deep sections are flip sets whose Haar expansion begins at a fine level" (§3.2.87, 89, 99): the tops have
+ordinary conductors; what distinguishes them is the parity of every rung and relations between rungs, i.e. structure across the Frobenius
+twists, not balance within a rung. "The second Witt coordinates are fixed elements" as defined `2`-adically (§3.2.95, 97): the split must be
+ϖ-adic (blocks of length `M/2`), where the first coordinate is the full fixed unit `u_x^((1))` and the second is defined against it.
+
+**What stands `[P]` + `[D]`.** The Frobenius-defect/parity-pattern equivalence (§3.2.99, first paragraph). The floor theorem as the level-`0`
+case. The rank law in its exact form: the `k`-th condition of the first-block flag lives at class level `⌈log₂ k⌉ + 2` — one new condition
+every four digits, with the levels filling in the order `0, 3, 4, 4, 5, 5, 5, 5, …` — which is the Lucas recursion of §3.2.96 made explicit. The
+first-action law for the fixed elements of orders one and two (`φ`, `Ψ̄`, `d`, `∧`): a flip of conductor `2^j` acts from position `2^j − c`. The
+termination mechanism of §3.2.99 is therefore correct in its ingredients and wrong in its account of the tops: a top piece is not
+"fine-conductor"; it is a piece on which the rung parities and a set of cross-rung conditions hold, and the frozen window before its terminal
+digit comes from the first-action law of whatever directions remain. The general invariant that organises the depth is the **position in the
+flag**, equivalently the number of independent conditions satisfied, ordered by the class level at which each condition first appears; the
+conductor only counts the conditions implied by evenness. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
