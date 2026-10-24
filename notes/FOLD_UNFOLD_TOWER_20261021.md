@@ -1604,6 +1604,65 @@ behind it in the explicit families is the competition between a `q`-integer term
 an arbitrary sector set; the inputs are now all exact: one-point recursion, equal punctured depths at `r` and `r − 1`, the arc depths, the
 truncation law, the ladder on near-full bases. The prize is not proved.
 
+### 3.2.43 Frobenius descent: the one-defect theorem in one line, the two-defect dichotomy at every prime, the Frobenius horizon `Q − Q/p`, and the Newton form `[P]` + `[D]`
+
+**The companion summary `[D]`.** `concise_research_summary_cyclotomic_nonvanishing.md` (24 Oct) is a compression of this programme:
+its identities (1)–(26) are the fold identity, Graeffe, the partial fractions of §3.2.42, the injectivity form of §3.2.33, the
+divisibility/carry tower of §3.2.32 and the sheet balance; its `v_π(c_k) = M − 2^(v_2 k)` for complete sections is the full-base theorem
+through the truncation law; its open target is ours (two defects at `p = 2`). It contains no technique outside §3.2.13–3.2.42, and its
+"strict resonance" remark is an `r`-classification, not used. What it prompts is to read the quotient recurrence `a_r = Σ_s (−1)^s
+H_s(u,v) c_(r−s)` through the fold instead of through valuations of its terms. That gives the following.
+
+**Lemma (a nonzero `q`-integer at a `p`-power root of unity is never divisible by `p`) `[P]`.** Let `q = ζ_N^d`, `N = p^k`, `p^a ∥ d`
+(`a < k`), `n ≥ 1` with `q^n ≠ 1`, i.e. `a + v_p(n) ≤ k − 1`. With `π = 1 − ζ_N`, `v_π(1 − ζ_N^j) = p^(v_p j)` for `v_p(j) < k`, so
+`v_π([n]_q) = v_π(q^n − 1) − v_π(q − 1) = p^(a + v_p n) − p^a < p^(k−1) ≤ p^(k−1)(p − 1) = v_π(p)`. ∎
+
+**Theorem (Frobenius descent) `[P]`.** For every finite multiset `A` of roots of unity and every prime `p`, `(1 + aX)^p ≡ 1 + a^p X^p
+(mod p)` gives `E_(A^p)(X^p) ≡ E_A(X)^p (mod p)`, hence `e_r(A^p) ≡ e_r(A)^p (mod p)` and `e_r(A) = 0 ⟹ p | e_r(A^p)`. If
+`A ⊂ μ_N` (`N = p^k`) is fold-injective with fold `A^p = μ_Q ∖ Y` (`Q = N/p`; `Y` = the missing fold points, `|Y| = d` = the defect
+number), then `E_(μ_Q)(X) = 1 − (−X)^Q` gives `e_r(A^p) = (−1)^r h_r(Y)` for `r < Q`, with `h_r` the complete homogeneous symmetric
+function. So **a zero record of `A` forces `p | h_r(Y)` in `Z[ζ_Q]`**.
+
+(i) `d = 1`: `h_r(y) = y^r` is a unit. Every record of a one-defect transversal is nonzero at every prime and every `r`; the Lucas
+argument of §3.2.32 is replaced by one line.
+
+(ii) `d = 2`: `h_r(y_1, y_2) = y_2^r [r+1]_(y_1/y_2)`, so by the lemma `e_r(A) = 0 ⟹ (y_1/y_2)^(r+1) = 1 ⟺ y_1^(p^ν) = y_2^(p^ν)`
+with `p^ν ∥ r + 1`: **the two missing fold points collide `ν` rungs further down the tower.** Equivalently the fold's own `r`-record
+vanishes, `e_r(A^p) = 0`. With `y_1/y_2 = ζ_Q^δ`, `p^α ∥ δ`, the condition is `α + ν ≥ k − 1`, which is exactly the complement of the
+formula regime of §3.2.42 (`p^α(p^ν − 1) < Q − Q/p ⟺ α + ν ≤ k − 2`): the sector two-defect proposition and its boundary are a
+two-line consequence of Frobenius descent, at every prime, and the hard regime is intrinsic. At `p = 2` every even `r` has `ν = 0`, so
+**all even records of a two-defect set are units** (`v_π = 0`, `≡ C(M−2, r) ≡ 1 (mod π)`), and the hard regime is `r` odd with
+`(y_1/y_2)^(r+1) = 1`; the wall pair `Y = {1, −1}` is hard at every odd `r`, and at `p = 3` the hard pairs `δ = Q/3`, `3 | r + 1`
+are precisely the deepest family of §3.2.42.
+
+(iii) **The Frobenius horizon `[P]`.** Let `ē_r(A)` be the reduction of `e_r(A)` in `Z[ζ_N]/p ≅ F_p[t]/(t − 1)^(Q(p−1))`. Since
+`x ↦ x^p` is `t − 1 ↦ (t − 1)^p` on this ring, `p | e_r(A)^p ⟺ ord_(t−1) ē_r(A) ≥ Q − Q/p`. So Frobenius descent sees exactly the
+first `Q − Q/p` of the `Q` digits of layer 1 and nothing beyond: the `q`-binomial floor of §3.2.42 **is** the horizon of the mechanism
+"nullity descends the tower" of §3.2.38. This is why that mechanism closes `d = 1`, the easy half of `d = 2`, and the full base, and
+cannot by itself reach the hard regime, where the depth exceeds `Q − Q/p` by construction.
+
+**The hard regime at `p = 2`, exact `[P]`.** For two defects with `(y_1/y_2)^(r+1) = 1` (`r` odd), Graeffe with `e_r(A²) = 0` reads
+`a_r² = 2 Σ_(i ≥ 1) (−1)^(i+1) a_(r−i) a_(r+i)`. The odd-`i` terms are products of even records, hence of units; so
+`v_π(a_r) = M/2 + ½ v_π(U + 2U′)` with `U = Σ_(i odd) a_(r−i) a_(r+i)` and `U′` the even-`i` part, and the Hankel determinant
+`Δ_r = a_(r−1) a_(r+1) − a_r²` is a unit. The two-defect statement at `p = 2` is therefore the bilinear statement `U + 2U′ ≠ 0` on the
+record sequence of `A` itself; its leading digit is the parity of the number of odd `i ≤ min(r, M−2−r)`, i.e. the first digit beyond the
+horizon, and the deeper digits are the layer tower in these coordinates. No new information, one cleaner coordinate.
+
+**Newton form `[P]` + `[D]`.** For pair-free `A ⊂ μ_N` (`p = 2`) the even power sums are fold data, `p_(2i)(A) = p_i(A²)`, and the odd
+ones are one Galois orbit: `p_j(A) = σ_j(P)` for odd `j`, `P := p_1(A) = Σ_(a ∈ A) a`. By Newton, `r e_r = Σ_(j=1)^r (−1)^(j−1) e_(r−j)
+p_j`, every record is a universal polynomial with rational coefficients in `P, σ_3 P, σ_5 P, …` and the fold data, and `P` determines
+the signs (distinct exponents in `[0, M)` are part of a `Z`-basis). For two defects, `p_(2i)(A) = −(y_1^i + y_2^i) =: −π_i` for
+`0 < i < M`, so `e_1 = P`, `2 e_2 = P² + π_1`, `6 e_3 = P³ + 3π_1 P + 2 σ_3(P)`. At the wall pair (`π_1 = 0`): `e_3(A) = 0 ⟺ P³ =
+−2 σ_3(P)`, with `v_π(P) = v_π(u + v) = 2^α = M/2`, so both sides have valuation `3M/2`: tied exactly in the hard regime, as the
+identity must be. `[D]` The Newton form puts the whole sign vector into one algebraic integer and its conjugates, and a zero record is a
+twisted polynomial relation on the Galois orbit of `P`; whether this carries a mechanism (a height or a Galois-module argument on `P`)
+is open.
+
+**Status `[D]`.** Proved here: the `q`-integer lemma, Frobenius descent with the explicit fold records `(−1)^r h_r(Y)`, the one-defect
+theorem at every prime, the two-defect dichotomy at every prime with the hard regime characterised intrinsically, the Frobenius horizon
+`Q − Q/p`, the unit even records and unit Hankel determinant in the hard regime at `p = 2`. Open: the hard regime (`U + 2U′ ≠ 0` at two
+defects; `(G*)` beyond the two-defect formula regime at odd `p`). The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
