@@ -2241,6 +2241,59 @@ certify nonvanishing without a computation. The one new lever is (iv): `(K1)` is
 `Q_r` with `T^M + 1`, and `v_2 Res(T^M + 1, Q_r)` is computed by the expansion of `Q_r` at `T = 1 + s`, which is the digit calculus of
 §3.2.48–3.2.50 in another coordinate. The prize is not proved.
 
+### 3.2.58 The one integer, broken down: Galois product, negacirculant determinant, the tower factorisation of the circulant, Pell telescoping down the folds, the prime factorisation by rungs, and the pure `2`-power norm of the canonical section `[P]` + `[D]`
+
+Fix `G ⊂ μ_N` pair-free, `|G| = g`, `r`, and the signed subset-sum counts `q_n := Σ_(|T| = r, σ(T) = n) s^T` (`n ∈ Z`, `σ(T) = Σ_(a∈T) a`
+with exponents in `[0, M)`), their reduction to `Z/N` (`q_c`, `c ∈ Z/N`) and their sheet-balanced fold to `Z/M`,
+`q̄_c := q_c − q_(c+M) = Σ_(σ(T) ≡ c (M)) s^T (−1)^(⌊σ(T)/M⌋)` (`c ∈ Z/M`), so that `a_r = e_r(G) = Σ_(c<M) q̄_c ζ^c`, and
+`Q̄_r(T) := Σ_(c<M) q̄_c T^c`. Then `𝔑 := 𝔑_r(G) = N_(Q(ζ)/Q)(a_r)` has the following forms.
+
+(F1) **Galois product, a CM norm.** `𝔑 = Π_(k ∈ (Z/N)^×) e_r(G^k) = Π_(k odd, k < M) |e_r(G^k)|² ≥ 0`: a product of `M/2` squared
+moduli of records of sets in the same domain (the conjugate sets `G^k = {g^k}`); all have the same `2`-adic depth, so the depth is an
+orbit invariant.
+
+(F2) **Resultant and determinant.** `𝔑 = Res(T^M + 1, Q̄_r(T)) = det Negacirc(q̄_0, …, q̄_(M−1)) = ± q̄_top^M Π_(Q̄_r(α) = 0) (α^M + 1)`:
+the determinant of the `M × M` negacyclic matrix of the sheet-balanced counts, equivalently the product over the roots of the signed
+partition polynomial of `α^M + 1`. `(K1) ⟺ 𝔑 ≠ 0 ⟺ Q̄_r` has no root among the primitive `N`-th roots of unity.
+
+(F3) **Tower factorisation of the circulant `[P]`.** The full circulant determinant of the unfolded counts factors by the cyclotomic
+divisors of `T^N − 1`, i.e. by the rungs of the fold:
+`det Circ_N(q_0, …, q_(N−1)) = Π_(d | N) Res(Φ_d, Q_r) = Π_(j = 0)^(K) N_(Q(ζ_(N/2^j))/Q)( e_r(G^(2^j)) ) =: Π_j 𝔑^((j))`,
+since `Q_r(ζ_(N/2^j)) = e_r(G^(2^j))` is the record of the `j`-fold fold (a multiset). `𝔑 = 𝔑^((0))` is the primitive factor; the
+bottom factors are `𝔑^((K−1)) = [X^r](1+X)^(n_+)(1−X)^(n_−)` and `𝔑^((K)) = C(g, r)`. In the hard two-defect regime the fold's record
+vanishes exactly (`e_r(A²) = ±h_r(y_1, y_2) = 0`), so `𝔑^((1)) = 0` and the circulant of the signed counts is singular while the primitive
+factor must not be: the whole difficulty sits in the top factor of a determinant whose next factor is zero.
+
+(F4) **Pell telescoping down the folds `[P]`.** With `a_r = E + ζ O`, `E = Σ_(c′) q̄_(2c′) ζ_M^(c′)`, `O = Σ_(c′) q̄_(2c′+1) ζ_M^(c′)` (the
+even and odd decimations of the counts), `N_(Q(ζ_N)/Q(ζ_M))(a_r) = a_r σ_(M+1)(a_r) = E² − ζ_M O²`; iterating the same decimation
+on the result in `Z[ζ_M]`, and so on, `𝔑 = N_(Q(i)/Q) ∘ … ∘ (x² − ζ_(M/2^j) y²) ∘ … (a_r)`, ending with `x² + y²`: the integer is computed
+from the counts by one binary quadratic form per rung, each in the even/odd decimation of the previous level. This is the arithmetic
+form of "telescoping both ways": up the tower the record is the convolution of the levels' records, down the tower its norm is the
+composition of the Pell forms of the levels.
+
+(F5) **Prime factorisation by rungs `[P]`.** `𝔑 = 2^(v_π(a_r)) · Π_(p odd) p^(f_p m_p)`, with `f_p` the order of `p` modulo `N`
+(`f_p = 1` for the split primes `p ≡ 1 (mod N)`; `f_p = 2^(K − j)` for a prime at rung `j = v_2(p ∓ 1) < K`, so `f_p = 2` for the mirror
+primes `p ≡ −1 (mod N)`) and `m_p = Σ_(𝔭 | p) v_𝔭(a_r) ≥ 0` the number of collisions of the Galois orbit at the primes above `p`, counted
+with multiplicity. The exponent of `2` is the structured depth; the exponent of a prime at rung `j` is a multiple of `2^(K−j)`, because
+its Frobenius moves a colliding conjugate around a fibre of the `j`-fold fold; only the split primes have unconstrained exponents.
+
+(F6) **Size.** `Σ_(k odd < M) |e_r(G^k)|² = (M/2) ‖q̄‖²` (Ramanujan sums kill every `d ≢ 0, M`), with `‖q̄‖² = Σ_(c<M) (n_c^+ − n_c^−)²` the
+total squared sheet imbalance; hence by AM–GM `𝔑 ≤ ‖q̄‖^M ≤ C(g, r)^M`, with equality in the first step iff all conjugate records have
+equal modulus. The depth and the collisions divide this budget between them (§3.2.57).
+
+(F7) **The canonical section has a pure `2`-power norm `[P]`.** For `G_0 = {ζ^a : a < M}`, `e_k(G_0) = ζ^(k(k−1)/2) [M choose k]_ζ` is a
+ratio of products of `(1 − ζ^j)`, and `N(1 − ζ^j) = 2^(2^(v_2 j))`, so `𝔑_k(G_0) = 2^(M − 2^(v_2 k))` exactly: **no odd prime ever divides
+it**; the canonical complete section and all its Galois conjugates have nonvanishing records at every split prime, for every `k`. The odd
+part of `𝔑`, the random part, is created entirely by the flips. For the canonical wall set `a_r^((0)) = Σ_s (−1)^s [s+1]_i c_(r−s)` is a
+sum, not a product, and its norm has odd factors in general; their rung structure is task NF.
+
+(F8) **Reductions.** `𝔑 ≡ Π_(ω′ primitive) Q̄_r(ω′) (mod p)` for split `p` (the orbit's collision product); `𝔑 ≡ 0 (mod 2) ⟺ C(g, r)`
+even (Lucas, the first digit); and `v_2(𝔑) = v_π(a_r)` is the full ladder.
+
+**Status `[D]`.** The breakdown is complete and exact; the content of `(K1)` is that the primitive factor `𝔑^((0))` of the circulant of the
+signed counts is nonzero for every pair-free `G`, i.e. that the negacirculant of the sheet-balanced counts is nonsingular. The prize is
+not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
