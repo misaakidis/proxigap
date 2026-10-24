@@ -139,6 +139,7 @@ library discharges.*
 | §9 ∘ §8 | the answer rung is a **bracket entry**: `⌈log₂a^*⌉ = s`, so its window demands `2^s ∣ m` | `Chain/Gate.clog_bracket_entry`, `answer_rung_window` |
 | §2¾ ∘ §7 | **the corner theorem, live**: a corner witness's support is a `μ_a`-coset, certificate `±∏T` | `Chain/Corner.corner_witness_coset`, `corner_cert_eq_prod` |
 | **§2¾** | **the bridge `Bad(L) = image(S ↦ γ_S)`, for every line** | `Chain/Bridge.mcaBadSet_eq_image` (set equality) and `mcaBadCount_eq_ncard_image` (the count), with `set_trichotomy` and `existsUnique_cert`.  Any submodule — no smoothness, no domain, no prime.  *Not* formalized: THE_PROOF's GRS-dual packaging of the same content (`Chain/Locator`'s A9 is the locator-coordinate version) |
+| §2¾ + (2026-10-24) | **one witness size suffices**: for `RS v k` with injective `v` and threshold `s ≥ k + 1`, a witness larger than `s` contains a witness one point smaller naming the same challenge; hence `Bad(L) = cert '' {S witness, |S| = s}` — no sum over agreement sizes (`notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md` §6 Lemma 3) | `Chain/Shrink.agreesOn_of_forall_erase`, `witnessSet_shrink`, `exists_witness_card_eq`, `mcaBadSet_eq_image_card_eq`; axioms `propext`, `Classical.choice`, `Quot.sound` |
 
 **The named Lean ask is now discharged.**  THE_PROOF §11's "~8 elementary
 lemmas" are all here: §2¾ (for every pair), §5, §6, §7 (slack law, termination,
