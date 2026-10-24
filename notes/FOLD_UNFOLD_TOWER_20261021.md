@@ -2986,6 +2986,43 @@ replaced by `−1, 2, 3`), and at random `n ∈ {−1,0,1,2}^B`: whether the lat
 zero modulo `2^64`, and whether the depth is a function of `n mod 4`. Also tabulate `v(W_0) − 2v(e_(M/4−1))` on random and deep sections
 to test the recursive energy law above. The prize is not proved.
 
+### 3.2.76 EG2 measured: at `N = 64, 128` no lattice point is deeper than the cube top and none is a zero; the only off-cube effect is a drop of `2` by one parity on the odd exponents, which is the diagonal column; the even energy is a unit multiple of the previous rung's top energy exactly on sections of depth `≥ 2M − 4` `[T]` + `[P]` + `[D]`
+
+**Lattice around the tops (experiment session, scratch `eg2_lattice/`, `REPORT_EG2.txt`) `[T]`.** Points `n = τ + 2δ`, `e_r(n)` computed as
+`P_τ` times the Cayley factors, modulo `2^64` (exact modulo `π^(64M)`), cross-checked with exact arithmetic on the section depths and on
+random lattice points. `N = 128`: `30` sections of depth `160` on the dim-`40` hull and `30` controls (`132–156`); `230,640` sparse points
+(`δ` on one or two coordinates) and `30,000` dense points per group. **No zero; the maximal lattice depth is `160`; every control keeps its
+depth; on the top sections `depth(τ + 2δ) = 160` when an even number of odd exponents `a` have `δ_a` odd and `158` otherwise**, the same
+rule on all `30` sections, all single and pair moves (`drop(a,b) = drop(a) ⊕ drop(b)`) and `9000` dense points. `N = 64`: the `30`
+depth-`64` sections and `30` controls, `174,000` points including coordinates in `{−1..3}`: every point keeps exactly its section's depth,
+maximum `64`, no zero. At both sizes the depth agreed on every pair of points with equal `n mod 4`.
+
+**What is automatic and what is content `[P]` + `[D]`.** `c_a^4 = (1 − 2q_a)^4 ≡ 1 (mod 8)` as a power series, so `e_r(n) ≡ e_r(n′)
+(mod π^(3M))` whenever `n ≡ n′ (mod 4)`; the tops `64 < 96` and `160 < 192` lie below `3M`, so "depth is a function of `n mod 4`" is a
+theorem at these sizes, as "function of `n mod 2`" was at `N ≤ 32` (§3.2.75). The content is in the second Mahler layer: off the cube the
+expansion `P_(G_0) Π_a c_a^(n_a)` acquires the diagonal terms `4·C(n_a, 2)·Ψ_(aa)`, `Ψ_(aa) := [X^r] P_(G_0) q_a² = ζ^(2a) [X^(r−2)]
+P_(G_0∖a)/(1 + ζ^a X)`, the record of the canonical set with the point `a` removed twice, which the cube never sees (`C(n_a, 2) = 0` for
+`n_a ∈ {0, 1}`). The drop rule says exactly that on the top piece the digit `158` is `0` on the cube and that `Σ_(a∈S) Ψ_(aa)` has valuation
+`158 − 2M = 30 = 2^ν − 2` with leading digit `1` for every odd-size set `S` of odd exponents: **the diagonal columns have the same window
+law as the columns `V_a` (§3.2.48), `v_π(Ψ_(aa)) = 2^ν − 2` on odd `a`, leading digit `1`.** So through `N = 128` the lattice adds nothing
+to the cube's depth; the Boolean question of §3.2.73 (I5) is still open only above `3M`, i.e. from `N = 256` (top `406 ∈ [3M, 4M)`), where
+the third layer with its diagonal terms `8·C(n_a, 3)·Ψ_(aaa)` and `8·C(n_a,2) n_b Ψ_(aab)` acts; task EG3 below.
+
+**Recursive energy law `[T]`.** With `t = M/4 − 1` (the top index of the previous rung) and `W_0, W_1` as in §3.2.75: on sections of depth
+`≤ 2M − 10`, `v(W_0) < v(W_1) < 2v(e_t)` (e.g. offsets `−16, −2` at depth `46`); at depth `2M − 6`: `v(W_0) = 2v(e_t) + 2`, `v(W_1) = 2v(e_t)`;
+**at depth `≥ 2M − 4`: `v(W_0) = v(W_1) = 2v(e_t)` and `W_0 ≡ u·|e_t|²` to leading order**, the gain of `v(W_0 − u|e_t|²)` over `2v(e_t)`
+being `4–12` (`N = 64`), `4–32` (`128`) and `50` on the `406`-sections; below gain `M/2` the four units `u = ±1, ±i` are indistinguishable,
+and where the gain reaches `M/2` the choice `u = ±i` fits (`52` against `32`, `116` against `64` at the mirror). (A real `W_0/|e_t|²
+≡ ±i (mod π^(M/2+k))` is consistent, since `i ≡ 1 (mod π^(M/2))` and `2i ≡ 0 (mod π^M)`.) Reading: **above `2M − 4` the even lower
+records carry, to leading order, exactly the energy of the previous rung's top record, and the depth is made by the cancellation of
+`W_0 − W_1` beyond that common level** — the energy identity one rung down, entering through `W_1 ∋ |e_t|²`. The counts (`294/2030`,
+`178/2165` at depth `≥ 2M − 6`) also measure the mass above the second layer boundary.
+
+**Task EG3.** `N = 256`: lattice points `n = τ + 2δ` around the `55` depth-`406` sections and `30` controls at `384–404`, sparse (`1–2`
+coordinates) and `5000` dense per section, plus coordinates in `{−1..3}`: maximal lattice depth against `406`, zeros modulo `2^64`, and
+the rule (if any) for the drop or gain in terms of `δ mod 2` and `δ mod 4`. This is the first test of the Boolean constraint above `3M`.
+The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
