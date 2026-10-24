@@ -3882,6 +3882,41 @@ every rung in the pair-sum regime (§3.2.50–51, 56, 74), and open at orders `�
 every sign-free object. Measured: the canonical law, the tops, the pieces, the windows. Missing: the run lemma at ϖ-orders `≥ 2`, and the
 Lucas recursion for equality at order `1`. The prize is not proved.
 
+### 3.2.97 ΛB measured: block two is exactly affine once the halving carry is subtracted, and the carry is the digitwise AND of the first-block digit vectors — the record's digits are the binary digits of integer linear forms `n_p(τ) = Σ_x τ_x d_x(p)` with carries displaced by `M`, a generalised Kummer carry count; the quadratic layer of (D3) is `C(n_p, 2) + Ψ̄` in closed form `[T]` + `[P]` + `[D]`
+
+**Measured (scratch `lam_b/`, `385` and `619` sections of depth `≥ 2M` at `N = 128, 256`, exact) `[T]`.** (1) Restricted to relative positions
+`p < M/2 − 3`, `Y(F) := (K − Σ_(x∈F) V_x)/2 (mod 2)` is affine in the flips: `rank[1|τ] = rank[1|τ|Y] = 53, 109`, held-out exact `193/193`, `310/310`;
+the untruncated `Y` first breaks at `p = M/2 − 2`, as Theorem 3 of §3.2.81 says. (2) With the canonical `Ψ̄` as kernel the quadratic model fails
+(`Ψ̄` is the kernel of `a_r/4`, not of `Y`: `a_r/4 ≡ Y + Σ_(x<y∈F) Ψ̄(x,y) (mod 2)`, checked). **The kernel of `Y` is the carry of halving:** writing
+`V_x = T_x + 2W_x` with `T_x` the first-block digit polynomial (Teichmüller digits), and likewise `K = T_K + 2W_K`, on depth `≥ 2M`
+`Y(F) = digits(W_K + Σ_(x∈F) W_x) + Σ_(x<y∈F) (d_x ∧ d_y) (mod 2)`,
+`d_x` the digit vector of `T_x`, `∧` the digitwise AND; this reproduces `Y` **with no fitting** on `385/385` and `619/619` sections at all `M`
+digits, and as a fit has `rank = rank[1|τ]` with every held-out section exact. `C(x,y) = d_x ∧ d_y` has order `≥ M/2 − 2`, which is the affine
+threshold. (3) The block-two row is `Y_x = W_x (mod 2)`; the digits of `V_x` at positions `M..2M − 1` are those of `π^M ε W_x` (`ε = 2/π^M`), agreeing
+with `W_x` to `M − 4` (`x = 1`) and about `M/2 + 2` digits; `V_x − (1 − i)π^(−2)u_x` has valuation `M − 3` for the truncated `u_x`, and `u′_1` is
+`N`-independent from `256` (`101` then zeros); `η = π^M/2 ≡ 1 (mod π^16)` at every `N` tested.
+
+**Reading `[P]` + `[D]`.** In `Z_2[ζ_N]` with Teichmüller digits `{0, 1}`, `1 + 1 = 2 = π^M·ε` with `ε ≡ 1 (mod π^16)`: **addition is binary addition
+whose carries are displaced by `M` positions.** Hence for a sum of several digit-expanded elements the block-`k` digit at position `p` is the
+`k`-th binary digit of the integer count of ones at position `p` (plus the summands' own block-`k` digits and the carries of carries). With
+`n_p(τ) := Σ_(x∈F) d_x(p) ∈ Z`, a `Z`-linear form in the flip indicator whose coefficient matrix `D = (d_x(p))` is the fixed `0/1` matrix of the
+first-block digits of the column pseudo-measures `s² t^x/β_x²` (§3.2.95), and `d_K` the carry's digits:
+block one at `p`: `d_K(p) + n_p (mod 2)` — the Artin–Schreier law; block two at `p`: `w_K(p) + Σ_x τ_x w_x(p) + ⌊n_p/2⌋ (mod 2)` for `Y`, and the record
+adds `Σ_(x<y) τ_xτ_y Ψ̄(x,y)(p)`. So **the Boolean quadratic of (D3) is `C(n_p(τ), 2) + Σ τ_xτ_y Ψ̄(x,y)`: the second binary digit of an integer linear
+form plus the divided difference of the pseudo-measure, `Ψ̄(x,y) = (φ_x t^y + φ_y t^x)/(t^x + t^y)` with `φ_x = t^x/β_x²`,** both in closed form. The
+depth is a **generalised Kummer carry count** (Kummer: `v_2 C(n,k)` = number of carries in `n − k + k`): the record vanishes to block `k` iff the
+first `k` binary digits of all the integer forms `n_p(τ)`, corrected by the fixed Witt coordinates and the divided differences, are matched by
+the carry's digits. This is the fibre-distribution form of §3.2.32 (sheet differences `≡ 0 (mod 2^j)`) transported from the power basis to the
+digit basis, with the rows now explicit and `N`-independent. The ring is `Z_2[i][[s]]` with its displaced-carry digit arithmetic, not
+`W(F_2[[s]])`: the carry is positionwise, not a convolution, because `π^M = 2ε`.
+
+**For the run lemma `[D]`.** Everything beyond block one is now a statement about the fixed `0/1` matrix `D` (rows indexed by positions, with the
+Frobenius structure `d_(2x)(2p) = d_x(p)` across rungs), the fixed vectors `w_x`, `w_K`, `d_K`, and the fixed kernel `Ψ̄`: the integer forms
+`n_p(τ)` over the cube and their binary digits. The run lemma asks that the binary digits of `Dτ` cannot track the carry's digit string for
+`4·2^j` consecutive positions on a piece with rung-`j` bits free. Task ΛC: the matrix `D` in closed form (its rank profile by windows, which is
+the rank law), and the depth of random and top sections recomputed from `(D, w, d_K, Ψ̄)` alone through block three, to certify that no further
+ingredient exists below `3M`. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
