@@ -1,3 +1,12 @@
+## 2026-10-25 — The lifting lemma: every line over `F_p` is a characteristic-0 line or an elimination accident; §4's "every line" retracted and restated (conditional note §9.45; harness requested, spectral note item 19)
+
+**Result `[P]`/`[X]`/`[D]`:** a line is a point of its incidence scheme `𝒳_𝒯(ℓ)` over `Z[ζ_N]_𝔭` (linear Plücker forms `Λ²K_T` plus the Plücker quadrics); if the
+point is on the flat closure it lifts to an algebraic line with every error set and challenge (`|Bad| ≤ Λ₀`, the complex-line maximum), otherwise `𝔭`
+divides an elimination constant. Theorem 1: for fixed `(N, k, a)`, `Λ_mca(F_p) ≤ Λ₀` outside a finite set of primes (generic flatness). Corollary 2:
+after pinning, accidents are Statement 5's excess zeros of fixed algebraic lines. §4's conclusion for every line `[X]` (tube reduction is model-line
+only); restated with (A_C) all complex lines, (S₀) characteristic-0 strong clause, (T_p) transversality at `p`; `(H)` not needed. **Do not repeat:**
+lifting a line coefficient-wise (height `≈ p`); line-free hypotheses as a stand-in for every line. The prize is not proved.
+
 ## 2026-10-25 — Conjecture P′: no pair-free subset of `μ_{2^n}` is a zero of any two-column window (exact: all 6544 pair-free sets at N = 16, 81 648 incidences, 0 zeros; N = 32 sizes ≤ 4 exact, ≤ 9 numeric, census to 16 running); = `(K1)_FI` at the infinite place; depths finite (max 15 at 16, 26 at 32); Lucas shadow decides depth 0; with P′ the pair polynomial is nonzero and A's sporadic clause reduces to P′ + a torsion count (conditional note §9.44, harness `o026ye`)
 
 **Result `[T]`/`[P]`/`[C]`:** Lemma P is vacuous; P′ is the lemma; the closing structure of A: peel pairs, nonzero pair polynomial over a fold-injective

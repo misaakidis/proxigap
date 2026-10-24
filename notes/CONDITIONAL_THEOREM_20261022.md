@@ -119,6 +119,11 @@ the structured threshold. The structured count is `max_G 2^{N h_G(δ)·(2^j)^{�
 factors (fold note §4, the invariant `log L / a`), and it is below `2^{b−λ}` iff `g ≥ c*(ρ)/(2(b − λ))`; the `log b / b` term is the polynomial
 prefactor (the horizon coefficient `N_h^{−1/2}`, fold note §0.6). The reverse inequality is input 4. ∎
 
+`[X]` (2026-10-25, §9.45) The clause "every line has `ε(δ) ≤ 2^{−λ}`" does not follow from `(H)`: input 1, the tube reduction, is derived for the model line
+`f₁ = x^j` only (`notes/STEP_char0_rigidity_proved_20260812.md` §1 fence), so the proof bounds the model line's count, not every line's. The theorem with a
+hypothesis that covers every line is §9.45: the characteristic-0 count over all complex lines, the characteristic-0 strong clause, and the prime outside the
+finite exceptional set of the lifting lemma. `(H)` is a weak form of that last condition (accidents allowed at the random rate) for the model line alone.
+
 *What the field does.* `p` enters only through `b` (and `λ`); the value `c*(ρ)` is a characteristic-zero variational problem over subgroups of the
 affine group of `μ_N`, and `(H)` says the prime adds nothing beyond the random rate.
 
@@ -2333,3 +2338,92 @@ not proved.
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
 its `c*(ρ)` form; the regimes of §6 are proved; the limits of §7 are proved. The prize is not proved.
+
+### 9.45 The lifting lemma: every line over `F_p` is a characteristic-0 line or an elimination accident; §4 restated for every line (2026-10-25) `[P]` for the lemma, Theorem 1 and Corollary 2, `[X]` on §4, `[D]` for the readings
+
+**Why.** §4 bounds the model line only (its input 1 is the tube reduction, derived for `f₁ = x^j`). The adversary's line has arbitrary coefficients in
+`F_p`, and the strategy note's remark that such a line "lifts to height `≈ p`" lifts its coefficients. The right lift is of the line *as a point of its own
+incidence scheme*, which is defined over `Z[ζ_N]`; then the prime enters only through the flatness of that scheme.
+
+**Setting.** `N = 2^ν`, `1 ≤ k < N`, `D = N − k`, margin `a ≥ 2`, `t = D − a`. `O = Z[ζ_N]`, `K = Q(ζ_N)`, `𝔭 ⊂ O` a degree-one prime over `p ≡ 1 (mod N)`,
+`O_𝔭` its local ring (a DVR), `F = O/𝔭 = F_p`. Parity check `H ∈ O^{D×N}`, `H_{l,x} = x^l` (`1 ≤ l ≤ D`): for `c = Σ_{i<k} c_i x^i`, `Σ_{x∈μ_N} c(x)x^l = N·c_{N−l} = 0`
+because `N − l ≥ k`; `H` has rank `D` over `K` and modulo `𝔭`. For a `t`-set `T ⊂ μ_N` let `σ̃_T(X) = Π_{x∈T}(X − x)` and `K_T ∈ O^{a×D}` the matrix whose row `j`
+(`0 ≤ j < a`) holds the coefficients of `X^{1+j}σ̃_T(X)` on `X, …, X^D`. Then `K_T H_T = 0`, the rows are shifts of a monic vector, so `K_T` has rank `a` over `K`
+and modulo `𝔭` and its rows span the left kernel of `H_T` in both. For a line `ℓ = (u, w)` over `F`: `s_u = H̄u`, `s_w = H̄w`, `U_T = K̄_T s_u`, `V_T = K̄_T s_w ∈ F^a`.
+By Statement 3, `T` is an error set for `γ` iff `U_T + γV_T = 0` and `V_T ≠ 0`. Since `U_T ∧ V_T = Λ²K̄_T(s_u ∧ s_w)`,
+> `rank[U_T V_T] ≤ 1  ⟺  Λ²K̄_T · π(ℓ) = 0`,   `π(ℓ) := s_u ∧ s_w ∈ Λ²F^D` (the Plücker vector of the syndrome plane).
+
+If `π(ℓ) = 0` the line has at most one bad challenge (`s_w = 0`: none; `s_u = λs_w`: only `−λ`); assume `π(ℓ) ≠ 0`. Write `𝒯(ℓ) = {T : Λ²K̄_T π(ℓ) = 0}` (error sets,
+correlated sets, and sets with `V_T = 0`). For a family `𝒮` of `t`-sets, the **incidence scheme** `𝒳_𝒮 ⊂ P(Λ²O_𝔭^D)` is cut out by the linear forms `Λ²K_T π`
+(`T ∈ 𝒮`) and the Plücker quadrics, with ideal `I_𝒮`: its generic fibre `X_𝒮` is the set of lines over `K̄` on which every `T ∈ 𝒮` has rank `≤ 1`, its special
+fibre `X̄_𝒮` the same over `F̄`. `𝒳̃_𝒮` is the closure of `X_𝒮` (the largest `O_𝔭`-flat closed subscheme, ideal the saturation `I_𝒮 : 𝔭^∞`), with special
+fibre `X̃_𝒮 ⊆ X̄_𝒮`. `Λ₀(N, a; ρ)` is the largest number of distinct bad challenges of a line over `C` (Def. 4.3 over `C`); it is at most `C(N, t)` and is
+attained on lines over `Q̄`.
+
+**Lemma (lifting) `[P]`.** Let `ℓ` be a line over `F` with `π(ℓ) ≠ 0` and `𝒮 = 𝒯(ℓ)`.
+- **(L)** If `[π(ℓ)] ∈ X̃_𝒮`, there are a finite extension `K′/K`, a prime `𝔓 | 𝔭` of `K′` and a line `ℓ₀` over `K′` with `𝔓`-integral syndromes reducing to
+  `(s_u, s_w)`, such that `𝒯(ℓ) ⊆ 𝒯(ℓ₀)`, and every error set of `ℓ` for `γ` is an error set of `ℓ₀` for some `γ₀ ≡ γ (mod 𝔓)`. Hence
+  `|Bad(ℓ)| ≤ |Bad(ℓ₀)| ≤ Λ₀(N, a; ρ)`.
+- **(E)** Otherwise `[π(ℓ)] ∈ X̄_𝒮 ∖ X̃_𝒮`: some homogeneous `g` with `𝔭^m g ⊆ I_𝒮` (a `𝔭`-torsion element of `O_𝔭[π]/I_𝒮`, an elimination constant) has
+  `ḡ(π(ℓ)) ≠ 0`. If no line over `C` has all of `𝒮` of rank `≤ 1`, this says `𝔭` divides the constant `c_𝒮 ∈ O ∖ 0` of the projective Nullstellensatz
+  (`c_𝒮·π_{ij}^e ∈ I_𝒮` for every coordinate).
+
+*Proof.* (L) `𝒳̃_𝒮` is flat and of finite type over the DVR `O_𝔭`, so a closed point of its special fibre is the specialization of a point of the generic
+fibre over the integral closure of `O_𝔭` in a finite extension `K′` (flatness makes the uniformizer a non-zero-divisor in the local ring at the point,
+so some prime of that ring lies over `(0)` with a one-dimensional quotient; its normalization is a DVR dominating `O_𝔭`). Let `P₀ ∈ X_𝒮(K′)` be such a
+point. It is decomposable; its syndrome plane `Π₀` meets `O_{K′,𝔓}^D` in a rank-2 lattice whose reduction is the plane with Plücker vector `π(ℓ)`, namely
+`span(s_u, s_w)`. Lift `s_u, s_w` to lattice vectors `s₀_u, s₀_w` (a basis, by Nakayama) and let `ℓ₀` be a line on `μ_N` over `K′` with these syndromes (`H`
+has full rank). Every `T ∈ 𝒮` has `Λ²K_T P₀ = 0`, so `𝒮 ⊆ 𝒯(ℓ₀)`. If `T` is an error set of `ℓ` for `γ`, then `V_T ≠ 0`, so `V₀_T = K_T s₀_w` has a `𝔓`-unit
+coordinate `j`; `rank[U₀_T V₀_T] ≤ 1` with `V₀_T ≠ 0` gives `U₀_T = −γ₀V₀_T`, `γ₀ = −U₀_{T,j}/V₀_{T,j}`, integral and reducing to `γ`. So reduction maps part of
+`Bad(ℓ₀)` onto `Bad(ℓ)`. (E) A point of `X̄_𝒮` off `X̃_𝒮` is off the zero set of some homogeneous element of the saturation, and those are the `g` with
+`𝔭^m g ⊆ I_𝒮`. If `X_𝒮 = ∅`, the Nullstellensatz over `K` puts a power of every coordinate into `I_𝒮 ⊗ K`; clearing denominators gives `c_𝒮`, and if
+`c_𝒮 ∉ 𝔭` the special fibre is empty too. ∎
+
+**Theorem 1 (every line, all but finitely many primes) `[P]`.** For fixed `(N, k, a)` there is a finite set `E(N, k, a)` of primes such that for every
+`p ≡ 1 (mod N)` outside it, every line over `F_p` has at most `Λ₀(N, a; ρ)` bad challenges: `Λ_mca(N, a; ρ, F_p) ≤ Λ₀(N, a; ρ)`. Outside a further finite
+set, `Λ_mca(N, a; ρ, F_p) ≥ Λ_O(N, a; ρ)`, the maximum over lines defined over `O`.
+*Proof.* There are finitely many families `𝒮`. By generic flatness each `𝒳_𝒮`, of finite type over `O`, is flat over `O[1/f_𝒮]` for some `f_𝒮 ≠ 0`; a flat
+scheme over `O_𝔭` has no `𝔭`-torsion, so `X̃_𝒮 = X̄_𝒮` when `𝔭 ∤ f_𝒮`, and case (E) never occurs. Let `E` be the primes dividing some `N_{K/Q}(f_𝒮)`. For the
+lower bound, a line over `O` keeps each of its error sets modulo `𝔭` unless a coordinate of `V_T` or a difference of two challenge values falls into `𝔭`,
+finitely many conditions. ∎
+
+So for a fixed domain the general-line problem at a prime has exactly B's shape: a characteristic-0 extremal problem, now over **all** complex lines, not
+only the structured ones, and a finite exceptional set of primes. No line over `F_p` is richer than the richest complex line except at finitely many primes.
+`E` is effective (Gröbner bases over `O`) but its size is not usable at a named prime.
+
+**Corollary 2 (pinned lines: where per-line B enters) `[P]`.** Suppose `𝒮 ⊆ 𝒯(ℓ)` **pins** `ℓ`: `[π(ℓ)]` is an isolated point of `X̃_𝒮`. Then the points of
+`X_𝒮` specializing to `π(ℓ)` are finitely many, `P₀^{(1)}, …, P₀^{(m)}` (`m` at most the local degree), and every `T ∈ 𝒯(ℓ)` either has rank `≤ 1` on some
+lift, or is an **accident at every lift**: `Λ²K_T P₀^{(i)} ≠ 0` and `≡ 0 (mod 𝔓)` for every `i`. Hence `|Bad(ℓ)| ≤ m·Λ₀ + |Acc|`, where `Acc` consists of excess
+zeros of finitely many fixed algebraic lines modulo `𝔓` — Statement 5's object, for algebraic lines that need not be defined over `O`. Before pinning
+(`X̃_𝒮` positive-dimensional at `π(ℓ)`) an accident is an **excess component of a family**: the incidence divisor of `T` on `X̃_𝒮` acquires modulo `𝔭` a
+component through `π(ℓ)` that is not the reduction of a characteristic-0 component.
+*Proof.* `X̃_𝒮` is quasi-finite at an isolated point of its special fibre, so finitely many generic points specialize to it. A point of
+`X_{𝒮∪{T}}` specializing to `π(ℓ)` is one of those lifts with `T` of rank `≤ 1`; if there is none, `T` is an accident at every lift (`Λ²K̄_T π(ℓ) = 0` is the
+reduction of `Λ²K_T P₀^{(i)}`). An error set of rank `≤ 1` on a lift contributes the reduction of one of that lift's challenges, as in (L). ∎
+
+**Reading `[D]`: what heights can and cannot do here.** For a pinned lift `P₀` the accident condition on `T` is that the algebraic integers of
+`Λ²K_T P₀` (denominators cleared) lie in `𝔓`. Their size is bounded by the house of `e(T)` (`≤ 2^t`) and the height of `P₀`, which arithmetic Bézout
+bounds by the degrees and heights of the pinning equations. For lines pinned by few sets of small height — the structured lines, pull-backs and monomial
+pencils — this is the existing height lemma (Statement 5). For a line pinned only by about `2(D − 2)/(a − 1)` unrelated sets, the lift is a Cramer vector
+of minors of size about `C(D, 2)`, of height about `C(D, 2)·2t` bits — about `2^{21}` bits at the prize horizon `D = 128`, against `b = 255`. So heights do
+not exclude accidents there. That is the precise content of "an arbitrary line lifts to height `≈ p`": the lift exists and is algebraic, but its height is
+the height of its pinning configuration.
+
+**Theorem 3 (§4 restated for every line) `[P]` given the hypotheses.** For `RS_k(μ_n)` over `F_p`, `b = log₂ p`, `λ`, suppose
+- **(A_C)** at the horizon cells `(N, a)` near the threshold, `Λ₀(N, a; ρ) ≤ 2^{o(N)}·max|𝓕|`, the maximum over the structured (orbit) families — Conjecture A for
+  all complex lines;
+- **(S₀)** the strong clause in characteristic 0: `Λ₀(n, A; ρ) ≤ poly(n)·max_{N | n} Λ₀(N, ⌈AN/n⌉; ρ)` for the deployed margins `A` near the threshold;
+- **(T_p)** transversality at `p`: every line over `F_p` in case (E) of the lemma at those deployed margins has at most `2^{b−λ}` bad challenges (implied by
+  `p ∉ E(n, ρn, A)`).
+
+Then every line over `F_p` has `ε(δ) ≤ 2^{−λ}` for `δ ≤ 1 − ρ − c*(ρ)/(2(b − λ)) − O(log b / b)`, and with §4's input 4 and distinctness of the attack values
+modulo `p`, `δ*(ρ, b, λ) = 1 − ρ − c*(ρ)/(2(b − λ)) + O(log b / b)`. *Proof.* Case (L) gives `Λ_mca(n, A; F_p) ≤ Λ₀(n, A)` and (T_p) covers case (E); (S₀) and (A_C)
+bound `Λ₀` by the structured count, which §4's computation turns into the formula. ∎ `(H)` is not needed. It is the model line's part of (T_p) in a weak form
+(accidents allowed at the random rate), and the model line's characteristic-0 count is input 6.
+
+**Where the open core now sits `[D]`.** (A_C) and (S₀) are statements about complex lines only, with no prime in them. The record's tests of A are on lines
+over `Q(ζ_N)`, mostly sparse or structured, so (A_C) for arbitrary complex lines is untested; Laurent's theorem applies to every complex line, so the shape
+of A (positive-dimensional cosets and sporadic points) is unchanged. (T_p) is the only arithmetic input. Before pinning it is B for incidence schemes of
+families; after pinning it is Statement 5 for the lifted algebraic lines. The line-free work (heights, the spectral tower, P′) settles the model line's
+families, and the height lemma settles the structured lines. Unstructured lines at a named prime are exactly what no current tool reaches. Experiments
+requested: spectral note item 19. The prize is not proved.

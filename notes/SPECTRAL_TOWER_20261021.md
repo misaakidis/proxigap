@@ -596,6 +596,16 @@ One harness, stdlib plus numpy, runtime under three minutes, docstring with the 
     `1073741857` (`≡ 1 mod 32`) and BabyBear. Purpose: whether any line carries positions times shapes (refuting the sum form (G0″)) and whether rigid rungs
     ever carry more than one challenge per point.
 
+19. **The lifting lemma (conditional note §9.45): harness, and the exceptional set at `N = 8`, exact.** (a) *Harness* (minutes; next free letter at commit
+    time): over `Z[ζ_8]` and modulo primes `p ≡ 1 (mod 8)`, assert `K_T H_T = 0` and `rank K_T = a` modulo `p` for every `t`-set; for 200 random lines, `T` is an error
+    set for `γ` (direct agreement check as in `o026xu`) iff `U_T + γV_T = 0`, `V_T ≠ 0`, and `rank[U_T V_T] ≤ 1` iff `Λ²K_T·π(ℓ) = 0`; for a structured line over
+    `Z[ζ_8]` (a monomial pencil), its challenges reduce modulo `𝔭` to the `F_p` line's challenges as in (L). (b) *Exact test of Theorem 1 at `N = 8`*: for
+    `k ∈ {2, 4}` and every margin `a ≥ 2`, compute `Λ_mca(8, a; F_p)` exactly over all lines by enumerating Plücker points of `G(2, D)(F_p)` (`D = 4`: about
+    `p⁴` points, feasible for `p ≤ 113`; `D = 6`: sample, or restrict to `p = 17`) at `p ∈ {17, 41, 73, 89, 97, 113}` and several larger primes. Theorem 1
+    predicts one value `Λ₀(8, a)` for all `p` outside a finite set `E(8, k, a)`. For each prime where the maximum differs, take a maximizing line's family
+    `𝒯(ℓ)`, compute a Gröbner basis of `I_𝒯` over `Q(ζ_8)` (Sage or sympy over the cyclotomic field), and check case (E): `π(ℓ)` lies on no component of
+    the generic fibre's closure, the saturation `I : p^∞` exceeds `I`, and `p` divides the reported elimination constant. Report `E(8, k, a) ∩ [2, 1000]`
+    and `Λ₀(8, a)`. Purpose: the first exact check that every line over `F_p` is a characteristic-0 line except at the primes of an explicit finite set.
 ## 6. Status
 
 One object, `Z(ξ; Y)` over window directions, carries both structures: the tower decimates `ξ` by frequency shells (Law 2) and the
