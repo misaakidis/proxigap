@@ -224,3 +224,17 @@ rate ½: 143 and 135.
 **What a user of these regimes accepts.** `HeightsConditional`: (G0′). `HeightsProtected`: (G0′) and the lattice estimate. Both are stated in the code and in
 every verdict; nothing conditional is selected by default. The Lean statement `mcaBadSet_eq_image_card_eq` (`terminal-lean/TerminalLean/Chain/Shrink.lean`)
 is the proved part of the per-line count that these regimes use. The prize is not proved.
+
+## 9. Correction to §6–§8: (G0′) carries one full factor of `n` per round (2026-10-24) `[X]` + `[D]`
+
+`[X]` §6 states (G0′) as "per line `≤ n/s_min(δ)·Γ(ρ, g)`", and §8 implemented that orbit-factor form. It contradicts a published lower bound: ABF26
+Lemma 4.16 (`notes/PRIZE_SYSTEMATIZATION_20260812.md` §2.0) gives `ε_mca ≥ ⌊δn⌋/|F|` for every `δ < δ_min`, so some line carries `⌊δn⌋` bad challenges; at
+rate ½ the orbit factor `n/s_min` is as small as 4. **Corrected (G0′) `[C]`:** every line's bad challenges per FRI round number at most `n_i·Γ_rung(ρ, g)`,
+one full factor of the round's domain size — attained up to constants by `⌊δn⌋` and by the orbit lines of §6 Theorem 7 — times the rung count
+`Γ_rung = max C(N, ρN + 1)` over the rungs `1/ρ ≤ N ≤ 1/g` (`ρN` an integer; the earlier code rounded `ρN` for `N < 1/ρ`, and Python and Rust round
+half-values differently). The dimension-count baseline `≈ 2(1−ρ)/g` (§5–§6) is below `n_i` and covered.
+
+**Numbers, corrected** (harness `o026xw`; Rust tests, linter selftest and the Plonky3 patch updated): BabyBear quintic at the protected radius keeps 131.5
+bits (rate ½), 130.9 (rate ¼) and 133.5 (rate ⅛) in the commit phase — all above 128; Goldilocks cubic 165.2 (was 179.0); the linter's per-code
+Goldilocks figure at `δ_H` is 170.0 (was 188.0); KoalaBear EF4 101.0, refused. §6's "rate ½ needs about 8 bits" reads "about 23 bits". The radii and
+query counts are unchanged. The prize is not proved.

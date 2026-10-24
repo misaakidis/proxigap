@@ -1,3 +1,10 @@
+## 2026-10-24 — (G0′) corrected to one full factor of `n` per round (Ethereum note §9, harness `o026xw`); code, linter and patch updated
+
+**Result `[X]`:** the orbit-factor form `n/s_min·Γ` of (G0′) contradicted ABF26 Lemma 4.16 (`⌊δn⌋` bad challenges on some line for every `δ < δ_min`).
+Corrected (G0′): per line per round `≤ n_i·Γ_rung(ρ, g)`, rungs `1/ρ ≤ N ≤ 1/g` (exact `ρN`; the rounding bug removed). BabyBear quintic still fits at the
+protected radius (131.5 / 130.9 / 133.5 bits at rates ½ / ¼ / ⅛); Goldilocks cubic 165.2; KoalaBear EF4 refused. Radii and queries unchanged. The prize is
+not proved.
+
 ## 2026-10-24 — Conditional FRI regimes implemented: crystalline, linter, Plonky3-shaped patch (Ethereum note §8, harness `o026xw`); Lean shrinking lemma (`bc810540`)
 
 **Result:** `rust/crystalline/src/security.rs`: `UniqueDecoding`, `JohnsonBound` (proved) + `HeightsConditional` (G0′), `HeightsProtected` (G0′ + lattice),

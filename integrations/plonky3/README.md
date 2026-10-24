@@ -11,7 +11,7 @@
 - **Why not new `SecurityAssumption` variants:** STIR and WHIR consume list sizes, and these regimes bound the bad folding
   challenges of a line (mutual correlated agreement), not list sizes. The module is FRI-only and touches no existing code path.
 - **Assumptions** (returned by `assumptions()`): `Conditional` rests on (G0′), the general-line count of bad challenges
-  `≤ (n_i/s_min)·Γ_rung(ρ, g)` per round, open for general lines; `Protected` adds lattice hardness above the heights levels (2016
+  `≤ n_i·Γ_rung(ρ, g)` per round (one full factor of the round's domain size, as in the published `⌊δn⌋` lower bound, times the rung count over `1/ρ ≤ N ≤ 1/g`), open for general lines; `Protected` adds lattice hardness above the heights levels (2016
   unique-SVP estimate, core-SVP exponent 0.292 classical or 0.265 quantum). What is proved and what is assumed:
   `notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md` §5–§8.
 - **Radii:** `Conditional` `δ = 1 − ρ − log₂(n/2)/(2b)`; `Protected` `δ = 1 − ρ − min(log₂(n/2), L − 1)/(2b)`, `2^L` the first level whose

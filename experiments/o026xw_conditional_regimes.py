@@ -8,9 +8,10 @@ implementations are pinned to one arithmetic:
   2. Radii: HeightsConditional delta_H = 1 - rho - (log n - 1)/(2b); HeightsProtected delta_P = 1 - rho - min(log n - 1, L - 1)/(2b).
      BabyBear quintic rate 1/4, n = 2^20: delta_P = 0.6044, 96 queries; Goldilocks cubic rate 1/2: delta_H = 0.3516 (205 queries),
      delta_P = 0.4297 (158 queries); BLS12-381 rate 1/2: 143 / 135 queries.  [P] for the formulas given the inputs
-  3. Commit phase under (G0') summed over FRI rounds (Rust, patch): BabyBear quintic rate 1/4 at delta_P: 130.9 bits; Goldilocks cubic
-     rate 1/2 at delta_P: 179.0; KoalaBear EF4 rate 1/2 at delta_P below 128.  Per code (linter): BabyBear quintic rate 1/4 at
-     delta = 0.6: 131.9 bits; Goldilocks cubic rate 1/2 at delta_H: 188.0.  [D] under the named assumption (G0')
+  3. Commit phase under (G0'), n_i * Gamma_rung per round, rungs 1/rho <= N <= 1/g, summed over FRI rounds (Rust, patch): BabyBear
+     quintic rate 1/4 at delta_P: 130.9 bits, rate 1/2: 131.5; Goldilocks cubic rate 1/2 at delta_P: 165.2; KoalaBear EF4 rate 1/2:
+     101.0 (refused).  Per code (linter): BabyBear quintic rate 1/4 at delta = 0.6: 131.9 bits; Goldilocks cubic rate 1/2 at delta_H:
+     170.0.  [D] under the named assumption (G0')
   4. The linter module agrees: imports linter/stark_lint.py and checks first_protected_level, protected_delta, g0_line_bits.
 
 Runtime: under 2 s.
@@ -57,25 +58,17 @@ def queries(d, lam=128):
     return math.ceil(lam / -math.log2(1 - d))
 
 
-def rung(rho, g, n):
-    best, N = 1, 2
+def rung(logblow, g, n):
+    best, N = 1, 2 ** logblow
     while N <= 1 / g + 1e-12 and N <= n:
-        best = max(best, math.comb(N, round(rho * N) + 1))
+        best = max(best, math.comb(N, (N >> logblow) + 1))
         N *= 2
     return best
 
 
 def commit_rounds(b, ext, logn, logblow, delta):
-    rho = 2.0 ** -logblow
-    g = 1 - rho - delta
-    total = 0
-    for i in range(logn - logblow):
-        ni = 2 ** (logn - i)
-        ki = round(rho * ni)
-        s = 1
-        while delta < 0.5 - s / ni and s < ni:
-            s *= 2
-        total += (ni // s if s < ki else 1) * rung(rho, g, 2 ** logn)
+    g = 1 - 2.0 ** -logblow - delta
+    total = sum(2 ** (logn - i) for i in range(logn - logblow)) * rung(logblow, g, 2 ** logn)
     return ext * b - math.log2(total)
 
 
@@ -85,10 +78,11 @@ def main():
     dH, dP = radii(bb, 20, 2)
     assert abs(dP - 0.6044) < 1e-4 and queries(dP) == 96 and dH < 1 - 0.5 - 0.5 / 20
     assert abs(commit_rounds(bb, 5, 20, 2, dP) - 130.9) < 0.2
+    assert abs(commit_rounds(bb, 5, 20, 1, radii(bb, 20, 1)[1]) - 131.5) < 0.2
     dH, dP = radii(gl, 20, 1)
     assert abs(dH - 0.3516) < 1e-4 and queries(dH) == 205 and abs(dP - 0.4297) < 1e-4 and queries(dP) == 158
-    assert abs(commit_rounds(gl, 3, 20, 1, dP) - 179.0) < 0.2
-    assert commit_rounds(kb, 4, 20, 1, radii(kb, 20, 1)[1]) < 128
+    assert abs(commit_rounds(gl, 3, 20, 1, dP) - 165.2) < 0.2
+    assert abs(commit_rounds(kb, 4, 20, 1, radii(kb, 20, 1)[1]) - 101.0) < 0.2
     dH, dP = radii(254.857, 20, 1)
     assert (queries(dH), queries(dP)) == (143, 135)
     # the linter agrees
@@ -97,9 +91,9 @@ def main():
     pgl, _ = SL.FIELDS["goldilocks"]
     assert abs(SL.protected_delta(pbb, 20, Fraction(1, 4), 128) - 0.6044) < 1e-4
     assert abs(SL.g0_line_bits(pbb, 20, Fraction(1, 4), Fraction(3, 5), 5) - 131.9) < 0.1
-    assert abs(SL.g0_line_bits(pgl, 20, Fraction(1, 2), Fraction(3516, 10000), 3) - 188.0) < 0.1
+    assert abs(SL.g0_line_bits(pgl, 20, Fraction(1, 2), Fraction(3516, 10000), 3) - 170.0) < 0.1
     print("protected level 2^10 (classical) / 2^11 (quantum); BabyBear quintic rate 1/4: delta_P 0.6044, 96 queries, commit 130.9 bits;")
-    print("Goldilocks cubic rate 1/2: 205 / 158 queries, commit 179.0; KoalaBear EF4 refused; linter per-code bits 131.9 and 188.0")
+    print("Goldilocks cubic rate 1/2: 205 / 158 queries, commit 165.2; KoalaBear EF4 refused (101.0); linter per-code bits 131.9 and 170.0")
     print("o026xw: conditional regimes pinned across Rust, linter and patch")
 
 

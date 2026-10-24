@@ -36,9 +36,10 @@ Every verdict is backed by something checkable in this repository:
                    f1 = x^j only (notes/STEP_char0_rigidity_proved_20260812.md 1
                    fence), and the general line is an open rich-line problem
                    (notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md 6-7). Under (G0')
-                   (G0') bounds a line's bad challenges by (n / s_min) * Gamma_rung
-                   (one orbit factor times the rung count max_{N <= 1/g} C(N, rho N + 1)),
-                   checked against the budget. Printed when --assume g0prime is given.
+                   (G0') bounds a line's bad challenges by n * Gamma_rung (one full factor
+                   of n, as in the published floor(delta n) lower bound, times the rung
+                   count max C(N, rho N + 1) over rungs 1/rho <= N <= 1/g), checked against
+                   the budget. Printed when --assume g0prime is given.
 
   CONDITIONAL (protected)  Exit 3, never 0. delta <= delta_P = 1 - rho - beta_P/log2 p:
                    heights cover every level below the first level 2^L whose planted
@@ -187,21 +188,17 @@ def protected_delta(p: int, log2n: int, rho: Fraction, budget_bits: int, expo: f
 
 
 def g0_line_bits(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int) -> float:
-    """ext*log2 p - log2((n/s_min) * Gamma_rung): the bits left after the (G0')
-    count of a line's bad challenges for one code (no sum over FRI rounds)."""
+    """ext*log2 p - log2(n * Gamma_rung): the bits left after the (G0') count of a line's
+    bad challenges for one code (no sum over FRI rounds). Rungs N >= 1/rho, where rho*N
+    is an integer, with N <= 1/g contribute C(N, rho N + 1)."""
     from math import comb
     n = 2 ** log2n
-    r = float(rho)
-    g = 1 - r - float(delta)
-    rung, N = 1, 2
+    g = 1 - float(rho) - float(delta)
+    rung, N = 1, rho.denominator
     while N <= 1 / g + 1e-12 and N <= n:
-        rung = max(rung, comb(N, round(r * N) + 1))
+        rung = max(rung, comb(N, int(rho * N) + 1))
         N *= 2
-    s = 1
-    while float(delta) < 0.5 - s / n and s < n:
-        s *= 2
-    orbit = n // s if s < round(r * n) else 1
-    return ext * log2(p) - log2(orbit * rung)
+    return ext * log2(p) - log2(n * rung)
 
 
 def queries_for(delta: float, budget_bits: int, pow_bits: int = 0) -> int:
@@ -374,7 +371,7 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
             print("  Proved: the set counts equal their characteristic-zero values at every")
             print("  level (notes/CONDITIONAL_THEOREM_20261022.md 9.2, 9.7); bad challenges are")
             print("  those named by witness sets of one size (terminal-lean Chain/Shrink).")
-            print("  Assumed (G0'): every line's bad challenges number at most (n/s_min) * Gamma_rung;")
+            print("  Assumed (G0'): every line's bad challenges number at most n * Gamma_rung(rho, g);")
             print("  open for general lines (notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md 6-7).")
             print(f"  Under (G0'): MCA error <= 2^-{left:.1f} per code"
                   f" ({'fits' if fits else 'DOES NOT FIT'} the 2^-{budget_bits} budget).")
@@ -496,7 +493,7 @@ def selftest() -> int:
     ok &= good
     print(f"  [{'ok' if good else 'FAIL'}] M31: no multiplicative 2-power domain, band not applicable")
     check("Goldilocks cubic (G0') bits at delta_H, n=2^20",
-          g0_line_bits(pgl, 20, Fraction(1, 2), Fraction(3516, 10000), 3), 188.0, 0.1)
+          g0_line_bits(pgl, 20, Fraction(1, 2), Fraction(3516, 10000), 3), 170.0, 0.1)
     good = first_protected_level(128) == 10 and first_protected_level(128, 0.265) == 11
     ok &= good
     print(f"  [{'ok' if good else 'FAIL'}] first lattice-protected level: 2^10 classical, 2^11 quantum")

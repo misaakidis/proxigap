@@ -1,9 +1,9 @@
 diff --git a/security/src/heights.rs b/security/src/heights.rs
 new file mode 100644
-index 0000000..a083ff9
+index 0000000..1ed6154
 --- /dev/null
 +++ b/security/src/heights.rs
-@@ -0,0 +1,263 @@
+@@ -0,0 +1,255 @@
 +//! Heights regimes for FRI: proximity radii beyond the Johnson bound, each conditional on
 +//! named assumptions.
 +//!
@@ -32,14 +32,15 @@ index 0000000..a083ff9
 +//! line are exactly those named by its witness sets of a single size (machine-checked).
 +//!
 +//! Assumed, returned by [`HeightsAssumption::assumptions`]:
-+//! - **G0'**: every line's bad challenges per FRI round number at most
-+//!   `(n_i / s_min) * Gamma_rung(rho, g)`, one orbit factor times the rung count
-+//!   `max_{N <= 1/g} C(N, rho N + 1)`. Open for general lines.
++//! - **G0'**: every line's bad challenges per FRI round number at most `n_i * Gamma_rung(rho, g)`,
++//!   one full factor of the round's domain size (attained up to constants by the published
++//!   `floor(delta n)` lower bound) times the rung count `max C(N, rho N + 1)` over the rungs
++//!   `1/rho <= N <= 1/g`. Open for general lines.
 +//! - **lattice** ([`HeightsAssumption::Protected`] only): an accident at a level not covered by
 +//!   heights costs at least `2^lambda` to find, by the 2016 unique-SVP estimate with core-SVP
 +//!   exponent `lattice_exponent`.
 +
-+use libm::{log2, pow, round, sqrt};
++use libm::{log2, pow, sqrt};
 +
 +/// A heights regime for FRI. Both are conditional; see [`Self::assumptions`].
 +#[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -124,10 +125,10 @@ index 0000000..a083ff9
 +    pub const fn assumptions(&self) -> &'static [&'static str] {
 +        match self {
 +            Self::Conditional => &[
-+                "G0': every line's bad challenges per round are at most (n_i / s_min) * Gamma_rung (open for general lines)",
++                "G0': every line's bad challenges per round are at most n_i * Gamma_rung(rho, g) (open for general lines)",
 +            ],
 +            Self::Protected => &[
-+                "G0': every line's bad challenges per round are at most (n_i / s_min) * Gamma_rung (open for general lines)",
++                "G0': every line's bad challenges per round are at most n_i * Gamma_rung(rho, g) (open for general lines)",
 +                "lattice: an accident at a level not covered by heights costs at least 2^lambda to find (2016 unique-SVP estimate)",
 +            ],
 +        }
@@ -174,31 +175,22 @@ index 0000000..a083ff9
 +    }
 +
 +    /// Commit-phase security in bits under G0': `ext * b` minus `log2` of the bad challenges
-+    /// summed over the FRI rounds.
++    /// summed over the FRI rounds, `n_i * Gamma_rung(rho, g)` per round.
 +    #[must_use]
 +    pub fn commit_phase_bits(&self, s: &HeightsShape) -> Option<f64> {
 +        let delta = self.delta(s)?;
-+        let rho = pow(2.0, -(s.log_inv_rate as f64));
-+        let g = 1.0 - rho - delta;
++        let g = 1.0 - pow(2.0, -(s.log_inv_rate as f64)) - delta;
++        // rungs N >= 1/rho (rho N an integer) with N <= 1/g contribute C(N, rho N + 1)
 +        let mut rung = 1.0f64;
-+        let mut big_n = 2u64;
++        let mut big_n = 1u64 << s.log_inv_rate;
 +        while (big_n as f64) <= 1.0 / g + 1e-12 && big_n <= (1u64 << s.log_domain) {
-+            let r = round(rho * big_n as f64) as u64 + 1;
-+            rung = rung.max(binomial(big_n, r));
++            rung = rung.max(binomial(big_n, (big_n >> s.log_inv_rate) + 1));
 +            big_n *= 2;
 +        }
-+        let mut total = 0.0f64;
-+        for i in 0..s.log_domain.saturating_sub(s.log_inv_rate) {
-+            let n_i = 1u64 << (s.log_domain - i);
-+            let k_i = round(rho * n_i as f64) as u64;
-+            let mut sz = 1u64;
-+            while delta < 0.5 - sz as f64 / n_i as f64 && sz < n_i {
-+                sz *= 2;
-+            }
-+            let orbit = if sz < k_i { (n_i / sz) as f64 } else { 1.0 };
-+            total += orbit * rung;
-+        }
-+        Some(s.ext_degree as f64 * s.domain_field_bits - log2(total.max(1.0)))
++        let rounds: f64 = (0..s.log_domain.saturating_sub(s.log_inv_rate))
++            .map(|i| (1u64 << (s.log_domain - i)) as f64)
++            .sum();
++        Some(s.ext_degree as f64 * s.domain_field_bits - log2((rounds * rung).max(1.0)))
 +    }
 +
 +    /// Usable only when the radius exceeds the Johnson radius `1 - sqrt(rho) - sqrt(rho)/20`
