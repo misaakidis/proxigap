@@ -155,7 +155,7 @@ per-line count is real: at rates `ρ ≤ ¼`, for every `δ ≥ ½` (`s = 1`), o
 `n/q`. At rate ½ the family needs `s ≥ (½ − δ)n`, i.e. `n/s ≤ 1/g`. The old tube factor `poly(n)` is therefore partly genuine — one power of `n`,
 attained by the orbit lines — and partly an artifact of summing over sizes, which Lemma 3 removes.
 **The monomial pencils at `n = 16`, exactly `[T]`** (all ordered pairs `(x^a, x^b)`, `k ≤ a ≠ b < n`, all `m`; prime `p = 1073741857`, where B holds at every
-level by heights; run `notes/o026_scripts/per_line_20261024/perline2.py`, log beside it, 291 s; harness `o026xu` re-asserts the orbit counts and the 40):
+level by heights; run `notes/o026_scripts/per_line_20261024/perline2.py`, output `perline2_output.txt` beside it, 291 s; harness `o026xu` re-asserts the orbit counts and the 40):
 
 | rate | `h = 2` (gap `2/n`) | every `m` with `h ≥ 3` |
 |---|---|---|
@@ -238,3 +238,30 @@ half-values differently). The dimension-count baseline `≈ 2(1−ρ)/g` (§5–
 bits (rate ½), 130.9 (rate ¼) and 133.5 (rate ⅛) in the commit phase — all above 128; Goldilocks cubic 165.2 (was 179.0); the linter's per-code
 Goldilocks figure at `δ_H` is 170.0 (was 188.0); KoalaBear EF4 101.0, refused. §6's "rate ½ needs about 8 bits" reads "about 23 bits". The radii and
 query counts are unchanged. The prize is not proved.
+
+## 10. The general-line step: what it is, what the data say, and the gate (2026-10-24) `[P]`/`[T]`/`[C]`; harness `o026xx`
+
+**What (G0′) is `[P]`.** Write a line as `{t₁ + γt₂}` in `F^{n−k} ≅ F^D/C` and `L_A = top(z_A·F[x]_{<n−m})` for `|A| = m`. A point `u = t₁ + γt₂` lies in `L_A`
+exactly when the member `f₁ + γf₂` agrees with a codeword on `A`; so the bad challenges are the members within distance `δ` of the code, apart from joint
+agreement (`Chain/Bridge`, `Chain/Shrink`). Three bad challenges with witnesses `A₁, A₂, A₃` give points `u_i ∈ L_{A_i}` with
+`(γ₂ − γ₃)u₁ + (γ₃ − γ₁)u₂ + (γ₁ − γ₂)u₃ = 0`; in polynomial form `Σ λ_i z_{A_i}Q_i ∈ F[x]_{<k}`, `Σ λ_i = 0`, the line eliminated. So (G0′) is the per-line
+proximity-gap statement for smooth Reed–Solomon codes — the Grand MCA Challenge — in the regime where heights settle the set counts; it is not a
+smaller lemma. Lower bounds it must respect: `⌊δn⌋` (ABF26 Lemma 4.16), the orbit lines (§6 Theorem 7), the rung scaffold, and the dimension count
+`≈ 2(1−ρ)/g` for lines through prescribed witness subspaces.
+
+**Exact counts at `n = 16` `[T]`** (lines `(x^a, x^b + c·x^d)`, `c ∈ μ_16 ∪ {0}`, every size `m`; `o026xx`, full scan `notes/o026_scripts/per_line_20261024/`):
+
+| rate | `h = 2` binomial / monomial | `h ≥ 3` binomial = monomial |
+|---|---|---|
+| ½ | 448 / 40 | 4, 4, 1, 1 |
+| ¼ | 448 / 89 | 16, 16, 16, 8 |
+
+Away from capacity (`h ≥ 3`) twisting a monomial line never adds a bad challenge: the maximum is the orbit count. Next to capacity the line
+`(x^8, x^9 + x^15)` carries `448 = (n/2)·C(8, 5)`: an orbit factor times a rung count, inside the corrected bound `n·Γ_rung = 896` of §9. The product form of
+(G0′) is therefore not slack — it is nearly attained.
+
+**Gate (plan Phase 3) — not passed.** No proof of (G0′) for general lines exists, and none is in sight: it is the prize's MCA question in the heights
+regime. The regimes stay conditional, as implemented (§8–§9): nothing conditional is selected by default, every conditional verdict names (G0′), and the
+protected regime also names the lattice estimate. What is proved and machine-checked on this thread is the exact per-line reduction (one witness size,
+`Chain/Shrink`), together with the set counts (heights), the orbit lines and the model line. Larger censuses are requested from the experiment lane
+(spectral note item 17). The prize is not proved.

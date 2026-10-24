@@ -574,6 +574,14 @@ One harness, stdlib plus numpy, runtime under three minutes, docstring with the 
     (which share the unit weight and the doublets). Purpose: whether the cyclotomic instance stays REM as `d` grows, and whether for `m > 1` the
     window coordinates of `E(t)` show any correlation (REM predicts none).
 
+17. **Per-line maxima for structured lines at `n = 32` (Ethereum note §10), exact.** `RS[F_p, μ_32, k]`, `k = 16, 8`, every size `m` with `h = m − k ∈ {2, …, 6}`,
+    witnesses of size exactly `m` (`terminal-lean` `Chain/Shrink`), syndromes from the moments `M_A[r] = Σ_{a∈A} a^r/z_A′(a)` as in
+    `notes/o026_scripts/per_line_20261024/binomial_lines.py`. Lines: (a) all monomial pencils; (b) binomial lines `(x^a, x^b + c·x^d)`, `c ∈ μ_32 ∪ {0}`;
+    (c) 10⁴ random lines with coefficients in `μ_32 ∪ {0}` supported on three monomials each. Primes: one ≈ `2^{30}` and BabyBear. Report per `(k, m)` the
+    maximum number of distinct bad challenges, the line attaining it, and the ratio to `n·Γ_rung(ρ, g)`, `Γ_rung = max C(N, ρN + 1)` over `1/ρ ≤ N ≤ 1/g`. Purpose:
+    whether any structured line exceeds the corrected (G0′) bound, and whether the `h = 2` product `(n/2)·Γ_rung` persists at `n = 32`. `C(32, m)` sets per size
+    make (b) heavy; (a) first.
+
 ## 6. Status
 
 One object, `Z(ξ; Y)` over window directions, carries both structures: the tower decimates `ξ` by frequency shells (Law 2) and the

@@ -1,3 +1,11 @@
+## 2026-10-24 — Plan Phase 3 gate: (G0′) is the Grand MCA Challenge in the heights regime; not proved; regimes stay conditional (Ethereum note §10, harness `o026xx`)
+
+**Result:** per-line bad challenges = line members within `δ` of the code; three of them give `Σ λ_i z_{A_i}Q_i ∈ F[x]_{<k}` with the line eliminated; (G0′) is
+the prize's per-line MCA statement, not a lemma. `[T]` at `n = 16`: binomial lines never beat monomial lines for `h ≥ 3` (orbit counts); at `h = 2` the line
+`(x^8, x^9 + x^15)` has `448 = (n/2)·C(8,5)` bad challenges, inside `n·Γ_rung = 896` (product form nearly attained). Lane item 17: `n = 32` census. **State of the
+plan:** Phase 1 (labels corrected), 2 (Lean shrinking lemma), 4 (conditional regimes in crystalline, linter, Plonky3 patch; (G0′) corrected to one factor
+`n`) done; Phase 3 gate not passed; Phase 5 not triggered. The prize is not proved.
+
 ## 2026-10-24 — (G0′) corrected to one full factor of `n` per round (Ethereum note §9, harness `o026xw`); code, linter and patch updated
 
 **Result `[X]`:** the orbit-factor form `n/s_min·Γ` of (G0′) contradicted ABF26 Lemma 4.16 (`⌊δn⌋` bad challenges on some line for every `δ < δ_min`).
