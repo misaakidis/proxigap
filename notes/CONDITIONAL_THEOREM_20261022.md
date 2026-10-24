@@ -1624,6 +1624,43 @@ negative and sharp: nothing additive follows from the unit structure (A); the di
 
 **Status.** No lever. The prize is not proved.
 
+### 9.26 The ×2 → ×3 transport exists, exactly, and reaches the first octave resonance: the r-adic digits of the direction unit (2026-10-24) `[P]`/`[T]`/`[D]` as marked
+
+**Where a transport must live `[P]`.** The direction unit `F(ξ)` lies in `Q(ζ_p)`, where `p` is totally ramified: `𝔓 = (ζ_p − 1)`, and every element
+has an expansion in `π = ζ_p − 1` with digits in `F_p`. This is the twin of the fold tower: in `Q(ζ_N)` the ramified prime is `2` and the `π`-adic
+digits are Lucas–Kummer data; in `Q(ζ_p)` the ramified prime is `p` itself, and the digits of `F(ξ)` are harmonic data of the window. So the `×3`
+object has a `×2`-structured expansion at the one place of its own field where expansions are exact. Harness `o026xh`.
+
+**The expansion `[P]`.** `ε(u) = 1 + (1+π)^u + (1+π)^{−u} = 3 + Σ_{m≥2} c_m(u) π^m`, `c_m(u) = C(u, m) + (−1)^m C(u+m−1, m)`, an even polynomial in
+`u` of degree `m` (`c_2 = u²`, `c_3 = −u²`, `c_4 = (u⁴ + 11u²)/12`). Hence the `π^m` coefficient of `F(ξ)/3^d − 1` is a polynomial in the even power
+sums `P_j(ξ) = Σ_{i<d} u_i(ξ)^j`, `j ≤ m`, and modulo `p`
+> `P_j(ξ) ≡ d · Σ_{k_1 + ⋯ + k_j ≡ 0 (mod N), k_m ∈ W} ξ_{k_1} ⋯ ξ_{k_j}`,
+the `j`-fold resonances of the window at octave multiples (the geometric sum over the orbit kills every other multiset). Therefore
+`v_𝔓(F(ξ) − 3^d) = j_min(ξ)`, the first even `j` whose resonance polynomial does not vanish at `ξ`: all lower digits of every direction unit are
+those of the constant `3^d`. For the interval window `j_min = 2⌈N/(2(2h−1))⌉` (`j` odd frequencies sum to an even multiple of `N` only for even `j`;
+checked against brute force for `N = 16…1024`, `h = 1…5`). Exact at the horizon by division in `Z[ζ_p]`: at `p = 97` and `113`, `W = {1}` gives
+`v = N = 16` for every `ξ ≠ 0` (at `p = 17` this is `F ≡ −1 ≡ 3^8 mod 17`, §9.24); `W = {1, 3}` gives `v = 6` when `ξ_1 ξ_3 ≠ 0` (the resonance
+`3+3+3+3+3+1 = 16`, polynomial `48 ξ_1 ξ_3^5`) and `v = 16` when one coordinate vanishes; `P_2 = P_4 = 0` identically.
+
+**Across the folds, harmonics, octaves, rungs `[P]`/`[D]`.** *Harmonics and octaves:* the digit of order `j` is supported on the `j`-term sums of
+window frequencies that hit an octave multiple; the first digit sits at the additive diameter of the window, `j_min ≈ N/(2h−1)`. *Folds:*
+`F_N = F_d · (F_d ∘ A)` (§9.25) multiplies the expansions, and `j_min(W, N/2)` is about half of `j_min(W, N)`: one fold costs one octave of reach.
+*Octaves at the prize ratio:* `j_min = 66` for `N = 2^{12}…2^{16}` and `64`–`66` at every level, independent of the level, since `2h − 1 ≈ d/32`.
+*Rungs:* at a prime `ℓ` of rung below `n` the window sums lie in `F_{ℓ^f}` and the factor is `ε(Tr u)`, so the digits are power sums of traces and
+the resonance condition is a sum over Frobenius orbits of frequencies, the same mechanism `[D]`. *The two `×3`'s:* dilating the window
+`W ↦ jW` (the Galois element `σ_j` of `Q(ζ_N)`) reindexes the orbit and leaves `F(ξ)` unchanged for every `ξ` (checked `j = 3, 5, 7`): the `×3` on
+harmonics is a symmetry of `F`, the `×3` on directions is the cocycle of §9.24. For the alphabet `{0, 1}` the factor is
+`1 + ζ^u = (ζ^{2u} − 1)/(ζ^u − 1)`, whose multiplier is `2`, the domain's own; the ternary sector is the one whose alphabet multiplier differs from
+the domain's.
+
+**Reach `[P]`.** `F(ξ)` known modulo `𝔓^m` determines `Tr F(ξ)` modulo `p^{⌊(m+p−2)/(p−1)⌋}` (the different of `Q(ζ_p)`), and the count needs
+`Σ_ξ F(ξ)` modulo `p^{h+1}`, i.e. `m ≥ (h+1)(p−1)`. The transport gives `m = j_min ≈ 64`, a constant, against `h(r − 1) ≈ 2^{255} h`. So the transport
+exists, it is exact, it is the harmonic content of the window, and it reaches a bounded number of `r`-adic digits at every level while the count
+lives at depth `h r`. It is the `r`-adic twin of the knife edge: the ramified calculus of the dual field is exact to the first octave resonance and
+silent beyond, as the ramified calculus at `2` is exact on the fold-closed family and silent beyond.
+
+**Status.** The transport is a theorem and a dead end at depth `66` of `2^{255} h`. Nothing moves a level above 512 at `r`. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

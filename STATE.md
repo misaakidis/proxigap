@@ -1,3 +1,13 @@
+## 2026-10-24 — The ×2 → ×3 transport exists and is exact: the r-adic digits of the direction unit are the octave resonances of the window, reach `j_min = 2⌈N/(2(2h−1))⌉ ≈ 66` at every level (conditional note §9.26, harness `o026xh`)
+
+**Result `[P]`/`[T]`/`[D]`:** in `Q(ζ_p)` the prime `p` is totally ramified and `ε(u) = 3 + Σ_{m≥2} c_m(u)π^m`, `c_m` even polynomials; the `π^m` digits of
+`F(ξ)/3^d − 1` are polynomials in the even power sums `P_j(ξ) ≡ d Σ_{k_1+…+k_j ≡ 0 (N)} ξ_{k_1}⋯ξ_{k_j}` (octave resonances of the window), so
+`v_𝔓(F(ξ) − 3^d) = j_min` = first resonance: `N` for `W = {1}`, `6` for `W = {1,3}` at `N = 16` (polynomial `48 ξ_1ξ_3^5`), exact by division in `Z[ζ_p]` at 97, 113;
+interval formula `2⌈N/(2(2h−1))⌉`, brute-force checked; `66` at the prize ratio for all levels. Reach: `Tr F` known mod `p^{⌊(m+p−2)/(p−1)⌋}`, the count needs
+mod `p^{h+1}`: `66` digits of `h(r−1)`. Dilating the window (Galois `σ_j`) leaves `F` invariant: the harmonic `×3` is a symmetry, the direction `×3` the cocycle;
+alphabet `{0,1}` has multiplier 2 = the domain's. **Do not repeat:** pushing the `𝔓`-adic expansion beyond `j_min` (the next digits are the next resonances,
+never the count); rung variants of the transport. The prize is not proved.
+
 ## 2026-10-24 — The chain in the prize's variable δ* (STARK safety note §9, harness `o026xg`)
 
 **Result:** with `β = (1 − ρ − δ)b`, at BLS12-381 and `ρ = ½`: Johnson `0.2929`; **proved at every level `δ ≤ 1 − ρ − log₂(N/2)/(2b) = 0.4392` for
