@@ -3590,6 +3590,27 @@ Haar data of `F`, is `F_2`-affine in the Haar coefficients at the levels `≥ 2`
 pseudo-measures. If (Λ1)–(Λ3) hold, the sign-free skeleton of the whole flag is a finite list of fixed elements of `Λ[1/s]`, and the
 inconsistency lemma becomes a statement about fixed elements. The prize is not proved.
 
+### 3.2.90 EL4 measured: the in-class cancellation uses every level of the twist tree (the full Hasse ruler), the lone top term and the lower classes share an `N`-independent prefix of `M/4 − 2` digits, and the tails are rational functions of `s` (periodic digit strings): the Λ-adic picture of §3.2.89 confirmed in the pieces `[T]` + `[D]`
+
+**Measured (scratch `el4/`), exact in `Z[ζ_N]` `[T]`.** `K_1 + Σ_(l ≤ m−2) 2q_l S_l` has valuation exactly `9M/4 − 8`, so the `S`-form of §3.2.88 is
+sharp. (C2) `D := Σ_(t ≤ K−4) K_1^((t)) + 2q_(M/4) S_(M/4)` has `v = 3M/2 − 8` with digits `111111111111` (`N ≥ 256`); the lone term and the lower-class
+sum both sit at `5M/4 − 6` and agree on exactly `M/4 − 2` digits (`14, 30, 62`), the shared prefix `11111100 11111111 000000 11111111 00000000 11…`
+being `N`-independent. (C1) Inside a class `v_2 l = t`, every subclass `l ≡ c (mod 2^(t+j))` has one valuation, twist pairs merge level by level,
+and **the class reaches its final level only at the whole class: all `log₂|L_t|` levels of the binary tree take part** (`N = 256`, `t = 1`: `125
+→ 155 → 171 → 179 → 180`; `t = 2`: `124 → 152 → 168 → 178`; `t = 3`: `130 → 154 → 170`); the final levels are `3M/2 − 6 − 2^(t+1)` for `t ≥ 2` and
+`3M/2 − 12` for `t = 1`; the leading digits of the class sums are `N`-independent (`10011001`, `11110011`, `11111100`). (3) The first `24` digits of
+`T_l` and `S_l` are identical at `N = 256, 512, 1024`, and periodic: `l = 3, 4`: `101101101…` (period `3`), `l = 12`: period `3` for `18` digits then
+broken, `l = 1, 2`: `1` then zeros, `l = 5, 6`: `110000011001110010000011`, `l = 7, 8` (`v = 10`): `11111100001010011010100`, `l = 16` (`v = 26`):
+`11111100111111111…`.
+
+**Reading `[D]`.** The periodic strings are the expansions of rational functions of `t` (`1/β_3 = (1+s)/(s(1 + s³))`, period `3`), as the
+pseudo-measures `1/(1 − (1+s)^x)` must be; the merge-by-merge climb of a class is the Hasse-derivative ruler of §3.2.85 applied to the products
+`2q_l S_l` rather than to `1/β_l`, every level contributing; and the `M/4 − 2`-digit agreement between the lone term `l = M/4` and the rest is the
+statement that both are specialisations of fixed elements of `Λ[1/s]` that agree modulo `s^(M/4 − 2)·(…)`, the difference being the pole-order
+drop from `8` to `6`. Nothing here is a subfamily law: the same three parameters `(μ, a, c)` and the same tree govern every piece. The proofs
+of (C1)–(C2) are therefore not class computations but one Λ-adic statement about the fixed elements `u_0, u_K`; task ΛA tests their
+existence. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
