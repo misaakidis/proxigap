@@ -1661,6 +1661,44 @@ silent beyond, as the ramified calculus at `2` is exact on the fold-closed famil
 
 **Status.** The transport is a theorem and a dead end at depth `66` of `2^{255} h`. Nothing moves a level above 512 at `r`. The prize is not proved.
 
+### 9.27 The Pascal triangle equivalent of the problem: three exact layers, and where the centre column has none (2026-10-24) `[P]`/`[T]`/`[D]` as marked
+
+**Layer 1: Pascal is the random model, Lucas is the structured family, Kummer counts the unfoldings `[P]`.** The count is
+`𝒩(N, j, h) = C(N, j) p^{−h}(1 + o(1)) + 𝒩_struct`, and both terms are Pascal's triangle. Under rotation the `j`-subsets of `μ_N` split by exact
+fold depth `v` (stabiliser `μ_{2^v}`): `f_v(j) = C(N/2^v, j/2^v) − C(N/2^{v+1}, j/2^{v+1})`, `Σ_v f_v(j) = C(N, j)`, `f_v(j) ≡ 0 mod N/2^v` (the orbit
+size), `v_2 C(N, j) = n − v_2(j)`, and the Sierpiński row of a 2-power is `{0, N}` (checked for `N = 16, 32, 64` and by enumerating the `2^{16}`
+subsets at `N = 16`). The involution proof of Lucas, `A ↦ −A` fixing the antipodal sets, is the fold; Kummer's carries count the levels between
+the deepest structured shell and the top; the gasket is the depth-`n` skeleton. The shell law (§2 item 3) is this decomposition applied to the
+count: a set of exact depth `v ≥ 1` is bad for `[1, h]` iff its fold `A²` (depth `v − 1`, size `j/2`) is bad for `[1, ⌊h/2⌋]` at level `N/2`, exactly
+(checked `h = 1…4` at `p = 97` over all subsets of `μ_16`), and only the free shell `v = 0` is modelled, by `C(N, j)/p^h` (`p = 97`, `h = 1`: `16/18.8`,
+`80/82.6`, `128/132.7` at `j = 4, 6, 8`). **The problem's triangle is Pascal's triangle shell by shell, each shell weighted by the window probability
+of its quotient, and B is the statement that the free shell's weight is `p^{−h}` at `r`.** Harness `o026xi`.
+
+**Layer 2: the `q`-Pascal triangle at `ζ_N` is the exact calculus of arcs `[P]`.** `[n]_{ζ^m} = p_m(arc of length n)`, the Dirichlet kernel, and
+`Π_{i<n}(1 + xζ^i) = Σ_k ζ^{k(k−1)/2} [n, k]_ζ x^k`: the Gaussian binomials are the elementary symmetric functions of arcs, with the `q`-Pascal rule
+`[n, k] = [n−1, k−1] + ζ^k [n−1, k]` (adding one point to the arc). At the ramified prime, `q`-Kummer:
+> `v_π [n, k]_ζ = Σ_{j=n−k+1}^{n} 2^{v_2(j)} − Σ_{i=1}^{k} 2^{v_2(i)}`
+(checked for all `105` nontrivial Gaussian binomials at `N = 16` through the norm). This is the triangle of `FOLD_UNFOLD_TOWER_20261021.md`
+§3.2.48–3.2.50 (half Gaussian binomials, the carry element, the digit matrix): the left edge of the dictionary, exact.
+
+**Layer 3: the trinomial triangle of the orbit, and where it has a Lucas theorem `[P]`.** The count is the constant term of
+`P(X) = Π_{e<d} (1 + X^{v_e} + X^{−v_e})` in the group ring `Z[F_p^h]`, `v_e = (a^{ke})_{k∈W}`: the ternary alphabet's triangle, as Pascal's is the
+alphabet `{0, 1}`'s and Rule 150's is `(1 + x + x^{−1})^t`. Rule 150's centre column is exactly the case of a single frequency equal to `0` over `Z`,
+the central trinomial coefficients `#{t ∈ {0, ±1}^t : Σ t = 0}`, odd for every `t` by the pairing `t ↦ −t`, the ancestor of the doublets of §9.15 and of
+the orbit quantum of §9.16. In `F_2[F_p^h]` squaring is the dilation of the torus by `2`, `P(X)² = P(X²)`, so `P mod 2` is an idempotent, `P² = P`, a
+Lucas theorem for the problem's triangle, iff the configuration `{v_e}` is invariant under `2`; for `h = 1` iff `2 ∈ μ_N` (checked: idempotent at
+`p = 17` and `257`, not at `97`, `113`). So the problem has a Pascal triangle modulo `2` exactly at the primes with Fermat structure (§9.14), where
+the orbit is a shift under the Frobenius of the alphabet's characteristic; at `r`, where `2 ∉ μ_N`, the dilation by `2` scrambles the orbit and the
+triangle modulo `2` has no self-similarity: Rule 30. In the words of §9.26: the alphabet `{0, 1}` telescopes under `×2` and the ternary alphabet
+under `×3`, the domain's multiplier is `2`, and the two coincide only through `2 ∈ μ_N`.
+
+**Reading `[D]`.** Pascal appears exactly where the problem is proved: the shells (Lucas), the arcs (`q`-Kummer), the Fermat primes (the
+idempotent). The centre column, the free shell at `r`, has no triangle: its modulo-`2` shadow is the trivial `𝒩 ≡ 1` of the pairing, its
+modulo-quantum shadow is `1 +` structured, and its value is B. That is the first line of the dictionary, Rule 150 against Rule 30, in the
+problem's own objects.
+
+**Status.** Three exact identifications, no lever. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

@@ -1,3 +1,14 @@
+## 2026-10-24 — The Pascal triangle equivalent of the problem: shells = Lucas (random model + structured family), arcs = q-Pascal at ζ_N with q-Kummer, the orbit's trinomial triangle is an idempotent mod 2 iff `2 ∈ μ_N` (conditional note §9.27, harness `o026xi`)
+
+**Result `[P]`/`[T]`/`[D]`:** `C(N, j) = Σ_v f_v(j)` with `f_v = C(N/2^v, j/2^v) − C(N/2^{v+1}, j/2^{v+1}) ≡ 0 mod N/2^v`, `v_2 C(N,j) = n − v_2(j)`; the fold is
+the involution proof of Lucas and the shell law is this decomposition applied to the count (depth `v ≥ 1` bad iff the fold is bad for `[1, ⌊h/2⌋]`, exact;
+free shell `≈ C(N,j)/p^h`): the problem's triangle is Pascal shell by shell with quotient-window weights, B = the free shell's weight at `r`. `q`-Pascal
+at `ζ_N`: Gaussian binomials = elementary symmetric functions of arcs, `[n]_{ζ^m}` = window sums of arcs, `v_π[n,k]_ζ = Σ_{top} 2^{v_2} − Σ_{bottom} 2^{v_2}`
+(105 checks). Trinomial triangle `Π_e(1 + X^{v_e} + X^{−v_e})` in `Z[F_p^h]`: constant term = count; Rule 150's centre column = frequency 0 over `Z`
+(central trinomials, odd by `t ↦ −t`); mod 2 the Frobenius is dilation by 2, so the triangle is an idempotent (Lucas) iff `2 ∈ μ_N` (17, 257 yes; 97, 113 no).
+Pascal lives exactly where the problem is proved; the free shell at `r` has none. **Do not repeat:** Lucas/Granville congruences for the free shell;
+idempotent structure at non-Fermat primes. The prize is not proved.
+
 ## 2026-10-24 — The ×2 → ×3 transport exists and is exact: the r-adic digits of the direction unit are the octave resonances of the window, reach `j_min = 2⌈N/(2(2h−1))⌉ ≈ 66` at every level (conditional note §9.26, harness `o026xh`)
 
 **Result `[P]`/`[T]`/`[D]`:** in `Q(ζ_p)` the prime `p` is totally ramified and `ε(u) = 3 + Σ_{m≥2} c_m(u)π^m`, `c_m` even polynomials; the `π^m` digits of
