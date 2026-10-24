@@ -2334,6 +2334,81 @@ The descent is the carry descent: a sporadic zero is a torsion point of a polyno
 **Status.** One lemma, P′, now carries the sporadic clause of A; it is exact at the horizon and identified with `(K1)_FI`. B is untouched. The prize is
 not proved.
 
+### 9.46 Conjecture P′ is a theorem on complete sections: the carry calculus closes the horizon case at every level, with the exact depth of every window (2026-10-25) `[P]` for the theorem and the identities, `[T]` for the census and the finite confirmations
+
+**Census complete `[T]`.** The scratch run of §9.44 finished: at `N = 32` no pair-free set of any size `2…16` is a zero of any window (`C(16,t)·2^t` sets
+per size, all `3^16 − 33` pair-free sets; sizes `≤ 4` exact, `5…16` numerical with the structured-stage tests). P′ holds throughout the horizon `N = 32`.
+
+**Coordinates and the flip expansion `[P]`.** A pair-free `T` is a base `S ⊂ Z/d` (`d = N/2`) with a flip set `F ⊂ S`: `T = {±ζ^m}`, minus on `F`.
+A **complete section** is the case `S = Z/d`, `|T| = d`, `T ∪ −T = μ_N`; `T_+ = {ζ^m : m < d}` is the all-plus one. Write `k = j′ + 1`. Then
+> `D_{j,k−1}(T) = [z^j w^k] (w − z) E_T(z) E_T(w)`:
+the two-column minors are the coefficients of `(w − z)E(z)E(w)`. Flipping `y` replaces `(1 + yz)(1 + yw)` by `(1 − yz)(1 − yw) = (1 + yz)(1 + yw) − 2y(z + w)`,
+so for any set `S` with flips `F ⊂ S`, and any `s ≥ 1`,
+> `D^{(s)}(S_F) = Σ_{F′ ⊂ F} (−2)^{|F′|} ζ^{ΣF′} · D^{(s+|F′|)}(S ∖ F′)`,  `D^{(s)}_{j,k}(S) := [z^j w^k] (w − z)(w + z)^{s−1} E_S(z) E_S(w)`, `D^{(1)} = D`:
+**each flip is one more defect, one more factor `(w + z)` (the fold of `w − z`) and one carry `2 = π^d u`.** In particular `D mod 2` depends on the base
+only (the fold digit) and `D mod 4` is affine in the flip indicator (the carry digit); both checked exactly. Rotation: `ζ·T_F` is the section with
+flip set `F + 1` toggled at `0`, and `D^{(s)}_{j,k}(ζS) = ζ^{j+k} D^{(s)}_{j,k}(S)`.
+
+**The records and the all-plus section `[P]`.**
+* **(L1)** In `F₂[x]/(x+1)^d`: `e_i(Z/d) = (x + 1)^{d − 2^{v₂(i)}} =: P_i` for `0 < i < d` (`P_0 = 1`, `e_d = x^{d/2}`). Proof: `n_i(h) = #{i-subsets with
+  sum ≡ h}` is constant on cosets of `2^a Z/d`, `a = v₂(i)` (translate by `1`), so `e_i = c_i(x)(x+1)^{d−2^a}` with `c_i = Σ_{r<2^a} n_i(r)x^r`; for `i` odd
+  `c_i = C(d,i)/d` is odd (Kummer); for `i` even the half-turn `U ↦ U + d/2` fixes exactly the sets `Ũ ⊔ (Ũ + d/2)`, whose sums are `2ΣŨ + (i/2)(d/2)`,
+  so `c_i(x) ≡ c^{(d/2)}_{i/2}(x²)` for `a ≥ 2` and `c_i ≡ 1` for `a = 1`; induction on the level. Checked to `N = 256`. Hence on every complete
+  section `v_π(e_i(T)) = V(i) := d − 2^{v₂(i)}` (`0 < i < d`; `V(0) = V(d) = 0`), the fold/unfold lane's full-base valuations, and `P_s P_{s′} = 0`
+  in `F₂[x]/(x+1)^d` whenever `0 < s, s′ < d`.
+* **The all-plus section** is the `q`-binomial row, `E_+(z) = Σ_j ζ^{j(j−1)/2} [d, j]_ζ z^j`, with consecutive ratio `ρ_j = (1 + ζ^{j−1})/(1 − ζ^j)`, so
+  > `D_{j,k−1}(T_+) · (1 − ζ^j)(1 − ζ^k) = e_{j−1} e_{k−1} · (1 + ζ)(ζ^{j−1} − ζ^{k−1})`,
+  `D(T_+) ≠ 0`, with the exact depth
+  > `δ(j,k) = V(j−1) + V(k−1) + 1 + 2^{v₂(k−j)} − 2^{v₂(j)} − 2^{v₂(k)}`.
+  A window is **resonant** when the two products of the minor have the same valuation, `V(j) + V(k−1) = V(j−1) + V(k)`: `j ≡ k (mod 2)` and
+  `v₂(j−1) = v₂(k−1) =: a` (`j` odd) or `v₂(j) = v₂(k) =: a` (`j` even), `a ≥ 1`, `2 ≤ j < k ≤ d−1`; then `δ = 2d − 1 − 2^{a+1} + 2^{v₂(k−j)}` with
+  `v₂(k − j) ≥ a + 1`. Off resonance `δ = min` of the two product valuations `≤ 2d − 3`. The maximum over all windows is `δ_max = 5d/2 − 5`
+  (`15, 35, 75, 155` at `N = 16…128`), always `< 3d`.
+
+**Theorem (P′ on complete sections) `[P]`.** *For every `N = 2^n` and every complete section `T ⊂ μ_N`, every window minor satisfies*
+> *`D_{j,k−1}(T) ≡ D_{j,k−1}(T_+) (mod π^{δ(j,k)+1})`, hence `v_π(D_{j,k−1}(T)) = δ(j,k) ≤ 5d/2 − 5` and `D_{j,k−1}(T) ≠ 0`.*
+*In particular the window element of a complete section is never divisible by `8`.*
+
+Proof. Non-resonant windows: the dominant product's leading digit is determined mod `2`, i.e. by (L1), so `D(T) ≡ D(T_+)` to order `δ + 1`. Resonant
+windows: expand `D(T_F)` around `T_+`. The terms with `|F′| ≥ 3` have valuation `≥ 3d > δ`. The remaining two are controlled by the pair `{0, m}`:
+1. **(R2₀), a group-ring identity.** For `S = Z/d ∖ {0, m}`, `m ≠ 0`, in `F₂[x]/(x+1)^d`: `g_i := e_i(S) = Σ_s P_s H_{i−s}` with `H_l = 1 + y + … + y^l`,
+   `y = x^m`; `D^{(3)}_{j,k}(S)` is the sum of `g_i g_{i′}` over `(i,i′) = (j,k−3), (j−1,k−2), (j−2,k−1), (j−3,k)`; by `P_sP_{s′} = 0` only `s = 0` or `s′ = 0`
+   survive, the terms with `s ≥ 1` lie in `(x+1)^{d − 2^{v₂(s)}} ⊂ (x+1)^{d/2}`, and the `s = 0` term is the polynomial identity
+   > `H_jH_{k−3} + H_{j−1}H_{k−2} + H_{j−2}H_{k−1} + H_{j−3}H_k = (1 + y)·y^{j−2}·(1 + y^{k−j})`  (char `2`),
+   which lies in `(x+1)^{2^{v₂(m)}(1 + 2^{v₂(k−j)})}`. So `v_π(D^{(3)}(T_+ ∖ {1, ζ^m})) ≥ min(1 + 2^{v₂(k−j)}, d/2) > r := 2^{v₂(k−j)} − 2^{a+1} = δ − 2d + 1`.
+2. **(R2) for every pair, by rotation.** `T_+ ∖ {ζ^m, ζ^{m′}} = ζ^m·(T_F ∖ {1, ζ^{m′−m}})` with `F = [d−m, d)`; expanding `D^{(3)}` around `T_+ ∖ {1, ζ^{m′−m}}`
+   the extra terms carry a factor `2`, so `v_π(D^{(3)}(T_+ ∖ {ζ^m, ζ^{m′}})) ≥ min(d, r + 1) > r`, i.e. every double-flip term `4ζ^{m+m′}D^{(3)}` has
+   valuation `> δ`.
+3. **(R1) exactly, by rotation.** `T_+ ∖ ζ^m = ζ^m·(T_F ∖ 1)`, and `D^{(2)}(T_F ∖ 1) = D^{(2)}(T_+ ∖ 1) + Σ_{m′ ∈ F} (−2ζ^{m′}) D^{(3)}(T_+ ∖ {1, ζ^{m′}}) + …`:
+   the base term is the rotation identity `c_0 = (ζ^{j+k−1} − 1) D(T_+) = −2 D^{(2)}(T_+ ∖ 1)`, of valuation `δ + 1 − d` exactly (`j + k − 1` odd), the
+   next terms have valuation `≥ d + r + 1 > δ + 1 − d` by (R2₀), the rest `≥ 2d > δ + 1 − d`. So **every single-flip term `−2ζ^m D^{(2)}(T_+ ∖ ζ^m)` has
+   valuation exactly `δ + 1`**, for every `m`.
+Hence `D(T_F) − D(T_+)` has valuation `> δ` and the all-plus closed form gives the depth. ∎
+
+Confirmations `[T]`: exhaustive at `N = 16` (`256` sections) and `N = 32` (`65 536` sections, all `120` windows); through the expansion for all `2^d`
+sections at `N = 32, 64, 128` (all single flips exactly `δ + 1`, all double flips `≥ δ + 6`); (R2₀) and the `s = 0` identity checked for every `m` and
+every resonant window to `N = 128`. The independent mod-`2` law **(L2)**, `D^{(2)}_{j,k}(Z/d ∖ m) = x^{m(k−1)}P_{j−1} + x^{m(k−2)}P_j + x^{m(j−1)}P_{k−1} + x^{m(j−2)}P_k`
+(`2 ≤ j < k ≤ d−1`), vanishes on every resonant window (two terms are `(x+1)^{d−1}` and cancel, the other two give `(x+1)^{d−2^a}x^{m(j−1)}(1 + x^{m(k−j)}) ∈ (x+1)^{d+2^a}`):
+this is the rank-`0` carry layer measured at `N = 64, 128`, and by itself it already proves the theorem on the resonant windows with `v₂(k−j) = a+1`
+(depth `2d − 1`).
+
+**The Walsh descent `[P]`.** Over the `2^d` complete sections, `D(ε) = Σ_W D̂(W) ε^W` with
+> `D̂(W) = (−1)^α ζ^{ΣW} [C(|W|, j−α) − C(|W|, j−α−1)] · h_α(ζ^{2W})`,  `α = (j + k − 1 − |W|)/2`
+(all `7168` coefficients at `N = 16`): the spectrum of the window element at level `N` is made of complete homogeneous functions of the squares of
+the flipped positions, records of subsets of `μ_{N/2}`; `D̂(∅) = 0` for every window.
+
+**Beyond the complete sections `[T]`.** The carry layer alone does not close the partial bases: at `N = 32` the sections with `v_π(D) ≥ 2d = 32` number
+`1024, 1024, 20480, 16384, 49152, 557056` at `t = 7, 8, 9, 11, 12, 13` (none at the other sizes `< 16`; `4·2^16` at `t = 16`, the windows `(2,9), (3,10),
+(6,13), (7,14)` with `δ = 35`), and rigidity relative to the all-plus section of the base fails on partial bases (`N = 16`: only at `t = 5`, `384` incidences;
+`N = 32`: at `t = 11…14` in the sampled bases, `8785` of `4.7·10^6` incidences). The complete sections are where the fold digit is the group ring
+`F₂[Z/d]` and (L1), (L2), (R2₀) are identities; a defect breaks the translation symmetry behind (L1). Harness `o026yh`.
+
+**What this gives A.** The horizon of the carry descent of §9.43–9.44 is closed at every level: a complete section is never a zero of a window, with
+the exact depth law. P′ for partial bases (`t < d`) remains the census of §9.44, and A's sporadic clause remains reduced to P′ and the torsion count.
+
+**Status.** P′ is a theorem on complete sections at every `N`, with `v_π(D_{j,j′}(T)) = δ(j, j′+1)` for every window; partial bases open; B untouched.
+The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

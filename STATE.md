@@ -1,3 +1,10 @@
+## 2026-10-25 — **Theorem: Conjecture P′ holds on every complete section at every N** (one point per antipodal class, all d classes): `D_{j,j′}(T) ≡ D_{j,j′}(T_+) mod π^{δ+1}`, depth exactly `δ(j,k) = V(j−1)+V(k−1)+1+2^{v₂(k−j)}−2^{v₂(j)}−2^{v₂(k)} ≤ 5d/2 − 5 < 3d` (never divisible by 8). Proof = flip expansion `D(T_F) = Σ (−2)^{|F′|} ζ^{ΣF′} D^{(|F′|+1)}(T_+∖F′)` + (L1) `e_i(Z/d) = (x+1)^{d−2^{v₂(i)}}` mod 2 + the all-plus q-binomial closed form + (R2₀): for the pair {0,m} the only surviving group-ring term is `ΣH_iH_{i′} = (1+y)y^{j−2}(1+y^{k−j})`; rotation carries (R2₀) to every pair and every single flip (valuation exactly δ+1). Census at N = 32 complete (no pair-free zero, all sizes); Walsh descent closed form (conditional note §9.46, harness `o026yh`)
+
+**Result `[P]`/`[T]`:** horizon case of P′ closed at all levels; confirmations exhaustive at N = 16, 32 and via the expansion for all 2^d sections at
+N = 32, 64, 128. Partial bases (t < d): carry layer consistent at t = 7–13 (N = 32), all-plus rigidity fails (t = 5 at 16; t = 11–14 at 32) — the
+defect breaks the translation symmetry behind (L1); P′ there remains the census. **Do not repeat:** rigidity/depth runs on complete sections
+(proved); layer-2-only closure for partial bases; census of P′ at N = 32 (complete). The prize is not proved.
+
 ## 2026-10-25 — The lifting lemma: every line over `F_p` is a characteristic-0 line or an elimination accident; §4's "every line" retracted and restated (conditional note §9.45; harness requested, spectral note item 19)
 
 **Result `[P]`/`[X]`/`[D]`:** a line is a point of its incidence scheme `𝒳_𝒯(ℓ)` over `Z[ζ_N]_𝔭` (linear Plücker forms `Λ²K_T` plus the Plücker quadrics); if the
