@@ -1017,6 +1017,64 @@ model once more.
 
 **Status.** Nothing here moves a level above 512 at `r`. The prize is not proved.
 
+### 9.15 Conjecture B is the random-energy-model statement for the cyclotomic number-partitioning problem (2026-10-24) `[P]` for the dictionary and the doublets, `[M]` for the statistics, `[C]` for the conjecture
+
+**The problem is the same problem.** Number partitioning asks for signs `σ ∈ {±1}^n` with `Σ σ_i a_i = 0`, a perfect partition. The odd sector of B
+at conductor `N = 2d` asks for `t ∈ {0, ±1}^d` with `Σ_e t_e a^{ke} ≡ 0 mod p` for the `m = d/64` odd window frequencies `k ∈ W`: a modular,
+vector-valued, three-letter number-partitioning problem whose weights are the geometric progression of a root of unity. The dictionary:
+
+| number partitioning | B, odd sector at conductor `N = 2d` |
+|---|---|
+| weights `a_1, …, a_n`, `m` bits each | `w_e = (a^{ke})_{k∈W} ∈ (Z/p)^m`, `e < d`, `b` bits each |
+| configuration `σ ∈ {±1}^n` | pair-free ternary `t ∈ {0, ±1}^d`, the odd part of a set |
+| energy `E(σ) = Σ σ_i a_i` | `E(t) = Σ_e t_e w_e ∈ (Z/p)^m`, `‖E‖ = max_k min(E_k, p − E_k)` |
+| perfect partition `E = 0` | bad odd part, `T ∈ 𝔞_W` |
+| control parameter `κ = m/n` | `κ = m·b/(d log₂ 3) = b/(64 log₂ 3) = b/101.4`, the same at every level |
+| transition `κ_c = 1` (Mertens 1998; Borgs–Chayes–Pittel 2001) | `b_c = 101.4` bits: the random count `3^d p^{−m} = 1` |
+| easy phase `κ < 1`: Poisson-many perfect partitions at the annealed rate | `b < 101`: accidental bad odd parts at every level, Poisson |
+| hard phase `κ > 1`: none; ground state `2^{−(κ−1)n}·scale` | `b > 101`: none; ground state `‖E‖_min ≈ (p/2)·3^{−d/m} = p·2^{−102.5}` |
+| REM: i.i.d. energies (Derrida); local REM conjecture (Bauke–Franz–Mertens), proved for i.i.d. weights (Borgs–Chayes–Mertens–Nair 2009) | Conjecture B in its strong form, Assumption SR |
+| Fourier form of the density of states, `Π_i cos(θ a_i)` | the count law and the direction functions `Z(ξ; Y)`, Laws 1 and 3 |
+| local limit theorem, averaged over the weights | one-coset equidistribution of `{θ a^{ke}}_e`, the missing input (§7) |
+| weights `2^i`: the integrable crystal, all energies distinct integers | Fermat primes (§9.14): `ν ≡ 0` by digit uniqueness |
+| — | the even part is the same problem one level down (shell recursion, §9.7) |
+
+The prize prime sits at `κ = 2.513` at every level: the "factor 2.5 of room" of §9.7 is `κ`, and the margin `b − b_c = 153` bits is the gap exponent.
+
+**Two exact structures `[P]`.** (i) *Doublets.* With `t_0 = +1` fixed (quotient by the global sign), the involution `t ↦ t̃ = (t_0, −t_1, …, −t_{d−1})`
+gives `E_k(t̃) = 2 − E_k(t)` for every `k`, because the weight `a^{k·0} = 1` is a unit: the spectrum is symmetric about `1` in every window coordinate
+and consists of doublets `{E, 2 − E}`; a perfect partition has a partner with every window sum equal to `2`; the number of independent levels is `M/2`.
+(ii) *No crystalline zero modes in the odd sector.* Over `C` a pair-free ternary vector has no odd-frequency zero (Lam–Leung), so unlike the even
+sector, whose fold-closed sets are symmetry-forced zero modes, the odd-sector spectrum is pure REM if it is REM at all.
+
+**Measured `[M]`** (harness `o026wt`; full-weight sector `t ∈ {±1}^d`, `m = 1`). At `N = 32`, `b = 40`, over 150 primes, the ground-state gap normalised
+by the configuration count has mean `1.96` (the doublet law predicts `2.00`, naive REM `1.00`) and the level density near zero is `1.015 ± 0.027` of
+the REM value; at `N = 16`, `b = 30`, 400 primes, mean `2.28` with 64 doublets; random weights, which have no unit weight and no doublets, give `0.97`
+and `1.03`. The low-weight sector deviates for the trivial reason that the unit weight gives single-spin configurations energy `1`; the sector relevant
+to B (weight `≥ 251` at conductor 1024) is the bulk. To measurement precision, the cyclotomic instance is a random energy model once its one exact
+degeneracy is removed.
+
+**Conjecture B, REM form `[C]`.** At every level `N_v` of the tower at the prime `r`, the odd-sector cyclotomic partitioning problem with the window
+`W_v = {1, 3, …, 2m_v − 1}`, `m_v = N_v/128`, is a random energy model: its energies, modulo the sign and the unit-weight doublets, are distributed in
+`(Z/r)^{m_v}` as independent uniform points, so that `N_v(x) = #{t : ‖E(t)‖ ≤ x}` equals `3^{d_v}(2x/r)^{m_v}(1 + o(1))` above the gap scale and the
+low-lying levels form a Poisson process of that intensity. Equivalently: **the single cyclotomic instance is typical; quenched equals annealed.** In
+decreasing strength: (SR) the full level statistics, which is what a designer's "no special structure" assumption asserts; (gap) `‖E‖_min ≈ r·2^{−102.5}`
+at every level, 152 bits of clearance in each window coordinate; (B) `N_v(0) = 0` at every level, which with the exact shell recursion is Conjecture B
+at the prize ratio. B is the weakest consequence; for random weights the theorem gives all three.
+
+**What the language buys.** (a) The order parameter `κ = b/101.4`, level-independent: the odd sector is uniformly `2.5` times past the transition.
+(b) The exact location of the missing input: Borgs–Chayes–Pittel prove the REM by the local limit theorem for the walk with steps `±a_i`, averaging the
+characteristic function `Π_i cos(θ a_i)` over the weights; for the cyclotomic instance the weights are fixed and `Π_e cos(2πθ a^{ke}/p)` must be small for
+every `θ ≠ 0` by itself, the one-coset equidistribution of §7. The physics theorem is the prime average (random weights are a random instance); B is
+the deterministic-instance version, as open there as here. (c) The crystal–glass picture: unreduced geometric weights (Fermat primes) are integrable and
+partition-free by digit uniqueness; reduction modulo a generic prime turns the crystal into a glass with REM statistics and, in the hard phase, no
+perfect partition; heights (§9.2, §9.13) are where a global, product-formula form of the crystal argument survives reduction. (d) Predictions sharper
+than counting zeros: the gap law and the Poisson level statistics of the structured instance at `N = 64, 128` (spectral note item 16), the designer's
+statistical statement in its natural form.
+
+**Status.** The dictionary and the doublets are exact; the REM statistics are measured at `N = 16, 32`; the conjecture is restated, not proved. The
+prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

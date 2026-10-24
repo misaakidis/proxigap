@@ -1,3 +1,14 @@
+## 2026-10-24 — Conjecture B is the random-energy-model statement for the cyclotomic number-partitioning problem (conditional note §9.15, harness `o026wt`)
+
+**Result `[P]`/`[M]`/`[C]`:** the odd sector of B at conductor `N = 2d` is modular ternary number partitioning with weights `(a^{ke})_{k∈W}`; control
+parameter `κ = b/(64 log₂ 3) = b/101.4`, level-independent, with the Borgs–Chayes–Pittel transition `κ_c = 1` at `b = 101.4` bits (the random-count
+threshold) and the prize at `κ = 2.513` (the "factor 2.5"); exact doublets `{E, 2 − E}` from the unit weight `a^0 = 1`, no crystalline zero modes in
+the odd sector. Measured at `N = 16, 32` over hundreds of primes: REM level density `1.015 ± 0.027`, gap law exactly twice naive REM (the doublets),
+random control `1.0`. **B restated:** the single cyclotomic instance is a random energy model (quenched = annealed): SR = full Poisson level
+statistics, gap `≈ r·2^{−102.5}` at every level, B = no perfect partition. The missing input is the local limit theorem for fixed weights = the
+one-coset equidistribution of §7; Borgs–Chayes–Pittel is its prime-average (random-weight) version. Lane item 16 (REM at `N = 64, 128`).
+**Do not repeat:** REM tests in the low-weight sector (unit-weight artefact); naive REM normalisation without the doublets. The prize is not proved.
+
 ## 2026-10-24 — Fermat primes are the characteristic-zero primes of the tower; the dictionary of prime ideals, coprimality, gaps, automata, physics (conditional note §9.14, harness `o026ws`)
 
 **Result `[P]`:** at a Fermat prime `F_k`, `N = 2^{k+1}`, every odd window condition alone forces the odd part to vanish (signed binary sums with distinct

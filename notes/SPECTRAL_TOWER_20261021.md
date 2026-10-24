@@ -564,6 +564,16 @@ One harness, stdlib plus numpy, runtime under three minutes, docstring with the 
     above `r`, reduced mod 17 and mod 21121. (c) `Q(ζ_256)` only if (a) and (b) both give the zero class. Purpose: a nonzero class in (a) or a nonzero
     21121-part in (b) closes level 512 of B at `r` (conditional note §9.11); the result is `[T]` and is the one computed input at `r` in the chain.
 
+16. **REM statistics of the cyclotomic partitioning instance (conditional note §9.15), measured.** Odd sector, full-weight `t ∈ {±1}^d`, `d = N/2`,
+    window `W = {1, 3, …, 2m−1}`, energy `E(t) = (Σ_e t_e a^{ke} mod p)_{k∈W}`, `‖E‖ = max_k min(E_k, p − E_k)`, `a` of order `N`. (a) `N = 64`
+    (`d = 32`), `m = 1, 2, 3`, primes `p ≡ 1 mod 64` with `b = 50..60`, 100 primes each: the ground state `‖E‖_min` by meet-in-the-middle (sort the
+    `2^{16}` half-sums; for `m ≥ 2` sort on the first coordinate and check the others), normalised `u = (M/2)(2‖E‖_min/p)^m`, `M = 2^{d−1}` (doublets
+    removed): mean, median, `P(u > 1)`, `P(u > 2)` against `Exp(1)` (`1, 0.693, 0.368, 0.135`); the ten lowest levels per prime and their spacing
+    ratios against Poisson; the near-zero density (count below the `x` where REM expects 20) against `1`. (b) `N = 128` (`d = 64`), `m = 1, 2`,
+    `b = 70..80`: sample `2^{24}` configurations and report the density only. (c) Controls: random weights, and random geometric weights `g^e`
+    (which share the unit weight and the doublets). Purpose: whether the cyclotomic instance stays REM as `d` grows, and whether for `m > 1` the
+    window coordinates of `E(t)` show any correlation (REM predicts none).
+
 ## 6. Status
 
 One object, `Z(ξ; Y)` over window directions, carries both structures: the tower decimates `ξ` by frequency shells (Law 2) and the
