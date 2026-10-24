@@ -1,3 +1,13 @@
+## 2026-10-24 — Conjecture A (structured part) through the fold: the closed-class descent is Littlewood's 2-quotient; `E_T(z)E_T(−z) = E_{T²}(−z²)` makes the fold's `e_m` explicit quadrics in `e(T)`; every isolated two-column zero at `N = 16` (all `t ≤ 8`) and `N = 32` (`t ≤ 7` sample) contains an antipodal pair: no pair-free sporadics (conditional note §9.37, harness `o026xv`)
+
+**Result `[P]`/`[T]`/`[C]`:** A = (A1) coset classification [(M2′) open], (A2) counts [P], (A3) descent-form sporadic clause [C], (A4) closed-class
+recursion [P]. Session frameworks prove (A4) in general (2-quotient: `e_k(x,−x) = (−1)^{k/2}e_{k/2}(x²)`, quadric window ⟹ product of two linear windows
+one level down) and (A2); fold identity gives `e_m(T²) = (−1)^m Σ_{a+b=2m}(−1)^a e_a e_b`. Data: isolated zeros (no torsion direction in `{0,±1}^t`,
+exact in `Z[ζ_N]`): 584 incidences/30 orbits at 16 (the §82.3 class among them), 172/90 sets at 32 — all contain an antipodal pair; closed residue
+class reached within `log₂N − 1` steps for all. Sharpened **Conjecture A_spor (pair-free form):** no pair-free set is an isolated torsion point of a
+two-column variety. Not provable by the per-prime frameworks; the torus/Galois engines are the tools. **Do not repeat:** support-level fold tests
+of sporadics (the content is in the parity classes); counting sporadics without the pair criterion. The prize is not proved.
+
 ## 2026-10-24 — CORRECTION: the heights radius is conditional for general lines; STARK tooling relabelled (Ethereum note §7, safety note §10, conditional note §9.36)
 
 **Result `[X]`:** the corpus tube reduction `M.mca_bounded_by_gapped_set_count` (status PROVED) is derived for the model line `f₁ = x^j` only

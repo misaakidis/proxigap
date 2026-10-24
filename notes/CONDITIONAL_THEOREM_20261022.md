@@ -2054,6 +2054,44 @@ tube reduction (corpus `M.mca_bounded_by_gapped_set_count`), which is derived fo
 §1 fence: for a general line a cofactor appears). For general lines the step is (G0′), a rich-line statement for the arrangement of subspaces
 `top(z_A·F[x]_{<n−m})`, open (`notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md` §7). So those sentences read "conditional on (G0′)". The prize is not proved.
 
+### 9.37 The structured part (Conjecture A) through the fold: the closed-class descent is Littlewood's 2-quotient, and every isolated zero at the horizon contains an antipodal pair (2026-10-24) `[P]`/`[T]`/`[C]` as marked
+
+**What "the structured part" is, by the campaign's own records.** Conjecture A (strategy note §1, round note §179, §202) has four pieces: (A1) the
+classification of the positive-dimensional torsion cosets of the secant-incidence varieties `V_ℓ ⊂ G_m^t` (ties necessary `[P]`; antipodal and
+coset-union criteria `[P]`; `(M2′)`, barycentric charges, `[C]`); (A2) the sizes of the structured families, the attack exponent `c*(ρ)` `[P]`; (A3) the
+sporadic clause, now in descent form `[C]` (§202(e)): every isolated torsion point reaches, within `log₂N` steps of the Galois engine
+`σ_{1+N/2^j}`, a closed class or a dihedral graph; (A4) the recursion that carries a closed class one level down `[P]` on the data. The user's
+"sporadics come from the rung below" is (A3). Note the two window families: the quadric windows `D_{j,j′}` have a sporadic class already at `N = 16`
+(§82.3, `t = 7`, window `(6, 6)`), while the linear window `e_{t/2}` has `S(16) = 0` and `2^{0.36N}` sporadics above. Harness `o026xv`.
+
+**What this session's frameworks prove of it `[P]`.** (i) *The closed-class descent is Littlewood's 2-quotient.* For an antipodally closed set
+`e_k(x, −x) = (−1)^{k/2} e_{k/2}(x²)` for even `k` and `0` for odd `k`, so on a closed class the quadric `D_{j,j′}` vanishes identically for `j + j′` odd
+and equals `± e_{⌈j/2⌉}(y) e_{⌊j′/2⌋+…}(y)`, a product of two linear windows one level down, for `j + j′` even: the shell law of §9.27 and the comb of
+§9.30 in the quadric setting, which is (b) and (c) of §202 for every shape at once. (ii) *The fold of a locator is a Pell norm for every set:*
+`E_T(z)E_T(−z) = E_{T²}(−z²)`, hence
+> `e_m(T²) = (−1)^m Σ_{a+b=2m} (−1)^a e_a(T) e_b(T)`:
+the elementary symmetric functions of the fold are explicit quadrics in the `e`-vector of `T`, the same space in which the window quadrics live
+(checked on `200` random sets). The descent of a quadric window is therefore a statement inside one space of quadrics in `e_1, …, e_t`. (iii) *The
+counts* (A2) are Burnside over the symmetry groups, §9.27 and §9.35.
+
+**What the data say about (A3) `[T]`.** With "isolated" meaning that no torsion direction `v ∈ {0, ±1}^t` other than the global rotation keeps
+`D_{j,j′}` identically zero (a family containing the antipodal, coset-union and mirror cosets of §179; weights `±2` on supports `≤ 4` add nothing at
+`N = 16`), and every isolated zero re-verified exactly in `Z[ζ_N]`: at `N = 16`, all `t ≤ 8`, all windows, there are `584` isolated incidences in `30`
+dihedral orbits, the §82.3 class among them, and **every isolated set contains an antipodal pair**; at `N = 32`, all `t ≤ 6` and `1500` sampled sets at
+`t = 7`, `172` isolated incidences on `90` sets, **every one containing an antipodal pair**. The pair-free sector has no sporadic zero in this range.
+Every isolated set reaches a closed residue class modulo `2^j` for some `j < log₂N` (at `32`: `21, 5, 32, 32` sets at `j = 1, 2, 3, 4`), the pair itself
+being the last step, and a closed parity class at the first step for `21` of `90`.
+
+**The sharpened conjecture `[C]`.** *Conjecture A_spor (pair-free form):* no pair-free subset of `μ_N` is an isolated torsion point of a two-column
+variety `V_ℓ`. Equivalently, every sporadic zero contains a `μ_2`-coset, a fibre of the fold, which is the precise content of "sporadics come from
+the rung below": an isolated point is never new at its level; it carries a doubled point of the level below, and the descent of (ii) applies to it.
+At the horizon there is no pair-free sporadic, and the §82.3 class is `{0, 1, 2, 5, 7, 8, 10}` with its pair `{0, 8}`.
+
+**What the frameworks cannot do.** They cannot prove (A1)'s `(M2′)` or the pair-free form of (A3): both are statements about torsion points of a
+variety off the antipodal hyperplanes, a Manin–Mumford problem uniform in `t`, for which the engines are the torus engine (initial forms, §179)
+and the Galois engine, not the per-prime frameworks of §9.16–§9.35. What the session adds is the exact algebra of the descent step, (i) and (ii),
+and the reduction of the sporadic clause to the pair-free sector. Nothing here touches B. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
