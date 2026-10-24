@@ -1971,6 +1971,48 @@ by the quadratic layer. The next technique is the same calculus one level up: th
 `c_k/2 = R_k/(1 − ζ^k)` beyond `R_k ≡ 1`, i.e. of the cotangent products `R_k`, which is where the depth `(M/2) log₂ M` is made. The
 prize is not proved.
 
+### 3.2.51 DT measured: the calculus is exact, the ladder is derived rung by rung, two corrections, and the mirror structure of the top hull at `N = 128` `[T]` + `[X]` + `[D]`
+
+**Notation fix `[X]`.** In §3.2.49–50 the carry element is `K := e_r(ζ^B)/2` with `ζ^B` the **full** canonical wall set `A^((0))`
+(size `M − 2`), not the even-exponent part `A_0` of §3.2.47 (size `M/2 − 2`, for which `e_r` is undefined or odd). The experiment agent
+read it correctly.
+
+**Task DT, parts D1–D12 (scratch `dt_tower/`, `dt_d6/`, `dt_d78/`, `dt_d912/`) `[T]`.**
+(1) Parity-digit lemma (§3.2.47): no violation, exhaustive at conductors `8, 16, 32`, sampled at `64`; sharp, the `2·(|F| mod 2)` term is
+needed. (2) Column formula (§3.2.48): `V_x ≡ ζ^x [n]_(ζ^(4x))(1+ζ^x)(i+ζ^x) (mod π^(M/2))` with no failure at `N = 32, 64, 128`; the
+valuation law `2^(v_2 x)(2^ν − 2)`, the leading digit `1`, and `v_π(V_x) = 2(2^ν − 2)` on the `x ≡ 2 (mod 4)` rung all hold.
+(3) Carry formula (§3.2.49): `K ≡ Σ_(k odd ≤ r) ε_k/(1 − ζ^k) (mod π^(M/2−2))` in all seven cases; the kernel identity `K ≡ −(1/N)
+Σ_j jΦ(j)` holds, with `N | Σ_j jΦ(j)` in `Z[ζ]`. **The prediction `v_π(K) = 10`, canonical depth `42`, at `N = 64, r = 7` is confirmed**:
+the canonical section sits on the second HR level, not the first. `v_π(K)` is `0, 8, 0` at `N = 32` (`r = 3, 7, 11`), `10, 32, 10` at
+`N = 64` (`r = 7, 15, 23`), `90` at `N = 128` (`r = 31`); `π K` has digits `000000000001111` at `(64, 7)`, as computed by hand in §3.2.50.
+(4) Digit tables (§3.2.50): the first three relative digits of every odd column are `1, 1, 0`; the closed form of `ω_x` matches every
+digit; **bit `k` of `x` first enters at relative digit `2^k`** (digit `4` splits odd `x` by `x mod 8` into `{±3}` versus `{±1}`, digit
+`8` by `x mod 16`, digit `16` by `x mod 32`).
+(5) Ladders: each rung's total parity enters exactly at its floor `M + v_π(V_x)` (`46, 60, 72, 74` at `(64, 15)`; `38, 44, 56, 64` at
+`(64, 7)`; `94, 124, 152, 154, 154` at `(128, 31)`); rungs with floor above the maximum are inert; inside a rung the later equations
+advance by `4` digits on the odd rung and `8` on the next (`v_π(π_M²)` and `v_π(π_(M/2)²)`), then one shorter step to the top. The ladder
+bottoms reproduce the HR maxima `64`, `49`, `160`. At `(64, 7)` the derived sequence `38/42/44/46/49` of §3.2.50 is the measured one.
+(6) Quadratic layer: at `(64, 15)` `v_π(Ψ(x, x′)) ≥ 13` for every pair (a single value per class of `(v_2 x, v_2 x′, v_2(x−x′),
+v_2(x+x′))`), so `4Ψ` sits at `≥ 77 > 64`: layer 3 never enters below saturation at `N = 64`; at `N = 128` the top `160 > 2M` is in
+layer-3 territory, where HR's hull (dim `40`) exceeds the sequential ladder hull (dim `38`).
+(7) On the top hull the record is constant modulo `π^(v_max + 2)` at `(64, 15)`, modulo `π^(v_max + 4)` at `(128, 31)`, then varies.
+(8) `p = 3`, `N = 81`, deepest family: the depth is the same for every lift `τ` (no flag): the carry is shallower than the column space,
+as §3.2.40 says; the `2`-adic flag is a `p = 2` phenomenon.
+
+**Correction to §3.2.48(iii) `[X]`.** `V_(x+M/2) = −i V_x` is **not** exact: rotation by `i` maps the canonical section to a flipped one
+(the exponents `≥ M/2` wrap), so the relation holds only modulo `π^(M + 2^ν − 3)`. `V_(M−x) = −conj(V_x)` is exact. The class structure
+and all leading-digit statements are unaffected.
+
+**The top hull at `N = 128` is the mirror locus `[T]` + `[D]`.** The sixteen odd-rung equations at `(128, 31)` are together equivalent
+to `τ_x + τ_(−x) = 1` for every odd `x`: exactly one of each conjugate pair `{ζ^x, ζ^(M−x) = −conj ζ^x}` is flipped, i.e. **the odd-exponent
+part of `A` is closed under complex conjugation**, and the remaining equations are rung-`2..5` parities. On that locus the records of the
+odd part are real (`e_j(S) = conj e_j(S)` for `S = conj S`), which is the mirror structure of §3.2.16 appearing as the end of the ladder.
+At `(64, 15)` the ladder is too short for this (codimension `6`, class parities only). This suggests the proof architecture: the shallow
+digits of `τ_x V_x + τ_(−x) V_(−x)` see only `τ_x + τ_(−x)` because `V_(−x) − V_x` is deeper than `V_x`; the carry's digits force these pair
+sums one by one; at full depth the configuration is mirror-symmetric rung by rung and the record is an explicit real quantity whose
+valuation is computable. Whether the forced values are always `1` (mirror) rather than `0` (canonical) at every conductor is the next
+measurement. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
