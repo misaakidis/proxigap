@@ -4095,6 +4095,41 @@ coordinate conditions of blocks two and three). The budget architecture of §3.2
 coefficient of each object and the first-block flags. (iii) None of this bears on the phase-rigidity prediction of §3.2.101, which is a
 statement in characteristic zero about ideals and symmetry; it is the pending task PR. The prize is not proved.
 
+### 3.2.103 PR measured: at the lower-middle index of a punctured wall section the phase is a root of unity exactly on the rotated mirror images (exhaustive at `N = 32`, sample and all symmetric sets at `64`), which are the two quarter families, and their zero target is always the antipode of a point of `H`; the prediction fails only at low non-central indices (`128` sporadics at `k = 2, 3`, `N = 32`); three equivalent forms of the statement and what a proof needs `[T]` + `[P]` + `[C]`
+
+**Measured (scratch `pr_phase/`, exact in `Z[ζ]`, cross-checked by rational linear algebra) `[T]`.** (1) `N = 32`, all `114,688` punctured wall
+sections `H = G ∖ g`: `e_6(H) ≠ 0` always; **`256` have a root-of-unity phase, and all `256` are rotated mirror images `H = λ·conj H` with `λ = ±i`** — the
+two quarter families (missing class `M/4` with centre `M/2`, or `3M/4` with `3M/2`); direct enumeration of the symmetric sets gives exactly these.
+Finite check: the zero target `g* = −Π(H)ζ^(−j)` always lies in the other quarter class, occupied, with `−g* ∈ H`: never admissible. (2) `N = 64`:
+`60,900` punctures from random and deep sections: no root-of-unity phase and no symmetric set; all `65,536` rotated mirror images (again only
+the two quarter families) have a root-of-unity phase and an inadmissible target. (3a) One-defect odd sets (all `524,288` at `32`, `20,000` at `64`):
+a root-of-unity phase at any index `0 < k < |H|` occurs exactly on the `4096` symmetric sets; a ratio `e_k/e_(k−1) ∈ μ_N` only at the middle pair and
+only for symmetric sets; no exceptions. (3b) Three-defect sets at other indices (`N = 32`, all): the ratio `e_k/e_(k−1) ∈ μ_N` only at the central
+pair `k = 7` and only on the `256` symmetric sets; **but the phase is a root of unity on `128` asymmetric `H` at `k = 2` and `k = 3`** (with `k = 11, 10`
+by reciprocity), all with missing classes `{0, 8, β}`, `β ≡ 2 (mod 4)`, none with an affine self-map; at `N = 64` no sporadics in the sample.
+
+**Status of the prediction `[C]` → `[T]` at the needed index.** *Phase rigidity at the lower-middle index of a punctured even pair-free set holds
+exhaustively at `N = 32` and on everything tested at `64`.* With §3.2.101 this gives, at those levels, a complete and elementary account of `(K1)`
+at the centre for the wall pair: a zero needs a root-of-unity phase, which needs symmetry, which puts the required point on the antipode of
+an occupied point. The general form at arbitrary indices is false (the sporadics), so the statement to prove is the central one.
+
+**Three equivalent forms `[P]`.** For `G_± = H ∪ {±g}` (one record real, the other imaginary), the Kronecker condition `e/conj e ∈ μ_N` is
+equivalent to each of: (i) **the ratio of the middle records of two sections differing by one flip is `±` an inverse Cayley unit:**
+`e_r(G_−)/e_r(G_+) = −(1 − ζ^k)/(1 + ζ^k) = −i·tan(πk/N)` for some `k` (the zero being the pole `k = M`), since `e_r(G_−)/e_r(G_+) = (1 − w)/(1 + w)` with
+`w = g(e/conj e)/Π(H)`; (ii) **`e_(r−1)(H)^(2N)` is totally positive;** (iii) by Lam–Leung for `2`-power order, writing `A := ζ^(−k/2)·{Π_(s∈S) s :
+|S| = r − 1}` for the rotated multiset of `(r−1)`-fold products of `H` and `n_A` its multiplicity function, **`n_A(ω) − n_A(conj ω) = n_A(−ω) −
+n_A(−conj ω)` for all `ω ∈ μ_(2N)`: the conjugation-asymmetry of the product distribution is antipodally symmetric.** A rotated mirror image has
+`n_A(ω) = n_A(conj ω)` outright. So phase rigidity at the centre is a statement of the same kind as `(K1)` itself ("a product distribution of a
+pair-free set has a forced asymmetry"), one defect further up and about conjugation instead of the antipode — the same structure that made
+the fold the Frobenius makes conjugation the other involution of `Γ`.
+
+**What a proof needs `[D]`.** Form (iii) is a statement about multiplicities of subset products, combinatorial and sign-free in its shape; the
+symmetric sets satisfy it by an explicit involution (`S ↦ λ·conj S`), and the claim is that no other involution exists for the lower-middle index
+— the same "no local involution" principle as the full-base theorem (§3.2.32), now for the conjugation symmetry. The low-index sporadics show
+that at small `k` global coincidences can replace the involution; the central index is where the subsets are large enough that they cannot.
+Task PR2: the sample at `N = 128` (phase at the lower-middle index of punctured top and random sections), and for the `128` sporadics at `N = 32`
+the structure of their product distributions in form (iii), to see which coincidence replaces the involution there. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
