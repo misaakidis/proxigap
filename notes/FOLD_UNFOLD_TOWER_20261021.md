@@ -3611,6 +3611,40 @@ drop from `8` to `6`. Nothing here is a subfamily law: the same three parameters
 of (C1)–(C2) are therefore not class computations but one Λ-adic statement about the fixed elements `u_0, u_K`; task ΛA tests their
 existence. The prize is not proved.
 
+### 3.2.91 EP measured, read parametrically: block one is the complete factor alone; the fold recursion `D(N) = v(ω) + φ(D(M))` is the lone lower-middle term `ω·φ(e_(r′)(G_e))` of the pairing and is an identity on the even-flip family at small `N`; the even-flip family attains the global maximum through `N = 256`, so the level-`N` problem contains its own Frobenius pullback; the pairing decomposes along the dyadic classes of the index, and the tops are cancellations between classes; the top's complete factor is rotation-symmetric `[T]` + `[P]` + `[D]`
+
+**Measured (scratch `ep_pairing/`; `≈ 10,700` sections, `N = 32..512`, exact spot checks) `[T]`.** The pairing identity of §3.2.80 and its circle form
+hold exactly (`e_r = (1/2π)∫Q_G`, relative error `≤ 5·10^(−14)`). (a) **Fixed-factor scans at `N = 64`:** a random complete factor `A″` gives one
+and the same depth for all `2^14` wall factors `G_e` — the levels below `2M − 4` are fixed by `A″` alone — which is the first-block law of §3.2.83
+seen from the other side; the canonical and the `20` mirror `A″` reach `64`, their partners at `64` being exactly the level-`32` top half. (b) **The
+complete factor of every top section is rotation-symmetric:** `conj(A″) = ±ζ_M^w A″` with `w ∈ {1, M/2 + 1}` (MR's "all odd pair sums equal"), on
+`100%` of the tops at `N = 128..512` against `0/2000` random sections; `|F″|` peaks at `M/4`. (c) **The one-factor families (exact maxima by the QT
+solver):** `A″` canonical, `G_e` free: `64, 160, 406` at `N = 64, 128, 256` — **the even-flip family alone attains the global maximum through
+`N = 256`**; `G_e` canonical, `A″` free: `64, 160, 384`. (d) With `A″` canonical, `depth = M/2 + d_e` on every section at `N = 64` and on `98.5%` at
+`N = 128`, `d_e := v_(π_N)(e_(r′)(G_e)) = 2·depth_M(G_e)`; on the tops `d_e = 128, 292, 628` at `N = 128, 256, 512` (the level-`M` top only at `128`;
+the level-`M` canonical depth at `512`). (e) **Blocks of the pairing** (`c = v_2(j+1)`, `Π_c := Σ_(v_2(j+1)=c) x_j conj(ζ^j y_(j+1))`): off the tops
+`Π_0 = T_even` carries the depth (`95.6%, 99.9%, 100%, 100%`); on the tops the class `c = 1` and the lower-middle term (the top class) always
+enter together at `M/2 + d_e` and cancel, and the depth is carried by the lower-middle term alone at `128`, by `Π_0` at `256` (`406`, the odd
+classes cancelling to `≥ 408`), by the odd classes at `512` (`880`, `Π_0 ≥ 950`). (f) The class-sum law `v(Λ_2 − Λ_0)` is `≥ 3M/2 − 4` on random
+sections (bound `M/2 + 2`) and far below the depth on the tops: the even class sums are not the mechanism of the deep sections.
+
+**Reading in the Λ-adic language of §3.2.89 `[P]` + `[D]`.** Level-`M` objects are Frobenius pullbacks: `π_M = φ(π_N)` up to a unit, so every
+level-`M` valuation doubles in `π_N`-units, and the pairing is `e_r(G) = Σ_j φ*(x_j)·t^(−j)·conj(φ*(y_(j+1)))·(unit)`: **the unfold step is one factor
+of `t` (the translation by `2π/N`) between two Frobenius pullbacks.** The lower-middle term is `φ*(e_(r′)(G_e))·conj(ζ^(r′) y_(M/4))` with `v(y_(M/4)) =
+M/2 = v(ω)`, i.e. **`ω·φ(e_(r′)(G_e))`, and the fold recursion `D(N) = M/2 + 2D(M)` is exactly "this term carries"** — an identity on the whole
+even-flip family at `N = 64` and almost all of it at `128`, exact for the global top through `256`, and false from `512` because the other
+classes cancel against it (e). So the recursion is not a law of the maximum but a law of one term of the pairing, and the depth of the
+tower is `depth = v(ω) + φ(depth one level down)` plus whatever the class cancellations add. (c) says the level-`N` wall problem contains the
+level-`M` wall problem through `φ`, with the complete factor canonical: **the escape above the recursion at `256` is made entirely inside the
+even flips, i.e. inside the pulled-back lower problem**, which is where the quadratic layer of §3.2.62 lives (the pairing of `φ*(x)` with
+`φ*(y^((0)))` is bilinear in the lower flips). (b) says the complete factor of a top is a `w`-twisted reflection-symmetric set, so its
+pseudo-measure `λ_(F″)` is a sum of pair terms `1/β_x + 1/β_(w−x) = t^(w−x) β_(2x−w)/(β_x β_(w−x))` and the first block is passed cheaply; (a) is the
+first-block law. **Parametric statement of the pairing:** `e_r(G) = Σ_(c ≥ 0) Π_c`, a sum over the dyadic classes of the index `j + 1`, each class a
+sub-pairing of fixed pseudo-measures (for canonical factors) with its own `(μ, a, c)` data, the tops being the sections for which the leading
+classes cancel; the inconsistency lemma is the statement that the classes `Π_c`, as Λ-elements with Haar coefficients, cannot cancel to
+arbitrary order. The data to make this parametric is the `(μ, a, c)` of each `Π_c` for canonical factors (added to task ΛA). The prize is not
+proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
