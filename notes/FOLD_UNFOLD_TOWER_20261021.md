@@ -3959,6 +3959,48 @@ non-degenerate form: a reason, valid for every `F`, why the Frobenius defects ca
 `Γ`-structure of the Boolean lattice itself (the orbit of `p_1(F)` under `Γ` is a set of Boolean sums of the conjugate sections, and the defects
 are its differences), not from digits. The prize is not proved.
 
+### 3.2.99 The `Γ`-structural reading: depth is a conductor. All Frobenius defects of `F` vanish modulo `π^(2^j)` iff the parity pattern of its class counts modulo `2^j` is `Γ`-invariant; the first-block depth is `3M/2 − 2` plus the parity conductor of `F`; the floor theorem is the deepest ramification level `u = M + 1`; termination is a mismatch of scales between the fixed dense unit of the carry and the late action of high-conductor flips `[P]` + `[D]`
+
+**Frobenius defects and class parities `[P]`.** For `F ⊂ Z/M` and `j ≥ 1` let `n_c(F) := #{a ∈ F : a ≡ c (mod 2^j)}`. Since `ζ^x (mod π^(2^j))` depends
+only on `x (mod 2^j)`, `p_u(F) ≡ Σ_(c ∈ Z/2^j) n_c ζ^(cu) (mod π^(2^j))`, so (Lucas) **`p_1(F) ≡ 0 (mod π^(2^j))` iff every class of `F` modulo `2^j` has even
+size,** and for the Frobenius defects `D_u(F) = p_u(F) − χ(u)p_1(F)`:
+**`D_u(F) ≡ 0 (mod π^(2^j))` for all `u ∈ Γ` iff the parity pattern `c ↦ n_c(F) (mod 2)` on `Z/2^j` is invariant under multiplication by units, i.e.
+constant on each set `{c : v_2(c) = v}`.** The balanced sets of §3.2.87 are the sets whose parity pattern is trivial to level `j`; the
+`Γ`-invariant patterns are the next larger class, and the Frobenius-defect map `F ↦ (D_u(F))_u` is, level by level, the map from parity patterns
+to their `Γ`-orbits. The automatic vanishing `D_u ≡ 0 (mod π^(2^(v_2(u−1))))` for `u ∈ Γ_j := 1 + 2^j Z` is the ramification filtration; the content
+is at `u ∉ Γ_j`.
+
+**Depth as a conductor `[P]` (block one) + `[D]` (general).** Define the **parity conductor** `𝔣(F) := 2^(ℓ(F))`, `ℓ(F)` the smallest `j` at which the
+parity pattern of `F_o` modulo `2^j` is not all-even (`ℓ = 0` iff `|F_o|` odd). By the Artin–Schreier law and the twist identity (§3.2.83, 87), the
+first unbalanced level sets the order of `λ_F − λ_F(0)`, so **in block one `depth(F) = 3M/2 − 2 + (an explicit function of `𝔣(F)` of size `𝔣(F)`)**:
+the depth is the conductor of the odd flip set's parity pattern. The general principle this instance suggests, and which every proved case
+satisfies: **the depth of a record is the level in the ramification filtration down to which the `Γ`-orbit of the one element `g_1 = p_1(G)`
+agrees with the `Γ`-covariant skeleton — the conductor of the Frobenius defects** `(D_u(F))_u` measured against the ruler elements `(ϱ_u)_u`
+in the recursion (G3) of §3.2.98. At the deepest level `u = M + 1` (`σ_(M+1): ζ ↦ −ζ`, the generator of the last ramification quotient),
+`D_(M+1)(F) = −2 p_1(F_o)` and `ϱ_(M+1) = −2 Σ_(b ∈ B̄, b odd) ζ^b`: the matching condition at this one `u` is the parity `|F_o|`, and the floor theorem
+(§3.2.81) is **the conductor principle at the bottom of the filtration**. The one-defect theorem and the two-defect cases off the coset are the
+principle at the top (the skeleton has a unit leading term and no `u` can match it); the open regime is where the skeleton is deep (`v(g_1) =
+v` of the defect sum, §3.2.98 (G1)) and the matching proceeds level by level down the filtration.
+
+**Termination as a mismatch of scales `[D]`.** Two facts, both about fixed elements: (a) by the twist identity, a flip of ramification level
+`j` (an element of a class modulo `2^j` not shared with its partner `a + 2^(j−1)`) changes the record's digits only from a position that grows
+like `2^j` at every ϖ-order — at order one this is the rank law, and for the Witt coordinates and the divided differences it is the same
+identity `f(t^(a+2^j)) − f(t^a) = s^(2^j) t^a f′(t^a) + …` applied to the fixed elements `ψ_x`, `Ψ̄(x,y)`, `d_x ∧ d_y`; (b) the carry's unit `u_K` and
+the skeleton's units are fixed, and their digit strings are dense (`11111100 11111111 00000011 …`). On a piece of the flag at depth `d`, every
+flip of level `< j(d)` is determined, since its conditions were imposed before `d`; the digits of the record on the piece below the first
+action position of level `j(d)` are therefore frozen, equal to the carry's residual there; **the piece terminates at the first `1` of that
+residual, which exists within a bounded window because the residual is dense while the action positions of the remaining levels are spaced
+by `2^j`.** This is the run lemma of §3.2.96 in `Γ`-language: a conductor–discriminant mismatch between the sign-free skeleton (coarse, dense)
+and the high-conductor flips (fine, late). What it needs as theorems: (a) for the fixed elements at every order — a finite statement about
+explicit series, provable by the twist identity, not yet written; (b) the density of the residual on every piece — a statement about `u_K`
+modulo the span of the determined rows, which is the one genuinely open point. The data (every top piece ends within `≤ 8` digits of its last
+split, §3.2.74) say (b) holds with small windows.
+
+**Status.** The general case is the fibre-uniformity statement of §3.2.98; its mechanism is the conductor principle above; the closing
+step is the density of the carry's residual against the rows of the remaining conductors. No part of this depends on a subfamily; the next
+thing to write is (a), the first-action law of the fixed elements at every order, as one theorem about `f(t^(a+2^j)) − f(t^a)`. The prize is
+not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
