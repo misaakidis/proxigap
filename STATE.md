@@ -1,3 +1,9 @@
+## 2026-10-25 — Frobenius base `Z/d ∖ {0, d/2}`: the particle `y = x^{d/2} = 1 + (x+1)^{d/2}` is one plus half a carry, so the fold digit of every window minor is explicit: `M + R`, depth `0` (g odd), exactly `d/2` (`g ≡ 2 mod 4`), `≥ d` (`4 | g`, fold digit `= 0`) for every section, every N `[P]`; all-plus carry depths: exactly `d` for `g ≡ 4 (8)`, `d + f < 2d` for `8 | g` (max `2d − 6`) `[T]`; carry rulers of the records `b_{2^a} = (x+1)^{d−3i/2} + (x+1)^{d−i/2} + (x+1)^{d−i/4}` `[T]` (conditional note §9.48, harness `o026yj`)
+
+**Result:** rung 2 reduced to the carry digit of `D` on the Frobenius base, windows `4 | g`; depth census of flipped sections delegated to a peer session
+(results to follow). **Do not repeat:** fold-digit computations on the Frobenius base (closed form); (L2″)-type rigidity there (fails for `8 | g`).
+The prize is not proved.
+
 ## 2026-10-25 — The record automaton and the defect calculus: for a base `Z/d ∖ Y` the fold digit of the window minor is the minor of the hole, `D(S) ≡ h_jh_{k−1} + h_{j−1}h_k (x^Y) mod (x+1)^{d/2}`; **theorem: P′ one rung below the horizon (all pair-free `T` of size `d−1`) at every N, depth exactly `d + 2^{v₂(k−j)} − 2^{v₂(j)} − 2^{v₂(k)}`** (arc closed form `D(A_{d−1})(1−ζ^j)(1−ζ^k) = 2e_{j−1}e_{k−1}(ζ^{j−1}−ζ^{k−1})`: a defect is a carry; (L2′) `H_jH_{k−2}+H_{j−2}H_k = y^{j−1}(1+y^{k−j})`); two defects `{0,m}`: depth `2^{v₂(m)}(2^{v₂(k−j)}−1)` when `< d`, carry decides above, and flip-rigidity fails exactly at the Frobenius pairs (`m = 8` at N = 32; `m ∈ {8,16,24}`, `v₂(k−j) ≥ 3` at N = 64) (conditional note §9.47, harness `o026yi`, figure `tex/figures/record_automaton.png`)
 
 **Result `[P]`/`[T]`/`[D]`:** rungs 0 and 1 of P′ closed at every N; rung 2 holds at N = 32 by the carry layer, but at N = 64 the Frobenius bases {m, m+16} reach depth ≥ 2d at window (7,22) (2^24 of 2^30 sections each); from rung 2 the proof must follow the carry

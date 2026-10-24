@@ -2458,6 +2458,41 @@ one, hole `≫` set, where the calculus is the subset-sum parity of the small se
 **Status.** P′ is a theorem on rungs `0` and `1` at every `N` with exact depths; on rung `2` it holds at `N = 32` by the carry layer, the loss of rigidity is located at the Frobenius
 defect pairs, and at `N = 64` those pairs need the third digit; partial bases in general remain the census of §9.44. B untouched. The prize is not proved.
 
+### 9.48 The Frobenius base: the fold digit in closed form at every level, the carry decides exactly the windows with `4 | g`, and the carry rulers of the records (2026-10-25) `[P]` for the closed form, `[T]` for the carry depths and the rulers
+
+**The half-carry `[P]`.** The Frobenius base is `S = Z/d ∖ {0, d/2}` (every base `{m, m + d/2}` is a rotation of it); its second particle is `y = x^{d/2}`.
+In the group ring `F₂[x]/(x+1)^d` it is `y = 1 + (x+1)^{d/2}`: **the Frobenius particle is one plus half a carry**, invisible to products with the ruler
+rows, `P_s·y = P_s` and `P_s·(1 + y) = 0` for `0 < s < d`. In the carry algebra it is `i = ζ^{d/2}` with `i² = −1` and `(1 + i)² = 2i`, `v_π(1 + i) = d/2`.
+So the defect calculus of §9.47 closes in one line: with `h_l(1, y) = H_l(y) = 1 + y + … + y^l` and `P_s y = P_s`,
+> `D_{j,k−1}(S) ≡ M + R (mod 2)`,  `M = y^j H_{g−1}(y) = (x+1)^{d/2}` for `g ≡ 2 (4)`, a unit for `g` odd, `0` for `4 | g`;  `R = Σ_{j<s<k, s ≢ j+k (2)} P_s + [j odd]·P_k`,
+and for `4 | g` the sum `R` has an even number of terms at each exponent `d − 2^{v₂(s)}` (the odd `s` in `(j, k)` or `(j, k]`, `g/2` of them), so `R = 0`.
+> **Theorem.** *Every section over the Frobenius base has depth `0` on the windows with `g` odd, exactly `d/2` on the windows with `g ≡ 2 (mod 4)`, and
+> `≥ d` on the windows with `4 | g`, where the fold digit vanishes identically and the carry decides.*
+Exact for all windows at `N = 32, 64, 128`. Over `Z[ζ]` the hole minor vanishes exactly for `4 | g` (`Σ_{q<g} i^q = (1 − i^g)/(1 − i) = 0`), so the carry
+digit on those windows is entirely the interaction of the two particles with the ruler rows, i.e. with the carry digits of the complete section's records.
+
+**The carry depths of the all-plus Frobenius set `[T]`.** `T_+ ∖ {1, i}`, windows with `4 | g`, `N = 32, 64, 128`:
+* `g ≡ 4 (mod 8)`: depth **exactly `d`** for every `j` — the carry digit is a unit;
+* `8 | g`: depth `d + f` with `f` depending on `j` modulo powers of `2`, `f ∈ {6, 8, 10, 14, 16, 18, 26, 30, 32, 34, 42, 52, 58}`, e.g. `f = 6` for `j ≡ 1, 2 (4)`
+  and `g ≡ 8 (16)`; the maxima are `24, 58, 122 = 2d − 8, 2d − 6, 2d − 6`, all `< 2d`.
+So the all-plus Frobenius set is never divisible by `4`; the sections with depth `≥ 2d` found in §9.47 (`2^{24}` of `2^{30}` at `N = 64`, window `(7, 22)`) are
+flipped ones, and the flips act through the carry layer whose rank is `6` there.
+
+**The carry rulers of the records `[T]`.** For the complete section, `e_i(T_+) = P_i + 2 b_i + 4(…)` with `P_i` the `0/1` lift of `(x+1)^{d − 2^{v₂(i)}}`.
+In the `(x+1)`-adic basis of `F₂[x]/(x+1)^d` the carry digits are rulers again: `b_1 = 0`, `b_{d−1} = 1 + x(x+1)^{d/2−1}`, and for `i = 2^a`, `4 ≤ i < d/2`,
+> `b_i = (x+1)^{d − 3i/2} + (x+1)^{d − i/2} + (x+1)^{d − i/4}`,
+three terms, leading exponent `d − 3i/2` against the fold digit's `d − i` (`N = 32, 64, 128`). These are the digits of `[d, i]_ζ` modulo `4`, the second
+layer of the `q`-Pascal automaton, and the inputs of any closed form for the carry digit of a window minor on the Frobenius base.
+
+**Reading.** Two rungs below the horizon the automaton has three regimes on one base: the window gap `g` odd (fold unit), `g ≡ 2 (4)` (half carry,
+depth `d/2`), `4 | g` (full carry). The first two are theorems for every section; the third is where the proof must enter the second digit, and the
+all-plus data say that for `g ≡ 4 (8)` that digit is a unit while for `8 | g` it has its own ruler structure. The rung-`2` target is therefore: *the
+carry digit of `D_{j,k−1}` on sections over the Frobenius base, windows `4 | g`*; the depth census of those sections is delegated (next section).
+Harness `o026yj`.
+
+**Status.** The Frobenius base is reduced to its carry digit on the windows `4 | g`; everything else on rung `2` is explicit. B untouched. The prize is
+not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
