@@ -2701,6 +2701,48 @@ range `[1, M/2)` absent from every proper initial segment. So the `τ`-free targ
 `4 | J < M/2` (a structural law of the truncated `T`-sums, presumably provable from `v_π(q_l) = −2^(v_2 l)` and the `[·]_i` weights by the
 same tie-and-cancel argument as the odd-multiplicity law) and the extra `M/2` at the full sum. The prize is not proved.
 
+### 3.2.70 D3 attempted: the Hankel structure of the quadratic layer, the Pell structure of the Cayley sequence, the class-weighted convolution form, and the two channels below depth `2M − 1` `[P]` + `[D]`
+
+**Exact product form `[P]`.** `E_(A_F) = E_(A_0) · Θ′_F` with `E_(A_0) = (1 + Σ_(k≥1) c_k^((0)) X^k)/((1+X)(1+iX))`, `c_k^((0)) = 2R_k/(1 − ζ^k)`,
+and `Θ′_F(X) = Π_(b∈F)(1 − ζ^b X)/(1 + ζ^b X) = exp(−2P_F(X))`, `P_F(X) := Σ_(n odd) p_n(F) X^n/n`, `p_n(F) = Σ_(a∈F) ζ^(an)`. Since
+`1/((1+X)(1+iX)) = Σ_m κ_m X^m` with `κ_m = 1, −(1+i), i, 0` for `m ≡ 0, 1, 2, 3 (mod 4)`,
+`a_r(F) = Ξ(W)`, `Ξ(W) := Λ_3(W) + i Λ_1(W) − (1+i) Λ_2(W)`, `W := c^((0)) * c(F)`,
+where `Λ_c(W) = Σ_(j ≡ c (4), j ≤ r) W_j`, `c(F)` is the Cayley sequence `c_m(F) = [X^m] exp(−2P_F)` and `*` is convolution: **the record is
+the class-weighted sum of the convolution of the canonical section's records with the flip set's Cayley coefficients**; `F = ∅`
+gives §3.2.49's carry formula. The Cayley sequence is Pell-structured: `Θ′_F(X) Θ′_F(−X) = 1`, so with `Θ′_F = E(X²) + X O(X²)`,
+`E² − Y O² = 1`, `E = cosh(2P_F)`, `XO = −sinh(2P_F)`: the even Cayley coefficients are determined by the odd ones,
+`c_(2j) = Σ_(k≥1) (−1)^(k−1) (C(2k,k)/(2k−1)) [Y^(j−k)] (O/2)^(2k)` (`2`-adic weights `s_2(k)`), and `c_(2i+1)/2 = −p_(2i+1)/(2i+1) + …`.
+All odd power sums are Galois conjugates of `p_1(F)`, so `a_r(F)` is a universal polynomial in the Galois orbit of `Σ_(a∈F) ζ^a`.
+
+**Hankel structure of the quadratic layer `[P]`.** `Ψ(a,b) = ζ^(a+b) Σ_(m≥0) (−1)^m a^((0))_(r−2−m) h_m(ζ^a, ζ^b)`, so
+`4 Σ_(a<b∈F) Ψ(a,b) = 2 Σ_(i′,j′ ≥ 1) (−1)^(i′+j′) a^((0))_(r−i′−j′) p_(i′)(F) p_(j′)(F) − 2 Σ_m (−1)^m (m+1) a^((0))_(r−2−m) p_(m+2)(F)`:
+the genuinely quadratic part is `2 p^T 𝓗̃ p` with the **Hankel matrix `𝓗̃_(i′j′) = (−1)^(i′+j′) a^((0))_(r−i′−j′)` of the canonical wall
+records**. Its `2`-adic structure: entries with `i′ + j′` odd are units `≡ [r − i′ − j′ + 1]_i ∈ {1, i} (mod π^(M/2))`, a symbol of period
+`4` in `i′ + j′`, so **`𝓗̃ ≡ (rank ≤ 4) (mod π^(M/2))`**; entries with `i′ + j′ ≡ 2 (4)` are `(1+i)(1 + O(π^(M/2−1)))`, adding rank `≤ 2`
+at valuation `M/2`; entries with `i′ + j′ ≡ 0 (4)` are the canonical records of index `≡ 3 (4)`, whose depths are the canonical ladder
+(`D(B, j) = M + 2^(v_2(j+1)+1) − 6` for `3 ≤ v_2(j+1) ≤ m − 2`, `5M/2 − 6` at the middle, consistent with `42, 74, 90` and the carry ladder of
+§3.2.69 `[D]`), a "ruler" symbol whose rank grows with precision, reaching order `M/2` by precision `2M`. In the Vandermonde picture
+the column function is `V_a = ζ^a g(ζ^a)` with `deg g = r − 1`, so `(V[a,b])_(a,b) = W H W^T` with `H` the Hankel matrix of the coefficients
+of `ζ g(ζ)`: the degree bound caps the rank at `r + 1` over the field, and the `2`-adic refinement is the structure above.
+
+**The two channels below `2M − 1` `[P]`.** Since `c_k^((0)) − [k+1]_i` (even `k`) and `c_k^((0))` (`k ≡ 1 (4)`) have valuations `≥ M − 1`
+and `M/2`, while `c_m(F) ∈ 2Z[ζ]`, expanding `Ξ(c^((0)) * c(F))` gives, modulo `π^(2M−1)`,
+`a_r(F) ≡ 2K − 2 L(F) + (1+i) Σ_(j odd, 2j ≤ r) u_(2j) · c_(2j)(F)`, `L(F) := Λ_3(p(F)) + i Λ_1(p(F))`,
+with `u_(2j) = a^((0))_(r−2j)/(1+i) ≡ 1 (mod π^(M/2−1))`: **below depth `2M − 1` the flip set enters the record through exactly two
+channels, the complex linear form `L(F)` in the odd power sums of classes `1, 3 (mod 4)`, and the even Cayley coefficients of class
+`2 (mod 4)`, which are the Pell expressions in the odd ones.** To leading order the quadratic channel is `2(1+i)(Q_1² + Q_3²)` with
+`Q_c := Σ_(n ≡ c (4)) p_n/n`, so the record's digits below `2M − 1` are `2K` against `−2L + 2(1+i)(Q_1² + Q_3²) + …`.
+
+**Assessment `[D]`.** The Hankel degree bound confines the quadratic layer to rank `≤ 6` only up to precision `M/2`, after which the
+ruler entries of the canonical records enter and the rank grows to order `M/2` by precision `2M`; the depths at issue (`160 > 2M − 1`
+at `N = 128`, `406 > 3M` at `N = 256`) lie beyond the two-channel regime, where the products of the canonical Gaussian corrections with
+the flip Cayley series and the ruler part of `𝓗̃` all act. So neither tool bounds the top by itself. What they do give is the exact
+object to bound: `Ξ(c^((0)) * c(F))`, a fixed linear functional of the convolution of two explicit sequences, the first canonical with
+the ruler valuations, the second the Cayley sequence of the flip set with its Pell structure and `2`-adic weights `s_2`. A bound would
+follow from a rank statement for the convolution operator `c(F) ↦ Ξ(c^((0)) * c(F))` on the set of Cayley sequences modulo `π^d`,
+i.e. from the `2`-adic rank of the Hankel-type matrix of the canonical records at precision `d` (known in pieces: `4, +2, ruler`)
+against the dimension of the Cayley sequences modulo `π^d`. Not done. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
