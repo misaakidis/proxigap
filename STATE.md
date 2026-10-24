@@ -1,3 +1,10 @@
+## 2026-10-24 — Rule 60 is the ramified place as an automaton: step = multiplication by `1 + z` (the uniformiser `1 − ζ` mod 2), spacetime = Pascal mod 2 = the Möbius matrix `[j ⊆ e]`, column depth `x + 1`, period `2^{⌈log₂(x+1)⌉}`, no transient; depth of a ternary vector = first odd Rule-60 moment = `v_2(norm)`; left-permutive like Rule 30 (metric entry identical, seed fully periodic) (conditional note §9.39, harness `o026xz`)
+
+**Result `[P]`/`[T]`:** Rule 60 = Pascal mod 2; columns periodic from `t = 0`, depth `x+1`, density `2^{−popcount x}`; symbols: 60 = `1+z` (binary alphabet),
+90 = `(1+z)²` shifted (Frobenius = fold), 150 = `Φ_3` shifted (ternary alphabet); `depth(t) = min{j : Σ_e s_e [j ⊆ e] odd} = v_2(N(α))` on all 6560 vectors at
+N = 16; Rule 30's integrator step is a Rule 60 step and its reset is the carry (depth linear vs ≤ 16). One layer (structure) vs two (Rule 30) vs three (the
+problem); Rule 60 = the Fermat prime of the dictionary. **Do not repeat:** additive-rule variants as levers. The prize is not proved.
+
 ## 2026-10-24 — (G0′) envelope widened to `N ≤ 2/g` (periodic two-term lines); BabyBear quintic needs one bit of commit grinding or a sextic extension (Ethereum note §11, harness `o026xw`)
 
 **Result `[X]`+`[D]`:** the round note's two-term lines on `μ_M`-periodic sets reach `h ≤ 2M`, i.e. `N ≤ 2/g` (§115(c): 113 at `n = 32`, 277,537 at `n = 64`); the

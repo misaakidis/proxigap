@@ -2122,6 +2122,32 @@ the prime.
 the diagonal and fills the centre; in the proximity problem it grows exponentially with the level, stays a vanishing fraction of the structured
 family, and carries no accident at any prime by itself. The prize is not proved.
 
+### 9.39 Rule 60: the automaton of the ramified place (2026-10-24) `[P]`/`[T]`/`[D]` as marked
+
+**What Rule 60 is `[P]`.** `a_x(t+1) = a_{x−1}(t) ⊕ a_x(t)`: on rows written as polynomials over `F_2` the step is multiplication by `1 + z`. The
+single-seed pattern is `a_x(t) = C(t, x) mod 2 = [x ⊆ t]`, Pascal's triangle modulo `2` itself. Column `x` has generating function `z^x/(1+z)^{x+1}`:
+depth exactly `x + 1`, period `2^{⌈log₂(x+1)⌉}`, periodic from `t = 0` with no transient, density of ones `2^{−popcount(x)}`. Each column is a pure
+integrator of the previous one: the integrator chain of §9.16 with no carry gate. Rule 60 is left-permutive, so the metric entry holds for it exactly
+as for Rule 30 (i.i.d. trace under the uniform measure, checked `t ≤ 8`), while its single seed is periodic in every column: **the metric theorem does
+not distinguish Rule 60 from Rule 30; the seed does.** Harness `o026xz`.
+
+**Where it sits in the dictionary `[P]`.** The additive rules are the alphabets: Rule 60 has symbol `1 + z`, the binary alphabet `{0, 1}`; Rule 90 has
+symbol `z^{−1}(1+z)²`, one Frobenius of Rule 60 (two steps and a shift: the fold); Rule 150 has symbol `z^{−1}Φ_3(z)`, the ternary alphabet of the odd
+sector (§9.27). Over `Z[ζ_N]/(2) = F_2[z]/(1+z)^{N/2}` the step of Rule 60 is multiplication by the uniformiser `1 − ζ`: Rule 60 is the ramified place of
+the problem run as an automaton, its time is the `π`-adic valuation, and its spacetime diagram `[j ⊆ e]` is the Möbius matrix of the Boolean lattice.
+The depth of §9.20 is read off it: `depth(t) = min{j : Σ_e s_e · R60(e, j) odd}`, `s` the support indicator, equal to `v_2` of the norm for all `6560`
+vectors at `N = 16`. So the whole 2-adic calculus of the campaign (Lucas, Kummer, the fold/unfold digits) is the arithmetic of Rule 60.
+
+**Rule 60 against Rule 30 `[P]`+`[T]`.** In Rule 30's diagonal recursion the integrator step `d_k ← d_k ⊕ d_{k−2}` is a Rule 60 step and the reset is
+the carry. Rule 60 integrates always, so its depth grows linearly, `k + 1`; Rule 30's resets interrupt the integration, and its depth stays below `16`
+for `k < 512` (§9.18). Rule 60 has one layer, structure; its "centre column" problems are trivially decided (Problem 1 fails, every column is periodic;
+Problem 2 fails, the density is `2^{−popcount}`). Rule 30 has two layers, structure and transients; the arithmetic problem has three. In the
+dictionary Rule 60 is the Fermat prime: the carry-free instance in which the multiplier is a shift, every window sum is a Lucas digit, and everything
+is decided by the lowest digit.
+
+**Reading.** Rule 60 is the Pascal-triangle equivalent of §9.27 as a machine, and it closes the family: Rule 60 (additive, binary) is the ramified
+place; Rule 150 (additive, ternary) is the alphabet's carry-free world; Rule 30 (Rule 150 plus the carry) is the prize prime. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
