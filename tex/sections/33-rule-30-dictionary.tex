@@ -108,6 +108,21 @@ accident is a wrap landing exactly on an integer in every coordinate of the wind
 \todo{notes \S9.18 for the wrap and \S9.24 for the sign form; the alphabet's multiplier is $3$,
 the domain's is $2$, and the two coincide only through $2\in\mu_n$, which is the Fermat case.}
 
+\paragraph{Rule 60, the additive end of the family.} The rule $a_x(t+1)=a_{x-1}(t)\oplus a_x(t)$ acts on
+rows written as polynomials over $\mathbb F_2$ as multiplication by $1+z$; its single-seed pattern is
+$a_x(t)=\binom tx \bmod 2=[x\subseteq t]$, Pascal's triangle modulo $2$, and column $x$ has generating function
+$z^x/(1+z)^{x+1}$: depth exactly $x+1$, period $2^{\lceil\log_2(x+1)\rceil}$, periodic from $t=0$ with no transient
+\status{proved}. Each column integrates the previous one: the integrator chain of \cref{thm:r30-diagonals} with no
+carry gate. Rule 60 is left-permutive, so \cref{thm:r30-metric} holds for it word for word while its seed is periodic
+in every column: the metric entry does not distinguish Rule 60 from Rule 30; the seed does. In the arithmetic problem
+Rule 60 is the ramified place: over $\mathbb Z[\zeta_n]/(2)=\mathbb F_2[z]/(1+z)^{n/2}$ its step is multiplication by the
+uniformiser $1-\zeta_n$, its spacetime diagram is the M\"obius matrix of the Boolean lattice, and the $2$-adic depth of
+a ternary vector is its first odd Rule 60 moment, $\min\{j:\sum_e s_e[j\subseteq e]\ \text{odd}\}$, equal to the
+$2$-adic valuation of the norm (checked on all pair-free ternary vectors at conductor $16$). The additive rules are
+the alphabets: Rule 60 has symbol $1+z$, Rule 90 has $(1+z)^2$ up to a shift, one Frobenius of Rule 60, and Rule 150
+has $\Phi_3(z)$ up to a shift, the ternary alphabet. Rule 60 has one layer, Rule 30 two, the arithmetic problem three.
+\todo{notes \S9.39, harness o026xz.}
+
 \subsection{The sporadic layer}
 
 Characteristic zero has, besides the structured families, a finite layer of \emph{sporadic}
@@ -181,6 +196,7 @@ centre column $c(t)$ & odd window sums $\sum_e t_ea^{ke}$ at one level & reading
 additive rules (no carry) & Fermat primes (distinct digit positions) & theorem, both sides \\
 the carry $qr$ & the wrap, and the Boolean constraint & identities \\
 periodic left diagonals & fold-closed sets, shell recursion & theorem, both sides \\
+Rule 60 (additive, binary) & the ramified place, Pascal mod $2$, depth & theorem, both sides \\
 transients of the diagonals & sporadic zeros (contain an antipodal pair) & proved / measured \\
 uniform measure, i.i.d.\ trace & count law over challenges; prime average & theorem, both sides \\
 Jen: no two columns periodic & char.\ $0$: a bad set is fold-closed & reading \\
