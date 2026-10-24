@@ -1566,6 +1566,64 @@ direction function telescope. For `h ≥ 2` the dilation by `3` shifts `e` by `j
 on the direction sum is that it is a sum of traces of cyclotomic units with unit norm on every line; nothing additive follows from it yet. Nothing
 moves a level above 512 at `r`. The prize is not proved.
 
+### 9.25 What would prove that nothing additive follows, and what an accident would entail (2026-10-24) `[P]`/`[T]`/`[D]` as marked
+
+**A. Nothing additive follows from the unit identity: proved by blindness `[P]`.** The identity `Π_{c∈F_p^×} F(cξ) = 3^{(p−1)|Z(ξ)|}` and the
+even-parity law of §9.24 use only that each factor `ε(u) = 1 + 2cos(2πu/p)` is a unit of `Q(ζ_p)` whose Galois orbit is the line; they hold for
+*every* configuration of columns `v_e ∈ F_p^h`, not only for the orbit `(a^{ke})_k` (checked on 30 random configurations). Two configurations with
+identical multiplicative data and different counts: `h = 1`, columns `(1, λ)` have `Z` empty on every line and line product `1` for every `λ`, with
+count `3` at `λ = 1` and `1` at `λ = 2`; `h = 2`, three columns in general position with `v_3 = v_1 + v_2` against three generic columns have the
+same matroid and counts `3` and `1`. The count is not a function of the multiplicative data, so no additive statement follows from it at any prime
+or window. The principle: the identity sees the `F_p`-matroid of the columns (which `ξ` are orthogonal to which `v_e`) and B is a statement about
+their *ternary* dependencies, which the matroid does not determine. Any technique must therefore use that the columns are a geometric
+progression, `v_e = A^e 𝟙` with `A = diag(a^k)_{k∈W}`, and not their linear algebra alone: the split-prime twin of the field-free no-go (L1), a
+progression-free no-go. Harness `o026xf`.
+
+**B. The direction function is a Riesz product along the `A`-orbit of the direction; B is uniqueness of a digit expansion `[P]`.**
+`F_N(ξ) = F_d(ξ)·F_d(Aξ)` with `F_d` the level-`d` direction function (nodes `b^k = a^{2k}`, exponents `e′ < d/2`); iterated,
+> `F(ξ) = Π_{i<d} ε(⟨A^i ξ, 𝟙⟩)`,
+the Fourier transform of the Minkowski sum `S_N = Σ_{i<d} A^i {0, ±𝟙}`. So the points `Σ_e t_e v_e` are the digit expansions in base `A` with digit
+set `{0, ±𝟙}`, `𝒩` counts the expansions of `0`, and `𝒩 = #{(t_0, t_1) : V_d t_0 = −A V_d t_1}`: B at level `N` says the level-`d` image set and its
+twist by `A` meet only at `0` beyond the structured coincidences. Checked for all directions and all `t` at `p = 97, 113`. This is the Bernoulli
+convolution on the finite torus with base `A`; its archimedean twin, `Σ ± λ^i` for algebraic `λ` (Erdős, Solomyak, Hochman, Breuillard–Varjú, in
+the arsenal since August), has its collisions governed by the Mahler measure of `λ` through the product formula, that is by heights, and only up
+to constants; the root of unity `ζ_N` has Mahler measure `1` and its collisions are the fold-closed sums (characteristic zero), and modulo `𝔭` the
+heights are gone. In the Rule 30 dictionary the base-`A` expansion is the carry-free representation that binary lacks: the digits add without
+carry (a Minkowski sum), the base is the multiplier, and uniqueness of the expansion is B.
+
+**C. What an accident entails, item by item, each with its wall `[P]` unless marked.** Assume `t` ternary, not fold-closed, with
+`Σ_e t_e v_e = 0` at `r`, level `N_v`, window `W`.
+1. *Mean.* `F(ξ) = 𝒩 +` oscillation, so the mean of `F` over `F_r^h` rises by exactly `1` per accident and by the orbit quantum per Galois-unit
+   orbit, while every subproduct of `≤ h` factors keeps mean exactly `1` (`h`-wise independence; the mean over `h + 1` columns is `1 +` the ternary
+   relations among them, `0` of `56` triples at `p = 97`). The contradiction would be an upper bound on the mean of the full product, i.e. on the
+   sum of the traces of the units `F(ξ)`: additive, and blind-proof by A.
+2. *Galois amplification.* The conjugates `T^{σ_j}` are accidents for `W` and `T` is one for every dilated window `jW`; one accident is a quantum
+   of them. Summed over all `h`-subsets `W′` of the odd frequencies, `Σ_{W′} 𝒩(W′) = Σ_t C(c_r(t), h)`, the `h`-th factorial moment of the contact
+   (the number of roots of the ternary polynomial in `μ_N ⊂ F_r`), of random value `C(d, h)·3^d/r^h = 2^{−2.28 d}`; the single-condition moments of
+   order `≤ h` are exact, and the `h`-th factorial moment of the contact is B for all `h`-subsets at once.
+3. *Pell descent.* `(T_0, T_1)` interpolates the square root on `W`; `R = T_0² − ωT_1² ∈ Z[ω]` has height `≤ d` and lies in the level-`d` window
+   ideal; `R` is a relative norm from `Q(ζ)`, so it satisfies the local norm conditions (Hasse), nontrivial only at the prime above `2`: the square
+   class and Hensel items of the fold calculus, exact information about the `π`-adic digits of `R` and none about `r`; iterated to the bottom it
+   is heights (§9.2).
+4. *Overflow.* `μ(t) ∈ Z^h`, a ternary relation among the fractional parts `{a^{ke}/r}`; there is no theory of such relations at height `1` (the
+   subspace theorem is vacuous there, §9.20).
+5. *Across moduli, class group.* The cofactor has norm `≤ s^{d/2}/r^h`, hundreds of bits of slack above 512, and class `−[𝔞_W]`; coprimality and
+   class constraints exclude `2^{−264}`-fractions (§9.12–§9.14, §9.22).
+6. *Occupancy `[T]`.* The `3^8` points `V t` at `p = 97`, `h = 2`, fill the `9409` cells with multiplicities `{0: 3744, 1: 4833, 2: 768, 3: 64}` against
+   Poisson `{4685, 3267, 1139, 265}`: the first moment is exact (mean `𝒩 = 1`) and the pair statistics at a prime below the norm scale are
+   sub-Poisson (weighted `{0, ±1, ±2}`-relations `1920` against `4574` random), the pair law at a small prime; not pursued.
+
+**D. What a contradiction must therefore be `[D]`.** Items 3 and 5 are exact at the ramified and class-group places and say nothing about `r`;
+items 1, 2, 4 are at the split place and are B restated. A contradiction has to transport a statement from the first group to the second, from the
+`×2` structure (fold, Galois, the base of the digit system) to the `×3` structure (the alphabet; the signs and sizes of `F` along `⟨3⟩`-orbits).
+The one exact bridge is the Riesz factorisation `F_N = F_d · (F_d ∘ A)`, which turns B at level `N` into decorrelation of `F_d` under the diagonal
+map `A`: a mixing statement for the diagonal action on the finite torus with the observable `F_d`, whose Fourier coefficients are the level-`d`
+ternary points, i.e. B one level down. The descent is exact and conserves the problem, as the norm conserves the budget. What is proved here is
+negative and sharp: nothing additive follows from the unit structure (A); the digit-system form identifies B with uniqueness of expansion in base
+`diag(a^k)` (B); every consequence of an accident is either exact and elsewhere, or B itself (C).
+
+**Status.** No lever. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

@@ -1,3 +1,15 @@
+## 2026-10-24 — Nothing additive follows from the unit identity (blindness, proved); B is uniqueness of a digit expansion in base `diag(a^k)`; what an accident entails (conditional note §9.25, harness `o026xf`)
+
+**Result `[P]`/`[T]`/`[D]`:** the line identity of §9.24 holds for every configuration of columns, and configurations with identical multiplicative data
+have different counts (`(1, λ)`: 3 vs 1; `v_3 = v_1 + v_2` vs generic: 3 vs 1), so no additive consequence exists; any technique must use the
+progression `v_e = A^e 𝟙`, `A = diag(a^k)` (progression-free no-go, twin of (L1)). Riesz factorisation `F_N(ξ) = F_d(ξ)F_d(Aξ)`, `F = Π_i ε(⟨A^iξ, 𝟙⟩)`:
+the ternary points are digit expansions in base `A` with digits `{0, ±𝟙}`, `𝒩 = #{(t_0,t_1): V_d t_0 = −A V_d t_1}`; finite-torus Bernoulli convolution,
+archimedean twin Breuillard–Varjú = heights up to constants. An accident: +1 to the mean of `F` (orbit quantum per orbit) with all `≤ h` subproduct
+means exactly 1; Galois amplification = `h`-th factorial moment of the contact (B for all `h`-subsets); Pell descent = relative norm, Hasse conditions
+only at 2; overflow relation at height 1 (no theory); class/cofactor slack. Occupancy at `p = 97`: first moment exact, pair statistics sub-Poisson
+(1920 vs 4574). Contradiction must transport `×2` (exact) to `×3` (additive); the only bridge is the descent, which conserves the problem.
+**Do not repeat:** additive consequences of the unit/norm structure; Mahler-measure or entropy routes at one prime; occupancy/pair censuses. The prize is not proved.
+
 ## 2026-10-24 — What the technique must do; the interval descent is the Pell pair; the direction function is a cyclotomic unit with unit norm on every line (conditional note §9.24, harness `o026xe`)
 
 **Result `[P]`/`[T]`/`[D]`:** specification of the missing technique, each item forced: an identity not a bound (`r^{h/2} = 2^{1.99d} > 3^d`; at conductor 16
