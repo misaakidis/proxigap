@@ -2945,6 +2945,47 @@ violate the induced relation within a bounded number of further digits. The rows
 conjugates of the one unit; the constants are the digits of the carry `K`. The energy form `W` of §3.2.73 is the same object one level
 down, built from lower-rung records. The prize is not proved.
 
+### 3.2.75 EG measured: every identity of §3.2.73 is exact; `depth = M/2 + v_(π⁺)(W)` on every section; the conjugates of the one unit obey `σ_m(γ_F) ≡ γ_F^m` to an `F`-independent order; on deep sections the even and odd energies share the valuation `2·v(e_(M/4−1))`; the lattice test is automatic below `2M` and must be rerun at `N = 64, 128` `[T]` + `[P]` + `[D]`
+
+**Coverage (experiment session, scratch `eg_energy/`, `REPORT_EG.txt`) `[T]`.** All sections at `N = 16, 32`; `2000` random plus the `30`
+depth-`64` sections at `N = 64`; `2000` random plus `165` deep ones (`132–160`) at `N = 128`; the `55` depth-`406` sections and the mirror
+at `N = 256`. Exact arithmetic in `Z[ζ]` throughout. No identity failed.
+
+**Upgraded to `[P]` by the exact checks (the proofs are in §3.2.73).** (I1) `v_π(g_1) = M/2`, `γ_F = γ_0 − (1+i)p_1(F)` a unit; (I2) Newton for
+`k ≤ M − 2` and the formulas for `e_1..e_4`; (I3) Pell for `n ≤ M − 2`; (I4) reciprocity, the reality law, and the **energy identity
+`|e_r|² = 2W`, with `v_π(W) = 2·depth − M` on every section, i.e. `depth = M/2 + v_(π⁺)(W)`.** The Pell product holds factor by factor
+on the multiplicity lattice; reciprocity fails at every off-cube point tested.
+
+**Three laws of the one unit, `F`-independent `[T]`, with the reductions `[P]`.**
+(a) `v_π(γ_F⁴ − 1) = 2M − 4` for every `F` (not only `F = ∅`): proved, since `γ_F⁴ ≡ γ_0⁴ (mod 4)` and `v(γ_0⁴ − 1) = 2M − 4` (§3.2.73).
+(b) `v_π(γ_F · conj γ_F − 1) = M/2`: `|γ_F|² ≡ 1` exactly modulo `(1 − i)`.
+(c) `v_π(σ_m(γ_F) − γ_F^m) = M/2` for `m ≡ 3 (mod 4)` and `= M/2 + 2^(v_2(m−1)) − 2` for `m ≡ 1 (mod 4)` (`N = 128`: `34, 38, 46, 62` at
+`m = 5, 9, 17, 33`). Reduction: writing `γ_F = γ_0 − (1+i)p_1(F)`, the `F`-dependent parts of `σ_m(γ_F)` and `γ_F^m` agree to first order
+modulo `π^(M/2 + 2^t)` (`t = v_2(m−1)`) because `ζ^(a(m−1)) ≡ 1 ≡ m γ_0^(m−1) (mod π^(2^t))` by (a), and the second-order parts are
+`≡ 0 (mod 2)`; so (c) is equivalent to the same congruence for the single canonical unit `γ_0 = (1 + iζ)/(1 − ζ)`, a finite identity in
+`Q(ζ)` not yet written out. **The one unit is Frobenius-like: its odd conjugates are its odd powers to the ramification order**, which is
+the reason the twisted partial trace of §3.2.73 (I2) has the digit structure of a single element's powers rather than of `M/4` independent
+elements.
+
+**The energies on deep sections `[T]`.** `v_(π⁺)(W) = 48, 128, 342` at the tops `64, 160, 406` (`N = 64, 128, 256`), `320` at the mirror
+(`384`). On shallow sections `v(W) = v(W_0) < v(W_1)` (`W_0 = Σ_(a even<r)|e_a|²`, `W_1 = Σ_(a odd<r)|e_a|²`); **on deep sections `W_0` and
+`W_1` share the valuation `84, 180, 372 = 2·v_π(e_(M/4−1)(G))`, twice the depth of the record at the top index of the previous rung, and
+cancel against each other down to `2·depth − M`.** The `π⁺`-digits of `W` on deep sections vanish at the odd positions for about `30`
+digits (all `40` printed digits at `406`); the mirror's `W` is `1` followed by `39` zeros. Digit-matrix ranks of the even energies over the
+sections (basis `{1, ζ^k + ζ^(−k)}`): constant modulo `2` (no constraint), exactly `M/4 − 1` affine conditions from the second digit (`7`,
+`15`), then `43`, `157` from the third (`N = 64, 128`; sample lower bounds).
+
+**The lattice test, and why it must be rerun `[T]` + `[P]`.** At `N = 16` (all of `{−2..3}^6`) the depth is `8` everywhere; at `N = 32` (all
+of `{−1,0,1,2}^14`, cross-checked exactly) there is no zero, the depth takes the values `22, 24` on every class with maximum `24 =` the cube
+maximum, and the depth appears to be a function of `n mod 2`. **This is a theorem below `2M`, hence automatic at these sizes:** for
+`n ≡ n′ (mod 2)`, `P_n/P_(n′) = Π_a c_a^(n_a − n′_a)` with `c_a = 1 − 2q_a`, so `e_r(n) ≡ e_r(n′) (mod 4) = (mod π^(2M))`, and the tops at
+`N = 16, 32` are `8 < 16` and `24 < 32`. So the lattice says nothing new until the top reaches `2M`: `N = 64` (top `64 = 2M` exactly) and
+`N = 128` (top `160 > 2M = 128`, the quadratic layer active in `128..160`). **Task EG2:** at `N = 64` and `128`, for sections `τ*` on the
+top pieces, compute the depth at lattice points `n ≡ τ* (mod 2)` (`n = τ* + 2δ`, `δ` sparse and dense in `{−1,0,1}^B`, and coordinates
+replaced by `−1, 2, 3`), and at random `n ∈ {−1,0,1,2}^B`: whether the lattice depth exceeds the cube top, whether any point reaches a
+zero modulo `2^64`, and whether the depth is a function of `n mod 4`. Also tabulate `v(W_0) − 2v(e_(M/4−1))` on random and deep sections
+to test the recursive energy law above. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
