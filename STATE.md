@@ -1,3 +1,9 @@
+## 2026-10-25 — Ruler kernel `(K(z)−1)(K(w)−1) = 0` linearises every fold digit: `D(S) ≡ M_Y + Σ P_s c_s`, `c_s = [z^jw^k](w−z)(z^s+w^s)H_YH_Y`; **theorem: every section over a two-defect base `{m₀, m₀+m}` has depth exactly `2^{v₂(m)}(2^{v₂(k−j)}−1)` on every window where this is `< d`, every N** (per-term closed forms); **the carry of two rulers is the ruler of the sum**: `C_aC_b/2 ≡ (x+1)^{d−2^a−2^b}(1+(x+1)^{d/2})` with `C_a = Π(1+ζ^{2^c})`, so `e_se_{s′} ≡ 2(Q + P_sb_{s′} + b_sP_{s′}) mod 4`: the carry layer of the record automaton is explicit; Frobenius carry layer: zero mod 4 reachable only at `(j,k) = (7,23), (8,24)` at N = 64 (conditional note §9.49, harness `o026yk`)
+
+**Result `[P]`/`[T]`:** rung 2 fold digit proved; second digit computable from rulers P, B, Q and the hole series; the rung-2 question = joint vanishing of
+fold and carry digits, which happens at N = 64 on two Frobenius windows. **Do not repeat:** fold-digit computations on two-defect bases (theorem);
+numerical carry-layer rank searches (explicit columns). The prize is not proved.
+
 ## 2026-10-25 — Frobenius base `Z/d ∖ {0, d/2}`: the particle `y = x^{d/2} = 1 + (x+1)^{d/2}` is one plus half a carry, so the fold digit of every window minor is explicit: `M + R`, depth `0` (g odd), exactly `d/2` (`g ≡ 2 mod 4`), `≥ d` (`4 | g`, fold digit `= 0`) for every section, every N `[P]`; all-plus carry depths: exactly `d` for `g ≡ 4 (8)`, `d + f < 2d` for `8 | g` (max `2d − 6`) `[T]`; carry rulers of the records `b_{2^a} = (x+1)^{d−3i/2} + (x+1)^{d−i/2} + (x+1)^{d−i/4}` `[T]` (conditional note §9.48, harness `o026yj`)
 
 **Result:** rung 2 reduced to the carry digit of `D` on the Frobenius base, windows `4 | g`; depth census of flipped sections delegated to a peer session

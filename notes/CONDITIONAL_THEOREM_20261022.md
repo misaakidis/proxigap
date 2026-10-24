@@ -2493,6 +2493,47 @@ Harness `o026yj`.
 **Status.** The Frobenius base is reduced to its carry digit on the windows `4 | g`; everything else on rung `2` is explicit. B untouched. The prize is
 not proved.
 
+### 9.49 The ruler kernel, the two-defect theorem, and the carry of two rulers: the second digit of every quadratic in the records is a combination of rulers (2026-10-25) `[P]` for the identities and the theorem, `[T]` for the carry layer
+
+**The ruler kernel `[P]`.** Let `K(z) = Σ_s P_s z^s = E_{Z/d}(z) mod 2` be the record kernel of the complete section in `F₂[x]/(x+1)^d` (`P_s = (x+1)^{d−2^{v₂(s)}}`,
+`P_0 = 1`). Since `P_s P_{s′} = 0` for `0 < s, s′ < d`,
+> `(K(z) − 1)(K(w) − 1) = 0`,  i.e.  `K(z)K(w) = K(z) + K(w) − 1`:
+the fold digit of the complete section is "one plus a nilpotent", and every quadratic in records linearises. For a base `S = Z/d ∖ Y`, `E_S = K·H_Y`
+with `H_Y(z) = Π_{y∈Y}(1 − yz)^{−1}` the complete homogeneous series of the particle monomials `y = x^Y`, so
+> `E_S(z)E_S(w) ≡ (K(z) + K(w) − 1)·H_Y(z)H_Y(w)`,  `D_{j,k−1}(S) ≡ M_Y + Σ_{s≥1} P_s c_s`,  `M_Y = [z^j w^k](w−z)H_YH_Y`,  `c_s = [z^j w^k](w−z)(z^s + w^s)H_YH_Y`:
+the `s`-th correction to the minor of the hole is the hole minor twisted by the ruler coupling `z^s + w^s`, a polynomial in the particles.
+
+**Two defects, in closed form `[P]`.** For `Y = {0, m}`, `y = x^m`, `g = k − j`, with `(1 + y^L)/(1 + y) = 1 + y + … + y^{L−1}`:
+> `M = y^j (1 + y^g)/(1 + y)`;  `c_s = y^{j−s}(1 + y^g)(1 + y^s)/(1 + y)` (`s < j`);  `c_j = (1 + y^j)(1 + y^g)/(1 + y)`;
+> `c_s = (y^j + y^{k−s})/(1 + y)` (`j < s < k`, zero at `s = g`);  `c_k = (1 + y^j)/(1 + y)`.
+`M` has valuation `p := 2^{v₂(m)}(2^{v₂(g)} − 1)`, and every correction `P_s c_s` has valuation `> p` whenever `p < d` (case analysis on `v₂(s)` against `v₂(g)`,
+using `2^{v₂(s)} ≤ d/2` and `2^{v₂(m)+v₂(g)} ≤ d`; the terms `s ≤ j` are deeper by at least `d − 2^{v₂(s)}(1 − 2^{v₂(m)}) ≥ d/2`). Hence
+> **Theorem (two defects).** *For every `N` and every section over a two-defect base `{m₀, m₀ + m}`, every window with `p = 2^{v₂(m)}(2^{v₂(k−j)} − 1) < d`
+> has depth exactly `p`.* The windows with `p ≥ d` have vanishing fold digit; on the Frobenius base (`v₂(m) = n − 2`) they are exactly `4 | g` (§9.48).
+Identity and no-interference checked for all `m, j, k` at `N = 32` and for `m ∈ {1,2,3,8,16,24}` at `N = 64`. This is the fold-digit law of §9.47 now proved up to `d`.
+
+**The carry of two rulers `[P]`.** The `0/1` lift of `P_s` is the comb `C_a = Σ_{q<d/2^a} ζ^{q2^a} = 2/(1 − ζ^{2^a}) = Π_{c=a}^{n−2}(1 + ζ^{2^c})`, `a = v₂(s)`.
+With `i = ζ^{d/2}`, `(1 + i)² = 2i`:
+> `Q_{ab} := C_aC_b/2 = i · Π_{c=a}^{n−3}(1 + ζ^{2^c}) · Π_{c=b}^{n−3}(1 + ζ^{2^c})`,  so  `Q_{ab} ≡ (x+1)^{d−2^a−2^b}·(1 + (x+1)^{d/2}) (mod 2)`:
+**the carry of the product of two rulers is the ruler of the sum**, with the half-carry correction `(x+1)^{d−2^a}` when `2^b = d/2`. Checked for all
+`a ≤ b` at `N = 32…256`. Consequently, on the complete section, with the carry digits `b_s` of §9.48 (`e_s = C_{v₂(s)} + 2b_s + 4(…)`),
+> `e_s e_{s′} ≡ 2 (Q_{v₂(s)v₂(s′)} + P_s b_{s′} + b_s P_{s′}) (mod 4)`  (`0 < s, s′ < d`):
+every quadratic in the records has an explicit second digit, a combination of rulers (`P`, `B`, `Q`) — the carry layer of the record automaton is as
+computable as its fold layer. For a base with hole `Y` the same holds after multiplying by the exact series `H_Y(z)H_Y(w)` (for the Frobenius base its
+coefficients are `h_l(1, i) ∈ {1, 1+i, i, 0}`, the period-`4` clock with the half-carry `1 + i`).
+
+**The carry layer of the Frobenius base from the calculus `[T]`.** By the flip expansion the single-flip column of the carry layer at `ζ^m` is
+`x^m·D^{(2)}(Z/d ∖ {0, d/2, m}) mod 2`, a three-defect fold digit, hence explicit. Ranks by window gap at `N = 32`: `g = 4`: `7` or `9`, `g = 8`: `4` or `5`,
+`g = 12`: `7`; no window admits `D ≡ 0 (mod 4)`. At `N = 64` exactly two windows do, `(j, k) = (7, 23)` and `(8, 24)` (gap `16`, rank `6`, all-plus depth
+`58 = 2d − 6`): these are the `32 = 16 × 2` consistent cases of the `496`-base run of §9.47, now located. Harness `o026yk`.
+
+**Reading.** The fold layer of the record automaton is linear (the kernel `K` is one plus a nilpotent), which is why layer `1` closed everywhere; the carry
+layer is explicit through three families of rulers and the hole series; the question of rung `2` is whether the explicit carry digit of a window minor
+can vanish together with its fold digit on a section — at `N = 64` it does, at two windows of the Frobenius base, and the third digit decides there.
+
+**Status.** Two-defect bases: depth law proved below `d`; the carry layer explicit; the two windows at `N = 64` needing the third digit identified. B
+untouched. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
