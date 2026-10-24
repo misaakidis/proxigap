@@ -1,3 +1,16 @@
+## 2026-10-24 — The powerful-value statement (PV) is not tractable: placement (conditional note §9.10, harness `o026wo`)
+
+**Result `[P]`/`[D]`:** (PV) at conductor `2d` = ternary vector in `𝔞_W` = ternary multiple of the `q`-Pochhammer polynomial `R_W` = Euclidean-short
+word of a negacyclic BCH code = gap-SVP with gap `GH/3.82` at every conductor. AM–GM is the free ideal-lattice certificate (gap `√(d/2πe)`), equal
+to the ternary gap exactly at `d = p^{1/32} = 249.7`: that is the knife edge, and it is all the structure gives. Above 512 a failure need not be
+flat (typical `A = e^γ = 1.78` qualifies once `d ≥ 445`), and flat ternary vectors are abundant (Sanov/Gamma-tilt count: `2^{62}` at weight 251,
+conductor 1024), so flatness is not a lever and lane item 11 will find flat sequences meaning nothing. No small model: every instance of the
+first open case is a 512-dim lattice of det `2^{2048}` (b-free). First open instance at `r`: BKZ-`β` + enumeration `2^{219}` nodes at `β = 300`,
+no `β ≤ 800` reaches `2^{64}`; a full SVP in dimension 512 (`≈ 2^{150}`), for one of 23 open levels. Transcendence extrapolation, theta series
+(blind below the level), coding bounds (Hamming only) all fail. `[X]` the MacWilliams inequality of §9.9.4 (signed dual sum; ceiling only).
+**Do not repeat:** flatness/ultraflat routes above conductor 512; toy models of (PV) below dimension 512; enumeration certificates at `r`.
+The prize is not proved.
+
 ## 2026-10-24 — Statistics over primes, orbits, lattices: no average crosses conductor 1024 (conditional note §9.9, harness `o026wn`)
 
 **Result `[D]`/`[M]`:** a prime-averaged B is a soundness theorem only for a field-randomised protocol (the adversary knows the prime; the only

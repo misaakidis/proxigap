@@ -717,6 +717,87 @@ prize prime is safe exactly where each prime is safe individually, and no averag
 
 **Status.** The prize is not proved.
 
+### 9.10 The powerful-value statement: exact forms, why it has no lever, and what it costs (2026-10-24) `[P]`/`[D]` as marked
+
+**The statement.** Fix a conductor `N_v = 2d`, a prime `p ≡ 1 mod N_v` with `ζ ↦ a`, and the prize ratio `m = h_o = d/64`. (PV): no pair-free
+ternary `T = Σ_{e<d} t_e ζ^e`, `t_e ∈ {0, ±1}`, has `T(a^k) ≡ 0 mod p` for `m` odd `k` (for the window itself, `W = {1, 3, …, 2m−1}`). Four
+exact forms `[P]`:
+1. *Ideal.* `T ∈ 𝔞_W = Π_{k∈W} 𝔭_k`: the norm `N(T) = Π_{k odd<d} |T(ζ^k)|²` is divisible by `p^m` through `m` distinct degree-one primes,
+   `N(T) = p^m·N(𝔟)`, `𝔟` integral (at conductor 1024, `N(𝔟) ≤ 2^{264}`, typically `2^{51}`).
+2. *Polynomial.* `R_W(x) = Π_{j<m}(x − a q^j)`, `q = a²`, a `q`-Pochhammer polynomial with coefficients `(−1)^i q^{i(i−1)/2}[m, i]_q a^i`,
+   divides `T(x)` in `F_p[x]`: `T` is a ternary multiple of `R_W` of degree `< d`. Pigeonhole guarantees a ternary multiple only in degree
+   `≥ m·b` (`2040` at conductor 1024); the random model puts the least degree near `m·log₃ p ≈ 1290`; (PV) says `512` is too small.
+3. *Code.* The multiples of `R_W` of degree `< d` form the negacyclic code of length `d` whose roots are `m` consecutive odd powers of `a`;
+   the Berlekamp (negacyclic BCH) bound gives Hamming distance `≥ m + 1`, which is the MDS statement `s > h_o` of §5½, and says nothing about
+   the Euclidean minimum. (PV) is a statement about the Euclidean minimum of the Construction-A lattice of a BCH-type code, for which no
+   bound beyond the Hamming one is known.
+4. *Lattice.* `𝔞_W ⊂ Z^d` has determinant `p^m`; ternary vectors have coefficient norm² `s ≤ d`; the Gaussian heuristic puts
+   `λ₁² ≈ (d/2πe)·p^{2m/d} = 14.6·d`. So (PV) follows from `λ₁(𝔞_W) > GH/3.82`: a gap-SVP question with the **same gap at every conductor**,
+   in dimension `d` from `512` to `2^{31}`. Harness `o026wo` for every constant below.
+
+**No small model `[D]`.** For a prime of any size `b`, (U) at conductor `N_v` asks for `m ≈ 2N_v/b` zeros, so `det 𝔞_W = p^m ≈ 2^{2N_v} = 2^{4d}`,
+independent of `b`; and the heights ratio `(r−1)/8` is `b`-free (§9.8). Every instance of the first open case is therefore a 512-dimensional
+lattice of determinant `≈ 2^{2048}` with the ternary question. The horizon of the open statement is dimension 512; there is no toy.
+
+**Why heights stop at 512, as a gap statement `[P]`.** For every nonzero `α ∈ 𝔞_W`, `N(α) ≥ N(𝔞_W)` and AM–GM give coefficient norm²
+`|a|² ≥ N(𝔞_W)^{2/d} = p^{2m/d} = p^{1/32} = 249.7` at the prize ratio, for every `d`. This is the free gap-SVP certificate that every ideal
+lattice carries, of gap `√(d/2πe)` below GH. It excludes ternary vectors iff `249.7 > s` for all admissible `s`, i.e. iff `d < 249.7`:
+conductor 256 outright, conductor 512 up to the full section and the 2-adic bit (§9.2), nothing from 1024 on, where the ternary box reaches
+above the floor. The AM–GM gap `√(d/2πe)` equals the ternary gap `3.82` exactly at `d = p^{1/32}`: the knife edge is the crossing of the two gaps.
+
+**Extremality is lost above 512 `[D]`.** Write `A(T) = s/N(T)^{2/d}`, the AM/GM ratio of `(|σT|²)_σ`. `T ∈ 𝔞_W` forces `A(T) ≤ s/249.7`. A random
+`±1` polynomial has `A → e^γ = 1.78` (§9.9.2), so typical elements meet the constraint as soon as `d ≥ 1.78·249.7 = 445`: from conductor 1024
+on a failure need not be flat, it need only lie in the wrong ideal, and membership in an ideal has no archimedean shadow. At conductor 512 a
+failure had to be extremal (`A ≤ 1.025`), and extremal objects carry structure: the 2-adic bit and principality of §9.2–9.4.
+
+**Flatness is not a lever `[D]` (Sanov count).** To exponential order, the number of ternary `T` of weight `s` with `A(T) ≤ A` is
+```
+C(d, s)·2^s·exp(−(d/2)·D(A)),    D(A) = y ln y − y + 1 − ln Γ(y) − (y − 1) ln A,    ln y − ψ(y) = ln A,
+```
+the relative entropy to `Exp(1)` of the tilt `Gamma(y, y)` (mean 1 is forced by Parseval, §9.9.2; `D(e^γ) = 0`, `y = 1`). The expected number of
+ternary `T` flat enough to have `N(T) ≥ p^{d/64}` at the prize prime (log₂):
+
+| `d` (conductor) | `s = 250` | `251` | `252` | `253` | `254` | `255` | `s = d` |
+|---|---|---|---|---|---|---|---|
+| 256 (512) | −204 | −64 | −15 | +13 | +31 | +44 | +52 |
+| 512 (1024) | −229 | +62 | +169 | +236 | +285 | +324 | +507 (Gaussian regime: `0.996·2^{512}`, §9.9.2) |
+| 1024 (2048) | −905 | −323 | −108 | +27 | +125 | +202 | +810 |
+
+At conductor 512 flat-enough ternary vectors exist in abundance from weight 253 on and the exclusion came from arithmetic (heights to 250, the
+2-adic bit for the full section, principality for the rest, §9.4); at 1024 and above they exist at every admissible weight. The lane's flatness
+search (spectral note item 11) will find flat sequences; that is the expected outcome and is evidence of nothing.
+
+**Why no analytic tool reaches it `[D]`.** (a) Liouville/heights: exhausted above. (b) Transcendence-style extrapolation (zeros at `m` points
+force a zero at an `(m+1)`-st, then MDS) fails: `T = R_W·Q` leaves the cofactor `Q`, of degree `< d − m`, free; nothing propagates. (c) Theta
+series: `Θ_{𝔞_W}` has weight `d/2` and level `p²` up to a power of 2; (PV) is the vanishing of its coefficients at `n ≤ d`, far below the level,
+where the Eisenstein/Siegel mass is `≈ 2^{−990}` (conductor 1024) and the Deligne bound on the cuspidal part is `≍ n^{(d−2)/4}`: theta series are
+blind below the Hermite scale. (d) Equidistribution, prime averages, recurrence: §9.9. (e) Coding bounds: Hamming only (form 3).
+
+**Complexity placement `[D]`.** GapSVP with a constant gap is NP-hard in the worst case (Khot 2005, randomised reductions; Haviv–Regev for
+`2^{(log d)^{1−ε}}`) and has coNP certificates only for gaps `≥ √d` (Aharonov–Regev; `√(d/log d)` later); our gap `3.82` is constant while `d`
+runs to `2^{31}`. The ideal structure contributes exactly the AM–GM certificate of gap `√(d/2πe)`, sufficient for `d < 249.7` and never again;
+the other known structure of power-of-two cyclotomic ideals (units, Stickelberger, the quantum CDW reduction) produces short vectors rather
+than excluding them.
+
+**The cost of the first open instance at `r` `[D]`.** Conductor 1024, `W = {1, 3, …, 15}`, `d = 512`, `det = r^8`, radius² `512`. In the GSA model
+with a BKZ-`β` basis the enumeration tree has `max_k vol(B_k(√512))/Π_{last k}‖b_i*‖ = max_k (35/k)^{k/2}·δ_β^{k(d−k)}` nodes: `2^{715}` for
+`β = 70`, `2^{507}` for `120`, `2^{329}` for `200`, `2^{219}` for `300`, `2^{185}` for `350`; no `β ≤ 800` brings the tree to `2^{64}`. The certificate
+is a full SVP solve in dimension 512, about `2^{0.292·512} = 2^{150}` by the best sieves, against records near dimension 190. A hybrid (guess `g`
+ternary coordinates, enumerate the rest) does not help: `3^g` guesses against an enumeration that stays infeasible for `d − g ≥ 400`. And this
+would certify one of the 23 open levels; the top level has dimension `2^{31}`.
+
+**Corrections and clarifications.** `[X]` The parenthetical in §9.9.4, "MacWilliams: `Σ_c Π_e w(c_e) = p^{m−d}Σ_{u∈C^⊥}Π_e ŵ(u_e) ≤ p^m ŵ(0)^d/p^d`",
+is not an inequality: the dual sum is signed and dropping its `u ≠ 0` terms is not a bound. The correct statement is §5.9995's: the absolute
+first moment equals `p^m·1.436^d·(1 + T_abs)` exactly, `T_abs` the signed dual sum, and `p^m·1.436^d` is the method's ceiling under the random
+model `[D]`, not a proved bound; the conclusion of §9.9.4 (absolute values never certify an exclusion) stands as a ceiling. The phrase "all
+primes at conductors `≤ 512`" in §9.9.2/§9.9.5 means: every 256-bit prime at conductor 512 (§9.2), and at `b = 254.86` the §9.4 residue
+(principality of `𝔞_W(1−ζ)^j` with a near-flat generator, weights 251–255).
+
+**Verdict.** (PV) is not tractable: not analytically (nothing sits between heights and the random model, and above conductor 512 a failure
+would be a typical object in the wrong ideal), not through a weaker flatness statement (flat ternary vectors are abundant), not computationally
+at `r` (an SVP in dimension 512 for the first level alone), and not through a small model (none exists below dimension 512). What stays
+tractable is the conditional theorem (§4), the designers' rule (§3′), and the placement above. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
