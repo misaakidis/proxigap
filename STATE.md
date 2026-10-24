@@ -1,3 +1,13 @@
+## 2026-10-24 — The proof in Dirac-measure and Kronecker-delta language: sifting, fold = convolution of point masses, combs = structured family, knife edge = a lattice point mass, dissociation; the lemma reduces exactly to the twist `S_d ∩ (−A S_d) = {0}` (conditional note §9.31, harness `o026xm`)
+
+**Result `[P]`/`[C]`:** `ν_N = V_*μ = ∗_e(δ_0 + δ_{v_e} + δ_{−v_e})/3`, lemma = `ν_N({0}) = 3^{−d}` (one atom of a singular measure, `3^d ≪ p^h`).
+Prop 1 sifting = direction sum; Prop 2 `ν_N = ν_d ∗ A_*ν_d` exactly, so Lemma(N) ⟺ Lemma(d) ∧ Twist(d), `S_d ∩ (−AS_d) = {0}` (twist count = 𝒩 at 17, 97,
+113); Prop 3 Kronecker comb transform `Σ_{μ_m} x^k = m Δ_{N/m}[k]` = structured family and shell law; Prop 4 knife edge: `p^h > d^{d/2}` ⟹ the point
+masses of `𝔞_W` in the Parseval sphere are `δ_0` alone (horizon: `p > 2401` ⟹ 𝒩 = 1, checked 2417, 2593, 2657); Prop 5 lemma ⟺ the columns are a
+dissociated set, `d ≤ h log₂ p`, prize ratio at `h log₂ p/d = 3.98`; smallest accident (weight `h+1`) ⟺ balanced Lagrange weights (generalized
+Kronecker delta = minors). The induction conserves the problem: Twist(d) is the level-`N` direction sum by Plancherel. **Do not repeat:** the
+fold induction without an independent decorrelation input for `A` on `1_{S_d}`. The prize is not proved.
+
 ## 2026-10-24 — The lemma through the Dirac delta: sifting of the ternary cube by the finite delta; the alphabet is the order-1 Dirichlet kernel (nascent delta, exact at `m = (p−1)/2` with count `p^{d−h}`); pairs are the Fejér kernel; structured = combs; window = derivatives of δ (conditional note §9.30, harness `o026xl`)
 
 **Result `[P]`/`[C]`:** `𝒩 = Σ_t δ_0(Vt)` with `δ_0 = p^{−h}Σ_ξ e(⟨ξ,·⟩/p)`; alphabet `{−m..m}` ⇒ factor `D_m` (Dirichlet), `𝒩_m = p^{−h}Σ_ξ Π D_m(u_e)`

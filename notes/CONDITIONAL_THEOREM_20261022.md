@@ -1839,6 +1839,53 @@ hide (§9.29 form 6); the lemma says they cannot hide modulo one prime either.
 page is a way of writing it. Two of them explain the difficulty: the alphabet is the roughest nascent delta, and it is the signed one. The prize is
 not proved.
 
+### 9.31 A proof in the language of Dirac measures and Kronecker deltas: what it proves, and the twist it reduces the lemma to (2026-10-24) `[P]` for Propositions 1–5 and the reduction, `[C]` for the lemma
+
+**Objects.** `G = F_p^h`; the Dirac measure `δ_x(A) = 1_A(x)`, a point mass; the Kronecker delta `δ_{x,y}` on `G` with its sifting rule `Σ_x a_x δ_{x,y} = a_y`
+and its finite limit form `δ_{x,0} = p^{−h} Σ_{ξ∈G} e(⟨ξ, x⟩/p)`; the cube measure `μ = 3^{−d} Σ_t δ_t` on `{0, ±1}^d`; the window map `V: t ↦ Σ_e t_e v_e`,
+`v_e = A^e 𝟙`, `A = diag(a^k)_{k∈W}`; the pushforward `ν_N = V_*μ = 3^{−d} Σ_t δ_{Vt}`, a discrete measure, which is also the Bernoulli convolution
+`ν_N = ∗_{e<d} (δ_0 + δ_{v_e} + δ_{−v_e})/3`, since `δ_x ∗ δ_y = δ_{x+y}`. The lemma of §9.29 reads: **the atom of `ν_N` at `0` is the image of the single
+atom `δ_0` of `μ`, `ν_N({0}) = 3^{−d}`.** The measure `ν_N` is carried by at most `3^d` points of a group of size `p^h ≫ 3^d`: it is singular with respect
+to the uniform measure, so the statement is about one atom of a singular measure, not a local limit theorem. Harness `o026xm`.
+
+**Proposition 1 (sifting).** `𝒩 = 3^d ν_N({0}) = Σ_t δ_{Vt,0} = p^{−h} Σ_ξ Σ_t e(⟨ξ, Vt⟩/p) = p^{−h} Σ_ξ Π_e (1 + 2cos(2π⟨ξ, v_e⟩/p))`.
+*Proof.* Sifting with the Kronecker delta and its limit form; the inner sum factorises over the coordinates of the cube. ∎ (Checked as full
+measures and transforms at `N = 16`.)
+
+**Proposition 2 (the fold is a convolution of Dirac measures).** `ν_N = ν_d ∗ (A_*ν_d)`, with `A_*δ_x = δ_{Ax}`. Hence
+> `𝒩 = 3^d Σ_{s∈G} ν_d({s}) · ν_d({−A^{−1}s}) = Σ_{s_0, s_1 ∈ S_d} δ_{s_0 + A s_1, 0}` (with multiplicities),
+and **Lemma(N) ⟺ Lemma(d) together with Twist(d): `S_d ∩ (−A S_d) = {0}`**, `S_d = supp ν_d` the level-`d` image set.
+*Proof.* `t = (t_0, t_1)` by parity of the exponent, `Vt = V_d t_0 + A V_d t_1`, and `δ_{Vt} = δ_{V_d t_0} ∗ δ_{A V_d t_1}`. ∎ (Checked pointwise as
+measures, and the twist count equals `𝒩` at `p = 17` (385), `97`, `113`.)
+
+**Proposition 3 (combs: the structured family and the shell law).** The Kronecker comb `Δ_m = Σ_k δ[n − km]` on `Z/N` is the indicator of `μ_m ⊂ μ_N`,
+and its `F_p`-valued transform is a comb: `Σ_{x∈μ_m} x^k = m · Δ_{N/m}[k]` (the finite form of the Dirac comb being its own transform; checked
+`m = 2, 4, 8`). A `μ_m`-closed set is a convolution with `Δ_m`, so its power sums are supported on the multiples of `m`, and on `[1, h]` its
+conditions are those of its quotient on `[1, ⌊h/m⌋]`. ∎ The structured family is the comb family (§9.27, §9.30).
+
+**Proposition 4 (the knife edge as a point mass on a lattice).** Let `𝔞_W ⊂ Z[ζ_N]` be the window ideal, `N(𝔞_W) = p^h`, and `B_s` the Parseval
+sphere `Σ_j |σ_j(α)|² = d s`, which contains `T(ζ)` for every pair-free ternary `t` of weight `s`. If `p^h > d^{d/2}`, i.e. `b > 32 log₂(N/2)` at the prize
+ratio, then `Σ_{α∈𝔞_W} δ_α` restricted to `⋃_{s≤d} B_s` is `δ_0`, hence `𝒩 = 1`.
+*Proof.* AM–GM on the `d` embeddings: `|N(α)| ≤ s^{d/2} ≤ d^{d/2} < p^h ≤ |N(α)|` for `α ≠ 0` in `𝔞_W`. ∎ (At the horizon: `p > 2401` gives `𝒩 = 1`
+for `W = {1}`; checked at `2417, 2593, 2657`. The full-section bit of §9.2 handles equality.)
+
+**Proposition 5 (dissociation).** The lemma says the `d` columns `v_e` form a dissociated set: `Σ_{T≠T′⊂[d]} δ_{Σ_T v, Σ_{T′} v} = 0`, all `2^d` subset
+sums distinct (two equal subset sums give the ternary zero-sum `1_T − 1_{T′}`, and conversely `t = 1_{supp t⁺} − 1_{supp t⁻}`). Pigeonhole gives
+`2^d ≤ p^h`, `d ≤ h log₂ p`, and at the prize ratio `h log₂ p / d = b/64 = 3.98`: a geometric progression is asked to be dissociated at a quarter of the
+pigeonhole length, at every level. (Checked: dissociated iff `𝒩 = 1` at the horizon.) For the smallest conceivable accident, weight `s = h + 1`, the
+kernel of `V` on the support is spanned by the generalized Kronecker delta, the vector of signed maximal minors `t_i = (−1)^i det V_{(i)}`
+(Cauchy–Binet), so the accident is ternary iff the Lagrange weights `1/Π_{j≠i}(x_i − x_j)` of the support have one absolute value in `F_p`.
+
+**The technique, and where it stops.** Propositions 1–5 are the lemma's exact calculus in this language, and they prove it in the comb family
+(Prop. 3), above the knife edge (Prop. 4) and in characteristic zero. The induction they suggest is Proposition 2: **Lemma(N) ⟸ Lemma(d) ∧ Twist(d)**,
+descend to the horizon where everything is checked, and climb back. The descent is exact at every level. But Twist(d) is an equality of Dirac
+measures, `⟨ν_d, R A_* ν_d⟩ = 3^{−d}` with `R` the reflection, and by Plancherel it is `p^{−h} Σ_ξ ν̂_d(ξ) ν̂_d(Aᵀξ)`, the level-`N` direction sum: the
+convolution identity conserves the problem exactly, as the norm conserves the budget. What would decide it is a decorrelation inequality for the
+diagonal map `A` on the observable `1_{S_d}`, whose transform is the Riesz product itself. The language is the right one for the objects (atoms,
+pushforwards, combs, sifting) and it expresses the missing step as one sentence, `S_d ∩ (−A S_d) = {0}`; it does not supply the inequality.
+
+**Status.** Five propositions proved, one reduction proved, the lemma open and stated as the twist. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
