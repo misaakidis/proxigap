@@ -2256,6 +2256,47 @@ difference once more: the binary panel carries heights, the `π`-adic panel does
 
 **Status.** A figure, a classification, and one exact property (abelian stabilisation). The prize is not proved.
 
+### 9.43 Conjectures A and B in one framework: the valuation vector of the window element, the carry descent that can close A, and why the same descent conserves B (2026-10-25) `[P]` for the identities, `[C]` for the two lemmas, `[D]` for the programme
+
+**One object, one statement, two ideals `[P]`.** Let `α(T) ∈ Z[ζ_N]` be the window element of an error set (a window minor `D_{j,j′}(T)` for a line,
+the window sums for the odd sector). It has a valuation at every place: at the ramified prime `π = 1 − ζ` (the depth, computed by the chip-firing
+digits of §9.41), at the split primes `𝔭_k` above `r` (the accidents), at infinity (heights). Conjecture A says `α(T) ≠ 0` off the structured family:
+the valuation vector is finite. Conjecture B says `v_{𝔭_k}(α(T)) = 0` for `k ∈ W` off the structured family. They are the same statement, "`α(T)` lies in
+the ideal `I` only for structured `T`", for `I = (0)` and for `I = 𝔞_W = Π_{k∈W} 𝔭_k`. The structured family is the same on both sides (the symmetric `T`
+and their descents), and the product formula `Σ_v v(α) log Nv = 0` is the one relation between the places, the budget of §9.20. Harness `o026yd`.
+
+**The carry descent for A `[P]` for the identity, `[C]` for the lemma.** For `T = T′ ∪ {x_1, −x_1, …, x_m, −x_m}` with `Y = {x_i²} ⊂ μ_{N/2}`, the locator
+factors, `E_T(z) = E_{T′}(z) E_Y(−z²)`, so `e_k(T) = Σ_i (−1)^i e_i(Y) e_{k−2i}(T′)` and
+> `D_{j,j′}(T) = Σ_{i,i′} (−1)^{i+i′} e_i(Y) e_{i′}(Y) · [e_{j−2i} e_{j′−2i′} − e_{j−1−2i} e_{j′+1−2i′}](T′)`,
+a polynomial in the elementary symmetric functions of the pair squares whose coefficients are the shifted window quadrics of the pair-free
+core (checked on `300` configurations; the §82.3 sporadic class `{0,1,2,5,7,8,10}` peels its pair `{0, 8}` to the core `{1,2,5,7,10}` with `y = 1`, and
+`D_{6,6}(T′) − Q(T′) + D_{4,4}(T′) = 0`). An antipodal pair contributes `2x^k` to the even power sums and nothing to the odd ones, and `2 = π^d u`: **a
+pair is a carry of the chip-firing, and a pair-free set has no carry.** The empirical theorem of §9.37, every isolated zero contains a pair, therefore
+reads: every sporadic zero is produced by a carry, and the induction on the level is the carry descent. A closing proof of the sporadic clause of A
+has, in this framework, exactly two steps:
+1. **Lemma P (pair-free rigidity) `[C]`:** a pair-free torsion point of a two-column variety lies on a positive-dimensional torsion coset. (Data: no
+   pair-free isolated zero at `N = 16`, all `t ≤ 8`, and at `N = 32`, `t ≤ 7`.) Its proof belongs to the torus engine of §179: on a pair-free `T` the initial
+   form of `D` has no tied group of even type, and the window boundary must fall inside a tied group of the mirror or charge type, which is a
+   positive-dimensional coset.
+2. **The pair polynomial.** An isolated zero with `m` pairs over a core `T′` is a torsion point `(e_i(Y))` of the polynomial above, with `Y ⊂ μ_{N/2}`:
+   a torsion point one level down of a hypersurface whose coefficients are the core's shifted quadrics. Its sporadic torsion points are counted
+   by the uniform bounds for torsion on hypersurfaces in `m ≤ t/2` variables (Laurent; Aliev–Smyth), and the induction descends `Y` to the horizon.
+   The exponent comparison of A (`0.36` against `0.455`) is the comparison of this count with the symmetric families' Burnside count.
+With Lemma P the structured clause (A1), the counts (A2) and the recursion (A4) are already theorems, so **A reduces to Lemma P plus a torsion
+count on the pair polynomial**, both characteristic-zero statements about the carry descent. The structured family of A is where the descent
+is exact (the Littlewood factorisation of §9.37); the sporadic layer is where it carries.
+
+**Why the same descent conserves B `[P]`.** At a split prime `r` the elements `2`, `π = 1 − ζ` and `u = Π_{k odd}[k]_ζ` are units of `F_r` (checked at the
+`81` primes `≡ 1 mod 16` below `5000`, with `π^d u = 2` holding in `F_r`): the chip-firing has no threshold modulo `r`, the residue field has no
+filtration, a pair is not a carry there, and the pair-peeling identity reduces `D(T) ≡ 0 mod 𝔭` to a polynomial condition on `(T′, Y)` of the same
+kind at the same prime. The only carry at `r` is the archimedean wrap of §9.18, controlled by heights to the knife edge and by nothing beyond; the
+Pell descent of §9.24 is this same conservation seen from the odd sector. So the framework puts A and B in one object and one statement, gives A
+an exact calculus of carries that can close it modulo Lemma P and a torsion count, and shows that B is the value of the same element at the one
+place where the calculus is trivial. The programme for B remains the specification of §9.24.
+
+**Status.** A reduced to two characteristic-zero statements in the carry framework, one supported by exhaustive data at the horizon; B unchanged.
+The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

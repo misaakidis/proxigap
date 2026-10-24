@@ -1,3 +1,10 @@
+## 2026-10-25 — A and B in one framework: the valuation vector of the window element (A: `α ≠ 0`, B: `v_{𝔭_k}(α) = 0`, same statement for the ideals `(0)` and `𝔞_W`); pair peeling `E_T = E_{T′}E_Y(−z²)`, `D(T) = Σ(−1)^{i+i′}e_i(Y)e_{i′}(Y)·[shifted quadrics](T′)`; a pair is the carry `2 = π^d u`; A closes modulo Lemma P (pair-free rigidity) + a torsion count on the pair polynomial; at `r` the carries are units, so the descent conserves B (conditional note §9.43, harness `o026yd`)
+
+**Result `[P]`/`[C]`/`[D]`:** peeling identity checked (300 configurations; §82.3 class peels to its core); pairs = carries; at the 81 split primes
+2, π, u are units with `π^d u = 2` in `F_r`. Programme for A: Lemma P [C, data t ≤ 8] + Laurent/Aliev–Smyth count on the pair polynomial, descending `Y`
+to the horizon; the structured clause, counts and recursion already [P]. B: same object, same descent, no carry at r. **Do not repeat:** carry
+arguments at the split prime; pair-peeling as a lever for B. The prize is not proved.
+
 ## 2026-10-25 — The carry automaton plotted (tex/figures/carry_automaton.png) and classified: not an elementary rule (unbounded upward carries, as Wolfram's 3^n), but chip-firing with threshold 2 and kernel `u·z^d`, abelian (toppling preserves the element, unique normal form); `d = 1` is the radius-1 binary counter on {0,1,2}; for `d > 1` the kernel is infinite; Z_2 panel has periodic bottom and archimedean front (slope log₂3), the C_8 panel a 48-digit structured band and no front (conditional note §9.42, harness `o026yc`)
 
 **Result `[P]`/`[T]`:** abelian stabilisation checked (200 sums × 5 orders); period doublings at positions 1,3,4,5,6,7 (Z_2) vs 8,24,32,40,48,56 (C_8);
