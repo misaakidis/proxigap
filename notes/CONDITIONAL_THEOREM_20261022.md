@@ -2427,3 +2427,14 @@ of A (positive-dimensional cosets and sporadic points) is unchanged. (T_p) is th
 families; after pinning it is Statement 5 for the lifted algebraic lines. The line-free work (heights, the spectral tower, P′) settles the model line's
 families, and the height lemma settles the structured lines. Unstructured lines at a named prime are exactly what no current tool reaches. Experiments
 requested: spectral note item 19. The prize is not proved.
+
+**Theorem 1′ (equality on a positive-density set: (A_C) is testable on every line) `[P]`.** A complex line attaining `Λ₀(N, a; ρ)` can be taken over a
+number field `K′ ⊇ K`. For every prime `p` that splits completely in `K′`, outside a finite set, `Λ_mca(N, a; ρ, F_p) = Λ₀(N, a; ρ)`: reducing that line at a
+degree-one prime of `K′` keeps its error sets and keeps its challenges distinct except at finitely many primes, and Theorem 1 gives the reverse
+inequality. These primes have density at least `1/[K′ : Q]` (Chebotarev) and are `≡ 1 (mod N)`. Consequences: (i) an exact maximum over **all** lines at a
+large prime `p ≡ 1 (mod N)` is `Λ₀` whenever `p ∉ E` and `p` splits in `K′`; values that agree across several large primes estimate `Λ₀`. So (A_C) can be
+tested on every line, not only on the structured lines of the record's tests. (ii) At a named prime `r ∉ E`, `Λ_mca(F_r) ≤ Λ₀`, with equality if an
+extremal complex line is defined over a field in which `r` splits. For extremal lines over `K = Q(ζ_N)`, as all structured families are, `r ≡ 1 (mod N)`
+suffices. (iii) The general-line content of §192's decomposition `Λ_mca ≤ Σ_s ⌊(t+s)/s⌋·Λ_list(N, a − s) + max|Γ_sep|` is in the separated challenges, whose error
+sets form a constant-weight code of Johnson distance `≥ a`. Field-free packing gives only about `C(N, t)/C(t, a − 1)·(t/(N − t))^{a−1}`, about `2^{238}` at
+`(256, 3)`, so the separated part is where (T_p) acts. The prize is not proved.

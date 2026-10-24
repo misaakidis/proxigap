@@ -606,6 +606,10 @@ One harness, stdlib plus numpy, runtime under three minutes, docstring with the 
     `𝒯(ℓ)`, compute a Gröbner basis of `I_𝒯` over `Q(ζ_8)` (Sage or sympy over the cyclotomic field), and check case (E): `π(ℓ)` lies on no component of
     the generic fibre's closure, the saturation `I : p^∞` exceeds `I`, and `p` divides the reported elimination constant. Report `E(8, k, a) ∩ [2, 1000]`
     and `Λ₀(8, a)`. Purpose: the first exact check that every line over `F_p` is a characteristic-0 line except at the primes of an explicit finite set.
+    (c) *(A_C) on every line* (Theorem 1′): at `N = 8` exactly and at `N = 16` by sampling and local search over all of `G(2, D)(F_p)`, the maximum of the
+    number of distinct bad challenges over **all** lines at several primes `p ≡ 1 (mod N)` between `10³` and `10⁵`. Values stable across primes estimate
+    `Λ₀`. Compare with the structured maximum (monomial, pull-back, two-term and Klein lines); a stable gap would be an extremal complex line outside the
+    structured families, i.e. a counterexample to the equality form of (A_C). Report the maximizing lines' families and whether they are defined over `Q(ζ_N)`.
 ## 6. Status
 
 One object, `Z(ξ; Y)` over window directions, carries both structures: the tower decimates `ξ` by frequency shells (Law 2) and the
