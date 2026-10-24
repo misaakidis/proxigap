@@ -1365,6 +1365,66 @@ small-norm vectors, and small norms have no room for large primes.
 **Status.** Budget yes, congruence no; the budget is the knife-edge theorem and ends at conductor 512 at `r`. Nothing moves a level above 512.
 The prize is not proved.
 
+### 9.21 Why every technique stops at the same place (2026-10-24) `[P]` for the exponents, `[D]` for the diagnosis
+
+**The same place.** Measure the problem in constraint bits per spin, `β := m·b/d` (so `κ = β/log₂ 3`; at the prize ratio `β = b/64 = 3.98`, the same at
+every level). Heights decide B at a level iff `β > ½ log₂ d` (§9.2, §9.13). The Fourier methods — the local limit theorem, aperiodicity, one-coset
+bounds, absolute values, §218 — decide the count iff `β < log₂ 3`, the easy phase (§9.17, §9.19). The second moment reaches `3^{d/2}` and never `0`
+(§9.17, Theorem B). The class group decides only when the cofactor is forced trivial, which is the heights edge again (§9.11). Averages over primes,
+windows, dilations or lattices decide nothing about one instance (§9.9, §9.12). So the unproved window is exactly
+```
+log₂ 3  <  β  <  ½ log₂ d ,          i.e.   1 < κ < log₂(d)/(2 log₂ 3),
+```
+of width `½ log₂(d/9)` bits per spin, growing with the level, and empty iff `d ≤ 2^{2β} = 250 = p^{1/32}`: the knife edge is the point where the two
+edges meet. The prize's `β = 3.98` lies inside the window at every level from 512 on, by the ratios `1.13` (1024), `1.26` (2048), `2.51` (`2^{21}`),
+`3.89` (`2^{32}`), the last being the "3.9 primes per ternary element" of §9.2. Harness `o026wz`.
+
+**Two structures, one invariant each `[D]`.** A failure is a vector `t` that is *small* in the additive, archimedean structure — the coefficient box
+`{0, ±1}^d` — and *divisible* in the multiplicative, `p`-adic structure — the ideal `𝔞_W`. The two structures meet only through the ring `Z[ζ]`, and every
+technique uses one of them exactly and the other through a single invariant.
+- Heights use the box exactly and the ideal only through the norm `N(T)`, one integer: above `β = ½ log₂ d` the integers of the allowed size can be
+  divisible by `p^m`, and the norm does not know which ones are.
+- The class group uses the ideal exactly and the box only through the norm bound on the cofactor: above the knife edge the cofactor ranges over
+  every class (§9.12).
+- Fourier uses both, linearly: the product structure of the box is exact (independent coordinates), the ideal enters through the values `f_θ(a^e)`,
+  and the problem becomes equidistribution of a polynomial on one coset of `μ_N` — a statement about the multiplicative structure alone, in which the
+  box has disappeared into the main term.
+- Lattice reduction uses both exactly, which is why it is the only method without a conceptual wall and the only one with a computational one
+  (gap-SVP with gap 3.8 in dimension `d`, no certificate below `√d`, §9.10).
+
+**The sum-product wall `[D]`.** `μ_N` is a multiplicative subgroup of size `p^{1/8}`. Every Fourier-side statement reduces to incomplete exponential sums
+over one coset of it. Weil's square-root cancellation, the one known source of exponential-strength pseudorandomness for a deterministic algebraic
+object, needs complete sums: over a subgroup it gives `deg·√p`, trivial once `N < √p`. Below `√p` the only tool is sum-product (Bourgain–Glibichuk–
+Konyagin): power savings `p^{−δ}` with tiny `δ`, for relations with a bounded number of terms. B needs an exponential saving, `3^{−d/2}` (Theorem C),
+for relations with `s ≥ 251` terms. Two gaps at once — power against exponential, bounded against many terms — and nothing in additive combinatorics
+bridges either for a single subgroup.
+
+**The level-resolution wall `[D]`.** The walk `t ↦ E(t)` has `p^m` levels and B is about one of them. Moments over directions measure the whole
+spectrum: the second moment counts pairs of equal energy, including the `3^d` diagonal pairs, and Cauchy–Schwarz loses exactly a square root — half the
+margin, for every `m` and every level. Higher even moments are determined by coordinatewise-trivial tuples (`19^d`, §9.19), odd moments are easy-phase
+counts for larger alphabets. The only quantity that resolves the zero level is the first moment, and it is the conjecture. Norms, classes and
+densities are averages over levels of the same kind.
+
+**The instance wall `[D]`.** Averages over primes (§9.9), windows, dilations (Law 4), Galois orbits, the Hilbert class field (§9.12) and the space of
+lattices (§9.9) prove the random model for a family and say nothing about one member: the exceptional set has measure zero, so "almost all" is
+trivial, and the error terms are polynomial where the single instance deviates by `2^{−0.116d}` or `2^{−200}`. The one input uniform over all
+instances, heights, is the one that stops at the knife edge.
+
+**What is going on `[D]`.** B asserts that one specific deterministic object — the geometric progression of a root of unity, read in a ternary box —
+is pseudorandom at exponential precision: no additive relation with `≥ 251` ternary terms beyond those forced by symmetry. Mathematics certifies
+the pseudorandomness of a named deterministic object in exactly three ways: by *size*, when the structure cannot fit (heights, Liouville, digit
+uniqueness at Fermat primes); by *algebraic completeness*, when the object is a whole variety whose cohomology forces cancellation (Weil); or by
+*exhaustion*. The first stops at `β = ½ log₂ d`, the second needs `N > √p`, the third costs `2^{150}` at the first open level. Everything else —
+averages, moments, equidistribution, class-field theory, random-energy models, local limit theorems — is a statement about families, and a family
+statement has error terms that are structurally polynomial where the instance needs exponential. It is the wall of the normality of `π`, of the centre
+column of Rule 30, of a single Collatz orbit: the genericity of a named object. A proof of B would be a new source of exponential cancellation for
+incomplete sums over small subgroups with many-term relations, an exponential sum-product theorem, and its first consequences would lie outside this
+problem (additive energy of small subgroups, Waring over subgroups, an uncertainty principle over `F_p` for structured supports). Short of that, what
+is honest and banked is: the knife-edge theorem (size), the exact reductions (shell recursion, (U), the REM form, Theorem C), the conditional
+theorem, and the designers' rule.
+
+**Status.** The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

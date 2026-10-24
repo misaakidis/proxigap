@@ -1,3 +1,14 @@
+## 2026-10-24 — Why every technique stops at the same place (conditional note §9.21, harness `o026wz`)
+
+**Result `[P]`/`[D]`:** in constraint bits per spin `β = mb/d` (`3.98` at the prize, level-independent) heights decide iff `β > ½ log₂ d`, Fourier/LLT
+methods decide iff `β < log₂ 3`; the unproved window `(log₂ 3, ½ log₂ d)` has width `½ log₂(d/9)` and is empty iff `d ≤ 2^{2β} = 250 = p^{1/32}` (the
+knife edge is where the two edges meet); ratios `1.13` at 1024 up to `3.89` at `2^{32}`. Diagnosis: a failure is small in the additive box and divisible in
+the multiplicative ideal; each technique uses one structure exactly and the other through one invariant (norm or class) that has slack above the edge;
+Fourier reduces to incomplete sums over one coset of a subgroup of size `p^{1/8}`, below Weil's completeness threshold, where sum-product gives power
+savings for few-term relations and B needs exponential savings for 251-term relations; moments resolve the spectrum, not the zero level (Cauchy–Schwarz
+= half); averages see families, not the instance. Three ways to certify genericity of a named object: size, algebraic completeness, exhaustion; none
+applies in the window. A proof would be an exponential sum-product theorem for small subgroups. The prize is not proved.
+
 ## 2026-10-24 — The wrap is controlled 2-adically only through the norm budget; the cyclotomic contact is one invariant at every prime (conditional note §9.20, harness `o026wy`)
 
 **Result `[P]`/`[T]`/`[M]`:** contact `c_q(t) = deg gcd(T, Φ_N) mod q`: at `2` it is the depth `= v_2 N(α)` (one root with multiplicity), at split primes
