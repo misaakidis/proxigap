@@ -3675,6 +3675,67 @@ one, so the two factors act on disjoint parts of the class decomposition except 
 statement about the even class `Π_0(G_e, A″)`, bilinear in the two factors, against the odd classes, which are functions of the wall factor
 alone** — a cleaner object than the Boolean quadratic of (D3). The prize is not proved.
 
+### 3.2.93 Formulas that are identical elsewhere: Lee–Yang partition functions and Fisher/Loschmidt zeros, spectral factorisation and zero flipping, the Dirichlet kernel and array factors, the Cayley transform `S = (1+iK)/(1−iK)` and CDD factors, the fermion/boson Newton identities and the TBA kernel, the vanishing supertrace and spin structures (R/NS), the doubling map `x ↦ x² − 2` as transfer-matrix period doubling, and the dyadic tree as the Bruhat–Tits tree `[D]`
+
+A dictionary of places where the same algebra appears. Each line names the identical formula, then what it buys or does not buy.
+
+1. **Lee–Yang.** `P_G(X) = Π_(g∈G)(1 + gX)` is the grand partition function `Ξ(z)` of a hard-core system whose Lee–Yang zeros `−1/g` lie on the
+unit circle; the records `e_k` are the canonical partition functions `Z_k`; reciprocity `e_(M−2−a) = ±conj(e_a)` is the self-inversiveness that
+unit-circle zeros force. With `g = ζ^j`, `Π_(j<M)(1 + ζ^j X) = (−X; ζ)_M` is the `q`-Pochhammer symbol and `e_k(A_0) = ζ^(k(k−1)/2)[M choose k]_ζ`
+is the partition function of `k` free fermions in `M` equally spaced levels at the imaginary inverse temperature `β ε_0 = −2πi/N`: a Loschmidt
+amplitude, whose zeros are the Fisher zeros of a dynamical quantum phase transition. `(K1)` says that for these sign-twisted
+free-fermion systems the `r`-particle canonical partition function never vanishes. Jensen's formula `∫ log|P_G| dθ = 0` (Mahler measure `1`) is
+the zero free energy averaged over the imaginary field; the product formula then says `Σ_k log|e_r(G^k)|² ≥ depth·log 2`: **`2`-adic depth is
+archimedean largeness of the record averaged over the Galois orbit.** Buys intuition and the self-inversive/Cohn literature; no theorem there
+gives a nonvanishing middle coefficient (`X² + 1` is a counterexample in general).
+
+2. **Spectral factorisation, phase retrieval, filter banks.** `P(X) = E(X²) + X·O(X²)` is the polyphase decomposition and `P(X)P(−X) = E(X²)² −
+X²O(X²)² = Φ(X²)` is the product-filter identity of two-band filter banks; the `2^(M−2)` sections are **all spectral factors of one product
+filter**, obtained from each other by flipping zeros to their antipodes, exactly as the phase-retrieval ambiguities flip zeros `z ↦ 1/conj z`
+(Walther, Akutowicz; Smith–Barnwell, Daubechies' extremal-phase versus least-asymmetric factors). The flips of this note are zero flipping,
+and the middle record is the middle tap of the factor. Buys the vocabulary (minimum-phase factor = canonical section) and the knowledge that
+the ambiguity is combinatorial, not continuous; the filter-bank literature does not study `2`-adic depth of taps.
+
+3. **Diffraction and antennas.** `Q_G(θ)Q_G(θ+π) = −sin(Mθ)/sin(2θ) = Σ_(k<M/2) e^(i(4k−M+2)θ)` is the array factor of a half-grating (a Dirichlet
+kernel); the one unit `γ_0 = Σ_(j<a) ζ^j = [a]_ζ` is the array factor of a uniform linear array of `a = 3M/2 + 1` elements, i.e. a `q`-integer at a
+root of unity (and `|[n]_ζ|` is the quantum dimension of `SU(2)_(N−2)`); the Cayley units `u_l = i cot(πl/N)` are the kernel of the discrete
+Hilbert transform on `Z/N`. The sections are the "pupil functions" whose half-turn autocorrelation is the fixed grating pattern.
+
+4. **Scattering.** `u_l = (1 + ζ^l)/(1 − ζ^l)` is the Cayley transform `S = (1 + iK)/(1 − iK)` between a unitary `S` and a Hermitian `K`: `u_l = i/K` for
+the phase shift `πl/N`. The Cayley factors `(1 − ζ^aX)/(1 + ζ^aX)` are CDD factors, `c(X)c(−X) = 1` is unitarity under `X ↦ −X`, the Pell
+relation `Q(θ)Q(θ+π) = kernel` is a crossing relation at half the period, and Newton's identity `X d/dX log P_G = 𝒫(X)` says the power-sum
+series is the TBA kernel (the logarithmic derivative of the `S`-matrix). Newton's identities themselves are the fermion/boson correspondence:
+`Π(1 + gX)` is the fermionic, `Π(1 − gX)^(−1)` the bosonic partition function of one spectrum, `p_m` its single-particle partition function at
+inverse temperature `m`, and the odd exponential `exp(Σ_(m odd) p_m X^m/m) = √(Z_F(X)/Z_F(−X))` is the square root of the ratio of the two
+spin-structure sectors.
+
+5. **Spin structures, R/NS, Kasteleyn.** The fold `z ↦ z²` is the double cover; a complete section is a splitting of `{±1} → μ_(2M) → μ_M`, the
+lattice version of a spin structure on the circle, with the carry `(−1)^(κ)` as its cocycle (§3.2.85); the half-turn `ι` separates the periodic
+(Ramond) from the antiperiodic (Neveu–Schwarz) sector, and the energy identity `Σ_a (−1)^a |e_a|² = 0` is a **vanishing supertrace** with
+`(−1)^F` the particle-number parity: every section has equal weight in the two sectors. The norm `Res(T^M + 1, Q̄) = Π_(k odd) |e_r(G^k)|²` is a
+product over the NS momenta, and the tower factorisation of the circulant determinant is the iterated R/NS split, as in Kasteleyn's
+four-Pfaffian formula and the Jacobi identity among the theta functions `θ_3⁴ = θ_2⁴ + θ_4⁴`, a Pell relation among spin structures.
+
+6. **The doubling map.** On the real subfield coordinate `Δ = ζ + ζ^(−1) = 2cos θ` the fold is `Δ ↦ Δ² − 2`: the Chebyshev map, the period-doubling
+of a unimodular transfer matrix (`Tr T² = (Tr T)² − 2`), and the conjugate of the logistic map at full chaos. Archimedeanly it is maximally
+chaotic (Lyapunov exponent `log 2`, the dyadic angles equidistribute, the Lee–Yang zeros spread); `2`-adically it is the Frobenius `φ(s) = s² +
+2s`, superattracting at the trivial character (`φ ≡ s² (mod 2)`), and every point of the tower converges to `1`. **The same map is the most
+expanding on the circle and the most contracting at the ramified prime; the product formula is the balance between the two,** and the
+tower `μ_(2^K)` is the preimage tree of the fixed point (dyadic external angles land at tips, odd-denominator angles at periodic points: the
+ramified/unramified split of the Mandelbrot set's angles mirrors depth versus collisions at odd primes).
+
+7. **The dyadic tree.** The tree of residue classes of exponents, on which the Haar expansion of the flip set lives, is the Bruhat–Tits tree of
+`Q_2`, the bulk of `p`-adic AdS (Gubser–Knaute–Parikh–Samberg–Witaszczyk); the depth of a section is how far into the bulk its first nonzero
+Haar coefficient sits, and the Iwasawa algebra `Λ` with its pseudo-measures is the ring of functions on the boundary. The adelic product
+formula of `p`-adic string amplitudes (Freund–Witten) is the same product formula that ties the `2`-adic depth to the archimedean sizes.
+
+8. **Artin–Schreier and Arf.** The first-block readout `λ ↦ λ² + λ` is the Artin–Schreier map, whose quadratic refinement is the Arf invariant
+that classifies spin structures; the floor digit `|F_o| (mod 2)` is the Arf-type `Z/2` index of the odd rung.
+
+None of these identifications proves anything by itself; items 2, 4 and 5 are the same algebra and supply exact vocabulary (spectral factors,
+CDD factors, R/NS sectors), item 1 supplies the physical meaning of the record, item 6 explains why `2` and why the smooth domain, and item 7 is
+the setting in which the `Λ`-adic mechanism of §3.2.89 is a boundary–bulk statement. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
