@@ -1,3 +1,28 @@
+## 2026-10-24 — The lemma through the Dirac delta: sifting of the ternary cube by the finite delta; the alphabet is the order-1 Dirichlet kernel (nascent delta, exact at `m = (p−1)/2` with count `p^{d−h}`); pairs are the Fejér kernel; structured = combs; window = derivatives of δ (conditional note §9.30, harness `o026xl`)
+
+**Result `[P]`/`[C]`:** `𝒩 = Σ_t δ_0(Vt)` with `δ_0 = p^{−h}Σ_ξ e(⟨ξ,·⟩/p)`; alphabet `{−m..m}` ⇒ factor `D_m` (Dirichlet), `𝒩_m = p^{−h}Σ_ξ Π D_m(u_e)`
+exact, `= p^{d−h}` at `m = (p−1)/2`; ratios to `(2m+1)^d/p^h` at 97: `1.43, 0.80, 0.97, 0.999, 1.000` for `m = 1, 2, 3, 5, 10` (ternary is the roughest
+member). Pair count = Fejér Riesz product (`D_1² = 3 + 4cos + 2cos2`, positive): Dirichlet does not converge weakly, Fejér does = first moment open,
+second moment proved. Sign law = negative lobe `(1/3, 2/3)`. Structured family = frequency combs (antipodal ⇒ odd power sums 0); shell law = Poisson on
+`Z/N`; finite delta is scale-invariant (no Jacobian for `×3`, `A`). Window conditions = `⟨Q_t, δ^{(j)}⟩ = 0`, `j < h` = vanishing multipole moments of
+the ternary charge comb on the roots of unity; Cauchy transform `Q_t/(1 − z^d)`, Sokhotski–Plemelj in char 0. **Do not repeat:** smoother alphabets
+as a route (`m ≥ 5` is already random; the problem is `m = 1`). The prize is not proved.
+
+## 2026-10-24 — SESSION CLOSED (fold/unfold tower, structured half of Conjecture A). Read `notes/FOLD_UNFOLD_TOWER_20261021.md` §3.2.68 (backtrack) and §3.2.72 (intuitions and route) first; the exact closed form is §3.2.65
+
+**State `[P]`/`[T]`/`[D]`:** the structured half reduces exactly to `K − Σ_{a∈F} ρ_F(a) V_a ≠ 0` at two defects (carry against cotangent-weighted
+columns, all words in the Cayley units `i cot(πl/N)`), with the same architecture at more defects. Proved this session: Frobenius descent and the
+one-defect theorem at every prime; the two-defect dichotomy and the exact valuation whenever `u^{r+1} ≠ v^{r+1}`; all two-defect records with
+`v_2(r+1) ≤ 2`; the defect-completion calculus (columns `ζ^x [n]_{ζ^{4x}} (1+ζ^x)(i+ζ^x)` mod `π^{M/2}`, quadratic class law, odd-multiplicity law of the
+weights); the floor theorem; the plateau theorem (symmetric flip sets have exactly the canonical depth) modulo the canonical law; the norm breakdown
+(`Res(T^M+1, Q_r)`, tower factorisation, Pell telescoping, pure `2`-power norm of the canonical section). Measured exactly (experiment agent
+`proxigap-d0`, scratch under `/tmp/claude-1000/-home-marios-source-proxigap/b89f3006-…/scratchpad/`): canonical ladder `M + 2^{v_2(j+1)+1} − 6`
+(middle `5M/2 − 6`, to `N = 1024`), the pair-sum ladders and ranks, the tops `64, 160, ≥ 406` at `N = 64, 128, 256` (the last a lower bound, not a
+pair-sum object), the mirror as unique pair-sum maximum at `(M/2)(log₂M − 1)` and not the global one. Missing: the escape lemma in the quadratic
+regime (D3), i.e. a bound on the maximal `2`-adic valuation of the explicit Boolean quadratic over the cube; the Hankel-rank route is closed
+(coefficient matrix unimodular). **Pending:** QT Q1–Q2 (exact tops by digit-wise solver, growth law). **Do not repeat:** mirror/symmetrisation as
+extremal, Hankel bounds on coefficients, positivity/norm routes, bounded-layer arguments. B stays a conjecture. The prize is not proved.
+
 ## 2026-10-24 — The missing lemma in six languages: `𝒩 = 1` in the odd sector (no structured part), as antipode-free sets / ternary BCH codewords, as `z^h ∤ Q_t` for the geometric-series transform, as the Riesz product summing to `p^h`, as uniqueness of the base-`A` expansion of 0 and the wraps, as the Poisson aliasing sum, with `Σ_{ξ≠0} log|F| = d(p^{h−1}−1) log 3` exactly (conditional note §9.29, harness `o026xk`)
 
 **Result `[P]`/`[C]`:** the free shell at `r` is the statement `#{t pair-free ternary : T(a^k) ≡ 0 ∀k ∈ W} = 1` (every nonzero pair-free ternary `T` has

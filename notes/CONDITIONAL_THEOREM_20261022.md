@@ -1791,6 +1791,54 @@ lemma asks that the reduction `ζ ↦ a` modulo one prime of degree one preserve
 
 **Status.** Six exact forms of one conjecture; the equivalences are theorems and the lemma is B. The prize is not proved.
 
+### 9.30 The lemma through the Dirac delta: sifting, nascent deltas, the comb, the derivatives (2026-10-24) `[P]` for every identity, `[C]` for the lemma
+
+Each construction on the Dirac-delta page (measure and sifting, Fourier representation and resolution of the identity, nascent deltas with the
+Dirichlet and Fejér kernels, the Dirac comb and Poisson summation, scaling, composition, distributional derivatives, Sokhotski–Plemelj, the
+Kronecker delta) gives one exact form of the lemma of §9.29. Harness `o026xl` (`N = 16`, `p = 97, 113`, `W = {1, 3}`).
+
+**Sifting.** On the finite group `F_p^h` the delta is the Kronecker delta `δ_0`, and the count is the sifting of the ternary cube by it:
+`𝒩 = Σ_t δ_0(Vt) = ⟨δ_0, V_*(counting measure of {0, ±1}^d)⟩`, the mass at the origin of the pushforward of the cube under the window map (the
+occupancy of §9.25). The lemma: that mass is `1`.
+
+**Fourier representation, resolution of the identity.** `δ(x) = ∫ e^{2πiξx} dξ` becomes `δ_0(x) = p^{−h} Σ_ξ e(⟨ξ, x⟩/p)`, the resolution of the
+identity in the character basis, `δ(x − y) = Σ_n φ_n(x) φ_n^*(y)`. Inserted in the sifting sum it is the direction sum of §9.29 form 3: the
+trigonometric form of the lemma is the Fourier representation of the delta applied to the window map.
+
+**Nascent deltas: the alphabet is a Dirichlet kernel.** For the alphabet `{−m, …, m}` the direction factor is
+`D_m(u) = Σ_{|s|≤m} e(su/p) = sin((2m+1)πu/p)/sin(πu/p)`, the Dirichlet kernel of order `m`, a nascent delta on `F_p` that is the exact delta
+`p·δ_{u,0}` at `m = (p−1)/2`. So `𝒩_m := #{t ∈ {−m..m}^d : Vt = 0} = p^{−h} Σ_ξ Π_e D_m(u_e(ξ))`, exact for every `m`, and at `m = (p−1)/2` it is
+`p^{d−h}` by linear algebra (checked: `97^6`, `113^6`). The ratio `𝒩_m / ((2m+1)^d/p^h)` at `p = 97` is `1.434, 0.795, 0.968, 0.999, 1.000, 1.000` for
+`m = 1, 2, 3, 5, 10, 20` (at `113`: `1.946, 1.602, 1.030, 1.002, 1.000`): the nascent delta is within one part in a thousand of its limit's random
+model from `m = 5`, and the lemma concerns the roughest member, `m = 1`, the ternary alphabet. **Fejér against Dirichlet.** The pair count
+`#{(t, t′) : Vt = Vt′} = p^{−h} Σ_ξ Π_e D_1(u_e)²`, and `D_1² = 3 + 4cos + 2cos 2(·)` is the positive Fejér-type kernel with weights `(1, 2, 3, 2, 1)`
+(checked: `8481` at `97`, `9217` at `113`). The page's own statement, that the Dirichlet kernel does not converge weakly as measures while the
+Fejér kernel does, is the dictionary's: the second moment is a Riesz product of a positive kernel and is controlled by absolute values (the pair
+law, proved), the first moment is a Riesz product of the signed Dirichlet kernel and is B. **The sign law** is the kernel's negative lobe: `D_1 < 0`
+exactly on `(1/3, 2/3)`, so `sign F(ξ) = (−1)^{#\{e : u_e/p ∈ (1/3, 2/3)\}}`, the first ternary digit of §9.25.
+
+**Dirac comb, Poisson.** `Ш = Σ_n δ(x − n)` with `(f ∗ Ш)^ = f̂ · Ш`. On `Z/N` the structured family is the combs: a `μ_{2^v}`-closed set has
+`2^v`-periodic indicator, hence power sums supported on the multiples of `N/2^v`, a comb in frequency that vanishes on the window as soon as the
+spacing exceeds `h` (checked: every antipodal set has all odd power sums zero). The shell law is Poisson summation on `Z/N`, and the integral form
+of §9.29 is Poisson summation on `R^h/Z^h` with the comb `Σ_m e(−p⟨m, ξ⟩)`: `𝒩 = Σ_m ĝ(pm)`.
+
+**Scaling and composition.** `δ(αx) = δ(x)/|α|` degenerates on a finite field to `δ_0(αx) = δ_0(x)`: the finite delta is scale-invariant, which is
+why the dilation by `3` and the diagonal `A = diag(a^k)` act on the direction sum without a Jacobian (the cocycle of §9.24, the Riesz
+factorisation of §9.25). The composition rule `δ(g(x)) = Σ_i δ(x − x_i)/|g′(x_i)|` with `g = V` on the real cube gives `∫_{[−1,1]^d} δ(Vt) dt` = the
+`(d−h)`-volume of the kernel section over `√det(VVᵀ)`, the continuous shadow of `ĝ(0)`, the `m = 0` term: integer relations among the lifts.
+
+**Derivatives, multipoles, Sokhotski–Plemelj.** `⟨f, δ^{(n)}⟩ = (−1)^n f^{(n)}(0)`. With `Q_t(z) = Σ_{m<d} T(a^{2m+1}) z^m` the window conditions are
+`⟨Q_t, δ^{(j)}⟩ = 0` for `j < h` (`Q_t^{(j)}(0) = j!\,[z^j]Q_t`, `j!` invertible mod `p`): the first `h` distributional derivatives of the delta at the origin of
+the geometric-series transform. Equivalently the signed delta-comb `μ_t = Σ_e c_e δ_{w_e}` on the `d`-th roots of unity, `c_e = t_e a^e`,
+`w_e = b^e`, has vanishing moments `∫ w^j dμ_t = 0` for `j < h`: a ternary charge distribution on the roots of unity whose monopole, dipole, …,
+`(h−1)`-pole moments all vanish (the page's doublet `δ′` is the dipole). Its Cauchy transform is `Q_t/(1 − z^d)`, and Sokhotski–Plemelj,
+`1/(x ∓ i0) = p.v. 1/x ± iπδ`, recovers the comb from the boundary values of the transform in characteristic zero, where the charges cannot
+hide (§9.29 form 6); the lemma says they cannot hide modulo one prime either.
+
+**Reading.** The delta picks out exactly one number, the mass at the origin of the pushforward of the ternary cube, and every construction on the
+page is a way of writing it. Two of them explain the difficulty: the alphabet is the roughest nascent delta, and it is the signed one. The prize is
+not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
