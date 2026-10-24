@@ -2743,6 +2743,40 @@ follow from a rank statement for the convolution operator `c(F) ↦ Ξ(c^((0)) *
 i.e. from the `2`-adic rank of the Hankel-type matrix of the canonical records at precision `d` (known in pieces: `4, +2, ruler`)
 against the dimension of the Cayley sequences modulo `π^d`. Not done. The prize is not proved.
 
+### 3.2.71 HK measured: the canonical ladder is exact, the two-channel formula holds with the classes swapped, and the truncated Hankel matrix is unimodular, which closes the Hankel-rank route as stated `[T]` + `[X]` + `[P]` + `[D]`
+
+**HK1, the canonical ladder `[T]`.** For the canonical wall set, `v_π(a_j^((0)))` depends only on `t = v_2(j+1)`, with `v_π(a_j) =
+v_π(a_(M−2−j))`: `0, M/2, M, M + 2^(t+1) − 6` for `t = 0, 1, 2, 3 ≤ t ≤ m − 2`, and `5M/2 − 6` at the middle `t = m − 1`; exact at
+`N = 128, 256, 512` (`0, 32, 64, 74, 90 | 154`; `0, 64, 128, 138, 154, 186 | 314`; `0, 128, 256, 266, 282, 314, 378 | 634`), the only deviation
+being the middle at `N = 64` (`2M`). So the canonical depth at index `j` is `M + v_π(K_j)` with `v_π(K_j) = 2^(t+1) − 6`, which exceeds
+the odd-column valuation `2^t − 2` by `2^t − 4`: the room between the floor and the carry on the first rung is `2^t − 4` digits, e.g. `4`
+at `t = 3` (`38 → 42` at `(64, 7)`). Together with §3.2.69 this is now one `τ`-free law, the ruler of the canonical records, with the
+middle `M/2` above the ruler.
+
+**HK2, correction `[X]`.** The Hankel matrix `𝓗̃_(i′j′) = (−1)^(i′+j′) a^((0))_(r−i′−j′)` with `i′ + j′ ≤ r` carries `a_0 = 1` on the
+anti-diagonal `i′ + j′ = r` and zeros below it: it is **unimodular** (Smith form all units, rank `r` at every precision), so the bound
+"rank `≤ 4` modulo `π^(M/2)`" of §3.2.70 is false for it; that bound applies to the untruncated periodic-symbol matrix, which the agent
+also measured: the record Hankel `((−1)^(i+j) a_(i+j))_(0 ≤ i,j < M/2)` has invariant factors `0, 0, M/2, …, M/2`, rank `2` for `d ≤ M/2` and
+full beyond (no plateau at `6`). Since the quadratic layer in power-sum coordinates is `2 p^T 𝓗̃ p` with the truncated, unimodular
+matrix, **the Hankel degree bound gives no `2`-adic rank reduction of the quadratic form**; whatever structure bounds the depth must
+come from the power-sum vectors `p(F)` of actual flip sets, not from the coefficient matrix.
+
+**HK3, the two-channel formula `[T]` + `[P]`.** Modulo `π^(2M−1)`, `a_r(F) = 2K − 2L(F) + (1+i) Σ_(j odd, 2j ≤ r) u_(2j) c_(2j)(F)` holds on
+`1000` random flip sets at `N = 64` and `128` (minimum excess `7` and `15` digits) and on the `55` exact `406`-sections and the mirror at
+`N = 256`, **with `L(F) = Λ_1(p(F)) + i Λ_3(p(F))`** (the classes of §3.2.70 were conjugated `[X]`), i.e. `L(F) = Σ_(a∈F) λ(a)`,
+`λ(a) = Σ_(n ≡ 1 (4)) ζ^(an) + i Σ_(n ≡ 3 (4)) ζ^(an) = ζ^a [M/8]_(ζ^(4a)) (1 + i ζ^(2a))`, `v_π(λ(a)) = M/2 − 2` for odd `a`, `λ ≡ V_a`
+modulo the deep part. On random sections the quadratic channel never reaches the depth: **`v_π(a_r(F)) = M + v_π(L(F))`** in every
+one of `2000` cases, the quadratic channel first entering at `2M − 4` on the shallowest class; on the deep sections at `N = 256`,
+`v_π(2K) = v_π(2L) = 314`, `v_π(2K − 2L) = 316–320`, the quadratic channel sits at `380/388`, and the climb to `384` and `406` is carried by
+terms outside the formula, as it must be beyond `2M − 1 = 255`.
+
+**Reading `[D]`.** Below `2M − 1` the problem is the linear system `Σ_(a∈F) λ(a) ≡ K` in the explicit column function `λ`, the
+layer-2 system of §3.2.48–50 in power-sum coordinates, and for a typical flip set the depth is simply `M + v_π(L(F))`: the record of a
+random flipped wall set is governed by one linear form in the flips. The deep sections are those with `v_π(L(F)) ≥ v_π(K)` and the
+right digits thereafter, and above `2M − 1` the Gaussian corrections of the canonical section multiply the Cayley series of the flips.
+The D3 question is therefore about the vectors `p(F)` (equivalently the Cayley sequences) of flip sets, in a unimodular quadratic form,
+and the Hankel route is closed. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
