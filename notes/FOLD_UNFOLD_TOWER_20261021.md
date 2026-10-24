@@ -2450,6 +2450,48 @@ with the cubic layer provably below it; both `L_1^(choice)` and `L_2` live one d
 recursion in the number of defects: the `τ`-dependent depth at `d` defects is governed by the `τ`-free structure of the canonical records
 at `d + 1` and `d + 2` defects. The prize is not proved.
 
+### 3.2.63 The quadratic layer is the divided difference of the linear one: `Ψ(x,y) = V_x − ζ^x V[x,y]`, the Cayley form of the flipped record, and the Newton functional with sign-independent targets `[P]` + `[D]`
+
+**Divided-difference identities `[P]`.** With `V_x = ζ^x e_(r−1)(ζ^(B∖x))` and the one-point formulas `e_(r−1)(ζ^(B∖x)) = e_(r−1)(ζ^(B∖{x,y}))
++ ζ^y e_(r−2)(ζ^(B∖{x,y}))`,
+`Ψ(x, y) := ζ^(x+y) e_(r−2)(ζ^(B∖{x,y})) = (ζ^y V_x − ζ^x V_y)/(ζ^y − ζ^x) = V_x − ζ^x V[x,y] = V_y − ζ^y V[x,y]`, `V[x,y] := (V_x − V_y)/(ζ^x − ζ^y)`,
+exactly. So **the quadratic coefficients of the flip expansion are the first divided differences of the column function `x ↦ V_x`** at the
+nodes `ζ^x`, and the four-defect law of §3.2.55 is the case `y = M − x`: `V[x, M−x] = e_(M/2−2)(ζ^(B∖{x,M−x}))` (anti-mirror middle
+record, depth `3M/2 − 4`), since `ζ^x − ζ^(M−x) = ζ^x + ζ^(−x)`. Inductively `Ψ(⊇S)` for `|S| = k` is the `(k−1)`-st divided difference of
+`V` on `ζ^S` up to the factor `ζ^(σ(S)−…)`: the whole flip expansion is the Newton series of one function on the base. In this
+language the quadratic layer reads
+`L_2 = 4 Σ_(x<y ∈ F) Ψ(x,y) = 2(|F| − 1) Σ_(x∈F) V_x − 2 Σ_(x<y ∈ F) (ζ^x + ζ^y) V[x,y]`,
+so, modulo the cubic layer,
+`a_r(F) ≡ 2K + 2(|F| − 2) Σ_(x∈F) V_x − 2 Σ_(x<y ∈ F) (ζ^x + ζ^y) V[x,y]`;
+for `|F|` even the surviving linear term is divisible by `4`, and the element-choice part of `L_1` for a pair with `P_x = 1` is
+`∓(ζ^x + ζ^(−x)) V[x, M−x]` while a doubly flipped pair contributes `−2(ζ^x − ζ^(−x)) V[x, M−x]` through `L_2`: **everything above the
+plateau is the pairing of the divided differences `V[x,y]` (four-defect canonical records) with the cosine and sine weights
+`ζ^x ± ζ^(−x)`**, which is NM's "`L_2` cancels the choice part of `L_1`" in exact form.
+
+**Cayley form `[P]`.** Summing the flip expansion as a product, `a_r(F) = [X^r] E_(G_0)(X) · Π_(a∈F) (1 − ζ^a X)/(1 + ζ^a X) /
+((1+X)(1+iX))` exactly, the flips entering through the Cayley transforms `(1 − z)/(1 + z) = −i tan(πa/N)` of the flipped points
+(§3.2.49's cotangents are the same objects). The window reduction `E_(G_0) → 1` (§3.2.48) gives
+`a_r(F) ≡ (−1)^r [X^r] Π_(a∈F) (1 − ζ^a X) / ( (1+X)(1+iX) Π_(a∈F) (1 + ζ^a X) )  (mod π^(M/2))`:
+modulo `π^(M/2)` the record depends on the flip set alone, through the Cayley product, with no reference to the rest of the base. In
+the open regime the record is `≡ 0 (mod π^M)`, so this is a sheet-balance statement about Cayley products seen through the window.
+
+**Newton functional `[P]` + `[D]`.** With `R_n(x) = Σ_(k≤n) (−1)^k c_k x^(n−k)` the Horner truncations of the canonical section's
+polynomial and `[P; z_0, …, z_d]` divided differences, `Ψ(⊇S) = ± ζ^(σ(S)) [R_(r+1); 1, i, ζ^S]`, hence
+`a_r(F) = Λ_F(R_(r+1))`, `Λ_F := Σ_(S⊂F) (−2)^|S| ζ^(σ(S)) [ · ; 1, i, ζ^S]`,
+a linear functional on polynomials that depends only on the node set `{1, i} ∪ ζ^F`, **not on `r`**. Writing divided differences as
+combinations of values, `a_r(F) = Σ_(z ∈ {1,i} ∪ ζ^F) λ_z(F) · R_(r+1)(z)` with `R_(r+1)(ζ^a) = ± e_(r+1)(G_0 ∖ ζ^a)`, the one-defect units of
+the canonical section (§3.2.44, `= (−ζ^a)^(r+1)(1 + O(π^(M/2)))`): the sign dependence sits entirely in the universal weights `λ_z(F)`
+(Lagrange weights of the node geometry on the circle), the index `r` entirely in the sign-free targets `e_(r+1)(G_0 ∖ z)`. The moments
+`Λ_F(x^m) = Σ_(S⊂F, |S| ≤ m−1) (−2)^|S| ζ^(σ(S)) h_(m−1−|S|)(1, i, ζ^S)` are the window parts of the layers. The weights have negative
+valuations (`1/Π(z − z′)`), so this is an exact but not a valuation-friendly decomposition; its use is structural: a zero record would be
+a vanishing of a fixed geometric functional on the canonical one-defect data.
+
+**Status `[D]`.** The four-defect calculus needed for the quadratic layer is the divided-difference calculus of the three-defect
+columns, whose window form `t^x/[x]_(t²)` and corrections are known; the top above the plateau is the cancellation between the cosine-
+and sine-weighted divided differences `V[x,y]` over the flipped pairs. The finiteness statement of §3.2.62 is now: the pairing of the
+divided differences of the column function with the flip geometry cannot reproduce the carry's digits beyond a computable depth. Task QT
+measures the exact top and the class tables of `V[x,y]` that this pairing is made of. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
