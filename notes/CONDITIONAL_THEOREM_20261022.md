@@ -2092,6 +2092,36 @@ variety off the antipodal hyperplanes, a Manin–Mumford problem uniform in `t`,
 and the Galois engine, not the per-prime frameworks of §9.16–§9.35. What the session adds is the exact algebra of the descent step, (i) and (ii),
 and the reduction of the sporadic clause to the pair-free sector. Nothing here touches B. The prize is not proved.
 
+### 9.38 The sporadics of Rule 30 are the transients of the diagonals (2026-10-24) `[P]`/`[T]`/`[D]` as marked
+
+**The identification `[D]`, with its three properties `[P]`+`[T]`.** In the dictionary of §9.16 the structured family is the eventual periodicity of the
+left diagonals, the free statement is the centre column, and the sporadics of §9.37, isolated zeros that are not new at their level but carry a
+doubled point of the level below, are the **transients**: the finite initial segment of each diagonal before its period sets in, `t < pre(k)`. They
+have exactly the three properties the sporadics have. Harness `o026xy` (`K = 512` diagonals, `2^{18}` steps).
+1. *Inherited from the rung below.* Once the two drivers `d_{k−1}, d_{k−2}` are periodic, an integrator diagonal is periodic at once and a reset diagonal
+   is periodic from its first reset, at most one driver period later, so
+   > `pre(k) ≤ max(pre(k−1), pre(k−2)) + max(P_{k−1}, P_{k−2}) + 1`,
+   checked for every `k < 512` (increments over the drivers' maximum from `−6` to `8`, mean `0.76`; `pre(k) ≈ 1.26 k`). A transient is never new: it is the
+   longer of its drivers' transients plus a bounded piece, and the transients accumulate linearly down the tower of diagonals, as the sporadic zeros
+   accumulate up the tower of levels.
+2. *None at the horizon.* `pre(0) = 0`: the edge diagonal is periodic from the start; the first transients are `0, 1, 2, 2, 2, 2, 2, 0`.
+3. *Made of antipodal copies.* A transient cell written by a reset carries the negation of the diagonal two below, `d_k(t) = ¬d_{k−2}(t−1)`: a sign-flipped
+   copy of a cell two rungs down, the pair `{x, −x}` of §9.37 (all `49 683` reset cells verified; `30 %` of transient cells are resets, the rest
+   integrator cells).
+
+**The one place the dictionary turns `[P]`+`[T]`.** The centre column is `c(t) = d_t(t)`, and `pre(t) > t` for every `64 ≤ t < 512`: **every centre cell is a
+transient cell.** In the left half of the pattern the transient strip is the fraction `1 − 1/1.26 = 0.21` of the cells, the band between the ordered
+front and the centre. So in Rule 30 the sporadics *are* the disordered region: the whole chaotic part of the pattern is the union of finite transients
+of provably periodic diagonals, and Problems 1–3 ask about the statistics of the transients along the line `k = t`. In our problem the sporadics are
+exact characteristic-zero objects, countable in principle (`2^{0.36N}`, §9.37) and inherited, and B is a separate layer on top, the reduction modulo
+one prime. Rule 30 has no prime, so its sporadic layer and its random layer coincide: the transients are where its randomness lives. This is the
+precise sense in which Rule 30 is the simpler problem: it has two layers, structure and transients, where we have three, structure, sporadics and
+the prime.
+
+**Reading.** The sporadics are the part of a structured system that is finite, inherited and non-recurrent. In Rule 30 that part grows linearly with
+the diagonal and fills the centre; in the proximity problem it grows exponentially with the level, stays a vanishing fraction of the structured
+family, and carries no accident at any prime by itself. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

@@ -1,3 +1,11 @@
+## 2026-10-24 — The sporadics of Rule 30 are the transients of the diagonals: inherited (`pre(k) ≤ max(pre(k−1), pre(k−2)) + max(P) + 1`), absent at the horizon (`pre(0) = 0`), made of antipodal copies (reset cells `= ¬d_{k−2}`); every centre cell is a transient cell, so in Rule 30 the sporadic layer and the random layer coincide (conditional note §9.38, harness `o026xy`)
+
+**Result `[P]`/`[T]`/`[D]`:** transients = sporadics: inheritance bound checked for all `k < 512` (mean increment 0.76 over the drivers' max, `pre(k) ≈ 1.26k`);
+first transients `0,1,2,2,2,2,2,0`; 49 683 reset cells are sign-flipped copies of the diagonal two below (30% of transient cells). `pre(t) > t` for
+`64 ≤ t < 512`: the centre column consists of transient cells; the transient strip is 21% of the left half. Rule 30 has two layers (structure,
+transients) where the problem has three (structure, sporadics, prime). **Do not repeat:** looking for Rule 30 analogues of accidents modulo a prime
+(there is no third layer). The prize is not proved.
+
 ## 2026-10-24 — Plan Phase 3 gate: (G0′) is the Grand MCA Challenge in the heights regime; not proved; regimes stay conditional (Ethereum note §10, harness `o026xx`)
 
 **Result:** per-line bad challenges = line members within `δ` of the code; three of them give `Σ λ_i z_{A_i}Q_i ∈ F[x]_{<k}` with the line eliminated; (G0′) is
