@@ -1,3 +1,9 @@
+## 2026-10-25 — The carry automaton plotted (tex/figures/carry_automaton.png) and classified: not an elementary rule (unbounded upward carries, as Wolfram's 3^n), but chip-firing with threshold 2 and kernel `u·z^d`, abelian (toppling preserves the element, unique normal form); `d = 1` is the radius-1 binary counter on {0,1,2}; for `d > 1` the kernel is infinite; Z_2 panel has periodic bottom and archimedean front (slope log₂3), the C_8 panel a 48-digit structured band and no front (conditional note §9.42, harness `o026yc`)
+
+**Result `[P]`/`[T]`:** abelian stabilisation checked (200 sums × 5 orders); period doublings at positions 1,3,4,5,6,7 (Z_2) vs 8,24,32,40,48,56 (C_8);
+`3^t` infinite in C_8, finite in Z_2; densities 0.345 / 0.451. **Do not repeat:** searching for a finite-radius two-state form of the carry
+automaton (the kernel `u` is infinite for `d > 1`). The prize is not proved.
+
 ## 2026-10-24 — The algebra that contains the carries: `C_d = Z_2[ζ_N]`, the 2-adic (Witt) lift of Rule 60's ring, with the single structure constant `2 = π^d u`, `u = Π_{k odd}[k]_ζ` (carry pattern = the odd `q`-integer product, jumps `d` positions); its automaton is `×3 = 1 + π^d u`, Wolfram's digits-of-`3^n` for `d = 1`; Rule 30 is a full adder with the carry folded back (conditional note §9.41, harness `o026yb`)
 
 **Result `[P]`/`[T]`/`[D]`:** unique Teichmüller `π`-digits (300 checks mod `π^{48}`); `π^8 u = 2` exact at N = 16 with `u`'s digits printed; schoolbook

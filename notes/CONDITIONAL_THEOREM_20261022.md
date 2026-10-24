@@ -2229,6 +2229,33 @@ modulo `2^s`), and Rule 30, which is not: propagation preserves the ring structu
 and its automaton is multiplication by `3`. It is exactly solvable because its carries propagate; Rule 30 and the prize prime are not, because their
 carries are folded back, into the digit and into the residue respectively. The prize is not proved.
 
+### 9.42 The carry automaton plotted and classified (2026-10-25) `[P]`/`[T]` as marked
+
+**Figure.** `tex/figures/carry_automaton.png` (script `notes/o026_scripts/carry_automaton/plot_carry.py`, harness `o026yc`): four spacetime diagrams,
+`256 × 256`. Rule 60 from a single seed, the Sierpiński triangle, no carries. Rule 30 from the left edge to the centre, the carry folded back.
+The binary digits of `3^t` (`Z_2`, `d = 1`), carries jumping one place. The `π`-adic digits of `3^t` in `Z_2[ζ_16]` (`d = 8`), carries jumping eight places
+as the pattern `u` of §9.41.
+
+**Is it a new rule?** As an elementary two-state finite-radius rule, no, because it is not one: carries propagate upward without bound, as in
+Wolfram's digits-of-`3^n` system, which is the `d = 1` member. As a dynamical system on digit strings it is multiplication by `3` in `Z_2[ζ_N]`, standard
+as an object and, as a rule family with the Eisenstein carry pattern `u = Π_{k odd}[k]_ζ` at distance `d`, not one we have seen written down. It becomes a
+genuine cellular automaton in carry-save form, and that form has a name: **chip-firing** with threshold `2` and toppling kernel `u·z^d` (two chips at
+position `i` become the digits of `u` from position `i + d`). Every toppling preserves the represented element, since `2π^i = π^{i+d}u`, and the
+stable configuration (all digits `≤ 1`) is the unique `π`-adic expansion, so the process is abelian in Dhar's sense (checked: `200` digit sums,
+five random toppling orders each, one normal form) `[P]`. Multiplication by `3` is "add the pile to its own `u`-shifted copy and stabilise". For `d = 1`
+the kernel is one chip one place up: the radius-one automaton on `{0, 1, 2}` that is the binary counter. For `d > 1` the unit `u` has a
+non-terminating `π`-adic expansion, so the kernel is infinite and the automaton is local only modulo `π^M`, with information flowing upward: digit `i`
+of the result depends on digits `≤ i` of the inputs, the one-sidedness of Rule 30's diagonal recursion.
+
+**What the pictures show `[T]`.** In `Z_2` the digits of `3^t` are periodic in `t` at the bottom, with period `≥ 2, 4, 8, 16, 32, 64` first at positions
+`1, 3, 4, 5, 6, 7`, and finite at the top: the archimedean front of slope `log_2 3`. The picture has two edges, like Rule 30. In `C_8` the period doubles
+once per `8` digits (positions `8, 24, 32, 40, 48, 56`, since `3^{2^k} ≡ 1 mod 2^{k+2} = π^{8(k+2)}`), the expansion of `3^t` is infinite (ones beyond position
+`200` for every `t ≥ 1`), and there is no front: a structured band of about `48` digits and then a disordered field with density `0.451` against `0.345`
+in `Z_2`. The ramified algebra has the 2-adic structure and nothing archimedean; the rational one has both. In the dictionary this is §9.16's one
+difference once more: the binary panel carries heights, the `π`-adic panel does not.
+
+**Status.** A figure, a classification, and one exact property (abelian stabilisation). The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
