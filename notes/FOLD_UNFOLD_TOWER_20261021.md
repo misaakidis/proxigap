@@ -2131,6 +2131,40 @@ hull (`160`, then four constant digits). The exhaustion lemma is therefore: **th
 before the fine structure (which element of each pair; the deeper rungs' fine flips) can enter**, a statement about the cotangent
 expansions of `K` and of the `M/4` column classes. The prize is not proved.
 
+### 3.2.55 Towards the general argument: reality of the middle wall record, the exact fine-flip identity through anti-mirror four-defect records, the pair-column budget, and what is left `[P]` + `[D]`
+
+**Reality `[P]`.** For the wall set `A = G ∖ {1, ±i}` with flip set `F`, `Π A = (−1)^(|F|+1)`, so by `e_(g−k) = e_g · conj(e_k)` the middle
+record is purely imaginary for `|F|` even and real for `|F|` odd: `a_mid(F) ∈ i·O⁺` or `O⁺`, `O⁺ = Z[ζ + ζ̄]`. Since the prime of `O⁺` has
+`v_π = 2`, **the depth of every middle wall record is even**, as in all HR/DT data (`22, 24; 46…64; 94…160; 406`), while non-middle
+records may be odd (`49` at `(64, 7)`). The flip-set expansion taken imaginary-part-wise is an identity in `O⁺` whose linear term is
+`Σ_(pairs) σ_x · 2 Im V_x` with the **integer** pair sum `σ_x = τ_x + τ_(M−x) ∈ {0, 1, 2}`.
+
+**Two exact identities `[P]`.** (i) `V_x − V_(M−x) = (ζ^x + ζ^(−x)) · e_(M/2−2)(ζ^(B ∖ {x, M−x}))`: the difference of the two columns of a
+conjugate pair is `2cos(2πx/N)` (valuation `2` for odd `x`) times the **middle record of the canonical four-defect set** `B ∖ {x, M−x}`,
+which is anti-mirror (`ζ^C = −conj ζ^C`) and hence has a real middle record. So "which element of the pair is flipped" enters the record
+only through these canonical symmetric records, and the constancy of the depth `160` on HR's hull at `N = 128` (all `2^16` choices
+present) forces `v_π(e_(M/2−2)(ζ^(B∖{x,M−x}))) ≥ 3M/2 − 1` for every odd `x`: the fine flips are screened by the depth of symmetric
+canonical sets, fold rigidity one level up. (ii) `Φ(M−x) = i^(−x) tan(πx/N) Φ(x)` for the middle record, `tan(πx/N) = i(1−ζ^x)/(1+ζ^x)` a
+unit `≡ 1 (mod π^(M−1))`; so `Φ(x)` and `Φ(M−x)` have opposite type (real/imaginary) yet agree to `M − 1` digits beyond the leading one.
+The real/imaginary distinction is `2`-adically invisible to that order, which is why the pair-sum regime is long.
+
+**The budget `[D]`.** Odd pairs: `M/4` unknowns `σ_x (mod 2)`, entering at the floor `3M/2 − 2`, one new independent equation every `4`
+digits in the data (§3.2.51; the quadruple structure of `(1+s)F_2[[s²]]` under the conjugation pairing), so the odd rung is exhausted by
+`3M/2 − 2 + 4·M/4 = 5M/2 − 2`; at `N = 128` this is `158` and the escape is `160`. Rung `j` has `M/2^(j+1)` pair unknowns from the floor
+`M + 2^(j−1)(M/2 − 2)` with step `2^(j+1)`, a budget of `M` digits each, overlapping. At `N = 256` the top (`≥ 406 > 3M = 384`) is beyond
+the range where the quadratic layer is silent, consistent with HR's non-affine top level there. So in the pair-sum regime the escape is
+where the cumulative equations meet the unknowns and the carry's next digit mismatches; beyond `3M` the same must be shown with the
+quadratic terms `4Ψ(⊇S)` (coset-completed `h_(r−2)`), whose valuations D8 found to be class functions.
+
+**What remains for a proof `[D]`.** (a) The spacing law: the digit matrix of the odd pair columns (built from `Φ(x) + Φ(M−x)`, i.e. from
+`t^x/[x]_(t²)` and its conjugate twist) has rank growing by one every `4` digits, from the floor; this is a statement about Lucas submasks
+of `x` and `M − x` and should follow from §3.2.50's bit-entry law `2^k` together with the pairing. (b) Genericity of the carry: the digit
+sequence of `K = Σ_(k odd) ε_k R_k/(1−ζ^k) − (1+i) Σ_(k≡2) R_k/(1−ζ^k)` (cotangent products) is not in the span of the pair columns beyond
+the exhaustion digit; equivalently the forced pair-sum combination mismatches `K` within `O(1)` digits of `5M/2 − 2`. (c) The screening of
+the fine flips, identity (i), reduces to lower bounds on the middle records of canonical anti-mirror four-defect sets, the same calculus
+with `D = {1, i, ζ^x, −ζ^(−x)}`. (d) Beyond `3M`, the quadratic layer. None of (a)–(d) is proved; each is an explicit statement in the
+defect-completion calculus. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
