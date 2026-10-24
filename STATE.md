@@ -1,3 +1,12 @@
+## 2026-10-24 — B at the prize ratio is a theorem for every prime with `b ≥ 32·log₂(N/2)` (992 bits for `N = 2^32`); what one prime can be known to have (conditional note §9.13, harness `o026wr`)
+
+**Result `[P]`:** corollary of the knife-edge theorem (§9.2) and the exact shell recursion (§9.7): if `log₂ p ≥ 32·log₂(N/2)`, every level is emptied by
+heights plus the 2-adic bit and B holds exactly, using nothing about the prime but its size (480/608/736/864/992 bits for `N = 2^16…2^32`; at 255 bits
+the domain covered outright is 256, 512 pending item 15). **`[D]`:** the only facts bearing on one prime are size (heights), uniform subgroup bounds (power savings only), Frobenius
+data in computable fields (the knife edge, item 15), and special shape (Fermat/Proth/small-lift roots of unity: absent at `r` `[T]`); the pattern B
+needs above conductor 512 is genericity, uncheckable, as for every deployed prime. **Do not repeat:** searching `r` for special structure below
+conductor 256 (done: none); Weil/Bourgain at one coset. The prize is not proved.
+
 ## 2026-10-24 — Exact `h⁻` of the 2-power tower through 1024; what Siegel zeros, prime theorems and divisibility give above the knife edge (conditional note §9.12, harness `o026wq`)
 
 **Result `[T]`/`[P]`/`[D]`:** `h⁻(Q(ζ_{2^n}))` exact for `n ≤ 10` (4.1, 18.5, 63.2, 182.0, 483.6 bits); new primes at 512: `76532353 · 7830753969553468937988617089`;

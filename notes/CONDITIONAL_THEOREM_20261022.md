@@ -926,6 +926,48 @@ of which components exist and which windows they see; it closes the knife-edge l
 level 2048. Divisibility: the cofactor's class is a necessary condition of weight `2^{−208}` at level 1024 and `2^{−162}` at 2048, in groups of
 `10^{145}` and `10^{365}` elements that no one can compute. Levels 1024 to `2^{32}` of B at `r` remain open. The prize is not proved.
 
+### 9.13 What is known about an individual prime, and what pattern B needs (2026-10-24) `[P]` for the corollary, `[T]` for the check
+
+**Theorem (corollary of §9.2 and §9.7) `[P]`.** Let `N` be a 2-power and `p ≡ 1 mod N` with `b = log₂ p`. If
+> `b ≥ 32·log₂(N/2)`,
+then every level `N_v ≤ N` has `N_v ≤ 2^{b/32+1}`, so heights and the 2-adic bit empty every odd prize-ratio window at every level (§9.2, every
+window shape), the shell recursion is exact (§9.7), and `𝒩(p; N, j, h)` equals its characteristic-zero value: **B at the prize ratio holds with no
+error term, for every such prime, with no property of the prime used but its size.** Harness `o026wr`.
+
+| domain `N` | `2^16` | `2^20` | `2^24` | `2^28` | `2^32` |
+|---|---|---|---|---|---|
+| field size making B unconditional | 480 bits | 608 | 736 | 864 | 992 |
+
+Conversely at `b = 255` the largest domain covered outright is `N = 256`; `512` is the knife edge, covered for `b ≥ 256` and at `r` pending item 15 (§9.11). The prize sits at `b = 255` against `992`: a factor `3.9`, which is the
+`3.9` of §9.2 (the heights allow `3.9` primes per ternary element at the top level where one is needed). For designers: a `2^{32}`-adic domain
+over a 992-bit scalar field has the prize-ratio proximity gap as a theorem; over 255 bits it has Assumption SR (§3′).
+
+**What mathematics knows about one prime `[D]`.** Four kinds of fact, and only these, bear on a statement at a single prime.
+1. *Size.* Heights and the product formula: an algebraic number of small height vanishing modulo a prime of degree one forces the prime to divide
+   a small norm. Uniform in the prime, used above; it is the only input of the theorem.
+2. *Uniform subgroup bounds.* Gauss periods and Bourgain-type sum-product estimates hold for every prime and every subgroup of size `> p^ε`; they
+   give the random rate for one condition and for `≈ 11` at the prize (§6), with power savings `p^{−δ}` where the window needs exponential ones.
+3. *Frobenius data in explicit extensions.* `p mod m` for every `m`; the splitting of `p` in any explicitly constructed field (factor a polynomial
+   mod `p`); the class of `𝔭` in the class group of any field whose class group one can compute (degree `≤ 64` here). This is what §9.11 uses: the
+   knife edge at `r` is one Frobenius datum, the class of `𝔭` in `Cl(Q(ζ_64))`. Beyond computable fields the Frobenius profile of a prime is an
+   infinite sequence with no theory of its individual values; Chebotarev describes its distribution across primes, never its value at one.
+4. *Special shape.* Fermat primes (`2` is a 2-power root of unity, the window conditions become signed binary digit sums), Proth primes `k·2^n+1`
+   with small `k` (the roots of unity are the `k`-th powers, a subgroup of small index, with explicit Gauss-sum formulas for its exponential sums),
+   roots of unity with small integer lifts (short vectors `ζ − a` in `𝔭`). These are the only primes with "internal structure" relevant here, and
+   they make B *analysable*, not necessarily true. The prize prime has none `[T]`: no `2^{32}`-th root of unity mod `r` has a lift below `2^{20}`
+   (expected minimum `≈ 2^{223}`), the Proth cofactor `(r−1)/2^{32}` is odd with 223 bits, and `μ_{2^{32}}` has index `2^{223}` in `F_r^×`
+   (`N = r^{1/8}`, deep in the small-subgroup regime where no equidistribution theorem reaches a single coset, §7).
+
+**What pattern B needs.** B at `r` says: at every level `N_v`, no ternary element of `Z[ζ_{N_v}]` lies in `N_v/128` prescribed conjugate primes
+above `r`. The only certifiable patterns are the two extremes: *size* (the theorem above; `r` is `3.9×` too small) and *special shape* (absent at `r`,
+and double-edged). Between them the required pattern is **genericity**: that the Frobenius profile of `r` in the Hilbert class fields of
+`Q(ζ_{2^s})`, `s ≤ 32` (degrees up to `2^{10^{9}}`), together with the archimedean position of the resulting generators, avoids a set of exceptions
+whose only description is the statement itself. Genericity is not a property one can check or impose; it is what the random model asserts and what
+cryptographers accept for every deployed prime (random RSA moduli, random curves) after a finite checklist of known special structures. For B the
+checklist is: small-lift roots of unity (clear), short vectors in the window ideals at conductors `≤ 256` (clear, lane package of 2026-10-22), the
+class of `𝔭` in `Cl(Q(ζ_64))` (item 15), and the fold-closed sets (present at every prime, counted exactly). Everything above conductor 512 at `r`
+is the uncheckable middle. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
