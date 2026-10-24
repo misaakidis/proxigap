@@ -1,3 +1,11 @@
+## 2026-10-24 — Consolidated: `notes/STARK_SAFETY_20261024.md` — what is proved, the computational residue, why the rest is believed (harness `o026xc`)
+
+**Read first for the STARK-safety thread.** B at the prize ratio ⟸ `P_v = ∅` at every level (exact shell recursion); proved for conductors `≤ 256` (heights +
+2-adic bit), 512 for `b ≥ 256` and at BLS iff `[𝔭] ≠ 0` in `Cl(Q(ζ_64))` (item 15); open from 1024, each level a planted-uSVP instance with exploit cost `2^{65}`
+(1024), `2^{134}` (2048), `≥ 2^{273}` (4096 on); conductor 1024 is the single level neither proved nor 128-bit-protected; 320-bit rule, 992-bit rule, challenge
+instance; evidence list for the open levels (random model `2^{−1180}`, REM measured, averaged theorems, class-group shadow `2^{−208}`, no special structure at
+`r`, all structured families accounted for). The prize is not proved.
+
 ## 2026-10-24 — Safety as a computational problem: attack cost per level, the 320-bit rule (conditional note §9.23, harness `o026xb`)
 
 **Result `[D]`:** at level `2d` a bad odd part is a planted vector (norm² `s ∈ [251, d]`) in `𝔞_W` with `det^{1/d} = p^{1/32} = 249.7` at every level; by the
