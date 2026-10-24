@@ -1519,6 +1519,53 @@ lattice of §9.10 — *or exhibit a structured one.*
 **Status.** Safety per configuration is a computational statement at every level but one; at that level, and only there, it is the random model. The
 prize is not proved.
 
+### 9.24 What the technique must do, and the one exact identity at the split prime: the direction function is a cyclotomic unit (2026-10-24) `[P]`/`[T]`/`[D]` as marked
+
+**The specification `[D]`, each item forced by a theorem of this note.** (1) *An identity, not a bound.* Square-root cancellation in the direction
+sum gives `r^{h/2} = 2^{1.99 d}` against `3^d = 2^{1.585 d}`, so every absolute-value method loses by arithmetic; at the horizon the absolute sum
+`L1 = Σ_{ξ≠0} |F(ξ)|` exceeds the true count by a factor `≥ 12` for every `p ≥ 1000` at conductor 16 (`47×` at `257`) `[T]`. (2) *Compute the overflow
+vector* `μ(t) = (Σ_e t_e A_{ke}/r)_{k∈W}` and show it avoids `Z^h` off the structured family (§9.18). (3) *Quadratic in the spectrum:* the alphabet enters
+only through `1_A² = 1_A`; by Newton, B says that a divisor of `X^N − 1` over `F_r` with a gap of `h` after its leading coefficient is a polynomial in
+`X^{2^v}`, a Rédei/Lam–Leung statement at the split prime. (4) *Galois-equivariant, with a descent for the interval window.* (5) *Reproduce the
+structured family exactly,* fenced by place: Lucas at `2`, the norm at `∞`, the class at the edge. (6) *Pass the horizon first:* Fermat, the knife
+edge, ball windows at 128, the conductor-16 tables of §9.16–§9.22. Harness `o026xe`.
+
+**The interval descent exists and is the Pell pair `[P]`.** Write `T = T_0(x²) + x T_1(x²)` with `T_0, T_1` ternary at level `d`; then
+`T(ζ^k) = T_0(ω^k) + ζ^k T_1(ω^k)`. For an antipodally closed window `{k, k + d}` this splits into `T_0(ω^k) = T_1(ω^k) = 0`, a ternary-preserving
+descent, which is why ball windows are proved (§6). For the interval it is the twisted ratio `T_0(b^k) ≡ −a^k T_1(b^k)`, the Pell condition
+`T_0² − y T_1² ≡ 0` at `y = b^k`: the pair must interpolate the square root of `y` on the window. Iterated to the bottom the descent is the norm
+(`N(T_0(ω)² − ω T_1(ω)²) = N(T(ζ))` exactly, all `6560` vectors), that is heights; stopped at one level it is the core of the fold-calculus lane
+(Pell coordinates, Hensel dichotomy, square class). So the one constructive demand of the specification is the campaign's core problem in its own
+coordinates: there is no new descent, and the technique must act on the Pell pair with the twist.
+
+**The overflow does not descend `[P]`+`[T]`.** `S_k(T) = S_k^{(0)} + A_k S_k^{(1)} − r Σ_{e'} t_{2e'+1} q_{k,e'}`, with `S^{(0)}, S^{(1)}` the level-`d`
+window sums of `T_0, T_1` and `q_{k,e'} = (A_k B_{ke'} − lift(A_k B_{ke'}))/r` the multiplier's own wraps, of size up to `r/4` (`1199` at `r = 4993`):
+two terms of order `r² √d` cancel to an overflow of order `√d` (`8.6·10^6` against `9707`). The wrap is a fine invariant of one level, not a
+recursive one.
+
+**The one exact identity at the split prime `[P]`.** The Lee–Yang factor is a cyclotomic unit:
+`1 + 2cos(2πu/p) = ζ_p^{−u} Φ_3(ζ_p^u) = ζ^{−u}(ζ^{3u} − 1)/(ζ^u − 1)`, a unit of `Z[ζ_p]^+` for `u ≠ 0`, `p ≠ 3`. Hence the direction function
+`F(ξ) = Π_{e<d} (1 + 2cos(2π u_e(ξ)/p))`, `u_e(ξ) = Σ_{k∈W} ξ_k a^{ke}`, is `3^{|Z(ξ)|}` times a cyclotomic unit, `Z(ξ) = {e : u_e(ξ) = 0}`, and since the
+punctured line `{cξ : c ∈ F_p^×}` is the Galois orbit of `F(ξ)` under `Gal(Q(ζ_p)/Q)`,
+> `Π_{c ∈ F_p^×} F(cξ) = 3^{(p−1)|Z(ξ)|}`,  and  `p^h 𝒩 − 3^d = Σ_{[ξ] ∈ P^{h−1}(F_p)} Tr_{Q(ζ_p)/Q} F(ξ)`.
+Refinement: over every `⟨3⟩`-orbit `{3^i ξ}` the product is `3^{o|Z(ξ)|}`, `o = ord_p(3)` (the difference quotient `Φ_3` telescopes under `×3`, and
+`Σ_{i<o} 3^i ≡ 0 mod p`), and the number of negative terms on every line and every `⟨3⟩`-orbit is even. Checked `[T]`: `h = 1` at all 81 primes;
+`h = 2` (`W = {1, 3}`) on all `p + 1` lines at `p = 97, 113`, where exactly `d = 8` lines carry `|Z| = 1`. Reading: the count is a sum of traces of
+explicit cyclotomic units of `Q(ζ_p)`; the geometric mean of `|F|` along every line is exactly `1` (the exact form of the Mahler-measure fact used in
+§9.17), so the large values at tilted directions are paid for, in log, by small values on the same line. This is the exact bookkeeping of the
+*sizes*; the signs along a line are constrained only in parity, and B needs the additive statement, the traces, which the multiplicative identity
+does not give. The problem has two multipliers: `×2` on exponents, the fold of `μ_N`, and `×3` on directions, the alphabet, whose factor is the
+Dirichlet kernel of order `3`.
+
+**A second exact instance, dual to Fermat `[P]`+`[T]`.** For one condition, if `3 ∈ μ_N` then `×3` is a shift of the orbit and `F(ξ) ≡ ±1`; with `3` of
+order `N`, `F ≡ −1` and `𝒩 = (3^d + 1)/p − 1` exactly (`p = 17`: `385`; `p = 193`: `33`; the only primes below `5000` with `3 ∈ μ_16`). The random count with
+no error term, obtained from the alphabet's prime instead of the domain's: `2 ∈ μ_N` makes the lifts carry-free (§9.14), `3 ∈ μ_N` makes the
+direction function telescope. For `h ≥ 2` the dilation by `3` shifts `e` by `j/k`, differently for each `k`, and only the line identity survives.
+
+**Status.** The specification stands with one item settled: the "new descent" is the Pell pair, already the core. The first exact per-prime identity
+on the direction sum is that it is a sum of traces of cyclotomic units with unit norm on every line; nothing additive follows from it yet. Nothing
+moves a level above 512 at `r`. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

@@ -1,3 +1,15 @@
+## 2026-10-24 — What the technique must do; the interval descent is the Pell pair; the direction function is a cyclotomic unit with unit norm on every line (conditional note §9.24, harness `o026xe`)
+
+**Result `[P]`/`[T]`/`[D]`:** specification of the missing technique, each item forced: an identity not a bound (`r^{h/2} = 2^{1.99d} > 3^d`; at conductor 16
+the absolute direction sum overshoots the count `≥ 12×` for `p ≥ 1000`), computes the overflow vector, quadratic in the spectrum (lacunary divisors of
+`X^N − 1` over `F_r`), Galois-equivariant with an interval descent, exact on the structured family, horizon first. Findings: the interval descent is
+`T = T_0(x²) + xT_1(x²)` with the twisted ratio `T_0 ≡ −a^k T_1` at the window = the Pell pair of the fold-calculus lane (ternary-preserving only for
+antipodal windows; iterated it is the norm, i.e. heights), so no new descent exists; the overflow does not descend (two `r²√d` terms cancel to `√d`).
+Exact identity: `1 + 2cos(2πu/p) = ζ^{−u}Φ_3(ζ^u)` is a cyclotomic unit, so `F(ξ) = 3^{|Z(ξ)|} ×` unit, `Π_{c∈F_p^×} F(cξ) = 3^{(p−1)|Z|}`,
+`p^h𝒩 − 3^d = Σ_{projective ξ} Tr F(ξ)`, `⟨3⟩`-orbit products `3^{o|Z|}`, even number of negatives per line; with `3 ∈ μ_N` (h = 1) `F ≡ −1` and
+`𝒩 = (3^d+1)/p − 1` exactly (17: 385, 193: 33), the alphabet's twin of the Fermat instance. **Do not repeat:** searching for a ternary-preserving
+interval descent; absolute-value bounds on the direction sum; Mahler-measure heuristics (the line identity is their exact form). The prize is not proved.
+
 ## 2026-10-24 — Parametric safety: everything is a function of `β = g·b` (STARK safety note §7–§8, harness `o026xd`)
 
 **Result `[P]`/`[D]`:** heights prove level `d` iff `d < 2^{2β}`; knife edge iff slack `d(½log₂d − β) ≤ ~13` bits (BLS: 4.6 bits at `d = 256`, a coincidence of
