@@ -3917,6 +3917,48 @@ Frobenius structure `d_(2x)(2p) = d_x(p)` across rungs), the fixed vectors `w_x`
 the rank law), and the depth of random and top sections recomputed from `(D, w, d_K, Ψ̄)` alone through block three, to certify that no further
 ingredient exists below `3M`. The prize is not proved.
 
+### 3.2.98 The general case, stated without subfamilies: `(K1)` for every `N = 2^K`, every pair-free `G` and every `r` is "no fold-injective set has a fibre-uniform `r`-product distribution"; the general mechanism in three parametric statements valid for every base and index; the one idea at that level — the Frobenius-defect expansion — and what it would have to deliver `[P]` + `[D]`
+
+**The general statement `[P]`.** For `N = p^K`, `Z[μ_N]/(fibre norm) = Z[ζ_N]` and the only vanishing sums of `N`-th roots of unity with integer
+multiplicities are the fibre-uniform ones (Lam–Leung for prime powers; for `p = 2`: antipodally balanced). Hence, for a pair-free (fold-injective)
+`G` and any `r`, with `c_j(G, r) := #{S ⊂ G : |S| = r, Π_(s∈S) s = ζ^j}`:
+**`e_r(G) = 0` iff the multiset of `r`-fold products of `G` is uniform on every fibre of `μ_N → μ_(N/p)` (for `p = 2`: `c_j = c_(j+M)` for all `j`).**
+`(K1)` in full generality is the statement that a fold-injective set never has a fibre-uniform `r`-product distribution. This is the whole open
+problem for all defect numbers, all indices and all levels at once; the wall pair at the middle index is the first case where the fibre
+distribution is uniform to depth `Θ(M log M)` without being uniform.
+
+**The general mechanism, parametrically (every base `B̄`, every index `r`, every level) `[P]`.**
+(G1) *One element.* `g_1 := p_1(G) = Σ_(g∈G) g`; the even power sums `p_(2m)(G) = p_m(G²)` are fixed by the base alone, and the odd ones are
+`σ_m(g_1)`; so **every record is a universal polynomial over `Q(ζ)` in the odd Galois conjugates of `g_1`**, with base-dependent coefficients.
+With `A_0 = ζ^(B̄)` canonical and `D̄` the defects, `g_1 = 2/(1 − ζ) − Σ_(d∈D̄) ζ^d − 2p_1(F)`, so **`v_π(g_1) = v_π(Σ_(d∈D̄) ζ^d)` whenever this is
+`< M − 1`: the first power sum of a pair-free set has the valuation of its defect sum**, which is `0` for one defect, `M/2 = v(1 + i)` for the wall
+pair, `2M/2^j` for a pair inside a coset of `μ_(2^j)` — the open regime of §3.2.44 is exactly "deep defect sum".
+(G2) *Frobenius law.* For every odd `m`, `σ_m(g_1) = χ(m)·g_1 + ϱ_m^(B̄) − 2 D_m(F)`, `χ(m) = ±1` for `m ≡ ±1 (mod 4)`, with the sign-free **ruler
+elements** `ϱ_m^(B̄) := Σ_(b∈B̄)(ζ^(bm) − χ(m)ζ^b)` (for the wall base these are `(1−i)ρ_m`, `(1+i)ρ′_m` of §3.2.79, of valuation `M + 2^(v_2(m∓1)) − 2`)
+and the **Frobenius defects of the flip set** `D_m(F) := Σ_(a∈F) ζ^a (ζ^(a(m−1)) − χ(m))`, which vanish to order `2^(v_2(m−1))` for `m ≡ 1 (4)` and
+`2^(v_2 a + 1)` for `m ≡ 3 (4)` by construction (`v(1 − ζ^(a(m−1))) = 2^(v_2(a(m−1)))`). The conjugates of the one element are tied to it by the
+ramification filtration; the only freedom is the Boolean set `F` through its Frobenius defects.
+(G3) *Newton with the law inserted.* For every `k`,
+**`k e_k(G) = g_1·(Λ_k^+ − Λ_k^−) + Σ_(m odd ≤ k) ϱ_m^(B̄) e_(k−m)(G) − 2 Σ_(m odd ≤ k) D_m(F) e_(k−m)(G) + Σ_(j ≥ 1) (−1)^(2j−1) p_(2j)(G²) e_(k−2j)(G)`,**
+`Λ_k^± := Σ_(m ≡ ±1 (4), m ≤ k) e_(k−m)(G)`: a one-element term, a sign-free ruler term, a Frobenius-defect term, and a fold term (the base's even
+power sums, sign-free). This holds for every pair-free set at every prime power (with `χ` replaced by the characters of `(Z/p)^×` and the
+fold `G^p`). Everything proved in §3.2.73–96 for the wall pair is this identity read at the middle index.
+
+**The one idea at the general level `[D]`.** A zero `e_r(G) = 0` says, by (G3) applied at `k = r` and recursively at every lower index, that the
+Frobenius-defect terms `2Σ_m D_m(F) e_(r−m)` reproduce the sign-free skeleton (ruler terms plus fold terms plus the one-element term) at
+every order of the ramification filtration. The Frobenius defects of a Boolean set are rigid: `D_m(F) ≡ 0 (mod 2^(v_2(m−1)))`-type congruences
+hold identically, and `D_m(F) = σ_m(p_1(F)) − χ(m)p_1(F)` is the deviation of the single element `p_1(F)` from being `Γ`-covariant, zero
+exactly for the `Γ`-covariant (plateau) sets. **The general closing statement is therefore: the map `F ↦ (D_m(F))_m` from Boolean subsets of the
+base to the ramification-filtered module of Frobenius defects is injective modulo the skeleton — no Boolean set has Frobenius defects that
+match, in the recursion (G3), the sign-free elements `ϱ^(B̄)_m` and the fold terms to all orders.** It is one statement for every base and index.
+For the wall pair at the middle index it is the run lemma of §3.2.96 (the digits are its shadow); its content is a non-degeneracy between the
+Boolean lattice `{p_1(F)}` in `Z[ζ]` and the `Γ`-action, i.e. between the cube and the Galois group — the two structures that every proved case
+(full base: a class count odd; one defect: a unit leading term; two defects off the coset: a unique minimum; `ν ≤ 2`: the carry unit) uses in
+the degenerate form "a sign-free leading term exists". What the open regime needs, and what no section of this note yet supplies, is the
+non-degenerate form: a reason, valid for every `F`, why the Frobenius defects cannot track the skeleton. It would have to come from the
+`Γ`-structure of the Boolean lattice itself (the orbit of `p_1(F)` under `Γ` is a set of Boolean sums of the conjugate sections, and the defects
+are its differences), not from digits. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
