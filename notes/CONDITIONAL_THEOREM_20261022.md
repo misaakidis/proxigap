@@ -798,6 +798,62 @@ would be a typical object in the wrong ideal), not through a weaker flatness sta
 at `r` (an SVP in dimension 512 for the first level alone), and not through a small model (none exists below dimension 512). What stays
 tractable is the conditional theorem (§4), the designers' rule (§3′), and the placement above. The prize is not proved.
 
+### 9.11 What can be done algebraically: the knife-edge residue at BLS12-381 is one class in `Cl(Q(ζ_64)) ≅ Z/17` (2026-10-24) `[P]` for the lift, `[T]` for the characters and counts
+
+**Squares, taken literally.** Four "square" techniques and what each does here. (i) *Genus theory / 2-descent* (squares in the class group): vacuous,
+because `h(Q(ζ_{2^n}))` is odd (Weber); `Cl` has no 2-torsion and every class is a square. The same fact is what makes the odd part clean: for
+odd `ℓ`, `Z_ℓ[G]` is a product of discrete valuation rings (`G` is a 2-group), `Cl ⊗ Z_ℓ = ⊕_χ Cl_χ`, and Mazur–Wiles gives
+`|Cl_χ| = |B_{1,χ^{−1}}|_ℓ^{−1}`. (ii) *Pell / the relative norm* `T(ζ)T(−ζ) = E(ζ²)² − ζ²O(ζ²)²`: the fold is a difference of squares, the norm to
+the next level; it descends ball windows and not the interval (§5⅞). (iii) *Gauss and Jacobi sums*: the AM–GM-extremal (perfectly flat, `|σJ|² = p`)
+elements of `Z[ζ_N]`; they generate the Stickelberger windows, half-size sets with `θ ∈ S`; the interval is not one (`θ_W ∉ S`, §9.4). (iv) *The
+square sieve*: detects squares through Jacobi symbols; the detector does not match "divisible by the `m`-th power of a 255-bit prime through `m`
+distinct degree-one primes". What (i) leaves is the right tool, and it closes a level.
+
+**The lift `[P]`.** Let `𝔭 = (r, ζ_512 − a)`, `𝔭_k = σ_k^{−1}(𝔭) = (r, ζ − a^k)`, `𝔞_W = Π_{k∈W}𝔭_k = 𝔭^{θ_W}` with `θ_W = Σ_{k∈W}σ_k^{−1}` (so
+`T ∈ 𝔞_W ⟺ T(a^k) ≡ 0` for `k ∈ W`). For `s ≤ 9` let `K_s = Q(ζ_{2^s})`, `𝔭^{(s)} = 𝔭 ∩ O_{K_s}` (a degree-one prime above `r`), `ι_s: Cl(K_s) → Cl(K_9)`
+the extension map, `N_s = Σ_{u ≡ 1 mod 2^s} σ_u ∈ Z[G_9]`. Then `N_s[𝔭] = [Π_u 𝔭_u] = ι_s[𝔭^{(s)}]`, `θ_W` commutes with `N_s`, and `θ_W ι_s = ι_s θ_W^{(s)}`
+with `θ_W^{(s)} = Σ_{k∈W} σ^{−1}_{k mod 2^s} ∈ Z[G_s]`. On the `ℓ`-part for odd `ℓ`, `ι_s` is injective (`N_{K_9/K_s} ∘ ι_s = [K_9 : K_s]`, a power of 2).
+Hence
+> **if `𝔞_W` is principal then `θ_W^{(s)} [𝔭^{(s)}] = 0` in `Cl(K_s)[ℓ^∞]` for every `s ≤ 9` and every odd `ℓ`.**
+When `ℓ ∥ h(K_s)`, `Cl(K_s)[ℓ] = F_ℓ` with `G_s` acting through a character `ψ_ℓ`, `[σ_k^{−1}𝔮] = ψ_ℓ(k)^{−1}[𝔮]`, and the condition reads
+`c_ℓ(W)·[𝔭^{(s)}] = 0` with **`c_ℓ(W) = Σ_{k∈W} ψ_ℓ^{−1}(k) mod ℓ`**. By Stickelberger (`θ = Σ_a {a/2^s} σ_a^{−1}` acts on `Cl_ψ` as `B_{1,ψ^{−1}}`) and
+Mazur–Wiles, `ψ_ℓ` is the unique odd character with `B_{1,ψ_ℓ^{−1}} ≡ 0 mod ℓ` (Herbrand–Ribet: the `ω^i`-component of `Cl(Q(ζ_p))[p]` is nontrivial iff
+`p | B_{p−i}`, i.e. iff `p | B_{1,ω^{−i}}`; the convention is checked there).
+
+**The components `[T]`** (harness `o026wp`). `h(K_6) = 17`, `h(K_7) = 359057 = 17·21121`, `h⁻(K_8) = 10449592865393414737 = 17·21121·c₃`, `c₃ = 29102880226241`
+prime, `c₃ ≡ 1 mod 64`; `h⁺(K_s) = 1` for `s ≤ 8` (Weber's problem, Miller 2014 for `s = 8`). For each of `(6, 17)`, `(7, 21121)`, `(8, c₃)` exactly one odd
+`ψ` has `B_{1,ψ^{−1}} ≡ 0 mod ℓ`, and for the prize window `W = {1, 3, 5, 7}`:
+```
+c_17(W) = 9,      c_21121(W) = 18729,      c_{c₃}(W) = 8619613113108        (all nonzero).
+```
+So `θ_W` acts invertibly on all three components; in particular `θ_W ∉ Ann(Cl⁻(K_9)) ⊇ S⁻`, which settles the Stickelberger question of §9.2/§9.4
+(spectral note item 10) without computing `S⁻`: principality of `𝔞_W` is **not** automatic, it is a condition on `r`.
+
+**Theorem (one class computation closes the knife edge at `r`).** If the degree-one prime of `Q(ζ_64)` above `r` is not principal — `[𝔭^{(6)}] ≠ 0` in
+`Cl(Q(ζ_64)) ≅ Z/17` — then `𝔞_W` is not principal for `W = {1, 3, 5, 7}` and all its dilates `jW` (`c_ℓ(jW) = ψ_ℓ^{−1}(j) c_ℓ(W)`), hence by §9.2–9.4 the
+odd prize-ratio window at conductor 512 is **empty at BLS12-381**, and level 512 of B at `r` is closed. The same conclusion follows from `[𝔭^{(7)}]`
+having nonzero 21121-part in `Cl(Q(ζ_128))`, or `[𝔭^{(8)}]` nonzero `c₃`-part in `Cl(Q(ζ_256))`. The class `[𝔭^{(6)}]` is a degree-32 class-group
+computation (PARI `bnfisprincipal`): spectral note item 15. By Chebotarev in the Hilbert class field, the primes `≡ 1 mod 512` whose prime in `Q(ζ_64)`
+is principal have density `1/17`, and those escaping all three tests density `1/(17·21121·c₃) ≈ 10^{−19}` `[D]`: the knife edge is closed by algebra for
+all but a `10^{−19}` fraction of primes, and for `r` itself by one computation.
+
+**Coverage of the all-window form (U) at conductor 512 `[T]`.** Of the `C(256, 4) = 174 792 640` windows, `10 285 568` (`5.88 %`) have `c_17 = 0`,
+`504 064` have `c_21121 = 0`, `132 224` both, and `32 320` all three. The vanishing is structured, not random (the random expectation for all three is
+`10^{−9}`): a vanishing `c_ℓ` means the four values `ψ_ℓ^{−1}(k)` form two antipodal pairs in `μ_{2^j}`, and the only ratios `u` with `ψ_ℓ(u) = −1` for all
+three characters are `u ∈ {−1, −257}`. By stabiliser in `G_9`: `8 064` windows are `⟨−1⟩`-symmetric and `64` are cosets of `{±1, ±257}` — these descend to
+real subfields (`K_9^+`, `K_8^+`) of class number 1, so there `𝔞_W` is principal for **every** prime and the class group can never help; `8 064` are
+`⟨−257⟩`-symmetric and `16 128` are mixed (one antipodal pair, one `−257`-pair) — visible only to the new characters of conductor 512 (`ψ(257) = −1`),
+whose class-group components are not computable. B needs only the interval, which the 17-component alone covers.
+
+**The tree `[D]`.** The first open (U) instance of §9.8 (a rung-10 prime `ℓ`, conductor 1024, a 9-set `Z`, cofactor `(1−ζ)^j`) has the same shape:
+`𝔞_Z` principal only if `c_17(Z)·[𝔭_ℓ^{(6)}] = 0`; `94.12 %` of the 9-sets have `c_17(Z) ≠ 0`, so for every rung-10 prime whose prime in `Q(ζ_64)` is
+non-principal the instance is closed for those `Z`; the remaining 9-sets need the next components. The argument needs the cofactor to be a power of
+`(1−ζ)`, which holds exactly at ratio `≤ 1.125` (slack below `log₂ 12289 = 13.6` bits); from rung 11 on the cofactor is free and the class group says nothing.
+
+**What this changes for B at `r`.** Level 512 was the knife edge (§9.2: proved for 256-bit primes, residue at `b = 254.86`); it is now closed subject to
+one class computation. Levels 1024 to `2^{32}` are untouched: there the cofactor `𝔟` of a failure has norm up to `2^{264}` and its class ranges over all of
+`Cl` (§9.10), so principality is not forced and the components give no condition. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

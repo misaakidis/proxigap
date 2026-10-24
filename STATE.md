@@ -1,3 +1,17 @@
+## 2026-10-24 — Level 512 of B at BLS12-381 reduces to one class in `Cl(Q(ζ_64)) ≅ Z/17` (conditional note §9.11, harness `o026wp`)
+
+**Result `[P]`+`[T]`:** the knife-edge residue (§9.2–9.4: `𝔞_W` principal, `W = {1,3,5,7}`) lifts to the subfields: `𝔞_W` principal ⟹
+`c_ℓ(W)·[𝔭^{(s)}] = 0` in `Cl(Q(ζ_{2^s}))[ℓ]` for every odd `ℓ`, with `c_ℓ(W) = Σ_{k∈W} ψ_ℓ^{−1}(k)` and `ψ_ℓ` the unique odd character with `B_{1,ψ^{−1}} ≡ 0 mod ℓ`
+(Stickelberger / Mazur–Wiles; convention checked on Herbrand–Ribet). For the three computable components `17 | h(Q(ζ_64))`, `21121 | h(Q(ζ_128))`,
+`29102880226241 | h⁻(Q(ζ_256))` (prime): `c = 9, 18729, 8619613113108`, all nonzero. **So: if the degree-one prime of `Q(ζ_64)` above `r` is not
+principal, the odd prize-ratio window at conductor 512 is empty at BLS12-381 and level 512 of B at `r` is closed.** Degree-32 PARI computation,
+lane item 15 (nix shell has PARI/Sage; no PARI on the host). Chebotarev: `1/17` of primes escape the 17-test, `10^{−19}` escape all three.
+Squares taken literally: genus theory vacuous (Weber: `h` odd), Pell = fold, Gauss/Jacobi sums = flat generators of Stickelberger windows,
+square sieve mismatched. All-window (U) at 512: three components cover all but `32 320` of `174 792 640` windows; `8 128` of those descend to real
+subfields (class number 1, principality automatic, class group useless), `24 192` need conductor-512 characters. Levels `≥ 1024` untouched
+(cofactor free). **Do not repeat:** Stickelberger-ideal membership of `θ_W` (settled: acts invertibly on `Cl[17]`); class-group routes above the
+knife edge. The prize is not proved.
+
 ## 2026-10-24 — The powerful-value statement (PV) is not tractable: placement (conditional note §9.10, harness `o026wo`)
 
 **Result `[P]`/`[D]`:** (PV) at conductor `2d` = ternary vector in `𝔞_W` = ternary multiple of the `q`-Pochhammer polynomial `R_W` = Euclidean-short
