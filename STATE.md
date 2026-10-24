@@ -1,3 +1,12 @@
+## 2026-10-24 — The right goal for small-field STARKs (`notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md` §5, harness `o026xs`)
+
+**Result:** two field sizes, two roles: `b_dom` prices accidents, `b_line − λ` (27 bits for 31-bit quintic) prices bad challenges per line. (G0) the
+tube reduction's unpinned factor `n^τ` is the first-order obstacle on small fields (`τ = 1` costs 20 of 27 bits); one bad challenge per agreement set is
+exact `[P]`, so the goal is a constant-loss line-to-set translation (combinatorics). (G1) the crystal binds before the gas on every extension budget
+(KoalaBear EF5: attack 0.463, conjectured 0.427, gas 0.468). (G2) "few accidents" moves δ by `< 10^{−6}` — `[X]` that suggestion; B at the frontier has
+`κ ≈ 1.25–1.46`. Reachable now: proved-or-protected `δ ≤ 1 − ρ − 4.5/b_dom`, n-free, beats Johnson for `b_dom > 21.7` bits: 0.354 on 31-bit fields
+(203 vs 298 queries), 0.430 on Goldilocks; quintic needs `τ = 0`, sextic works for `τ ≤ 2`. The prize is not proved.
+
 ## 2026-10-24 — Ergodic readings: ergodic decomposition = shells (Burnside); `A` has order `N` and `S` is `A²`-invariant so `|S ∩ A^iS|` alternates `|S|, 𝒩`: the lemma is one odd step, not a limit; hard phase = entropy-deficient (`1/κ = 0.398`), the finite twin of the zero-entropy case of measure rigidity (conditional note §9.35, harness `o026xt`)
 
 **Result `[P]`/`[D]`:** time/space averages = count law, prime average, orbit identities; the value at the point `r` is the lemma. Burnside orbit count

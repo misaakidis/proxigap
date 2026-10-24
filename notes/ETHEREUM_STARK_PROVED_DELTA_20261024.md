@@ -66,3 +66,48 @@ therefore keeps Johnson on every 31-bit configuration tested.
   re-modelled in `security.rs`.
 
 The prize is not proved.
+
+## 5. The right goal for small fields (2026-10-24) `[P]` where marked, else `[D]`; harness `o026xs`
+
+On a small-field STARK two field sizes play different roles, and the prize's single `b` hides that. `b_dom` (the prime holding the 2-power domain)
+prices **accidents**: whether a set satisfies the window conditions by arithmetic coincidence. `b_line = e·b_dom` (the challenge field) prices how many
+bad challenges a line may carry: the slack `e·b_dom − λ`, 26–27 bits for a quintic extension of a 31-bit field, 64 for Goldilocks cubic. The soundness
+statement is: for every line, the number of bad challenges is at most `2^{e·b_dom − λ}`. It splits into three parts.
+
+**(G0) A lossless line-to-set reduction — the first-order problem on small fields.** Exactly `[P]`: on one line, two distinct bad challenges cannot share
+an agreement set (if `f₁ + γf₂` and `f₁ + γ′f₂` both agree with codewords on `A`, so do `f₂` and `f₁`, and the pair is jointly close on `A`); so the bad
+challenges are at most the line's distinct agreement sets. The tube reduction then counts those sets by gapped sets with a factor `poly(n) = n^τ` that
+the corpus never pinned (`PRIZE_SYSTEMATIZATION` N4 treats it as slack). At the prize the slack is 127 bits and any `τ ≤ 6` is invisible. On a quintic
+31-bit field the slack is 27 bits and `n^τ` costs `20τ` of them at `n = 2^{20}`: with `τ = 1` even the smallest useful gap fails (needs 34 bits), with
+`τ = 0` it fits (14 bits). Under exact B the sum over agreement-set sizes costs only `log₂(1/g)` bits, because the fold-closed counts are supported on
+`j ≡ 0 mod 2^{v(j)}`; so the goal is a translation of an arbitrary line to the model case with constant loss. It is characteristic-zero combinatorics, not
+arithmetic. The known Johnson-range bound has the same weakness (its error carries a factor of order `n²/q`), which is why proven-security modes on these
+fields need grinding or larger extensions.
+
+**(G1) The crystal, set by the line field.** Fold-closed sets give bad challenges at every prime; the proved attack caps `δ* ≤ 1 − ρ − H(ρ)/(e·b_dom − λ)`
+and the conjectured frontier is `1 − ρ − c*(ρ)/(2(e·b_dom − λ))`. KoalaBear EF5 (ρ = ½): attack 0.463, conjectured 0.427; the gas edge, where accidents
+appear in the random model, is 0.468. So on every extension budget tested the crystal binds before the gas: the extension degree, not the domain
+field, sets how far δ can go (Goldilocks cubic: 0.484 / 0.469, gas 0.484).
+
+**(G2) No accidents, set by the domain field.** At the target gap the arithmetic is Conjecture B with `β = g·b_dom`. "Few accidents" is not a weaker
+goal in any useful sense: the edge where the random count reaches the budget `2^{slack}` and the edge where it reaches 1 differ by less than `10^{−6}` in
+δ at `n = 2^{20}` (`[D]`, `o026xs`). At the conjectured frontier the small-field instances sit just past the transition: `κ = 1.46` (BabyBear quintic),
+`1.43` (KoalaBear EF5), `1.25` (Goldilocks cubic), against `2.51` at the prize. Heights proves only levels `d < 2^{2β}` (about 23 there).
+
+**What is reachable now: the proved-or-protected radius.** The safety note's rule (§7) is independent of `n`: with `β = g·b_dom ≥ 4.5`, heights empties every
+level `d ≤ 512` `[P]` and the first open level, `d = 1024`, costs at least `2^{133}` to exploit, because the lightest accident and the determinant scale
+together `[D]`. Hence
+```
+δ ≤ 1 − ρ − 4.5 / b_dom      beats Johnson iff  b_dom > 4.5/(√ρ − ρ)  (21.7 bits at ρ = ½), for every domain size.
+```
+On 31-bit fields: δ = 0.354 at ρ = ½ (203 queries against Plonky3's 298), 0.604 at ρ = ¼ (96 against 138), 0.729 at ρ = ⅛ (68 against 90). On Goldilocks
+0.430 (158 queries). This is where the theorem helps Ethereum's planned fields — not as a proof at every level (that needs `δ ≤ δ_H(n)`, 0.193 at
+`n = 2^{20}`), but as proof at levels `d ≤ 512` plus lattice hardness above. Its commit phase needs `1/g + log₂(1/g) + τ log₂ n + log₂ log₂ n` bits of slack
+at `g = 4.5/b_dom`: 14 bits with `τ = 0`, 34 with `τ = 1`. Quintic extensions therefore need (G0) settled with `τ = 0`; a sextic extension (57 bits of
+slack) works for any `τ ≤ 2` today.
+
+**The goal, in order.** (G0) a constant-loss line-to-set reduction, combinatorial and field-free; then the proved-or-protected radius `1 − ρ − 4.5/b_dom`
+is available on every Ethereum field with no further arithmetic; (G1) the exact crystal count `c*(ρ)`, also combinatorial, fixes how far an extension
+budget can push δ; (G2) Conjecture B at `κ ≈ 1.25–1.5` is needed only to go beyond the protected radius toward the crystal frontier, and is harder there
+than at the prize because the transition is closer. `[X]` The suggestion in conversation that small fields need "few accidents rather than none" is
+withdrawn: by (G2) it moves δ by less than `10^{−6}`. The prize is not proved.
