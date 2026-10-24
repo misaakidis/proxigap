@@ -1927,6 +1927,43 @@ ternary string whose positions carry `log₂ d` binary digits, folded one binary
 in all `h` re-readings; it is trivially true when one re-reading is the identity (`3 ∈ μ_N`), it is Gelfond's theorem when the readings are
 structured, and at `r` the `h` bases are generic. The prize is not proved.
 
+### 9.33 The lemma as an NP statement: the general problem is NP-complete, the instance is a constant-gap lattice problem below the certificate threshold (2026-10-24) `[P]` for the theorems, `[D]` for the reading
+
+**Definition.** TERNARY-KERNEL: given a prime `p` and an `h × d` matrix `M` over `F_p`, decide whether some nonzero `t ∈ {0, ±1}^d` has `Mt ≡ 0`. The
+accident problem is the instance `M = (a^{ke})_{k∈W, e<d}`; the lemma of §9.29 is its negative answer. Harness `o026xp`.
+
+**Theorem 1 (NP-completeness of the general problem).** TERNARY-KERNEL is in NP and is NP-complete already for `h = 1`.
+*Proof.* Membership: the certificate is `t`, verified with `hd` multiplications modulo `p`. Hardness: reduce EQUAL SUBSET SUM (given positive integers
+`w_1, …, w_d`, are there two disjoint nonempty subsets with equal sums? NP-complete, Woeginger–Yu 1992). Take `p` the first prime above `2Σw_i`
+(polynomially many bits by Bertrand) and `M = (w_1 … w_d)`. A ternary `t ≠ 0` with `Σ t_e w_e ≡ 0 (mod p)` has `|Σ t_e w_e| ≤ Σ w_i < p/2`, so the relation
+holds over `Z`, and `(supp t⁺, supp t⁻)` are disjoint subsets with equal sums, both nonempty because the weights are positive and `t ≠ 0`; conversely two
+such subsets give `t = 1_{S} − 1_{S′}`. ∎ (Checked on 300 random instances by brute force on both sides.) The reduction uses `p` exponential in `d`; for
+`p` polynomial and `h = 1` the problem is in P by dynamic programming over residues, and in general the pseudo-polynomial algorithm costs `d·p^h`.
+
+**Theorem 2 (the instance as a lattice problem, and the certificate threshold).** The accident problem at `(p, N, W)` is the question whether the
+window ideal lattice `𝔞_W ⊂ Z^d`, of determinant `p^h`, contains a nonzero vector of the ternary shape, hence of length `≤ √d`, while its Gaussian
+heuristic is `GH = √(d/2πe)·p^{h/d}`; at the prize ratio `GH/√d = p^{1/64}/√(2πe) = 3.82` at every level (§9.10). The lemma is therefore the negative
+instance of a shortest-vector problem with constant gap `3.82`. Known results: GapSVP with gap `c√d` has coNP certificates (Aharonov–Regev 2005) and
+gap `√(d/log d)` is in coAM (Goldreich–Goldwasser 1998), while GapSVP with any constant gap is NP-hard under randomised reductions (Khot 2005; Haviv–
+Regev 2007 for `2^{(log d)^{1−ε}}`). The threshold `√d` is `22.6` at the first open level and `2^{15.5}` at the prize conductor, against `3.82`. So **a proof
+method that certifies the absence of ternary vectors in every lattice of this shape would put a constant-gap NP-hard problem in coNP (randomised)**:
+any proof of the lemma must use the Vandermonde structure, the complexity-theoretic form of the progression-free no-go of §9.25.
+
+**Proposition 3 (parameters and the family).** At the prize ratio the pseudo-polynomial cost `d·p^h = d·2^{3.98 d}` exceeds exhaustion `3^d = 2^{1.585 d}`;
+the instance is described by `< 300` bits (`p, a, N, h`) while its matrix has `hd log₂ p` bits (`2^{20}` at conductor 1024, `2^{64}` at `2^{32}`): the
+family `L = {(p, a, N, h) : an accident exists}` is a succinct NP language, not sparse (about `2^n` inputs of length `n`), so Mahaney's theorem says nothing
+and its NP-hardness is open. On the positive side the peer's §9.23 shows the search problem is easy at low levels: a planted accident at conductor 512 is
+found in `2^{30}` operations by lattice reduction, so the NP side of the question is cheap there and the coNP side is the prize.
+
+**Reading `[D]`.** Complexity theory places the lemma exactly where the dictionary placed it. The general problem is NP-complete, so no structure-blind
+argument can prove nonexistence in general; the instance has constant gap, below every known certificate threshold by a factor that grows with the
+level; and the one feature that could carry a short proof is the geometric progression, which complexity theory does not see and no theorem uses. The
+cryptographic reading needs the two usual caveats: NP-completeness is worst-case and says nothing about the structured family's average case, and B
+is a truth statement, not a hardness statement, so the deployed protocol is not "based on an NP-complete problem" in the sense of Wolfram's remark
+about Rule 30 inversion; it is based on the conjectured answer to one instance of one.
+
+**Status.** Two theorems and a proposition about the problem's complexity; the lemma itself unchanged. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

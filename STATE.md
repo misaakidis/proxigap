@@ -1,3 +1,12 @@
+## 2026-10-24 — The lemma as NP: TERNARY-KERNEL is NP-complete (reduction from Equal Subset Sum, `h = 1`, `p > 2Σw`); the instance is a constant-gap SVP (gap 3.82) below the coNP certificate threshold `√d` (Aharonov–Regev); any proof must use the progression (conditional note §9.33, harness `o026xp`)
+
+**Result `[P]`/`[D]`:** Theorem 1: ternary kernel of an `h × d` matrix mod `p` is in NP and NP-complete for `h = 1` (certificate `t`; Equal Subset Sum with
+`p > 2Σw` makes the modular relation integral; 300 instances brute-force checked). Theorem 2: the accident problem is GapSVP in `𝔞_W` with gap
+`GH/√d = p^{1/64}/√(2πe) = 3.82` at every level; coNP certificates exist only from gap `c√d` (22.6 at 1024, `2^{15.5}` at `2^{32}`), constant gap is NP-hard
+(Khot), so a structure-blind proof of nonexistence would collapse NP into coNP (randomised): the progression-free no-go in complexity form. Prop 3:
+pseudo-polynomial `d p^h = d 2^{3.98d}` beats nothing; succinct family (`< 300` bits per instance), not sparse, hardness open; search is cheap at low levels
+(§9.23). **Do not repeat:** complexity-theoretic proofs of B for the general matrix problem; "based on NP-completeness" readings of SR. The prize is not proved.
+
 ## 2026-10-24 — Ethereum's STARKs at the proved radius: `HeightsProved` regime in `crystalline`, opt-in heights band in the linter (`notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md`, harness `o026xo`)
 
 **Result:** `δ_H = 1 − ρ − log₂(n/2)/(2b)` with `b` the bits of the prime holding the domain; it beats Plonky3's Johnson setting only when
