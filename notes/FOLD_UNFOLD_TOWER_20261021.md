@@ -1758,6 +1758,47 @@ non-vanishing of odd coefficients of `E_e(−Y)E_o(Y)` for Pell coordinates of a
 descent in the conductor (`S² ` is the same kind of object at `M`), but the induction hypothesis (records of `S²` nonzero) constrains
 `E_e² − Y E_o²`, not `E_e(−Y)E_o(Y)`; the step is not found. The prize is not proved.
 
+### 3.2.46 The open regime as a deformation: symmetric doublings of a quarter-transversal, the record as a value at `w = 2` of a polynomial with unit leading coefficient, and the `2`-adic series around the antipodal point `[P]` + `[D]`
+
+**Correction to §3.2.45 `[X]`.** For `A = S ⊔ iS` the set `S²` is a complete section of `μ_M ∖ {±1}`, i.e. a **one-defect** set at
+conductor `M` (its fold is `μ_(M/2) ∖ {1}`), not a wall set; by §3.2.43(i) all its records are units, so `E_(S²)(−Y)` has unit
+coefficients and the "induction hypothesis one rung down" is empty. The whole difficulty is the choice of square roots, i.e. `S` itself.
+
+**The doubling family `[P]`.** For a finite `S ⊂ μ_N` and an angle `θ` put `D_θ(S) = e^(iθ) S ⊔ e^(−iθ) S`. Then
+`E_(D_θ(S))(X) = Π_(x ∈ S) (1 + c·xX + x²X²)`, `c = 2 cos θ`,
+and the wall two-defect set is the doubling at `θ = π/4` up to rotation: `E_A(X) = E_(D_(π/4)(S))(ζ_8 X)`, since `1 + (1+i)xX + ix²X²`
+becomes `1 + √2·xX + x²X²` under `X ↦ ζ_8^(−1) X`. Expanding the product,
+`e_r(D_θ(S)) = Σ_(j ≡ r (2)) c^j Λ_j^((r))(S)`, `Λ_j^((r)) = Σ_(J ⊂ S, |J| = j) (Π J) · e_((r−j)/2)((S ∖ J)²)`,
+(the points of `J` contribute the linear term, the others the quadratic one), so for odd `r ≤ |S|`
+`a_r(A) = ζ_8^r · √2 · λ_r(2)`, `λ_r(w) := Σ_(l=0)^s Λ_(2l+1)^((r)) w^l`, `s = (r−1)/2`,
+a polynomial in `w = c² = 4cos²θ` of degree `s` with **unit leading coefficient `Λ_r^((r)) = e_r(S)`** (§3.2.45: all records of a
+`μ_4`-transversal are units) and constant term `Λ_1^((r)) = Σ_(x ∈ S) x · e_s(S² ∖ x²) = Σ_(j=0)^s (−1)^j e_(s−j)(S²) p_(2j+1)(S)`,
+a pairing of the (unit) records of the one-defect set `S²` with the Galois orbit `p_(2j+1)(S) = σ_(2j+1)(Σ_(x∈S) x)`. Records of
+`D_θ(S)` for `|r| > |S|` follow from the Hermitian symmetry. **So the wall two-defect record is the value at `w = 2` of `λ_r`, whose
+values at `w = 4cos²θ` are the `r`-records of the other doublings**: `w = 4` is `S ⊔ S`, `w = 0` is the antipodal set `iS ⊔ −iS`
+(all odd records zero), `w = 2` is the two-defect set. A zero record means `2` is a root of `λ_r`.
+
+**The `2`-adic series `[P]`.** Since `v_π(√2) = M/2`, `λ_r(2) = Λ_1 + 2Λ_3 + 4Λ_5 + …` is the expansion of the record around the
+antipodal point `θ = π/2` in the `2`-adically small parameter `c² = 2`: `Λ_(2l+1)` collects the configurations in which exactly
+`2l+1` points of `S` enter linearly. Layer `1` of `a_r` is `(1+i) | Λ_1`; layer `2` is `v_π(Λ_1) ≥ M` together with
+`Λ_1/2 + Λ_3 ≡ 0 (mod 1+i)`; the depth law `(M/2) log₂ M` of the corpus says that for the extremal `S` the first about `½ log₂ s`
+terms of this series cancel and no more. For the middle record `r = |S|`, dividing by the unit `Π S`,
+`λ_(|S|)(w)/ΠS = w^s + D_1(S) w^(s−1) + … + D_s(S)`, `D_t(S) = Σ_(P, Q ⊂ S disjoint, |P| = |Q| = t) (ΠP)(conj ΠQ) ∈ Z[ζ + ζ̄]`,
+a **monic** polynomial with real coefficients (the disjoint `t`-autocorrelations of `S`; `D_0 = 1`, `D_1 = |Σ_(x∈S) x|² − |S|`), and
+`a_mid = unit · Σ_t 2^(s−t) D_t(S) = unit · ∫_0^(2π) Π_(x∈S) (√2 + 2cos(φ + arg x)) dφ/2π`.
+At `N = 16` this is `|Σ_(x∈S) x|² − 1`, nonzero by Lam–Leung (`1` would have to pair with a `−1` that no `x x̄′` with
+`x, x′` in distinct `μ_4`-cosets can supply).
+
+**The fibre at `1` `[D]`.** `Σ_t 2^(s−t) D_t` is a nonnegative integer combination of roots of unity, the configuration `(∅, ∅)`
+contributing `2^s` to the fibre of `1`. By Lam–Leung a zero needs the fibre of `−1` to carry the same weight, i.e. with
+`c_t^± = #{(P,Q) : ΠP = ±ΠQ}` (disjoint, `|P| = |Q| = t`, `c_1^± = 0` since `S` is pair-free and has distinct points),
+`Σ_(t ≥ 2) 2^(−t) (c_t^− − c_t^+) = 1`: the antipodal balanced pairs, weighted by `2^(−t)`, must outweigh the equal ones by exactly
+one. This is one of the `M` sheet-balance equations (the one at the trivial fibre) in the doubling coordinates; whether it alone is
+impossible is open (pairs with `ΠP = −ΠQ` exist from `N = 32` on).
+
+**Status `[D]`.** The wall case of the open regime is: `2` is never a root of `λ_r(w)`, a polynomial of degree `(r−1)/2` with unit
+leading coefficient whose values on `[0, 4]` are the records of the doubling family of `S`. Not proved. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
