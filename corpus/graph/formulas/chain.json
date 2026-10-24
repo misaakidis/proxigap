@@ -1055,7 +1055,7 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "by the tube reduction (DELTA_SANDWICH step 1): translate the line so the model case is f_1 = x^j; the poly(n) counts the lines realising one agreement set (PRIZE_SYSTEMATIZATION N4). Called T1 in the elementary chain and step 0 in the AG chain (08-13)",
+  "holds_when": "MODEL LINE ONLY: derived for f_1 = x^j with deg f_1 = |A| (and f_2 supplying free indices), by the tube reduction (DELTA_SANDWICH step 1; STEP_char0 section 1). For a general line f_1 + gamma f_2 - w = z_A * Q with a cofactor Q of degree < n - m, the conditions relax (STEP_char0 section 1 fence) and the bound for arbitrary lines is the open rich-line statement (G0') for the subspaces top(z_A F[x]_<(n-m)); see notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md section 7 (2026-10-24). The poly(n) counts the lines realising one agreement set (PRIZE_SYSTEMATIZATION N4). Called T1 in the elementary chain and step 0 in the AG chain (08-13).",
   "kind": "INEQUALITY",
   "provenance": [
    {
@@ -1082,7 +1082,7 @@
     "role": "gap length"
    }
   },
-  "verified_how": "stated as proven in both 08-13 chains, citing DELTA_SANDWICH step 1"
+  "verified_how": "stated as proven in both 08-13 chains, citing DELTA_SANDWICH step 1; scope narrowed 2026-10-24 to the model line after re-reading the STEP_char0 section 1 fence (general lines: cofactor not accounted for)"
  },
  "M.piercing_is_a_spectral_window_match": {
   "area": "chain",
