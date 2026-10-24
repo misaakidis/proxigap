@@ -1,3 +1,12 @@
+## 2026-10-24 — Conditional FRI regimes implemented: crystalline, linter, Plonky3-shaped patch (Ethereum note §8, harness `o026xw`); Lean shrinking lemma (`bc810540`)
+
+**Result:** `rust/crystalline/src/security.rs`: `UniqueDecoding`, `JohnsonBound` (proved) + `HeightsConditional` (G0′), `HeightsProtected` (G0′ + lattice),
+`assumptions()`, lattice estimator, (G0′) commit formula summed over rounds, `recommend()` proved-only / `recommend_allowing`; 7 tests. Linter: `CONDITIONAL
+(heights|protected)`, `--assume g0prime|lattice`, `--lattice-exponent`, exit 3. `integrations/plonky3/heights_security.patch` (+README): FRI-only module
+`security/src/heights.rs` for `p3-security` at `9734387`, `git apply --check` OK, 5 standalone tests, not upstreamed. Numbers: BabyBear quintic rate ¼ `δ_P = 0.6044`,
+96 queries, commit 130.9; Goldilocks cubic 205/158; KoalaBear EF4 refused. Lean: `TerminalLean.Chain.Shrink` (one witness size suffices), axioms clean.
+**Next (plan):** Phase 3, the rich-line research on (G0′), gated. The prize is not proved.
+
 ## 2026-10-24 — Conjecture A (structured part) through the fold: the closed-class descent is Littlewood's 2-quotient; `E_T(z)E_T(−z) = E_{T²}(−z²)` makes the fold's `e_m` explicit quadrics in `e(T)`; every isolated two-column zero at `N = 16` (all `t ≤ 8`) and `N = 32` (`t ≤ 7` sample) contains an antipodal pair: no pair-free sporadics (conditional note §9.37, harness `o026xv`)
 
 **Result `[P]`/`[T]`/`[C]`:** A = (A1) coset classification [(M2′) open], (A2) counts [P], (A3) descent-form sporadic clause [C], (A4) closed-class

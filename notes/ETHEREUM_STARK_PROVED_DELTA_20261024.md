@@ -204,3 +204,23 @@ radius"; the query counts and budgets are unchanged as conditional numbers. **Co
 `HeightsConditional`; `SecurityConfig::recommend` and `params` use proved assumptions only (Johnson), and conditional ones need
 `recommend_allowing` / `params_allowing`; the linter's heights band is a `CONDITIONAL` verdict with exit code 3, shown with `--assume g0prime`
 (`--accept-heights` kept as an alias), and no longer returns GREEN. The prize is not proved.
+
+## 8. The conditional regimes as implemented (2026-10-24) `[P]` for the formulas, `[D]`/`[C]` for what they rest on; harness `o026xw`
+
+Three implementations, one arithmetic (`o026xw` pins them together):
+
+| implementation | regimes | default | conditional use |
+|---|---|---|---|
+| `rust/crystalline/src/security.rs` | `UniqueDecoding`, `JohnsonBound` (proved); `HeightsConditional`, `HeightsProtected` (each with `assumptions()`) | `recommend()` / `params()`: Johnson | `recommend_allowing(&[…])`, `params_allowing(&[…])`; a conditional regime is used only when its radius beats Johnson and its commit phase meets `λ` |
+| `linter/stark_lint.py` | GREEN for proved bands; `CONDITIONAL (heights)` and `CONDITIONAL (protected)` | AMBER with a note naming the assumption | `--assume g0prime` (heights), plus `--assume lattice` (protected); exit code 3, never 0 |
+| `integrations/plonky3/heights_security.patch` | `HeightsAssumption { Conditional, Protected }` in a new FRI-only module of `p3-security` | not wired into any protocol | callers opt in; not a `SecurityAssumption` variant because STIR and WHIR need list sizes, which (G0′) does not bound |
+
+**Formulas.** `δ_H = 1 − ρ − (log₂ n − 1)/(2b)`; `δ_P = 1 − ρ − min(log₂ n − 1, L − 1)/(2b)` with `2^L` the first level whose lightest planted accident costs
+`2^λ` (2016 unique-SVP estimate; `L = 10` at 128 bits classically, `11` quantum). Commit phase under (G0′): `e·b − log₂ Σ_rounds (n_i/s_min)·Γ_rung(ρ, g)`
+(Rust and patch; the linter reports one code). **Numbers:** BabyBear quintic, rate ¼, `n = 2^{20}`: `δ_P = 0.6044`, 96 queries against Plonky3's 138, commit
+phase 130.9 bits; Goldilocks cubic, rate ½: 205 (heights) and 158 (protected) against 298, commit 179.0; KoalaBear EF4 refused (line field `2^{124}`); BLS12-381
+rate ½: 143 and 135.
+
+**What a user of these regimes accepts.** `HeightsConditional`: (G0′). `HeightsProtected`: (G0′) and the lattice estimate. Both are stated in the code and in
+every verdict; nothing conditional is selected by default. The Lean statement `mcaBadSet_eq_image_card_eq` (`terminal-lean/TerminalLean/Chain/Shrink.lean`)
+is the proved part of the per-line count that these regimes use. The prize is not proved.

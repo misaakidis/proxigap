@@ -36,9 +36,15 @@ Every verdict is backed by something checkable in this repository:
                    f1 = x^j only (notes/STEP_char0_rigidity_proved_20260812.md 1
                    fence), and the general line is an open rich-line problem
                    (notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md 6-7). Under (G0')
-                   the MCA error is <= 2^(1/g) n^tau / q_line, checked against the
-                   budget (tau default 2). Printed with query counts when
-                   --assume g0prime is given.
+                   (G0') bounds a line's bad challenges by (n / s_min) * Gamma_rung
+                   (one orbit factor times the rung count max_{N <= 1/g} C(N, rho N + 1)),
+                   checked against the budget. Printed when --assume g0prime is given.
+
+  CONDITIONAL (protected)  Exit 3, never 0. delta <= delta_P = 1 - rho - beta_P/log2 p:
+                   heights cover every level below the first level 2^L whose planted
+                   accident costs >= 2^budget to find (2016 unique-SVP estimate, core-SVP
+                   exponent 0.292; beta_P = (L - 1)/2 = 4.5 at 128 bits). Assumes (G0')
+                   and that lattice hardness. Printed with --assume g0prime --assume lattice.
 
   AMBER (gated)    The band [Johnson, unsafe floor): safety here is exactly
                    the open kernel. The printed delta* estimate is the
@@ -137,12 +143,65 @@ def heights_delta(p: int, log2n: int, rho: Fraction):
     return 1 - float(rho) - (log2n - 1) / (2 * log2(p))
 
 
-def heights_budget_bits(p: int, log2n: int, rho: Fraction, delta: Fraction,
-                        ext: int, tau: float) -> float:
-    """ext*log2 p - 1/g - tau*log2 n: the bits left for the budget after the
-    fold-closed count 2^(1/g) and the tube factor n^tau."""
-    g = 1 - float(rho) - float(delta)
-    return ext * log2(p) - 1 / g - tau * log2n
+def _bkz_delta(b: float) -> float:
+    """root Hermite factor of BKZ-b (2016 estimate)"""
+    from math import e, pi
+    return (b / (2 * pi * e) * (pi * b) ** (1 / b)) ** (1 / (2 * (b - 1)))
+
+
+def _bkz_block(d: int):
+    """least BKZ block finding the lightest accident at level d (its norm equals the
+    per-dimension determinant, so beta cancels); None below dimension 61"""
+    if d <= 60:
+        return None
+    ok = lambda b: (b / d) ** 0.5 <= _bkz_delta(b) ** (2 * b - d - 1)
+    if not ok(d):
+        return d
+    lo, hi = 50, d
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if ok(mid):
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo
+
+
+def first_protected_level(budget_bits: int, expo: float = 0.292):
+    """log2 of the first level d = 2^L whose accident costs >= 2^budget to find"""
+    for l in range(6, 41):
+        b = _bkz_block(2 ** l)
+        if b is not None and expo * b >= budget_bits:
+            return l
+    return None
+
+
+def protected_delta(p: int, log2n: int, rho: Fraction, budget_bits: int, expo: float = 0.292):
+    """delta_P = 1 - rho - min((log2 n - 1)/2, (L - 1)/2) / log2 p, or None"""
+    if v2(p - 1) < log2n or log2n < 1:
+        return None
+    L = first_protected_level(budget_bits, expo)
+    if L is None:
+        return None
+    return 1 - float(rho) - min((log2n - 1) / 2, (L - 1) / 2) / log2(p)
+
+
+def g0_line_bits(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int) -> float:
+    """ext*log2 p - log2((n/s_min) * Gamma_rung): the bits left after the (G0')
+    count of a line's bad challenges for one code (no sum over FRI rounds)."""
+    from math import comb
+    n = 2 ** log2n
+    r = float(rho)
+    g = 1 - r - float(delta)
+    rung, N = 1, 2
+    while N <= 1 / g + 1e-12 and N <= n:
+        rung = max(rung, comb(N, round(r * N) + 1))
+        N *= 2
+    s = 1
+    while float(delta) < 0.5 - s / n and s < n:
+        s *= 2
+    orbit = n // s if s < round(r * n) else 1
+    return ext * log2(p) - log2(orbit * rung)
 
 
 def queries_for(delta: float, budget_bits: int, pow_bits: int = 0) -> int:
@@ -184,7 +243,8 @@ def band_edge_delta(n: int, k: int, p: int):
 
 def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
          budget_bits: int, field_name: str = "custom",
-         accept_heights: bool = False, tau: float = 2.0) -> int:
+         accept_heights: bool = False, assume_lattice: bool = False,
+         lattice_exponent: float = 0.292) -> int:
     n = 2 ** log2n
     k = rho.numerator * n // rho.denominator
     if Fraction(k, n) != rho:
@@ -221,6 +281,12 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
         print(f"  FRI queries at {budget_bits} bits: Johnson (Plonky3, eta = sqrt(rho)/20)"
               f" {queries_for(jP3, budget_bits)}, heights {queries_for(dH, budget_bits)}"
               if dH > 0 else "")
+
+    dP = protected_delta(p, log2n, rho, budget_bits, lattice_exponent)
+    Lp = first_protected_level(budget_bits, lattice_exponent)
+    if dP is not None and dH is not None and dP > dH:
+        print(f"protected band: delta_P = {dP:.5f} (heights below level 2^{Lp}, lattice-protected"
+              f" from 2^{Lp} at exponent {lattice_exponent:g}); FRI queries {queries_for(dP, budget_bits)}")
 
     floor_m = unsafe_floor_agreement(n, k, p, ext, budget_bits)
     floor_delta = None
@@ -300,22 +366,37 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
         return 0
 
     if dH is not None and float(delta) <= dH:
-        left = heights_budget_bits(p, log2n, rho, delta, ext, tau)
+        left = g0_line_bits(p, log2n, rho, delta, ext)
         fits = left >= budget_bits
-        g = 1 - float(rho) - float(delta)
         if accept_heights:
             print(f"VERDICT: CONDITIONAL (heights; assumes (G0')) — delta = {float(delta):.5f}"
                   f" <= delta_H = {dH:.5f}.")
             print("  Proved: the set counts equal their characteristic-zero values at every")
-            print("  level (notes/CONDITIONAL_THEOREM_20261022.md 9.2, 9.7).")
-            print("  Assumed (G0'): every line's bad challenges are controlled by those counts;")
-            print("  proved only for the model line f1 = x^j (corpus M.mca_bounded_by_gapped_set_count).")
-            print(f"  Under (G0'): fold-closed count <= 2^{1 / g:.1f}, MCA error <= 2^(1/g) n^{tau:g} / q_line"
-                  f" = 2^-{left:.1f} per code ({'fits' if fits else 'DOES NOT FIT'} the 2^-{budget_bits} budget).")
+            print("  level (notes/CONDITIONAL_THEOREM_20261022.md 9.2, 9.7); bad challenges are")
+            print("  those named by witness sets of one size (terminal-lean Chain/Shrink).")
+            print("  Assumed (G0'): every line's bad challenges number at most (n/s_min) * Gamma_rung;")
+            print("  open for general lines (notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md 6-7).")
+            print(f"  Under (G0'): MCA error <= 2^-{left:.1f} per code"
+                  f" ({'fits' if fits else 'DOES NOT FIT'} the 2^-{budget_bits} budget).")
             return 3
         print(f"note: delta <= delta_H = {dH:.5f}: the heights regime covers this delta under the")
         print("  named assumption (G0') (general-line reduction, open); rerun with --assume g0prime")
         print("  to see it. The verdict below stays AMBER.")
+        print()
+    elif dP is not None and float(delta) <= dP:
+        left = g0_line_bits(p, log2n, rho, delta, ext)
+        fits = left >= budget_bits
+        if accept_heights and assume_lattice:
+            print(f"VERDICT: CONDITIONAL (protected; assumes (G0') and lattice hardness) — delta ="
+                  f" {float(delta):.5f} <= delta_P = {dP:.5f}.")
+            print(f"  Proved: the set counts at every level below 2^{Lp}. Assumed: accidents at levels")
+            print(f"  >= 2^{Lp} cost >= 2^{budget_bits} to find (2016 unique-SVP estimate), and (G0').")
+            print(f"  Under (G0'): MCA error <= 2^-{left:.1f} per code"
+                  f" ({'fits' if fits else 'DOES NOT FIT'} the 2^-{budget_bits} budget).")
+            return 3
+        print(f"note: delta <= delta_P = {dP:.5f}: the protected regime covers this delta under (G0')")
+        print("  and lattice hardness; rerun with --assume g0prime --assume lattice to see it.")
+        print("  The verdict below stays AMBER.")
         print()
 
     print(f"VERDICT: AMBER (kernel-gated) — Johnson <= delta"
@@ -414,8 +495,14 @@ def selftest() -> int:
     good = heights_delta(pm31, 20, Fraction(1, 2)) is None
     ok &= good
     print(f"  [{'ok' if good else 'FAIL'}] M31: no multiplicative 2-power domain, band not applicable")
-    check("Goldilocks cubic budget left at delta_H, n=2^20",
-          heights_budget_bits(pgl, 20, Fraction(1, 2), Fraction(3516, 10000), 3, 2.0), 145.2, 0.2)
+    check("Goldilocks cubic (G0') bits at delta_H, n=2^20",
+          g0_line_bits(pgl, 20, Fraction(1, 2), Fraction(3516, 10000), 3), 188.0, 0.1)
+    good = first_protected_level(128) == 10 and first_protected_level(128, 0.265) == 11
+    ok &= good
+    print(f"  [{'ok' if good else 'FAIL'}] first lattice-protected level: 2^10 classical, 2^11 quantum")
+    pbb, _ = FIELDS["babybear"]
+    check("BabyBear delta_P at n=2^20, rho=1/4", protected_delta(pbb, 20, Fraction(1, 4), 128), 0.6044, 1e-4)
+    check("BabyBear protected queries at rho=1/4", queries_for(protected_delta(pbb, 20, Fraction(1, 4), 128), 128), 96, 0)
 
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
@@ -433,13 +520,14 @@ def main() -> int:
                     "(default: field-specific)")
     ap.add_argument("--budget-bits", type=int, default=128,
                     help="list budget exponent b in 2^-b * q_line (default 128)")
-    ap.add_argument("--assume", action="append", default=[], choices=["g0prime"],
-                    help="print a CONDITIONAL verdict under a named assumption: g0prime = "
-                         "the general-line reduction (G0') of the heights regime; exit code stays 3")
+    ap.add_argument("--assume", action="append", default=[], choices=["g0prime", "lattice"],
+                    help="print a CONDITIONAL verdict under named assumptions: g0prime = the "
+                         "general-line reduction (G0'); lattice = planted-uSVP hardness above the "
+                         "heights levels (protected band, needs g0prime too); exit code stays 3")
+    ap.add_argument("--lattice-exponent", type=float, default=0.292,
+                    help="core-SVP exponent of the lattice estimate (0.292 classical, 0.265 quantum)")
     ap.add_argument("--accept-heights", action="store_true",
                     help="deprecated alias of --assume g0prime")
-    ap.add_argument("--tube-exponent", type=float, default=2.0,
-                    help="polynomial factor n^tau of the tube reduction (default 2)")
     ap.add_argument("--selftest", action="store_true",
                     help="reproduce the audited rows and Lean-anchored numbers")
     args = ap.parse_args()
@@ -458,7 +546,7 @@ def main() -> int:
     ext = args.ext if args.ext is not None else default_ext
     return lint(p, args.log2n, args.rate, args.delta, ext,
                 args.budget_bits, name, args.accept_heights or "g0prime" in args.assume,
-                args.tube_exponent)
+                "lattice" in args.assume, args.lattice_exponent)
 
 
 if __name__ == "__main__":
