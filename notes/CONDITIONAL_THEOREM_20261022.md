@@ -1699,6 +1699,53 @@ problem's own objects.
 
 **Status.** Three exact identifications, no lever. The prize is not proved.
 
+### 9.28 Generalisation and parametrisation: the formulas that appear (2026-10-24) `[P]`/`[T]`/`[D]` as marked
+
+Parameters: digit set `D` with polynomial `D(x) = Σ_{s∈D} x^s`; conductor `N`, any, folded by its divisors; window `W ⊂ Z/N` with window polynomial
+`W_ξ(x) = Σ_{k∈W} ξ_k x^k`; prime `p ≡ 1 mod N`; odd-window fraction `γ = h_o/N`. Harness `o026xj`.
+
+**F1. Designer's law `[P]`.** The knife-edge theorem (§9.2, §9.13) in parameters: the prize-type gap with odd-window fraction `γ` is unconditional iff
+> `b ≥ log₂(N/2)/(4γ)`, equivalently `N ≤ 2^{4γb + 1}`.
+At `γ = 1/128` this is `32 log₂(N/2)` (`480, 608, 736, 864, 992` bits for `N = 2^{16}…2^{32}`), and at `b = 255` the largest unconditional 2-power domain
+is `256`. In words: bits times window fraction must exceed a quarter of the log of the domain.
+
+**F2. Line identity for every alphabet `[P]`.** `Π_{c∈F_p^×} F_D(cξ) = D(1)^{(p−1)|Z(ξ)|} · Res(D, Φ_p)^{d − |Z(ξ)|}`, with `Res(D, Φ_p) = N(D(ζ_p))`. It is
+`±1` iff `D` is Kronecker (a product of cyclotomic polynomials, Mahler measure `1`), and `|Res|^{1/(p−1)} → M(D)` otherwise: **the Mahler measure of the
+alphabet is the growth rate of the direction function along lines.** The problem's alphabets `{0, 1}`, `{0, ±1}`, `{0, 1, 2}` are Kronecker with
+multipliers `2, 3, 3`; the symmetric alphabet of `2m+1` digits is `[2m+1]_x x^{−m}`, multiplier `2m+1`, with digit series
+`2m+1 + (m(m+1)(2m+1)/6) u² π² + …`. Checked at `p = 97`: ternary, five digits and binary give `Res = 1`; the non-Kronecker `{0, 1, 3}` gives
+`Res(1 + x + x³, Φ_97) = 4 222 319 549 905 213` (`log₂ = 51.9`, against `(p−1) log₂ M = 52.9`, `M = 1.4656`), and the line products are `Res^d` exactly.
+
+**F3. The r-adic digits are octave coefficients of powers of the window polynomial `[P]`.** Over the half orbit (pair-free sector) and even `j`,
+> `P_j(ξ) = Σ_{i<d} u_i(ξ)^j ≡ d · Σ_{t≥1} [x^{tN}] W_ξ(x)^j (mod p)`,
+and over the full orbit (set sector) the same with `N` for every `j`. Hence the reach of the transport is the additive order of the window in `Z/N`,
+`j_min(W) = min{j : [x^{tN}] W(x)^j ≠ 0 for some t}`: `2⌈N/(2(2h−1))⌉` for the odd interval, `⌈N/h⌉` for the full interval `[1, h]`, `2^s` for the coset
+`{k ≡ 1 mod 2^s}` (at `N = 64`, windows of size `8`: `6, 8, 8`). The coset windows, which have the exact ternary-preserving descent (§9.24), and the
+intervals, which do not, have reaches of the same order, and both are bounded while the count sits at depth `h·p`.
+
+**F4. Shells for every conductor `[P]`.** For any `N`, with `g = gcd(N, j)`,
+> `C(N, j) = Σ_{m | g} f_m(j)`, `f_m(j) = Σ_{m | m′ | g} μ(m′/m) C(N/m′, j/m′)`, `f_m(j) ≡ 0 (mod N/m)`,
+the exact-stabiliser shells under rotation, with the necklace number `(1/N) Σ_{m|g} φ(m) C(N/m, j/m)` of orbits; and the general shell law: a
+`μ_m`-closed set is bad for `[1, h]` iff its quotient in `μ_{N/m}` is bad for `[1, ⌊h/m⌋]`, for every divisor `m` (checked by enumeration at `N = 12`,
+`p = 97`, `m = 2, 3, 4, 6`). So the whole structure transfers to smooth conductors: the structured family is the unions of `μ_m`-cosets, the shells
+are indexed by the divisor lattice, and the random model is Pascal with quotient-window weights (§9.27 for the 2-power chain).
+
+**F5. The unproved window for every alphabet `[D]`.** For the symmetric alphabet of `2m+1` digits, in constraint bits per spin `β = hb/d`,
+> `log₂(2m+1) < β < ½ log₂(m² d)`,
+the lower edge the Fourier/LLT easy phase (§9.17, §9.19, generalised as a reading), the upper edge heights with Parseval `‖t‖² ≤ m² d` `[P]`; the width is
+`½ log₂(m² d/(2m+1)²) → ½ log₂(d/4)`: at `d = 2^{31}` it is `13.9` bits for ternary and `14.4` for seventeen digits. The alphabet cannot close the window;
+only the dimension can, at `d ≤ (2m+1)²/m²`, i.e. `d ≤ 9`.
+
+**F6. Other fold bases `[T]`/`[D]`.** For conductor `3^n` the coset-sum sector of `μ_3` has the Eisenstein alphabet `{0} ∪ μ_6 ⊂ Z[ζ_3]`, and its direction
+factor `1 + η_6(v)`, `η_6` the Gauss period of `μ_6` in `F_p`, is not a unit (line product far from `1` at `p = 97`): the two-multiplier telescoping of
+§9.24–§9.26 is special to the 2-adic domain, whose sector alphabet `{0, ±1}` is rational. For the group-ring triangle (§9.27) the Frobenius of
+`F_ℓ[F_p^h]` is the dilation by `ℓ`, so the triangle has a Lucas theorem modulo `ℓ` iff `ℓ ∈ μ_N`; at BLS12-381 no prime below `24` lies in `μ_{2^{32}}`
+`[T]`, so there is none modulo any small prime.
+
+**Reading.** Every formula is a theorem about the structure or about the limits, and each confirms the same picture at every parameter value: the
+unconditional region is `b ≥ log₂(N/2)/(4γ)`, the structured family is the divisor lattice, the alphabet enters only through a Kronecker unit
+(ternary) or a Mahler measure (otherwise), and the free shell at the field prime is untouched. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

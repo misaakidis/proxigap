@@ -1,3 +1,14 @@
+## 2026-10-24 — Parametric formulas: designer's law `b ≥ log₂(N/2)/(4γ)`; line identity for every alphabet with the Mahler measure as growth rate; r-adic digits = octave coefficients of window-polynomial powers; shells over the divisor lattice for every conductor (conditional note §9.28, harness `o026xj`)
+
+**Result `[P]`/`[T]`/`[D]`:** F1 `b ≥ log₂(N/2)/(4γ)` ⟺ `N ≤ 2^{4γb+1}` (480…992 bits at `γ = 1/128`; 256 at 255 bits). F2 `Π_c F_D(cξ) = D(1)^{(p−1)|Z|}
+Res(D,Φ_p)^{d−|Z|}`; `Res = ±1` iff `D` Kronecker, else `|Res|^{1/(p−1)} → M(D)` (`{0,1,3}` at 97: `4.2·10^{15}`, log₂ 51.9 vs 52.9); symmetric `2m+1` digits:
+multiplier `2m+1`, second digit `m(m+1)(2m+1)/6·u²`. F3 `P_j(ξ) ≡ d Σ_t [x^{tN}] W_ξ(x)^j` (half orbit, even `j`; full orbit with `N`, all `j`); `j_min` = additive
+order of `W`: odd interval `2⌈N/(2(2h−1))⌉`, full interval `⌈N/h⌉`, coset `{1 mod 2^s}`: `2^s`. F4 for every `N`: `C(N,j) = Σ_{m|g} f_m`, `f_m` by Möbius over
+divisors, `≡ 0 mod N/m`, necklace orbit count; general shell law for every divisor `m` (N = 12 checked): the theory transfers to smooth conductors.
+F5 unproved window `log₂(2m+1) < β < ½log₂(m²d)`, width → `½log₂(d/4)`: no alphabet closes it. F6 3-adic domain: Eisenstein alphabet `{0}∪μ_6`, factor
+not a unit (telescoping special to 2-adic); no prime < 24 in `μ_{2^32}` at `r`. **Do not repeat:** alphabet changes as a lever; smooth-conductor variants
+for their own sake; Mahler-measure growth as evidence. The prize is not proved.
+
 ## 2026-10-24 — SESSION CLOSED (spectral-tower / safety thread). Read `notes/WRITERS_GUIDE_20261024.md` first when writing the papers
 
 **Where things stand.** Proved: exact shell recursion (§9.7), heights + 2-adic bit for every window at `d < 2^{2β}` (§9.2), the `δ`-form `δ ≤ 1 − ρ − log₂(N/2)/(2b)`
