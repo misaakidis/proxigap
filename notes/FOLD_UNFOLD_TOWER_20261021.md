@@ -2594,6 +2594,37 @@ Cayley coefficients of the flips, and layer `2` in this form is `Σ_(m ≥ 1) (�
 the cotangent products of the flip set, whose deviations from `1` are governed by the odd-multiplicity law. The deepest known sections
 make `D` vanish to `92` digits beyond `v_π(K)` at `N = 256`. Q1–Q2 (exact top, growth law) are still running. The prize is not proved.
 
+### 3.2.67 The canonical wall records as alternating sums of cotangent partial products: `2K = Σ_(j ≤ M/2) i^j R_j`, the `(M−1)`-arc as pure Cayley products, and the whole two-defect record inside the algebra of the Cayley units `[P]` + `[D]`
+
+**The `(M−1)`-arc `[P]`.** With `u_l := (1 + ζ^l)/(1 − ζ^l) = i cot(πl/N)` and `R_j := Π_(l=1)^(j−1) u_l` (§3.2.49), the records of the arc
+`{1, ζ, …, ζ^(M−2)}` are pure Cayley products: `[M−1 choose k]_ζ = Π_(l=1)^k (1 + ζ^(−l))/(1 − ζ^l) = ζ^(−k(k+1)/2) R_(k+1)`, so
+`e_k(arc_(M−1)) = ζ^(k(k−1)/2) [M−1 choose k]_ζ = ζ^(−k) R_(k+1)`, a unit for every `k` (the arc is a one-defect set, §3.2.43).
+
+**The canonical wall records `[P]`.** `A_0 = ζ · arc_(M−1) ∖ {ζ^(M/2)}`, and removing one point convolves with `(−i)^s`, so
+`e_k(A_0) = Σ_(j=1)^(k+1) (−i)^(k+1−j) R_j` for every `k`, and for the middle record (`M/2 ≡ 0 (mod 4)`)
+`2K = e_(M/2−1)(A_0) = Σ_(j=1)^(M/2) i^j R_j = −i Σ_(j=1)^(M/2) (−1)^j C_j`, `C_j := Π_(l=1)^(j−1) cot(πl/N)` (`C_1 = 1`):
+**the carry is `−i/2` times the alternating sum of the cotangent partial products.** Check at `N = 16`: `1 − c_1 + c_1c_2 − c_1c_2c_3 =
+−10.055` with `c_j = cot(jπ/16)`, and the symmetric arc `{ζ^a : 0 < |a| < 4} = −i A_0` has middle coefficient `[X³] Π_(a=1)^3 (1 + 2cos(πa/8)
+X + X²) = 8c_1c_2c_3 + 4(c_1 + c_2 + c_3) = 10.055`, so `2K = −10.055 i` from both formulas; §3.2.49's form `c_3 + i c_1 − (1+i) c_2` gives the
+same value. The canonical law of §3.2.59/61 becomes the `τ`-free statement
+`v_2( Σ_(j=1)^(M/2) (−1)^j Π_(l<j) cot(πl/N) ) = 5M/2 − 6` (`N ≥ 128`; `2M` at `N = 64`, `3M/2` at `N = 32`),
+an alternating sum of `M/2` real `2`-adic units with that much cancellation. Expanding `R_j = Π_(l<j)(1 + 2 q_l)` and summing the
+`i`-geometric tails, `2K = −i Σ_(∅ ≠ T ⊂ [1, M/2)) 2^|T| q_T [max T]_i`, `q_T = Π_(l∈T) ζ^l/(1 − ζ^l)`, `[n]_i ∈ {0, 1, 1+i, i}`: the layers of
+the carry by the size of `T`, the singletons giving the window formula of §3.2.49.
+
+**Columns in the same algebra `[P]`.** Removing two points convolves with `h_n(p, q)`, so
+`V_a = ζ^a e_(r−1)(A_0 ∖ ζ^a) = ζ^(a−r+1) Σ_(n ≥ 0) (−1)^n ζ^n h_n(i, ζ^a) R_(r−n)`,
+and the weights are `ρ_F(a) = Π_(b ∈ F∖a) u_(b−a)`. Hence **the entire two-defect wall record is an explicit expression in the Cayley
+units `u_l`**, `a_r(F) = 2K − 2 Σ_(a∈F) ρ_F(a) V_a`, with `K` and `V_a` built from the initial products `R_j = Π_(l<j) u_l` and the weights from
+the difference products `Π_b u_(b−a)`; the relations of the units are `u_(−l) = −u_l`, `u_(l+M) = 1/u_l`, `u_l u_(M−l) = −1`, `u_(M/2) = i`,
+`v_π(u_l − 1) = M − 2^(v_2 l)` with leading digit `1`, and for odd `l`, `u_l + 1 = 2/(π [l]_ζ)`.
+
+**What this gives `[D]`.** Three `τ`-free statements now carry the structured half at two defects: the canonical law in cotangent form,
+the quadratic bound (a window statement, §3.2.64), and the finiteness of the contact between `K` and the weighted column sums. The first
+is the most concrete: an alternating sum of partial products of `2`-adic units whose valuation is `5M/2 − 6`; its digit string from
+`3M/2 − 6` on, `1111110011111111000000…`, is the object to derive next, as the escape digit of the deepest sections is where the
+achievable column patterns and this string part ways. Q1–Q2 are still running. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
