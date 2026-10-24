@@ -3435,6 +3435,38 @@ new object would be a record for a non-abelian splitting (e.g. the characteristi
 `2`-adic depth at the prime `2` of the icosian ring is a different arithmetic (`2` is inert in `Q(√5)`). No part of the prize touches these;
 they are the right generalisation to state, not to pursue now. The prize is not proved.
 
+### 3.2.86 EL2 measured: the first-block Artin–Schreier law is exact on every section, the whole first block is the affine system `K̄ + Σ V̄_x = 0`, the `2 (mod 4)` columns enter at `2M − 4` with the parity of `F_(2 mod 4)` as the first even digit, `ord(B_(j+1) + B_j) = m − 6 − 2⌊j/2⌋`, and the canonical law is the two-digit cancellation `K^((0)) + K_1` with explicit digit strings; the odd columns are exact modulo `π^(M−2)` by the class computation `[T]` + `[P]` + `[D]`
+
+**EL2 (scratch `el2/`) `[T]`.** (2) **First block.** `depth(F) = 3M/2 + ord_s(λ_F² + λ_F)` is exact on `1898/1898`, `2020/2020`, `2060/2060` sections
+below `2M − 4` at `N = 64, 128, 256`, and every section predicted at `≥ 2M − 4` is there (`162, 130, 145`). For all depths `< 2M`:
+`depth(F) = M + ord_π(K̄ + Σ_(x∈F) V̄_x)` (bars = reduction modulo `2`), affine in the indicator of `F`, on `2006 + 2057 + 2090` sections, and
+every section of depth `≥ 2M` has `K̄ + Σ V̄_x = 0`. The `2 (mod 4)` columns equal `2ζ^x(1+ζ^x)(i+ζ^x)/(1 − ζ^(4x))` exactly modulo `π^M`, have
+order `M − 4`, and enter at depth `2M − 4`; the `4 | x` columns vanish modulo `2`. **Depth `= 2M − 4` exactly when `|F_(2 mod 4)|` is odd**
+(`72/72, 21/21, 15/15`), every section at `2M − 2` has it even, and depth `≥ 2M − 4 + j` is `j` further affine conditions on `F_(2 mod 4)` given
+`F_odd`. (1) **Lucas lemma:** `ord_s(B_(j+1) + B_j)(m) = m − 6 − 2⌊j/2⌋` exactly for `j = 1..6`, `m = 8..256`; the pairing `k ↔ k + m/2` and the
+recursion to level `m/2` are confirmed (difference of order `2m − 12`). (3) **The carry:** `K = Σ_(k≥1) w_(r−k) R_k/(1 − ζ^k) = e_r/2` exactly;
+`(v(K); v(K^((0))), v(K_1); v(K^((0)) + K_1); v(K_2)) = (90; 88, 88; 90; 112)`, `(186; 184, 184; 186; 248)`, `(378; 376, 376; 378; 504)` at `N = 128,
+256, 512`. **π-digits from position `3M/2 − 8`:** `K^((0)) = 11000000 11000000 11000000` at every `N`; `K_1 = 11111111 11111111 00000000` at
+`N ≥ 256` (`11111111 01111111 00000000` at `128`); the sum `00111111 00111111 11000000` (digits add modulo `2` inside a window shorter than
+`M`, carries landing `M` positions up). So **the canonical law `v(K) = 3M/2 − 6` is exactly: `K_1` has leading digits `1, 1, 1` at `3M/2 − 8, −7,
+−6`, and `v(K_2) > 3M/2 − 6`.** The `16`-digit run of ones in `K_1` is the same at `N = 256` and `512`: an `N`-independent limit object.
+
+**Theorem (odd columns to `M − 2`) `[P]`.** `V_x = ζ^x[h_(r−1)(1,i,ζ^x) + Σ_(k=1)^(r−1) (−1)^(r−1−k) h_(r−1−k)(1,i,ζ^x) c_k]`, `c_k = e_k(A_0)`,
+`v(c_k) = M − 2^(v_2 k)`. For `j ≡ 2 (mod 4)` the class computation of §3.2.77 gives `h_j(1,i,ζ^x) = [(j+2)/4]_(ζ^(4x)) (1+ζ^x)(i+ζ^x)`, so for odd `x`,
+`v(h_j) = v(1 − ζ^(x(j+2))) − 4 + 2 = 2^(v_2(j+2)) − 2`; with `k = r − 1 − j`, `j + 2 = M/2 − k`, this is `2^(v_2 k) − 2` and the term `h_j c_k` has
+valuation exactly `M − 2` for every `k ≡ 0 (mod 4)`, `k < M/2`. For `k ≡ 2 (mod 4)` (`j ≡ 0`) and odd `k` (`j` odd), `v(h_j) ≥ 0` and `v(c_k) ≥ M − 2`.
+Hence **`V_x ≡ ζ^x h_(r−1)(1,i,ζ^x) (mod π^(M−2))` for odd `x`, with the first correction exactly at `M − 2`** (EL's `30, 62, 126`). The same
+computation for `x ≡ 2 (mod 4)` puts the first correction at `≥ 3M/2 − 5`. So the Artin–Schreier law is `[P]` wherever the carry's digits are
+known to vanish: below `7M/4 − 1` outright (§3.2.83), and through the whole first block modulo `v(K) ≥ M − 2`, which is the carry ladder of
+§3.2.69 (`[T]`; `v(K_1) ≥ M − 2` is not a termwise estimate, since `2q_(M/4) T_(M/4)` alone sits near `M − 8`).
+
+**Where the canonical law stands `[D]`.** `K = K^((0)) + K_1 + K_2 + …` with `K^((0))` proved at `3M/2 − 8` with digits `1, 1, 0, …` (§3.2.85),
+`K_1 = Σ_(l<m) 2 q_l T_l`, `T_l := Σ_(l<k≤r) w_(r−k)/(1 − ζ^k)` the tails of the skeleton sum (the partial-sum ruler of §3.2.69), measured at
+`3M/2 − 8` with a run of `16` ones. The proof to write: the valuations and leading digits of the tails `T_l` by the class of `v_2 l` (the
+same pairing calculus as for the full sum, now with a cut at `l`), the convolution with the ruler `v(2q_l) = M − 2^(v_2 l)`, and `v(K_2) ≥
+3M/2 − 5` (two `q`'s, `v ≥ 3M/2`, times a doubly cut tail). With it: the canonical law, the plateau theorem unconditional, the constants of
+the flag zero below `5M/2 − 6` and known there, and `(K1)` for the mirror-symmetric sections outright. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
