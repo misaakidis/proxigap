@@ -2900,6 +2900,51 @@ distribution on the lattice against the cube. (3) Compute `W(G)`, its `π⁺`-va
 `W_1 = Σ_(a odd<r) |e_a|²` on the deepest sections at `64, 128` (and the `406`-sections at `256`), and the rank over `F_2` of the digit
 matrix of the vectors `(|e_a(G)|² mod 2^j)_a` as `F` varies. The prize is not proved.
 
+### 3.2.74 QT Q1–Q2 measured: the exact tops are `64, 160, 406, 880` at `N = 64..512`, the top hulls are affine pieces of constant depth, no digit is ever genuinely cubic, the last block starts at `3M` and climbs in steps of `4`; the fixed-point law `D(N) = M/2 + 2D(M)` is retracted beyond `N = 256` `[T]` + `[X]` + `[D]`
+
+**Method (experiment session, scratch `qt_top/`, `REPORT_QT.txt`) `[T]`.** An exact digit-by-digit solver on the full record `a_r`, nothing
+truncated: on an affine piece `τ = s_0 ⊕ uG` the `π`-digits of `a_r/2^j mod 2` are `F_2`-polynomials of degree `≤ j` (block 1, `v < 2M`,
+affine; block 2 quadratic; block 3 cubic), built by Möbius interpolation from exact evaluations and validated on random points; a
+depth-first search splits pieces by affine equations, reduces quadratic digits by Dickson's normal form, and branches on a variable for
+cubic ones. Each run partitions the whole cube into affine pieces of known depth, the counts summing to `2^g`.
+
+**Exact tops `[T]`.**
+| `N` | `M` | `d_max` | `D_can` | `(M/2)(log₂M − 1)` | top set |
+|---|---|---|---|---|---|
+| 64 | 32 | 64 | 64 | 64 | all of `S_2` (dim 24); levels `46..62` halving at each step |
+| 128 | 64 | 160 | 154 | 160 | one affine space of dim 40 (= HR's top hull); levels `130..156`, then `160`; every restricted equation affine |
+| 256 | 128 | 406 | 314 | 384 | `2^65` points, 8 affine pieces of dim 62; 5 pieces (`2^70`) survive to `≥ 384`, one of dim 69 entirely at `384` (contains PS's mirror); the others step `388, 392, 396, 404, 406`; nothing reaches `407` |
+| 512 | 256 | 880 | 634 | 896 | `2^116` points, 88 pieces of dims `109–111`; 37 pieces survive to `≥ 768`; all depth `≥ 788` in one affine survivor of dim 141; levels `768 → 880` in steps of `4`, `816` absent |
+
+First genuinely quadratic digit: `332` (`N = 256`), `652` overall and `780` within block 3 (`N = 512`). **No digit is ever genuinely cubic.**
+`v_π(L_3) ≥ 3M` holds identically; on sampled top points `v(L_3) = 444–470` (`256`) and `896–932` (`512`), so the truncation to
+`L_0 + L_1 + L_2` gives the same tops with margins `38` and `16`. At `N = 64, 128` the tops are below `3M`, so `v(L_0 + L_1 + L_2)` is the
+top exactly. All `4518` known `406`-points lie inside the 8 pieces, odd pair sums are equal on each piece, and the top is closed under
+rotation by `i`, under `−1` and under the Galois maps. `D_can = 5M/2 − 6` holds for `N ≥ 128` and fails at `N = 64` (`64`, not `74`).
+(V1)–(V2) re-checked exactly in `Q(ζ)` with rational arithmetic; floating point is useless from `N = 128`.
+
+**Retraction `[X]`.** §3.2.56/§3.2.60 read the pair-sum maximum `(M/2)(log₂M − 1)` as the fixed point of `D(N) = M/2 + 2D(M)` and the
+corpus law. It is exact at `N = 64, 128, 256` (`64, 160, 384`) and **fails at `N = 512`: the exact global maximum is `880 < 896`**, so
+nothing at `N = 512` attains the recursion's value. The excesses over `D_can` are `0, 6, 92, 246`; over `(M/2)(log₂M − 1)` they are
+`0, 0, +22, −16`; in units of `M` the tops are `2, 2.5, 3.17, 3.44`. No law of the form `D_can + c`, `D_can + aM + b` or the fixed point
+fits all four values. What is stable: the leading order `(M/2) log₂ M`, i.e. `m` rungs of `M/2` digits (§3.2.53), with an `O(M)` term of
+either sign.
+
+**Reading for the closing proof `[D]`.** (1) Through `N = 512` the depth structure is a flag of affine subspaces: every digit that
+decides the depth is affine on the current piece or a quadratic form that Dickson's normal form resolves into affine pieces, and the
+cubic layer never decides. This is the shape the budget argument needs: each split costs one dimension, a free digit (identically `0` on
+the piece) costs nothing, a digit identically `1` on the piece ends it, and the top pieces are exactly the places where the first
+non-free digit is identically `1`. (2) The last block starts at `3M` at both `N = 256` and `512` (`384`, `768`) and climbs in steps of `4`,
+the spacing of the odd rung's Frobenius twists: the final climb is a chain of affine conditions on the odd flips, `5.5` steps at `256`
+and `28` at `512`. (3) In the one-unit calculus of §3.2.73 the affine digits are the digits of the twisted partial trace `Σ_(m odd ≤ r)
+σ_m(g_1) e_(r−m)(G)` with the even records frozen at their sign-free residues, the quadratic digits come from the sign parts of the even
+records (themselves linear in `p_1(F)` to first order), and the absence of cubic digits is `v(L_3) ≥ 3M` above the top. (4) **The closing
+statement in these coordinates:** on every affine piece the chain of affine digit functionals `⟨w_d, τ⟩ = c_d` must end in an
+inconsistency, i.e. once the rows `w_d` lie in the span of the earlier rows (after at most `dim` new rows), the carry digits `c_d` must
+violate the induced relation within a bounded number of further digits. The rows are the digits of the columns and of the Galois
+conjugates of the one unit; the constants are the digits of the carry `K`. The energy form `W` of §3.2.73 is the same object one level
+down, built from lower-rung records. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
