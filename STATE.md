@@ -1,3 +1,14 @@
+## 2026-10-24 — The wrap is controlled 2-adically only through the norm budget; the cyclotomic contact is one invariant at every prime (conditional note §9.20, harness `o026wy`)
+
+**Result `[P]`/`[T]`/`[M]`:** contact `c_q(t) = deg gcd(T, Φ_N) mod q`: at `2` it is the depth `= v_2 N(α)` (one root with multiplicity), at split primes
+the accident count (distinct simple roots), at rung-`j` primes a multiple of `f_q`. Budget: `depth + Σ c_q log₂ q ≤ (d/2) log₂ s`, so every unit of depth
+is one bit less for accidents: the knife-edge theorem §9.2 *is* the 2-adic control of the wrap, exhausted above 512 at `r` (depth of a failure at 1024
+`≤ 264`, a `2^{−264}` fraction). Conductor 16: largest accident prime by depth `881, 577, 193, 17, 17, 17` vs `2401/2^m`; depths 5, 6 accident-free. Digits:
+`m_k mod 2 = ⟨supp t, LSB(orbit)⟩ = Σ_j c_j μ_j` (ANF of the LSB pattern paired with the binomial moments); depth `≥ m` kills `μ_j, j < m` only, the LSB
+pattern has full ANF degree (random-like: `c_7` in 53.1% of 648 windows), so no finite depth controls the parity of the wrap, never below depth 4.
+Prime moduli: one budget shared by all primes (coprimality in contact language); the wrap has no structure modulo other primes. **Do not repeat:** 2-adic
+or parity control of wraps; LSB/digit statistics of `a^k mod r`; depth filtrations above the knife edge. The prize is not proved.
+
 ## 2026-10-24 — Aperiodicity, the LLT, and the Gaussian/extreme dividing line (conditional note §9.19, harness `o026wx`)
 
 **Result `[P]`/`[D]`:** the count law is Tao's LLT integral over `(Z/p)^m` with step characteristic function `(1 + 2cos 2πu)/3`; the periodic part of the

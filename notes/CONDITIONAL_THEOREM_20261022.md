@@ -1312,6 +1312,59 @@ easy-phase LLT for bounded `m` at every prime; in the hard phase, where the priz
 function is below the Gaussian scale, and B is the Gaussian-scale cancellation `|S − (1 − 3^d)| < p^m`, which no aperiodicity statement reaches. The
 prize is not proved.
 
+### 9.20 Can the wrap be controlled 2-adically through the depth? The cyclotomic contact at every prime, the resultant budget, and the digits of the wrap (2026-10-24) `[P]`/`[T]`/`[M]`/`[D]` as marked
+
+**Answer.** Through a budget, yes; through a congruence, no. The budget is the product formula on the norm, it is the knife-edge argument of
+§9.2 ("heights plus one 2-adic bit"), and it is exhausted at `r` above conductor 512. The digits of the wrap are the least significant bits of the
+orbit, a functional of maximal ANF degree in the exponent bits, which no finite depth reaches. Harness `o026wy`.
+
+**One invariant at every prime `[P]`.** For `t` pair-free ternary of conductor `N = 2d`, `T(x) = Σ_e t_e x^e`, `α = T(ζ_N)`, define at each prime `q`
+the *cyclotomic contact* `c_q(t) = deg gcd(T mod q, Φ_N mod q)`. At `q = 2`, `Φ_N ≡ (1 + x)^d` and `c_2(t)` is the multiplicity of the root `1`: the
+depth of §9.18, equal to `v_π(α) = v_2 N(α)` (it is `< d` since a nonzero pair-free ternary `T` has odd entries, `T ≢ 0 mod 2`). At `q ≡ 1 mod N`,
+`c_q(t) = #{k ∈ (Z/N)^× : T(a^k) ≡ 0}`, the accidents in the full orbit, distinct simple roots. At `q` of rung `j < n`, `Φ_N mod q` is a product of
+irreducibles of degree `f_q = ord_N(q)` and `c_q(t) ∈ f_q Z`: Frobenius orbits of accidents in `F_{q^f}`. **Depth and accident count are the same
+quantity at two primes**: the ramified contact (one root with multiplicity) and the split contact (many simple roots), the sentence of §9.18 about
+the pole at `x = 1` resolving into distinct frequencies. Checked at `N = 16` `[T]`: depth `= c_2 = v_2 N(α)` for all `6560` vectors (maximum `7`,
+the full sections of §9.2); `c_q ∈ f_q Z` and `c_q ≤ v_q N(α)` for all `5600` odd prime divisors of all norms.
+
+**The budget `[P]`.** `N(α) = Res(T, Φ_N) = ± Π_q q^{v_q}` with `v_q ≥ c_q`, and Parseval plus AM–GM give `|N(α)| ≤ s^{d/2}` for weight `s`. So
+> `c_2(t) + Σ_{q ≡ 1 (N)} c_q(t) log₂ q + (other primes) ≤ (d/2) log₂ s`:
+every unit of 2-adic depth is one bit less for accidents at `r`, and a vector of depth `m` has no accident at any split prime `q > s^{d/2}/2^m`.
+At the knife edge the budget is tight to within one bit and the full section's depth `d − 1` closes it: **the theorem of §9.2 is 2-adic control
+of the wrap, in the only form it exists.** Above the edge the slack is hundreds of bits (§9.2), and the depth of a failure is capped only at the
+slack: at conductor 1024 at `r`, depth `≤ 264` (§9.12, §9.14), which excludes a `2^{−264}` fraction of vectors (depth `≥ m` has density `2^{−m}`,
+`Z[ζ]/π ≅ F_2` at every step). Conductor 16 `[T]`: the largest prime with an accident at depth `m = 0, 1, 2, 3, 4, 7` is `881, 577, 193, 17, 17, 17`
+against the bound `2401/2^m = 2401, 1200, 600, 300, 150, 19`; depth `≥ 1` (even support) alone excludes every prime above `1200`. The knife edge
+in miniature; depths `5, 6` have no accident at all.
+
+**The digits of the wrap `[P]` for the identities, `[T]`/`[M]` for the statistics.** `m_k ≡ S_k mod 2` (`r` odd) and
+`S_k = Σ_e t_e A_{ke} ≡ Σ_{e ∈ supp t} LSB(A_{ke}) mod 2`, so
+> `m_k mod 2 = ⟨s, λ_k⟩` over `F_2`, `s` the support indicator, `λ_k(e)` the least significant bit of the lift of `a^{ke}`:
+the bit sequence of the power generator across the window. In the Möbius (ANF) basis, Lucas gives `C(e, j) ≡ [j ⊆ e]`, so the `j`-th binomial
+moment `μ_j(t) = Σ_{e ⊇ j} s_e mod 2` is the Hasse derivative `D^{(j)}T(1) mod 2`, `depth(t) ≥ m ⟺ μ_j = 0 for all j < m`, and
+> `m_k ≡ Σ_j c_j μ_j(t) mod 2`, `c` the ANF of `λ_k`.
+The depth controls the parity of the wrap iff the ANF of the orbit's LSB pattern is supported on `j < m`: the depth sees the low ANF monomials of
+the exponent bits, the wrap pairs with all of them. The LSB of `e ↦ a^{ke} mod r` is the hard bit of modular exponentiation and its Boolean
+function of the exponent bits has near-maximal degree (results of Lange, Winterhof and Shparlinski on the Boolean degree of the discrete
+exponential and logarithm `[D]`), so the top coefficients are present and no finite depth controls `m mod 2`, let alone the higher digits, which add
+the carries of the adder. Conductor 16 `[T]`: identities exact for all `(t, p, k)`; over the `648` windows the ANF of the LSB pattern is that of a
+random Boolean function of the three exponent bits (`c_7` present in `53.1%`, random `50%`; support inside `j < 4` in `24` windows, random `40.5`),
+so the depth controls the parity in `3.7%` of the windows and never below depth `4`. `[M]` Among the `5376` accidents the parity of `m` is not a
+function of the depth (both parities at depths `0`–`4`; at depth `7`, the full sections, `m` is even because `4` of the `8` lifts at `p = 17` are odd,
+a property of the window and not of `t`); the share of `m = 0` by depth is `1760/3072, 768/1280, 352/640, 96/128, 64/128, 112/128` for
+`m = 0, 1, 2, 3, 4, 7`: deeper vectors have smaller norms and therefore fewer wraps, the budget once more.
+
+**With prime moduli `[P]`/`[D]`.** (i) The contact is one invariant across all primes with one budget, so the primes compete: a failure at `r`
+(`c_r ≥ h` on the window) leaves at most `(d/2) log₂ s − h log₂ r` bits for `2` and every other prime; this is §9.14's coprimality in contact
+language, and it is empty above the edge because the slack is large. (ii) The wrap itself has no prime structure: `m_k r = S_k` is an integer
+attached to `(t, k, r)` through the lifts, which change with `r`; reducing it modulo another prime `ℓ` reads the residues of the lifts modulo `ℓ`,
+a second unstructured sequence, except at `ℓ = 2`, where it reads the LSBs as above. What carries across primes is the depth: `c_2(t)` is a property
+of `t` alone and caps the accidents at *every* prime through the budget. So the whole 2-adic control of the wrap is one sentence: deep vectors are
+small-norm vectors, and small norms have no room for large primes.
+
+**Status.** Budget yes, congruence no; the budget is the knife-edge theorem and ends at conductor 512 at `r`. Nothing moves a level above 512.
+The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
