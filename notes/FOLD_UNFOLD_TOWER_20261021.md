@@ -3023,6 +3023,52 @@ coordinates) and `5000` dense per section, plus coordinates in `{−1..3}`: maxi
 the rule (if any) for the drop or gain in terms of `δ mod 2` and `δ mod 4`. This is the first test of the Boolean constraint above `3M`.
 The prize is not proved.
 
+### 3.2.77 EG3 measured and derived: above `3M` no lattice point exceeds the cube top (`406`, `880`) and none is a zero; the off-cube depth obeys one closed rule, `min(depth(τ), 5M/2 − 4 + v(T_1), 3M − 8 + v(T_2))` with `T_c` the real traces of the moved points; the rule is the window law of the doubled defect, sign-free and section-independent, so the lattice is the cube plus universal perturbations and the Boolean constraint is not the obstruction `[T]` + `[P]` + `[D]`
+
+**Measured (experiment session, scratch `eg3_lattice/`, `REPORT_EG3.txt`) `[T]`.** `N = 256`: the `55` depth-`406` sections and `30` controls
+(`384`–`404`, mirror included); all `252` single moves and `20,000` pair moves per section, `1000` dense and `1000` `{−1..3}` points per
+section with same-`n mod 4` twins; `30` further sections at `314–380` with sparse moves. `N = 512`: `10` sections at `880`, `10` controls
+at `768–876`. Exact cross-checks in `Z[ζ]` agree. **No zero modulo `2^64` anywhere; the maximal lattice depth is `406` at `256` and `880`
+at `512`.** With `S = {a : δ_a odd}`, `θ_a = ζ^a + ζ^(−a)`, `T_1 = Σ_(a∈S, a odd) θ_a`, `T_2 = Σ_(a∈S, a≡2(4)) θ_a`:
+`depth(τ + 2δ) = min(depth(τ), 5M/2 − 4 + v_π(T_1), 3M − 8 + v_π(T_2))`,
+exact on all `1,113,860` sparse moves and `110,000` dense points of the top sections at `256`, and on all `25,080` sparse moves and `1000`
+dense points at `512`. Single moves: `a` odd gives `5M/2 − 2`, `a ≡ 2 (4)` gives `3M − 4`, `4 | a` no change; two odd moves give `5M/2 − 2 +
+2^m`, `m = max(v_2(b−a), v_2(b+a))`, an antipodal pair being neutral; depth is a function of `δ mod 2` on every twin tested. Controls at
+`388` and `396` are lifted by pair moves to `392, 396, 404, 406` and never higher; at `512` only a `780`-control is lifted, to `784`.
+
+**Derivation of the rule `[P]`.** A move `n_a = τ_a + 2δ_a` with `δ_a` odd multiplies `P_τ` by `c_a^(±2)` or `c_a^(±2)·c_a^(…)`, and since
+`c_a ≡ 1 (mod 2)`, `c_a^(±2) − 1 ≡ c_a² − 1 = −4q_a + 4q_a² (mod 8)`. So modulo `8 = π^(3M)`,
+`e_r(τ + 2δ) − e_r(τ) ≡ 4 Σ_(a∈S) [X^r] P_τ · q_a(q_a − 1) = −4 Σ_(a∈S) ζ^a [X^(r−1)] P_τ/(1 + ζ^a X)²`,
+and `P_τ/(1 + ζ^a X)²` is the complete section `A = G ∪ {1, i}` divided by `(1+X)(1+iX)(1+ζ^aX)²` (times `(1 − ζ^aX)` when `a ∈ F`, which
+only adds a term of valuation `≥ M − 4`). By the defect-completion lemma (§3.2.48: `e_k(A)` has `v ≥ M/2` for `k > 0`) the coefficient is
+`≡ ± h_(r−1)(1, i, ζ^a, ζ^a) (mod π^(M/2))`, and with `h_k(1,i) = [k+1]_i`, `1/(1 − ζ^aX)² = Σ (k+1) ζ^(ak) X^k`, `k + 1 ≡ [k even] (mod 2)`,
+`r ≡ 3 (mod 4)`:
+`h_(r−1)(1, i, ζ^a, ζ^a) ≡ (i + ζ^(2a)) [n]_(ζ^(4a)) (mod 2)`, `n = (r+1)/4`,
+against the column `V_a ≡ ζ^a(1 + ζ^a)(i + ζ^a)[n]_(ζ^(4a))`. For odd `a`: `v(i + ζ^(2a)) = v(1 − ζ^(2a + M/2 + M)) = 2`, `v([n]_(ζ^(4a))) =
+v(1 − i^a) − 4 = M/2 − 4`, so **the doubled-defect column has valuation `M/2 − 2 = 2^ν − 2` and the single odd move has depth exactly `2M +
+M/2 − 2 = 5M/2 − 2` for every section** (`318`, `638`). For `a ≡ 2 (4)` the same computation gives `v(i + ζ^(2a)) = 4` and the `2 (mod 4)`
+window one rung down, `3M − 4`. For sums, `ζ^a(i + ζ^(2a))[n]_(ζ^(4a)) = (1−i) i^([a≡3(4)]) ζ^a (1 + ζ^(2a−M/2))/(1 − ζ^(4a))` and
+`(1 + ζ^(2a−M/2))/(1 + ζ^(2a)) ≡ 1 (mod π^(M/2−2))` uniformly in `a`, so modulo `π^(5M/2 − 4 + M/2 − 2)`
+`e_r(τ + 2δ) − e_r(τ) ≡ −4(1 − i) Σ_(a∈S, a odd) i^([a≡3(4)]) ζ^a/(1 − ζ^(2a)) = −4(1−i) Σ_(a∈S, odd) i^([a≡3(4)]) q_(2a)`,
+a **sign-free, section-independent** element. Its valuation for pairs is `v(q_(2a) ± q_(2b)) = 2^(v_2(b−a)) + 2^(v_2(b+a)) − 4`, the same
+as `v(θ_a + θ_b) − 4` (checked for `(1,3), (1,5), (1,7)` by hand), which is the measured pair law; the two linear forms agree in valuation
+on all sparse moves and on dense moves of small valuation, which is the tested range. So the rule holds with `T_1` read either way; which
+form is exact at large `v(T_1)` is open and immaterial.
+
+**What this settles `[D]`.** (1) **The lattice is the cube plus universal perturbations.** Off the cube the record changes by elements that
+do not depend on the section to leading order (the doubled-defect columns, with the ruler `5M/2 − 2, 3M − 4, 7M/2 − 8, …` over the
+rungs), so `depth(n) = min(depth(n mod 2), universal)` except when the universal term hits the section's depth exactly and the digits
+cancel, which is how the `388`-controls are lifted and is the only way a lattice point can beat its cube point. (2) Hence the Boolean
+constraint of §3.2.73 (I5) is **not** what prevents zeros: the Pell torsor on `Z_2^B` has the cube's depth structure, and the reciprocity-
+free statement `e_r(n) ≠ 0` on `Z_2^B` is equivalent in difficulty to `(K1)` on the cube (neither easier nor harder in any test). The
+energy identity remains the sharpest exact tool because it is the only identity that ties the middle record to lower-rung data, not
+because reciprocity is the obstruction. (3) **The tree formulation on `Z_2^B`.** Since `c_a^(2^j) ≡ 1 (mod 2^(j+1))`, `e_r(n) mod 2^(j+1)`
+is a function of `n mod 2^j`; a zero in `Z_2^B` is an infinite nested chain of classes `C_j ⊂ (Z/2^j)^B` on which `e_r ≡ 0 (mod 2^(j+1))`,
+and `(K1)` on the lattice is the finiteness of this tree. Its branching off the cube is governed by the valuations of the real Boolean
+sums `Σ_(a∈S) θ_a = Σ_(a ∈ S ∪ −S) ζ^a`, i.e. by Lucas: `v = min{d : #{a ∈ S ∪ −S : d ⊂ a bitwise} odd}`; the branching inside the cube is
+the column calculus. (4) The deciding digit at the top (`406`, `880`) is never touched by a move: no sparse `T_1, T_2` reaches the top's
+valuation, and no dense point tested did. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
