@@ -3736,6 +3736,55 @@ None of these identifications proves anything by itself; items 2, 4 and 5 are th
 CDD factors, R/NS sectors), item 1 supplies the physical meaning of the record, item 6 explains why `2` and why the smooth domain, and item 7 is
 the setting in which the `Λ`-adic mechanism of §3.2.89 is a boundary–bulk statement. The prize is not proved.
 
+### 3.2.94 Ledger of the session 2026-10-24/25 (§3.2.73–3.2.93): what is proved, what is measured, what is retracted, what is identified; and whether black-hole and holographic physics help `[P]`/`[T]`/`[X]`/`[D]`
+
+**Proved `[P]`.** (1) One-unit calculus: `p_1(G) = (1 − i)γ_F`, `γ_F = γ_0 − (1+i)p_1(F)` a unit, `γ_0 = (1 − ζ^(3M/2+1))/(1 − ζ) = [3M/2 + 1]_ζ` a cyclotomic
+unit; every record is a universal polynomial in the odd conjugates of `γ_F` (§3.2.73, 79). (2) Frobenius law: `σ_m(γ_0) − γ_0 = ζ(1+i)(ζ^(m−1) −
+1)/((1−ζ^m)(1−ζ))` for `m ≡ 1 (4)`, `conj γ_0 = iγ_0`, and `conj(γ_F) − iγ_F = −(1−i)Σ_(a∈F)θ_a`, zero iff `F = −F` (§3.2.79). (3) Pell and reciprocity;
+`e_r` real iff `|F|` odd; the energy identity `|e_r|² = 2Σ_(a<r)(−1)^a|e_a|²`; every depth is even (§3.2.73, 83). (4) The pairing form `e_r(G) =
+iΠ(A″)ζ^(−1)Σ_j e_j(G_e)conj(ζ^j e_(j+1)(A″))` and the circle form `Q_G = ζ_8 Q_(G_e)(θ)Q_(A″)(θ + 2π/N)` (§3.2.80). (5) The lattice is the cube plus
+universal perturbations: a move by `2` changes the record by the doubled-defect column, `≡ (i + ζ^(2a))[n]_(ζ^(4a))`, sign-free (§3.2.77). (6)
+Newton in Frobenius form; `v(Λ_2 − Λ_0) ≥ M/2 + 2`, running law `v(Δ_k) ≥ M/2` with equality at `k ≡ 3 (8)`; `v(γ_F² − i) = M/2` (§3.2.80, 81). (7) The
+carry: `v(K) ≥ M/2 − 1`, then `≥ M/2`, then the skeleton `K^((0)) = M/8 + (1−i)𝔅_ζ` with `v(𝔅_ζ) = M − 8`, i.e. `v(K^((0))) = 3M/2 − 8` (`N ≥ 64`), by the
+Frobenius-twist recursion `(B_4 + B_3)(m) = s^(m/2)(B_4 + B_3)(m/2)` (§3.2.81–83, 85). (8) Columns: odd `x` exact modulo `π^(M−2)`, `2 (mod 4)` exact
+modulo `π^M`, `4 | x` zero modulo `π^(3M/4)` (§3.2.82, 86). (9) The affine range: the depth sets form one affine flag below `5M/2 − 3` (§3.2.81). (10)
+The first-block Artin–Schreier law `depth = 3M/2 + ord_s(λ_F² + λ_F)`, `λ_F = Σ_(x∈F_o)1/(1+t^x)`, with empty kernel, and the rank law of (D1)
+from the two symmetries of `1/β_x` (§3.2.83, 87). (11) Half of P(M): depth exactly `3M/2 − 2` iff the complete factor has odd flip parity (§3.2.81).
+(12) The class-sum law and the mechanism of the `160 → 158` drop (§3.2.76).
+
+**Measured `[T]`.** Exact tops `64, 160, 406, 880`; affine top hulls; no cubic digit; last block from `3M` in steps of `4` (§3.2.74). Canonical law
+`v(K) = 3M/2 − 6` with the digit strings of `K^((0))`, `K_1`, their sum, and `K_2` at `3M/2 + M/2 − 8` (§3.2.86, 88). The canonical recursion carried
+by one piece per rung, the middle by `2C_r` (§3.2.84). `ord_s 𝔟_M = M − 8`, `ord(B_(j+1) + B_j) = m − 6 − 2⌊j/2⌋` (§3.2.84, 86). The class pairings of
+the canonical section as fixed elements with valuations `5M/2 − 6`, `3M − 12`, `7M/2 − 24`, `7M/2 − 12 − 2^(c+1)`, top class `3M − 12` (§3.2.92). The
+recursive energy law `v(W_0) = v(W_1) = 2v(e_(M/4−1))` above `2M − 4` (§3.2.76). The even-flip family attains the global maximum through `256`;
+the top's complete factor is rotation-symmetric; the fold recursion is the lone lower-middle term (§3.2.91). No lattice zero and no lattice
+depth above the cube top to `N = 512` (§3.2.75–77).
+
+**Retracted `[X]`.** The fixed-point law `D(N) = M/2 + 2D(M)` as the law of the maximum (fails at `512`; it is one term of the pairing, §3.2.74,
+91). The stratum-by-stratum energy descent (the cancellation is global, §3.2.84). The reading of the small-`N` lattice scans as a test of the
+Boolean constraint (automatic below `2M` and `3M`, §3.2.75–76). `v(K^((0))) ≥ 3M/4 − 1`, `≥ M − 2` as the best bounds (superseded by the exact
+`3M/2 − 8`).
+
+**Identified `[D]`.** The Λ-adic mechanism: `Λ = Z_2[[s]]`, depth `= μM + a·M/2 − c`, fold `= φ`, Galois `= Γ`, constants `=` pole orders, rulers `=`
+Hasse gains, flip set `=` Haar coefficients times Mazur–Coleman pseudo-measures, readout `=` Artin–Schreier then Witt carries (§3.2.89); the
+smooth-domain form (sections as real trigonometric polynomials with a fixed crossing kernel) and the moduli of kernels with the fold-norm
+(§3.2.78); the bra-ket, spin-cover and McKay readings (§3.2.85); the dictionary of identical formulas (§3.2.93). **Open:** the inconsistency
+lemma beyond the first block, in its sharpest form the bilinear even class `Π_0(G_e, A″)` against the wall factor's odd classes (§3.2.92).
+
+**Do black holes and the holographic universe help? `[D]`.** As tools, no; as the right counting, partly. (a) *The entropy bound is the digit
+budget.* On the dyadic tree (the Bruhat–Tits bulk), the flip set has `M/2^(j+1)` bits at level `j`, shrinking inward, and the data say that
+balancing one more level buys about `M/2` digits (one `ω`). A holographic-type bound "depth `≤ M/2 ×` (number of levels) `+ O(M)`" is exactly
+the budget `(M/2) log₂ M + O(M)` the tops obey; what it needs is the arithmetic statement that no level can be bought twice, which is the
+inconsistency lemma itself. Physics names the inequality; it does not prove it. (b) *Scrambling.* The fold is the doubling map with Lyapunov
+exponent `log 2`; the tower height `log₂ M` is its scrambling time for `M` bits, and the budget reads "half the bits times the scrambling time".
+This is a consistent picture of why the maximal depth is `Θ(M log M)`, not a mechanism for a proof. (c) *Bulk reconstruction.* The record's
+digits at depth `d` are a boundary observable determined by the Haar coefficients up to level `≈ 2d/M`; the inconsistency lemma says the
+carry's fixed unit is not in the "code subspace" generated by the bulk operators of the available levels. The `p`-adic holographic codes
+(Heydeman–Marcolli–Saberi–Stoica) give exact tensor-network statements on this very tree, and the quadratic layer is a bulk interaction;
+if any transfer is possible it is here, as a statement that free bulk fields on the Bruhat–Tits tree give the linear budget and interactions
+add `O(1)` per level. (d) *Black-hole thermodynamics proper* (Hawking, Page curve, area laws of horizons) has no counterpart here: there is no
+horizon, no thermal state, and the "temperature" of the Lee–Yang reading is imaginary. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
