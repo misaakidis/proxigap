@@ -1,3 +1,14 @@
+## 2026-10-24 — Across moduli: the accidents of a ternary vector at all primes are the factorization of its norm; complete table at conductor 16; two dependences, size and class group (conditional note §9.22, harness `o026xa`)
+
+**Result `[P]`/`[T]`/`[D]`:** `v_q N(α) ≥ c_q(t)` at every prime, so B at all moduli is the value distribution of the norm form on ternary vectors and B at `r`
+one fibre. Conductor 16 complete: 69 orbits of `Gal × ⟨ζ⟩` (37 free), 41 norms `≤ 2401`, median 128; accident pairs per orbit and prime are multiples of
+128; product formula exact for 6432 vectors (one orbit has `𝔭² | α` above 17); every rung at once against the descent rate `6560(8/f)q^{−f}`
+(observed/rate 0.875 for `q^f ≤ 300`; `5^4, 41^2, 47^2` within budget, below one orbit, absent). Across primes exactly two dependences: (1) the size law
+(archimedean): only `(17, 97)` ever share a norm, no triples, pairs above 2401 excluded, joint counts below independence because norms are small (320
+vectors `≥ 1649`, AM–GM defect mean 2.85 bits), i.e. size law first then local independence = heights = §9.2/§9.9.2/§9.14, spent at `r` above 512; (2) the
+class group from conductor 64 (§9.11): classes of joint accidents sum to zero. Composite moduli add nothing (budget reads `log M`). **Do not repeat:**
+joint-accident censuses above conductor 16; composite-modulus variants; Cramér-vs-Maier framings beyond the fold tower. The prize is not proved.
+
 ## 2026-10-24 — Why every technique stops at the same place (conditional note §9.21, harness `o026wz`)
 
 **Result `[P]`/`[D]`:** in constraint bits per spin `β = mb/d` (`3.98` at the prize, level-independent) heights decide iff `β > ½ log₂ d`, Fourier/LLT

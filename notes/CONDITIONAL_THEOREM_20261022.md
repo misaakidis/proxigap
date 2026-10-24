@@ -1425,6 +1425,50 @@ theorem, and the designers' rule.
 
 **Status.** The prize is not proved.
 
+### 9.22 Across moduli: a ternary vector is one integer and its accidents at all primes are its factorization; the complete table at the horizon and the two dependences (2026-10-24) `[P]`/`[T]`/`[D]` as marked
+
+**The object `[P]`.** For `t` pair-free ternary of conductor `N`, `α = T(ζ_N)`, the accidents of `t` at every prime at once are the factorization of
+`N(α) = Res(T, Φ_N)`: `v_q(N(α)) ≥ c_q(t)`, with equality unless a prime ideal above `q` divides `α` twice (the window condition vanishing to
+second order), and the primes of rung `j` enter as `f_q`-th powers (§9.20). So "B at all moduli" is one question, the distribution of the values of
+the norm form on ternary vectors, which integers occur and with which factorizations; B at `r` is one fibre, how often `r^h` divides with the `h`
+factors at the prescribed conjugates. Across moduli there are exactly two dependences between primes, and the horizon shows one of them whole.
+Harness `o026xa`.
+
+**The complete table at conductor 16 `[T]`.** `Gal × ⟨ζ⟩` (order `128`) acts on the `6560` vectors: `69` orbits (`37` free of size `128`, `26` of size
+`64`, `4` of size `32`, `2` of size `16`), `41` distinct norm values, all `≤ 2401 = 7^4`, median `128`. On every orbit the number of accident pairs `(t, k)`
+at a split prime is a multiple of `128` (a stabiliser of order `2` pairs the frequencies): the quantum in every per-prime count of §9.16.
+`Σ_q c_q log₂ q + depth = log₂ N(α)` exactly for `6432` vectors; the other `128` (one orbit) have a prime ideal above `17` dividing `α` twice. Every rung
+at once, vectors with `q^f | N(α)` against the descent rate `6560·(8/f)·q^{−f}`: split primes `17, 97, 113, 193, 241, 337, 353, 401, 433, 577, 881`
+with `2560, 512, 512, 256, 128, 128, 256, 128, 128, 128, 128` against `3087, 541, 464, 272, 218, 156, 149, 131, 121, 91, 60`; `f = 2`: `7, 23, 31` with
+`448, 64, 64` against `536, 50, 27`; `f = 4`: `3` with `160` against `162`; `5^4`, `41^2`, `47^2` fit the budget with rates below one orbit and do not occur;
+observed/rate `= 0.875` over the primes with `q^f ≤ 2401/8`. The descent law of §9.6 at every rung and the budget `q^f ≤ 2401` as the knife edge of
+each rung, in one table.
+
+**Dependence one, archimedean, the size law `[P]`+`[T]`.** The only pair of odd primes dividing one norm is `(17, 97)`, one orbit; no vector has three;
+every pair with product of `q^f` above `2401` is excluded exactly. Within the budget the joint counts are below naive independence, `(17, 97)` `128`
+against `200`, `(17, 113)` `0` against `200`, `(7, 17)` `0` against `175`, not because the primes interact but because norms are small: `320` vectors have
+norm `≥ 1649`, and the AM–GM defect `4 log₂ s − log₂ N` averages `2.85` bits. The across-moduli model is therefore a *size law first*, the distribution
+of `log N(α)` at the archimedean place, *and local independence given the size*: the primes see each other only through the integer they must
+multiply to, and at the horizon this can be checked to one orbit and no further. The depth × prime table shows the same corner suppression. This
+is the one across-moduli structure that is a theorem, and it is heights: §9.2 at the edge, §9.9.2 as "at most `⌊32 log₂ s/b⌋` primes per vector"
+(`1` for `d ≤ 2^{15}`, `3` at the prize conductor), §9.14 as coprimality of the cofactor. At `r` the size law is spent above 512: a failure's norm has
+hundreds of bits of slack and every factorization of the slack is allowed.
+
+**Dependence two, the class group `[P]` from §9.11.** From conductor `64` (`h = 17`; conductors `≤ 32` have class number `1`, so the horizon table
+carries no trace of it) the ideal `(α)` is principal, so across moduli the classes sum to zero: a joint accident at primes `q_1, q_2` with window
+patterns `W_1, W_2` and cofactor `𝔟` needs `[𝔞_{W_1}(q_1)] + [𝔞_{W_2}(q_2)] + [𝔟] = 0` in `Cl`. The Frobenius classes of the primes in the Hilbert class
+field couple the admissible frequency patterns across primes; at one prime this is §9.11, and above the knife edge the cofactor class absorbs it (§9.12).
+
+**What across moduli does not give `[D]`.** (i) Composite moduli: an accident modulo `M = Π p_i` is a joint accident at every `p_i` and the budget
+reads `log M`, the same inequality; Reed–Solomon codes over rings are another problem. (ii) A "Rule 30 modulo `q`": the dictionary of §9.16 is a
+dictionary of mechanisms, not a map, and a nonlinear automaton over `F_q` is not our object. (iii) The random model across moduli is Cramér for the
+norm form, independent primes given the size; Maier's lesson is that Cramér fails through small-modulus correlations, and here the small moduli are
+the fold tower, removed exactly by the shell recursion (§9.14); at the horizon no further correlation is visible, and the first open level at `r` is
+beyond any horizon.
+
+**Status.** Across moduli the problem is the factorization statistics of a norm form on ternary vectors; two dependences are theorems (size, class
+group), both exhausted at `r` above 512; the rest is local independence, which is B. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
