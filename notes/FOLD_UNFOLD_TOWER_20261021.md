@@ -2492,6 +2492,38 @@ and sine-weighted divided differences `V[x,y]` over the flipped pairs. The finit
 divided differences of the column function with the flip geometry cannot reproduce the carry's digits beyond a computable depth. Task QT
 measures the exact top and the class tables of `V[x,y]` that this pairing is made of. The prize is not proved.
 
+### 3.2.64 The quadratic coefficients in the window: the class law `v_π(Ψ(x,y)) = M/2 − 4 + 2^(v_2(x−y))` for odd pairs, `M/2 − 3` for mixed pairs, and the quadratic input of the plateau theorem as a window statement `[P]` + `[D]`
+
+**Window form of the level-`(r−2)` column `[P]`.** For the middle record, `n := r − 2 = M/2 − 3 ≡ 1 (mod 4)`, and with the coset
+completion `1/((1−X)(1−iX)) = (1+X)(1+iX)/(1−X⁴)`:
+`h_n(1, i, w) = [M/8]_(w⁴) (w + 1 + i) + i w³ [M/8 − 1]_(w⁴)`, and since `[M/8]_(w⁴) = (1 − w^(M/2))/(1 − w⁴) = (1 − i^x)/(1 − w⁴)` for `w = ζ^x`,
+`G(w) := w · h_n(1, i, w) = (1 − i^x) · P(w)/(1 − w⁴) − i^(x+1)`, `P(w) := i w⁴ + w² + (1+i) w`.
+Expanding at `w = 1 + s′` (`s′ = ζ^x − 1`, `v_π(s′) = 2^(v_2 x)`): `P(w) = 2(1+i) + (3+5i) s′ + (1+6i) s′² + 4i s′³ + i s′⁴` with
+`v_π(3+5i) = M/2` and `1 + 6i` a unit, so `v_π(P(w)) = 2 v_π(s′)`; and `1 − w⁴ = −s′⁴ (1 + O(π^(M−2)))` for odd `x`, so
+`P(w)/(1 − w⁴) = −(1+6i)/s′² + …`. By §3.2.63, `Ψ(x, y) ≡ ζ^(x+y) (G(ζ^x) − G(ζ^y))/(ζ^x − ζ^y) (mod π^(M/2))`.
+
+**Class law `[P]` (window, hence exact wherever the value is `< M/2`).** Using `v_π(ζ^x − ζ^y) = 2^(v_2(x−y))` and
+`v_π((ζ^x − 1) + (ζ^y − 1)) = 2^(v_2(x−y))` (from `[x]_ζ + [y]_ζ = 2(…) + ζ^(min)[|x−y|]_ζ`):
+- both `x, y` odd, `x ≡ y (mod 4)`: the unit parts `−i^(x+1)` cancel and `1 − i^x = 1 − i^y`, leaving `(1 − i^x)(1+6i)(1/s′² − 1/s″²)`;
+  `v_π(Ψ) = M/2 + 2^(v_2(x−y)+1) − 4 − 2^(v_2(x−y)) = M/2 − 4 + 2^(v_2(x−y))` for `2 ≤ v_2(x−y) ≤ m − 2`;
+- both odd, `x ≢ y (mod 4)` (`v_2(x−y) = 1`): the unit parts differ by `2` (deep) and `1 − i^x = ±i(1 − i^y)`, so no cancellation of the
+  leading `1/s²` terms: `v_π(Ψ) = M/2 − 2 = M/2 − 4 + 2^1`, the same formula;
+- one odd, one `≡ 2 (mod 4)`: `1 − i^y = 2` makes `G(ζ^y) ≡ i + O(π^(M−4))`, the odd side keeps its `π^(M/2−2)` part, `v_π(ζ^x − ζ^y) = 1`:
+  `v_π(Ψ) = M/2 − 3`;
+- both `≡ 2 (mod 4)`: `v_π(Ψ) = M − 8 + 2^(v_2(x−y))`.
+Against D8 at `N = 64`: both odd `14, 16, 20` at `v_2(x−y) = 1, 2, 3` (formula `14, 16, 20`), mixed `13` (formula `13`), both `≡ 2 (4)`
+`28, 32, 40` among the "higher classes"; against C2: `min v_π(Ψ) = M/2 − 3` at `N = 64, 128, 256` ✓. (At `v_2(x−y) = m − 1`, i.e. `y = x +
+M/2`, the two nodes share `w⁴` and the class is special: `29` against `28` at `N = 64`.)
+
+**The quadratic input of the plateau theorem `[P]` + `[D]`.** The theorem of §3.2.61 needs `v_π(Ψ(⊇S) ± conj Ψ(⊇S)) ≥ M/2 − 2` and
+`v_π(Ψ(x, M−x)) ≥ M/2 − 2`. Since `conj Ψ(x,y) = −Ψ(M−x, M−y)` and `(M−x, M−y)` is in the same class as `(x, y)` with the same leading
+digit (the window formula depends on `x` only through `x mod 4`, `v_2(x−y)` and the leading digits of `s′, s″`, all preserved by `x ↦ M−x`),
+the symmetrised coefficient gains one digit over the class value, and the class minimum `M/2 − 3` becomes `M/2 − 2`; the self-conjugate
+`Ψ(x, M−x)` falls in the classes `v_2(x − (M−x)) = v_2(2x − M) ≥ 1` with values `≥ M/2 − 2`. So **the quadratic input is a window
+statement**, provable by the computation above, and the plateau theorem rests on a single unproved `τ`-free input, the canonical law
+`D_can = 5M/2 − 6` (measured through `N = 1024`). The same window gives the valuations of the divided differences
+`V[x,y] = (V_x − Ψ(x,y))/ζ^x`, the objects that carry the depth above the plateau (§3.2.63). The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
