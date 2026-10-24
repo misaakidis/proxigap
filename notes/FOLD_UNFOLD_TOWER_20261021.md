@@ -3345,6 +3345,47 @@ by a theorem, and the inconsistency lemma of §3.2.81 is now needed only beyond 
 the pairing form the quarter-block law reads: for `A″` with even flip parity, the depth up to `7M/4 − 2` is determined by `λ_(F″)` alone and
 does not see `G_e` at all. The prize is not proved.
 
+### 3.2.84 EW and EL measured: the energy form is exact but its cancellation is global (the deciding stratum is the top one), so the stratum-by-stratum descent is retracted; in the canonical recursion exactly one piece carries each rung and the middle is carried by `2C_r` alone; the skeleton `K^((0))` reaches `3M/2 − 8` and `ord_s 𝔟_M = M − 8`; the odd columns are exact to `M − 2`, so the Artin–Schreier law holds through the whole first block `[T]` + `[X]` + `[P]` + `[D]`
+
+**EW (scratch `ew_strata/`) `[T]` + `[X]`.** `W = Σ_(j,j′) x_j E_(jj′) conj(x_(j′))` holds exactly on all sections at `N = 32` and on `2000 + 30`,
+`2000 + 165` sections at `64`, `128` (the conjugation sits on the right factor; §3.2.78's `x^†Ex` and the tail term `conj(x_j)x_(j+d)` are to be
+read as `x_j conj(x_(j+d))`); the three ingredients — vanishing alternating autocorrelations of `A″`, the lower energy identity, and
+`c_d(G_e) = Π(G_e)[d ≡ 2 (4)]` with `Π(G_e) = (−1)^(|F_e|+1)` — hold on every section. **Retraction `[X]`:** the partial sums of the strata sit on a
+plateau at `2v(y_2) = 2(M − 4)` and fall to `v(W) = 2·depth − M` only when the last strata enter; the deciding stratum is `m_0 = M/2 − 1` in
+every depth class, so `W` involves every wall record but the last and the cancellation is global. The energy identity stays exact and
+useful as a statement (reality, even depth, §3.2.83 Theorem 2), not as a descent. Class sums of complete sections of `μ_M`: with `ζ_M`,
+`v(Σ_(d≡2(4)) ζ_M^d y_d) = 16, 48, 128` at `M = 16, 32, 64`, sign-free; with the `ζ_N`-twist, minimum `3M/2 − 4`, sign-dependent.
+
+**EL (scratch `el_ladder/`) `[T]`.** (1) All identities of §3.2.79 are exact at `N = 32..256`, including `σ_m(γ_0) − γ_0 = ρ_m` for every odd `m`
+and the conjugation defect `−(1−i)Σ_F θ_a`, which vanishes exactly on the mirror-symmetric sets. (2) The class-sum recursion is exact for all
+`k ≤ M − 2` at `N = 32..512`. **In the canonical recursion exactly one piece attains the minimum at every odd `k`, and the pieces never
+cancel:** `k ≡ 1 (4)`: `v(e_k) = M/2` from `P_1 = (1−i)γ_0(A_k − B_k)` (`A − B` a unit); `k ≡ 3 (8)`: `v = M` from `P_1` with `v(A − B) = M/2`;
+`v_2(k+1) = t ∈ [3, K−3]`: `v = M + 2^(t+1) − 6` from `P_2 = (1−i)R_k` alone, `v(R_k) = v(e_k) − M/2`; **the middle `k = r`: `v = 5M/2 − 6` from
+`P_3 = 2C_r = 2Σ_(j≥1) e^((0))_(r−4j)` alone** (`314` against `384` for `P_1` and `416` for `P_2` at `N = 256`, so `v(A_r − B_r) = 5M/2` for the
+canonical section). Leading digits of `A_k − B_k` at `k = 7, 15, 31` are recorded in the report. (3) The flipped recursion is exact with the
+corrections `ρ_m − (1+i)(p_m − p_1)` (`m ≡ 1`) and `ρ′_m − (1−i)(p_m + p_1)` (`m ≡ 3`); on deep flipped sections the middle is carried by the
+flip-corrected `P_2` while `2C_r` stays at the canonical `5M/2 − 6` and is undercut. (A1) The column congruences of §3.2.82 hold, and the true
+first correction is at `M − 2` for odd `x` (`30, 62, 126`), `3M/2 − 5` for `x ≡ 2 (4)`, while `v(V_x) ∈ {3M/2 − 8, 3M/2 − 6}` for `4 | x`. (A2)
+`v(K) = 32, 90, 186, 378` at `N = 64..512` (`M`, then `3M/2 − 6`), and `v(K − K^((0))) = 32, 88, 184, 376`: **the skeleton `K^((0))` agrees with the
+carry to `3M/2 − 8` and itself has valuation `3M/2 − 8` for `N ≥ 128`, two below `v(K)`.** (A3) `𝔟_16 = 1`, and **`ord_s 𝔟_M = M − 8` for `M =
+32..512`** (`24, 56, 120, 248, 504`), far beyond the proved `M/2 − 3`. (A4) The canonical depth at `N = 32` is `24 = 3M/2` as derived in §3.2.83,
+and all `2^14` sections there have depth `22` or `24`, `8192` each.
+
+**Consequences `[P]` + `[D]`.** (i) The exact form of the bracket, from §3.2.83 (iii) carried to all orders, is
+`𝔟_M = Q² + s^m(B_3 + B_2) + s^(2m)(B_4 + B_3) + …`, `B_j := Σ_(k≡1(4), k<m) 1/β_k^j`, `Q = m/8 + s^m A_3`,
+so `ord 𝔟_M = M − 8` says `B_3 + B_2 = Σ_(k≡1(4), k<m) t^k/β_k³ ≡ 0 (mod s^(m−8))`: a Frobenius-twist identity (pair `k ↔ k + m/2`, `β_(k+m/2) =
+β_k + t^k s^(m/2)`, which reduces it to the class-`1` sums of `t^k/β_k⁴` one level down), the next Lucas lemma to prove. With it,
+`v(K^((0))) ≥ 3M/2 − 8` becomes a theorem, and the canonical law is the cancellation of two digits between `K^((0))` and the `|T| = 1`
+corrections `Σ_l 2q_l Σ_(k>l) w_k/(1 − ζ^k)`, both at `3M/2 − 8`. (ii) In the recursion the canonical law is the single statement
+`v(Σ_(j=1)^(M/8) e^((0))_(M/2−1−4j)) = 3M/2 − 6`: the sum of the lower canonical odd records of class `3 (mod 4)`, each at its ladder value
+`M + 2^(v_2(M/8−j)+3) − 6`, climbs from `2M + 2` to `5M/2 − 6` — the carry ladder of §3.2.69 read inside Newton. (iii) Since the odd columns are
+exact modulo `π^(M−2)` and the carry's digits vanish below relative position `3M/2 − 7` (canonical law; proved below `3M/4 − 1`), **the
+Artin–Schreier law `depth = 3M/2 + ord_s(λ_F² + λ_F)` of §3.2.83 holds for every depth `< 2M − 4`, i.e. on the whole first block**, the
+even flips entering only at `2M − 4` through the `2 (mod 4)` columns (exact there to `3M/2 − 5`). (iv) For flipped sections below the
+canonical depth the middle record is carried by the flip-corrected `P_2`, i.e. by `Σ_m D_m(F) e_(r−m)` with `D_m(F) = p_m(F) − χ(m)p_1(F)`: the
+depth of a deep section is the valuation of a sum of differences of its odd power sums weighted by the even records, which is the
+pairing form of §3.2.80 seen from the `γ`-side. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
