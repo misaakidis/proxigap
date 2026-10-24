@@ -581,6 +581,20 @@ One harness, stdlib plus numpy, runtime under three minutes, docstring with the 
     maximum number of distinct bad challenges, the line attaining it, and the ratio to `n·Γ_rung(ρ, g)`, `Γ_rung = max C(N, ρN + 1)` over `1/ρ ≤ N ≤ 1/g`. Purpose:
     whether any structured line exceeds the corrected (G0′) bound, and whether the `h = 2` product `(n/2)·Γ_rung` persists at `n = 32`. `C(32, m)` sets per size
     make (b) heavy; (a) first.
+18. **The five axes (Ethereum note §12): harness, and the rung census at `n = 32`, exact.** (a) *Harness* (minutes; next free letter at commit time),
+    at `n = 16`, `p = 1073741857`: the orbit law §12.2 on every monomial pencil (`|Bad ∖ {0}| ≡ 0 mod n/gcd(n, a−b)`; the census values 40, 89, 97 as
+    whole orbits); the octave law §12.4 (`Bad_8(ℓ) ⊆ Bad_16(π^*ℓ)` for 200 random lines on `μ_8`, `k_8 ∈ {2, 4}`, every `m_8`); the fold identity §12.5(ii)
+    and Graeffe §12.5(iii) on random words; the divisibility of §12.3 (every challenge of a two-harmonic line with a `μ_M`-periodic witness complement
+    has `M | a − b`); spike lines §12.6 (at least `⌊δn⌋ + 1` bad challenges, the chosen values among them); the 448 closed form (448 distinct
+    `e_1(T) ≠ 0` with `ΠT = (−1)^{τ+1}` in `Z[ζ_16]` at `(k, m) = (8, 10)` and `(4, 6)`, equal to the bad count of `(x^k, x^{k+1} + x^{15})`); the §12.7
+    arithmetic (127.41 / 133.53 and 157.52 / 170.86 bits; prize menu `log₂Γ_per` 124.1 at `a = 8193`, 251.6 at `a = 8192`). (b) *Rung census at `n = 32`*
+    (extends item 17; after 17(a)): for the lines of item 17 and §115's two-term lines with `M ∈ {1, 2, 4}`, `k ∈ {16, 8}`, `h ∈ {2, …, 6}`, give every bad
+    challenge its **rung**, the largest `M` such that some witness complement `T` (`|T| = n − m`) is `μ_M`-periodic. Report per line the counts per rung,
+    split into free (`gN ≤ 2`) and rigid (`gN > 2`) rungs, and the orbit size; report per `(k, m)` the maxima over lines of the total, of the rigid-rung
+    total (does it ever exceed `n`?), and of the ratios to `n + Γ_per` (§12.7 sum form) and `n·Γ_per` (§11 product form). Work in record form (§12.1); for
+    monomial pencils and two-term lines only the low records and `ΠT` enter, so a meet-in-the-middle split `μ_32 = μ_16 ⊔ ζμ_16` should suffice. Primes:
+    `1073741857` (`≡ 1 mod 32`) and BabyBear. Purpose: whether any line carries positions times shapes (refuting the sum form (G0″)) and whether rigid rungs
+    ever carry more than one challenge per point.
 
 ## 6. Status
 

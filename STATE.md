@@ -1,3 +1,13 @@
+## 2026-10-25 — The per-line count across orbits, harmonics, rungs, octaves and folds: positions plus shapes (`notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md` §12; harness requested, spectral note item 18)
+
+**Result `[P]`/`[T]`/`[C]`:** record form (harmonic `x^t` reads `e_j(T)`, `j ∈ [t−m+1, t−k]`, of the disagreement set); five laws proved: orbits (graded
+lines, `Bad ∖ {0}` a union of `μ_{r/gcd(r,a−b)}`-cosets), rungs (window `≈ gN`; two-harmonic witnesses need `M | a−b`, so orbit `≤ N`), octaves
+(`Bad_N(ℓ) ⊆ Bad_n(π^*ℓ)`), folds (`fold_α R_c = R_{c²} fold_{cα}`, Graeffe on witnesses). §10's 448 is the `M = 1` two-term line, a pure shape count (exact,
+`Z[ζ_16]`) — `[X]` "product nearly attained". Sum form (G0″) `n_i + Γ_per` `[C]`: BabyBear quintic 133.5 bits without grinding; at the prize menu it
+reproduces the answer point `a* = 8193`, the product form is one bracket lower. §10 "none in sight" `[X]`: DKT26, Jeronimo, Jo prove per-line bounds
+past Johnson (large/prime characteristic, `n`-exponents 2, `C(γ)`, 6). **Do not repeat:** reading product numerology (`(n/2)·C(8,5)`) as positions
+times shapes without the record form. The prize is not proved.
+
 ## 2026-10-25 — A and B in one framework: the valuation vector of the window element (A: `α ≠ 0`, B: `v_{𝔭_k}(α) = 0`, same statement for the ideals `(0)` and `𝔞_W`); pair peeling `E_T = E_{T′}E_Y(−z²)`, `D(T) = Σ(−1)^{i+i′}e_i(Y)e_{i′}(Y)·[shifted quadrics](T′)`; a pair is the carry `2 = π^d u`; A closes modulo Lemma P (pair-free rigidity) + a torsion count on the pair polynomial; at `r` the carries are units, so the descent conserves B (conditional note §9.43, harness `o026yd`)
 
 **Result `[P]`/`[C]`/`[D]`:** peeling identity checked (300 configurations; §82.3 class peels to its core); pairs = carries; at the 81 split primes

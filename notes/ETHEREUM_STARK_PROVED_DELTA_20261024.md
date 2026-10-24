@@ -283,3 +283,115 @@ adds commit-phase grinding.
 than one bit — so it needs one bit of commit-phase grinding or a sextic extension (158.3 bits at rate ¼). KoalaBear EF5 is 0.2 bits short at rate ¼ and
 fits at ½ and ⅛. Goldilocks cubic 157.5, BLS12-381 173 and up. Radii and query counts are unchanged (96 queries for BabyBear at rate ¼). The previous
 statements "130.9 bits, fits" (§8, §9, the designers' page) are withdrawn. The prize is not proved.
+
+## 12. The per-line count across orbits, harmonics, rungs, octaves and folds (2026-10-25) `[P]` for the laws, `[T]`/`[D]`/`[C]` where marked; harness requested (spectral note item 18)
+
+Setting of §6: `C = RS[F, μ_n, k]`, `n = 2^ν`, `μ_n ⊂ F^×`, `m = ⌈(1−δ)n⌉`, `h = m − k ≥ 1`, **gap `g = h/n`**. A witness `A` has size `m` (§6 Lemma 3,
+`Chain/Shrink`); `T = μ_n ∖ A` is its disagreement set, `τ = |T| = n − m = ⌊δn⌋`. `Bad(ℓ)` is the bad set of the line `ℓ = (f₁, f₂)` and
+`Γ(n; ρ, δ) = max_ℓ |Bad(ℓ)|`. Summary: the five axes are five actions on one object, the record vector of the disagreement set; the gap `g` is
+invariant under all of them; `n` moves only along octaves and folds. The count splits into **positions** (one challenge per point, at most `n`) and
+**shapes** (a function of the gap alone, carried by the largest free rung). Whether they multiply (§11's form) or add is open; every known family adds.
+
+**12.1 The record form `[P]`.** `E_A(z)E_T(z) = Π_{ζ∈μ_n}(1 − ζz) = 1 − z^n`, so `h_j(A) = (−1)^j e_j(T)` for `0 ≤ j < n`, and §6 Proposition 6 reads
+```
+σ_A(x^t)_i = (−1)^j e_j(T),   j = t + i − m + 1,   i = 0, …, h − 1      (all j ≤ n − 1 − k < n).
+```
+The harmonic `x^t` reads the records `e_j(T)` in the window `j ∈ [t − m + 1, t − k]`, and `e_j(T) = 0` off `[0, τ]`. The bottom harmonic `x^k` reads only
+`e_0 = 1` (last row); the top harmonic `x^{n−1}` reads only `e_τ(T) = ΠT ∈ μ_n` (first row). A line is a pair of linear functionals on
+`(e_0(T), …, e_τ(T))`, and `γ` is bad iff some `T` gives `σ(f₁) + γσ(f₂) = 0` with `σ(f₂) ≠ 0`. Orbits, rungs, octaves and folds below act on this vector.
+
+**12.2 Orbits `[P]`.** Let `r | n`, `f₁ ∈ span{x^t : t ≡ a (mod r)}`, `f₂ ∈ span{x^t : t ≡ b (mod r)}`. Then `Bad(ℓ) ∖ {0}` is a union of cosets of
+`μ_{r/gcd(r, a−b)}`. *Proof.* `R_cf(x) = f(cx)`, `c ∈ μ_n`, preserves `C` and moves agreement sets to `c^{−1}A`, so `Bad(R_cf₁, R_cf₂) = Bad(f₁, f₂)`. For
+`c ∈ μ_r`, `R_cf₁ = c^af₁` and `R_cf₂ = c^bf₂`, and `Bad(λf₁, μf₂) = (λ/μ)·Bad(f₁, f₂)`; so `Bad = c^{a−b}·Bad`, and `{c^{a−b} : c ∈ μ_r} = μ_{r/gcd(r,a−b)}`. ∎
+On records, `e_j(cT) = c^j e_j(T)`. A two-harmonic line `(x^a, x^b)` (`r = n`) has orbits of size `n/gcd(n, a−b)`. The Frobenius orbit is §6 Lemma 4.
+**Check `[T]`** (§6 census, `notes/o026_scripts/per_line_20261024/perline2_output.txt`): every maximum is a whole number of orbits plus `[0 ∈ Bad]` —
+`40 = 5·8` at `(15, 13)`, `89 = 11·8 + 1` at `(10, 4)`, `97 = 6·16 + 1` at `(9, 10)`, `17 = 16 + 1` at `(9, 12)`, `5 = 4 + 1` at `(9, 13)`.
+
+**12.3 Rungs `[P]`.** If `T` (equivalently `A`) is a union of cosets of `μ_M`, `M | n`, then `E_T(z) = E_{T^M}(z^M)` with `T^M ⊂ μ_N`, `N = n/M`
+(`Π_{ζ∈μ_M}(1 − cζz) = 1 − c^Mz^M`): the records vanish off multiples of `M`, and `e_{Mj}(T) = ±e_j(T^M)`. A window of `h` consecutive indices holds `⌊h/M⌋`
+or `⌈h/M⌉` multiples of `M`, so **at rung `N` the window has about `gN` entries: the gap is invariant, the window scales with the rung.** Rung `N` is
+**free** when `gN ≤ 2` (at most one condition besides the certificate) and **rigid** when `gN > 2` — the split behind §11's envelope `N ≤ 2/g`. The
+largest free rung is `N* = 2^{⌊log₂(2/g)⌋} ∈ (1/g, 2/g]`.
+**Divisibility.** If `γ ≠ 0` is bad for `(x^a, x^b)` through a witness whose complement is `μ_M`-periodic, then `M | a − b`. *Proof.* Row `i` is
+`±e_{a+i−m+1}(T) ± γ·e_{b+i−m+1}(T)`. If `M ∤ a − b`, at most one of the two indices in each row is a multiple of `M`, so each row's surviving term vanishes,
+hence `σ_A(x^b) = 0`, against §6 Lemma 1. ∎ With 12.2: **a two-harmonic line's orbits are no larger than the rung `N = n/M` its witnesses live on** — a
+rung cannot hold more positions than it has points. The same holds for §115's two-term lines (12.2 with `a − b = M`; `r` and `M` are powers of two, so
+one divides the other and `r/gcd(r, M) ≤ n/M`).
+
+**12.4 Octaves `[P]`.** Let `M | n`, `N = n/M`, `k = M·k_N`, `π(x) = x^M`, and for a line `ℓ` on `μ_N` let `π^*ℓ = (f₁∘π, f₂∘π)` on `μ_n`. At the same `δ`
+(hence the same `ρ` and `g`),
+```
+Bad_N(ℓ) ⊆ Bad_n(π^*ℓ),      so      Γ(N; ρ, δ) ≤ Γ(n; ρ, δ).
+```
+*Proof.* A witness `B` for `γ` gives `A = π^{−1}(B)`, `|A| = M|B| ≥ M⌈(1−δ)N⌉ ≥ m`, on which the member agrees with `c∘π`, `deg ≤ M(k_N − 1) < k`. If
+`f_i∘π` agreed on `A` with some `c_i = Σ_{s<M} x^s c_{i,s}(x^M)`, `deg c_{i,s} < k_N`, then on each fibre `π^{−1}(y) = x₀μ_M` the Vandermonde in `(x₀ζ)^s` gives
+`c_{i,0}(y) = f_i(y)`: a joint agreement on `B`, a contradiction. Lemma 3 shrinks `A` to size `m`. ∎ On records the pullback spreads the vector by `M`
+(`e_{Mj}(π^{−1}T) = ±e_j(T)`). For FRI: round `i` lives on `μ_{n_i}` at the same `(ρ, δ)`, so its per-line count is at most `Γ(n; ρ, δ)`.
+
+**12.5 Folds `[P]`.** Write `f(x) = f_e(x²) + x·f_o(x²)` and `fold_αf = f_e + αf_o` on `μ_{n/2}`.
+(i) `fold_α x^{2u} = y^u`, `fold_α x^{2u+1} = α·y^u`: harmonics move `t ↦ ⌊t/2⌋`, `C_n → C_{n/2}`, and `ρ`, `δ`, `g` are unchanged.
+(ii) `fold_α(R_cf) = R_{c²}(fold_{cα}f)` for `c ∈ μ_n`, since `(R_cf)_e(y) = f_e(c²y)` and `(R_cf)_o(y) = c·f_o(c²y)`: a rotation by `c` before the fold is a
+rotation by `c²` after it, with the folding challenge rotated.
+(iii) On witnesses the fold is Graeffe's root-squaring, `E_T(z)E_T(−z) = E_{T²}(z²)` (`T²` the multiset of squares). For the pencil `(x^m, x^{m−s})` a
+witness has `E_A ≡ 1 + γz^s (mod z^{h+1})` (§6 Proposition 6), hence `E_{A²}(w) ≡ 1 − γ²w^s` for odd `s` and `≡ (1 + γw^{s/2})²` for even `s`
+(`mod w^{⌊h/2⌋+1}`). Odd-gap orbits fold by `γ ↦ −γ²`; for even `s` and `A = −A`, the square root gives the pencil one octave down, which is 12.4 read
+backwards.
+
+**12.6 Positions and shapes.**
+- **Positions `[P]`.** *Spike lines* (the mechanism of ABF26 Lemma 4.16): for `S ⊂ μ_n`, `|S| = τ + 1`, and distinct `γ_t` (`t ∈ S`), the line `f₂ = 1_S`,
+  `f₁ = −Σ_{t∈S} γ_t·1_t` has every `γ_t` bad, with witness `A_t = (μ_n ∖ S) ∪ {t}`: the member vanishes on `A_t`, while a codeword equal to `f₂` on `A_t`
+  vanishes on `m − 1 ≥ k` points, so it is `0 ≠ f₂(t)`. That is `⌊δn⌋ + 1` bad challenges with arbitrary values, at every `δ`, and no symmetry. The orbit
+  lines (§6 Theorem 7) give `n/s` with torus symmetry. Both are one challenge per point, with aperiodic witnesses (rung `N = n`, rigid once `gn > 2`).
+- **Shapes `[P]`/`[T]`.** §115's two-term lines `x^{k+M} + εx^{n−j}`, `x^k`, at windows `h ∈ [M+1, 2M]`, live on the rung `N = n/M ∈ (1/g, 2/g]`, which is `N*`.
+  Their certificates are `∓e_1(Y)`, `Y ⊂ μ_{N*}`, under one root-of-unity condition, so their number depends on the gap alone: of order `3^{N*/2}/N*` (the
+  round note's estimate; exact at fixed size, 113 at `n = 32` and 277,537 at `n = 64`). §11's envelope is `Γ_per = C(N*, (1−δ)N*)` up to floor and ceiling.
+  The set of free rungs changes only when `2/g` crosses a power of two.
+- **`[X]` §10's reading of 448.** §10 reads `448 = (n/2)·C(8, 5)` for `(x^8, x^9 + x^{15})` as "an orbit factor times a rung count" and concludes that the
+  product form "is nearly attained". In record form (12.1, `h = 2`) the rows are `γ(1 + (−1)^τ e_τ(T)) = 0` and `1 − γ·e_1(T) = 0`, so
+  `Bad = {1/e_1(T) : |T| = τ, ΠT = (−1)^{τ+1}, e_1(T) ≠ 0}`: the `M = 1` member of §115's family, a shape count on the top rung `N* = n = 2/g`, with rotation
+  orbits of size 2 only (12.2: `r = 2`). Checked exactly in `Z[ζ_16]` (scratch, one second; the harness of item 18 asserts it): 448 distinct values at
+  `(k, m) = (8, 10)` and at `(4, 6)`. The product `(n/2)·C(8, 5)` is numerology.
+- **Every known family carries positions or shapes, never both `[T]`/`[D]`.** Spike and orbit lines carry positions with one shape; two-term lines,
+  now including the 448 line, carry shapes with orbits of size at most `N*` (12.3); the `n = 16` census does not multiply (§6: 16, not `16 × 6`, at rate ¼,
+  `δ = 0.5625`). For monomial pencils there is a mechanism `[P]`: the certificate is `γ = ±e_s(A)`, and a `μ_M`-periodic part `G` with `M > s` has
+  `e_j(G) = 0` for `0 < j ≤ s`, so `e_s(F ⊔ G) = e_s(F)` — a coarse part can constrain a witness but never changes its challenge.
+
+**12.7 The sum form (G0″) `[C]` and what it would change.** (G0″): every line's bad challenges per FRI round number at most `n_i + Γ_per(δ, g)` —
+positions plus shapes — in place of §11's product `n_i·Γ_per`. It dominates every family above: `113 ≤ 32 + 1,820`, `277,537 ≤ 64 + 10,518,300`,
+`448 ≤ 16 + 8,008`. Over the `R` rounds (`Σ n_i ≈ 2n`) the commit phase has `ext·b + pow − log₂(Σ n_i·Γ_per)` bits under the product and
+`ext·b + pow − log₂(Σ n_i + R·Γ_per)` under the sum; at the protected radius, `n = 2^{20}` (scratch arithmetic, formulas of `o026xw`):
+
+| configuration | `N*` | `Γ_per` | product (§11) | sum (G0″) |
+|---|---|---|---|---|
+| BabyBear quintic, rate ¼, `δ = 0.6044` | 8 | 70 | 127.4 (one grinding bit) | 133.5 |
+| Goldilocks cubic, rate ½, `δ = 0.4297` | 16 | 11,440 | 157.5 | 170.9 |
+
+At the prize menu (`n = 2^{20}`, rate ½, per-line budget `2^{128}`, §115(d)) the sum form with the envelope is safe exactly from `a* = 8193`
+(`log₂Γ_per = 124.1`; at `a = 8192` it is 251.6) — **the round note's answer point**. The product form is safe only from `a = 16385` (`124.1 + 20 > 128`),
+one bracket lower. So the choice of form moves the certified point by one bracket at the prize and decides the grinding bit at 31-bit fields. The code,
+linter and Plonky3 patch keep §11's product form.
+
+**12.8 Radius rungs are gap octaves `[D]`.** The shape term changes only where rung `N` becomes free, at `δ_N = 1 − ρ − 2/N`. A step from a radius `δ₁`
+to `δ > δ₁` costs at most `ε_C(δ₁) + ε_C(δ)(1−δ₁)^t + (1−δ)^t` (union bound over "the folded word is `δ₁`-close" and its complement; to be checked against a
+published FRI soundness theorem before use), so the outer radius needs MCA only to precision `2^{−λ}(1−δ₁)^{−t}`. A ladder from the last proved radius to
+the target therefore puts its steps at the `δ_N`, and each step asks least precision where the shape term is largest.
+
+**12.9 The literature in these terms, and a correction `[X]`.** `[X]` §10: "No proof of (G0′) for general lines exists, and none is in sight." The first
+half stands. The second is withdrawn: 2026 papers prove per-line bounds past the Johnson radius for general lines. Read from the abstracts, except
+Jeronimo, read in full; the PDF of ePrint 2026/2056 could not be retrieved, so its characteristic threshold and constants are not checked:
+- Dao–Kominers–Thaler, ePrint 2026/2056: a first-derivative threshold `a₁(ρ) < √ρ`; list size `O_ρ(n/η²)` and MCA error `O_ρ(n²/(qη⁴))` at agreement
+  `a₁(ρ) + η`; higher derivatives up to capacity; past Johnson in sufficiently large characteristic; arbitrary domains; the Johnson-regime MCA bound improved
+  to `O(n/(qη³))` in every characteristic; formalized in ArkLib.
+- Jeronimo, ECCC TR26-169, Theorem 1.2: fixed gap `γ`, prime `q ≥ n`, `n ≥ n₀(γ)`, any domain: at most `n^{C(γ)}` bad parameters per line, MCA error
+  `n^{C(γ)}/q` with no proximity loss; constants effective but not optimized; small-field MCA left open.
+- Jo, ePrint 2026/1432: `O_{r,h}(K⁶)` bad parameters per line at the first agreements past Johnson (`K` the dimension).
+- Dao–Kominers–Thaler–Zheng, ePrint 2026/2424: proximity gaps past Johnson fail over binary fields.
+
+In 12.6's terms the proved per-line bounds have `n`-exponent 1 at Johnson (`O(n/η³)`), 2 at the first derivative (`O(n²/η⁴)`), 6 just past Johnson in
+Jo's parametrization, and `C(γ)` up to capacity. Spike lines force exponent at least 1. (G0′) and (G0″) say the exponent stays 1 at every rung, with all
+gap dependence in the shape term. None of these results covers the 31-bit quintic configurations (Jeronimo needs a prime line field; the characteristic
+condition of 2026/2056 is unchecked), so §10's gate stays not passed and the regimes stay conditional.
+
+Requested from the experiment lane (spectral note item 18): a harness for 12.1–12.6 and the 448 closed form, and a rung census at `n = 32` testing whether
+any line carries positions times shapes (which would refute (G0″)) and whether rigid rungs ever carry more than one challenge per point. The prize is
+not proved.
