@@ -265,3 +265,21 @@ regime. The regimes stay conditional, as implemented (§8–§9): nothing condit
 protected regime also names the lattice estimate. What is proved and machine-checked on this thread is the exact per-line reduction (one witness size,
 `Chain/Shrink`), together with the set counts (heights), the orbit lines and the model line. Larger censuses are requested from the experiment lane
 (spectral note item 17). The prize is not proved.
+
+## 11. Correction to §9–§10: the structured term must reach `N = 2/g`, and the `n = 16` binomial result is a small-conductor coincidence (2026-10-24) `[X]` + `[D]`
+
+`[X]` §9 bounds the structured part of a line's bad challenges by rungs `N ≤ 1/g`. The round note's two-term lines reach further: by §116(a) the lines
+pierced by `μ_M`-periodic sets exist for every window `h ≤ 2M`, so periodic witnesses occur with `N = n/M` up to `2/g`, and §115(c) counts them exactly —
+113 bad challenges at `n = 32` (against 49 for the best coordinate line), 277,537 at `n = 64` (against the coordinate staircase 6,561). `[X]` §10's
+"away from capacity, twisting a monomial line never adds a bad challenge" is the conductor-16 coincidence the round note already retracted (§115(c):
+"true at `n = 16` only because `3^{n/2M}/(n/M) ≈ 10` there"); §116(c) shows the periodic family is extremal over all `17^7` lines at `n = 16`.
+
+**Corrected (G0′) `[C]`:** every line's bad challenges per FRI round number at most `n_i·Γ_per(δ, g)`, `Γ_per = max C(N, (1−δ)N)` over `N = 2^j ≤ 2/g` — one full
+factor of `n_i` times the periodic envelope, which dominates every known structured family (`58,240 ≥ 113` at `n = 32`, `673,171,200 ≥ 277,537` at `n = 64`,
+`128,128 ≥ 448` for §10's binomial line). Code, linter and the Plonky3 patch use it; a `commit_pow_bits` parameter (`--commit-pow-bits` in the linter)
+adds commit-phase grinding.
+
+**Consequences (harness `o026xw`).** At the protected radius BabyBear quintic keeps 127.7, 127.4 and 127.7 bits at rates ½, ¼ and ⅛ — under 128 by less
+than one bit — so it needs one bit of commit-phase grinding or a sextic extension (158.3 bits at rate ¼). KoalaBear EF5 is 0.2 bits short at rate ¼ and
+fits at ½ and ⅛. Goldilocks cubic 157.5, BLS12-381 173 and up. Radii and query counts are unchanged (96 queries for BabyBear at rate ¼). The previous
+statements "130.9 bits, fits" (§8, §9, the designers' page) are withdrawn. The prize is not proved.

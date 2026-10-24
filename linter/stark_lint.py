@@ -36,10 +36,11 @@ Every verdict is backed by something checkable in this repository:
                    f1 = x^j only (notes/STEP_char0_rigidity_proved_20260812.md 1
                    fence), and the general line is an open rich-line problem
                    (notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md 6-7). Under (G0')
-                   (G0') bounds a line's bad challenges by n * Gamma_rung (one full factor
-                   of n, as in the published floor(delta n) lower bound, times the rung
-                   count max C(N, rho N + 1) over rungs 1/rho <= N <= 1/g), checked against
-                   the budget. Printed when --assume g0prime is given.
+                   (G0') bounds a line's bad challenges by n * Gamma_per (one full factor
+                   of n, as in the published floor(delta n) lower bound, times the periodic
+                   envelope max C(N, (1-delta) N) over N <= 2/g, which dominates the known
+                   two-term and periodic lines, round note 115-116), checked against the
+                   budget plus --commit-pow-bits. Printed when --assume g0prime is given.
 
   CONDITIONAL (protected)  Exit 3, never 0. delta <= delta_P = 1 - rho - beta_P/log2 p:
                    heights cover every level below the first level 2^L whose planted
@@ -188,17 +189,18 @@ def protected_delta(p: int, log2n: int, rho: Fraction, budget_bits: int, expo: f
 
 
 def g0_line_bits(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int) -> float:
-    """ext*log2 p - log2(n * Gamma_rung): the bits left after the (G0') count of a line's
-    bad challenges for one code (no sum over FRI rounds). Rungs N >= 1/rho, where rho*N
-    is an integer, with N <= 1/g contribute C(N, rho N + 1)."""
-    from math import comb
+    """ext*log2 p - log2(n * Gamma_per): the bits left after the (G0') count of a line's
+    bad challenges for one code (no sum over FRI rounds, no grinding). Gamma_per is the
+    periodic envelope max C(N, (1-delta) N) over N = 2^j <= 2/g (round note 115-116)."""
+    from math import comb, floor, ceil
     n = 2 ** log2n
     g = 1 - float(rho) - float(delta)
-    rung, N = 1, rho.denominator
-    while N <= 1 / g + 1e-12 and N <= n:
-        rung = max(rung, comb(N, int(rho * N) + 1))
+    gamma, N = 1, 2
+    while N <= 2 / g + 1e-12 and N <= n:
+        x = (1 - float(delta)) * N
+        gamma = max(gamma, comb(N, floor(x)), comb(N, ceil(x)))
         N *= 2
-    return ext * log2(p) - log2(n * rung)
+    return ext * log2(p) - log2(n * gamma)
 
 
 def queries_for(delta: float, budget_bits: int, pow_bits: int = 0) -> int:
@@ -241,7 +243,7 @@ def band_edge_delta(n: int, k: int, p: int):
 def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
          budget_bits: int, field_name: str = "custom",
          accept_heights: bool = False, assume_lattice: bool = False,
-         lattice_exponent: float = 0.292) -> int:
+         lattice_exponent: float = 0.292, commit_pow_bits: int = 0) -> int:
     n = 2 ** log2n
     k = rho.numerator * n // rho.denominator
     if Fraction(k, n) != rho:
@@ -363,7 +365,7 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
         return 0
 
     if dH is not None and float(delta) <= dH:
-        left = g0_line_bits(p, log2n, rho, delta, ext)
+        left = g0_line_bits(p, log2n, rho, delta, ext) + commit_pow_bits
         fits = left >= budget_bits
         if accept_heights:
             print(f"VERDICT: CONDITIONAL (heights; assumes (G0')) — delta = {float(delta):.5f}"
@@ -371,7 +373,7 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
             print("  Proved: the set counts equal their characteristic-zero values at every")
             print("  level (notes/CONDITIONAL_THEOREM_20261022.md 9.2, 9.7); bad challenges are")
             print("  those named by witness sets of one size (terminal-lean Chain/Shrink).")
-            print("  Assumed (G0'): every line's bad challenges number at most n * Gamma_rung(rho, g);")
+            print("  Assumed (G0'): every line's bad challenges number at most n * max_{N<=2/g} C(N,(1-delta)N);")
             print("  open for general lines (notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md 6-7).")
             print(f"  Under (G0'): MCA error <= 2^-{left:.1f} per code"
                   f" ({'fits' if fits else 'DOES NOT FIT'} the 2^-{budget_bits} budget).")
@@ -381,7 +383,7 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
         print("  to see it. The verdict below stays AMBER.")
         print()
     elif dP is not None and float(delta) <= dP:
-        left = g0_line_bits(p, log2n, rho, delta, ext)
+        left = g0_line_bits(p, log2n, rho, delta, ext) + commit_pow_bits
         fits = left >= budget_bits
         if accept_heights and assume_lattice:
             print(f"VERDICT: CONDITIONAL (protected; assumes (G0') and lattice hardness) — delta ="
@@ -493,7 +495,9 @@ def selftest() -> int:
     ok &= good
     print(f"  [{'ok' if good else 'FAIL'}] M31: no multiplicative 2-power domain, band not applicable")
     check("Goldilocks cubic (G0') bits at delta_H, n=2^20",
-          g0_line_bits(pgl, 20, Fraction(1, 2), Fraction(3516, 10000), 3), 170.0, 0.1)
+          g0_line_bits(pgl, 20, Fraction(1, 2), Fraction(3516, 10000), 3), 166.2, 0.1)
+    check("BabyBear quintic (G0') bits at delta = 3/5, rate 1/4",
+          g0_line_bits(pbb_q := FIELDS["babybear"][0], 20, Fraction(1, 4), Fraction(3, 5), 5), 128.4, 0.1)
     good = first_protected_level(128) == 10 and first_protected_level(128, 0.265) == 11
     ok &= good
     print(f"  [{'ok' if good else 'FAIL'}] first lattice-protected level: 2^10 classical, 2^11 quantum")
@@ -521,6 +525,8 @@ def main() -> int:
                     help="print a CONDITIONAL verdict under named assumptions: g0prime = the "
                          "general-line reduction (G0'); lattice = planted-uSVP hardness above the "
                          "heights levels (protected band, needs g0prime too); exit code stays 3")
+    ap.add_argument("--commit-pow-bits", type=int, default=0,
+                    help="proof-of-work bits per folding challenge, added to the (G0') commit budget")
     ap.add_argument("--lattice-exponent", type=float, default=0.292,
                     help="core-SVP exponent of the lattice estimate (0.292 classical, 0.265 quantum)")
     ap.add_argument("--accept-heights", action="store_true",
@@ -543,7 +549,7 @@ def main() -> int:
     ext = args.ext if args.ext is not None else default_ext
     return lint(p, args.log2n, args.rate, args.delta, ext,
                 args.budget_bits, name, args.accept_heights or "g0prime" in args.assume,
-                "lattice" in args.assume, args.lattice_exponent)
+                "lattice" in args.assume, args.lattice_exponent, args.commit_pow_bits)
 
 
 if __name__ == "__main__":

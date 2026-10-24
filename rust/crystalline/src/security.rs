@@ -21,12 +21,13 @@
 //! the single threshold size.
 //!
 //! What is assumed:
-//! * **(G0′)** every line's bad challenges per FRI round number at most `n_i * Gamma_rung(rho, g)`:
-//!   one full factor of the round's domain size — attained up to constants by the published
-//!   lower bound `floor(delta n)` (ABF26 Lemma 4.16) and by the orbit lines (Ethereum note §6,
-//!   Theorem 7) — times the rung count `max C(N, rho N + 1)` over the rungs `1/rho <= N <= 1/g`.
-//!   Open for general lines, a rich-line statement
-//!   (`notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md` §6–9).
+//! * **(G0′)** every line's bad challenges per FRI round number at most `n_i * Gamma_per(delta, g)`:
+//!   one full factor of the round's domain size (the published lower bound `floor(delta n)`,
+//!   ABF26 Lemma 4.16, and the orbit lines, Ethereum note §6) times the periodic envelope
+//!   `Gamma_per = max C(N, (1 - delta) N)` over `N = 2^j <= 2/g`, which dominates every known
+//!   structured family: two-term lines pierced by `mu_M`-periodic sets reach every window
+//!   `h <= 2M`, i.e. `N = n/M <= 2/g` (`notes/PRIZE_PROOF_O026_20260902.md` §115–§116). Open for
+//!   general lines, a rich-line statement (`notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md` §6–11).
 //! * **lattice** (protected regime only): accidents at levels not covered by heights cost at
 //!   least `2^lambda` to find, by the 2016 unique-SVP estimate with core-SVP exponent
 //!   `lattice_exponent` (0.292 classical, 0.265 quantum).
@@ -58,10 +59,10 @@ impl SecurityAssumption {
         match self {
             SecurityAssumption::UniqueDecoding | SecurityAssumption::JohnsonBound => &[],
             SecurityAssumption::HeightsConditional => &[
-                "G0': every line's bad challenges per round are at most n_i * Gamma_rung(rho, g) (open for general lines)",
+                "G0': every line's bad challenges per round are at most n_i * max_{N <= 2/g} C(N, (1 - delta) N) (open for general lines)",
             ],
             SecurityAssumption::HeightsProtected => &[
-                "G0': every line's bad challenges per round are at most n_i * Gamma_rung(rho, g) (open for general lines)",
+                "G0': every line's bad challenges per round are at most n_i * max_{N <= 2/g} C(N, (1 - delta) N) (open for general lines)",
                 "lattice: an accident at a level not covered by heights costs at least 2^lambda to find (2016 unique-SVP estimate)",
             ],
         }
@@ -87,6 +88,8 @@ pub struct SecurityConfig {
     pub pow_bits: u32,
     /// Core-SVP exponent of the lattice estimate: 0.292 classical, 0.265 quantum.
     pub lattice_exponent: f64,
+    /// Proof-of-work bits on each folding challenge (commit-phase grinding).
+    pub commit_pow_bits: u32,
 }
 
 /// Root Hermite factor of BKZ with block size `b` (the 2016 estimate).
@@ -148,6 +151,7 @@ impl SecurityConfig {
             security_bits,
             pow_bits,
             lattice_exponent: 0.292,
+            commit_pow_bits: 0,
         }
     }
 
@@ -199,22 +203,25 @@ impl SecurityConfig {
         Some((bits / -(1.0 - d).log2()).ceil() as usize)
     }
 
-    /// Commit-phase security in bits under (G0′) at radius `delta`: `ext * b` minus
-    /// `log2` of the bad challenges summed over the FRI rounds, each round contributing
-    /// `n_i * Gamma_rung(rho, g)`.
+    /// Commit-phase security in bits under (G0′) at radius `delta`: `ext * b + commit_pow_bits`
+    /// minus `log2` of the bad challenges summed over the FRI rounds, `n_i * Gamma_per` per round.
     pub fn g0_commit_bits(&self, delta: f64) -> f64 {
         let g = 1.0 - self.rate() - delta;
-        // rungs N >= 1/rho (so rho N is an integer) with N <= 1/g: C(N, rho N + 1) challenges
-        let mut rung = 1.0f64;
-        let mut big_n = 1u64 << self.log_blowup;
-        while (big_n as f64) <= 1.0 / g + 1e-12 && big_n <= (1u64 << self.log_n) {
-            rung = rung.max(binomial(big_n, (big_n >> self.log_blowup) + 1));
+        let n = 1u64 << self.log_n;
+        let mut gamma = 1.0f64;
+        let mut big_n = 2u64;
+        while (big_n as f64) <= 2.0 / g + 1e-12 && big_n <= n {
+            let x = (1.0 - delta) * big_n as f64;
+            gamma = gamma
+                .max(binomial(big_n, x.floor() as u64))
+                .max(binomial(big_n, x.ceil() as u64));
             big_n *= 2;
         }
         let rounds: f64 = (0..self.log_n.saturating_sub(self.log_blowup))
             .map(|i| (1u64 << (self.log_n - i)) as f64)
             .sum();
-        self.ext_degree as f64 * self.field_bits - (rounds * rung).max(1.0).log2()
+        self.ext_degree as f64 * self.field_bits + self.commit_pow_bits as f64
+            - (rounds * gamma).max(1.0).log2()
     }
 
     /// Commit-phase bits for a conditional regime; `None` for the proved ones (their commit
@@ -297,6 +304,7 @@ mod tests {
             security_bits: 128,
             pow_bits: 0,
             lattice_exponent: 0.292,
+            commit_pow_bits: 0,
         }
     }
 
@@ -324,7 +332,7 @@ mod tests {
         assert!((c.delta(HeightsProtected).unwrap() - 0.4297).abs() < 1e-4);
         assert_eq!(c.queries(HeightsProtected), Some(158));
         assert_eq!(c.queries(JohnsonBound), Some(298));
-        assert!((c.commit_bits(HeightsProtected).unwrap() - 165.2).abs() < 0.2);
+        assert!((c.commit_bits(HeightsProtected).unwrap() - 157.5).abs() < 0.2);
         assert_eq!(c.recommend().0, JohnsonBound);
         assert_eq!(c.params().num_queries, 298);
         assert_eq!(c.recommend_allowing(&[HeightsConditional]).2, 205);
@@ -333,17 +341,23 @@ mod tests {
     }
 
     #[test]
-    fn babybear_quintic_rate_quarter_gains_only_when_protected() {
+    fn babybear_quintic_rate_quarter_needs_one_bit_of_commit_grinding() {
         let c = SecurityConfig::for_field::<BabyBear>(5, 20, 2, 128, 0);
         assert!(c.delta(HeightsConditional).unwrap() < c.delta(JohnsonBound).unwrap());
         assert!(!c.admissible(HeightsConditional));
         assert!((c.delta(HeightsProtected).unwrap() - 0.6044).abs() < 1e-4);
         assert_eq!(c.queries(HeightsProtected), Some(96));
         let cb = c.commit_bits(HeightsProtected).unwrap();
-        assert!(cb > 128.0 && (cb - 130.9).abs() < 0.2, "{cb}");
-        assert_eq!(c.recommend().0, JohnsonBound);
-        assert_eq!(c.recommend_allowing(&ALL).0, HeightsProtected);
-        assert_eq!(c.recommend_allowing(&ALL).2, 96);
+        assert!((cb - 127.4).abs() < 0.2, "{cb}");
+        assert!(!c.admissible(HeightsProtected));
+        assert_eq!(c.recommend_allowing(&ALL).0, JohnsonBound);
+        let g = SecurityConfig { commit_pow_bits: 1, ..c };
+        assert!(g.admissible(HeightsProtected));
+        assert_eq!(g.recommend_allowing(&ALL).0, HeightsProtected);
+        assert_eq!(g.recommend_allowing(&ALL).2, 96);
+        let sextic = SecurityConfig::for_field::<BabyBear>(6, 20, 2, 128, 0);
+        assert!((sextic.commit_bits(HeightsProtected).unwrap() - 158.3).abs() < 0.2);
+        assert!(sextic.admissible(HeightsProtected));
     }
 
     #[test]

@@ -1,3 +1,10 @@
+## 2026-10-24 — (G0′) envelope widened to `N ≤ 2/g` (periodic two-term lines); BabyBear quintic needs one bit of commit grinding or a sextic extension (Ethereum note §11, harness `o026xw`)
+
+**Result `[X]`+`[D]`:** the round note's two-term lines on `μ_M`-periodic sets reach `h ≤ 2M`, i.e. `N ≤ 2/g` (§115(c): 113 at `n = 32`, 277,537 at `n = 64`); the
+`n = 16` "binomial = monomial" result is the known small-conductor coincidence. Corrected (G0′): per line per round `≤ n_i·max_{N ≤ 2/g} C(N, (1−δ)N)`. BabyBear
+quintic at the protected radius: 127.4–127.7 bits (short < 1 bit) → one bit of commit-phase grinding (`commit_pow_bits`) or sextic (158.3). Goldilocks cubic
+157.5. Rust, linter (`--commit-pow-bits`), Plonky3 patch, harness updated. Open: (G0′) itself; lane items 15–17. The prize is not proved.
+
 ## 2026-10-24 — The sporadics of Rule 30 are the transients of the diagonals: inherited (`pre(k) ≤ max(pre(k−1), pre(k−2)) + max(P) + 1`), absent at the horizon (`pre(0) = 0`), made of antipodal copies (reset cells `= ¬d_{k−2}`); every centre cell is a transient cell, so in Rule 30 the sporadic layer and the random layer coincide (conditional note §9.38, harness `o026xy`)
 
 **Result `[P]`/`[T]`/`[D]`:** transients = sporadics: inheritance bound checked for all `k < 512` (mean increment 0.76 over the drivers' max, `pre(k) ≈ 1.26k`);
