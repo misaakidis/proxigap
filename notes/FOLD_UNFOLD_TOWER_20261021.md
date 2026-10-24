@@ -2013,6 +2013,45 @@ sums one by one; at full depth the configuration is mirror-symmetric rung by run
 valuation is computable. Whether the forced values are always `1` (mirror) rather than `0` (canonical) at every conductor is the next
 measurement. The prize is not proved.
 
+### 3.2.52 Theorem: two defects at `p = 2` are closed for every `r` with `v_2(r+1) ≤ 2`; the carry is the column sum over the exponents `≡ 3 (mod 4)`; the `2`-adic limit problem for fixed `r` `[P]` + `[D]`
+
+**Theorem `[P]`.** Let `N = 2M ≥ 16`, `G ⊂ μ_N` a complete section, `{u, v} = G ∩ μ_4` (one of `±1`, one of `±i`), and `r ≡ 3 (mod 8)`,
+`r ≤ M − 2`. Then `v_π(e_r(G ∖ {u, v})) = M` exactly, for every `G`. Consequently, with §3.2.44 (zero forces `u^(r+1) = v^(r+1)`) and
+§3.2.45 (for `4 ∥ r+1` the open pairs are exactly `u/v ∈ μ_4 ∖ {±1}`, i.e. the wall pairs up to rotation):
+**every two-defect record at `p = 2` with `v_2(r+1) ≤ 2`, i.e. `r ≢ 7 (mod 8)`, is nonzero.**
+Proof. Rotating by `u^(−1)` (which multiplies `e_r` by a unit and keeps `G` a complete section) we may take `u = 1`, `v = ±i`; the sign of
+`v` only changes the flip set. With `A^((0)) = ζ^B`, `B = Z/M ∖ {0, M/2}`, flip set `F`, the flip-set expansion gives
+`a_r(F)/2 ≡ K − Σ_(x∈F) V_x (mod 2)`, `K = e_r(A^((0)))/2`, `V_x = ζ^x e_(r−1)(ζ^(B∖x))`.
+(i) `v_π(V_x) ≥ 2`: by §3.2.48, `V_x ≡ ζ^x (1+ζ^x)(i+ζ^x)[n]_(ζ^(4x)) (mod π^(M/2))`, and `1 + ζ^x`, `i + ζ^x` are non-units since
+`x ≢ 0, M/2 (mod M)`.
+(ii) `v_π(K) = 0`: by §3.2.49, `K ≡ Σ_(k odd ≤ r) ε_k/(1 − ζ^k) (mod π^(M/2−2))`, `M/2 − 2 ≥ 2`. In `F_2[[s]]` (`ζ ↦ 1 + s`, `i ↦ 1 +
+s^(M/2) ≡ 1`): `πK ↦ s Σ_(k odd ≤ r) 1/β_k(s)`, and the pair identity `1/β_k + 1/β_(r+1−k) = 1 + (1 + t^(r+1))/(β_k β_(r+1−k))` gives
+`Σ_(k odd ≤ r) 1/β_k = n + (1 + t^(r+1)) Σ_(pairs) 1/(β_k β_(r+1−k))`, `n = (r+1)/4`. Here `n` is **odd** because `4 ∥ r + 1`, while
+`1 + t^(r+1) = 1 + (1 + s⁴)^n ≡ s⁴ (mod s⁸)` and each pair term has order `−2`. So `πK ↦ s + O(s³)`, `v_π(K) = 0`.
+(iii) Hence `v_π(K − Σ_F V_x) = 0` and `v_π(a_r) = v_π(2) = M`. ∎
+Checks: HR/DT give depth `16` constant at `(32, 3)`, `(32, 11)`, `64` constant at `(128, 3)`, `128` constant at `(256, 3)`.
+
+**The mechanism, and the carry as a column sum `[P]`.** For `ν ≥ 3` the number of pairs `n = 2^(ν−2) n″` is even and the constant
+term disappears: `K̄ ≡ (1 + t^(r+1)) Σ_(pairs) 1/(β_k β_(r+1−k))`. Since `t^k β_(r+1−k) = β_k + (1 + t^(r+1))`,
+`1/(β_k β_(r+1−k)) = t^k/β_k² · 1/(1 + (1+t^(r+1))/β_k)`, so to first order in `1 + t^(r+1) = s^(2^ν)(1 + …)`
+`K̄ ≡ Σ_(k ∈ K_0) V̄_k`, `K_0 := {k ≤ r : k ≡ 3 (mod 4)}` (one member of each pair),
+i.e. **in the window the carry is the sum of the columns over `K_0`, and layer 2 reads `Σ_(x∈F) ω_x ≡ Σ_(k∈K_0) ω_k`: the flip set must be
+indistinguishable from `K_0` by the digit map.** Check at `(64, 7)`: `K_0 = {3, 7}`, `ω_3 + ω_7 = (0,0,0,0,1,1,1,1)`, so `v_π(K) = 6 + 4 =
+10` and the equations are "`|F|` even" and "odd number of flips on `x ≡ ±3 (mod 8)`", the measured ladder. The residual
+`K̄ − Σ_(K_0) V̄_k` is of second order in `s^(2^ν)`, and the equations beyond it are what the rest of the ladder matches.
+
+**The `2`-adic limit problem for fixed `r` `[D]`.** For fixed `r` the window formulas do not involve `N`: `K̂_r := Σ_(k odd ≤ r)
+1/β_k(s)`, `V̂_x := t^x β_(xn″)(s^(2^ν)) / β_x(s)²` for odd `x`, and their Frobenius twists on the even rungs, are fixed elements of
+`F_2((s))`; `N` enters only through the window length `M/2 − 2`, beyond which the Gaussian corrections (and, at `≥ 2M`, the quadratic
+layer) act. Define
+`d*(r) := sup over finite sets `F` of positive integers of `ord_s( K̂_r − Σ_(x∈F) V̂_x )`.
+If `d*(r) < ∞`, then for every `N` with `M/2 − 2 > d*(r)` every wall two-defect record at index `r` has depth `≤ M + d*(r)`, in particular
+is nonzero, and by §3.2.44–45 so is every two-defect record at index `r`. This is the exact form, for fixed `r`, of the thesis that the
+problem lives in the `2`-adic limit of the tower: the question is whether the fixed series `K̂_r` can be approximated to arbitrary order
+by finite sums of the fixed column series. The theorem above is the case `ν = 2` (`d* = 0`). What this does not cover is `r` growing with
+`N`: for the middle record `2^ν = M/2` and the window is empty, so the depth is made entirely by the Gaussian corrections (the cotangent
+units `R_k`), where the law `(M/2) log₂ M` lives. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
