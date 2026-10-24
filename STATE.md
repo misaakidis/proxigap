@@ -1,3 +1,16 @@
+## 2026-10-24 — Statistics over primes, orbits, lattices: no average crosses conductor 1024 (conditional note §9.9, harness `o026wn`)
+
+**Result `[D]`/`[M]`:** a prime-averaged B is a soundness theorem only for a field-randomised protocol (the adversary knows the prime; the only
+coin is the challenge). Heights charge each (U)-failure at `(N_v, p)` to a ternary `T` of norm `≥ p^{d/64}` and each `T` to at most 3 primes
+in the prize range, but at conductor 1024 `99.6 %` of full-weight `±1` polynomials already have norm `≥ r^8` (Dirichlet law for the norm:
+mean `(d/2)(ln s − γ) + 1/2`, variance `(π²/6 − 1)d/2` nats, measured to `0.3` bits and `2 %`), so the charge is vacuous and the prime average
+is B's own arithmetic (powerful values of the degree-512 norm form on ternary inputs). Equidistribution = Siegel mean value = random model;
+B is non-divergence of the packet `{𝔞_W}` (`λ₁ ≥ GH/3.83` suffices) and needs exponential error terms that do not exist; the exceptional set
+in `Pic⁰` is finite, exact membership is invisible to measure, Hecke needs `p^{d/2−1}` characters against `2^{238}` primes. Recurrence =
+Law 4 = half the margin; Dirichlet recurrence nontrivial only for `N ≤ 127`. **Do not repeat:** prime-averaged (U) above conductor 512;
+equidistribution, Hecke or GRH routes to one prime; recurrence or Dirichlet in the dilation orbit; Markov on lower absolute moments
+(additive error `1.436^d`). Lane item 14 (spectral note) requested. The prize is not proved.
+
 ## 2026-10-22 — Conductor-256 lattice at the prize prime: run, not certified (spectral note §5.9999, harness `o026wm`)
 
 **Read first:** `notes/SPECTRAL_TOWER_20261021.md` §5⅞, §5.999, §5.9999 and `notes/CONDITIONAL_THEOREM_20261022.md`. **Result (experiment lane, package

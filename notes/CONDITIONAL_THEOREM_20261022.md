@@ -635,6 +635,88 @@ subgroups at exponential scale. The distributions in play: Bernoulli for the sig
 sizes, Poisson for accident counts across primes, normal for the archimedean side (the Gaussian spectrum of a generic direction, which is heights),
 log-normal for the products, and Sanov's large deviations of types for the per-level input, which is the right one.
 
+### 9.9 Statistics over primes, orbits and lattices: what averaging proves and where it stops (2026-10-24) `[P]`/`[D]`/`[M]` as marked
+
+**The question.** A STARK's soundness error is a probability over the verifier's coins for a fixed, public field. Can B be replaced by a
+statement averaged over primes (the pattern of primes below the prize prime), by equidistribution or divergence in homogeneous dynamics, or by
+recurrence (Poincaré, or its quantum form)? Harness `o026wn` for the numbers.
+
+**9.9.1 Which randomness the protocol has `[P]`.** The field prime is a parameter the adversary knows before choosing the words; the only coin
+is the challenge, and the challenge is exactly what the count `𝒩(p; N, j, h)` averages (tube reduction). A theorem "B holds for all but a
+`2^{−λ'}` fraction of 255-bit primes `p ≡ 1 mod 2^{32}`" is a soundness theorem for a *different* protocol, one that derives the field from the
+transcript: that protocol gets error `ε* + 2^{−λ'}`; the fixed-field protocol gets nothing, as "most 255-bit integers are not squares" says
+nothing about one integer. Its cryptographic value would be the standard one: it would turn Assumption SR (§3′) into "the deployed prime is a
+random member of a provably mostly-good family", the formal content of "no special structure", as for random RSA moduli. So a prime average is
+worth proving if it is cheaper than the per-prime statement. It is not (9.9.2).
+
+**9.9.2 The prime average is the per-prime problem `[P]` for the identity and the bounds, `[D]`/`[M]` for the model.** Let `F_v(p) = 1` when (U)
+fails at `(N_v, p)`: some pair-free ternary `T` of conductor `N_v` has `ν_p(T) ≥ h_o = d/64`, `d = N_v/2`. Exactly,
+```
+Σ_p F_v(p)  ≤  Σ_T #{p : ν_p(T) ≥ d/64},
+```
+and heights bound the inner count: `N(T) ≤ s^{d/2}` gives `Σ_p ν_p(T) ≤ (d/2) log₂ s / b`, hence
+```
+#{p : ν_p(T) ≥ d/64} ≤ ⌊32 log₂ s / b⌋ ≤ ⌊32 log₂ d / b⌋ :   1 prime per T for d ≤ 2^15,  2 for d ≤ 2^23,  3 at the prize conductor d = 2^31   (b = 255).
+```
+So a (U)-failure at `(N_v, p)` is charged to a ternary `T` of weight `s ≥ p^{1/32} ≈ 251` and norm `≥ p^{d/64}`, and each `T` pays for at most
+three primes in the whole prize range. The question is how many `T` have such norms. At conductor 1024 (`d = 512`, threshold `N(T) ≥ r^8 =
+2^{2040}`): Parseval for the trace form gives `Σ_{k odd} |T(ζ^k)|² = d·s` exactly, and modelling the `d/2` pair-values `|T(ζ^k)|²/s` as
+`(d/2)·Dirichlet(1, …, 1)` (exponentials conditioned on Parseval) gives, in nats, with `n = d/2`,
+```
+E[ln N(T)] = n(ln s − γ) + 1/2 + O(1/n),        Var[ln N(T)] = (π²/6 − 1)·n + O(1)        [D]
+```
+(independent exponentials would give `π²/6` per frequency; the one constraint removes exactly `1`, the variance of the common scale, since
+`Σ ln E_k = n ln(mean E) + Σ ln(E_k/mean E)`). Measured, 4000 random `±1` polynomials per conductor `[M]`: at `d = 512` mean `2091.1` bits
+(closed form `2091.5`), sd `18.5` (closed form `18.5`; independent model `29.6`), and the fraction with `N(T) ≥ 2^{2040}` is `0.996`; at
+`d = 128, 256` the means agree to `0.3` bits and the sds to `2 %`. Hence essentially every full-weight ternary `T` at conductor 1024 has norm
+above `r^8`: the heights' charge is vacuous, `Σ_p F_{10}(p) ≤ 3^{512} ≈ 2^{812}` against `≈ 2^{238}` primes `≡ 1 mod 1024` of 255 bits. The
+random model predicts `Σ_T Σ_p 1[ν_p(T) ≥ 8] ≈ 3^{512}·2^{238}·C(256, 8)·2^{−2040} ≈ 2^{−940}` pairs `(T, p)` in the whole range `[C]`. The
+gap between `2^{812}` and `2^{−940}` is the statement that the integers `N(T) ≈ 2^{2091}` are not divisible by the eighth power of a 255-bit
+prime: a powerful-value statement for the norm form of degree 512 restricted to ternary inputs, with no analytic handle. It is B's arithmetic,
+not less. Averaging over primes buys nothing that heights do not already give per prime: all primes at conductors `≤ 512` (§9.2, §9.8), none
+at `1024` and above.
+
+**9.9.3 Equidistribution and divergence `[D]`.** Two readings of B in the space of lattices.
+(i) *Non-divergence.* `𝔞_W ⊂ Z^d` has index `p^{h_o}`; a ternary vector has coefficient norm² `≤ d`; the Gaussian heuristic for the shortest
+vector is `λ₁² ≈ (d/2πe)·p^{2h_o/d}`, so the ratio ternary/GH is `2πe·p^{−2h_o/d} = 2πe·2^{−255/32} = 1/14.7`: B at every level follows from
+"every `𝔞_W` with `|W| = d/64` has `λ₁ ≥ GH/3.83`", i.e. the packet `{𝔞_W}` of `C(d/2, d/64) ≈ 2^{0.116 d}` ideal lattices stays out of a
+fixed cusp neighbourhood. This is the shape of quantitative non-divergence (Kleinbock–Margulis), which bounds the *fraction* of a polynomial
+trajectory inside the cusp by a power of the cusp depth. Our family is not a trajectory but a finite set indexed by subsets, and the fraction
+needed is below `1/|packet| = 2^{−0.116 d}`; no non-divergence or equidistribution theorem has exponential error terms. The torus orbits
+themselves (ideal lattices of a fixed field under the Arakelov torus) are compact, so divergence, the phenomenon of singular vectors (Dani
+correspondence), does not occur here at all.
+(ii) *Exact membership in a compact group.* In the Arakelov class group `Pic⁰(K_v)` (torus of dimension `d/2 − 1`, which is `255` at conductor
+1024), `T ∈ 𝔞_W` reads `θ_W·[𝔭] = [(T)𝔟^{−1}]` for an integral `𝔟` of norm `N(T)/p^{h_o} ≤ 2^{264}`; for a `W` without symmetry `θ_W` is
+invertible on the torus (its character values `Σ_{k∈W} χ(k)` vanish only for `W = uW`), so the exceptional set `E_v` is a finite set of at most
+`2^{812+264+48}` points, of Haar measure zero. "For almost every Arakelov class B holds" is therefore trivial, and the measure-rigidity type of
+theorem (Einsiedler–Katok–Lindenstrauss for Littlewood: exceptions of dimension zero, no rate) has nothing to add: the question is whether one
+specific point `[𝔭]` lies on `E_v`, an exact algebraic condition (principality of `𝔞_W·𝔟·(T)^{−1}`) that nearness statements cannot see. Hecke
+equidistribution of prime classes in `Pic⁰` is the strongest equidistribution available; resolving `E_v` to precision `p^{−1}` in `d/2 − 1`
+directions needs `≈ p^{d/2−1}` Hecke characters against `≈ 2^{238}` primes: the §7′ statement "GRH is silent below `√p`" in geometric form, the
+torus has as many dimensions as the prime has bits. Equidistribution reproduces the random model (Siegel's mean value theorem *is* the random
+count) and cannot certify one lattice.
+
+**9.9.4 Recurrence `[P]` for the identities, `[D]` for the thresholds.** Write `Z(ξ; 1)/2^N = ⟨+|U_ξ|+⟩` with `U_ξ = ⊗_{x∈μ_N} diag(1, ψ(f_ξ(x)))`
+on `N` qubits and `|+⟩` the uniform superposition: `Z_j(ξ)` is the return amplitude in the weight-`j` sector and the dilation orbit `c ↦ cξ`
+is time evolution under `H = diag(f_ξ(x)/p)`. The time average of the return amplitude is the projection on the zero-energy eigenspace (von
+Neumann's mean ergodic theorem): `p^{−1}Σ_c Z_j(cξ) = #{A : |A| = j, f_ξ(A) = 0}`, which is Law 4 (trace law). Poincaré recurrence and its
+quantum form (Bocchieri–Loinger) say the state returns ε-close to itself: here exactly, at `c = p`, since the spectrum is `p^{−1}Z`. The
+nontrivial version is Dirichlet's theorem: all `N` phases within `1/4` of zero at some `1 ≤ c ≤ 4^N`, which is below the period `p` only for
+`N ≤ b/2 = 127`, conductor 128 and below, inside the heights' reach. Above that the clock has fewer ticks than the system has modes and
+recurrence is trivial. Recurrence is therefore the orbit average, which reaches half the margin (§4, Law 4); the missing half is the sign of
+`E_j(ξ)` across directions, invisible to any average. The same holds for moments over directions: the absolute-value method's error is
+*additive*, at most `(1/3 + 2√3/π)^d = 1.436^d` for the ternary count (the mean of `|1 + 2cos θ|`), independent of the number of conditions
+`m` (MacWilliams: `Σ_c Π_e w(c_e) = p^{m−d} Σ_{u∈C^⊥} Π_e ŵ(u_e) ≤ p^m ŵ(0)^d / p^d`), so it proves the random count where the random count exceeds
+`1.436^d` and never proves an exclusion (count zero) at any order; Markov on a lower moment inherits the additive error.
+
+**9.9.5 What averaging does prove.** (a) All primes, every rung, at conductors `≤ 512`: heights, the only statement uniform over the pattern of
+primes (§9.2, §9.8). (b) At every prime, the dilation-orbit average (Law 4) and the second moment over directions: half the margin (§4).
+(c) The identity `Σ_{|W|=h_o} #{T ∈ 𝔞_W} = Σ_T C(ν(T), h_o)`: the average over windows *is* the statement, not a relaxation of it. (d) Random
+pencils are Poisson at the random rate (experiment lane, fold note §6.985): random words, not adversarial ones. The pattern of primes below the
+prize prime is safe exactly where each prime is safe individually, and no average crosses conductor 1024.
+
+**Status.** The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

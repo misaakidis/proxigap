@@ -546,6 +546,15 @@ One harness, stdlib plus numpy, runtime under three minutes, docstring with the 
     prediction (solve `#T·C(N/2, m) p^{−m} = 1`), and `2N/b`. Purpose: the constant `c` in `ν ≈ cN/b` and whether `ν` ever exceeds the random
     value; the conjecture (U) is `ν < 2N/b`.
 
+14. **Norm distribution and primes-per-`T` at small conductor (conditional note §9.9).** (a) Random `±1` polynomials, `10^4` per conductor,
+    `d = 64, 128, 256, 512, 1024, 2048`: `log₂ N(T) = Σ_{k odd < d} log₂|T(ζ^k)|²` by an FFT of length `2d`; report mean and sd against
+    `(d/2)(log₂ s − γ/ln 2) + 0.72` and `√((π²/6 − 1)d/2)/ln 2`, the skewness, and the fraction above `255d/64`; also ternary `T` of weight
+    `s = ⌈d/2⌉, ⌈3d/4⌉` (same formulas in `s`). (b) Exact: conductor 32 (`d = 16`), all `±1` polynomials (`2^{16}`), `N(T)` as the exact
+    integer resultant with `Φ_{32}`, factored; for every prime `p ≡ 1 mod 32` dividing some `N(T)` record `ν_p(T)` (odd `k` with `T(ζ^k) ≡ 0`
+    modulo one fixed prime above `p`); report the distribution over `T` of `#{p : ν_p(T) ≥ m}`, `m = 1, 2, 3`, against the heights bound
+    `⌊(d/2)log₂ s/(m log₂ p)⌋`, and the maximal `ν_p` per prime. Purpose: the Dirichlet law for the norm, and the slack of the
+    primes-per-`T` bound (it cannot be exceeded; the question is by how much it over-counts).
+
 ## 6. Status
 
 One object, `Z(ξ; Y)` over window directions, carries both structures: the tower decimates `ξ` by frequency shells (Law 2) and the
