@@ -1,3 +1,11 @@
+## 2026-10-24 — The algebra that contains the carries: `C_d = Z_2[ζ_N]`, the 2-adic (Witt) lift of Rule 60's ring, with the single structure constant `2 = π^d u`, `u = Π_{k odd}[k]_ζ` (carry pattern = the odd `q`-integer product, jumps `d` positions); its automaton is `×3 = 1 + π^d u`, Wolfram's digits-of-`3^n` for `d = 1`; Rule 30 is a full adder with the carry folded back (conditional note §9.41, harness `o026yb`)
+
+**Result `[P]`/`[T]`/`[D]`:** unique Teichmüller `π`-digits (300 checks mod `π^{48}`); `π^8 u = 2` exact at N = 16 with `u`'s digits printed; schoolbook
+addition with `u`-pattern carries at distance `d` reproduces exact sums (300 pairs); `3^t` digit strings in `C_8`: all digits periodic in `t` with 2-power
+periods growing with position (structured low digits), density 0.25; `3^t mod 2^k` period `2^{k−2}`. Reading: tilt/untilt (Fontaine); the prime `r` is
+a third place; propagation (solvable) vs fold-back (Rule 30, the residue). **Do not repeat:** carry-algebra constructions aimed at r (it contains
+2-adic carries, not the wrap). The prize is not proved.
+
 ## 2026-10-24 — The algebra of `1 + z`: local ring `F_2[z]/(1+z)^d = Z[ζ]/(2)` (depth < d, Jennings = fold), involution `S² = I` (support ↔ moments), Weierstrass `μ = 0`, `λ = depth` (Iwasawa reading), Euler products (binary, balanced ternary) with Stern's recursion for signed binary at Fermat primes, the chain 60 → 90 → 150 → 30, and `F = Σ_k e_k(2cos)` with `Σ_ξ e_k = p^h 𝒩_k` (weight grading of B) (conditional note §9.40, harness `o026ya`)
 
 **Result `[P]`/`[D]`:** all identities checked at `N = 16`: `S² = I`, depth = first odd moment = `v_2(norm)`, depth `< d` (Loewy length), `T_t(1+T)` has

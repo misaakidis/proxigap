@@ -2190,6 +2190,45 @@ the first `h` elementary symmetric functions of the cosines have mean exactly `0
 kernel of order one and the step of Rule 60, and all of these are the same object; `(1 + z)²` is its Frobenius, the fold and Rule 90; `Φ_3 = (1+z)² + z`
 is the ternary alphabet and Rule 150; and the one thing none of this algebra contains is the carry. The prize is not proved.
 
+### 9.41 The algebra that contains the carries, and its cellular automaton (2026-10-24) `[P]` for the construction and identities, `[D]` for the readings
+
+**The construction `[P]`.** The additive algebra of §9.39–§9.40 is `A_d = F_2[z]/(1+z)^d = Z[ζ_N]/(2)`, `N = 2d`, the ring in which Rule 60 is
+multiplication by `1 + z` and nothing carries. Its carry algebra is its 2-adic lift,
+> `C_d = Z_2[ζ_N] = Z_2[π]/(E(π))`, `π = 1 − ζ`, `E` Eisenstein of degree `d`,
+the Witt-type lift of `A_d` (`C_d/2 = A_d`; for `d = 1` it is `Z_2 = W(F_2)` itself). Every element has a unique expansion `Σ_i x_i π^i` with
+Teichmüller digits `x_i ∈ {0, 1}` (division by `π` is exact iff the coefficient sum is even; checked by expansion and re-synthesis on `300`
+elements modulo `π^{48}` at `d = 8`). The carries are the single structure constant
+> `2 = π^d · u`,  `u = Π_{k odd < N} [k]_ζ = Π_{k odd} (1 − ζ^k)/(1 − ζ)`,
+the product of the odd `q`-integers, a cyclotomic unit, since `Π_{k odd}(1 − ζ^k) = Φ_N(1) = 2`. Its `π`-adic digits are the carry pattern: at `N = 16`,
+`u = 1000100000101000110101111000001111001000\ldots` in `π`-digits. **Addition in `C_d` is digit addition in which a digit sum of `2` at position
+`i` is replaced by the pattern `u` injected from position `i + d`** (checked against exact sums on `300` pairs): the carry jumps `d` positions, the
+Loewy length of `A_d`, and spreads as the digits of the odd `q`-integer product. For `d = 1`, `u = 1` and this is binary addition. The fold/unfold
+note's carry element (§3.2.49) is this `u` seen from the wall base; the `q`-integers are the window sums of arcs (§9.27).
+
+**Why this is the right algebra `[D]`.** `A_d` is the characteristic-2 shadow of the cyclotomic tower; in Fontaine's language the tower
+`Q_2(ζ_{2^∞})` is perfectoid with tilt `F_2((t^{1/2^∞}))`, `t ↔ (ζ_{2^k} − 1)_k`, and the carries are precisely what untilting adds. The structured part
+of the problem (Lucas, the fold tower, Rule 60) lives on the tilt; the lifts, wraps and overflows of §9.18 live in the untilt; the prime `r` is a third
+place, the reduction of the untilt at a split prime, and that is why the carry algebra, exact as it is, does not reach B: it contains the 2-adic
+carries, not the archimedean wrap.
+
+**The automaton `[P]`+`[T]`.** The natural dynamics of `C_d` is multiplication by the alphabet's prime, `3 = 1 + 2 = 1 + π^d u`:
+> `x ↦ 3x = x + π^d · u · x`,
+Rule 60 at distance `d`, twisted by `u`, plus carries. For `d = 1` this is Wolfram's digits-of-`3^n` system, the classical "simple program" whose binary
+pattern he compares to Rule 30. In `C_8` the `π`-adic digit strings of `3^t`, `t < 128`, have every digit periodic in `t` with a 2-power period that grows
+with the position (`1` for the first eight digits, then `2, 4, 8, 16` appearing at positions `8, 24, 32, 40`), density of ones `0.25`: the structured
+low digits are the left edge of this automaton, exactly as in Rule 30 and in the `Z_2` case (`3^t mod 2^k` has period `2^{k−2}`), and the top digits,
+which grow with `t`, are its chaotic front. The ternary alphabet's multiplier `3` is `1 +` carry in this algebra, and the two multipliers of §9.26,
+`×2` on the domain and `×3` on the alphabet, meet in it as `2 = π^d u` and `3 = 1 + π^d u`.
+
+**Rule 30 in this algebra `[P]`.** `p ⊕ (q ∨ r) = (p + q + r mod 2) ⊕ qr`: Rule 30 is a full adder in which the two-input carry `qr` is folded back into
+the sum digit instead of being propagated. The carry algebra propagates it `d` positions up with the pattern `u`; Rule 30 keeps it in place. That is
+the whole difference between the additive-with-carries world, which is exactly solvable (Kummer counts the carries, Granville corrects Lucas
+modulo `2^s`), and Rule 30, which is not: propagation preserves the ring structure, folding back destroys it. Harness `o026yb`.
+
+**Reading.** The algebra that contains the carries is the untilt of the additive algebra, with carry pattern the product of the odd `q`-integers,
+and its automaton is multiplication by `3`. It is exactly solvable because its carries propagate; Rule 30 and the prize prime are not, because their
+carries are folded back, into the digit and into the residue respectively. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
