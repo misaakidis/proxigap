@@ -3785,6 +3785,40 @@ if any transfer is possible it is here, as a statement that free bulk fields on 
 add `O(1)` per level. (d) *Black-hole thermodynamics proper* (Hawking, Page curve, area laws of horizons) has no counterpart here: there is no
 horizon, no thermal state, and the "temperature" of the Lee–Yang reading is imaginary. The prize is not proved.
 
+### 3.2.95 ΛA measured: the normalised skeleton, ladder and columns are fixed elements (`200` digits), and the data sharpen the mechanism — the base field is `Q_2(i)`, the uniformiser is `ϖ = 1 − i`, every sign-free object is `f(π_N)` for a fixed `f = ϖ^a s^(−c)·u(s) + ϖ^(a+1)(…)` in `Z_2[i][[s]][1/s]`, and depth `= a·M/2 − c`; the ladder's unit depends on `t` only through `ω_t`, entering at digit `2^t`; Λ4 was mis-specified (block two is affine only below relative position `M/2 − 3`) `[T]` + `[P]` + `[D]`
+
+**Measured (scratch `lam_a/`, exact, Teichmüller digits) `[T]`.** (Λ2) `K^((0))/((1 − i)³ π^(−8)) = 11000000 11000000 11000000 00000000…` at every
+`N`, agreeing on `112` digits between `256` and `512` and on all `200` between `512` and `1024`; the alternative normaliser `2(1 − i)` breaks at
+`M/2`. `K/((1−i)³π^(−6))` is `N`-independent on exactly `M/2 − 2` digits (`11111100 11111111 00000011 111111…`), the dependence entering through the
+tail of `K_1`. (Λ1) `e_k^((0))/(2 ω_t² π^(−6))`, `t = v_2(k+1)`, is a unit whose string depends only on `t`, the same for every `k` with that `t` and for
+`N = 256, 512`: `t = 3`: `11111100 00101001 10101000 11110010`; `t = 4`: `11111100 11111111 11111111 00101001`; `t = 5, 6`: `11111100 11111111 00000011
+11111100`, identical to `K`'s normalised string. **The `t`-dependence enters exactly at digit `2^t`** (`8` for `t = 3`, `16` for `t = 4`), so the unit is
+`U(s, ω_t)` with `ω_t` of valuation `2^t`, and `ω_t` (not `1 − ζ^(k+1)`) is the right normaliser. `t = 2` has pole order `8`, a different unit. (Λ3) For odd
+`x`, `V_x/((1−i)π^(−2))` equals the `F_2((s))`-element `s² t^x/β_x²` on all `32` digits at `N = 256..1024`; the `2 (mod 4)` columns `V_x/(2π^(−4))` have fixed
+strings (`x = 2`: `101` then zeros). (Λ4) A global affine model for all `M` digits of block two on `385` and `619` sections of depth `≥ 2M` fails
+(`0` held-out hits, rank jumps of `10` and `18`).
+
+**The sharpened mechanism `[P]` + `[D]`.** The tower `Q_2(ζ_N)` is the cyclotomic `Z_2`-extension of `Q_2(i)`, totally ramified of index `e = M/2`,
+with uniformiser `ϖ = 1 − i` of the base and `2 = −iϖ²`. Every sign-free object measured is the specialisation at `s = π_N` of a fixed element
+`f = Σ_(a ≥ a_0) ϖ^a f_a(s)`, `f_a ∈ s^(−c_a) Z_2[[s]]`, and
+**`depth = v_(π_N)(f(π_N)) = e·a_0 − c_(a_0) = a_0·M/2 − c_(a_0)`:** the base-field valuation times the ramification index, minus the pole order
+in the tower variable. The earlier triple `(μ, a, c)` collapses to the pair `(a, c)` with `2^μ ω^a ↦ ϖ^(2μ+a)`: floor `ϖ³s^(−2)`, odd column
+`ϖ s^(−2)`, `2 (mod 4)` column `ϖ² s^(−4)`, canonical middle `ϖ⁵ s^(−6)`, carry `K = ϖ³ s^(−6) u_K + ϖ⁴ s^(−8) u_4 + …` (the `ϖ⁴` term is the
+`N`-dependence at relative position `M/2 − 2`), skeleton `K^((0)) = ϖ³ s^(−8) u_0` exactly, ladder `e_k^((0)) = ϖ² ω_t² s^(−6) U(s, ω_t)` for `3 ≤ t ≤
+K − 3` with `ω_t = 1 − ζ^(2^t)` the level-`t` augmentation element and `U(s, 0) = u_K`. The **blocks are ϖ-adic, of length `M/2`,** which is the fine
+layer spacing seen in the flip expansion since §3.2.65; the residue field is `F_2` and the first ϖ-block's readout is the Artin–Schreier map.
+The fold is still `φ`; the Galois group `Γ = 1 + 4Z_2` acts on `s`, and `σ_(−1)` (conjugation) acts on the base by `ϖ ↦ conj ϖ = 1 + i = iϖ`.
+
+**Λ4 corrected `[P]`.** By §3.2.81 (Theorem 3) block two is affine on `L_(2M)` only at relative positions `< M/2 − 3`, in the ϖ-adic reading the
+first half of the third ϖ-block; beyond, it is quadratic with the canonical divided differences `Ψ(a,b) (mod 2)` as kernel. The global affine
+fit over all `M` digits had to fail. The test to run is: digits at relative positions `< M/2 − 3` affine in `τ` (rows the second Witt coordinates
+of the column pseudo-measures), and digits beyond fitted by `Y_0 + Σ τ_a ρ_a + Σ_(a<b) τ_a τ_b Ψ̄(a,b)` with `Ψ̄` known and only `ρ_a` free.
+
+**What this gives `[D]`.** The sign-free skeleton of the flag is a finite list of fixed elements of `Z_2[i][[s]][1/s]`, each known by two integers
+and a unit; the canonical law is the statement `K = ϖ³ s^(−6)·(unit)`, now a question about the first two coefficients of the fixed series
+`f_3 = s^(−8)(u_0 + u_1′)` of the carry. The conjecture `(K1)` is a non-degeneracy between these fixed elements and the ϖ-adic Haar expansion
+of the flip set; the natural inductive variable is the ϖ-block. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
