@@ -2202,6 +2202,45 @@ rank `M/8 + 1` are now data to prove from the Lucas structure of `t^x/[x]_(t²)`
 exactly. (3) The screening of the fine flips is an exact statement about four-defect canonical records (law above), i.e. the same
 calculus one defect-level up, with `D = {1, i, ζ^x, −ζ^(−x)}` a union of two conjugate pairs. The prize is not proved.
 
+### 3.2.57 Where the rigidity lives: the fold is the Frobenius of the ramified prime, the split prime makes the domain rational, and the norm of a record ties depth and collisions into one integer `[P]` + `[D]`
+
+**Fold = Frobenius at the ramified prime `[P]`.** For `N = p^k` the prime `p` is totally ramified in `Q(ζ_N)`, with residue field `F_p`,
+and for every multiset `A ⊂ μ_N`, `E_(A^p)(X^p) ≡ E_A(X)^p (mod p)` (§3.2.43). So **squaring the domain is the Frobenius of the residue
+field at `2`**: the fold tower `A → A² → A⁴ → …` is the sequence of Frobenius images, the truncation law `Z[ζ]/π^(2^j) ≅ F_2[Z/2^j]` says
+the first `2^j` digits of any record are the record of the `(m − j)`-fold fold reduced mod `2`, and every rigidity statement of this note
+(full-base theorem, Frobenius descent and its horizon `Q − Q/p`, parity-digit lemma, the ladder) is a statement about the `2`-adic
+expansion along this tower. This is what "smooth domain" buys: the domain is a `2`-group, its squaring map is the Frobenius of the one
+prime that sees its tower, and the Galois group `(Z/N)^×` acts through the Frobenii of the primes at the rungs (`ℓ ≡ 1 + 2^j u`,
+`u` odd, acting as the fibre rotation `x ↦ x · (x^(2^j))^u`; `j = K − 1` is the decimation conjugate `σ_(M+1)`, §3.2.25).
+
+**The split prime is blind to it `[P]` + `[D]`.** At a prime `ℓ ≡ 1 (mod N)`, `μ_N ⊂ F_ℓ^×`, the Frobenius is trivial on the domain, and
+the fold identity `E_A(X)E_A(−X) = E_(A²)(−X²)` holds in `F_ℓ[X]` as a bare algebraic identity with no congruence content: `2` is a unit,
+so the Graeffe relation `e_r(A²) = e_r(A)² − 2e_(r−1)e_(r+1) + …` gives no divisibility. Nothing in `F_ℓ` distinguishes a record of
+`2`-adic depth `(M/2) log₂ M` from a unit. The power-residue symbols of `F_ℓ` restricted to `μ_N` are the exponent classes
+(`χ_(2^j)(ω^a) = ζ_(2^j)^(au)`, `ℓ − 1 = Nu`), so the decimation rungs are visible in `F_ℓ` as characters, but the sign of a point
+(the top bit of its exponent, the choice of section) is not a character, and the sheet balance has no `F_ℓ`-shadow.
+
+**The norm identity: one integer carries both `[P]`.** For `G ⊂ μ_N` pair-free and `a_r = e_r(G) ∈ Z[ζ]`, with `Q_r(T) = Σ_(|T|=r) s^T
+T^(σ(T)) ∈ Z[T]` the signed partition polynomial (`a_r = Q_r(ζ)`),
+`𝔑_r(G) := N_(Q(ζ)/Q)(a_r) = Π_(k ∈ (Z/N)^×) e_r(G^k) = Res(T^M + 1, Q_r(T)) ∈ Z`,
+and: (i) `v_2(𝔑_r(G)) = v_π(a_r)`, the depth, since `π` is totally ramified; (ii) `|𝔑_r(G)| ≤ C(g, r)^M`; (iii) for a split prime `p`,
+`𝔑_r(G) mod p = Π_(ω′ primitive) Q_r(ω′)` is the product of the records of the whole Galois orbit `{G^k}` in `F_p`, so **some conjugate of
+`G` has a vanishing `r`-record in `F_p` iff `p | 𝔑_r(G)`**; (iv) `(K1) ⟺ 𝔑_r(G) ≠ 0 ⟺ Q_r` coprime to `Φ_N`. Hence the `2`-adic depth
+(the structured part) is the `2`-part of this integer, the collisions at split primes (the random part) are its odd part, and the
+archimedean size bounds both at once:
+`#{ split primes p : some conjugate of G has e_r ≡ 0 in F_p } ≤ ( M log₂ C(g, r) − v_π(a_r) ) / log₂ 3`.
+A deep record leaves less room for collisions; a zero record has infinite depth and collides at every prime (the coset-union
+structured zeros). This is the precise content of "a geometric series over rungs, summed `2`-adically, with an exact collision count at
+the prize prime": the rungs are the digits of the `2`-part, the collision count over the orbit is `v_p` of the same norm, and the two are
+read off one integer whose size is fixed by the chord-product bound.
+
+**What this does and does not give `[D]`.** It gives the right decoupling: the conditional theorem's structured half is a theorem about
+`v_2(𝔑_r)` (finite for every pair-free `G`) and its random half a statement about the odd parts of the `𝔑_r` as `G` varies. It does not
+by itself prove `(K1)`: the bound above is weak numerically (`M log₂ C ≈ M²` against depth `≈ (M/2) log₂ M`) and no split prime can
+certify nonvanishing without a computation. The one new lever is (iv): `(K1)` is the coprimality of the signed partition polynomial
+`Q_r` with `T^M + 1`, and `v_2 Res(T^M + 1, Q_r)` is computed by the expansion of `Q_r` at `T = 1 + s`, which is the digit calculus of
+§3.2.48–3.2.50 in another coordinate. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
