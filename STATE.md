@@ -1,3 +1,14 @@
+## 2026-10-24 — The local limit theorem at one coset: proved in the easy phase (bounded conditions, every prime, §218 + BGK), impossible as a one-coset statement in the hard phase (conditional note §9.17, harness `o026wv`)
+
+**Result `[P]`:** Theorem A: for `m = 1` and `N ≥ p^ε` every direction function is `e^{o(N)}` (BGK + Erdős–Turán + Koksma on `log|1 + 2cos|`, Mahler
+measure 1), so the one-condition count is `3^d/p(1 + o(1))` in the easy phase at every prime; the amplification lemma of §218 reaches exactly `κ < 1`.
+Theorem B: `Σ_θ φ² = p^m Σ_s r(s)1[E(s)=0]`; in the hard phase (under B′) the direction functions have root-mean-square `3^{d/2}` exactly, so no
+pointwise bound gives `#bad < 1`; in the easy phase they are small (measured `7.8` vs `81`); whole group: `±1` exactly. Theorem C: with
+`S = Σ_{θ≠0}(φ − 1)`, `#bad = (S + 3^d − 1)/p^m`: B ⟺ `S = 1 − 3^d`; B ⟸ `|S| < p^m − 3^d + 1`; Cauchy–Schwarz gives half the margin, square-root
+cancellation across directions gives B in the whole hard phase. **The hard-phase LLT is cross-direction cancellation, not a one-coset statement.**
+Orbit-level Poisson measured at `N = 32` (counts are multiples of `N`; Fermat prime 65537 exactly zero). **Do not repeat:** pointwise/one-coset bounds in the hard phase (provably insufficient); naive i.i.d. second-moment normalisation near the toy
+knife edge (heights remove part of the alphabet). The prize is not proved.
+
 ## 2026-10-24 — The Rule 30 prize problems as the dictionary for B at one prime: three exact entries, one exact difference (conditional note §9.16, harness `o026wu`)
 
 **Result `[P]`/`[T]`/`[D]`:** Rule 30 = Rule 150 ⊕ carry(q, r), left-permutive. Three theorems transfer and are the three proved here: (a) the trace of a

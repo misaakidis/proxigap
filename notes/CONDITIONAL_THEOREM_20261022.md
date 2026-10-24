@@ -1156,6 +1156,54 @@ family: one deterministic multiplier orbit, metric theorems for almost every sta
 theorem transfers in either direction, since no map between the objects exists, and none is expected. Nothing moves a level above 512 at `r`.
 The prize is not proved.
 
+### 9.17 The local limit theorem at one coset: proved in the easy phase, not a one-coset statement in the hard phase (2026-10-24) `[P]` unless marked
+
+**The statement.** Odd sector at conductor `N = 2d`, window `W` of `m` odd frequencies, direction `θ ∈ (Z/p)^m`, `f_θ(x) = Σ_{k∈W} θ_k x^k`, direction
+function `φ(θ) = Π_{x∈H}(1 + 2cos(2πf_θ(x)/p)) = Σ_t e(⟨θ, E(t)⟩/p)` (real; for `m = 1` constant on the cosets `cμ_N`, hence "one coset"). Exactly,
+`Σ_θ φ(θ) = p^m(1 + #bad)`, `#bad = #{t ≠ 0 : E(t) = 0}`. The LLT at one coset is the statement that for every `θ ≠ 0` the values `{f_θ(x)}_{x∈H}` are
+equidistributed enough that `φ(θ)` is small; it gives `#bad = 3^d p^{−m} + O(max_{θ≠0}|φ(θ)|)`. Harness `o026wv` for every identity below.
+
+**Theorem A (easy phase, one condition) `[P]`** (round note §218 with Bourgain–Glibichuk–Konyagin). For every `ε > 0` there is `δ > 0` such that for
+every prime `p`, every `N | p − 1` with `N ≥ p^ε`, and every `c ≠ 0`: `|φ(c)| ≤ exp(C N p^{−δ} log² p) = e^{o(N)}`. Hence
+```
+#{t ∈ {0, ±1}^d : Σ_e t_e a^e ≡ 0 mod p} = 3^d/p + O(e^{o(N)}) = (3^d/p)(1 + o(1))   whenever 3^d ≥ p^{1+ε'}.
+```
+*Proof.* BGK: `max_{c≠0}|Σ_{x∈μ_N} e(cx/p)| ≤ N p^{−δ}`; Erdős–Turán turns it into a discrepancy `D(cμ_N) ≪ p^{−δ} log p` for every coset; Koksma's
+inequality for the truncation at `−L` of `log|1 + 2cos 2πu|`, whose integral is `0` (the Mahler measure of `z² + z + 1` is `1`), gives
+`log|φ(c)| ≤ N·D·O(L) + N·O(e^{−L}L)`, and `L = δ log p` makes it `o(N)`. The 0/1 sector is the same with `2 + 2cos` (Mahler measure of `(z+1)²` is 1). ∎ Measured at `N = 32` over the first 14 primes `≡ 1 mod 32` above `2^{16}` `[M]`: the bad
+configurations come in rotation orbits of size `N` (every count is a multiple of 32) and the number of orbits is Poisson at the rate `3^{16}/(32p)` to
+within `2.2σ`, the orbit-level Poisson of the fold-clock note; the one exception is the Fermat prime `65537`, where the count is exactly `0` (§9.14),
+`4.5σ` below the rate: the crystal inside the glass.
+For a bounded number `m` of conditions §218 does the same with Bourgain's sparse-polynomial bound `η < 1 − τ` and the amplification lemma, which
+turns any pointwise saving into an exponential one; as `η → 0` its exponent tends to the entropy `H_e(τ)`, so **the pointwise method reaches exactly
+`m log₂ p < d log₂ 3`, i.e. `κ < 1`** `[P]`: it is an easy-phase method by construction. In practice `δ(1/8)` is far too small to say anything at 255 bits.
+
+**What the easy phase still lacks `[D]`.** For `m` conditions the directions are odd polynomials of degree `< 2m` on `μ_N`, and the needed input is
+(η): `max_{θ≠0}|Σ_{x∈μ_N} e(f_θ(x)/p)| ≤ (1 − τ − ε)N`. Bourgain's bounds need bounded degree; the easy phase at the prize ratio runs to `m = N/322`
+(`κ = 1`), and concentrated directions (all `|f_θ(x)| < p/6`, which violate (η)) first appear at `m ≈ N/161`. So the easy-phase LLT is proved for bounded
+`m`, conjectural for `m` growing with `N` up to `N/322`, and (η) itself fails above `N/161`, harmlessly there.
+
+**Theorem B (the hard phase is not a one-coset statement) `[P]`.** Second moment: `Σ_θ φ(θ)² = p^m Σ_{s∈{0,±1,±2}^d} r(s)·1[E(s) = 0]`, `r(s) = Π_e(3 − |s_e|)`,
+so `Σ_{θ≠0} φ² = p^m(3^d + #bad′) − 3^{2d}` with `#bad′` the `r`-weighted count of nonzero bad difference configurations. In the hard phase for both
+alphabets (`κ > 1` and `κ′ = κ/2 > 1`, i.e. `b > 203` bits at the prize ratio; the prize has 255), under B′: `Σ_{θ≠0} φ(θ)² = 3^d(p^m − 3^d)` exactly, and the
+root-mean-square of the direction functions over `θ ≠ 0` is `3^{d/2}(1 − 3^d p^{−m})^{1/2}`. A pointwise bound `max|φ| ≤ M` gives only `#bad ≤ 3^d p^{−m} + M`,
+and `M ≥ 3^{d/2} ≫ 1`: **no pointwise bound can prove `#bad < 1` in the hard phase.** In the easy phase the same identity makes the direction functions
+small, which is the LLT: measured at `N = 16, p = 97, m = 1` the root-mean-square is `7.8` against `81 = 3^{d/2}`. At `N = 16, p = 97, m = 2` (hard for
+B, easy for B′) the second moment is the i.i.d. value less the part excluded by heights — a difference configuration lies in `𝔞_W` only if
+`(Σ s_e²)^{d/2} ≥ p^m`, here `Σ s_e² ≥ 10`, which removes about half the `r`-weight — and the measured root-mean-square `62.5` matches that prediction.
+For `N = p − 1` (the whole group) every nontrivial direction function is the norm of the unit `1 + ζ + ζ^{−1}` and equals `±1` exactly (`p = 17`).
+
+**Theorem C (hard-phase form of B) `[P]`.** Let `S = Σ_{θ≠0}(φ(θ) − 1)`. Then `#bad = (S + 3^d − 1)/p^m` exactly, so
+> **B at the level ⟺ `S = 1 − 3^d`, and B ⟸ `|S| < p^m − 3^d + 1`.**
+Cauchy–Schwarz with the exact second moment gives `|S| ≤ √((p^m − 1)(3^d − 1)(p^m − 3^d + 1)) ≈ p^m 3^{d/2}`, half the margin (§4). Square-root cancellation
+across directions, `|S| ≤ C·p^{m/2} 3^{d/2}`, gives B as soon as `C² 3^d < p^m`, i.e. throughout the hard phase. In the hard phase the local limit theorem
+is therefore the inequality `|Σ_{θ≠0}(φ(θ) − 1)| < p^m − 3^d + 1`: a cancellation among `p^m − 1` direction functions of individual size `3^{d/2}`, not a
+statement about any one coset. The expansion of `S` in `λ = 1 − ζ_p` to order `m` is exact by `m`-wise independence (MDS, §9.1(b)); `S` itself is the conjecture.
+
+**Verdict.** The LLT at one coset is proved where it is a one-coset statement: the easy phase with a bounded number of conditions, for every prime
+with `N ≥ p^ε` (Theorem A, §218), with an ineffective exponent. It is conjectural in the rest of the easy phase, and in the hard phase — the prize at
+every level, `κ = 2.51` — it is not a one-coset statement but the cross-direction cancellation of Theorem C, which is B. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
