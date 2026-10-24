@@ -2409,6 +2409,55 @@ the exact depth law. P′ for partial bases (`t < d`) remains the census of §9.
 **Status.** P′ is a theorem on complete sections at every `N`, with `v_π(D_{j,j′}(T)) = δ(j, j′+1)` for every window; partial bases open; B untouched.
 The prize is not proved.
 
+### 9.47 The record automaton: the defect calculus, Conjecture P′ one rung below the horizon (theorem), and the loss of rigidity two rungs below (2026-10-25) `[P]` for the calculus and the one-defect theorem, `[T]` for the two-defect measurements, `[D]` for the tower
+
+**The automaton `[D]`/`[P]`.** Space `Z/d` (the exponent of `ζ`), time `i` (the record index): adding the point `ζ^m` to a set is the one-point extension
+`e_i ← e_i + ζ^m e_{i−1}`, the `q`-Pascal rule with velocity `m`. Modulo `2` it is a linear automaton over `F₂[x]/(x+1)^d` ("Rule 60 with velocity `m`"),
+modulo `4` the carry digit rides on top. For the complete section the rows are the ruler profile of (L1), `e_i(Z/d) = (x+1)^{d−2^{v₂(i)}}`: row `i` is the comb
+of spacing `2^{v₂(i)}` (all ones for odd `i`, period `2` for `i ≡ 2 (4)`, …). A **defect** `m` (a missing antipodal class) is a particle of velocity `m`:
+`e_i(Z/d ∖ m) = Σ_s x^{m(i−s)} P_s`, the ruler rows carried along the line of slope `m`; two or more defects `Y` give `e_i(Z/d ∖ Y) = Σ_s P_s h_{i−s}(x^Y)`
+with `h` the complete homogeneous functions of the particle monomials. Figure `tex/figures/record_automaton.png` (script
+`notes/o026_scripts/carry_automaton/plot_records.py`): the fold and carry digits of the complete section, a one-defect and a two-defect set at `d = 64`.
+
+**The defect calculus `[P]`.** Since `P_s P_{s′} = 0` in `F₂[x]/(x+1)^d` for `0 < s, s′ < d`, every window minor of a base `S = Z/d ∖ Y` satisfies
+> `D_{j,k−1}(S) ≡ M_Y + R_Y (mod 2)`,  `M_Y = h_j h_{k−1} + h_{j−1} h_k = [z^j w^k] (w − z) Π_{y∈Y} (1 − yz)^{−1}(1 − yw)^{−1}` at `y = x^Y`,  `R_Y ∈ (x+1)^{d/2}`:
+**the fold digit of the minor is the minor of the hole**, up to order `d/2`. Whenever `v(M_Y) < d/2` it is the depth of `D` on every section over the base
+(the fold digit does not see the flips), and P′ holds there outright. Checked on random holes `|Y| ≤ 6` at `N = 32, 64`.
+
+**One rung below the horizon `[P]`.** For one defect `M_Y = y^{j+k−1} + y^{j+k−1} = 0`: the fold digit is deep and the carry decides, exactly as for the
+complete section. The arc `A_{d−1} = {1, ζ, …, ζ^{d−2}}` is explicit (`q`-binomials `[d−1, i]_ζ`, all `π`-units by Lucas), with
+> `D_{j,k−1}(A_{d−1}) · (1 − ζ^j)(1 − ζ^k) = 2 · e_{j−1} e_{k−1} · (ζ^{j−1} − ζ^{k−1})`,  since `ρ_j − ρ_k = (ζ^{j−1} − ζ^{k−1})(1 − ζ^d)/((1−ζ^j)(1−ζ^k))`:
+**a defect is a carry** (`2 = 1 − ζ^d`), and `v_π(D(A_{d−1})) = δ₁(j,k) := d + 2^{v₂(k−j)} − 2^{v₂(j)} − 2^{v₂(k)}`. The one-defect analogue of (R2₀) is
+> **(L2′)** for `S = Z/d ∖ {0, m}`: `D^{(2)}_{j,k}(S) mod 2 ∈ (x+1)^{min(2^{v₂(k−j)}, d/2)}`, from the `s = 0` identity `H_jH_{k−2} + H_{j−2}H_k = y^{j−1}(1 + y^{k−j})`
+(valuation `2^{v₂(m)}·2^{v₂(k−j)}`), the `s ≥ 1` terms lying in `(x+1)^{d/2}`. Checked for all `m`, all `1 ≤ j < k ≤ d−1`, `N ≤ 128`.
+> **Theorem.** *For every `N = 2^n` and every pair-free `T ⊂ μ_N` of size `d − 1`, every window has `v_π(D_{j,k−1}(T)) = δ₁(j,k)`; in particular `D(T) ≠ 0`.*
+Proof. Rotation moves the defect to `0` at the cost of flips, `T_+ ∖ ζ^{m₀} = ζ^{m₀}(T_F ∖ 1)`, `F = [d−m₀, d)`; expanding around the arc, the single-flip
+terms `−2ζ^m D^{(2)}(T_+ ∖ {1, ζ^m})` have valuation `≥ d + 2^{v₂(k−j)} > δ₁` by (L2′) and the double-flip terms `≥ 2d > δ₁`, so every all-plus one-defect
+set has depth `δ₁`. For a general flip set over the base `Z/d ∖ m₀` the same expansion applies, the single-flip terms are `D^{(2)}` of two-defect sets
+`T_+ ∖ {m₀, m}`, which rotation reduces to `{0, m − m₀}` with extra terms of valuation `≥ d`, and (L2′) gives `v > δ₁` again. ∎
+Confirmations: all `1024` sets of size `7` at `N = 16` (`21 504` incidences), all `16` all-plus sets and `3.4·10^6` sampled incidences at `N = 32`, `0` violations.
+
+**Two rungs below `[P]`/`[T]`.** For `Y = {0, m}` the minor of the hole is `M_Y = y^j H_{k−j−1}(y)`, `y = x^m`, of valuation `p := 2^{v₂(m)}(2^{v₂(k−j)} − 1)`:
+the depth of `D_{j,k−1}` on the all-plus set `T_+ ∖ {1, ζ^m}` **and on every section over that base** is `p` whenever `p < d/2` `[P]`, and it is measured to
+be `p` whenever `p < d` (`1335` windows at `N = 32`, `13 247` at `N = 64`, no exception). On the windows with `p ≥ d` (`30` at `N = 32`, `238` at `N = 64`) the fold
+digit vanishes and the all-plus depths lie in `[d, 2d)` (`[16, 24]`, `[32, 58]`): the carry decides. There the rigidity condition for the flips,
+> **(L2″)** `v(D^{(2)}_{j,k}(Z/d ∖ {0, m, m′}) mod 2) ≥ v(D(T_+ ∖ {1, ζ^m})) − d + 1`,
+**fails**, and it fails exactly at the Frobenius pairs: at `N = 32` only for `m = d/2 = 8` and the windows `(j, j+8)` (`48` of `420` cases), at `N = 64` only for
+`m ∈ {8, 16, 24}` and windows with `v₂(k−j) ≥ 3` (`2080` of `7140`). Two rungs below the horizon the flips change the depth — these are the partial-base
+rigidity failures of §9.46 at `t = d − 2`. At `N = 32` the carry layer of §9.46 is inconsistent at `t = 14`, so every two-defect section has depth `< 2d` and P′ holds on
+rung `2` there. At `N = 64` (`496` bases, `215 760` (base, window) pairs, `3808` with vanishing fold digit) the carry layer is consistent on exactly `32`
+pairs: the Frobenius bases `{m, m + d/2}` at the window `(7, 22)` (gap `16 = d/2`), with `2^{24}` of the `2^{30}` sections each reaching depth `≥ 2d`. So
+on rung `2` the third digit is already needed at `N = 64`, and precisely at the Frobenius pair.
+
+**The tower `[D]`.** Rung `r` is the set of bases with `r` defects. On rung `r`, P′ follows from (a) the depths of the all-plus sets `T_+ ∖ Y` and (b) rigidity
+under flips, and rigidity on rung `r` is a fold-digit statement on rung `r + 1` (the single-flip term is `2·D^{(2)}` of an `(r+1)`-defect set) as long as the
+depths stay below `2d`. Rungs `0` and `1` are theorems because (b) holds there identically ((R2₀), (L2′)); on rung `2` (b) fails at the Frobenius pairs, so from
+rung `2` on the proof has to follow the carry digit itself, the regime of the fold/unfold lane's two-defect records. The prize regime `t ≪ d` is the dual
+one, hole `≫` set, where the calculus is the subset-sum parity of the small set (the lane's layer `1`) and no all-plus anchor exists. Harness `o026yi`.
+
+**Status.** P′ is a theorem on rungs `0` and `1` at every `N` with exact depths; on rung `2` it holds at `N = 32` by the carry layer, the loss of rigidity is located at the Frobenius
+defect pairs, and at `N = 64` those pairs need the third digit; partial bases in general remain the census of §9.44. B untouched. The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in

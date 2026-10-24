@@ -19,7 +19,7 @@ Claims.
      both reduced by rotation to the pair {0, m}, where (R2_0) is the group-ring identity of claim 10.  Checked exhaustively at N = 16 (256
      sections) and N = 32 (65536 sections, scratch rigidity.py, 284 s; 200 re-checked here), and through the expansion for all 2^d sections at
      N = 32, 64 here and N = 128 in the scratch run complete_check.py (single flips exactly delta + 1, double flips >= delta + 6).
-  6. [P] (L2) single-flip law mod 2: D2_{j,k}(Z/d \ m) = x^(m(k-1)) P_(j-1) + x^(m(k-2)) P_j + x^(m(j-1)) P_(k-1) + x^(m(j-2)) P_k, P_s = (x+1)^(d-2^v2(s)),
+  6. [P] (L2) single-flip law mod 2: D2_{j,k}(Z/d minus m) = x^(m(k-1)) P_(j-1) + x^(m(k-2)) P_j + x^(m(j-1)) P_(k-1) + x^(m(j-2)) P_k, P_s = (x+1)^(d-2^v2(s)),
      which vanishes exactly on the resonant windows; with the flip expansion this proves rigidity, hence P', on complete sections for every
      non-resonant window and every resonant window with v2(k - j) = a + 1 (depth exactly 2d - 1), at every N.
   7. [P] Single-flip law: v(c_m) = delta + 1 for every m and every resonant window (the rotation c_0 = (zeta^(j+k-1) - 1) D(T_+) and (R2_0));
