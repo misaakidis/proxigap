@@ -201,3 +201,30 @@ stay in the hard phase with a thin margin at every field size, heights cover alm
 Every row is the same statement — a named deterministic object has no additive relation with `≥ 2^{2β}` ternary terms beyond the symmetry-forced ones —
 seen through one structure; each proves the part of the window its structure controls and stops where the other structure takes over (§9.21). The prize
 is not proved.
+
+## 9. In the prize's variable: everything as a bound on δ*
+
+The prize states its conjecture through `δ*`, the largest proximity parameter at which mutual correlated agreement holds with error `2^{−λ}`. With
+`β = (1 − ρ − δ)·b`, every threshold of §§3–7 is a bound on `δ`. At BLS12-381 (`b = 254.857`), `λ = 128`, rate `ρ = ½` (harness `o026xg`):
+
+| statement | bound on `δ` | at `ρ = ½`, `N = 2^{32}` | status |
+|---|---|---|---|
+| Johnson bound | `δ ≤ 1 − √ρ` | 0.2929 | known, any field |
+| proved at every level (heights, §3) | `δ ≤ 1 − ρ − log₂(N/2)/(2b)` | 0.4392 (0.4549 at `2^{24}`, 0.4627 at `2^{20}`, 0.4706 at `2^{16}`) | `[P]` via the tube reduction, §2, §3 |
+| proved or `2^{128}`-protected, classical (§4, §7) | `δ ≤ 1 − ρ − 4.5/b` | 0.4823 | `[P]` + `[D]` costs |
+| proved or `2^{128}`-protected, quantum | `δ ≤ 1 − ρ − 5/b` | 0.4804 | `[P]` + `[D]` costs |
+| conjectured frontier (B, Assumption SR) | `δ* = 1 − ρ − c*(ρ)/(2(b − λ))`, `c*(½) = 3.96` | 0.4844 | `[C]`; the attack half `[P]` |
+| unconditional attack (conditional note §5) | `δ* ≤ 1 − ρ − H(ρ)/(b − λ)` | 0.4921 | `[P]` |
+
+So at BLS12-381 with the `2^{32}` domain the proximity gap is a theorem for `δ ≤ 0.439`, well beyond the Johnson bound `0.293`; it is a theorem or a
+`2^{128}` lattice problem for `δ ≤ 0.482`; the conjectured `δ*` is `0.484`; and the gap certainly fails above `0.492`. **The unprotected sliver is
+`δ ∈ (0.4823, 0.4844)`, of width `0.002`**: the prize's `δ*` exceeds the proved-or-protected proximity by two parts in a thousand, and that sliver is
+exactly conductor 1024 of §4. The protection threshold does not move inside a level, because the lightest accident `2^{2β}` and the determinant `2^{β}`
+scale together; the classical threshold is the level step at `β = 4.5` and the quantum one the step at `β = 5`.
+
+The proved bound improves with smaller domains and larger fields, `δ_H = 1 − ρ − log₂(N/2)/(2b)`, and reaches capacity `1 − ρ` as `b/log₂ N → ∞`;
+the conjectured frontier approaches capacity as `c*(ρ)/(2(b − λ))`, faster, which is the window of §9.21 of the conditional note read in `δ`. For other
+rates the heights and protection rows hold with the same formulas (at `ρ = ¼`, `N = 2^{32}`: proved `0.689`, protected `0.732`, Johnson `0.500`); the
+frontier row needs `c*(ρ)`, computed so far at `ρ = ½`. The dependency of the proved row is the tube reduction (corpus item
+`M.mca_bounded_by_gapped_set_count`) composed with Theorems 1 and 2; its error term is the characteristic-zero count, at most `2^{1/g}` fold-closed sets,
+below `2^{64}` for every `δ` in the row. The prize is not proved.

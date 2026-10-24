@@ -1,3 +1,11 @@
+## 2026-10-24 — The chain in the prize's variable δ* (STARK safety note §9, harness `o026xg`)
+
+**Result:** with `β = (1 − ρ − δ)b`, at BLS12-381 and `ρ = ½`: Johnson `0.2929`; **proved at every level `δ ≤ 1 − ρ − log₂(N/2)/(2b) = 0.4392` for
+`N = 2^{32}`** (0.4706 at `2^{16}`) — beyond Johnson, via the tube reduction + exact shell recursion + heights `[P]`; proved-or-`2^{128}`-protected
+`δ ≤ 1 − ρ − 4.5/b = 0.4823` (classical), `1 − ρ − 5/b = 0.4804` (quantum); conjectured `δ* = 1 − ρ − c*/(2(b−λ)) = 0.4844`; attack `δ* ≤ 1 − ρ − H(ρ)/(b−λ) = 0.4921`.
+The unprotected sliver is `(0.4823, 0.4844)`, width `0.002` = conductor 1024. Before quoting the proved row externally, re-read the tube reduction's
+error term (corpus `M.mca_bounded_by_gapped_set_count`). The prize is not proved.
+
 ## 2026-10-24 — Nothing additive follows from the unit identity (blindness, proved); B is uniqueness of a digit expansion in base `diag(a^k)`; what an accident entails (conditional note §9.25, harness `o026xf`)
 
 **Result `[P]`/`[T]`/`[D]`:** the line identity of §9.24 holds for every configuration of columns, and configurations with identical multiplicative data
