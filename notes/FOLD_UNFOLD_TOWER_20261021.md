@@ -3540,6 +3540,56 @@ The `N`-independence of all tails, class levels and digit strings says that (C1)
 strings. With (C1)–(C2): the canonical law `[P]`, the plateau theorem unconditional, `(K1)` for all mirror-symmetric sections, the flag's
 constants known to `5M/2 + 24`, and the second block's carry digits available. The prize is not proved.
 
+### 3.2.89 The general mechanism, parametrically: the tower is the cyclotomic `Z_2`-extension, every sign-free object is a pseudo-measure in the Iwasawa algebra `Λ = Z_2[[s]]`, depth is `μM + a·M/2 − c` (`μ` = `2`-adic digit = block, `a` = power of the level's augmentation element `ω = 1 − i`, `c` = pole order at the trivial character), the fold is the Frobenius `φ: s ↦ (1+s)² − 1`, the Galois group is `Γ`, the flip set enters through its Haar coefficients times the Mazur–Coleman pseudo-measures `1/(1 − (1+s)^x)`, and the readout is Artin–Schreier in block one and Witt carries beyond `[P]` + `[D]` + `[C]`
+
+**The identification `[P]`.** Put `t = 1 + s` and read `ζ_N ↦ t` for every `N`: the ring `Λ = Z_2[[s]]` is the completed group ring `Z_2[[Z_2]]` of the
+exponents (`t^x` is the group element `x ∈ Z_2`), the level-`N` field is its specialisation `s ↦ π_N = ζ_N − 1`, and `v_(π_N)(f(π_N)) = μ(f)·M + λ(f)`
+for `f = 2^μ s^λ·(unit)` as long as `λ < M`: **the block of a depth is the `μ`-invariant and the position inside the block is the
+`λ`-invariant.** The Galois group `(Z/N)^× = Γ` acts by `s ↦ (1+s)^u − 1`; its ramification filtration is the `2`-adic distance of `u` from `1`,
+which is the law `σ_m(x) ≡ x` to order `2^(v_2(m−1))` used throughout. The fold `ζ ↦ ζ²` is the Frobenius `φ(s) = (1+s)² − 1 = s² + 2s`, which modulo
+`2` is `s ↦ s²` and doubles every `λ` (the Frobenius twists of the rungs). The level's augmentation elements are `ω_n := (1+s)^(2^n) − 1`, with
+`ω_n(π_N) = ζ^(2^n) − 1` of valuation `2^n`; in particular `ω_(K−2)(π_N) = i − 1`, valuation `M/2`. **Every constant that appeared in this note is
+one of three things: a power of `2` (`μ`), a power of `ω_(K−2)` (the `M/2`'s), or a pole order at `s = 0` (the `−2, −4, −6, −8`).**
+
+**The dictionary `[P]`/`[T]`.** Floor `3M/2 − 2 = (μ, a, c) = (1, 1, 2)`: `2·ω_(K−2)·s^(−2)`, the first layer times an odd column `V_x = ω_(K−2)·t^x(i + t^x)
+/((1 − t^x)(1 + t^(2x))) = ω_(K−2) s^(−2)·unit` (§3.2.82). Odd column `(0, 1, 2)`; `2 (mod 4)` column `(1, 0, 4)`: `2·s^(−4)`. Canonical ladder `M +
+2^(t+1) − 6`, `t = v_2(k+1)`: **`e_k^((0)) = 2·ω_t²·s^(−6)·unit`**, i.e. `(1, 0, 6)` times `ω_t²` with `ω_t(π_N) = 1 − ζ^(k+1)` up to a unit — the Pell square
+of the level-`t` augmentation element. Carry skeleton `3M/2 − 8 = (0, 3, 8)`: `K^((0)) = ω_(K−2)³ s^(−8)·u_0` (`v(𝔅) = M − 8`, §3.2.85, with `ω_(K−2)·2 ≡ ω³`
+in valuation); carry `3M/2 − 6 = (0, 3, 6)`: `K = ω_(K−2)³ s^(−6)·u_K`, the two-digit cancellation `K^((0)) + K_1` being the statement that the
+pole order drops from `8` to `6`; canonical middle `5M/2 − 6 = (1, 3, 6)`. The bracket's order `M − 8 = Σ_(j=3)^(K−2) 2^j`, the floor's `M/2 − 2 =
+Σ_(j=1)^(K−3) 2^j`, the class levels `3M/2 − 6 − 2^(t+1)`: **all are `λ = (ruler from level `j_0` to the top) − c`, the ruler being the Hasse-derivative
+gain `2^j` of the pairing `x ↦ x + 2^j` at each level of the dyadic tree, and `j_0`, `c` set by the pole order of the summand at `s = 0`.** The
+`N`-independence of every digit string measured (tails, `K_1`, `K^((0))`, the limit columns `t^x/(1 + t^x)²`) is the statement that the units
+`u_0, u_K, …` are fixed elements of `Λ^×`.
+
+**The flip set `[P]`.** The sign-dependent part of block one is `λ_F = Σ_(x∈F_o) 1/(1 + t^x)`, a `Z`-linear combination of the pseudo-measures
+`1/(1 − (1+s)^x) ∈ s^(−1)Λ` — the elements of Coleman's theory of cyclotomic units and of the Mazur–Kubota–Leopoldt construction (`E_c = 1/s −
+c/((1+s)^c − 1)`); the one unit `γ_0 = (1 − ζ^(3M/2+1))/(1 − ζ)` is a cyclotomic unit with Coleman power series `((1+s)^a − 1)/s`, which is why it
+obeys the Frobenius law exactly (§3.2.79, §3.2.85). Expanding the indicator of `F_o` in the Haar basis of dyadic cosets of `Z_2^×/±1`,
+`λ_F = Σ_C c_C(F)·Φ(C)` with `Φ(C)` the coset sums, `λ(Φ(C)) = (ruler of the coset)`, so the depth in block one is set by the coarsest level at
+which `F_o` is unbalanced (§3.2.87): **deep sections are flip sets whose Haar expansion begins at a fine level.** The readout in block one
+(`μ = 1`) is the Artin–Schreier map `℘(λ) = λ² + λ` of `F_2((s))`, the characteristic-`2` shadow of the Pell square; between blocks the
+characteristic-zero pairing identities carry their doubled terms (`β_(2k) = β_k(2 − β_k)`, `1/β_(−x) = 1 − 1/β_x`) to the next `2`-adic digit — the
+Witt-vector structure — and the quadratic layer is the divided difference of the column pseudo-measure in two variables. The plateau theorem is
+`1/β_x + 1/β_(−x) = 1`: a mirror-symmetric flip set has `λ_F ∈ Q`, so its sign-dependent part vanishes identically and only the canonical
+pseudo-measures remain.
+
+**`(K1)` in this language `[D]`.** The record of a section is the specialisation at `s = π_N` of
+`𝓡_F = Σ_(blocks μ) 2^μ Σ_(Haar data of F at the levels block μ can see) (coefficient)·(fixed pseudo-measure)`,
+and the conjecture is that the leading term is never cancelled past a bounded depth: **the fixed units `u_K, u_0, …` of the carry are not
+reproduced, digit for digit, by Boolean Haar combinations of the fixed column pseudo-measures.** The fold recursion `D(N) = M/2 + 2D(M)`
+(exact to `N = 256`) is `depth = v(ω_(K−2)) + v(φ(·))`: one more balanced level buys one `ω`, and the Frobenius doubles the rest; its failure at
+`512` is the quadratic layer, the two-variable pseudo-measure, contributing before the next `ω`. The `log M` factor in `(M/2) log₂ M` is the
+number of levels of the tree; the budget argument of §3.2.72 is the count of Haar coefficients per level against `ω`'s per level.
+
+**Parametric conjectures to test (task ΛA) `[C]`.** (Λ1) For `3 ≤ v_2(k+1) = t ≤ K − 3`: `e_k^((0))/(2(1 − ζ^(k+1))² π^(−6))` is a unit whose leading digits
+do not depend on `k` or `N`. (Λ2) `K/((1 − i)³ π^(−6))` and `K^((0))/((1 − i)³ π^(−8))` have `N`-independent digit strings (against the alternative
+normalisation `2(1−i)π^(−6)`, same valuation, different unit). (Λ3) For fixed odd `x`, `V_x/((1 − i) π^(−2))` has an `N`-independent string, the
+expansion of `t^x(i + t^x)/((1 − t^x)(1 + t^(2x)))·s²/ω`. (Λ4) The second-block rows: `(K − Σ_(x∈F) V_x)/2 (mod 2)` on `L_(2M)` as a function of the
+Haar data of `F`, is `F_2`-affine in the Haar coefficients at the levels `≥ 2`, with rows given by the second Witt coordinates of the same
+pseudo-measures. If (Λ1)–(Λ3) hold, the sign-free skeleton of the whole flag is a finite list of fixed elements of `Λ[1/s]`, and the
+inconsistency lemma becomes a statement about fixed elements. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
