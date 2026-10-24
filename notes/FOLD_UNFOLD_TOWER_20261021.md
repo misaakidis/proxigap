@@ -3819,6 +3819,69 @@ and a unit; the canonical law is the statement `K = ϖ³ s^(−6)·(unit)`, now 
 `f_3 = s^(−8)(u_0 + u_1′)` of the carry. The conjecture `(K1)` is a non-degeneracy between these fixed elements and the ϖ-adic Haar expansion
 of the flip set; the natural inductive variable is the ϖ-block. The prize is not proved.
 
+### 3.2.96 The closing proof, backtracked a second time (2026-10-25): the architecture is a budget over the ϖ-rungs — depth `≤ Σ_j (bits of rung j) × (digits per condition at rung j) + O(M)` — and it rests on three lemmas, of which the base is trivial, block one is proved up to a Lucas recursion, and the run lemma beyond block one is the single missing statement `[P]`/`[T]`/`[D]`
+
+**Do I see it?** The shape, yes; the proof, no. Everything measured since §3.2.68 fits one architecture, and the architecture reduces `(K1)` at
+the wall-middle index to one lemma about fixed elements. What follows is the backtrack from the target to that lemma.
+
+**Target.** `a_r(F) ≠ 0` for every wall section, equivalently `depth(F) < ∞`; the data say `depth ≤ (M/2)log₂M + O(M)` with exact tops `64, 160,
+406, 880`.
+
+**The budget (elementary, given the lemmas) `[P]`.** The flips split into rungs `j = 0, …, K − 3` (`x` with `v_2 x = j`), rung `j` having `b_j =
+M/2^(j+1)` bits. The depth sets form a tree of pieces (affine below `5M/2 − 3`, Dickson-reduced above, §3.2.74, 81); a digit on a piece is
+*free* (identically `0`), *terminal* (identically `1`) or a *split* (an affine or quadratic condition, which cuts the piece's size by a factor
+`≤ 3/4`). Suppose the **run lemma**: *on every piece, between two consecutive non-free digits, and before the terminal digit, there are fewer
+than `W_j = 4·2^j` free digits, where `j` is the lowest rung with free bits on the piece.* Then every digit of depth is paid for by a condition on
+some rung at the rate of at most `W_j` digits per condition, a rung has at most `b_j` independent conditions (and at most `log_(4/3) 2 · b_j`
+quadratic ones), so
+`depth ≤ Σ_j b_j·W_j + O(W_(K−3)) = Σ_j (M/2^(j+1))·4·2^j + O(M) = 2M(K − 2) + O(M)`,
+finite, of the measured order `M log₂ M`, and four times the measured constant (the true rate is one condition per `4·2^j` digits only in the
+pair-sum regime). The base of the tree is sign-free: once every rung is spent the digits are those of a canonical record of a set in `μ_8` or
+`μ_16`, nonzero (§3.2.53). So **`(K1)` at this index follows from the run lemma.**
+
+**Block one (ϖ-order `1`, depth `< 2M − 4`) — proved, equality a Lucas recursion `[P]` + `[T]`.** The digits are the coefficients of the
+Artin–Schreier image `λ_F² + λ_F`, `λ_F = Σ_(x∈F_o) 1/β_x`, linear in the odd flips, with constants zero (§3.2.83, 86). The rows are the coefficient
+vectors of `1/β_x`, which depend only on `±x (mod 2^j)` to order `2^j − 3` (§3.2.87): this is the run lemma for rung `0` in block one with `W_0 = 4`
+*as an upper bound on the rank*; the run lemma proper needs the equality, i.e. that the `2^(j−2)` class vectors are independent. By the twist
+identity `1/β_(x+2^(j−1)) = 1/β_x + s^(2^(j−1)) t^x/β_x² + …` the new rows at level `j` are, to leading order, the coefficient vectors of the
+Artin–Schreier images `t^x/β_x² = (1/β_x)² + 1/β_x` of the level-`(j−1)` rows, shifted by `2^(j−1)`: **the rank at level `j` is the rank at level
+`j − 1` plus the rank of the Frobenius-plus-identity image of the level-`(j−1)` family**, a Sierpiński-type recursion in which independence
+propagates if the map `v ↦ v² + v` (coefficientwise Frobenius plus identity on `F_2((s))`) is injective on the span modulo constants, which it
+is since its kernel is `F_2`. Writing this out is the next theorem; it closes block one.
+
+**Order `2` — explicit, non-degeneracy open `[P]` + `[D]`.** On `L_(2M)` the digits at relative positions `< M/2 − 3` are affine in the flips with
+rows the second Witt coordinates `ψ_x` of the odd columns (explicit: `Σ_(k ≡ 0 (4)) h_(r−1−k)(1,i,ζ^x) c_k`, §3.2.86), the `2 (mod 4)` columns
+(`ϖ² s^(−4)`, fixed strings, §3.2.95), and the pair terms `iϖ V_x` for `{x, x + M/2} ⊂ F`; beyond, quadratic with the known kernel `q_(b−a) φ_a`
+(the divided differences `Ψ`). The run lemma here is the statement that these fixed elements, read in windows of `4·2^j` digits, keep producing
+new conditions while rung-`j` bits remain. Task ΛB tests the affine part; the non-degeneracy is not proved.
+
+**Order `3` — the carry, and why free runs exist `[P]` + `[T]`.** `K = ϖ³ s^(−6) u_K + ϖ⁴ s^(−8) u_4 + …` with the skeleton `ϖ³ s^(−8) u_0` proved
+(§3.2.85) and the canonical law `3M/2 − 6` measured as the two-digit cancellation `K^((0)) + K_1` (§3.2.88). In the window `K ≡ Σ_(k∈K_0) V_k` with
+`K_0 = {k ≡ 3 (4), k ≤ r}` (§3.2.52): **the carry is the order-`3` residual of a balanced column sum**, which is why its digits are consistent with
+the row relations and the pair-sum regime has three free digits in four. The terminal digit of a piece is the first digit at which this residual
+is not reproduced by the rows still available; since the rows of rung `j` are Frobenius pullbacks supported on positions `≡ 0 (mod 2^j)` while
+the residual's string (`11111100 11111111 00000011 …`) is dense, a piece on which rungs `< j` are spent terminates within `2^j` digits unless the
+residual is itself a rung-`j` combination. This is the content of the run lemma at orders `≥ 3`.
+
+**Orders `≥ 4`.** Higher Witt coordinates of the columns and the `ϖ^(≥4)` terms of the carry: fixed elements in principle (§3.2.95), none
+written out.
+
+**The pairing view.** Block one is the complete factor alone; half of `P(M)` is proved (odd flip parity of the complete factor gives the floor,
+§3.2.81); the single bilinear piece is the even class `Π_0(G_e, A″)`, the odd classes being the wall factor's (§3.2.92); the fold recursion is the
+top class (§3.2.91). The run lemma in this view: the even class cannot track the odd classes' cancellations beyond `W_j` digits per condition.
+
+**The one lemma, parametrically `[D]`.** *Run lemma.* Let `𝒫` be the family of fixed elements of `Z_2[i][[s]][1/s]` consisting of the column
+pseudo-measures and their Witt coordinates, `φ^j` their Frobenius pullbacks (rung `j`), and `u_K` the carry's unit. On any affine piece of the
+flag on which rung `j` is the lowest rung with free bits, among any `4·2^j` consecutive digits of `a_r` restricted to the piece, at least one is a
+split or terminal. Equivalently: *no element of the `F_2`-span of the rung-`≥ j` digit rows with Boolean coefficients agrees with the carry's
+residual on `4·2^j` consecutive digits unless it agrees identically.* It is a non-degeneracy of a fixed family against a fixed unit, local in
+windows, uniform in `N` because every object in it is a fixed element; it is proved in block one modulo the Lucas recursion above, measured at
+every rung in the pair-sum regime (§3.2.50–51, 56, 74), and open at orders `≥ 2`.
+
+**Status.** Proved: the reduction of `(K1)` to the run lemma via the budget; block one; the skeleton of the carry; the fixed-element structure of
+every sign-free object. Measured: the canonical law, the tops, the pieces, the windows. Missing: the run lemma at ϖ-orders `≥ 2`, and the
+Lucas recursion for equality at order `1`. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
