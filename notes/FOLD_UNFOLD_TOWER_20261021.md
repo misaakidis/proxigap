@@ -2563,6 +2563,37 @@ carry; everything in it is explicit, and the layers are its `2`-adic expansion. 
 cotangent products of a flip set, applied to the column function, cannot reproduce the carry's digits indefinitely. Q1–Q2 (exact top
 and growth law) are still running. The prize is not proved.
 
+### 3.2.66 V1–V2 measured: the closed form holds exactly, the carry and the weighted column sum agree to `278` digits on the deepest sections, and the weights obey an odd-multiplicity law on the `2`-adic distances inside the flip set `[T]` + `[P]` + `[D]`
+
+**Verification (scratch `qt_v12/`) `[T]`.** `a_r(F) = 2K − 2 Σ_(a∈F) ρ_F(a) V_a` and `Σ_(a∈F) ρ_F(a) = [|F| odd]` hold exactly on
+`260 + 580` random `(F, r)` at `N = 32, 64` (independent `80`-digit complex check, residuals `10^(−75)`, `10^(−67)`; double precision fails
+by cancellation) and on all `55` exact `406`-sections and the PS mirror at `(256, 63)`. With `D(F) := K − Σ_(a∈F) ρ_F(a) V_a` and
+`v_π(a_r) = M + v_π(D)`: `v_π(K) = v_π(Σ ρ V) = 186 = 3M/2 − 6` in every case; `v_π(D) = 278` on all `55` sections (`406 = 128 + 278`) and
+`256` at the mirror (`384`); `K` and `Σ ρ V` agree digit for digit from `186` to `277`; the digits of `K` from `186` on are the same in every
+section, `1111110011111111000000111111110000000011…`; `D` takes `12` distinct digit patterns over the `55` sections.
+
+**Odd-multiplicity law for the weights `[P]`.** Write `u_d := (1 + ζ^d)/(1 − ζ^d) = 1 + 2 ζ^d/(1 − ζ^d)`; then `v_π(u_d − 1) = M − 2^(v_2 d)`
+with leading digit `1` (as `2/π^M ≡ 1` and `(1 − ζ^d)/π^(2^(v_2 d)) ≡ 1 (mod π)`), and `ρ_F(a) − 1 = Σ_(∅ ≠ T ⊂ F∖a) Π_(b∈T) (u_(b−a) − 1)`.
+The singleton terms at the top `2`-adic level of the differences `b − a` tie at valuation `M − 2^e` with leading digit `1`, and products
+of two factors are deeper (`2(M − 2^e) > M − 2^(e−1)`), so
+`v_π(ρ_F(a) − 1) = M − 2^(e*(a))`, `e*(a) := max { e : #{ b ∈ F∖a : v_2(b − a) = e } is odd }`,
+exact in `3558/3558` instances at `N = 256` and at the mirror (my first guess, the largest level regardless of multiplicity, failed in
+`576` cases, always on the deep side). Observed values `64, 96, 112, 120, 124, 126 = M − 64, …, M − 2`. The shallowest corrections,
+`e* = m − 1`, come from a flipped quarter-turn partner `a + M/2`: this is the origin of HR's classes `{x, −x, M/2 ± x}`. The corrections
+`(ρ_F(a) − 1) V_a` reach valuation `126 < 186 = v_π(K)`: the weighted sum `Σ ρ_F(a) V_a` first cancels internally from `126` to `186`
+(sixty digits) and only then tracks the carry.
+
+**Two-sequence form `[P]`.** Expanding the Cayley product as a series, `a_r(F) = Σ_(k=0)^r a_k^((0)) · c_(r−k)(F)`, with `a_k^((0))` the
+canonical wall records (units for even `k`, valuation `M/2` for `k ≡ 1 (4)`, the canonical ladder for `k ≡ 3 (4)`) and
+`c_m(F) := [X^m] Π_(b∈F) (1 − ζ^b X)/(1 + ζ^b X) = (−1)^m Σ_(T ⊂ F, 1 ≤ |T| ≤ m) 2^|T| ζ^(σ(T)) h_(m−|T|)(ζ^T) ≡ 2(−1)^m p_m(ζ^F) (mod 4)`
+the Cayley coefficients of the flip set, all in `2Z[ζ]` for `m ≥ 1`: the record is the convolution of the canonical wall records with the
+Cayley coefficients of the flips, and layer `2` in this form is `Σ_(m ≥ 1) (−1)^m a^((0))_(r−m) p_m(ζ^F) ≡ −K (mod 2)`, the columns being
+`V_a = Σ_(m≥1) (−1)^(m−1) a^((0))_(r−m) ζ^(am)`.
+
+**Status `[D]`.** The two-defect wall conjecture is `D(F) ≠ 0` with `D` explicit: canonical carry minus the column function weighted by
+the cotangent products of the flip set, whose deviations from `1` are governed by the odd-multiplicity law. The deepest known sections
+make `D` vanish to `92` digits beyond `v_π(K)` at `N = 256`. Q1–Q2 (exact top, growth law) are still running. The prize is not proved.
+
 ### 3.3 Reading the horizon from the limit `[C]`
 
 The isolated bad sets (sporadics) do not descend to structure. Their count is governed by the local-global mass law of the
