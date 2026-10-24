@@ -25,18 +25,20 @@ Every verdict is backed by something checkable in this repository:
                    (layers 1-2: PASS). Above the resulting floor the prize's
                    list predicate |Lambda| <= 2^-budget * p^ext provably FAILS.
 
-  GREEN (heights)  OPT-IN (--accept-heights). Paper-proved, NOT Lean-checked:
-                   for delta <= delta_H = 1 - rho - log2(n/2)/(2 log2 p), with
-                   p the prime holding the 2-power domain, the line-free count
-                   equals its characteristic-zero value at every level
-                   (notes/CONDITIONAL_THEOREM_20261022.md 9.2 + 9.7;
-                   notes/STARK_SAFETY_20261024.md 2-3, 9; harnesses o026wr,
-                   o026xg, o026xo). Through the tube reduction (corpus
-                   M.mca_bounded_by_gapped_set_count) the MCA error is at most
-                   2^(1/g) n^tau / q_line, g = 1 - rho - delta; the verdict also
-                   requires 1/g + tau log2 n + budget <= ext log2 p (tau is the
-                   tube reduction's unpinned polynomial factor, default 2).
-                   Beats Johnson only when log2 p > log2(n/2)/(2(sqrt(rho)-rho)).
+  CONDITIONAL (heights)  Exit 3, never 0. Proved: for delta <= delta_H =
+                   1 - rho - log2(n/2)/(2 log2 p), p the prime holding the
+                   2-power domain, the number of j-subsets with vanishing first h
+                   power sums equals its characteristic-zero value at every level
+                   (notes/CONDITIONAL_THEOREM_20261022.md 9.2 + 9.7). Assumed,
+                   named (G0'): that every line's bad challenges are controlled by
+                   those set counts; the corpus reduction
+                   M.mca_bounded_by_gapped_set_count is derived for the model line
+                   f1 = x^j only (notes/STEP_char0_rigidity_proved_20260812.md 1
+                   fence), and the general line is an open rich-line problem
+                   (notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md 6-7). Under (G0')
+                   the MCA error is <= 2^(1/g) n^tau / q_line, checked against the
+                   budget (tau default 2). Printed with query counts when
+                   --assume g0prime is given.
 
   AMBER (gated)    The band [Johnson, unsafe floor): safety here is exactly
                    the open kernel. The printed delta* estimate is the
@@ -301,23 +303,19 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
         left = heights_budget_bits(p, log2n, rho, delta, ext, tau)
         fits = left >= budget_bits
         g = 1 - float(rho) - float(delta)
-        if accept_heights and fits:
-            print(f"VERDICT: GREEN (heights, paper-proved, NOT Lean-checked) —"
-                  f" delta = {float(delta):.5f} <= delta_H = {dH:.5f}.")
-            print(f"  The line-free count equals the fold-closed count (<= 2^{1 / g:.1f})"
-                  f" at every level; MCA error <= 2^(1/g) n^{tau:g} / q_line"
-                  f" = 2^-{left:.1f} per code.")
-            print("  Backing: notes/CONDITIONAL_THEOREM_20261022.md 9.2 (heights +")
-            print("  2-adic bit) and 9.7 (exact shell recursion); tube reduction")
-            print("  M.mca_bounded_by_gapped_set_count; harnesses o026wr, o026xg, o026xo.")
-            print(f"  tau = {tau:g} is the tube reduction's polynomial factor, not pinned"
-                  " in the corpus: confirm it before deployment.")
-            return 0
-        print(f"note: delta <= delta_H = {dH:.5f}: the heights theorem (paper-proved,"
-              " not Lean-checked) covers this delta;")
-        print(f"  its budget check gives 2^-{left:.1f} against 2^-{budget_bits}"
-              f" ({'fits' if fits else 'DOES NOT FIT: enlarge the extension'});"
-              + (" rerun with --accept-heights to use it." if fits else ""))
+        if accept_heights:
+            print(f"VERDICT: CONDITIONAL (heights; assumes (G0')) — delta = {float(delta):.5f}"
+                  f" <= delta_H = {dH:.5f}.")
+            print("  Proved: the set counts equal their characteristic-zero values at every")
+            print("  level (notes/CONDITIONAL_THEOREM_20261022.md 9.2, 9.7).")
+            print("  Assumed (G0'): every line's bad challenges are controlled by those counts;")
+            print("  proved only for the model line f1 = x^j (corpus M.mca_bounded_by_gapped_set_count).")
+            print(f"  Under (G0'): fold-closed count <= 2^{1 / g:.1f}, MCA error <= 2^(1/g) n^{tau:g} / q_line"
+                  f" = 2^-{left:.1f} per code ({'fits' if fits else 'DOES NOT FIT'} the 2^-{budget_bits} budget).")
+            return 3
+        print(f"note: delta <= delta_H = {dH:.5f}: the heights regime covers this delta under the")
+        print("  named assumption (G0') (general-line reduction, open); rerun with --assume g0prime")
+        print("  to see it. The verdict below stays AMBER.")
         print()
 
     print(f"VERDICT: AMBER (kernel-gated) — Johnson <= delta"
@@ -402,7 +400,7 @@ def selftest() -> int:
           f"delta=2/5: K = {float(K):.2f} => list <= 12 "
           f"(matches `F97.listSize_le_12_below_johnson`)")
 
-    print("heights band (notes/STARK_SAFETY_20261024.md 9; o026xg, o026xo):")
+    print("heights band, conditional on (G0') (notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md 6-7; o026xg, o026xo):")
     pbls, _ = FIELDS["bls12_381_fr"]
     check("BLS12-381 delta_H at n=2^32, rho=1/2", heights_delta(pbls, 32, Fraction(1, 2)), 0.4392, 1e-4)
     check("BLS12-381 delta_H at n=2^20, rho=1/2", heights_delta(pbls, 20, Fraction(1, 2)), 0.4627, 1e-4)
@@ -435,8 +433,11 @@ def main() -> int:
                     "(default: field-specific)")
     ap.add_argument("--budget-bits", type=int, default=128,
                     help="list budget exponent b in 2^-b * q_line (default 128)")
+    ap.add_argument("--assume", action="append", default=[], choices=["g0prime"],
+                    help="print a CONDITIONAL verdict under a named assumption: g0prime = "
+                         "the general-line reduction (G0') of the heights regime; exit code stays 3")
     ap.add_argument("--accept-heights", action="store_true",
-                    help="accept the paper-proved (not Lean-checked) heights band")
+                    help="deprecated alias of --assume g0prime")
     ap.add_argument("--tube-exponent", type=float, default=2.0,
                     help="polynomial factor n^tau of the tube reduction (default 2)")
     ap.add_argument("--selftest", action="store_true",
@@ -456,7 +457,8 @@ def main() -> int:
         ap.error("give --field or --p")
     ext = args.ext if args.ext is not None else default_ext
     return lint(p, args.log2n, args.rate, args.delta, ext,
-                args.budget_bits, name, args.accept_heights, args.tube_exponent)
+                args.budget_bits, name, args.accept_heights or "g0prime" in args.assume,
+                args.tube_exponent)
 
 
 if __name__ == "__main__":

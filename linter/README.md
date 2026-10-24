@@ -20,7 +20,7 @@ python3 linter/stark_lint.py --selftest
 |---|---|---|---|
 | GREEN (deep) | δ < (1−ρ)/3 | `batchSoundnessLE_RS_uniqueDecode`, `Proxigap/ProximityGap.lean` — unconditional batch soundness error ≤ (n+1)/\|F\| via RVW half-threshold CA | Lean-proved, axioms propext / Classical.choice / Quot.sound |
 | GREEN (Johnson) | δ < 1−√ρ | `listChallenge_holds_interleaved` + `listSize_below_johnson_le`, `Proxigap/ParameterCard.lean` — list ≤ (1−δ)/((1−δ)²−ρ), field-independent, **every** batching arity m | Lean-proved, same axioms |
-| GREEN (heights), opt-in `--accept-heights` | 1−√ρ ≤ δ ≤ δ_H = 1−ρ−log₂(n/2)/(2 log₂p), and 1/g + τ·log₂n + budget ≤ ext·log₂p | heights + 2-adic bit + exact shell recursion (`notes/CONDITIONAL_THEOREM_20261022.md` §9.2, §9.7) through the tube reduction (corpus `M.mca_bounded_by_gapped_set_count`); harnesses `o026xg`, `o026xo` | **paper-proved, NOT Lean-checked**; τ (tube polynomial factor, default 2) unpinned. Beats Johnson only when log₂p > log₂(n/2)/(2(√ρ−ρ)): never on 31-bit fields at n ≥ 2^20 |
+| CONDITIONAL (heights), shown with `--assume g0prime`, exit 3 | 1−√ρ ≤ δ ≤ δ_H = 1−ρ−log₂(n/2)/(2 log₂p) | **proved:** set counts equal their characteristic-zero values at every level (`notes/CONDITIONAL_THEOREM_20261022.md` §9.2, §9.7); **assumed (G0′):** every line's bad challenges are controlled by those counts — the corpus reduction (`M.mca_bounded_by_gapped_set_count`) covers the model line `f₁ = x^j` only; harnesses `o026xg`, `o026xo`, `o026xu` | conditional; never exit 0. Beats Johnson only when log₂p > log₂(n/2)/(2(√ρ−ρ)): never on 31-bit fields at n ≥ 2^20 |
 | AMBER (kernel-gated) | 1−√ρ ≤ δ < unsafe floor | nothing unconditional exists in either direction — this band **is** the open kernel (quenched max-fiber bound) | advisory two-fluid estimate only |
 | RED (unsafe) | δ ≥ audited floor | rs-mca list-row minting inequality (pigeonhole floor over p^w prefix tuples): agreement m mints iff log₂C(n,m) + b > (w+ext)·log₂p, w = m−k | proof-read + rows replayed in `notes/audit_rsmca_unsafe.md` (layers 1–2 PASS) |
 
@@ -46,10 +46,11 @@ Exit codes: 0 = green, 1 = red, 3 = amber, 2 = invalid input.
    folding-invariant and sets the reserve; the gas (modular accidents) is
    negligible on average and certifiably empty at specific fields
    (`notes/s_census_pricing.md`, `notes/physics_primer_rem_two_fluid.md`).
-4. **Heights band (opt-in).** `p` is the prime that holds the 2-power domain; extension challenges enlarge `q_line`
-   but not `p`. Without `--accept-heights` the linter still prints δ_H and the FRI query counts (Johnson in the
-   Plonky3 convention η = √ρ/20, and heights) and keeps the AMBER exit code. See
-   `notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md`.
+4. **Heights band (conditional).** `p` is the prime that holds the 2-power domain; extension challenges enlarge `q_line`
+   but not `p`. The linter always prints δ_H and the FRI query counts (Johnson in the Plonky3 convention η = √ρ/20, and
+   heights). With `--assume g0prime` it prints a CONDITIONAL verdict naming (G0′); the exit code stays 3. An earlier
+   version returned GREEN (exit 0) here; that overstated the proof for general lines and is withdrawn. See
+   `notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md` §7.
 5. **M31 caveat:** v₂(p−1) = 1, so there is no multiplicative smooth domain;
    Circle-STARK transport of the unsafe floor is flagged and NOT audited.
 6. **Degenerate budgets:** with a small line-field extension (e.g. Goldilocks

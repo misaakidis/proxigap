@@ -1,3 +1,14 @@
+## 2026-10-24 — CORRECTION: the heights radius is conditional for general lines; STARK tooling relabelled (Ethereum note §7, safety note §10, conditional note §9.36)
+
+**Result `[X]`:** the corpus tube reduction `M.mca_bounded_by_gapped_set_count` (status PROVED) is derived for the model line `f₁ = x^j` only
+(`STEP_char0` §1 fence: a cofactor appears for general lines). So every "proved radius / proved beyond Johnson / proximity gap as a theorem" claim of
+2026-10-24 (Ethereum note §1–§5, safety note §0/§9, conditional note §9.13/§9.23, the designers' page) is **conditional on (G0′)**: every line's bad
+challenges are controlled by the set counts — a rich-line problem for the subspaces `top(z_A·F[x]_{<n−m})`, open. Proved and standing: the set counts
+(B) at `δ ≤ δ_H`; `Bad(L) = image(S ↦ γ_S)` (Lean); one witness size suffices; orbit lines; model-line control. **Code:** `HeightsProved` →
+`HeightsConditional`; `recommend()` proved-only, `recommend_allowing` for conditional; linter heights band → `CONDITIONAL`, exit 3, `--assume g0prime`.
+**Next (approved plan, `~/.claude/plans/immutable-humming-storm.md`):** Lean shrinking lemma (terminal-lean); rich-line research with a gate; conditional
+regimes (heights, protected) + Plonky3-shaped patch. The prize is not proved.
+
 ## 2026-10-24 — The exact per-line count of bad challenges; orbit lines carry one genuine factor `n` (`notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md` §6, harness `o026xu`)
 
 **Result `[P]`:** a bad challenge determines its witness and every bad challenge has a witness of the single size `m` (shrinking lemma), so the per-line

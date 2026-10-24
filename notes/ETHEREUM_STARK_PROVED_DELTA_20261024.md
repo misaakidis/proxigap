@@ -179,3 +179,28 @@ because `δ = 0.604 ≥ ½`, summing to `2n`; rung term 6) — 3 to 6 bits of ma
 extensions need `τ = 0` is replaced: they need (G0′), whose one factor of `n` is genuine and attained.
 
 The prize is not proved.
+
+## 7. Correction: the radius is conditional for general lines; code relabelled (2026-10-24)
+
+`[X]` §1 states the per-round MCA bound `2^{1/g}·n^τ/q_line` as following from the tube reduction (corpus `M.mca_bounded_by_gapped_set_count`, status
+PROVED). That reduction is derived for the **model line** `f₁ = x^j` only: `notes/STEP_char0_rigidity_proved_20260812.md` §1 fence, "when `deg(f₁) > |A|` a
+cofactor appears and the conditions relax … the general case needs the cofactor accounted for". The correct status of each piece:
+
+| piece | status |
+|---|---|
+| set counts equal their characteristic-zero values at every level, `δ ≤ δ_H` | `[P]` (conditional note §9.2, §9.7) |
+| the bad challenges of any line are exactly those named by its witness sets | `[P]`, Lean (`terminal-lean`, `mcaBadSet_eq_image`) |
+| one witness size suffices (§6 Lemma 3); orbit lines (§6 Theorem 7) | `[P]` (`o026xu`) |
+| the model line's bad challenges are controlled by the set counts | `[P]` (`STEP_char0` §1) |
+| (G0′): every line's bad challenges are controlled by the set counts | `[C]`, open |
+
+For a general line, `f₁ + γf₂ − w = z_A·Q` with a cofactor `Q` of degree `< n − m`; writing `top(·)` for the coefficients of degrees `k … n−1`, the bad
+challenges of the line `{t₁ + γt₂}` in `F^{n−k}` are its intersections with the `C(n, m)` subspaces `L_A = top(z_A·F[x]_{<n−m})`, each of codimension `h`. So
+(G0′) is a rich-line statement for that arrangement, the campaign's open core ((L1), layers ≥ 3, `notes/PEEL_TO_PENCIL_FREE_20261018.md`).
+
+**Consequences.** The radius `δ_H` of §1–§4 is a **heights-conditional** radius: proved for the model line, conditional on (G0′) for general lines. The
+proved-or-protected radius of §5 is conditional on (G0′) and on lattice hardness at levels `≥ 1024`. Read "proved radius" in §1–§4 as "heights-conditional
+radius"; the query counts and budgets are unchanged as conditional numbers. **Code:** `SecurityAssumption::HeightsProved` is renamed
+`HeightsConditional`; `SecurityConfig::recommend` and `params` use proved assumptions only (Johnson), and conditional ones need
+`recommend_allowing` / `params_allowing`; the linter's heights band is a `CONDITIONAL` verdict with exit code 3, shown with `--assume g0prime`
+(`--accept-heights` kept as an alias), and no longer returns GREEN. The prize is not proved.

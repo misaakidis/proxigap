@@ -94,7 +94,7 @@ above 0.492, at rate ½ (safety note §9).
 7. At the toy knife edge heights remove part of the difference alphabet; the i.i.d. second moment overshoots (§9.17).
 8. The prime-average "fence" of §9.6 was wrong; the fibrewise fence `log₂ ℓ ≤ (r−1)2^{r−2}` of §9.8 is right.
 9. `h⁺ = 1` for `Q(ζ_{2^s})` is known to 256 (Miller), GRH at 512; say so when a component argument needs the full class group.
-10. "Beyond Johnson" (proved `δ ≤ 1 − ρ − log₂(N/2)/(2b)`) composes the tube reduction (corpus `M.mca_bounded_by_gapped_set_count`) with Theorems 1–2; re-read the reduction's exact error term before the claim leaves the repo.
+10. "Beyond Johnson" (proved `δ ≤ 1 − ρ − log₂(N/2)/(2b)`) composes the tube reduction (corpus `M.mca_bounded_by_gapped_set_count`) with Theorems 1–2; re-read the reduction's exact error term before the claim leaves the repo. **Checked 2026-10-24: the tube reduction is derived for the model line only; for general lines "beyond Johnson" is conditional on (G0′) (Ethereum note §7). Never write "proved beyond Johnson" for the protocol.**
 11. Two agents write in the same notes: re-grep headings and harness letters before inserting; my sections are §9.9–9.15, 9.17, 9.19, 9.21, 9.23 and the safety note; the peer's are §9.16, 9.18, 9.20, 9.22 and the fold/unfold note.
 
 ## 5. Four papers, and what goes in each

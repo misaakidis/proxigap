@@ -228,3 +228,13 @@ rates the heights and protection rows hold with the same formulas (at `ρ = ¼`,
 frontier row needs `c*(ρ)`, computed so far at `ρ = ½`. The dependency of the proved row is the tube reduction (corpus item
 `M.mca_bounded_by_gapped_set_count`) composed with Theorems 1 and 2; its error term is the characteristic-zero count, at most `2^{1/g}` fold-closed sets,
 below `2^{64}` for every `δ` in the row. The prize is not proved.
+
+## 10. Correction: the step from set counts to the protocol error is proved for the model line only (2026-10-24)
+
+`[X]` §1 says the mutual-correlated-agreement error is controlled by the counts `𝒩(p; N, j, h)` through the tube reduction (corpus
+`M.mca_bounded_by_gapped_set_count`), and §9's row "proved at every level (heights) … `[P]` via the tube reduction" builds on it. The tube reduction is
+derived for the model line `f₁ = x^j` only (`notes/STEP_char0_rigidity_proved_20260812.md` §1 fence). Theorems 1–3 stand as statements about the set counts
+and the level problems `P_v`. The protocol statements built on them — the δ-table of §9, the per-level soundness of §4, the designer rules of §6–§7 — are
+conditional on (G0′), that every line's bad challenges are controlled by those counts, an open rich-line problem
+(`notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md` §7). In particular "proved beyond Johnson, `δ ≤ 0.4392`" reads "heights-conditional beyond Johnson".
+The prize is not proved.

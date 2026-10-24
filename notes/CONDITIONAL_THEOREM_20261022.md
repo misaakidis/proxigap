@@ -2046,6 +2046,14 @@ rigidity, is the right shape and is unavailable twice over: ineffective, and in 
 ergodic decomposition is the shell law, and the finite system has no time, only levels. The one inspiration with teeth is negative and precise: the
 hard phase is the entropy-deficient phase, which is where rigidity is open in the continuous theory as well. The prize is not proved.
 
+### 9.36 Correction to §9.13 and §9.23: the proximity-gap reading is conditional on the general-line reduction (2026-10-24) `[X]`
+
+§9.13's theorem is a statement about the line-free count `𝒩(p; N, j, h)`, and it stands. `[X]` Its sentence "a `2^{32}`-adic domain over a 992-bit scalar field
+has the prize-ratio proximity gap as a theorem", and §9.23's reading of the proved levels as protocol soundness, pass from counts to the MCA error through the
+tube reduction (corpus `M.mca_bounded_by_gapped_set_count`), which is derived for the model line `f₁ = x^j` only (`notes/STEP_char0_rigidity_proved_20260812.md`
+§1 fence: for a general line a cofactor appears). For general lines the step is (G0′), a rich-line statement for the arrangement of subspaces
+`top(z_A·F[x]_{<n−m})`, open (`notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md` §7). So those sentences read "conditional on (G0′)". The prize is not proved.
+
 ## 10. Status
 
 Everything above is banked with its tag. The theorem is conditional on `(H)`; the attack is unconditional in its `2H(ρ)` form and conjectural in
