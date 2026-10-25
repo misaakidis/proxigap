@@ -469,6 +469,8 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Subset-sum sensitivity and Johnson packing (round note §226; `o026yl`) `[P]`+`[T]`+`[D]`:** every subset-sum fiber on a Boolean cube has sensitivity `s` at each member because a one-bit flip changes the sum; the stronger constant-weight formulation is a code in `J(s,r)`, and minimum within-fiber Johnson distance `D` forces at least `Σ_{i≤⌊(D−1)/2⌋} binom(r,i)binom(s−r,i)` distinct sums. For the KKH cyclotomic subgroup family, the norm cutoff `p > ℓ^{s/2}` at `s=Θ(log n), p=n^β` excludes only constant-length relations, so packing yields only `polylog(n)` sums. KKH's prime-averaged resultant deletion (Remark 3) and direct list-size construction (Remark 5) already beat this route; no stronger collision bound is claimed. The prize is not proved.
+
 - **The spectrum `[M, exhaustive]`:** `h = 8`: `\{0:4\}` · `h = 16`: `\{0:32, 5:8\}` ·
   `h = 32`: `\{0:512, 1:64, 4:16, 5:48, 10:16\}`. `SAFETY.md` §5's pushdown spectrum
   `\{1:16, 2:64, 4:576\}` is this at octave resolution (deepest surviving fold), to the member.
