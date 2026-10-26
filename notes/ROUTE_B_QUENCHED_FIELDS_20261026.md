@@ -1523,3 +1523,37 @@ example through the negacyclic identity `Delta_{f-}(Y) = ±2^m Delta_{f+}(X)`, w
 - [C]: (U_C).
 
 The prize is not proved.
+
+## B.24 [X] Full support overturns §229's bounded classes; the right quantity is compatible associates
+
+**2026-10-26. [T] full census at n = 64; [X] of B.22/§229's (U_C) and windowed evidence; [M]/[D] the corrected reduction.
+Harness `experiments/o026yp_full_associate_census.py` (round note §230).**
+
+At `n = 64` all `21 523 360` signed sine sums (up to sign) were classified. This is a C enumeration of the lattice key, with hash
+merges verified exactly on samples.
+- **[T]** All `180 464` sums of 2-power norm form **one** associate class.
+- **[T]** The `21 342 896` non-unit sums form `5 747 200` classes. `81.5 %` of them lie in non-singleton classes. The largest
+  class has `12 906 = 2^13.66` members, and the mean class size seen by a random sum is `652`.
+- **[X]** The windowed censuses of B.22/B.23 (classes `<= 2, 3, 5`) were artefacts of the support window: associates of
+  small-support sums have large support. (U_C) with `C <= 2^13` is false at `n = 64` already. B.22's reduction is valid but
+  vacuous with these `C`.
+- **[M] Compatibility.** A collision needs more than an associate. The ratio exponent `f` must equal `e' - e` with
+  `e, e' ∈ {0,1,2}^h`, `e = 1` on `supp x`, `e' = 1` on `supp y`, equal degree, and no extra power of 2. Per sum in non-singleton
+  classes, a size-weighted sample gives:
+  - about `170`–`200` associates with no power of 2;
+  - only about **`6`** class-wise compatible with equal degree.
+
+  The skeleton constraints (pin, hole types, transversal-size rules) cut further. That is consistent with §181's measured
+  `sigma = 1.11` at `(64, 32, 3)`.
+- **[D] Corrected target for (D0).** The mean number of *fully compatible* associates per skeleton transversal sum at
+  `n = 256` must be `<= 2^14.9`. It is a few units at `n = 64`. How it grows from 64 to 256 is not known. The full census cannot
+  be repeated at `n = 256` (`3^64` sums). The next measurement is the growth from `n = 32` to `n = 64` of the compatible count,
+  together with a sampled estimate at `128`.
+
+**Status.**
+- [T]: the census.
+- [X]: §229's (U_C) and windowed evidence.
+- [M]: the compatible counts.
+- [C]: (D0).
+
+The prize is not proved.

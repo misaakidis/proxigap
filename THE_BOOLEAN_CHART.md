@@ -469,6 +469,8 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Full-support associate classes (round note §230; `o026yp`) `[T]`+`[X]`:** at `n = 64` associate classes of signed sine sums are large (up to 12 906; all 2-power-norm sums in one class), so §229's small windowed classes were artefacts. Collisions need *compatible* associates, about 6 per sum at `n = 64`. (D0) needs that count `≤ 2^{14.9}` at `n = 256`, open. The prize is not proved.
+
 - **(D0) as bounded associate classes (round note §229; `o026yo`) `[P]`+`[T]`:** (D0) needs only that non-unit associate classes of signed sine sums (ratios in `⟨S_c, 2⟩`) stay below `2^{13}` at `n = 256`. Exhaustive counts give at most 2–3 at `n = 32` and `64` and singletons at `n = 128` (support windows). This is §184's Conjecture U in a weak, bounded-constant form. The prize is not proved.
 
 - **Collisions on small-norm fibres (round note §228; `o026yn`) `[T]`+`[M]`:** the Klein stratum's cross-skeleton collisions share the odd ideal of the transversal sine sum. At `n = 32` every collision is unit type or of norm `31²`. Such small-norm denominators fall from 100 % of values (`n = 32`) to 27 % (64) to none in the samples at 128 and 256, where odd norms are `2^{222}`–`2^{276}`. So (D0)'s `σ(256) ≤ 2^{14.9}` is expected with room. The prize is not proved.

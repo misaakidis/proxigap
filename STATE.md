@@ -1,3 +1,13 @@
+## 2026-10-26 — `[X]` of §229 (round note §230, harness `o026yp`): full-support associate classes at `n = 64` are large (max 12 906; the unit class is one class of 180 464); the (D0) target is compatible associates (about 6 per sum at 64), not class size
+
+**Do not repeat:**
+- windowed (support-limited) associate censuses (they undercount by orders of magnitude);
+- bounded associate-class forms of Conjecture U (false at `n = 64`).
+
+**Next:** measure the growth of the compatible-associate count from `n = 32` (exhaustive) to `n = 64` (the o026yp sampler), then
+a sampled estimate at `n = 128`. A sparsity proof should target compatible relations (exponents in `{−2..2}` with the support rules).
+The prize is not proved.
+
 ## 2026-10-26 — §229 addendum: parity lemma (associate ratios have even sine-degree); non-unit classes ≤ 5 at `n = 64` (support ≤ 6), singletons at 128 (support ≤ 4); embedding geometry cannot prove (U_C)
 
 **Do not repeat:** Blichfeldt, Henk or regulator-volume bounds for (U_C). The slack is about 300 bits at rank 64, so they lose
