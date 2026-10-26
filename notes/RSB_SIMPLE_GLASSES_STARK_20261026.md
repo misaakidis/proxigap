@@ -4586,3 +4586,3536 @@ security improvement, full STARK theorem, or prize resolution is claimed.
 **Status.** The global reformulation is exact. The finite-theta loss is
 explicit. It does not itself prove the quantitative MCA bound, and no
 new safety certificate or sharp prize boundary is claimed.
+
+## 33. General comparison principle: arbitrary Hamiltonians, auxiliary Gaussian fields, and adaptive paths
+
+**2026-10-26. [P] finite convexity and interpolation identities proved
+below; [D] inspiration from rigorous spin-glass comparison; [C] a
+quantitatively useful trial model and arithmetic remainder bound.**
+The point is to generalize §32 beyond adding individual constraints,
+while keeping the adversarial line fixed throughout the proof.
+
+### 33.1 Compare entire Hamiltonians
+
+On the fixed finite space x=(z,S), with z in F_q and |S|=b, let H(x)
+be ANY real Hamiltonian. Write, for 0<theta<=1,
+
+```text
+Z_H(z) = sum_S exp(-H(z,S)),
+P_theta(H) = log sum_z Z_H(z)^theta.
+```
+
+The target H_A is the exact finite-penalty arithmetic Hamiltonian of
+§32.2. Hence M_L<=exp(P_theta(H_A)). The reference H_T may retain
+large groups of constraints, include auxiliary potentials, or be a
+different model with a certified partition-function bound. It need
+not be the unconstrained starting model used in §32.
+
+For any differentiable deterministic path H_t, define mu_(t,z) by the
+conditional Gibbs weights and nu_t(z)=Z_(H_t)(z)^theta/exp(P_theta(H_t)).
+The joint Gibbs measure is nu_t(z)mu_(t,z)(S). Direct differentiation gives
+
+```text
+d/dt P_theta(H_t) = -theta <dH_t/dt>_t.                 (33.1)
+```
+
+For the linear path H_t=H_T+tD, D=H_A-H_T,
+
+```text
+d^2/dt^2 P_theta(H_t)
+ = theta E_(nu_t) Var_(mu_(t,z))(D)
+   + theta^2 Var_(nu_t)(E_(mu_(t,z))D) >= 0.            (33.2)
+```
+
+Thus P_theta is convex in the Hamiltonian. Its two curvature terms
+separate witness fluctuations within a challenge from fluctuations
+between challenges. This derivation is elementary finite calculus,
+with no probabilistic assumption on the arithmetic instance.
+
+In particular, the naive trial-Gibbs tangent at H_T gives a LOWER
+bound by convexity. For an upper certificate we need an upper
+comparison sum rule with a proved remainder sign; optimizing a
+trial expectation alone is insufficient.
+
+### 33.2 Auxiliary Gaussian smoothing is valid for each fixed instance
+
+Let G(x) be a centered Gaussian field on the finite witness space,
+with covariance K and max_x K(x,x)<=v. These are auxiliary proof
+variables; H and L remain deterministic. Convexity implies
+
+```text
+P_theta(H) <= E_G P_theta(H-G).                         (33.3)
+```
+
+There is also an explicit upper cost:
+
+```text
+0 <= E_G P_theta(H-G)-P_theta(H) <= theta v/2.           (33.4)
+```
+
+**Proof [P].** Interpolate H-sqrt(t)G. Gaussian integration by parts
+contracts K with the Hessian in (33.2). For notation, let <K>_same
+mean: draw a challenge from nu, then two independent supports from
+its conditional mu. Let <K>_ind mean two independent draws from the
+joint measure nu*mu. The derivative of the averaged pressure is
+
+```text
+(theta/2) E<K(x,x)>
+ - [theta(1-theta)/2] E<K(x_1,x_2)>_same
+ - [theta^2/2] E<K(x_1,x_2)>_ind.                        (33.5)
+```
+
+Both off-diagonal averages are nonnegative for a covariance kernel:
+conditionally on the Gibbs measure, each is a quadratic form of the
+positive-semidefinite matrix K, or an average of such forms. Thus the
+derivative is at most theta v/2. It is nonnegative because the Hessian
+is positive semidefinite, as is K. Integrate over 0<=t<=1. This also
+proves the comparison direction independently of a physical model.
+
+Gaussian smoothing is therefore a rigorous way to introduce overlap
+kernels into a deterministic arithmetic problem. It is not a claim
+that finite-field syndromes have a Gaussian disorder distribution.
+It may loosen the certificate; its explicit cost must be controlled.
+
+### 33.3 A finite Guerra-type sum rule for the nested challenge functional
+
+Choose independent centered Gaussian fields G_A,G_T with deterministic
+covariance kernels K_A,K_T. Assume the SAME diagonal variance for both
+kernels at each x, so that DeltaK(x,x)=0, where DeltaK=K_A-K_T. Define
+
+```text
+H_t = (1-t)H_T + t H_A - sqrt(t)G_A - sqrt(1-t)G_T,
+Phi(t) = E_(G_A,G_T) P_theta(H_t),
+D = H_A-H_T.
+```
+
+Combining (33.1) with Gaussian integration by parts yields exactly
+
+```text
+Phi'(t) = -theta R_t,
+
+R_t = E<D>_t
+    + (1-theta)/2 E<DeltaK(x_1,x_2)>_(t,same)
+    + theta/2 E<DeltaK(x_1,x_2)>_(t,ind).                (33.6)
+```
+
+The expectations over auxiliary fields are included in every term.
+This is a finite identity, including the relative coefficients of
+the two replica-pair laws. For unequal diagonals one must additionally
+subtract E<DeltaK(x,x)>_t/2 in R_t; it cannot be silently discarded.
+
+Suppose a certified trial bound Phi(0)<=A_T is available, and a proved
+lower bound R_t>=c(t) holds along the interpolation. Equations
+(33.3) and (33.6) then give the conditional upper certificate
+
+```text
+log M_L <= P_theta(H_A) <= Phi(1)
+         <= A_T - theta integral_0^1 c(t) dt,
+
+M_L/q <= exp[A_T - theta integral_0^1 c(t)dt - log q].  (33.7)
+```
+
+The logarithmic version is used when M_L>0; the exponential inequality
+also covers M_L=0. Uniformity in L is needed for the code-level result.
+No concentration in a random arithmetic ensemble is used.
+
+The physics inspiration is
+[Guerra's broken-replica-symmetry comparison](https://arxiv.org/abs/cond-mat/0205123):
+construct a reference expression and prove a favorable sum-rule
+remainder. Its SK theorem is not asserted for our functional. Equations
+(33.1)--(33.7) are instead proved directly for this finite nested sum.
+
+### 33.4 A concrete arithmetic overlap kernel
+
+The actual defects give an explicit positive-semidefinite kernel.
+For x=(z,S) put s_r(x)=1-2v_r(x), choose w_r>=0, and set
+
+```text
+K_A(x,y) = sum_r w_r s_r(x)s_r(y),
+K_A(x,x) = sum_r w_r = v.                              (33.8)
+```
+
+It is a Gram kernel, realized by
+G_A(x)=sum_r sqrt(w_r)g_r s_r(x) with independent standard Gaussians
+g_r. More elaborate features may retain joint residual ratios or
+rank data, provided the proposed covariance is proved positive
+semidefinite and its diagonal is tracked.
+
+A trial K_T can now approximate or bound correlations of these actual
+defect features. For equal diagonals, a pointwise bound DeltaK>=0
+together with H_A>=H_T would give R_t>=0. Neither inequality is assumed
+to hold for a useful trial. A bound in Gibbs expectation, derived from
+the syndrome equations, can suffice even when pointwise covariance
+ordering fails.
+
+This isolates a different quantitative target from the original
+per-constraint method: choose a tractable (H_T,K_T) so that its trial
+cost A_T is small and the covariance/energy remainder has a certified
+lower bound. A hierarchical trial covariance is allowed, but would
+describe the comparison model; it does not assert that the arithmetic
+witnesses themselves decompose into ultrametric families. Tractability
+of the trial partition function must be proved separately.
+
+### 33.5 Adaptive paths and counterterms
+
+One can replace the linear deterministic part of H_t by a path
+containing overlap observables O_a:
+
+```text
+H_t^det = (1-t)H_T+tH_A+sum_a q_a(t)O_a,
+q_a(0)=q_a(1)=0.
+```
+
+Then E<D> in (33.6) is replaced by
+
+```text
+E<D + sum_a q_a'(t)O_a>_t.                             (33.9)
+```
+
+The functions q_a may be chosen using Gibbs expectations for each
+fixed L, provided the resulting path is differentiable, its endpoints
+are verified, and all bounds remain uniform. If the path coefficients
+are themselves functions of the sampled Gaussian fields, additional
+derivative terms arise in integration by parts; (33.6) cannot be used
+unchanged. Choosing deterministic coefficients from averaged Gibbs
+expectations avoids that specific extra randomness.
+
+The inspiration is [Barbier–Macris's adaptive interpolation](https://arxiv.org/abs/1901.06516).
+Their Bayesian-inference setting supplies identities that are not
+assumed here. We transfer only the idea of choosing a comparison path
+to make the remainder controllable; any such control must be proved
+for the RS model. No Nishimori identity, self-averaging, or replica
+symmetry is introduced as an unstated premise.
+
+### 33.6 What the generalized strategy must actually deliver
+
+The finite certificate target is now
+
+```text
+sup_L [ A_(T,L) - theta integral_0^1 c_L(t)dt ]
+   <= log q - lambda log 2.                            (33.10)
+```
+
+This yields lambda bits of MCA protection. The simpler cavity route
+is recovered without Gaussian fields by choosing an unconstrained
+reference and revealing penalties; the generalized route permits
+block comparisons, correlated references, and adjustable potentials.
+
+For a production proof one must exhibit the trial bound and certify
+the remainder quantitatively in n,k,q,delta and the characteristic.
+The bound remains a sufficient MCA certificate; lists, extractor
+semantics, causal composition, and cryptographic compilation retain
+their separate obligations. For the prize it gives admissible radii,
+with sharpness requiring the opposite attack direction.
+
+**Status.** The generalization introduces valid auxiliary Gaussian
+comparison without randomizing the adversary or assuming ultrametricity.
+The exact remainder and smoothing cost are explicit. No useful trial
+model or uniform quantitative remainder has yet been established, so
+this section proves no new numerical safety bound or prize boundary.
+
+## 34. Reading Panchenko's ultrametricity proof: the identities to transfer
+
+**2026-10-26. [D] sourced theorem and proof mechanism; [P] finite
+diagnostics and response identities derived here; [C] a quantitative
+transfer to the arithmetic model.** This replaces an ultrametric
+assumption by an explicit search for its sufficient stability identities.
+
+### 34.1 What the theorem proves
+
+**[D]** [Panchenko, The Parisi ultrametricity conjecture,
+Annals of Mathematics 177 (2013), 383–393](https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n1-p08-p.pdf),
+Theorem 1: a random probability measure on a Hilbert unit ball satisfying
+the Ghirlanda–Guerra identities has almost-sure ultrametric overlaps.
+For iid replicas, R_ab is their inner product, and the identities are
+
+```text
+E<f psi(R_(1,m+1))>
+ = (1/m)E<f>E<psi(R_12)>
+   + (1/m)sum_(l=2)^m E<f psi(R_(1,l))>,                (34.1)
+```
+
+for all m>=2 and bounded measurable f,psi. The conclusion is
+R_12>=min(R_13,R_23) almost surely. Theorems 2–3 establish reweighting
+invariance; Theorem 4 permits duplication of replica overlap patterns.
+Duplicating a non-ultrametric triangle into large groups contradicts
+positive semidefiniteness through their barycenters. The proof derives
+the hierarchy from identities, rather than assuming it.
+
+### 34.2 First arithmetic check: choose an informative overlap
+
+The defect Gram kernel (33.8) is suitable for the soft comparison
+identity, but has a limitation for hard-witness geometry. On every
+valid pair x=(z,S), all v_r(x)=0. Consequently all s_r(x)=1, so
+
+```text
+K_defect(x,y)=sum_r w_r=v for ALL valid x,y.             (34.2)
+```
+
+**[P]** Its restriction to zero-energy witnesses is a single collapsed
+feature vector. It is trivially ultrametric even if many bad challenges
+exist. This does not invalidate §33's comparison, but it prevents us
+from interpreting defect-kernel ultrametricity as a count of challenges.
+The overlap used for structural theorems must retain additional data.
+
+One concrete alternative, for 0<alpha<1, is the normalized Gram kernel
+
+```text
+R((z,S),(z',S'))
+ = alpha |S intersect S'|/b + (1-alpha)1[z=z'].          (34.3)
+```
+
+Its feature vector is the concatenation of sqrt(alpha/b) times the
+support indicator and sqrt(1-alpha) times the challenge one-hot vector.
+It is positive semidefinite, nonnegative, and has diagonal 1. Distinct
+pairs have overlap strictly below 1. These are proved algebraic facts;
+ultrametricity or the identities (34.1) are not asserted for this kernel.
+
+### 34.3 Finite measures show why exact identities are a strong hypothesis
+
+There is an elementary finite test. Let G be a deterministic distribution
+on distinct unit feature vectors, with weights p_i, so R_12=1 exactly
+when the two sampled vectors coincide. Put
+
+```text
+r_2=sum_i p_i^2,       r_3=sum_i p_i^3.
+```
+
+Taking m=2 and f=1[R_12=1], psi(t)=1[t=1], the difference between the
+right and left sides of (34.1) is
+
+```text
+(r_2+r_2^2)/2-r_3
+ = (1/2)[sum_i p_i^2(1-p_i)^2
+          + sum_(i!=j) p_i^2p_j^2].                   (34.4)
+```
+
+**[P]** This is strictly positive for every non-point-mass deterministic
+G. Thus a finite nontrivial deterministic Gibbs distribution with an
+injective unit feature map cannot simply be declared to satisfy exact
+GG identities. For a uniform measure on N>1 points the discrepancy is
+(N-1)/(2N^2). This does not rule out asymptotic or randomly weighted
+versions of the identities; it identifies a hypothesis requiring proof.
+
+The [finite-overlap proof of Panchenko (2011)](https://www.numdam.org/item/10.1016/j.crma.2011.06.021.pdf)
+is also relevant: Lemma 2.1 derives consistency after conditioning on
+distinct replica atoms. Finite overlap values simplify the structural
+argument but do not remove its identity hypothesis.
+
+### 34.4 Our fractional weighting changes the response identities
+
+There is a further issue beyond finite size. In §33, write x=(z,S),
+
+```text
+pi(x)=nu(z)mu_z(S),
+nu(z)=Z(z)^theta/F,       mu_z(S)=exp(-H(z,S))/Z(z).
+```
+
+For a field h(y) entering the Boltzmann weight as exp(-H(y)+h(y)),
+direct differentiation yields
+
+```text
+partial_(h(y)) log pi(x)
+ = 1[x=y] -(1-theta)1[z_x=z_y]mu_(z_x)(S_y)
+             -theta pi(y).                            (34.5)
+```
+
+**[P]** Differentiate log pi(x)=-H(x)+h(x)
++(theta-1)log Z(z_x)-log F. Equation (34.5) follows immediately.
+At theta=1 it is the ordinary Gibbs response. At 0<theta<1 an extra
+same-challenge conditional term remains. Hence the ordinary GG theorem
+does not apply merely because auxiliary Gaussian fields were introduced.
+
+More explicitly, perturb the field by a g(x), where a>0 and g has
+covariance R(x,y)^p for a positive integer p. This is a valid covariance
+because tensor powers of Gram feature vectors realize it. For m iid
+replicas x_1,...,x_m from pi and a bounded observable f of their fixed
+configuration/overlap values, define
+
+```text
+C_(1|l) = E_(y~mu_(z_l)) R(x_1,y)^p,
+R_(1,l)=R(x_1,x_l).
+```
+
+Gaussian integration by parts, using (34.5) once per replica, gives
+
+```text
+(1/a) E<f g(x_1)>
+ = E<f [sum_(l=1)^m R_(1,l)^p
+          -(1-theta)sum_(l=1)^m C_(1|l)
+          -m theta R_(1,m+1)^p]>.                      (34.6)
+```
+
+The extra replica m+1 in the last term is sampled independently from
+pi conditional on g. The conditional samples defining C_(1|l) instead
+retain the challenge z_l. All replicas and fields concern the same
+fixed line L.
+
+Let
+
+```text
+e_f=(1/a)[ E<f g(x_1)>-E<f>E<g(x_1)> ].
+```
+
+Since R_11=1, subtracting the m=1 identity from (34.6) gives exactly
+
+```text
+m theta E<f R_(1,m+1)^p>
+ = theta E<f>E<R_12^p> + sum_(l=2)^m E<f R_(1,l)^p>
+   -(1-theta)[sum_(l=1)^m E<f C_(1|l)>
+                    -E<f>E<C_(1|1)>] - e_f.           (34.7)
+```
+
+At theta=1 and with e_f small, this is the familiar power-test GG
+relation. At theta<1, controlling e_f alone does not remove the
+conditional terms. Proving concentration of g(x_1) therefore does not
+by itself prove (34.1) for the fractional joint distribution.
+
+This is the specific identity-transfer problem, rather than a generic
+objection to using a spin-glass theorem. A successful route must either
+control these terms, prove a suitable two-level structural theorem,
+or use an ordinary Gibbs comparison whose pressure bounds our target
+without losing the small-theta entropy advantage.
+
+### 34.5 Perturbations need a finite pressure budget
+
+The possible proof architecture is:
+
+```text
+informative Gram overlap + a controlled generic perturbation
+  -> quantitative stability/response identities
+  -> an applicable structural or comparison theorem
+  -> a trial pressure bound with its finite error
+  -> the MCA/list/query security inequalities.
+```
+
+[Jagannath, Approximate Ultrametricity for Random Measures](https://arxiv.org/abs/1412.7076)
+studies a sequence-level approximate version of this geometry. Its
+existence does not give an unstated explicit error rate for our codes.
+Finite error control remains necessary.
+
+For an auxiliary Gaussian perturbation with maximum variance v,
+§33.2 supplies the rigorous pressure cost theta*v/2. If eta_bits is
+the allowed pressure overhead in bits, a sufficient cost condition is
+
+```text
+theta*v/2 <= eta_bits*log 2.                            (34.8)
+```
+
+The same choice of perturbation must make the required identity errors
+small enough. An o(n) free-energy error would not automatically fit
+this finite budget. A theorem that gives limiting ultrametricity must
+therefore be accompanied by the pressure and quantitative-comparison
+estimates actually used in the security calculation.
+
+### 34.6 What changes in the proof strategy
+
+The useful next target is a quantitative version of (34.7), uniformly
+over L, together with an informative overlap such as (34.3). This
+keeps the conditional challenge structure that our observable requires.
+If it yields a favorable remainder in (33.6), we can close a safety
+certificate without separately constructing a family decomposition.
+If a structural theorem is used instead, its weights/pressure must
+still be bounded: normalized overlap geometry alone does not fix the
+number of occupied challenges.
+
+**Status.** Panchenko supplies a rigorous identities-to-geometry route.
+The new diagnostics identify the missing identity estimates, the
+degeneracy of the defect-only overlap on valid witnesses, and the
+finite perturbation budget. No GG identity, ultrametricity, quantitative
+security improvement, or prize boundary is claimed for the RS witness
+measure by this section.
+
+## 35. Absorb the fractional response into an exact Poisson–Dirichlet Gibbs lift
+
+**2026-10-26. [P] the finite marking identity, replica-mixture formula,
+and their consequences derived below; [D] the cascade method in the
+literature; [C] stability and trial-pressure bounds for the lifted
+arithmetic model.** This resolves a representation obstacle in §34;
+it does not prove the missing security estimate.
+
+### 35.1 The physics construction is directly relevant
+
+[Talagrand, On Guerra's broken replica-symmetry bound (2003), §2](https://www.numdam.org/item/10.1016/j.crma.2003.09.001.pdf)
+discusses the difficulty of proving GG identities for generalized
+interpolation averages, and uses auxiliary cascade weights to work
+with ordinary Gibbs averages on an enlarged space. The one-level
+Poisson construction below gives an exact version for our challenge
+functional. We prove its identities directly, without asserting the
+Gaussian-model free-energy theorem for the arithmetic Hamiltonian.
+
+### 35.2 Exact representation of the challenge functional
+
+Fix the adversarial line L and 0<theta<1. Let Z(z)>=0 be any finite
+challenge weights, not all zero. In particular they may be the exact
+hard witness counts Z_L(z), or the soft partition functions of §32.
+Introduce a Poisson process (u_i) on (0,infinity) with intensity
+
+```text
+theta u^(-1-theta) du,
+```
+
+and independently mark each atom by a uniform challenge z_i in F_q.
+Let
+
+```text
+T=sum_i u_i,       p_i=u_i/T,
+T_Z=sum_i u_i Z(z_i),
+Q_Z=T_Z/T=sum_i p_i Z(z_i),
+A_Z=(1/q)sum_z Z(z)^theta.
+```
+
+For theta<1 the small jumps have finite total mass almost surely;
+there are finitely many jumps above 1, so 0<T<infinity almost surely.
+Since A_Z>0, the same holds for T_Z. The normalized jumps are the
+one-level Poisson–Dirichlet weights with parameters (theta,0).
+
+**Marking identity [P].**
+
+```text
+E_P log Q_Z = (1/theta) log A_Z,
+
+log sum_z Z(z)^theta
+ = log q + theta E_P log Q_Z.                          (35.1)
+```
+
+Here E_P averages only the auxiliary Poisson process and marks, for
+the same fixed line. There is no averaging over lines or fields.
+
+**Proof.** The Laplace functional of a Poisson process gives
+
+```text
+E exp(-t T)   = exp[-Gamma(1-theta)t^theta],
+E exp(-t T_Z) = exp[-Gamma(1-theta)A_Z t^theta].
+```
+
+Indeed integrate 1-exp(-t u Z(z)) against the intensity and sum over
+the uniform marks. Hence T_Z has the same marginal law as
+A_Z^(1/theta)T. The logarithms of these positive stable variables
+are integrable: positive moments of order less than theta and negative
+moments of a small positive order suffice. Taking expected logarithms
+and subtracting E log T proves (35.1). Equality in law is marginal;
+independence of T and T_Z is neither asserted nor needed. End proof.
+
+When every Z(z)=0, the bad set is empty and is handled separately.
+
+### 35.3 The lifted model is an ordinary Gibbs model
+
+For Z(z)=sum_S exp(-H(z,S)), define the ordinary random Gibbs measure
+on pairs (i,S) by
+
+```text
+G_H(i,S)=p_i exp(-H(z_i,S))/Q_H,
+Q_H=sum_(i,S) p_i exp(-H(z_i,S)).
+```
+
+Conditional on the Poisson process, this is an ordinary Gibbs measure
+with fixed random prior p_i on the auxiliary index. There is no
+fractional normalization. Formula (35.1) is exactly
+
+```text
+P_theta(H)=log q + theta E_P log Q_H.                   (35.2)
+```
+
+For hard constraints use exp(-H)=the valid-witness indicator; if
+M_L>0 then Q_H>0 almost surely. Derivative interpolations can be made
+at finite penalties and then compared to this hard endpoint with the
+explicit error of §32.4.
+
+This explains how the fractional target can be studied using ordinary
+Gibbs identities on a larger random space. It does not make (34.1)
+true without the required stability estimates. Projecting the replicas
+back to (z,S) will reintroduce the conditional terms already derived.
+
+### 35.4 The same-challenge correction is Poisson-atom coalescence
+
+After reweighting, put t_i=u_i Z(z_i), omitting zero-weight atoms.
+The intensity of (t_i,z_i) is
+
+```text
+A_Z theta t^(-1-theta)dt * nu_Z(z),
+nu_Z(z)=Z(z)^theta / sum_y Z(y)^theta.                  (35.3)
+```
+
+**[P]** This follows by substituting u=t/Z(z) in each marked
+intensity. Thus the reweighted normalized atom weights again have
+the Poisson–Dirichlet law, and their marks are iid nu_Z, independently
+of those weights. Within a chosen atom with mark z, the support is
+sampled from mu_z(S)=exp(-H(z,S))/Z(z).
+
+For the normalized reweighted weights w_i=t_i/sum_j t_j,
+
+```text
+E_P sum_i w_i^2 = 1-theta.                             (35.4)
+```
+
+One direct proof uses T_t=sum_i t_i and
+T_t^(-2)=integral_0^infinity s exp(-s T_t)ds. The Poisson
+Laplace functional and the formula for summing one distinguished atom
+reduce the expectation to
+
+```text
+A_Z theta Gamma(2-theta)
+ * integral_0^infinity s^(theta-1)
+       exp[-A_Z Gamma(1-theta)s^theta] ds
+ = Gamma(2-theta)/Gamma(1-theta)=1-theta.
+```
+
+Consequently, for any bounded function Psi of two projected replicas,
+
+```text
+E_P <Psi((z_(i_1),S_1),(z_(i_2),S_2))>_(G_H^2)
+ = (1-theta) <Psi>_same + theta <Psi>_ind,              (35.5)
+```
+
+where the two right-hand laws are exactly those of §33: same means
+one challenge from nu_Z and two independent supports from mu_z;
+ind means two independent draws from nu_Z*mu. Distinct atoms can
+still carry the same challenge mark, so the coefficient 1-theta
+is the probability of equal auxiliary atoms, NOT the full probability
+of equal challenges.
+
+This absorbs the apparently extra conditional response into ordinary
+replica sampling with possible atom coincidence. The tilted one-replica
+law after averaging over Poisson variables is exactly nu_Z*mu, but its
+multi-replica law is not the product of that averaged one-replica law.
+That distinction is why applying ordinary GG identities directly to
+the projected law in §34 would be invalid.
+
+### 35.5 Recover the comparison remainder using ordinary replicas
+
+Condition on any Gaussian fields acting on physical pairs (z,S),
+shared by all copies with that physical label. Identities (35.1)--(35.5)
+still hold with the corresponding Z(z). Therefore ordinary Gaussian
+interpolation on the lifted Gibbs model gives
+
+```text
+Phi'(t) = -theta E<D>_lift
+          +(theta/2)E<DeltaK(x,x)>_lift
+          -(theta/2)E<DeltaK(x_1,x_2)>_lift.            (35.6)
+```
+
+The covariance kernels here depend on the projected physical pair,
+and the expectations include the auxiliary Poisson variables.
+Substituting (35.5) yields exactly the two terms and coefficients in
+(33.6). This independently explains the nested comparison identity
+through an ordinary Gibbs construction.
+
+If a perturbation instead distinguishes different Poisson copies of
+the same physical pair, (35.2) does not remain unchanged automatically.
+Its effect on the target pressure must be computed or bounded. This
+matters when selecting generic perturbations for a structural theorem.
+
+### 35.6 A direct lifted pressure certificate for safety
+
+For the hard MCA witness counts let
+
+```text
+B_Lift(L,theta)=E_P log Q_(Z_L).
+```
+
+Combining the occupied-count inequality M_L<=sum_z Z_L(z)^theta
+with (35.1) proves
+
+```text
+M_L/q <= exp[theta B_Lift(L,theta)].                   (35.7)
+```
+
+Thus the uniform trial-pressure target can be written
+
+```text
+sup_L E_P log Q_(Z_L) <= -(lambda/theta)log 2.          (35.8)
+```
+
+There is no missing factor of q: it is already included through the
+uniform challenge marking. For soft counts the same inequality is
+still a sufficient bound on M_L/q. The list and query terms remain
+to be paid separately for protocol safety.
+
+### 35.7 What this resolves and what to prove next
+
+The fractional weighting is now represented exactly by an ordinary
+Gibbs system with auxiliary Poisson–Dirichlet prior. This opens a
+standard comparison route without demanding a new ultrametricity
+theorem directly for the projected fractional measure. The arithmetic
+remainder and the pressure, however, are still substantive inputs.
+
+The next proof tasks are to find a tractable lifted trial system and
+control its energy/covariance remainder, or to prove quantitative
+stability identities for a perturbation of the lifted Gibbs measure
+whose pressure cost is explicit. Ultrametricity of an auxiliary
+cascade does not establish ultrametricity of physical support/challenge
+overlaps, and neither property alone proves (35.8). All estimates must
+remain uniform in the fixed adversarial line.
+
+**Status.** The Poisson lift and the replica-mixture coefficients are
+exact paper results. They explain and absorb the same-challenge response
+term, while preserving the target pressure. No GG identity or useful
+trial-pressure bound has yet been established for the lifted RS model;
+no numerical security or sharp prize conclusion is asserted.
+
+## 36. Arithmetic core: constrained error spins, circuit frustration, and a smaller entropy cost
+
+**2026-10-26. [P] the general linear-code reductions and finite identities
+proved below; [D] the qualified EA connection; [C] the uniform transverse-
+circuit pressure bound.** This section works on the arithmetic content
+of a closing proof. It removes an artificial witness multiplicity but
+does not establish the final worst-case pressure estimate. No experiments
+are used and no prize result is banked.
+
+### 36.1 What the Edwards–Anderson reading contributes
+
+The [user-supplied EA overview](https://www.emergentmind.com/topics/edwards-anderson-spin-glass-model)
+motivates retaining frustration and interface/constraint observables,
+rather than assuming that a mean-field overlap formula already applies.
+The model-specific theorems need care: [Chatterjee's primary paper](https://arxiv.org/html/2301.04112v6)
+proves finite-volume zero-temperature signatures of glassy behavior and
+explicitly leaves infinite-volume ground-state questions unsettled.
+
+An important correction to the overview is in
+[Itoi's attached erratum, final page](https://arxiv.org/pdf/2012.11801):
+the uniqueness theorem is restricted to finite lattices; the claimed
+infinite-volume conclusion and absence of RSB are not established there.
+We therefore import neither uniqueness nor absence of RSB as an arithmetic
+bound. The useful transfer below is a finite constraint/frustration
+description which we prove directly.
+
+### 36.2 Exact syndrome-space formulation for any linear code
+
+Let C=ker H be any linear [n,k,d] code over F_q, where H has row rank
+m=n-k and columns h_1,...,h_n. Fix words f_1,f_2 and write
+
+```text
+a=H f_1,       b=H f_2,       s(z)=a+z b,
+r=floor(delta*n),       0<=delta<=1.
+```
+
+For a coordinate set T, let U_T=span{h_i:i in T}. For an error vector
+e with exact support T, the word f_1+z f_2-e is in C precisely when
+He=s(z). Agreement of both coefficient words with codewords outside
+T is equivalent to a,b in U_T: each syndrome must have a representative
+error supported inside T. Thus define
+
+```text
+Y_L(z) = #{e in F_q^n:
+             wt(e)<=r, He=a+z b,
+             NOT (a in U_(supp e) AND b in U_(supp e))}.
+                                                               (36.1)
+```
+
+**Occupied-event equivalence [P].**
+
+```text
+z is MCA-exceptional  <=>  Y_L(z)>0.                   (36.2)
+```
+
+**Proof.** Given a witnessing codeword, extend its agreement set to
+its full exact agreement set, the complement of the error support.
+If that full set were jointly explained, its subset would be too.
+Conversely a non-jointly-explained full agreement set with at most r
+errors is an MCA witness. For a fixed folded word, subtracting a
+codeword and taking its error vector are inverse operations. End proof.
+
+This removes the duplicate representation of one nearby codeword by
+many b-point agreement subsets. The fundamental spin variables can
+be taken to be the q-ary errors e_i, with hard syndrome constraints
+and the Hamming energy wt(e). The matrices and line syndromes are fixed
+adversarial data. They need not form a short-range EA lattice or have
+random couplings.
+
+### 36.3 Resolve every rank-one syndrome line
+
+**Degenerate-plane bound [P].** If dim span{a,b}<=1, then M_L<=1.
+
+If b=0, any successful agreement support permits an error representing
+a and the zero error representing b. It is jointly explained, so no
+challenge is exceptional. If b!=0 and a=t b, then for z!=-t,
+s(z) in U_T implies b in U_T and a in U_T, so again there is no MCA
+failure. Only z=-t can be exceptional. This proves the bound for
+every linear code, field, and radius.
+
+The general difficulty is therefore already present for a genuine
+two-dimensional syndrome plane. This is a proved reduction, not a
+restriction placed on the adversary.
+
+### 36.4 Nonzero bad challenges are ratios of minimal dependence circuits
+
+Assume a,b are independent and r<d. Every set of at most r columns
+of H is independent, by the minimum-distance characterization.
+Extend the column configuration to
+
+```text
+H_ext=[h_1 ... h_n | a | b].
+```
+
+A circuit is a minimally dependent set of these columns. Consider
+circuits consisting of an error support T, |T|<=r, together with BOTH
+extra columns a,b. Their relation is unique up to a nonzero scalar;
+write it as
+
+```text
+sum_(i in T) c_i h_i + c_a a + c_b b = 0,
+z_C=c_b/c_a != 0.                                     (36.3)
+```
+
+All coefficients in a circuit relation are nonzero. Normalizing c_a=1
+gives an error with e_i=-c_i and syndrome a+z_C b.
+
+**Circuit correspondence [P].** For z!=0, the errors counted by
+Y_L(z) correspond bijectively to these circuits with z_C=z.
+
+**Proof.** For a counted error with exact support T, the H-columns
+on T are independent. Since a+zb is in U_T while a,b are not both
+in U_T, neither a nor b is individually in U_T when z!=0. Adding
+a,b therefore increases the column rank by exactly one. The kernel
+on these |T|+2 columns has dimension one, and its relation
+(-e,1,z) has no zero coefficient. Every proper subset is independent,
+which is the circuit condition. Conversely a circuit containing both
+extra columns forbids either one from lying in U_T separately. Its
+normalized relation yields exactly one noncoherent error. End proof.
+
+Consequently
+
+```text
+Y_L(z) = #{C: |C|-2<=r, C contains a,b, z_C=z}, z!=0,
+M_L <= 1 + #{distinct ratios z_C}.                     (36.4)
+```
+
+The possible z=0 contribution is counted separately; circuits involving
+a alone can occur there. No family decomposition is needed. This is
+a general finite arithmetic analogue of frustration carried by loops:
+the dependencies and their coefficient ratios, not merely their support
+sizes, determine which constraints can hold together. It is an analogy
+of invariant constraints, not an identification with the EA Hamiltonian.
+
+A change of row basis of H leaves these relations and ratios unchanged.
+Adding codewords to f_1 or f_2 also leaves a,b unchanged. Thus the
+formulation has already removed those gauge freedoms.
+
+### 36.5 A smaller global replica functional
+
+Let K_1(C,delta) be the maximum scalar list size at radius delta.
+Every Y_L(z) counts a subset of nearby codewords, so
+
+```text
+0<=Y_L(z)<=K_1(C,delta),
+F_phys(L,theta)=sum_z Y_L(z)^theta,
+M_L <= F_phys(L,theta) <= K_1(C,delta)^theta M_L.        (36.5)
+```
+
+This is exact for every theta>0, with the empty event handled by zero.
+The entropy variational identity now reads
+
+```text
+log F_phys(L,theta)
+ = max_pi [H_pi(Z)+theta H_pi(E|Z)],                    (36.6)
+```
+
+where pi is supported on the actual noncoherent low-weight errors in
+(36.1). Its regularization overhead is at most theta log K_1, rather
+than theta log binom(n,b_agree) for support certificates, where
+b_agree is the agreement-subset size used in §§29–30 (not the syndrome
+vector b of this section).
+
+For the two-interleaved maximum list size K_2, we have the elementary
+bounds
+
+```text
+K_1 <= K_2 <= K_1^2.                                  (36.7)
+```
+
+The first follows by embedding a scalar center y as (y,0) and each
+candidate c as (c,0), using linearity. The second follows by projecting
+each two-interleaved candidate to its two scalar components, each
+within radius delta of the corresponding scalar center. Thus any
+independently proved protocol list certificate K_2<=B_L also gives
+
+```text
+F_phys(L,theta) <= B_L^theta M_L.                      (36.8)
+```
+
+For an allowed overcount eta_bits, it suffices to choose
+
+```text
+theta log2 B_L <= eta_bits,       0<theta<1.            (36.9)
+```
+
+For example, CONDITIONALLY on B_L<=2^128, theta=1/128 costs at most
+one bit, independently of n. This is an algebraic illustration, not
+a certified list bound at any unverified parameter tuple. It shows
+why counting true error states may avoid the extremely small theta
+forced by the old support multiplicity.
+
+The representation change does not make a new reference partition
+function free: the unconstrained universe is now the codeword/error
+space, and a useful trial must respect its linear constraints. The
+old cavity initialization W=binom(n,b) and defect count cannot be
+reused unchanged. Nor does a bound on K_1 alone bound how many
+different challenges admit one candidate each.
+
+### 36.6 An exact global Fourier reference for constrained error spins
+
+For 0<t<=1 and s in F_q^m define the unfiltered syndrome partition
+function
+
+```text
+Z_s(t)=sum_(e:He=s) t^(wt(e)).
+```
+
+For a nontrivial additive character chi of F_q, character orthogonality
+gives the exact dual expression
+
+```text
+Z_s(t)=q^(-m) sum_(u in F_q^m) chi(-u dot s)
+       [1+(q-1)t]^(n-wt(H^T u)) [1-t]^(wt(H^T u)).     (36.10)
+```
+
+**Proof [P].** Insert q^(-m)sum_u chi(u dot (He-s)) as the
+indicator He=s. The coordinate sum equals 1+(q-1)t if
+(H^T u)_i=0, and 1-t otherwise. Multiply over coordinates.
+For extension fields, any fixed nontrivial additive character works;
+no prime-field or high-characteristic assumption is required.
+
+Summing along the syndrome line removes Fourier modes exactly:
+
+```text
+sum_z Z_(a+zb)(t)
+ = q^(1-m) sum_(u:u dot b=0) chi(-u dot a)
+       [1+(q-1)t]^(n-wt(H^T u)) [1-t]^(wt(H^T u)).     (36.11)
+```
+
+Also #{e:He=s,wt(e)<=r}<=t^(-r)Z_s(t). These identities provide
+global dual-code observables for a trial comparison. They do not
+solve MCA: Z_s includes coherent witnesses, and replacing all phases
+by absolute values can destroy the cancellations needed for a useful
+bound. In particular, a coherently explained line may have nearby
+codewords at every challenge without any MCA failure. The exclusion
+in (36.1) must remain in the final certificate.
+
+### 36.7 The precise remaining core
+
+For nondegenerate syndrome planes, the general pressure target is
+
+```text
+sup_(a,b independent) log sum_z Y_(a,b)(z)^theta
+   <= log B_M.                                       (36.12)
+```
+
+For r<d, this is a pressure bound on the coefficient ratios of small
+circuits in the extended parity-check configuration. RS structure
+enters through its specific Vandermonde columns; a general-code proof
+may require stronger information than distance alone. The Poisson
+lift of §35 applies exactly with Z(z)=Y_L(z), and a Guerra comparison
+can now use the true-error overlap and the smaller multiplicity budget.
+
+The finite closing condition, after a proved pressure bound, is still
+
+```text
+B_M/q + B_L/q + (1-delta)^t <= epsilon_block,           (36.13)
+```
+
+with the established extraction and causal/cryptographic conditions.
+For the MCA prize, B_M<=q*2^(-lambda) certifies the chosen radius;
+matching attacks remain necessary for the sharp frontier.
+
+### 36.8 An intrinsic configuration identity, with no received-word labels
+
+The syndrome quotient permits a further exact reduction. For a
+two-dimensional subspace U of F_q^m define a set of projective
+directions inside U:
+
+```text
+D_r(U) = {one-dimensional subspaces ell of U:
+            exists T subset [n], |T|<=r,
+            U intersect U_T = ell},
+d_r(U)=|D_r(U)|,
+B_r(H)=max_(dim U=2) d_r(U),             m>=2.          (36.14)
+```
+
+Each U_T is still the span of the actual H-columns on T. The
+intersection must be exactly one-dimensional: a support containing
+the whole U gives joint explanation, not an exceptional direction.
+No independence or generic-position condition is imposed.
+
+**Projective counting identity [P].** For a,b independent, U=span(a,b),
+
+```text
+M_(a,b) = d_r(U) - 1[span(b) in D_r(U)].               (36.15)
+```
+
+**Proof.** The nonzero vectors a+zb, as z runs through F_q,
+represent exactly the q projective directions of U other than span(b).
+If an error e yields a bad challenge, its support T satisfies
+a+zb in U_T and U not contained in U_T. Thus U intersect U_T is
+the represented direction. Conversely, a direction in D_r(U) has a
+representative a+zb (unless it is span(b)). Write that vector as He
+with support inside T. Its exact support T' may be smaller, but
+U_(T') is contained in U_T, so it still cannot contain all of U.
+The resulting error witnesses MCA failure. End proof.
+
+For fixed U, the omitted direction span(b) can be chosen arbitrarily
+by choosing a basis (a,b). If d_r(U)<q+1 choose an omitted direction
+outside D_r(U), obtaining M=d_r(U); if every direction is exceptional,
+every affine chart has M=q. Combining with §36.3 gives the exact
+per-code formula, for a proper code with m>=2,
+
+```text
+epsilon_MCA(C,delta)
+ = (1/q) max{1, min(q,B_r(H))},       r=floor(delta*n). (36.16)
+```
+
+The 1 is achieved by taking a=0,b!=0: z=0 is a codeword while the
+original pair is not jointly explained on all n coordinates. The
+rank-one bound shows that this is the largest contribution from
+degenerate syndrome lines. For m=1 every line is degenerate, so the
+answer is exactly 1/q at every 0<=delta<=1. For m=0 the code is the
+whole ambient space and MCA error is zero.
+
+Formula (36.16) holds for any linear code and does NOT require r<d.
+That condition was used only for the minimal-circuit correspondence
+of §36.4. B_r(H) is invariant under a change of parity-check row
+basis. Its definition uses the represented column spans; replacing
+that data by dimensions or matroid ranks would require a separate
+justification.
+
+The scalar list counterpart on the same configuration is
+
+```text
+K_1(C,delta)
+ = max_(s in F_q^m) #{e:wt(e)<=r, He=s}.               (36.17)
+```
+
+Thus a configuration proof must control two objects: low-weight
+error fibers over syndrome POINTS for lists, and transverse error-span
+directions in syndrome PLANES for MCA. No representative received
+words are needed. The worst-case quantifier has become a uniform
+geometric statement about this fixed code; it has not been replaced
+by an average over planes.
+
+For 0<epsilon<1 and m>=2, the MCA prize condition is equivalently
+
+```text
+1<=q*epsilon  AND  B_r(H)<=q*epsilon.                  (36.18)
+```
+
+In particular a proved uniform bound on these projective intersection
+counts gives the admissible radius directly; a plane with too many
+directions supplies the opposite attack. This is a sharper statement
+of the remaining core than merely naming an unknown free energy.
+Physics-inspired interpolation must bound (36.14), or the equivalent
+true-error pressure, using the represented RS geometry. The exact
+identity itself is not a quantitative bound on B_r(H).
+
+### 36.9 Two exact MDS regimes, including a matching algebraic attack
+
+The configuration identity closes some general parameter regimes
+symbolically. Suppose C is MDS, with m=n-k and d=m+1, so every m
+columns of H are independent.
+
+**One-error regime [P].** If m>=3 and r=1, a two-dimensional U
+contains at most two distinct column directions, since three H-columns
+are independent. Two directions are achieved by choosing U spanned
+by two columns. Therefore B_1(H)=2 and
+
+```text
+epsilon_MCA(C,delta)=2/q,       floor(delta*n)=1, m>=3.
+                                                               (36.19)
+```
+
+If m=2 instead, U is the whole syndrome space and all n column
+directions are distinct, giving epsilon_MCA=min(q,n)/q at r=1.
+At r=0 the proper-code answer is 1/q, by (36.16).
+
+**Last nontrivial agreement rung [P].** Let m>=2 and
+
+```text
+r=m-1,       N=binom(n,m-1)=binom(n,k+1).
+```
+
+Each (m-1)-subset T spans a hyperplane U_T. These N hyperplanes are
+distinct: if two coincided their union would contain m distinct
+columns in a space of dimension m-1, contradicting MDS independence.
+Choose a nonzero defining form ell_T with U_T=ker ell_T.
+
+Every noncoherent support of size at most m-1 can be extended to one
+of these hyperplanes still avoiding some vector of U. Indeed extend
+its independent H-columns to a basis of the syndrome space. The
+intersection of the basis hyperplanes containing the original support
+span is exactly that span; if U is not contained in that span, at
+least one of those hyperplanes does not contain U. Consequently
+
+```text
+B_(m-1)(H)<=N,       epsilon_MCA<=min(q,N)/q.            (36.20)
+```
+
+This upper bound has a matching construction whenever q>N^2. Consider
+the polynomial in the 2m coordinates of a,b
+
+```text
+P(a,b)=product_T ell_T(b)
+       * product_(T<T') [ell_T(a)ell_(T')(b)
+                         -ell_(T')(a)ell_T(b)].        (36.21)
+```
+
+Every factor is a nonzero polynomial: distinct hyperplanes have
+nonproportional defining forms. Their product is nonzero and has
+total degree N+2*binom(N,2)=N^2. The elementary finite-field polynomial
+zero bound therefore gives a,b with P(a,b)!=0 when q>N^2.
+
+For that choice all N roots
+
+```text
+z_T=-ell_T(a)/ell_T(b)
+```
+
+are finite and distinct. At each root a+z_T b lies in U_T, while
+b does not. Thus every root is MCA-exceptional. The pair a,b is
+independent, because proportional vectors would give equal roots
+for all T and N>=2. Surjectivity of H supplies coefficient words
+with these syndromes. We have proved the exact worst-case identity
+
+```text
+q>N^2  ==>  epsilon_MCA(C,delta)=N/q,
+                  floor(delta*n)=m-1.                 (36.22)
+```
+
+There is no sampling or generic-position assumption: the polynomial
+zero bound proves existence in the stated finite-field regime.
+
+For an MDS code every set of at most k coordinates can be jointly
+explained by codewords. Any noncoherent agreement set therefore has
+size at least k+1, and it contains a noncoherent (k+1)-subset: choose
+k interpolation coordinates and retain one coordinate violating the
+joint interpolants. Thus the MCA event saturates once r>=m-1.
+Consequently (36.20), and the matching identity (36.22) when q>N^2,
+extend to ALL radii with floor(delta*n)>=m-1.
+
+This identifies both what can close and what cannot be guessed:
+near the capacity endpoint a code can have N distinct exceptional
+directions, despite all its MDS rank constraints. Fixed-slack
+polynomial bounds do not automatically remain polynomial with a
+uniform exponent when the slack is only 1/n. The field-size condition
+q>N^2 also fences this matching construction; it is not asserted to
+hold at an arbitrary prize configuration.
+
+**Status.** This gives an exact all-linear-code reduction, resolves the
+rank-one syndrome case, identifies nonzero exceptional challenges
+with small-circuit coefficient ratios when r<d, and replaces support
+certificate entropy by actual list multiplicity. It does not prove
+the uniform transverse-circuit pressure estimate (36.12). That is
+the substantive arithmetic step still missing from the closing proof.
+
+## 37. A uniform arithmetic bound from spanning-set entropy
+
+**2026-10-26. [P] the finite combinatorial lemma, all-test-size MCA
+bound, and parametric budget derived below; [D] connection to existing
+paving/shortening work; [C] any stronger bound removing the remaining
+exponential entropy cost.** These are paper proofs, not new Lean
+theorems. No experiment or prize-result banking is performed.
+
+### 37.1 The dependence inside each exceptional support is not arbitrary
+
+Let C be a linear [n,k] MDS code over F_q, 1<=k<n, and let G be a
+k-by-n generator matrix. Fix an integer error budget
+
+```text
+0<=r<=n-k-1,       b=n-r>=k+1.
+```
+
+For any exceptional z, choose a noncoherent b-point agreement set S
+and a codeword p agreeing there with f_1+z f_2. Such a subset exists
+by the interpolation argument of §29.1. At least one coefficient word
+h has restriction outside the punctured code C|S. If z!=0 use h=f_1;
+if z=0 use h=f_2. Form the matrix
+
+```text
+A_S = [G|S ; h|S].
+```
+
+It has rank k+1, while every k columns are independent because the
+G-part already has that property. For any U subset S with |U|>=k+1,
+
+```text
+U is noncoherent  <=>  rank(A_S|U)=k+1.                (37.1)
+```
+
+Indeed p already explains the folded word throughout S. Explaining h
+on U therefore explains both coefficient words there, and conversely.
+This is a concrete paving-matroid condition, obtained from the actual
+arithmetic witness rather than posited as a statistical model.
+
+### 37.2 A spanning-set lower bound, with an elementary proof
+
+**Lemma [P].** Suppose a rank-R matroid on N elements has every
+(R-1)-subset independent. For R<=s<=N, the number of spanning
+s-subsets is at least
+
+```text
+binom(N-1,s-1).                                       (37.2)
+```
+
+**Proof.** Induct on rank and ground-set size, with rank 1 as follows:
+choose any nonloop; all s-subsets containing it span, giving the stated
+count. If there is a coloop e at rank R>=2, every (R-1)-subset of the
+other elements is independent and spans the rank-(R-1) deletion.
+Thus exactly the s-subsets containing e span, and their number is
+binom(N-1,s-1).
+
+Otherwise delete any element e. Deletion still has rank R and every
+(R-1)-subset independent; contraction has rank R-1 and every
+(R-2)-subset independent, because adjoining e gives an independent
+(R-1)-subset in the original matroid. Spanning s-subsets avoiding e
+and containing e therefore number at least
+
+```text
+binom(N-2,s-1)+binom(N-2,s-2)=binom(N-1,s-1).
+```
+
+For s=N the first count is zero and the contraction argument supplies
+the whole-set case; the base N=R is a basis and is immediate. This
+completes the induction. The coloop case attains the bound. End proof.
+
+Apply this to A_S, with N=b and R=k+1. Each exceptional challenge has
+at least binom(b-1,s-1) noncoherent s-point subcertificates for EVERY
+k+1<=s<=b. At s=k+1, this is the lower bound binom(b-1,k) on the
+number of bases; it need not equal the full binom(b,k+1).
+
+### 37.3 Count distinct challenges, using all allowed test sizes
+
+Fix any s-subset U of [n] with s>=k+1. The restrictions f_1|U and
+f_2|U have syndromes relative to C|U. A noncoherent folded agreement
+is one nonzero affine syndrome equation in z, so U can witness at
+most one exceptional z. Counting (z,U) incidences gives
+
+```text
+M_L binom(b-1,s-1) <= binom(n,s),
+
+M_L <= min_(k+1<=s<=b) binom(n,s)/binom(b-1,s-1).       (37.3)
+```
+
+The count is uniform in f_1,f_2 and requires no genericity of the
+domain, characteristic, syndrome plane, or disorder. Integer floors
+and the bound M_L<=q can be applied to the final right-hand side.
+
+For optimization let A_s=binom(n,s)/binom(b-1,s-1). Then
+
+```text
+A_(s+1)/A_s = s(n-s)/[(s+1)(b-s)],
+A_(s+1)<=A_s  <=>  s(n-b+1)<=b.                        (37.4)
+```
+
+Consequently one minimizing integer is
+
+```text
+s_opt = min(b, max(k+1, ceil(b/(r+1)))).                (37.5)
+```
+
+An equality in (37.4) may give an adjacent second minimizer. This
+provides the whole test-size envelope in closed form, without a census.
+
+In particular the smallest allowed test gives the simple bound
+
+```text
+B_pave = binom(n,k+1)/binom(b-1,k),
+epsilon_MCA(C,delta) <= B_pave/q,
+                       r=floor(delta*n)<=n-k-1.        (37.6)
+```
+
+Its optimum is at s=k+1 whenever (k+1)(r+1)>=b. At r=0, (37.5)
+instead gives s=n and the one-challenge bound. The exact one-error
+result of §36.9 can still beat this envelope, so keep the minimum of
+all proved bounds rather than assuming one method dominates everywhere.
+
+The topic overlaps the all-test-size MDS circuit-incidence approach
+described in [Chojecki, Shortening Bounds for Reed–Solomon MCA,
+ePrint 2026/1463](https://eprint.iacr.org/2026/1463). Its abstract was
+consulted; the PDF was unavailable through the web tool. The full
+proof of the particular bound (37.3) is supplied here, and no novelty
+or equivalence to every bound in that preprint is claimed.
+
+### 37.4 Improvement over the earlier anchor charge
+
+Write
+
+```text
+R_bin = binom(n,k)/binom(b,k),       h=b-k.
+```
+
+An exact factorial cancellation in (37.6) gives
+
+```text
+B_pave = [(n-k)b / ((k+1)(b-k))] R_bin.                 (37.7)
+```
+
+The previous §28 bound was (r+1)R_bin. The ratio of the new bound
+to that bound is exactly
+
+```text
+(n-k)b / [(k+1)(b-k)(r+1)].                            (37.8)
+```
+
+For fixed rate rho=k/n and agreement alpha=b/n with rho<alpha<1,
+the new prefactor tends to
+
+```text
+(1-rho)alpha/[rho(alpha-rho)],
+```
+
+whereas the old prefactor grows as (1-alpha)n. Thus this removes a
+factor of order n at fixed positive slack. The remaining binomial
+ratio still carries the same leading exponential entropy; removing
+that is a separate, harder issue.
+
+### 37.5 A finite parametric algebraic certificate
+
+There is an independent MDS bound for any fixed interleaving degree:
+
+```text
+K_interleaved(C,delta) <= R_bin.                        (37.9)
+```
+
+**Proof [P].** Each candidate tuple agrees with its center on at least
+b coordinates. Its binom(b,k) k-point interpolation anchors identify
+that tuple uniquely. Distinct tuples cannot share an anchor. There
+are only binom(n,k) anchors. End proof. For two-interleaving this is
+the B_L required by the extraction bound.
+
+Combining (37.7) with (37.9) gives the proved code-level estimate
+
+```text
+epsilon_MCA(C,delta) + K_2(C,delta)/q
+ <= [1 + (n-k)b/((k+1)(b-k))] R_bin/q.                 (37.10)
+```
+
+It follows that the finite parameter condition
+
+```text
+log2 q >= lambda_alg + log2 R_bin
+            + log2[1+(n-k)b/((k+1)(b-k))]              (37.11)
+```
+
+certifies an algebraic error at most 2^(-lambda_alg). These are
+conditions on the chosen configuration, not a distance promise on
+the adversary. One may replace B_pave by the optimized (37.3) or
+other stronger established bounds before allocating the budget.
+
+Given a proved extraction bridge with its required radius conditions,
+a one-block sufficient condition is now explicitly
+
+```text
+[1+(n-k)b/((k+1)(b-k))] R_bin/q
+    +(1-delta)^t <= epsilon_block.                    (37.12)
+```
+
+Causal composition and cryptographic reduction still require their
+actual semantic proofs. The counting argument alone does not supply
+those protocol hypotheses.
+
+### 37.6 The exponential obstruction is now visible, not hidden
+
+For fixed 0<rho<alpha<1, Stirling's formula gives
+
+```text
+log2 R_bin
+ = n[H_2(rho)-alpha H_2(rho/alpha)] + O(log n).         (37.13)
+```
+
+The coefficient is positive when alpha<1. Hence this envelope cannot
+certify a fixed positive relative radius as n grows with log q=o(n).
+It can certify configurations with a sufficiently large finite entropy
+budget log2 q, and it improves the explicit finite bound, but it does
+not establish a general polynomial-n bad-challenge count near capacity.
+
+The physics interpretation is precise: (37.2) is a microcanonical
+constraint on the number of witnesses per occupied challenge. It
+improves the first-moment normalization. The missing comparison must
+also reduce the numerator, using compatibility between different
+test supports and their shared circuit ratios. Treating all binom(n,s)
+tests as independent possibilities is the residual overcount.
+
+**Status.** This proves a uniform all-MDS MCA envelope and combines it
+with a uniform interleaved-list bound to give an explicit finite
+algebraic safety condition. It improves the earlier anchor prefactor
+but leaves its leading exponential cost. No constant-slack polynomial
+bound, full protocol instantiation, or sharp prize answer is claimed.
+
+## 38. A finite closing certificate by shortening, and its exact limitation
+
+**2026-10-26. [P] the shortening transfer, list bound, and finite budget
+implications proved below; [D] the stated Johnson-regime MCA theorem;
+[C] any stronger estimate needed beyond this certificate's range.**
+This supplies a quantitative certificate with no unspecified cavity
+loss. It is not a resolution of the sharp prize boundary or of missing
+protocol semantics. No experiments are used.
+
+### 38.1 A shortening transfer that preserves the adversarial quantifier
+
+Let C=RS_<k(D), |D|=n, m=n-k, and fix the integer error budget
+0<r<=m-1. Let H be a full-rank parity check. For m<=s<=n and each
+s-subset J of coordinates define
+
+```text
+C_J = {e|J: e in C and e is zero outside J}
+    = ker H_J.
+```
+
+This is an [s,s-m,m+1] MDS code. For s>m it is monomially equivalent
+to ordinary RS_<a on J, where a=s-m: write the polynomials vanishing
+outside J as g_(D\J)(X)h(X), deg h<a, and scale each coordinate by
+the nonzero value g_(D\J)(x). This scaling preserves agreement,
+MCA, and interleaved Hamming distance.
+
+Suppose uniform bounds for these shortened codes are known:
+
+```text
+MCA numerator at error budget r <= B_M^loc(s),
+maximum two-interleaved list size <= B_L^loc(s).
+```
+
+Then the original code satisfies
+
+```text
+B_M^glob <= A_s B_M^loc(s),
+B_L^glob <= A_s B_L^loc(s),
+A_s = binom(n,r)/binom(s,r).                           (38.1)
+```
+
+**Proof of the MCA transfer [P].** Fix global syndromes a_0,b_0. Every
+H_J has rank m, so choose words g_(1,J),g_(2,J) on J with syndromes
+a_0,b_0. For each global exceptional challenge select one error e
+from (36.1), with support T of size t<=r. Every J containing T
+retains this exceptional challenge for the local line g_(1,J)+z g_(2,J):
+the same error works and the same span U_T fails to contain both
+syndromes. There are binom(n-t,s-t)>=binom(n-r,s-r) such J. Counting
+(challenge,J) incidences gives
+
+```text
+M_L binom(n-r,s-r) <= binom(n,s) B_M^loc(s).
+```
+
+The ratio of the two binomial coefficients is A_s. The local bound
+is uniform, so choosing different syndrome representatives on different
+tests does not introduce an adversarial timing assumption.
+
+**Proof of the list transfer [P].** Fix a center and each candidate's
+error tuple. Its joint coordinate support has size at most r. Each J
+containing that support maps the candidate injectively into the local
+list, using a syndrome representative for each component of the center.
+The same incidence count applies. This proof works for any fixed
+interleaving degree. End proofs.
+
+### 38.2 A local interleaved-list bound with explicit constants
+
+Let s>=m+1, a=s-m, and define
+
+```text
+D_s = (s-r)^2-s(a-1) = r^2+s(m+1-2r).
+```
+
+If D_s>0, then
+
+```text
+B_L^loc(s) <= L_s := s(m-r+1)/D_s.                     (38.2)
+```
+
+**Proof [P].** From every candidate tuple select exactly s-r agreement
+coordinates. The selected sets for two distinct tuples intersect in
+at most a-1 coordinates, by the MDS property of any differing component.
+For L candidates let c_i count selected sets through coordinate i.
+Then sum_i c_i=L(s-r) and
+
+```text
+sum_i c_i(c_i-1)<=L(L-1)(a-1),
+sum_i c_i^2 >= L^2(s-r)^2/s.
+```
+
+Combining and dividing by L>0 gives L D_s<=s(m-r+1).
+The empty-list case is immediate. End proof. The same proof holds
+for all fixed interleaving degrees and all characteristics.
+
+### 38.3 The external MCA theorem, with the degree convention repaired
+
+For s>=m+2 set
+
+```text
+rho_s=(a-1)/s=(s-m-1)/s,
+gamma_s=r/s,
+eta_s=1-sqrt(rho_s)-gamma_s,
+j_s=max(ceil(sqrt(rho_s)/eta_s),3).
+```
+
+Assume eta_s>0, equivalently D_s>0. The local MCA bound is
+
+```text
+C_s = s [2(j_s+1/2)^5+3(j_s+1/2)gamma_s rho_s]
+                 /[3 rho_s^(3/2)]
+         +(j_s+1/2)/sqrt(rho_s).                       (38.3)
+```
+
+**[D]** This is [Ben-Sasson–Carmon–Haböck–Kopparty–Saraf,
+On Proximity Gaps for Reed–Solomon Codes, Theorem 4.6](https://www.math.toronto.edu/swastik/rs-proximity-gaps-2025.pdf),
+specialized to lines (curve degree 1), so B_M^loc(s)<=C_s. The primary
+statement on pp. 28–29 was checked. Their code dimension is degree+1;
+therefore rho_s uses a-1, not a. The event in that theorem explicitly
+excludes joint explanation on the same agreement support. This is
+the MCA input, rather than an ordinary proximity-gap substitution.
+
+Small local dimensions can use the elementary bounds from §§36–37;
+they are excluded from (38.3) to avoid dividing by rho_s=0.
+
+### 38.4 The finite certificate has no unknown pressure constant
+
+Combining (38.1)--(38.3), for each eligible s,
+
+```text
+epsilon_MCA(C,delta)+K_2(C,delta)/q
+ <= A_s(C_s+L_s)/q,
+    r=floor(delta*n), m+2<=s<=n, D_s>0.                (38.4)
+```
+
+Take the minimum over eligible s and the earlier independently proved
+certificates. This yields a finite sufficient algebraic condition
+
+```text
+log2 q >= lambda_alg
+          + log2 A_s + log2(C_s+L_s).                  (38.5)
+```
+
+No generic position, random domain, ultrametricity, or unproved trial
+pressure appears in (38.5). Its substantive external input is the
+identified MCA theorem. All remaining quantities are functions of the
+actual integer parameters. The real square roots can be conservatively
+bounded if a rational certificate is required.
+
+With the extraction bridge and its radius conditions established for
+the actual block, the sufficient target is
+
+```text
+E_alg := A_s(C_s+L_s)/q < epsilon_block,
+
+t >= ceil[ ln(1/(epsilon_block-E_alg))
+                     /(-ln(1-delta)) ].               (38.6)
+```
+
+Here 0<delta<1; endpoint cases are separate. A causal composition
+theorem and the commitment/Fiat–Shamir reduction must still be applied
+to their actual protocol. Equation (38.6) closes the numerical part
+of that implication WHEN its parameter inequality holds; it does not
+prove it holds at every proposed prize radius.
+
+### 38.5 The largest admissible shortening and the entropy exponent
+
+The local Johnson condition has a simple integer form:
+
+```text
+D_s = r^2-s(2r-m-1)>0.                                (38.7)
+```
+
+When 2r<=m+1 it holds for every positive s. When 2r>m+1 it requires
+s<r^2/(2r-m-1), a strict inequality. Thus the admissible test sizes
+are explicit; one should optimize the finite expression, since C_s
+grows as this local boundary is approached.
+
+For fixed rate rho=k/n and relative error delta=r/n, write s=sigma*n.
+Ignoring only lower-order integer terms, the local condition is
+
+```text
+delta^2+sigma(1-rho-2delta)>0.
+```
+
+Above the unique-decoding radius and below capacity, the limiting
+largest shortening fraction is
+
+```text
+sigma_J(rho,delta)=delta^2/[2delta-(1-rho)].             (38.8)
+```
+
+Above the original Johnson radius J(rho)=1-sqrt(rho), this lies
+strictly between delta and 1. For a fixed strictly admissible sigma,
+the local constants C_s,L_s have only polynomial dependence on n,
+while
+
+```text
+log2 A_s
+ = n[H_2(delta)-sigma H_2(delta/sigma)]+O(log n).        (38.9)
+```
+
+Approaching sigma_J from below gives the infimal exponential rate
+
+```text
+Psi_rho(delta)
+ = H_2(delta)-sigma_J H_2(delta/sigma_J).                (38.10)
+```
+
+The boundary itself is not an admissible local-Johnson test; finite
+certificates use (38.3)--(38.7) with positive margin. The rate is zero
+at the original Johnson boundary and positive beyond it. Therefore
+a positive usable budget proportional to n can buy a fixed post-Johnson
+radius. When (log q-lambda)/n tends to zero, this argument alone
+cannot certify a fixed positive improvement beyond Johnson.
+
+This is consistent with the shortening strategy described in
+[ePrint 2026/1463](https://eprint.iacr.org/2026/1463); it is not a claim
+of a new resolution of that work's remaining frontier.
+
+### 38.6 How close this gets to a closing proof
+
+This replaces an unspecified comparison remainder by a complete finite
+certificate wherever (38.5) holds. It also locates a genuine failure
+of the method: beyond Johnson, treating successful shortenings through
+the incidence factor A_s costs positive exponential entropy. A stronger
+physics comparison would need to control correlations BETWEEN these
+tests well enough to reduce that cost, not merely re-express it as a
+free energy.
+
+For the sharp prize the remaining requirement is still an upper bound
+meeting q*2^(-128) at the candidate grid rung, together with a matching
+attack at every larger rung. We have not proved that this certificate
+meets the candidate rung. It would be incorrect to call the sharp
+problem solved merely because the budget now has a closed formula.
+
+**Status.** The finite shortening transfer is proved here and the
+external MCA input is identified with explicit constants. This gives
+a sufficient finite safety certificate, conditional only on the
+specified numerical inequalities and the protocol's semantic reductions.
+No general closing proof of the prize or a new production-STARK
+instantiation is claimed.
+
+## 39. A genuinely closed general regime: exact MCA numerator and a sharp grid frontier
+
+**2026-10-26. [P] the upper bound, matching attack, and restricted-regime
+frontier proved below.** This closes a general regime rather than
+declaring the outstanding near-capacity prize solved. It extends the
+calculation of §29.3 to arbitrary linear codes using minimum distance.
+No numerical experiment or prize-result banking is involved.
+
+### 39.1 Exact theorem for every linear code below one third of its distance
+
+Let C be a proper linear code of length n and minimum Hamming distance
+d, and fix an integer 1<=r<n with 3r<d. Suppose q>=r+1. Then, at every
+radius with floor(delta*n)=r,
+
+```text
+epsilon_MCA(C,delta)=(r+1)/q.                          (39.1)
+```
+
+The r=0 proper-code value is 1/q, as already proved in §36.8.
+
+**Upper bound [P].** Fix a line and select one noncoherent error
+e_z of weight <=r for each exceptional challenge z. For three
+distinct challenges x,y,z, the vector
+
+```text
+(y-z)e_x+(z-x)e_y+(x-y)e_z
+```
+
+has zero syndrome, so it belongs to C. Its weight is at most 3r<d,
+so it is zero. If there are at least two exceptional challenges,
+interpolate their errors as e_z=A+zB. The triple identity forces
+the same representation for every selected error. For exactly two
+it holds directly; at most one is already within the claimed bound.
+
+Let J={i:(A_i,B_i)!=(0,0)} and h=|J|. Each coordinate in J vanishes
+for at most one challenge. Each selected error has at least h-r
+zero coordinates in J. It also has at least one: if its exact support
+were all of J, then the original coefficient syndromes HA,HB would
+both be represented on that support, giving joint explanation and
+contradicting noncoherence. Therefore
+
+```text
+M_L max(1,h-r)<=h.
+```
+
+If h<=r, this gives M_L<=r. If h>r, then
+h/(h-r)=1+r/(h-r)<=r+1. This proves M_L<=r+1 without MDS, field
+genericity, or an overlap hypothesis.
+
+**Matching attack [P].** Choose r+1 coordinates J. Their parity-check
+columns are independent: a dependence would give a nonzero codeword
+of weight at most r+1<d. Choose distinct alpha_i in F_q for i in J,
+and define words supported on J by
+
+```text
+f_1(i)=-alpha_i,       f_2(i)=1,       i in J.
+```
+
+At z=alpha_i the folded word is zero at coordinate i and has exact
+error support J\{i}, of weight r, relative to the zero codeword.
+The syndrome Hf_2 is not in the span of the H-columns on J\{i},
+by independence on J. Hence this support is noncoherent. These
+r+1 distinct challenges attain the upper bound. End proofs.
+
+### 39.2 The strict distance restriction matters even for RS codes
+
+The result cannot be extended to 3r=d using only these hypotheses.
+For an MDS code of codimension 2, d=3, r=1, §36.9 gives
+
+```text
+epsilon_MCA=min(q,n)/q,
+```
+
+which can be much larger than 2/q. Taking the ordinary full-domain
+RS code with n=q and dimension q-2 gives error 1 at this endpoint.
+This is a direct consequence of the projective counting identity,
+not a sampling argument. Its rate tends to 1; it is not presented
+as an attack on the fixed rates in the prize menu.
+
+Thus the proof really uses exclusion of nonzero codewords on three
+error supports. Beyond that point, their dependence circuits cannot
+be discarded, and the represented RS geometry becomes essential.
+
+### 39.3 A sharp MCA grid answer when the budget lies in this regime
+
+Fix lambda>0 and put
+
+```text
+B=floor(q*2^(-lambda)).
+```
+
+Suppose 1<=B<n and 3B<d. Since B<q, the matching construction is
+available for r<=B. Equation (39.1), together with the r=0 case,
+shows that the largest admissible integer error budget is exactly
+
+```text
+r_star=B-1.                                          (39.2)
+```
+
+Indeed every r<=B-1 has numerator r+1<=B<=q*2^(-lambda), whereas
+r=B has numerator B+1>q*2^(-lambda). Monotonicity makes all larger
+radii unsafe. On the radius grid {j/n}, the answer is (B-1)/n.
+For arbitrary real/rational radii the admissible set has supremum
+B/n, and that endpoint itself is unsafe; this is exactly why the
+grid and supremal conventions must be distinguished.
+
+For an MDS code the condition is 3B<=n-k. This is a complete sharp
+MCA answer in that parameter regime, including the attack direction.
+It does not cover configurations for which B is much larger than
+the code redundancy, including the main large-field prize window.
+It also does not determine the separate list-prize frontier.
+
+### 39.4 A completely explicit arithmetic-and-query safety bound
+
+In the same regime, 2r<d ensures every interleaved list at radius
+delta has at most one candidate: two distinct tuples would give a
+nonzero component difference of weight at most 2r<d. The maximum
+list size is therefore exactly 1. Consequently
+
+```text
+epsilon_MCA(C,delta)+K_2(C,delta)/q <= (r+2)/q.         (39.3)
+```
+
+For an actual block satisfying the extraction theorem, its knowledge
+error is bounded by
+
+```text
+epsilon_block <= (r+2)/q+(1-delta)^t.                  (39.4)
+```
+
+For a desired epsilon>(r+2)/q and 0<delta<1, a sufficient query count is
+
+```text
+t >= ceil[ ln(1/(epsilon-(r+2)/q)) /(-ln(1-delta)) ].   (39.5)
+```
+
+There is no unknown cavity moment, pressure constant, or list estimate
+in this arithmetic calculation. Its radius and field-budget conditions
+are explicit configuration conditions. The actual extractor,
+composition, and cryptographic reductions must still connect it to
+false-statement acceptance for the chosen protocol.
+
+**Status.** The MCA numerator and its restricted grid frontier are
+proved with matching attacks in the regime 3r<d. This supplies a
+closed general benchmark and a conservative safety certificate. The
+large-field near-capacity prize remains outside this theorem.
+
+## 40. The spin-glass and graph-theory formulation: colored circuits and a relative Potts partition function
+
+**2026-10-26. [P] exact factor-graph, circuit, and partition identities
+proved below; [D] the graph/Potts connection; [C] a uniform inequality
+strong enough for the outstanding prize window.** No family partition,
+random code ensemble, or ultrametric premise is required.
+
+### 40.1 The factor graph has actual arithmetic spins and interactions
+
+For C=ker H, take q-ary spins e_1,...,e_n and a challenge spin z.
+Each row a of H is an interaction factor enforcing
+
+```text
+sum_i H_(a,i)e_i = a_0(a)+z b_0(a).
+```
+
+The Hamming energy is sum_i 1[e_i!=0]. The interaction incidence graph
+is the bipartite factor graph of the nonzero H_(a,i). The matrix is
+fixed; its entries are the actual finite-field interaction coefficients.
+An RS matrix can be dense and its row-basis changes alter the drawing
+without altering the code. Thus ordinary graph degree or graph girth
+is not an invariant substitute for the arithmetic dependencies.
+
+Let Z_z(beta) sum exp(-beta*wt(e)) over syndrome-correct errors whose
+exact support does NOT jointly explain the coefficient syndromes.
+For beta>=0,
+
+```text
+Y_L(z) <= exp(beta*r) Z_z(beta),
+M_L <= exp(theta*beta*r) sum_z Z_z(beta)^theta.          (40.1)
+```
+
+This is an exact constrained-spin pressure bound. Its zero-temperature
+low-weight sector is the MCA event; it is not the unfiltered spin
+partition function. Coordinate energy and linear checks are local in
+the factor-graph representation, while the joint-explanation exclusion
+must also be preserved or encoded in auxiliary state.
+
+### 40.2 Quotienting the syndrome plane gives the circuit hypergraph
+
+Fix a two-dimensional syndrome subspace U and let P_U be a linear map
+with kernel U. Put
+
+```text
+H_bar=P_U H,
+C_U=ker H_bar,
+C subset C_U,       dim C_U=dim C+2.
+```
+
+Assume r<d(C). For every circuit T of the represented column matroid
+of H_bar with |T|<=r, choose a circuit vector e_T, unique up to nonzero
+scale. The original H-columns on T are independent, so
+
+```text
+H e_T != 0,       H e_T in U,
+color(T)=span(H e_T), a projective direction in U.      (40.2)
+```
+
+The coordinate set [n] is the vertex set of a circuit hypergraph;
+its hyperedges are these minimal supports, colored by syndrome
+directions. This use of a hypergraph is necessary in general: a
+linear matroid circuit is not automatically an ordinary graph cycle.
+
+**Exact graph-count identity [P].**
+
+```text
+D_r(U) = {colors of H_bar-circuits of size <=r}.        (40.3)
+```
+
+**Proof.** If an error support T witnesses a transverse intersection,
+H_T is injective and U intersect span(H_T) is one-dimensional. Thus
+ker(H_bar|T) has dimension one, generated by the actual error with
+all coordinates nonzero. No proper subset is dependent, so T is a
+circuit. Conversely a circuit of size <=r has a one-dimensional
+kernel after projection and an injective original H_T. Its original
+syndrome is nonzero and spans exactly the transverse intersection.
+End proof. A non-minimal support witnessing a direction can first
+be reduced to the exact support of an error, as in §36.8.
+
+MCA is therefore a count of distinct colors in short circuits of a
+rank-two quotient of the code's represented matroid. Counting all
+circuits without their colors is generally an overcount.
+
+### 40.3 Distance becomes a hierarchy of graph exclusion rules
+
+**Same-color rule [P].** For distinct circuits T,T' of the same color,
+rescale their vectors so H e_T=H e_(T'). Their difference is a nonzero
+codeword, since distinct minimal supports cannot give proportional
+vectors. Hence
+
+```text
+|T union T'|>=d(C),
+|T intersect T'|<=|T|+|T'|-d(C).                       (40.4)
+```
+
+In particular there are no repeated colors among size-<=r circuits
+when 2r<d. Above that radius (40.4) supplies a packing constraint on
+the replica supports of EACH color.
+
+**Three-color rule [P].** Three pairwise different colors in U have
+a linear syndrome relation with all three coefficients nonzero.
+The corresponding error-vector relation is either zero, or a nonzero
+codeword supported on the union of the three circuits. In the latter
+case the union has size at least d. When 3r<d only the zero relation
+is possible, recovering the exact pencil proof of §39.
+
+**Higher-rank rule [P].** If t>=3 circuit/error vectors in C_U are
+linearly independent and J is their joint support, their span contains
+a subspace of C of dimension at least t-2. Therefore
+
+```text
+|J|>=d_(t-2)(C),                                      (40.5)
+```
+
+where d_j(C) is the minimum support size of a j-dimensional subcode.
+For an MDS code, d_j(C)=n-k+j, yielding |J|>=n-k+t-2.
+This MDS identity follows directly from
+dim{c in C:supp(c) subset J}=max(0,|J|-(n-k)).
+
+These are concrete constraints on the circuit hypergraph, not claims
+that it is a random graph or a lattice. A graph/replica bound can use
+the whole hierarchy instead of retaining only pairwise distances.
+The inequality alone does not bound how many colors coexist.
+
+### 40.4 A relative Tutte/Potts identity, proved directly
+
+For any linear code D=ker A define its Hamming partition polynomial
+
+```text
+W_D(t)=sum_(e in D) t^(wt(e)).
+```
+
+For 0<=t<=1, expanding each coordinate factor as
+t+(1-t)1[e_i=0] proves
+
+```text
+W_D(t)=sum_(T subset [n]) t^|T|(1-t)^(n-|T|)
+                            q^(|T|-rank(A_T)).        (40.6)
+```
+
+Indeed the term indexed by T allows nonzero entries only in T,
+and that shortened kernel has q^(|T|-rank(A_T)) elements.
+
+The [multivariate Tutte/Potts formalism for matroids](https://arxiv.org/abs/math/0503607)
+uses the partition polynomial sum_T q^(-rank(A_T)) product_(i in T)v_i.
+Equation (40.6) is its specialization with v_i=qt/(1-t), multiplied
+by (1-t)^n, for 0<t<1. We use the matroid version; planarity or an
+ordinary graphic representation has not been established for RS.
+
+For the rank-two extension C subset C_U, define
+
+```text
+Delta_U(T)=rank(H_T)-rank(H_bar_T)
+          =dim(U intersect span(H_T)) in {0,1,2}.
+```
+
+Subtracting the two exact partition identities gives
+
+```text
+W_(C_U)(t)-W_C(t)
+ = sum_T t^|T|(1-t)^(n-|T|)
+       q^(|T|-rank(H_T)) [q^(Delta_U(T))-1].            (40.7)
+```
+
+For MDS codes the ordinary rank is min(|T|,n-k), so all dependence
+on the adversarial plane is concentrated in the rank-defect profile
+Delta_U(T). The subtraction removes the original-code configurations;
+it is a relative partition function, rather than an unconstrained
+ground-state count. It has nonnegative coefficients as a difference
+of weight enumerators because C is a subcode of C_U.
+
+### 40.5 Below unique decoding the graph partition counts colors exactly
+
+Assume 2r<d. First suppose U is not contained in span(H_T) for ANY
+|T|<=r. Then every nonzero weight-<=r vector of C_U has nonzero
+syndrome and is a transverse circuit vector. Its direction determines
+it up to scale by (40.4). Consequently
+
+```text
+d_r(U) = (1/(q-1)) sum_(j=1)^r [t^j]
+                              (W_(C_U)(t)-W_C(t)).    (40.8)
+```
+
+For 0<t<=1 this also gives the upper certificate
+
+```text
+d_r(U) <= [W_(C_U)(t)-W_C(t)] /[(q-1)t^r].             (40.9)
+```
+
+The remaining coherent-plane case is controlled separately. If
+U subset span(H_(T_0)) with |T_0|<=r, every syndrome in U has an
+error representative on T_0. Any other weight-<=r representative
+would differ by a codeword of weight <=2r<d, so it is the same.
+All short errors thus lie in a two-dimensional error space supported
+on at most r coordinates. A transverse circuit direction must set
+at least one coordinate of its joint support to zero; each coordinate
+vanishes on at most one projective direction. Hence d_r(U)<=r.
+
+Thus the relative Potts polynomial plus this coherent-plane exception
+gives an exact route to the MCA count below unique decoding. An upper
+bound on the polynomial must still be proved; having a partition
+identity is not an evaluation algorithm or a numerical certificate.
+
+### 40.6 Above unique decoding: the colored circuit pressure is essential
+
+For r<d let N_ell be the number of short H_bar-circuits of color ell.
+Then the exact target for each U is
+
+```text
+d_r(U)=#{ell:N_ell>0},
+F_U(theta)=sum_ell N_ell^theta,
+d_r(U)<=F_U(theta),       theta>0.                     (40.10)
+```
+
+When 2r<d, every N_ell is at most one, so the fractional moment is
+unnecessary. When 2r>=d, several error configurations can carry the
+same color, subject to (40.4)--(40.5). The physical multiplicity then
+has to be separated from challenge occupancy. This is the reason to
+use replica moments here; no thermodynamic RSB transition is asserted.
+
+The uncolored Tutte specialization alone does not perform that
+separation. A successful graph-theoretic upper certificate must retain
+color compatibility, or otherwise bound the resulting overcount. The
+Poisson lift and comparison from §§33–35 apply to this colored pressure
+without assuming that the physical states form families.
+
+The uniform safety objective is to bound the color count (or F_U)
+over every syndrome plane U by the available numerator budget.
+For the MCA prize that budget is q*2^(-128); the protocol additionally
+pays the list, query, composition, and compilation terms already stated.
+
+**Status.** The problem is now an exact constrained-spin model and a
+colored-circuit hypergraph problem. Distance supplies exclusion rules,
+and the unique-decoding regime admits a relative Tutte/Potts expression.
+No graph inequality has yet been proved that controls the colored
+pressure throughout the outstanding near-capacity prize window.
+
+## 41. Use the horizon and prime fine structure without a family-classification hypothesis
+
+**2026-10-26. [D] repository reconciliation; [P] the aggregate counting
+implication and obstruction-cover formulation below; [C] their missing
+quantitative estimates.** This follows the user's correction: the
+campaign has already exposed fine structure, including horizon
+sporadics and prime accidents. Rephrasing it as graph theory does not
+identify or eliminate those obstructions.
+
+### 41.1 What is already known, and what must not be restarted
+
+The syndrome-plane geometry of §§36 and 40 is already present in
+[round note §227](PRIZE_PROOF_O026_20260902.md). Its restatement here
+connects it to spin-system notation; it is not a newly discovered
+reduction of the repository's open problem.
+
+The [conditional note §9.45](CONDITIONAL_THEOREM_20261022.md) explicitly
+separates the all-complex-lines extremal problem from nonflat reduction
+at a prime. Its lifting statement applies to simultaneous incidence
+data, not arbitrary coefficient-by-coefficient lifts. The earlier
+sporadic analyses, including §§9.37–9.44 and round-note §§198–225,
+show why a sub-horizon pattern or a list of named families is not
+an exhaustive upper bound. The horizons and sporadic sectors differ
+between window types; there is no single universal onset to assume.
+
+The status in STATE and [round-note §§230–232](PRIZE_PROOF_O026_20260902.md)
+also matters: bounded full associate classes are retracted. What the
+attack direction currently needs is a bound on FULLY COMPATIBLE
+associates, with the support and exponent constraints retained.
+Windowed counts, log-lattice volume estimates, and a uniform
+anti-concentration assumption cannot be substituted for that result.
+
+### 41.2 An aggregate characteristic-zero term must include all sporadics
+
+For the fixed smooth code parameters let B_0 be a proved upper bound
+on the number of distinct exceptional directions of EVERY syndrome
+plane over the characteristic-zero algebraic closure. It includes
+every isolated sporadic incidence and every positive-dimensional
+configuration that contributes. No hypothesis that named families
+exhaust the configurations is built into this definition.
+
+Known explicit configurations give lower bounds on B_0. They are
+mandatory checks on any trial pressure, not an automatic formula for
+the maximum. A valid global upper certificate may use fold records,
+rank defects, carry equations, or a transfer operator without solving
+for its individual extremizers. Its scope must still cover every
+boundary state reachable at and beyond the relevant horizon.
+
+This is where the spin-glass method can help: certify the total
+constrained pressure while retaining the actual arithmetic overlap
+data. It cannot replace B_0 by the pressure of a random plane.
+In particular §227's MDS-universal first two INCIDENCE moments do
+not distinguish the competing configurations. This is a statement
+about those specified moments, not a proof that every possible
+two-replica observable is uninformative.
+
+### 41.3 Prime accidents require simultaneous lifting, not independent witness lifts
+
+Fix a prime ideal mathfrak_p of the integral cyclotomic model and
+a plane U over its residue field. For each exceptional direction choose
+one actual witness support, and keep the full rank and distinctness
+conditions. A collection of these chosen incidences is called liftable
+if its SIMULTANEOUS point lies in the special fiber of the generic-fiber
+closure, in the sense of §9.45. The closure is taken in a chart/open
+locus retaining the needed nonzero minors and distinct directions.
+
+Let tau_p(U) be the minimum number of directions to delete so that
+the remaining chosen incidence collection is simultaneously liftable;
+one may minimize over the initial choices of one witness per direction.
+Deleting all directions is allowed. By the lifting lemma, the remaining
+distinct directions lift together to a single characteristic-zero plane.
+Consequently, if B_0 is a uniform characteristic-zero bound,
+
+```text
+d_r(U)<=B_0+tau_p(U),
+sup_U d_r(U)<=B_0+A_p,
+              provided sup_U tau_p(U)<=A_p.            (41.1)
+```
+
+**[P]** The first inequality counts the liftable directions using
+B_0 and then restores at most tau_p(U) deleted directions. The
+second takes the supremum. This is a sufficient aggregate architecture;
+it does not itself bound tau_p.
+
+Individual incidences might lift to different characteristic-zero
+planes. That does NOT imply (41.1) with zero deletion cost. The
+simultaneous condition is essential. Sporadic incidences that already
+exist in characteristic zero belong in B_0, not automatically in A_p.
+
+Generic flatness supplies a finite exceptional set of primes for
+fixed parameters, as the conditional note proves. It does not supply
+a useful value of A_p at a named cryptographic prime. Average-prime
+norm estimates do not prove the needed named-prime inequality.
+
+### 41.4 A precise graph meaning for the prime contribution
+
+For any fixed witness choices, form a hypergraph whose vertices are
+the exceptional directions. Its edges are the inclusion-minimal
+collections which fail simultaneous lifting at mathfrak_p. Liftability
+is hereditary under forgetting incidences. Therefore deleting a vertex
+set restores liftability exactly when it hits every obstruction edge.
+For these witness choices the deletion number is the integral vertex
+cover number of this obstruction hypergraph.
+
+This gives a graph-theoretic route to bounding A_p, without a list of
+accident families. For example, if a maximal matching of obstruction
+edges has union V_*, then V_* hits every obstruction edge. Hence
+
+```text
+tau_p(U)<=|V_*|.
+```
+
+If edge sizes are uniformly at most R and the matching number is at
+most v, this yields tau_p(U)<=R*v. Neither a bounded R nor a small
+matching number is assumed here; horizon sporadics make such assertions
+substantive. A fractional-cover lower bound cannot be used as an upper
+bound on the required integral deletion cost without a proved rounding
+or explicit covering construction.
+
+The arithmetic content is to constrain these obstruction hyperedges
+using the actual elimination ideals, valuations, and fold/carry records.
+This formulation organizes a possible bound; it is not a quantitative
+prime-accident theorem by itself.
+
+### 41.5 Keep the attack and safety inequalities in the right direction
+
+For a certificate map with fiber sizes m_gamma and total certificate
+count N, its collision count is E_2=sum_gamma m_gamma^2. Cauchy–Schwarz
+gives
+
+```text
+#{gamma:m_gamma>0}>=N^2/E_2.                           (41.2)
+```
+
+Thus an upper bound on compatible sharing can strengthen an ATTACK
+by guaranteeing many distinct values. That is the role of (D0).
+It is not, on its own, an upper bound on the number of bad challenges.
+Conversely a large collision count does not force a small image:
+one large fiber can coexist with many singleton fibers.
+
+The safety direction requires a global occupied-count majorant or
+pressure bound. The fractional/Poisson constructions in this note
+give valid languages for that task, but the compatible-associate
+attack estimate cannot be relabeled as its missing upper certificate.
+
+### 41.6 The corrected global target
+
+Subject to a proved B_0 and named-prime deletion bound A_p, and using
+the rank-one exception of §36.8, a sufficient MCA budget is
+
+```text
+max(1,B_0+A_p)<=q*epsilon_MCA_target.                   (41.3)
+```
+
+For a protocol with its independently proved list budget B_L, the
+algebraic-and-query sufficient condition is
+
+```text
+[max(1,B_0+A_p)+B_L]/q+(1-delta)^t<=epsilon_block.      (41.4)
+```
+
+All sporadic characteristic-zero contributions must be included in
+B_0 and all simultaneous-lift failures in A_p. No fixed-family
+classification is required. Both quantitative estimates remain open
+at the outstanding configurations. A fold-scale comparison is useful
+only if its states retain the actual boundary/carry data and its
+pressure bound is uniform over those states; reducing to named
+families or a random-plane approximation would lose the point of
+the repository's fine-structure results.
+
+**Status.** The revised direction uses the existing horizon/sporadic
+and prime-accident separation as inputs to a global bound. The graph
+and spin language is a certificate framework, not evidence that those
+two open estimates have been supplied. No new safety threshold or
+prize resolution is claimed.
+
+## 42. A statistical parametric route that preserves worst-case safety
+
+**2026-10-26. [P] finite distribution, tail, and nested-pressure
+identities; [C] the arithmetic bounds on these observables.** This
+formulates an alternative to classifying individual families. The
+statistics below refer to the actual fixed code and specified field,
+not to a fitted random-code model or an average over primes.
+
+### 42.1 Put a distribution on all syndrome planes of the fixed code
+
+Fix H over F_q, rank m>=2, and the integer error budget r. Sample U
+uniformly from the finite Grassmannian Gr(2,F_q^m). Let
+
+```text
+X(U)=d_r(U),
+N_planes = ((q^m-1)(q^(m-1)-1))/((q^2-1)(q-1)).
+```
+
+X is the exact occupied-direction count of §36.8. It includes every
+configuration over the named field, including horizon sporadics and
+prime-specific effects. The randomness here is a proof device over
+a finite set of adversarial configurations; safety still asks for
+max_U X(U), not its expectation.
+
+For a desired MCA error epsilon with 0<epsilon<1, put B=floor(q*epsilon).
+When B>=1, the exact target is max_U X(U)<=B. The distributional
+criterion is
+
+```text
+Pr_U[X(U)>=B+1] < 1/N_planes
+   ==> max_U X(U)<=B.                                 (42.1)
+```
+
+**Proof [P].** If a violating plane existed, its probability under
+the uniform distribution would be at least 1/N_planes. End proof.
+This is the exact step that turns a sufficiently strong statistical
+bound into a worst-case certificate.
+
+### 42.2 Finite tail inequalities specify the required strength
+
+For t>0 define the actual log moment-generating function
+
+```text
+Psi_r(t)=log E_U exp(t X(U)).
+```
+
+Chernoff's inequality and (42.1) give the sufficient condition
+
+```text
+t(B+1)-Psi_r(t)>log N_planes.                         (42.2)
+```
+
+Equivalently, an upper bound on the GLOBAL partition sum
+sum_U exp(t X(U)) strictly below exp(t(B+1)) excludes every violating
+plane. This is a parametric free-energy upper-bound problem, not a
+classification of its maximizing configurations.
+
+An integer-moment alternative retains the distinct-direction constraint.
+For 1<=h<=B+1,
+
+```text
+N_planes * E_U binom(X(U),h) < binom(B+1,h)
+   ==> max_U X(U)<=B.                                 (42.3)
+```
+
+**Proof [P].** A single plane with X>=B+1 contributes at least
+binom(B+1,h) to the sum over planes. End proof. The moment counts h
+DISTINCT exceptional directions on the SAME plane. Expanding it via
+supports must preserve those distinctions and the compatibility of
+their circuit coefficients. Replacing it by independent support
+events would change the moment being bounded.
+
+These criteria do not claim that a low-order moment bound suffices.
+The MDS-universal incidence moments recorded in §227 are a known
+warning against that substitution.
+
+### 42.3 The entropy price of upgrading an average to a maximum
+
+The outer configuration entropy is
+
+```text
+log2 N_planes = (2m-4)log2 q + O(1).                   (42.4)
+```
+
+For example, at m=128 and log2 q near 255 this leading term is
+64,260 bits. This is an illustration of the formula, not a measured
+tail estimate or an identification with any other census's entropy.
+A rigorous statistical proof must beat this configuration entropy
+through a sufficiently strong tail bound, or reduce the search entropy
+using a proved structural compression. A typical-plane result does
+not do that automatically.
+
+### 42.4 Two temperatures separate witness multiplicity from worst-case selection
+
+For r<d(C), let N_ell(U) be the physical short-circuit multiplicity
+of color ell from §40, and put
+
+```text
+F_U(theta)=sum_ell N_ell(U)^theta,       theta>0,
+Z_out(beta,theta)=sum_U F_U(theta)^beta,       beta>0.
+```
+
+The inner small-theta parameter counts occupied colors rather than
+duplicate circuit witnesses. The outer large-beta parameter selects
+the worst plane. These are different roles; neither parameter is
+an analytic continuation assumption in this finite definition.
+
+Suppose an independent scalar list bound K_1 is available. For each
+projective direction choose any nonzero representative syndrome.
+Its circuit vectors correspond to a subset of nearby codewords, so
+N_ell(U)<=K_1. Thus, with B_r=max_U X(U),
+
+```text
+B_r <= Z_out(beta,theta)^(1/beta)
+    <= N_planes^(1/beta) K_1^theta B_r.                (42.5)
+```
+
+**Proof [P].** For each U, X(U)<=F_U(theta)<=K_1^theta X(U).
+Take the maximum, then bound the finite beta-norm between its largest
+entry and N_planes^(1/beta) times that entry. The empty-color case is
+immediate. End proof.
+
+The total logarithmic approximation cost is at most
+
+```text
+(log2 N_planes)/beta + theta log2 K_1.                 (42.6)
+```
+
+Hence a family-free parametric theorem of the form
+
+```text
+Z_out(beta,theta)<=B^beta                             (42.7)
+```
+
+certifies B_r<=B directly. A small finite approximation cost can be
+ensured by choosing beta and theta using (42.6), but choosing the
+parameters does not evaluate the partition sum. In particular the
+large outer entropy may require a large beta or strong direct tail
+control; a generic low-order replica calculation does not close it.
+
+### 42.5 Statistical profiles can retain fine structure without named families
+
+Let A(U) be any FINITE, exhaustive profile computed from actual
+incidence data, such as specified rank defects and fold/carry records.
+Write N_a for the number of planes with profile a. If proved bounds
+on the conditional moment-generating functions are available,
+
+```text
+E[exp(t X)|A=a]<=M_a(t),
+```
+
+then the sufficient global certificate is
+
+```text
+sum_a N_a M_a(t) < exp(t(B+1)).                        (42.8)
+```
+
+The profiles need not classify extremizers or correspond to named
+families. They must cover every plane, and both their populations
+and conditional bounds must be certified. A profile omitting the
+first horizon sporadics or mod-prime rank drops would not be exhaustive.
+Likewise parameters fitted from samples cannot replace the displayed
+inequalities in a soundness proof.
+
+This is where the established fine structure can improve the statistical
+model: it constrains admissible profiles and their correlations. The
+same-prime distribution includes prime accidents intrinsically; if
+characteristic-zero comparison is used instead, §41's simultaneous
+lifting cost must be included explicitly.
+
+### 42.6 The resulting research target
+
+The proposed direction is a proved parametric upper bound on the
+actual tail or on Z_out, using the fixed code's rank, carry, and
+prime-valuation constraints. Any convenient trial model is acceptable
+only with a comparison in the required upper-bound direction. Family
+identification is optional; complete configuration coverage is essential.
+
+Once (42.2), (42.3), or (42.7) certifies B_r<=B with B>=1, §36.8
+gives the MCA error budget. The independently proved list bound and
+protocol query/composition/compilation estimates then apply. Sharpness
+for the prize still requires attacks above the proposed frontier.
+
+**Status.** A statistical parametric approach is mathematically viable
+without a family classification. The exact finite criteria and both
+entropy costs are explicit. The required arithmetic tail/free-energy
+upper bound remains to be proved; no sampled distribution or physical
+ansatz is being asserted as that bound.
+
+## 43. Compute the statistical observable: replica moments as a block-rank partition sum
+
+**2026-10-26. [P] exact moment formulas, positive comparison, and rank-tail
+identities proved below; [C] the quantitative arithmetic rank-tail
+estimate.** This turns §42's proposed statistical bound into concrete
+finite-field matrices, with no classification of extremizing families.
+No experiments or new Lean assertions are used.
+
+### 43.1 A projective frame removes redundant replica parameters
+
+Fix H of rank m>=2 and 1<=r<d(C). Initially let T_1,...,T_h be
+r-subsets, r<m, and put K_i=span(H_(T_i)). Let Q_i be a full-row-rank
+matrix with kernel K_i. For h>=3 ordered distinct projective directions
+on a two-plane, choose the frame
+
+```text
+lambda_1=0,       lambda_2=1,       lambda_3=infinity.
+```
+
+The remaining lambda_4,...,lambda_h are distinct field elements outside
+{0,1}. A pair (a,b) represents the syndromes a, a+b, b, and
+a+lambda_i b respectively. Each ordered projective configuration
+has exactly q-1 such framed bases, differing by common scalar.
+
+Its linear constraints have block matrix
+
+```text
+R_T(lambda) = [ Q_1       0       ]
+              [ Q_2       Q_2     ]
+              [ 0         Q_3     ]
+              [ Q_4       lambda_4 Q_4 ]
+              [ ...       ...     ].
+                                                               (43.1)
+```
+
+Let V=ker R_T, D=dim V=2m-rank R_T. For each i let V_i be its
+subspace where a,b BOTH lie in K_i; those are the coherent solutions
+for that test. Write D_i=dim V_i. More generally D_J is the dimension
+after imposing coherence for every i in J. All these dimensions are
+ranks of explicitly stacked matrices over the specified field.
+
+**Exact count [P].** The number of transverse framed solutions is
+
+```text
+N_T(lambda)=|V minus union_i V_i|
+          =sum_(J subset [h]) (-1)^|J| q^(D_J),
+D_empty=D.                                           (43.2)
+```
+
+Every such solution has a,b independent. If they were dependent,
+any nonzero tested syndrome would force both into its K_i, while
+at most one of the distinct tested syndromes can be zero. Thus it
+cannot pass all the noncoherence conditions. The frame really
+parametrizes planes, without a separate rank-one subtraction.
+
+### 43.2 Exact incidence moments and a finite safety criterion
+
+Let w_U(ell) count r-subsets T with U intersect K_T=ell. Define
+
+```text
+M_h^inc = sum_U sum_(A subset P(U), |A|=h)
+                            product_(ell in A) w_U(ell).
+```
+
+In the MDS regime r<m, every exceptional direction has such an
+r-subset representative: extend a smaller support inside a basis
+hyperplane still avoiding the other direction of U. Hence
+
+```text
+sum_U binom(d_r(U),h) <= M_h^inc.
+```
+
+The frame counting above gives exactly, for 3<=h<=q+1,
+
+```text
+M_h^inc
+ = 1/[h!(q-1)] sum_(T_1,...,T_h)
+     sum_(lambda_4,...,lambda_h distinct, outside {0,1})
+                                N_T(lambda).          (43.3)
+```
+
+There is no remaining random-plane approximation or a sum over
+individual named families. The factor h! converts ordered directions
+to unordered h-subsets; q-1 removes the common basis scalar.
+
+For a target integer B>=1 and 3<=h<=B+1, the strict inequality
+
+```text
+M_h^inc < binom(B+1,h)                                (43.4)
+```
+
+excludes any plane with more than B exceptional directions, by §42.2.
+This is sufficient; failure of this moment certificate is not an attack.
+
+### 43.3 The first explicit higher-order arithmetic statistic
+
+For h=3 and all |T_i|=r, set
+
+```text
+u=dim(K_1+K_2+K_3),
+d_ij=dim(K_i intersect K_j),
+c=dim(K_1 intersect K_2 intersect K_3).
+```
+
+Directly counting the coherent subspaces in (43.2) yields
+
+```text
+N(T_1,T_2,T_3)
+ = q^(3r-u)
+   -q^(d_12+d_13)-q^(d_12+d_23)-q^(d_13+d_23)
+   +q^c [q^d_12+q^d_13+q^d_23] -q^(2c).              (43.5)
+```
+
+**Proof [P].** Before exclusions, choose a in K_1 and b in K_3
+with a+b in K_2; this solution space has dimension 3r-u.
+Coherence for test 1 has dimension d_12+d_13, and similarly for
+tests 2 and 3. Coherence for tests i,j has dimension d_ij+c;
+coherence for all three has dimension 2c. Inclusion–exclusion gives
+the formula. End proof.
+
+For MDS columns,
+
+```text
+u=min(m, |T_1 union T_2 union T_3|),
+d_ij=max(2r-m, |T_i intersect T_j|).
+```
+
+Those quantities are fixed by ordinary support data. The triple
+intersection c contains additional represented arithmetic information.
+For example, when r=2, m=3, all d_ij=1 and u=3, (43.5) is
+(q-1)^3 if c=0, and q^2(q-1) if c=1. These are symbolic evaluations,
+not a census or a claim that every abstract profile is realized.
+
+For fixed u,d_ij, increasing c from c_0 changes the count by
+
+```text
+(q^c-q^c_0)
+ * [q^d_12+q^d_13+q^d_23-q^c-q^c_0] >= 0.            (43.6)
+```
+
+The sign follows from c<=min d_ij. A triple-intersection jump is
+therefore priced explicitly. Such information is absent from the
+pair-incidence moments of §227. It need not be enough by itself:
+the example's leading q-power is unchanged, so even this third-moment
+correction can be too small for the required extreme tail.
+
+### 43.4 A positive rank partition sum replaces alternating exclusions
+
+If any D_i=D, every solution is coherent for that test and N_T=0.
+Otherwise each V_i is a proper subspace of V and has size at most
+q^(D-1). The union bound gives the proved two-sided comparison
+
+```text
+(1-h/q) q^D <= N_T(lambda) <= q^D,
+                       when every D_i<D.              (43.7)
+```
+
+The lower bound is useful for q>h. Define the actual-field partition sum
+
+```text
+Z_h^rank = sum_(T,lambda: every D_i<D) q^D.
+```
+
+Then (43.3) implies
+
+```text
+(1-h/q) Z_h^rank/[h!(q-1)]
+ <= M_h^inc <= Z_h^rank/[h!(q-1)].                     (43.8)
+```
+
+Thus a sufficient family-free certificate is
+
+```text
+Z_h^rank < h!(q-1) binom(B+1,h).                       (43.9)
+```
+
+The rank and eligibility conditions are evaluated in the named field.
+They are not replaced by their generic values. The positive comparison
+has an explicit relative error and does not assume independence
+between tests or a distribution of matrix entries.
+
+### 43.5 Remove support-padding multiplicity when necessary
+
+The r-subset version can overcount a smaller physical error support.
+There is an exact refinement: allow 1<=|T_i|<=r, keep (43.1) with
+the corresponding Q_i, and require that the uniquely represented
+error on T_i has every coordinate nonzero. H_(T_i) is injective
+because |T_i|<d, so these error coordinates are linear functions
+on V, obtained with any left inverse of H_(T_i).
+
+Each forbidden zero coordinate is another linear subspace to exclude.
+There are at most h+sum_i |T_i|<=h(r+1) forbidden subspaces, including
+the h coherence conditions. If any is all of V, the tuple contributes
+zero. Otherwise
+
+```text
+[1-h(r+1)/q] q^D <= N_T^phys(lambda) <= q^D.           (43.10)
+```
+
+For q>h(r+1) this again gives a positive comparison. Its partition
+sum runs only over tuples where all forbidden subspaces are proper.
+The normalized sum counts h distinct projective colors, weighted by
+the product of their TRUE circuit multiplicities from §40. It avoids
+padding one error by many larger supports. Distinct codewords at one
+color remain genuine multiplicity; a scalar list bound controls them.
+
+The analogue of (43.9) using this physical-support partition is still
+a sufficient occupied-count certificate. It may remain too strong
+at a chosen h; the derivation does not assert otherwise.
+
+### 43.6 Statistical parameters now have a definite meaning
+
+Let Omega_h(D) count eligible support/frame tuples having nullity D
+(with either incidence or physical eligibility, consistently). Then
+
+```text
+Z_h^rank = sum_(D=0)^(2m) Omega_h(D) q^D.              (43.11)
+```
+
+This is an exact finite entropy–energy decomposition. If proved
+upper bounds log Omega_h(D)<=S_h^up(D) are available, then
+
+```text
+max_D [S_h^up(D)+D log q] + log(2m+1)
+  < log[h!(q-1)binom(B+1,h)]                           (43.12)
+```
+
+is sufficient for safety of the MCA numerator. Empty profile classes
+are omitted rather than taking their logarithm as a finite value.
+
+The unknown is now a rank-profile histogram of explicit finite
+matrices. Its parameters may be refined by support overlaps, fold
+records, carry depths, and valuations. A statistical model must
+dominate these actual profile counts. Matching sampled means or
+variances would not prove (43.12).
+
+### 43.7 The arithmetic tail estimate to prove
+
+Fix a support tuple and regard lambda_4,...,lambda_h as variables over
+F_q. Let D_gen be the nullity over the rational function field in
+those variables, and Delta(lambda)=D(lambda)-D_gen>=0. Work only
+on the eligible distinct-frame locus. Set
+
+```text
+A_j = #{eligible lambda: Delta(lambda)>=j},       j>=0.
+```
+
+A tail-sum identity gives exactly
+
+```text
+sum_(eligible lambda) q^D(lambda)
+ = q^D_gen [ A_0 + sum_(j>=1)(q^j-q^(j-1)) A_j ].      (43.13)
+```
+
+If one proves A_j<=C_j q^(h-3-c_j), the rank-defect contribution is
+bounded by
+
+```text
+q^(D_gen+h-3) sum_(j>=1) C_j(q^j-q^(j-1))q^(-c_j).    (43.14)
+```
+
+Thus the rank-defect entropy penalty must pay for the factor q^j
+and for the population of support tuples. A single nonzero minor
+only bounds its zero set by degree times q^(h-4); it does NOT prove
+codimension c_j=j for a jump of size j. That stronger estimate needs
+additional compatible minors or another proved arithmetic inequality.
+Assuming independent matrix entries would skip precisely this task.
+
+The generic rank here is taken over F_q, not silently imported from
+characteristic zero. At a prime the generic rank, special rank, and
+eligibility gaps can change; all are part of the actual profile.
+Characteristic-zero sporadics and prime accidents can therefore be
+retained without identifying their individual families. The matrix
+profile must see both rather than declaring either negligible.
+
+**Status.** The statistical direction now has an explicit block-rank
+partition sum, a nonuniversal third-moment formula, a positive
+comparison with controlled error, and a precise rank-tail inequality
+to target. No bound strong enough for the outstanding prize window
+has yet been proved for the histogram or rank-defect tails.
+
+## 44. Remove witness entropy exactly and extract the certified radius set
+
+**2026-10-26. [P] finite identities and conditional safety implications
+proved below on paper; [C] the uniform arithmetic estimate remains open.
+No experiment, new formal certificate, or prize solution is claimed.**
+
+### 44.1 Separate occupied directions from their witness multiplicities
+
+Work over the specified F_q, with rank(H)=m>=2 and 1<=r<d(C).
+Use all supports S with 1<=|S|<=r; no MDS padding assumption is needed.
+For a two-plane U and projective direction ell define
+
+```text
+w_U(ell) = #{S: U intersect K_S = ell},
+X(U) = #{ell: w_U(ell)>0},
+J_h = sum_U binom(X(U),h),             3<=h<=q+1.
+```
+
+The incidence moment weights each h-set of colors by the product of
+its positive w-values. Consequently, if w_U(ell)<=W uniformly on
+occupied colors, then
+
+```text
+J_h <= M_h^inc <= W^h J_h.                            (44.1)
+```
+
+This statement uses the all-support incidence moment just defined;
+the equal-r-support moment of §43.2 has its own corresponding W.
+For the physical-support version, replace w by the number of
+full-support projective error witnesses, and use a proved scalar
+list bound for W. Equation (44.1) follows term by term. A large
+incidence moment therefore does not establish a large occupied
+moment: witness entropy can cost as much as h log W in the logarithm.
+
+An exact correction is possible. Given an independent framed pair
+(a,b), let v_i=a+lambda_i b, with v_3=b at infinity, and define
+
+```text
+E_(i,S) = {v_i in K_S, but not (a,b both in K_S)}.
+```
+
+Then ell_i is occupied exactly when at least one E_(i,S) holds.
+Each E_(i,S) consists of linear equations minus a linear subspace;
+its intersections are still counted by ranks and inclusion–exclusion.
+
+### 44.2 An exact rank formula for the occupied moment
+
+For each i choose a nonempty collection A_i of allowed supports.
+Let V(A,lambda) be the solution space of all equations
+
+```text
+Q_S v_i = 0,             i in [h], S in A_i.
+```
+
+For each selected pair (i,S), its forbidden coherent subspace adds
+Q_S a=Q_S b=0. Let D_J(A,lambda) be the dimension after imposing
+these additional equations for pairs in J. Define
+
+```text
+N(A,lambda)
+ = sum_(J subset {(i,S): S in A_i}) (-1)^|J| q^D_J.
+                                                               (44.2)
+```
+
+This is exactly the number of pairs satisfying every selected
+E_(i,S). Such pairs are independent: if a,b were dependent, at most
+one of the distinct v_i could vanish, while a nonzero v_i in K_S
+would force a,b both into K_S. Since every i has a selected support,
+no dependent pair survives. Thus no additional independence
+subtraction is hidden in (44.2).
+
+Apply the finite identity
+
+```text
+1_(union_S E_(i,S))
+ = sum_(nonempty A_i) (-1)^(|A_i|+1)
+                         1_(intersection_(S in A_i) E_(i,S))
+```
+
+at each of the h directions, and then count framed bases as in §43.
+The result is the exact occupied-direction formula
+
+```text
+J_h = 1/[h!(q-1)] sum_(distinct lambda_4,...,lambda_h outside {0,1})
+        sum_(A_1,...,A_h nonempty)
+          (-1)^(sum_i |A_i|+h) N(A,lambda).            (44.3)
+```
+
+All sums are finite and all dimensions are taken over the named
+field. The formula includes characteristic-zero-type sporadics
+and prime-specific intersections without a list of families.
+It is generally enormous; this is an identity, not an efficient
+algorithm or an asserted analytic estimate.
+
+In particular, for 3<=h<=B+1,
+
+```text
+J_h < binom(B+1,h)  ==>  max_U X(U)<=B.               (44.4)
+```
+
+This removes witness multiplicity exactly. The challenge has moved
+to controlling the cancellations in (44.3), rather than assuming
+that the positive annealed rank sum automatically describes occupied
+colors. The h>=3 frame does not supply the cases h=1,2; those require
+their direct moments or another certificate, especially when B=1.
+
+There is also a finite truncation that remains an UPPER certificate.
+For an odd integer s>=1 define
+
+```text
+p_s(w) = sum_(j=1)^s (-1)^(j+1) binom(w,j).
+```
+
+For integer w>=1 the binomial identity gives
+p_s(w)=1+binom(w-1,s), whereas p_s(0)=0. Hence p_s is nonnegative
+and majorizes the occupied indicator. It follows that
+
+```text
+U_(h,s) = sum_U sum_(A subset P(U), |A|=h)
+                            product_(ell in A) p_s(w_U(ell))
+          >= J_h.                                    (44.4a)
+```
+
+Expanding each p_s expresses U_(h,s) by the ranks in (44.2), now
+with only 1<=|A_i|<=s supports per direction. Thus
+
+```text
+U_(h,s) < binom(B+1,h)  ==>  max_U X(U)<=B.           (44.4b)
+```
+
+The s=1 certificate is the incidence moment. For an odd s>=W,
+where W bounds every w, it is the exact occupied moment. The
+intermediate bounds are not necessarily monotone in s: for large
+w a small higher truncation can be worse. Taking the minimum of
+any collection of proved upper bounds is valid; simply dropping
+negative terms or assuming a monotone replica improvement is not.
+This supplies a rigorous finite route for exploiting cancellations
+without evaluating the full support power set.
+
+### 44.3 What the glass analogy has to deliver
+
+There are now two distinct rigorous routes:
+
+* Bound the positive rank partition of §43 strongly enough despite
+  its witness multiplicity. That is a sufficient certificate.
+* Bound (44.3), or an equivalent fractional/normalized witness
+  expression, while retaining the occupancy cancellations. That
+  targets the actual extreme occupied count.
+
+Calling the first route an annealed estimate describes its counting
+structure; it does not import an independent-disorder theorem.
+Likewise, the second route does not follow merely from assuming
+ultrametricity: the arithmetic count of eligible configurations
+still needs an upper bound. A cavity interpolation would help if
+it provided that uniform upper inequality, with a remainder whose
+sign is proved for these actual rank/occupancy observables.
+
+The exact identities make no ultrametricity, replica-symmetry,
+independent-entry, random-domain, or generic-characteristic
+assumption. Their limitation is the absent quantitative estimate.
+
+### 44.4 From an occupied-count certificate to a parametric radius set
+
+To avoid conflating a code distance with a security frontier, fix
+the block reduction used in §§39.4 and 41.6, a query count t>=1,
+and a target block error epsilon in (0,1). For each integer radius
+r, suppose proved upper bounds are available:
+
+```text
+max_U X_r(U) <= B_r,
+K_2(C,r) <= L_r.
+```
+
+Here the list budget uses the same at-most-r coordinate-error
+convention as the extraction theorem. Define
+
+```text
+A_r = [max(1,min(q,B_r)) + L_r]/q,
+eta_r = epsilon-A_r.
+```
+
+The first term is the exact rank-two-to-affine conversion including
+the rank-one exception. The block theorem gives the sufficient bound
+
+```text
+epsilon_block <= A_r+(1-delta)^t,
+                    whenever floor(n delta)=r.        (44.5)
+```
+
+This is conditional on that block theorem's hypotheses and the
+proved B_r,L_r, not a claim about every STARK compiler. For
+0<=r<=n-1 and eta_r>0, put
+
+```text
+ell_r = 1-eta_r^(1/t),
+I_r = [r/n,(r+1)/n) intersect [ell_r,1].              (44.6)
+```
+
+Since epsilon<1 and A_r>=0, eta_r<1. The inequality (44.5)<=epsilon
+holds throughout I_r. If eta_r<=0 there is no certified delta in
+this cell: delta<1 makes the query term strictly positive. Thus
+
+```text
+S_cert = union_(r: eta_r>0) I_r,                       (44.7)
+delta_cert^* = sup S_cert,       when S_cert nonempty.
+```
+
+The separate endpoint delta=1 must be checked using its own radius
+r=n and the actual theorem's admissibility; it is not silently
+included in the last half-open cell. For admissible cells r<n,
+
+```text
+I_r nonempty <==> eta_r>0 and
+                         max(r/n,ell_r)<(r+1)/n.
+```
+
+If at least one such cell is nonempty and no extra endpoint is
+admitted, finiteness yields
+
+```text
+delta_cert^* = max_(r: I_r nonempty) (r+1)/n.          (44.8)
+```
+
+This is a supremum, not necessarily an admitted safe endpoint.
+Nor is S_cert assumed to be an initial interval: the algebraic
+budget can worsen with r while the query term improves with delta.
+If delta* elsewhere denotes an intrinsic proximity-gap threshold,
+(44.8) is its protocol-budget analogue, not a redefinition or an
+unconditional identification with it. The code's relative distance
+d(C)/n remains a separate structural parameter.
+
+For security target epsilon=2^(-lambda_sec), (44.5) also gives the
+explicit sufficient query count, when A_r<epsilon and 0<delta<1,
+
+```text
+t >= ceil[ log(1/(epsilon-A_r)) / (-log(1-delta)) ].   (44.9)
+```
+
+A whole-protocol claim must allocate the error budget across its
+blocks and add the independently justified composition and
+cryptographic reduction terms. An attack providing B_r>=b instead
+gives an MCA lower bound max(1,min(q,b))/q; it does not by itself
+construct a false-statement attack against the complete protocol.
+
+**Status.** The family-free target can now be written either as a
+positive sufficient rank sum or as an exact multiplicity-corrected
+occupied moment. Any proved uniform estimate feeds into an explicit
+finite radius set and query/security budget. The missing estimate,
+and hence the outstanding prize and general safety frontier, remain
+open.
+
+## 45. Selected proof strategy: Guerra comparison, with a CA boundary trial
+
+**2026-10-26. [P] finite comparison and conditional certificates below;
+[D] Guerra/cavity and cellular-automaton inspiration; [C] a sufficiently
+strong uniform arithmetic remainder bound. No prize solution claimed.**
+
+This section selects a proof direction rather than another attack-family
+census. The actual model retains every witness, including sporadics and
+prime-specific degeneracies. A simpler trial model supplies an upper
+pressure, and a signed interpolation remainder must pay the security
+budget. We use the finite identity already proved in §33; we do not
+apply a Gaussian-disorder theorem directly to finite-field arithmetic.
+
+### 45.1 The actual Hamiltonian and its occupancy error are explicit
+
+Fix a syndrome line L=(a,b) and radius r. Let E_r be all errors of
+weight at most r, and write
+
+```text
+N_r = |E_r| = sum_(j=0)^r binom(n,j)(q-1)^j,
+Gamma_L = {(z,e): z in F_q, e in E_r,
+                         not (a,b both in K_supp(e))}.
+```
+
+This domain excludes coherent witnesses exactly. Its challenge fibers
+may be empty; omit empty fibers in every pressure and conditional
+replica measure. If the whole domain is empty, the bad-challenge
+count is zero and no interpolation is necessary.
+
+For penalty beta>0, the exact finite actual Hamiltonian is
+
+```text
+H_A(z,e) = beta * 1_(He != a+zb),       (z,e) in Gamma_L.
+Y_L(z) = #{e: (z,e) in Gamma_L, He=a+zb},
+Z_A(z) = sum_(e:(z,e) in Gamma_L) exp(-H_A(z,e)),
+M_L = #{z: Y_L(z)>0}.
+```
+
+For 0<theta<=1, define P_theta as in §33. If W>=1 is any proved
+upper bound on the positive Y_L(z), then subadditivity of u^theta
+for nonnegative u gives
+
+```text
+M_L <= exp(P_theta(H_A))
+    <= W^theta M_L + q N_r^theta exp(-theta beta).     (45.1)
+```
+
+Indeed Z_A(z)=Y_L(z)+B_z exp(-beta), with 0<=B_z<=N_r.
+Thus theta log W is an explicit multiplicity overhead, while the
+finite-penalty tail per challenge is at most
+N_r^theta exp(-theta beta). For example, tail <=tau is ensured by
+
+```text
+beta >= log N_r + theta^(-1) log(1/tau).              (45.2)
+```
+
+These are proof parameters, not a temperature or randomness assumption
+on the prover. The upper certificate M_L<=exp(P_theta(H_A)) is valid
+at every finite beta,theta; taking singular limits is unnecessary.
+
+### 45.2 The Guerra remainder that must close the proof
+
+On the SAME domain Gamma_L choose a trial Hamiltonian H_T and two
+centered auxiliary Gaussian fields with covariance kernels K_A,K_T.
+Require both kernels to be positive semidefinite and
+
+```text
+K_A(x,x)=K_T(x,x)<=v.
+```
+
+Unit-norm feature maps give admissible examples K(x,y)=v<eta(x),eta(y)>.
+Features can record support, residual syndrome, and boundary state.
+Positive semidefiniteness follows from the Gram construction; a
+favorable sign for their difference does NOT follow from it.
+
+Set D=H_A-H_T and interpolate as in §33.3. Its exact sum rule is
+
+```text
+Phi'(t)=-theta R_t,
+R_t = E<D>_t
+    + (1-theta)/2 E<K_A-K_T>_(t,same challenge)
+    + theta/2 E<K_A-K_T>_(t,independent joint replicas).
+                                                               (45.3)
+```
+
+The two replica laws are different and must remain different. No
+Ghirlanda–Guerra identity or ultrametricity is assumed. All averages
+include the auxiliary fields; the arithmetic instance stays fixed.
+
+Suppose deterministic trial pressure satisfies P_theta(H_T)<=T_L,
+and prove the CUMULATIVE lower bound
+
+```text
+integral_0^1 R_t dt >= C_L.                           (45.4)
+```
+
+Individual t or individual constraint insertions need not have
+positive loss. Gaussian smoothing and the sum rule imply
+
+```text
+M_L/q <= exp[T_L + theta*v/2 - theta*C_L - log q].     (45.5)
+```
+
+Consequently the precise sufficient closing inequality for an MCA
+budget epsilon_MCA is, uniformly over all relevant lines L,
+
+```text
+theta*C_L >= T_L + theta*v/2 - log(q*epsilon_MCA).
+                                                               (45.6)
+```
+
+For a lambda_MCA-bit allocation this becomes
+theta*C_L >= T_L+theta*v/2-log q+lambda_MCA*log 2.
+This is the specific Guerra-style inequality we seek. Neither the
+trial pressure nor the remainder is declared small by analogy.
+
+### 45.3 What a cellular-automaton representation contributes
+
+A CA space-time history is a collection of local constraints. For
+one-dimensional preimages, overlapping neighborhoods can be encoded
+by a de Bruijn graph, and matrix products count compatible paths.
+The analogous construction here scans the coordinates of an error
+and retains a boundary state sufficient to evaluate the trial weight.
+
+For instance the exact syndrome recurrence is local in scan time:
+
+```text
+s_(j+1) = s_j + H_j e_j,
+w_(j+1) = w_j + 1_(e_j != 0).
+```
+
+This is a finite layered automaton, generally inhomogeneous rather
+than a translation-invariant elementary CA. Tracking s in F_q^m
+is exact but can be enormous. Coherence or other retained conditions
+require extra state or a terminal test. A smaller state must be
+proved sufficient; discarding residual components without a bound
+would lose precisely the prime-dependent structure we need.
+
+Assume for each z a nonnegative transfer representation upper-bounds
+the trial fiber partition by
+
+```text
+Z_T(z) <= alpha_z^T T_(z,1)...T_(z,n) omega_z.
+```
+
+An exact bijection is sufficient, as is a proved weighted covering
+that can overcount. Here alpha_z,omega_z are nonnegative and each
+matrix may have a different finite boundary space. Find positive
+vectors v_(z,j), positive scalars Lambda_(z,j), and c_z>=0 with
+
+```text
+omega_z <= c_z v_(z,n),
+T_(z,j) v_(z,j) <= Lambda_(z,j) v_(z,j-1).
+```
+
+Repeated componentwise multiplication proves the trial bound
+
+```text
+Z_T(z) <= c_z (alpha_z^T v_(z,0)) product_j Lambda_(z,j),
+T_L <= log sum_z
+       [c_z (alpha_z^T v_(z,0)) product_j Lambda_(z,j)]^theta.
+                                                               (45.7)
+```
+
+This is a positive-potential certificate for the entire boundary
+graph, not a classification of its paths. It need not provide a
+positive loss per coordinate: Lambda_j may exceed one. Only its
+total pressure and the cumulative Guerra remainder matter.
+
+Rule 30 is an illustration of simple local rules generating complex
+global patterns. Its apparent randomness is not used as a theorem.
+The transferable tool is boundary/preimage counting and a proved
+matrix inequality. Path multiplicity is handled by the fractional
+pressure overhead in (45.1), or by the occupied-count refinements
+of §44 when a smaller sufficient state can be proved.
+
+### 45.4 What is proved, and the remaining arithmetic lemma
+
+The strategy now has three reviewable obligations:
+
+1. Construct a trial boundary graph and verify its weighted covering
+   and positive-potential inequalities, giving the explicit T_L.
+2. Construct admissible overlap kernels, calculate the ACTUAL
+   remainder (45.3), and prove its cumulative lower bound uniformly
+   in L for the fixed field and evaluation configuration.
+3. Verify (45.6), then combine the resulting MCA budget with list,
+   query, composition, and cryptographic terms as in §44.4.
+
+For the physical Gaussian models, Guerra's interpolation obtains a
+signed remainder from convexity of the covariance as a function of
+overlap: xi(u)-xi(v)-xi'(v)(u-v)>=0. Our corresponding arithmetic
+lemma must dominate the energy difference and BOTH replica terms
+in (45.3). Showing that an overlap kernel is positive semidefinite,
+or that some configurations are ultrametric, does not prove that
+domination. No such sufficient uniform estimate is proved here.
+
+The approach remains parametric in n,k,q,r and the actual H. A
+code-specific theorem can use its proved rank/distance structure;
+an all-linear-code claim must respect the existing counterexamples
+and benchmarks. The eventual certified delta* is obtained by applying
+the proved budgets radius by radius, as in (44.6)–(44.8), rather than
+identifying delta* with relative distance or a physical transition.
+
+**Sources [D].** [Guerra, Broken Replica Symmetry Bounds (2002)](https://arxiv.org/abs/cond-mat/0205123);
+[Aizenman–Sims–Starr, extended variational principle (2003)](https://arxiv.org/abs/cond-mat/0306386);
+[Jeras–Dobnikar, preimage counting by de Bruijn matrices (2007)](https://doi.org/10.1016/j.physd.2007.06.003).
+
+**Status.** Guerra comparison is the selected proof strategy; CA-style
+boundary potentials are a candidate trial-pressure certificate. The
+finite sum rule and implication are proved on paper. No useful
+trial/remainder pair meeting (45.6) in the outstanding prize window
+has yet been constructed. The prize remains open.
+
+## 46. First explicit Guerra kernel and a projected-syndrome CA trial
+
+**2026-10-26. [P] finite identities and conditional bounds below are
+proved on paper. [C] the needed uniform projected-fiber rejection
+estimate remains unproved. No experiments or prize claim.**
+
+This specializes §45 enough to calculate both the covariance
+remainder and the arithmetic term. In particular, the auxiliary
+Gaussian field cannot manufacture a security gain by itself.
+
+### 46.1 Choose kernels that isolate challenge concentration
+
+Keep the fixed domain Gamma_L, actual/trial Hamiltonians, and
+0<theta<=1 from §45. Let g and (g_z)_(z in F_q) be independent
+standard Gaussian variables. Choose
+
+```text
+G_A(z,e)=sqrt(v) g,       G_T(z,e)=sqrt(v) g_z,
+K_A(x,y)=v,              K_T(x,y)=v*1_(z_x=z_y).
+```
+
+Both covariance matrices are positive semidefinite and have diagonal
+v. Their difference is v*1_(z_x!=z_y). For the Gibbs challenge
+weights nu_t(z), set
+
+```text
+J_t = E sum_z nu_t(z)^2,
+E_t = E<D>_t,                 D=H_A-H_T.
+```
+
+Since the fields are constant inside each challenge fiber, they do
+not change the conditional witness measure at a fixed t,z. The
+same-challenge covariance difference is identically zero; the
+independent-joint-replica average is v(1-J_t). Thus (45.3) becomes
+
+```text
+R_t = E_t + theta*v/2 * (1-J_t).                      (46.1)
+```
+
+The actual endpoint field is common to ALL witnesses. It adds the
+mean-zero constant theta*sqrt(v)*g to the pressure. Consequently
+
+```text
+Phi(1)=P_theta(H_A)                                   (46.2)
+```
+
+exactly, without an actual-endpoint smoothing inequality.
+
+### 46.2 A sharper trial smoothing cost and exact collision correction
+
+Let nu_(T,s) be the challenge Gibbs weights for the fixed trial
+Hamiltonian with challenge noise sqrt(s*v)*g_z, and write
+J_(T,s)=E sum_z nu_(T,s)(z)^2. Gaussian integration by parts in
+the finite challenge log-sum gives
+
+```text
+S_T(v) := Phi(0)-P_theta(H_T)
+ = theta^2*v/2 * integral_0^1 (1-J_(T,s)) ds,
+0<=S_T(v)<=theta^2*v/2.                              (46.3)
+```
+
+The extra theta is substantive: noise acts on challenge weights
+Z_T(z)^theta, rather than independently on individual witnesses.
+Combining (46.1)–(46.3) yields the EXACT sum rule
+
+```text
+P_theta(H_A) = P_theta(H_T) - theta*integral_0^1 E_t dt
+ + theta^2*v/2 * [ integral_0^1 J_t dt
+                         - integral_0^1 J_(T,s) ds ]. (46.4)
+```
+
+In particular a deterministic trial bound P_theta(H_T)<=T_L gives
+
+```text
+P_theta(H_A) <= T_L - theta*integral_0^1 E_t dt
+                         + theta^2*v/2*integral_0^1 J_t dt.
+                                                               (46.5)
+```
+
+For example, if proved bounds give integral E_t dt>=C_L and the
+collision-integral difference in square brackets <=B_L^coll, then
+
+```text
+M_L/q <= exp[T_L-theta*C_L
+                       +theta^2*v*B_L^coll/2-log q].  (46.6)
+```
+
+B_L^coll is a signed upper bound on that difference, not a list-size
+budget. A universal upper bound is 1; a useful sharper bound needs
+proof. No assumption that it is negative is made.
+
+**No free covariance gain [P].** If H_A=H_T, the interpolating
+challenge weights have the distribution of the trial weights with
+noise variance (1-t)*v: the common g cancels in their normalization.
+Therefore J_t=J_(T,1-t), their integrals coincide, E_t=0, and (46.4)
+reduces exactly to P_theta(H_A)=P_theta(H_T). A favorable-looking
+term v(1-J_t) in isolation cannot be counted as security bits while
+discarding the trial smoothing cost. This check also fixes the sign
+and normalization of the comparison.
+
+### 46.3 An actual trial model, with a finite boundary graph
+
+Choose a fixed rank-ell linear map A:F_q^m -> F_q^ell, 0<=ell<=m,
+and use on the SAME noncoherent domain Gamma_L
+
+```text
+H_T(z,e)=beta*1_(AHe != A(a+zb)).
+```
+
+A projected mismatch implies a full mismatch, so
+
+```text
+D(z,e)=beta*1_(AHe=A(a+zb), He!=a+zb) >=0.             (46.7)
+```
+
+Thus the energy remainder is exactly the Gibbs probability that
+an error passes the retained syndrome equations but fails the
+omitted ones, multiplied by beta. These errors will be called
+projected false witnesses here; no independence is assumed.
+
+The trial partition has a weighted covering by the coordinate-scan
+automaton with boundary state
+
+```text
+(s,w) in F_q^ell x {0,...,r},
+(s,w) -> (s+A H_j c, w+1_(c!=0)),       c in F_q,
+```
+
+discarding transitions with w>r. Start at (0,0). At the terminal
+boundary give weight 1 if s=A(a+zb), and exp(-beta) otherwise.
+Every error of weight <=r has one coordinate-labeled path. Parallel
+transitions must keep their multiplicities. Omitting the coherence
+restriction only ADDS paths and is a valid upper covering.
+
+Writing
+
+```text
+P_A(z) = #{e: wt(e)<=r, AHe=A(a+zb)},
+W_A(z) = P_A(z)+(N_r-P_A(z))*exp(-beta),
+```
+
+the resulting explicit trial bound is
+
+```text
+T_L = log sum_z W_A(z)^theta.                         (46.8)
+```
+
+The same quantity can be majorized analytically by the positive
+boundary potentials of (45.7); enumeration is not part of this
+derivation. The state size is at most (r+1)q^ell before any proved
+compression. Keeping the actual A H_j in every transition preserves
+the named field; treating them as independent random labels would
+be an additional, unjustified assumption.
+
+This is the concrete CA contribution: deterministic local updates
+and a finite boundary partition function. It is not a claim that
+the syndrome automaton is Rule 30, nor an appeal to Rule 30 mixing.
+
+### 46.4 The remaining lemma is a Gibbs rejection estimate
+
+For (46.7) define the averaged rejection probability
+
+```text
+Q_L(t) = E <1_(AHe=A(a+zb), He!=a+zb)>_t.
+```
+
+Then E_t=beta Q_L(t), exactly. In the chosen kernel comparison,
+inside each challenge the deterministic interpolating weights are
+
+```text
+exp(-[(1-t)H_T+t H_A])
+ = 1               for full syndrome solutions,
+   exp(-t*beta)    for projected false witnesses,
+   exp(-beta)      for projected mismatches.
+```
+
+More explicitly let y_z,f_z,b_z count these three disjoint classes
+WITHIN the noncoherent domain. Put
+
+```text
+Z_t^0(z)=y_z+f_z*exp(-t*beta)+b_z*exp(-beta),
+nu_t(z) proportional to Z_t^0(z)^theta
+                         *exp(theta*sqrt((1-t)*v)*g_z).
+```
+
+The common actual Gaussian again cancels. Hence
+
+```text
+Q_L(t)=E sum_z nu_t(z)
+                f_z*exp(-t*beta)/Z_t^0(z).            (46.9)
+```
+
+Empty fibers are omitted as before. Formula (46.9) identifies the
+arithmetic quantity to bound without a family decomposition. It
+requires the actual joint distribution of full and projected
+syndrome fibers under the tilted challenge weights. A bound on
+their unweighted average alone does not give this lower bound.
+
+For an MCA target epsilon_MCA a sufficient closing inequality is
+
+```text
+theta*beta*integral_0^1 Q_L(t) dt
+ >= T_L + theta^2*v*B_L^coll/2 - log(q*epsilon_MCA),   (46.10)
+```
+
+uniformly over L, with a proved collision bound as in (46.6).
+At v=0 this is a deterministic cavity interpolation with no
+smoothing charge. Nonzero v is worthwhile only if it enables a
+better PROVED tilted rejection/collision estimate after costs.
+
+The endpoint choices are consistency checks: A of full rank gives
+no projected false witnesses, so Q_L=0 and the trial is already the
+actual hard count; A of rank zero makes the trial cheap but leaves
+the entire syndrome exclusion to Q_L. An intermediate projection
+is useful only when its trial pressure and rejection estimate can
+both be controlled. Optimizing ell alone is not a proof.
+
+**Status.** We now have an admissible explicit kernel, an exact
+collision-corrected Guerra identity, and a concrete projected-syndrome
+boundary automaton. The needed uniform lower bound in (46.10) has
+not been established in the outstanding prize regime. The simpler
+Gaussian comparison does not itself furnish the physical convexity
+remainder needed for a closing arithmetic theorem.
+
+## 47. Reveal a random syndrome basis: exact rank-replica cavity inequalities
+
+**2026-10-27. [P] finite rank probabilities, cavity bounds, and the
+truncation obstruction proved below on paper. [C] the sufficient
+uniform cumulative bound is open. No experiment or prize solution.**
+
+The random object in this section is an invertible change of basis
+of the FIXED syndrome equations. It is not a random code, random
+evaluation domain, or random adversary. This extends the reveal-order
+device of §32.6: intermediate projections vary, but the final
+arithmetic count is exactly unchanged.
+
+### 47.1 A random flag with a deterministic endpoint
+
+Fix H,L=(a,b),r and the noncoherent error set E_L from §45. Membership
+in E_L does not depend on z. Let N_L=|E_L|. If N_L=0 there are no
+bad challenges. Otherwise choose an ordered uniform basis of the
+dual syndrome space (F_q^m)^*, and let W_j be the span of its first
+j functionals. Define
+
+```text
+Z_j(z) = #{e in E_L: w(He-a-zb)=0 for every w in W_j},
+Q_j = sum_z Z_j(z)^theta,                    0<theta<1.
+```
+
+Then, for EVERY basis,
+
+```text
+Q_0=q*N_L^theta,
+Q_m=sum_z Y_L(z)^theta,
+M_L<=Q_m.                                             (47.1)
+```
+
+If Q_m=0 safety of the MCA event is immediate. In deriving logarithms
+assume Q_m>0; then Q_j>0 for every intermediate flag and every next
+row. The endpoint is independent of all proof randomness.
+
+Given W_j, use challenge weights nu_j(z)=Z_j(z)^theta/Q_j and the
+uniform error measure mu_(j,z) on each nonempty fiber. Residual
+vectors v(e,z)=He-a-zb lie in W_j^perp, a space of dimension d=m-j.
+The next row w is uniform outside W_j. Its class modulo W_j is
+uniform over the nonzero functionals on W_j^perp. Put
+
+```text
+p_(z,w)=Pr_(e~mu_(j,z))[w(v(e,z))=0],
+Q_(j+1)/Q_j=sum_z nu_j(z)*p_(z,w)^theta.              (47.2)
+```
+
+These are hard constraints. They have no finite-penalty or Gaussian
+smoothing error, and already form a legitimate cavity interpolation.
+
+### 47.2 Exact replica probabilities depend on residual rank
+
+Draw h errors independently from mu_(j,z) and let s be the rank of
+their residual vectors. A nonzero functional on a d-dimensional
+space annihilates their span with probability
+
+```text
+g_d(s)=(q^(d-s)-1)/(q^d-1),              0<=s<=d.      (47.3)
+```
+
+Proof: there are q^(d-s)-1 nonzero functionals in the annihilator,
+out of q^d-1 in total. In particular g_d(0)=1 and g_d(d)=0.
+Independence of matrix entries is neither required nor true here.
+
+For h>=1 define the conditional replica moment
+
+```text
+M_(j,h)=sum_z nu_j(z) E_(e_1,...,e_h~mu_(j,z))
+                           g_d(rank(v_1,...,v_h)),
+M_(j,0)=1.
+```
+
+Fubini's theorem for finite sums gives exactly
+
+```text
+M_(j,h)=E_w sum_z nu_j(z)*p_(z,w)^h.                 (47.4)
+```
+
+Thus actual rank distributions supply the ordinary replica moments
+of the next-row survival fraction. All projective coincidences,
+support relations, and prime-dependent rank drops remain present.
+
+For h=1, let alpha_j be the nu_j-weighted probability that a sampled
+error ALREADY satisfies the full syndrome, v=0. Then
+
+```text
+M_(j,1)=alpha_j+(1-alpha_j)*(q^(d-1)-1)/(q^d-1).
+```
+
+This shows why replacing the next-row survival probability by 1/q
+is wrong: fully valid witnesses always survive, and the posterior
+weight alpha_j changes during the reveal process.
+
+### 47.3 A finite, explicitly signed replica inequality
+
+Write the positive binomial expansion
+
+```text
+p^theta=1-sum_(h>=1) a_h(theta)*(1-p)^h,
+a_h(theta)=(-1)^(h+1) binom(theta,h)>0.
+```
+
+For each h define
+
+```text
+B_(j,h)=sum_(ell=0)^h (-1)^ell binom(h,ell) M_(j,ell)
+       =E_w sum_z nu_j(z)*(1-p_(z,w))^h >=0,
+D_(j,R)=sum_(h=1)^R a_h(theta) B_(j,h).
+```
+
+The alternating expression in rank moments is nonnegative because
+it is exactly a failure moment; an approximation to its rank inputs
+must preserve a proved lower bound, not merely estimate them.
+Truncating the positive expansion gives
+
+```text
+E_w[Q_(j+1)/Q_j | W_j] <= 1-D_(j,R),
+E_w[log(Q_j/Q_(j+1)) | W_j]
+                          >= -log(1-D_(j,R)).         (47.5)
+```
+
+The second line uses convexity of -log. The finite R bound is valid
+with no independence between challenges, no ultrametric ansatz,
+and no assumed distribution of errors beyond the actual Gibbs
+measure. It is the positive-series cavity inequality of §32 now
+equipped with an EXACT syndrome-rank formula for all its moments.
+
+Taking expectations along the random flag and telescoping yields
+
+```text
+log(Q_m/q) <= theta*log N_L
+  - E_flag sum_(j=0)^(m-1) [-log(1-D_(j,R))].         (47.6)
+```
+
+Consequently a sufficient uniform lambda_MCA-bit certificate is
+
+```text
+inf_L {E_flag sum_j [-log(1-D_(j,R))] - theta*log N_L}
+                                      >= lambda_MCA*log 2,
+                                                               (47.7)
+```
+
+where the infimum ranges over lines with N_L>0 and Q_m>0;
+equivalently require the budget inequality line by line, or replace
+N_L by a proved uniform upper bound. Empty domains and
+zero endpoints were already disposed of. No union bound over the
+adversarial lines or concentration over random codes is needed:
+the endpoint is deterministic for each fixed L.
+
+### 47.4 A real obstruction to closing with a few replicas
+
+Since B_(j,h)<=1,
+
+```text
+D_(j,R)<=1-T_R(theta),
+T_R(theta)=product_(h=1)^R (1-theta/h)
+ = Gamma(R+1-theta)/[Gamma(1-theta)*Gamma(R+1)].
+```
+
+Therefore this particular finite-replica certificate can extract
+at most
+
+```text
+E_flag sum_j [-log(1-D_(j,R))] <= -m*log T_R(theta).  (47.8)
+```
+
+If -m log T_R(theta)<theta log N_L+lambda_MCA log 2,
+no sharper calculation of these first R moments can make (47.7)
+hold for that line. This is an obstruction to the certificate, not
+an attack or a statement that the actual endpoint is unsafe.
+
+For fixed theta in (0,1), as R grows,
+
+```text
+-log T_R(theta)=theta*log R+log Gamma(1-theta)+o(1).
+```
+
+Thus in configurations where log N_L is of order r log q, a fixed
+small number of replicas generally cannot pay that witness entropy
+and a substantial security allocation. The exact necessary test is
+(47.8), not the asymptotic wording. A useful proof must improve the
+trial entropy, resum the high-replica tail, or exploit more joint
+structure. Merely invoking more RSB terminology does not do so.
+
+### 47.5 A second boundary automaton: replica spans
+
+At fixed j,z, the residual span of independently sampled replicas
+is itself an exact finite-state process. Starting at V_0={0},
+
+```text
+V_(h+1)=V_h+span(v(e_(h+1),z)),   e_(h+1)~mu_(j,z).
+```
+
+For a function f on subspaces of W_j^perp its transition operator is
+
+```text
+(T_(j,z) f)(V)=sum_e mu_(j,z)(e)*f(V+span(v(e,z))).
+```
+
+Then the replica contribution to M_(j,h) is
+(T_(j,z)^h g_d)({0}), where g_d(V) means g_d(dim V).
+This is another CA-style boundary representation: the boundary is
+the residual span. The dimension alone is generally NOT sufficient
+state, because future growth depends on how the error distribution
+meets the particular subspace, not only its dimension.
+
+A proved symmetry, stochastic domination, or positive potential
+could compress this span process and control the whole replica
+series. Replacing it by an isotropic random-subspace process without
+such a proof would erase the arithmetic fine structure. The state
+representation provides a target for a tail resummation; it is not
+yet that bound.
+
+**Status.** The chosen direction now supplies an explicit signed
+cavity inequality whose replica inputs are exact finite-field ranks,
+using proof randomness that preserves every adversarial endpoint.
+It also quantifies why a low-order replica truncation may be unable
+to close. The cumulative estimate (47.7), or a stronger resummation
+or trial-pressure version, remains unproved in the prize window.
