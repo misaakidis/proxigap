@@ -1,3 +1,13 @@
+## 2026-10-26 — Sine ratios are Dirichlet kernels (round note §232, harness `o026yq`): size-1 compatible relations `≤ h(h−1) = 2^{12}`, so (D0) reduces to relations of size `≥ 2`
+
+**Do not repeat:**
+- anti-concentration or volume bounds for size-`≥ 2` relations (long kernels on structured sums defeat them);
+- the trivial `h^{2r}` count.
+
+**Next:** an inverse theorem: a size-2 compatible relation (convolution with two kernels) forces the transversal sum into an
+explicit structured family; then bound that family's skeleton weight at `n = 256`. Start by classifying the 432 size-2 relations
+at `n = 32`. The prize is not proved.
+
 ## 2026-10-26 — `[X]` of the §229 harness (round note §231): signed-zero key bug and `pinv` cutoff bug; corrected censuses; compatible associates `1.68 → ~4.8` (`n = 32 → 64`)
 
 **Do not repeat:**

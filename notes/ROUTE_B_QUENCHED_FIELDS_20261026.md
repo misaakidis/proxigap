@@ -1594,3 +1594,42 @@ measured `sigma - 1 ≈ 0.11`.
 - [C]: (D0).
 
 The prize is not proved.
+
+## B.26 Sine ratios are Dirichlet kernels; size-1 relations are bounded; what is left of (D0) is size `>= 2`
+
+**2026-10-26. [P] kernel identity and the size-1 bound; [T] exactness at `n = 32`; [M] size distribution; [D] the obstruction.
+Harness `experiments/o026yq_kernel_relations.py` (round note §232).**
+
+Work in `R = Z[t]/(t^N + 1)` with `t` a primitive `2N`-th root of unity, class sines `s_a = t^a - t^{-a}` (`a` odd). A compatible
+relation is `Y P_X = X P_Y` with ratio exponent `f = e' - e`. Its **size** is `r = |f+| = |f-|`, equal because degrees are equal.
+
+- **[P] Kernel identity.** `s_a / s_b = t^{b-a} D_k(t^{2b})` with `D_k(z) = 1 + ... + z^{k-1}` and `k = a b^{-1} mod N`. This holds
+  because `t^{2b}` is a primitive `N`-th root, so `(t^{2a} - 1)/(t^{2b} - 1)` is a geometric sum. A size-`r` ratio is a shifted
+  product of `r` Dirichlet kernels, i.e. convolution with a generalised arithmetic progression. Checked exactly for every class
+  pair at `N = 32, 64, 128`.
+- **[P] Size-1 bound.** The class pair `(a, b)` determines `Y = X t^{b-a} D_k(t^{2b})`, so size-1 relations number at most
+  `h(h - 1)` per sum. At the prize horizon (`h = 64`) that is `4032 = 2^12`, below the `2^14.9` that (D0) tolerates. **(D0) can
+  only fail through relations of size `>= 2`.**
+- **[T] Exactness.** Kernel convolution reproduces exactly the 1400 size-1 compatible pairs of the `n = 32` census.
+- **[M] Sizes.**
+
+  | `n` | `r = 1` | `r = 2` | `r = 3` | `r = 4` | `r = 5` | `r = 6` |
+  |---|---|---|---|---|---|---|
+  | 32 | 1400 | 432 | 40 | | | |
+  | 64 (sampled) | 1009 | 554 | 213 | 88 | 19 | 2 |
+
+  The size-1 share falls from 75 % to 54 %, and larger sizes decay by roughly `×2–2.5` per step. Size-1 kernel lengths
+  `L = min(k, N - k)` spread over the whole range, with a bump near `N/3` (`3k ≡ ±1`).
+- **[D] Obstruction for `r >= 2`.** The trivial count is about `h^{2r}`. Anti-concentration bounds work for short kernels on dense
+  `X`, but long kernels act on sparse or structured `X` (a few-term `X` convolved with a long progression stays in `{0, ±1}`).
+  Probabilistic bounds lose there. Closing (D0) needs an inverse theorem: a size-`>= 2` relation forces `X` into a structured family
+  whose skeleton weight is small. That is the same kind of statement as the repo's Conjectures A and L. A sufficient form: the
+  mean number of compatible relations of size `>= 2` per skeleton transversal sum at `n = 256` is at most `2^14.5`.
+
+**Status.**
+- [P]: the identity and the size-1 bound.
+- [T]: the `n = 32` exactness.
+- [M]: the sizes.
+- [C]: the size-`>= 2` bound.
+
+The prize is not proved.

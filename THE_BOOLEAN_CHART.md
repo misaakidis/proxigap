@@ -469,6 +469,8 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Dirichlet-kernel relations (round note §232; `o026yq`) `[P]`:** a ratio of class sines is a shifted Dirichlet kernel, so size-1 compatible relations are at most `h(h−1) = 2^{12}` per sum, under (D0)'s `2^{14.9}`. What remains of (D0) is relations of size `≥ 2`, which need an inverse theorem for long kernels on structured sums. The prize is not proved.
+
 - **`[X]` of the §229 harness, and compatible-associate growth (round note §231) `[X]`+`[T]`:** two numerical bugs (a signed zero in a hash key; numpy's `pinv` cutoff) produced §229's small classes. Corrected, associate classes are large at every size. The quantity (D0) needs, compatible associates per sum, grows `1.68 → ~4.8` from `n = 32` to `64`, about 40 at 256 by extrapolation against `2^{14.9}`. The prize is not proved.
 
 - **Full-support associate classes (round note §230; `o026yp`) `[T]`+`[X]`:** at `n = 64` associate classes of signed sine sums are large (up to 12 906; all 2-power-norm sums in one class), so §229's small windowed classes were artefacts. Collisions need *compatible* associates, about 6 per sum at `n = 64`. (D0) needs that count `≤ 2^{14.9}` at `n = 256`, open. The prize is not proved.
