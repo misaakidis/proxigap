@@ -1557,3 +1557,40 @@ merges verified exactly on samples.
 - [C]: (D0).
 
 The prize is not proved.
+
+## B.25 [X] Two bugs behind §229, corrected numbers, and the growth of compatible associates
+
+**2026-10-26. [X] the o026yo bugs; [T] corrected censuses; [D] the growth reading. Round note §231.**
+
+**[X] Bugs.**
+1. o026yo's class key contained `np.round(resid, 5)` of residuals of size about `1e-12`. These round to `+0.0` or `-0.0`, which
+   have different bytes, so true classes were split. This, not only the support window as B.24/§230 said, produced §229's
+   "classes of at most 2–5".
+2. numpy's default `pinv` cutoff keeps a `4e-14` singular value of the generator matrix at `n = 128`, which broke every `n = 128`
+   claim there (`||G G^+ G - G|| = 0.02`). At `n = 32` and `64` the error is about `1e-14`, so the C census of o026yp stands.
+
+Both are fixed (`+0.0`; `rcond = 1e-10`).
+
+**Corrected censuses [T]** (o026yo):
+
+| window | unit sums (one class) | non-unit classes | largest | singletons |
+|---|---|---|---|---|
+| `n = 32`, full | `1048` | `400` (for 2232 sums) | `86` | `208` |
+| `n = 64`, support `<= 5` | `8256` | `21 380` | `319` | `13 808` |
+| `n = 128`, support `<= 3` | `3008` | `10 624` | `29` | `7552` |
+
+Product-to-sum steps by one coarser sine join only `8/192` and `128/7572` of the non-singleton classes.
+
+**Compatible associates and growth [T]/[M]/[D].** Exact at `n = 32`: **1.68** per non-unit sum (brute force over all pairs of
+equal norm agrees). Sampled at `n = 64`: about **4.8** (o026yp, `5.9` in non-singleton classes times `0.815`). That is roughly
+`×2.9` per doubling. Extrapolated over two more doublings, about `40` at `n = 256`, against the `2^14.9 ≈ 30 000` that (D0)
+tolerates. This is a two-point extrapolation [D]. The skeleton's pin, hole and size rules reduce the count further, toward the
+measured `sigma - 1 ≈ 0.11`.
+
+**Status.**
+- [X]: the two bugs and the affected statements of §229 and §230.
+- [T]: the corrected censuses and the `n = 32` compatible count.
+- [M]: `n = 64`.
+- [C]: (D0).
+
+The prize is not proved.

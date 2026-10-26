@@ -1,3 +1,12 @@
+## 2026-10-26 — `[X]` of the §229 harness (round note §231): signed-zero key bug and `pinv` cutoff bug; corrected censuses; compatible associates `1.68 → ~4.8` (`n = 32 → 64`)
+
+**Do not repeat:**
+- `np.round(...).tobytes()` keys without `+ 0.0` (signed zeros);
+- `np.linalg.pinv` without an explicit `rcond` on rank-deficient log-unit matrices.
+
+**Next:** a third point for the compatible-associate growth (`n = 128`, sampled); or a proof bounding compatible relations.
+The prize is not proved.
+
 ## 2026-10-26 — `[X]` of §229 (round note §230, harness `o026yp`): full-support associate classes at `n = 64` are large (max 12 906; the unit class is one class of 180 464); the (D0) target is compatible associates (about 6 per sum at 64), not class size
 
 **Do not repeat:**

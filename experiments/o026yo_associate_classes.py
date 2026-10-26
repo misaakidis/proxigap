@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """o026yo -- associate classes of signed sine sums under sine monomials, and (D0) as a bounded-class statement (round note §229).
 
-Runtime: about 45 s (numpy; floating log-embeddings with 1e-5 / 1e-6 tolerances, every reported class and edge re-verified by
+Runtime: about 2 min (numpy; floating log-embeddings with 1e-5 / 1e-6 tolerances, every reported class and edge re-verified by
 reconstructing the {0,+-1} coefficient vector to 1e-6).
 
 Object. For n' = 2^m let h = n'/2, theta = pi/(2n'), S_c = sin((2c+1) theta), c < h (the class sines of the Klein stratum, working note
@@ -11,24 +11,21 @@ classes). The test uses the real embeddings sigma_k (k odd, one per sign pair): 
 and y ~ x iff equal residuals and coefficient differences in Z^h + Z (1,...,1, h - 1/2) (the one relation prod S_c = sqrt2 2^-h).
 "2-power norm" = |Norm x| a power of sqrt 2.
 
-Claims.
-(1) [T] n = 32 (n' = 16), ALL 3280 signed sums: non-2-power-norm classes have size <= 2 (2158 singletons, 37 pairs);
-    2-power-norm classes reach size 10.
-(2) [T] n = 64 (n' = 32), support <= 5 (86 944 sums): non-2-power-norm classes 78 424 of size 1, 129 of size 2, 2 of size 3;
-    2-power-norm classes reach 13.
-(3) [T] n = 128 (n' = 64), support <= 3 (20 864 sums): every class is a singleton.
-(4) [X]/[T] The structural guess "associate relations are chains of product-to-sum steps by one coarser sine 2 sin((2j+1)pi/n')"
-    is false: those single steps connect only 14 of 37 (n = 32) and 12 of 131 (n = 64, support <= 5) non-unit classes.
-(6) [P]/[T] Parity lemma: the exponent-parity grading of Z[t]/(t^N + 1) (N even) is preserved by multiplication, every class sine
-    is odd-graded, so an associate ratio prod S_c^{f_c} has sum f_c even; asserted on every association found.
-(7) [T] scratch run (session 2026-10-26, `t8.py`, not rerun here; about 40 min): n = 64 support <= 6 (343 200 sums): non-unit classes
-    316 104 x1, 1118 x2, 61 x3, 11 x4, 5 x5 (the window maximum grows 2, 3, 5 at support 4, 5, 6); n = 128 support <= 4 (308 544 sums):
-    every class a singleton.
-(5) [D] Consequence (working note B.22): by B.20.2 a value is produced by at most one skeleton per signed transversal sum, so the
-    skeletons of a value with non-unit denominator number at most the size of the associate class of that denominator. Hence
-    (D0) follows from: (U_C) non-2-power-norm associate classes at n = 256 have at most C elements, with
-    C <= 2^{14.3} (LB(128) = 2^{141.9} skeleton-values, of which a fraction at least 1/2 has non-unit denominator; §228
-    found 0 of 40 unit-type samples there). Claims (1)-(3) are the evidence for (U_C) with C = 2-3 at small conductor, in windows.
+Claims (CORRECTED in round note §231; the §229 versions came from two bugs, see (0)).
+(0) [X] Two bugs in the first version of this harness: (i) the class key contained np.round(resid, 5) of residuals of size 1e-12,
+    which rounds to +0.0 or -0.0, so equal keys had different bytes and true classes were split; (ii) numpy's default pinv cutoff
+    keeps a 4e-14 singular value of the generator matrix at n = 128, breaking the projection there. Both are fixed below
+    (+0.0 normalisation; rcond = 1e-10). The C census of o026yp is unaffected by either.
+(1) [T] n = 32, ALL 3280 signed sums: the 1048 sums of 2-power norm form one class; the 2232 non-unit sums form 400 classes
+    (208 singletons, largest 86); 90.7 % of non-unit sums lie in non-singleton classes.
+(2) [T] n = 64, support <= 5 (86 944 sums): one unit class (8256 sums); 21 380 non-unit classes, largest 319, 13 808 singletons.
+(3) [T] n = 128, support <= 3 (20 864 sums): one unit class (3008 sums); 10 624 non-unit classes, largest 29, 7552 singletons.
+(4) [X]/[T] Product-to-sum steps by one coarser sine connect only 8 of 192 (n = 32) and 128 of 7572 (n = 64, support <= 5)
+    non-singleton non-unit classes: they are not the generating mechanism.
+(6) [P]/[T] Parity lemma: associate ratios have even total degree in the sines; asserted on every association found.
+(7) [T] n = 32 exact: 1.6774 fully compatible associates per non-unit sum.
+(5) [D] Large associate classes do not by themselves defeat (D0). A collision needs a COMPATIBLE associate (o026yp claim (4)).
+    The mean number per non-unit sum is 1.68 at n = 32 (exact, round note §231; brute force over all pairs of equal norm agrees) and about 4.8 at n = 64 (sampled, o026yp).
 
 The prize is not proved.
 """
@@ -40,7 +37,7 @@ def analyse(npr, kmax):
     N = 2 * npr; h = npr // 2; deg = N // 2
     ks = np.arange(1, 2 * N, 2)[:deg]; c = np.arange(h); sg = np.where(ks % 4 == 1, 1.0, -1.0)
     M = sg[:, None] * np.sin(np.outer(ks, 2 * c + 1) * np.pi / N); P = np.linalg.pinv(M)
-    G = np.column_stack([np.log(np.abs(M)), np.full(deg, np.log(2.0))]); Gp = np.linalg.pinv(G)
+    G = np.column_stack([np.log(np.abs(M)), np.full(deg, np.log(2.0))]); Gp = np.linalg.pinv(G, rcond=1e-10)   # explicit cutoff: the default keeps a 4e-14 singular value at n = 128 (§231 [X])
     vecs = []
     for k in range(1, kmax + 1):
         for S in itertools.combinations(range(h), k):
@@ -50,7 +47,7 @@ def analyse(npr, kmax):
     rr = np.r_[np.ones(h), h - 0.5]; c1 = coef - np.outer(coef[:, 0], rr)
     def fr(x, m):
         y = np.mod(np.round(x, 5), m); y[np.isclose(y, m)] = 0; return np.round(y, 5)
-    keys = np.column_stack([np.round(resid, 5), fr(c1[:, 1:h], 1.0), fr(c1[:, h:h + 1], 0.5)])
+    keys = np.column_stack([np.round(resid, 5), fr(c1[:, 1:h], 1.0), fr(c1[:, h:h + 1], 0.5)]) + 0.0   # +0.0: no signed zeros (§231 [X])
     cls = defaultdict(list)
     for i in range(len(V)): cls[keys[i].tobytes()].append(i)
     logn = L.sum(axis=1) / np.log(2); two = np.abs(2 * logn - np.round(2 * logn)) < 1e-6
@@ -80,18 +77,58 @@ def analyse(npr, kmax):
         if len(ids) > 1: conn[(t, len({f(i) for i in ids}) == 1)] += 1
     return len(V), dict(stat), dict(conn)
 
+def compatible_exact(npr=16):
+    """mean number of fully compatible associates per non-unit sum, exact over all signed sums (n = 2 npr)"""
+    N = 2 * npr; h = npr // 2; deg = N // 2
+    ks = np.arange(1, 2 * N, 2)[:deg]; c = np.arange(h); sg = np.where(ks % 4 == 1, 1.0, -1.0)
+    M = sg[:, None] * np.sin(np.outer(ks, 2 * c + 1) * np.pi / N)
+    G = np.column_stack([np.log(np.abs(M)), np.full(deg, np.log(2.0))]); Gp = np.linalg.pinv(G, rcond=1e-10); rr = np.r_[np.ones(h), h - 0.5]
+    V = np.array([v for k in range(1, h + 1) for S in itertools.combinations(range(h), k)
+                  for s in itertools.product((1, -1), repeat=k - 1) for v in [np.bincount(list(S), weights=(1,) + s, minlength=h)]])
+    L = np.log(np.abs(V @ M.T)); C = L @ Gp.T; R = L - C @ G.T; ln = L.sum(1) / np.log(2); unit = np.abs(2 * ln - np.round(2 * ln)) < 1e-6
+    c1 = C - np.outer(C[:, 0], rr)
+    def fr(x, m):
+        y = np.mod(np.round(x, 5), m); y[np.isclose(y, m)] = 0; return np.round(y, 5)
+    keys = np.column_stack([np.round(R, 5), fr(c1[:, 1:h], 1.0), fr(c1[:, h:h + 1], 0.5)]) + 0.0
+    cls = defaultdict(list)
+    for i in range(len(V)): cls[keys[i].tobytes()].append(i)
+    cnt = 0; nnu = int((~unit).sum())
+    for ids in cls.values():
+        for a in ids:
+            if unit[a]: continue
+            A = set(np.nonzero(V[a])[0])
+            for b in ids:
+                if b == a: continue
+                d = C[b] - C[a]
+                for m in range(-4 * h, 4 * h + 1):
+                    z = d - (d[0] - m) * rr
+                    if np.max(np.abs(z - np.round(z))) < 1e-6 and round(z[h]) == 0:
+                        f = np.round(z[:h]).astype(int); B = set(np.nonzero(V[b])[0]); good = f.sum() == 0
+                        for cc in range(h):
+                            if cc in A and cc in B: good &= f[cc] == 0
+                            elif cc in A or cc in B: good &= abs(f[cc]) <= 1
+                            else: good &= abs(f[cc]) <= 2
+                        cnt += good; break
+    return nnu, cnt / nnu
+
 def main():
     nv, st, cn = analyse(16, 8)
-    assert nv == 3280 and st[(False, 1)] == 2158 and st[(False, 2)] == 37 and max(s for (t, s) in st if not t) == 2
-    assert max(s for (t, s) in st if t) == 10 and cn[(False, True)] == 14 and cn[(False, False)] == 23
-    print("(1) PASS  n=32 all 3280 sums: non-unit classes <= 2 (37 pairs); 2-power-norm classes up to 10; coarser-sine steps join 14/37")
+    nu = {k: v for (t, k), v in st.items() if not t}; un = {k: v for (t, k), v in st.items() if t}
+    assert nv == 3280 and un == {1048: 1} and sum(nu.values()) == 400 and nu[1] == 208 and max(nu) == 86
+    assert cn[(False, True)] == 8 and cn[(False, True)] + cn[(False, False)] == 192
+    print("(1) PASS  n=32 all 3280 sums: one unit class (1048); 400 non-unit classes, max 86, 208 singletons; coarser-sine steps join 8/192")
     nv, st, cn = analyse(32, 5)
-    assert nv == 86944 and st[(False, 1)] == 78424 and st[(False, 2)] == 129 and st[(False, 3)] == 2
-    assert max(s for (t, s) in st if not t) == 3 and max(s for (t, s) in st if t) == 13 and cn[(False, True)] == 12
-    print("(2) PASS  n=64 support<=5: non-unit classes 78424 x1, 129 x2, 2 x3; 2-power-norm up to 13; coarser-sine steps join 12/131")
+    nu = {k: v for (t, k), v in st.items() if not t}; un = {k: v for (t, k), v in st.items() if t}
+    assert nv == 86944 and un == {8256: 1} and sum(nu.values()) == 21380 and nu[1] == 13808 and max(nu) == 319
+    assert cn[(False, True)] == 128 and cn[(False, True)] + cn[(False, False)] == 7572
+    print("(2) PASS  n=64 support<=5: one unit class (8256); 21380 non-unit classes, max 319; coarser-sine steps join 128/7572")
     nv, st, cn = analyse(64, 3)
-    assert nv == 20864 and all(s == 1 for (t, s) in st)
-    print("(3) PASS  n=128 support<=3: all 20864 classes singletons; (6) parity of every association even")
+    nu = {k: v for (t, k), v in st.items() if not t}; un = {k: v for (t, k), v in st.items() if t}
+    assert nv == 20864 and un == {3008: 1} and sum(nu.values()) == 10624 and nu[1] == 7552 and max(nu) == 29
+    print("(3) PASS  n=128 support<=3: one unit class (3008); 10624 non-unit classes, max 29; (6) parity of every association even")
+    nnu, mc = compatible_exact(16)
+    assert nnu == 2232 and abs(mc - 1.6774) < 5e-4, (nnu, mc)
+    print("(7) PASS  n=32 exact: %.4f fully compatible associates per non-unit sum (2232 sums)" % mc)
     print("ALL PASS. The prize is not proved.")
 
 if __name__ == "__main__":
