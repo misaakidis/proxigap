@@ -1,3 +1,18 @@
+## 2026-10-26 — (D0) reduced to bounded associate classes (round note §229, harness `o026yo`): non-unit classes `≤ 2` / `≤ 3` / `1` at `n = 32` / `64` / `128` (windows); (D0) needs `≤ 2^{13}` at 256
+
+**Result:** the ideal-sharing bound is §184(f)'s Conjecture U. The form the rate-½ attack on 8193 needs is weak: a bounded
+constant `C ≤ 2^{13}` for non-unit classes, plus `f_unit ≤ ½`.
+
+**Do not repeat:**
+- product-to-sum chains as the generator of associate relations (`[X]`, 14/37);
+- B.20/§228's norm filter as new (it is §184(d)).
+
+**Next:** prove (U_C) for some explicit `C` at conductor 256. A height argument is the candidate: both sums have every conjugate at
+most `2h`, so the unit ratio lies in a box in log-space against the regulator of `Q(ζ_{256})^+`. The box-to-covolume heuristic
+gives `O(1)` lattice points away from small conjugates.
+
+The prize is not proved.
+
 ## 2026-10-26 — Klein-stratum collisions live on small-norm denominators (round note §228, harness `o026yn`): exact `n = 32` census (81 unit-type plus 9 of norm `31²`); small-norm share `1 → 0.27 → 0 → 0` at `n = 32…256`; prize-horizon odd norms `2^{222}`–`2^{276}`
 
 **Result `[T]`/`[M]`/`[C]`:** (D0) for the rate-½ reflection attack on rung 8193 is supported structurally, not only by the flat
