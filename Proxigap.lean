@@ -1,6 +1,7 @@
 import Proxigap.Basic
 import Proxigap.Code
 import Proxigap.Agreement
+import Proxigap.GlassSafety
 import Proxigap.Challenges
 import Proxigap.PerCodeChallenge
 import Proxigap.KKH
