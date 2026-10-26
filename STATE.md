@@ -1,3 +1,31 @@
+## 2026-10-26 — Crystal strata (round note §227, harness `o026ym`): the answer point is an entropy balance of pulled-back hyperplane arrangements at the coset scale; random-plane (glass) rung `4115`, crystal `8193`; RSB §32's cavity route is capped by the crystals; (D0) is cross-skeleton sharing, flat at `1.11`
+
+**Result `[P]`/`[T]`/`[D]`/`[C]`:**
+- MCA is a line meeting the codim-`a` secant planes of `ν(μ_n)`. The first two replica moments are MDS-universal, so the REM is exact
+  there and its frontier is `a_REM = 4115`.
+- The clique (G1.2), twist (G28–G29) and two-term (§115) families are pull-back hyperplane arrangements with free incidences. The
+  frontier is `n′H_X ≈ log₂q − λ`. The rotation census reproduces NS1003 §31's last attacked rungs at all four rates, the clique gives
+  `8193`, and the ratio to REM is `≈ 2.009`.
+- The `ρ = ⅛` row is attacked iff `log₂q < 257.29`.
+- The cavity loss of RSB §32 is at most `log q − log M_L` on every line.
+- (D0) for the `ρ = ½` reflection attack needs skeletons per `γ` `≤ 2^{14.9}` at `n = 256`. Measured: `1.111` (n = 32), `≥ 1.110`
+  (n = 64).
+- `[X]` (working note): an almost-all-primes attack lemma = §178(c)/§180.
+
+**Do not repeat:**
+- "certificates per challenge" as the (D0) statistic: within-skeleton sharing is already absorbed by G7's `comp ≥ 1` floor;
+- REM/glass or Parisi-type evaluations of the frontier: the answer point is crystalline;
+- averaging over primes for safety: the disorder is `≈ 227.5` bits, less than a rung;
+- randomising coset representatives: the clique crystal survives on every union of `μ_M`-cosets.
+
+**Next:**
+- the norm filter is derived (B.20: colliding skeletons share `(D)_odd`; the systematic fibre is 2-power-norm sums). Next: tests
+  (T1) at `(32,16,3)`, (T2) generating the unit fibre at `n′ = 32, 64` against buckets64's tail, and (T3) the unit fibre alone at `n′ = 128`;
+- if needed, a §181 rerun (`--full`, about 5 h, 59 GB) keeping the 3 576 `γ` with more than 64 skeletons, to look for a systematic
+  identity.
+
+The prize is not proved.
+
 ## 2026-10-25 — Ruler kernel `(K(z)−1)(K(w)−1) = 0` linearises every fold digit: `D(S) ≡ M_Y + Σ P_s c_s`, `c_s = [z^jw^k](w−z)(z^s+w^s)H_YH_Y`; **theorem: every section over a two-defect base `{m₀, m₀+m}` has depth exactly `2^{v₂(m)}(2^{v₂(k−j)}−1)` on every window where this is `< d`, every N** (per-term closed forms); **the carry of two rulers is the ruler of the sum**: `C_aC_b/2 ≡ (x+1)^{d−2^a−2^b}(1+(x+1)^{d/2})` with `C_a = Π(1+ζ^{2^c})`, so `e_se_{s′} ≡ 2(Q + P_sb_{s′} + b_sP_{s′}) mod 4`: the carry layer of the record automaton is explicit; Frobenius carry layer: zero mod 4 reachable only at `(j,k) = (7,23), (8,24)` at N = 64 (conditional note §9.49, harness `o026yk`)
 
 **Result `[P]`/`[T]`:** rung 2 fold digit proved; second digit computable from rulers P, B, Q and the hole series; the rung-2 question = joint vanishing of
