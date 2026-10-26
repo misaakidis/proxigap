@@ -1392,3 +1392,43 @@ No computation was done for this section. The prize is not proved.
 
 **[X] Small correction to B.15.4 (from the o026ym harness).** The BN254 horizon `n'_max = 129` was a continuous reading. Folded sizes
 are even, so the harness asserts `128`. The coset period `M = 8192` is unchanged.
+
+## B.21 Tests (T1)–(T3): collisions live on small-norm denominators, which vanish by `n = 128`
+
+**2026-10-26. [T] T1 exhaustive at `(32,16,3)`; [M] T2/T3 sampled with exact norms in `Z[zeta_n]`; [D] reading.
+Harness `experiments/o026yn_collision_norms.py` (round note §228).**
+
+- **(T1) [T].** Over all `1030` mixed values at `(32,16,3)`, with exact norms:
+
+  | | unit type | not unit type |
+  |---|---|---|
+  | `>= 2` skeletons | `81` | `9` |
+  | `1` skeleton | `348` | `592` |
+
+  Every value with `>= 3` skeletons is unit type. The 9 non-unit collisions all have odd norm exactly `961 = 31^2`. So collisions
+  are confined to denominators of tiny odd norm. B.20.4's "unit fibre only" is slightly too narrow: the right statement is
+  "small-norm fibres".
+- **(T2)/(T3) [M].** Skeleton-weighted samples (o026gb G6's sampler) with the odd norm of each value computed exactly:
+
+  | `n` | samples | unit type | odd norm `< 2^20` | `log2` odd norm, 10/50/90 % |
+  |---|---|---|---|---|
+  | 32 | 2000 | `0.4635` | `1.0000` | `0.0 / 9.9 / 14.0` |
+  | 64 | 1500 | `0.0693` | `0.2700` | `14.0 / 28.3 / 41.8` |
+  | 128 | 300 | `0` | `0` | `67.6 / 91.7 / 112.1` |
+  | 256 | 40 | `0` | `0` | `221.9 / 244.1 / 276.0` |
+
+- **Reading [D].** At the prize horizon `n = 256` the denominators have odd norms of about `2^220`–`2^276`. A cross-skeleton
+  collision there needs two distinct skeletons sharing one odd ideal of that size, among about `2^143` values. The small-norm
+  fibres that carry every collision at `n = 32` were not seen in 300 samples at `n = 128` or 40 at `n = 256`. This
+  replaces the plan of T2 (generating the unit fibre to match the `n = 64` tail) with a direct sampling of the fibre sizes.
+
+The flat `sigma = 1.11` at `n = 32, 64` (B.19) is consistent with this: the small-norm share falls from 100 % to 27 % while the
+number of small-norm denominators per ideal grows. The prediction for `sigma(256)` is "close to 1". (D0) needs `<= 2^14.9`.
+
+**Status.**
+- [T]: T1.
+- [M]: T2/T3.
+- [C]: no small-norm family of density below the sampling resolution (`< 1/40` of values at `n = 256`) carries `2^{14.9}`-fold
+  sharing.
+
+A proof would bound the number of signed transversal sums with a common odd ideal of norm `>= 2^{200}`. The prize is not proved.

@@ -1,3 +1,17 @@
+## 2026-10-26 — Klein-stratum collisions live on small-norm denominators (round note §228, harness `o026yn`): exact `n = 32` census (81 unit-type plus 9 of norm `31²`); small-norm share `1 → 0.27 → 0 → 0` at `n = 32…256`; prize-horizon odd norms `2^{222}`–`2^{276}`
+
+**Result `[T]`/`[M]`/`[C]`:** (D0) for the rate-½ reflection attack on rung 8193 is supported structurally, not only by the flat
+`σ = 1.11`. The collision-carrying fibres (unit and tiny odd norm) disappear by `n = 128`.
+
+**Do not repeat:**
+- "unit fibre only" as the collision class: `31²`-norm collisions exist at `n = 32`;
+- the 5-hour §181 rerun for this question: sampling with exact norms answers it.
+
+**Next:** bound the number of signed transversal sums sharing an odd ideal of norm `≥ 2^{200}` (that would prove (D0)); then the
+named-prime certificate for the rung-8193 attack at BLS12-381, which is a (★′)-type lattice run.
+
+The prize is not proved.
+
 ## 2026-10-26 — Crystal strata (round note §227, harness `o026ym`): the answer point is an entropy balance of pulled-back hyperplane arrangements at the coset scale; random-plane (glass) rung `4115`, crystal `8193`; RSB §32's cavity route is capped by the crystals; (D0) is cross-skeleton sharing, flat at `1.11`
 
 **Result `[P]`/`[T]`/`[D]`/`[C]`:**
