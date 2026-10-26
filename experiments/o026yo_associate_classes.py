@@ -19,6 +19,11 @@ Claims.
 (3) [T] n = 128 (n' = 64), support <= 3 (20 864 sums): every class is a singleton.
 (4) [X]/[T] The structural guess "associate relations are chains of product-to-sum steps by one coarser sine 2 sin((2j+1)pi/n')"
     is false: those single steps connect only 14 of 37 (n = 32) and 12 of 131 (n = 64, support <= 5) non-unit classes.
+(6) [P]/[T] Parity lemma: the exponent-parity grading of Z[t]/(t^N + 1) (N even) is preserved by multiplication, every class sine
+    is odd-graded, so an associate ratio prod S_c^{f_c} has sum f_c even; asserted on every association found.
+(7) [T] scratch run (session 2026-10-26, `t8.py`, not rerun here; about 40 min): n = 64 support <= 6 (343 200 sums): non-unit classes
+    316 104 x1, 1118 x2, 61 x3, 11 x4, 5 x5 (the window maximum grows 2, 3, 5 at support 4, 5, 6); n = 128 support <= 4 (308 544 sums):
+    every class a singleton.
 (5) [D] Consequence (working note B.22): by B.20.2 a value is produced by at most one skeleton per signed transversal sum, so the
     skeletons of a value with non-unit denominator number at most the size of the associate class of that denominator. Hence
     (D0) follows from: (U_C) non-2-power-norm associate classes at n = 256 have at most C elements, with
@@ -55,6 +60,7 @@ def analyse(npr, kmax):
             m = next(m for m in range(-3 * h, 3 * h + 1) if np.max(np.abs((d - (d[0] - m) * rr) - np.round(d - (d[0] - m) * rr))) < 1e-6)
             z = np.round(d - (d[0] - m) * rr); u = np.exp(np.log(np.abs(M)) @ z[:h] + z[h] * np.log(2.0))
             assert np.allclose(np.abs(X[ids[0]]) * u, np.abs(X[j]), rtol=1e-6)
+            assert int(round(z[:h].sum())) % 2 == 0          # parity lemma: associate ratios have even total degree
     idx = {tuple(v.astype(int)): i for i, v in enumerate(V)}; idx.update({tuple((-v).astype(int)): i for i, v in enumerate(V)})
     par = list(range(len(V)))
     def f(x):
@@ -85,7 +91,7 @@ def main():
     print("(2) PASS  n=64 support<=5: non-unit classes 78424 x1, 129 x2, 2 x3; 2-power-norm up to 13; coarser-sine steps join 12/131")
     nv, st, cn = analyse(64, 3)
     assert nv == 20864 and all(s == 1 for (t, s) in st)
-    print("(3) PASS  n=128 support<=3: all 20864 classes singletons")
+    print("(3) PASS  n=128 support<=3: all 20864 classes singletons; (6) parity of every association even")
     print("ALL PASS. The prize is not proved.")
 
 if __name__ == "__main__":

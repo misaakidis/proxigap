@@ -1,3 +1,9 @@
+## 2026-10-26 — §229 addendum: parity lemma (associate ratios have even sine-degree); non-unit classes ≤ 5 at `n = 64` (support ≤ 6), singletons at 128 (support ≤ 4); embedding geometry cannot prove (U_C)
+
+**Do not repeat:** Blichfeldt, Henk or regulator-volume bounds for (U_C). The slack is about 300 bits at rank 64, so they lose
+`e^{205}`. **Next:** a sparsity proof through `Δ_{f−}Y = ±2^mΔ_{f+}X` in `Z[t]/(t^N+1)`, or full-support class counts at `n = 64`
+(`3^16/2` sums, a C job). The prize is not proved.
+
 ## 2026-10-26 — (D0) reduced to bounded associate classes (round note §229, harness `o026yo`): non-unit classes `≤ 2` / `≤ 3` / `1` at `n = 32` / `64` / `128` (windows); (D0) needs `≤ 2^{13}` at 256
 
 **Result:** the ideal-sharing bound is §184(f)'s Conjecture U. The form the rate-½ attack on 8193 needs is weak: a bounded
