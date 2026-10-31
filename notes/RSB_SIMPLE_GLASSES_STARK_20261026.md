@@ -11130,3 +11130,36 @@ The open piece is the split points of uniform supports, the step (SB) above.
 **Status.** 66.1--66.2 are classical and proved; 66.3 is a reading consistent with the route-B note
 and round note §187; 66.4 states the remaining step and why incidence geometry alone does not reach
 it. The prize is not proved.
+
+## 67. The rate-1/2 Lagrangian structure gives no pairing of bad challenges (2026-10-31)
+
+**[P]** On mu_n with the twisted form <a,b>=sum_x x*a_x*b_x, the code RS_(n/2)(mu_n) is totally
+isotropic (x*f*g has exponents 1 to n-1, which sum to zero over mu_n). So it is Lagrangian. The
+high-frequency complement H=span{X^(n/2),...,X^(n-1)} is isotropic as well, so F^n = C (+) H is a
+hyperbolic splitting. Since x^(n/2)=+-1 on mu_n, H is the sign twist of C.
+
+**[P, why it cannot pair challenges]** An MCA instance is a line modulo C x C: adding codewords to u
+or v leaves the bad challenges unchanged. The form does not descend to F^n/C, because
+<w+c,w'>=<w,w'>+<c,w'>. It induces only the perfect pairing C x F^n/C -> F, under which the syndrome
+space is C^*. That identification holds at every rate (GRS duality), so the Lagrangian property adds
+no quadric on the space where the line lives. The polar involution of the line, z -> z' with
+<u+zv,u+z'v>=0, therefore depends on the chosen representatives. With representatives in H it is
+undefined, since q vanishes identically there. Intrinsically, a line is a pencil of hyperplanes
+K_z in C, and z is bad exactly when some shortened subcode C_E=Lambda_E*P_(<a) lies in K_z but not in
+the axis. This is the dual form of (66.4), and it has no distinguished involution.
+
+**[T, brute force; scratch script lagr_pairing_p97.py]** At p=97, n=8, k=4, A=5, over 80 random
+lines:
+
+* the bad-challenge set is invariant under adding random codewords to u and v (asserted);
+* the polar involution changes with the representative on 80 of 80 lines;
+* the polar partner of a bad challenge is bad in 1613 of 3498 cases (0.461), against a bad density of
+  0.455 and 0.455 under a random involution.
+
+At p=17 the bad set is nearly all of F_17, so that run is uninformative.
+
+**[X]** The suggestion (in conversation, 2026-10-31) that self-polarity of the scroll pairs rulings
+z <-> z' is withdrawn: no such intrinsic involution exists, and the measured closure is the random
+baseline. **Do not repeat:** quadric or polar constructions on the line itself; any symmetry must be
+invariant modulo C x C, that is, an automorphism of the pencil-and-subcodes configuration (rotations,
+dilations, reflections), which are already used. The prize is not proved.
