@@ -11163,3 +11163,62 @@ z <-> z' is withdrawn: no such intrinsic involution exists, and the measured clo
 baseline. **Do not repeat:** quadric or polar constructions on the line itself; any symmetry must be
 invariant modulo C x C, that is, an automorphism of the pencil-and-subcodes configuration (rotations,
 dilations, reflections), which are already used. The prize is not proved.
+
+## 68. Worst-prime test at conductor 16 (2026-10-31)
+
+**Question.** A proof using only incidence, degree and volume holds at every prime of the same size
+at once. Its target statement (SB) of §66.4 therefore has to be prime-uniform: no admissible prime
+can have many more accidents than a typical one. This section tests that directly at the smallest
+conductor where every set can be enumerated.
+
+**Setup [T, scratch script worstprime/wp.py, results wp_16h.json and wp_16q.json].**
+
+* N=16, rung 2, with rate 1/2 (k=8, A=10) and rate 1/4 (k=4, A=6), and all 8008 error sets each.
+* Lines with a characteristic-0 lift: eight monomial pairs and two two-term lines per rate. Two
+  degenerate rate-1/2 lines with u=0 are excluded.
+* Characteristic-0 badness and challenge identity are decided modulo six or seven 31-bit primes
+  congruent to 1 mod 16, whose product exceeds the norm bound 2(A*2^e)^2 raised to the power phi(16)
+  on every 2x2 and cross minor. So those decisions are rigorous.
+* Test primes: every p congruent to 1 mod 16 below 2^10, then 60 sampled primes per octave up to
+  2^20, for 542 primes in all.
+* An accident is a set that is bad modulo p but not in characteristic 0. It is compared with the
+  random model (sets not bad in characteristic 0)/p.
+
+**Results [T].**
+
+1. **Accidents are not more frequent than random.** Summed over the 542 primes, accidental sets
+   number 0.09 to 0.69 times the random-model expectation, line by line (for example 864 against
+   1244 for the worst line, rate 1/4, U=X^7, V=X^13).
+2. **They come in whole orbits.** Every accidental count is a multiple of 16: one norm divisible by
+   the prime makes an entire rotation orbit of error sets bad at once, as in the "classes through
+   the prime" of round note §225. Measured per set, the worst single prime is 27.5 to 33 times the
+   random rate (p=13649 and p=16529, each carrying one orbit of 16 sets). Measured per orbit it is
+   about 2 times, within Poisson fluctuation over about 500 orbits.
+3. **They stop early.** The last prime with any accident is 13649 (rate 1/2) and 16529 (rate 1/4),
+   about 2*8008. That is what the random model predicts, and it is far below the height bound
+   (about 2^157 to 2^210), which therefore overestimates the bad primes enormously.
+4. **Monomial lines with no characteristic-0 bad sets** (U=X^8, V=X^9 and others) have no
+   accidents at any tested prime.
+
+**Reading [D].** At conductor 16 the worst prime behaves like a typical prime, up to orbit
+granularity and Poisson fluctuation. There is no conspiracy prime, and the accidents look like a
+random process on Galois/rotation orbits. This is evidence for prime-uniformity, the necessary
+condition for a classical proof, and against the possibility that the problem hides isolated bad
+primes. It suggests the uniform target
+
+```text
+(SB-orb) at every admissible prime, the accidental bad orbits of a liftable line are at most
+         C * (random expectation per orbit) + O(log #primes),
+```
+
+which at the prize gives at most about orbit size times O(1) extra challenges (orbit size at most
+about n*phi(n), about 2^39, far below 2^128).
+
+**Limits [D].** The test lives in the regime p ≳ #sets, where accidents die out by counting alone.
+At the prize, p is far below the number of configurations, which only the low octaves here (p below
+8008) imitate. There the ratio is at most about 1.2 per prime. Only lines with characteristic-0 lifts
+are tested, and above 2^10 the primes are sampled rather than enumerated. The next test is
+conductor 32 (rate 1/8, rung 2, 906 192 sets), which needs a streaming version of the script.
+
+**Status.** (SB-orb) is a conjecture supported at conductor 16; it is Conjecture B in a uniform,
+orbit-quantized form. The prize is not proved.
