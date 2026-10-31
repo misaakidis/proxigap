@@ -11275,7 +11275,7 @@ sum over l in F of #{E : alpha_E(l) in frak p}
 where H bounds every archimedean conjugate of N^2*alpha_E. This is the conjugacy lever (round note
 framework §385) for this family. It is deterministic at the one given prime, but it saves only a
 factor log H/log p, not the factor 1/p of the random model. At N=16, log2 H is about 26 to 29, so it
-is vacuous below p of about 2^29 and certifies no accident only once p^... exceeds N(alpha), that is
+is vacuous below p of about 2^29, and it certifies the absence of accidents only once p exceeds the norm,
 at the floor.
 
 ### 69.4 The floor
