@@ -10422,3 +10422,711 @@ cannot replace it.
 **Status.** §§56--59 are paper derivations, not Lean certificates.
 Only this working note was continued. No experiments, commit, push,
 or campaign-result banking were performed.
+
+## 60. Record of 2026-10-31: tail shapes, higher order, and the local rank (2026-10-31)
+
+### 60.1 The literature was already in the repository
+
+**[D, correction of a reading]** The hidden-derivative mechanism of §53
+is the one of Brakensiek--Chen--Putterman--Zhang--Zheng, reparametrized by
+Jeronimo (arXiv 2609.05870, also ECCC TR26-169) and expounded by
+Harsha--Kumar--Saptharishi (arXiv 2610.08610). The repository recorded
+these per-line bounds on 2026-10-25 in
+`notes/ETHEREUM_STARK_PROVED_DELTA_20261024.md` §12.9. Jeronimo's
+Theorem 1.2 gives, for fixed gap gamma, prime q>=n and n>=n_0(gamma),
+at most n^C(gamma) bad parameters per line up to radius 1-rho-gamma,
+with effective but unoptimized C(gamma). It does not certify the prize:
+at n=2^20 and |F|<2^256 a certificate n^C/q<=2^(-128) needs C<=6.4,
+while reaching the answer point (gamma about 2^(-7) at rate 1/2) needs
+derivative order of order 1/gamma. What §§53--59 add is a finite
+version with explicit constants.
+
+### 60.2 The tail set should be a Wulff shape
+
+**[D, leading order]** Write (56.2) at leading order in mu, with
+S'=S/mu and Lambda'(l)={gamma: sum_j j*gamma_j<=l}:
+
+```text
+N/(n*mu^(d+2)) -> int_(S') (a-rho*|b|_1)_+^2/(2*rho) db,
+C/mu^(d+2)     -> int_0^1 vol(S'+Lambda'(l)) (1-l)/(d+1) dl.        (60.1)
+```
+
+Expanding vol(S'+lW) in mixed volumes, the linear term is
+d*V(S',...,S',W): an anisotropic surface energy of S' with support
+function h_W(u)=max_j u_j/j. At fixed volume, Minkowski's mixed-volume
+inequality makes it smallest for S' homothetic to W={sum_j j*b_j<=1}.
+So the natural tail set is S'=c*W (the Wulff shape of the weights), and
+
+```text
+cost(c) = vol(W) int_0^1 (c+l)^d (1-l)/(d+1) dl,   vol(W)=1/(d!)^2.  (60.2)
+```
+
+For d=1 this is the interval of §56. For d=2 a box or simplex loses
+about 0.008 in agreement against c*W.
+
+### 60.3 Measured thresholds
+
+**[M, leading order, Monte Carlo error about 1e-3; scratch script]**
+These are the agreement thresholds a*=A/n with S'=c*W, optimized over c
+(Johnson in brackets):
+
+```text
+ d   rho=1/16(.250) rho=1/8(.354) rho=1/4(.500) rho=1/3(.577) rho=1/2(.707)
+ 1     .2344          .3460         .5135         .6058         .7659
+ 2     .2231          .3368         .5123         .6110         .7851
+ 4     .2081          .3222         .5035         .6078         .7946
+ 8     .1911          .3034         .4869         .5945         .7900
+16     .1743          .2833         .4659         .5745         .7744
+24     .1651          .2717         .4525         .5610         .7617
+```
+
+The d=1 row reproduces (57.7). Rate 1/4 passes Johnson from d=5 and
+rate 1/3 from d=16. Rate 1/2 is non-monotone: it worsens up to d about 4
+and improves afterwards, but it is still above Johnson at d=24. Every
+extra derivative multiplies the cover count by about F=1+2kL, which is
+about 2^34 at n=2^20 and rate 1/2. So the field budget, not the
+interpolation, caps d at the prize. The leading-order behaviour as d
+goes to infinity is open.
+
+### 60.4 The local constraint count C overcounts
+
+**[M, exact ranks modulo 32749, d=1]** For the full local monomial set
+{t^a Y_0^r Y_1^b : a<mu, r<mu, b<=h}, the true rank of the local map at
+one agreement point is below C(mu,h) of (56.6):
+
+```text
+(mu,h):  (4,4)  (6,6)  (8,8)  (10,10) (12,12) (10,20) (10,0) (12,0)
+C:        37    106    230     425     707     725    125    203
+rank:     35     98    210     385     637     685     55     78
+```
+
+For h=mu the deficit is exactly 2*binom(mu/2+1,3), about mu^3/24, and
+it stays at 40 for (10,20). At h=0 the rank is the Guruswami--Sudan
+count mu(mu+1)/2. Treating the hidden jet as a contact (Legendrian) germ
+gives no extra saving: the rank with Y_0=f(t), Y_1=f'(t) for random
+polynomial jets equals the rank with (Y_1,V) independent. Replacing C by
+the rank is a free constant-level improvement of §§56--59. A proof of
+the deficit formula is owed.
+
+## 61. Rotation is the derivative of the smooth domain (2026-10-31)
+
+### 61.1 Frobenius realizes rotation
+
+**[P]** Let n | q-1, let omega be a primitive n-th root of unity in
+F_q, and choose c in F_q* with c^((q-1)/n)=omega. Then
+
+```text
+X^q = X*(X^n)^((q-1)/n) == omega*X        mod (X^n - c),
+f(omega*X) == f(X)^q                      mod (X^n - c)          (61.1)
+```
+
+for every f in F_q[X]. For n a power of 2 with 4 | q-1, X^n-c is
+irreducible exactly when c is a non-square, and then
+F_q[X]/(X^n-c)=F_(q^n). Thus Reed--Solomon on mu_n is natively a folded
+Reed--Solomon code: rotation of the domain is the Frobenius of the
+residue field, as in the Guruswami--Rudra construction. The repository's
+orbit law (bad sets are unions of cosets of subgroups of mu_n) is the
+same symmetry seen on the error side.
+
+The geometric picture changes from tangency to contact along orbits.
+Hidden derivatives (§53) express agreement as contact of order d+1 at
+one point in the tangent direction. On mu_n the natural derivative is
+the Jackson derivative D_omega f=(f(omega X)-f(X))/((omega-1)X). Its jet
+at x is the list of values f(x), f(omega x), f(omega^2 x), ..., on the
+orbit. A received word agreeing on a run x, omega x, ..., omega^(s-1) x
+has q-contact of order s at x, and that contact is visible: no hidden
+variable is needed.
+
+### 61.2 The kernel lemma for linear shift operators
+
+**[P]** Let omega in F_q* have order M, and let A_1,...,A_s in F_q[X]
+be not all zero. Define
+
+```text
+L f = sum_(j=1)^s A_j(X) f(omega^(j-1) X),
+v   = min_j ord_X A_j,     a_j = coefficient of X^v in A_j,
+B(T)= sum_(j=1)^s a_j T^(j-1)   (a nonzero polynomial, deg<=s-1).   (61.2)
+```
+
+For every g, the set {f : deg f<k, L f=g} is empty or an affine space of
+dimension at most
+
+```text
+#{ 0<=l<k : B(omega^l)=0 }  <=  (s-1)*ceil(k/M).                     (61.3)
+```
+
+In particular it is at most s-1 when M>=k.
+
+**Proof.** Write f=sum_l c_l X^l. The coefficient of X^(v+l) in L f is
+B(omega^l)*c_l plus a linear form in c_0,...,c_(l-1). The system is
+therefore triangular. Each c_l with B(omega^l) nonzero is determined by
+the earlier ones, and only the c_l with B(omega^l)=0 are free. The
+number of l<k with omega^l a root of B is at most (s-1) times the
+number of l<k in one residue class modulo M. QED.
+
+**Corollary [P].** If the A_j are constants (v=0), the kernel of L is
+exactly the span of {X^l : l<k, B(omega^l)=0}. For M<k it is a sum of
+mu_M-isotypic pieces X^r*F[X^M], one for each residue r mod M with
+B(omega^r)=0.
+
+### 61.3 What the lemma says about Conjectures A and B
+
+**[D, dictionary]**
+
+* **Structure (A).** Large solution spaces occur only for rotations of
+  small order M<k. Their free parameters are indexed by characters r of
+  mu_M killed by B. Polynomials fixed by a subgroup up to a character
+  are exactly the divisor families of "structure = symmetry". Here they
+  are the degenerate kernels of a linear q-difference operator.
+* **Accidents (B).** With a challenge, B=B_z depends on z through the
+  interpolant. The dimension jumps at z only when B_z(omega^l)=0 for a
+  further l. Each such l is a polynomial in z of degree at most e, so
+  at every prime it has at most e roots unless it vanishes identically
+  modulo the prime. Identical vanishing modulo p while nonzero in
+  characteristic 0 means its content lies in the prime. That is the
+  "classes through the prime" of round note §225 and the content shell
+  of §208.
+
+## 62. Linear shift covers count with n-exponent one (2026-10-31)
+
+### 62.1 Interpolation with runs
+
+**[P]** Fix the domain mu_n in F_q, a rotation omega of order at least
+k, words u,v and y_x(Z)=u_x+Z*v_x. For s>=1 and D>=0, consider
+
+```text
+Q(Z,X,U_1..U_s) = A_0(Z,X) + sum_(j=1)^s A_j(Z,X)*U_j,
+deg_X A_0 <= D+k-1,    deg_X A_j <= D,
+Q(Z, x, y_x, y_(omega x), ..., y_(omega^(s-1) x)) = 0   for all x in mu_n.   (62.1)
+```
+
+There are N=(s+1)D+k+s unknown coefficients and n conditions, each of
+Z-degree at most 1 in the unknowns. If N-n>=sigma*n, then seeking each
+coefficient as a polynomial in Z of degree at most e works whenever
+
+```text
+(N-n)*(e+1) > n,    e.g.  e = ceil(1/sigma).                          (62.2)
+```
+
+Divide by the content to make the vector primitive. Not all of
+A_1,...,A_s vanish: otherwise A_0 would vanish on n points with
+deg_X A_0<n.
+
+For a challenge z and f of degree below k, call x a run start if
+x, omega x, ..., omega^(s-1) x all lie in the agreement set S of f with
+y(z), and let r_s(S) be the number of run starts. Then
+R(X)=Q(z,X,f(X),f(omega X),...,f(omega^(s-1) X)) has degree at most
+D+k-1 and vanishes at every run start, so
+
+```text
+r_s(S) >= D+k   implies   sum_j A_j(z,X) f(omega^(j-1) X) = -A_0(z,X).   (62.3)
+```
+
+At any z where all of A_1,...,A_s vanish, A_0(z,.) is nonzero by
+primitivity and (62.3) has no solution. Otherwise §61.2 applies at z.
+So, for every z, the covered witnesses lie in an affine space W_z of
+dimension at most s-1. No characteristic condition enters.
+
+### 62.2 The count
+
+**[P, paper proof; harness owed]** Call z bad and covered if some f with
+r_s(S)>=D+k has a noncoherent exact agreement support S with |S|>=A>k.
+Put r=s-1 and R=n/(A-k+1). Then
+
+```text
+#{bad covered z} <= k*e + n*R^r*[ (k*e+1)/(A-k) + 1 ].               (62.4)
+```
+
+With k=rho*n and A-k about gamma*n, this is O_(rho,gamma,e,s)(n): the
+n-exponent is one, and all gap dependence sits in R^r, about gamma^(-r).
+The bound holds at every prime: only n | q-1 and ord(omega)>=k are used.
+
+**Proof.** Write (62.3) as a linear system M(z)c=b(z) in the coefficient
+vector c of f, with entries of Z-degree at most e.
+
+1. *Generic rank.* Let k-r_0 be its generic rank, and fix one nonzero
+   (k-r_0)-minor. Its roots form a set E_0 of at most k*e challenges.
+   Count E_0 as bad. For z outside E_0, the chosen k-r_0 rows cut out
+   W_z (or W_z is empty), and dim W_z=r_0<=r.
+2. *Chains.* Fix a bad covered z outside E_0 with witness f and support
+   S. Any k of the hyperplanes H_x={c : sum_j c_j x^j=y_x(z)} have
+   independent normals (Vandermonde), so at most k-1 of them contain a
+   given positive-dimensional affine subspace. Because f is isolated in
+   the intersection of the H_x over x in S, we can choose x_1,...,x_(r_0)
+   in S, at least A-k+1 choices at each step, each cutting the dimension
+   by one. That gives at least (A-k+1)^(r_0) ordered proper chains.
+3. *Incidence polynomials.* For a chain ch, f is the Cramer solution of
+   the fixed rows plus the chain rows, whose determinant Delta_ch(z) is
+   nonzero at z. For x' in mu_n, the incidence f in H_(x') is the
+   vanishing of a (k+1)x(k+1) determinant P_(ch,x')(z) of degree at most
+   (k-r_0)e+r_0+1<=k*e+1. Let T_ch be the set of x' with P identically
+   zero; it contains the chain.
+4. *Noncoherent chains (|T_ch|<=k).* S minus T_ch has at least A-k
+   elements, and each gives a root of a nonzero P. The number of
+   (chain, x', root) triples is at most n^(r_0+1)(k*e+1).
+5. *Coherent chains (|T_ch|>=k+1).* Then f(z)=g+z*h identically, since
+   k+1 independent incidences, affine in z, hold identically. (g,h)
+   explains T_ch jointly, so badness needs some x' in S minus T_ch, and
+   each such x' gives P=Delta_ch*(a polynomial of degree at most 1) with
+   at most one root where Delta_ch is nonzero. The number of these
+   triples is at most n^(r_0+1).
+6. *Double counting.* Each bad covered z contributes at least
+   (A-k+1)^(r_0) chains, each worth at least A-k triples (noncoherent)
+   or at least 1 triple (coherent). Dividing gives (62.4), using
+   r_0<=r. QED.
+
+Identical vanishing of P modulo the prime only enlarges T_ch, which
+steps 4 and 5 already handle. In the run-rich regime no
+Conjecture-B-type input is needed: accidents at a large prime are
+absorbed pointwise.
+
+### 62.3 The arc criterion
+
+**[P]** If S has b maximal arcs along the omega-cycle (S not all of
+mu_n), then r_s(S)>=|S|-b(s-1). With a=|S|/n=rho+gamma and beta=b/n, the
+condition r_s>=D+k of (62.3) holds when
+
+```text
+gamma - beta*(s-1) > (1+sigma-rho)/(s+1) + O(1/n).                   (62.5)
+```
+
+Optimizing over s (s+1 about 2(1-rho)/gamma) shows that witnesses with
+
+```text
+beta < gamma^2/(4*(1-rho))   (approximately)                          (62.6)
+```
+
+are covered by a linear cover. At s=1 the cover is unique decoding; as
+s grows with beta=0 the threshold tends to capacity.
+
+### 62.4 Prize scale
+
+**[D, arithmetic of (62.2)--(62.5); scratch computation, harness
+owed]** Take n=2^20, log2 q=255 and 128 bits, require (62.4)<=q*2^(-128),
+and optimize s and sigma. The largest certified radius for covered
+witnesses is:
+
+```text
+           beta=0                 beta=2^-12        beta=2^-9       Johnson  capacity
+rho=1/2    0.4746 (s=19)          0.4708            0.4414          0.2929   0.5
+rho=1/4    0.7152 (s=21)          0.7110            0.6773          0.5000   0.75
+rho=1/8    0.8363 (s=22)          0.8319            0.7962          0.6464   0.875
+rho=1/16   0.8967 (s=22)          0.8927            0.8558          0.7500   0.9375
+```
+
+At rate 1/2 this is within 0.018 of the answer point 0.49219, but only
+for witnesses whose agreement set has few arcs along the chosen
+rotation. Covering all witnesses is the open problem, and the next
+section explains why the known attacks are never covered.
+
+## 63. Folds do not lower the order; rotations do (2026-10-31)
+
+### 63.1 The fold commutes with rotation
+
+**[P]** Let phi(x)=x^2 map mu_n onto mu_(n/2). Then
+phi(omega x)=omega^2*phi(x), and ord(omega^2)=n/2. In exponents
+(x=zeta^j), rotation by zeta^t is translation by t, and phi is
+reduction mod n/2. For a pair-closed set S=phi^(-1)(S_bar) and t a unit
+mod n:
+
+```text
+|S| = 2|S_bar|,   b_t(S) = 2*b_t(S_bar),   r_s(S) = 2*r_s(S_bar).       (63.1)
+```
+
+The quotient line has dimension k/2 on n/2 points (round note §187).
+So (a, rho, beta, r_s/n) are all invariant under pull-back and quotient
+of closed sets. The same holds for polyphase quotients by any mu_M.
+
+### 63.2 Folding an open set loses agreement and keeps the boundary
+
+**[P]** For a general S, the fold keeps only full pairs: P=S cap (S+n/2),
+with image P_bar. Then
+
+```text
+|P_bar| = (|S| - #singles)/2,     b(P_bar) = b(P)/2 <= b(S),
+a(P_bar) = a - #singles/n,         beta(P_bar) <= 2*beta(S).          (63.2)
+```
+
+### 63.3 Answer to the bridge question
+
+**[P for the linear cover; P for the hidden-derivative leading
+comparison]** Both interpolation thresholds depend only on (a, rho) for
+hidden derivatives, or on (a, rho, beta) for shift covers. By (63.1)
+these are invariant under folds of closed sets. By (63.2) they get no
+better under folds of open sets: a does not increase and beta does not
+decrease. **A fold step never lowers the needed derivative or shift
+order.** It lowers only n, and only for the closed part:
+
+```text
+Bad_n(l) = Bad_n^closed(l) cup Bad_n^open(l),
+Bad_n^closed(l) -> Bad_(n/2)(fold l)        (polyphase reduction, §187),
+N(n) <= N(n/2) + N_open(n) <= sum_j N_open(n/2^j)     [D, fibre one assumed]. (63.3)
+```
+
+What lowers the order is the choice of rotation. Arcs of S along
+translation by t are arcs of t^(-1)*S along translation by 1, so the
+relevant boundary is
+
+```text
+beta*(S) = min over units t of  b_1(t^(-1) S)/n,                      (63.4)
+```
+
+the least boundary over the Galois dilates of S. The fold tower moves in
+the dilation-by-2 direction of the affine group of Z/n. Rotation moves
+in the translation direction. Only the translation direction carries
+q-contact.
+
+### 63.4 Conductor separates the two regimes
+
+**[P]** If S is pulled back from conductor N, that is S=pi^(-1)(S_bar)
+with S_bar in Z/N, a proper nonempty subset, then the translation cycle
+by a unit t visits the residues mod N in the order of the N-cycle,
+repeated n/N times. So
+
+```text
+beta_t(S) = b_t(S_bar)/N >= 1/N        for every unit t.               (63.5)
+```
+
+With (62.6), a linear cover reaches only witnesses whose pulled-back
+conductor exceeds about 4(1-rho)/gamma^2, which is 2^15 at the rate-1/2
+answer point (gamma about 2^(-7)). The repository's attack families come
+from conductor 256 and have beta at least 2^(-8). They are never
+covered, consistent with their being attacks.
+
+## 64. Synthesis: two directions in the affine group (2026-10-31)
+
+### 64.1 The dictionary
+
+**[D]** The affine group of Z/n acts on exponents, and both mechanisms
+live in it:
+
+```text
+direction             group element                 role
+translation, order M  rotation by mu_M (M small)    subgroup families (A); degenerate kernels (61.3)
+translation, unit t   rotation of order n           q-contact; linear covers; n-exponent one (62.4)
+dilation by 2         Graeffe fold (non-invertible) the tower; preserves (a, rho, beta) (63.1)
+dilation by unit u    Galois conjugation            chooses the rotation, beta* (63.4)
+reflection j -> -j    dihedral families             reflection strata (Lane G G28/G29)
+```
+
+Witnesses are thereby sorted by conductor and boundary:
+
+* **Low conductor (pull-backs from N<=2^15 at the answer point):** the
+  repository's horizon census and its structured families. The user
+  states that the sporadics are fully explained at the horizon.
+* **High conductor, low boundary (62.6):** linear shift covers, with
+  n-exponent one and no input on the prime.
+* **High conductor, high boundary:** neither. Here hidden derivatives
+  apply, but only far from the threshold (§60.3).
+
+### 64.2 The induction this suggests
+
+**[C, programme]** Combine (63.3) with the sorting above. At each level
+of the tower, split the open bad witnesses into run-rich ones (counted
+by (62.4) at that level) and run-poor ones. Pair-closed witnesses
+descend. A proof of the safety half along these lines would need:
+
+```text
+(H) at the answer point, every bad witness of conductor >= 2^15
+    either has beta* < gamma^2/(4(1-rho)) or is pair-closed at some
+    level of the tower.
+```
+
+(H) is a statement about boundaries of agreement sets, and it can be
+tested exactly at small conductor: compute beta* of every bad support in
+the existing censuses (conductor 32 and 64) and compare with (62.6) at
+the matching gamma. If it fails, the high-boundary witnesses form the
+residual problem, and hybrid interpolants (shift slots at run starts,
+hidden-derivative slots elsewhere) are the next tool. Their
+leading-order comparison as a function of run density has not been
+derived.
+
+### 64.3 Owed checks
+
+1. A harness for §62: brute-force n=16, q=17 lines against (62.4), and
+   check the kernel lemma (61.3).
+2. A proof of the rank deficit of §60.4, with (56.6) replaced by the
+   rank in §59.
+3. The beta* census of §64.2.
+4. Nonlinear shift interpolants (with multiplicities) need the Frobenius
+   relation (61.1) to bound roots. That gives a degree of order q^(s-1)
+   in F_(q^n), which is useless for counting. Linear covers are the
+   counting tool.
+
+**Status.** §§60--64 are paper derivations plus scratch computations.
+Lemma 61.1, Lemma 61.2, the theorem (62.4) and Lemmas 63.1--63.2 have
+proofs above, with harnesses owed. (H) is a conjecture. Nothing is
+banked in the round note, and the prize is not proved.
+
+## 65. Regularity, energy, and where the volume argument stops (2026-10-31)
+
+### 65.1 Three kinds of support
+
+**[D]** Sort agreement (equivalently error) supports by arithmetic
+regularity in the exponent group Z/n:
+
+```text
+subgroup-periodic   Bohr set at a subgroup frequency (cosets of mu_M)   census, attacks, Conjecture A
+long-progression    Bohr set along a unit step (few arcs, §63.4)        linear shift covers, §62
+uniform             no large nontrivial Fourier coefficient            neither; this is where B lives
+```
+
+In classical terms: Archimedes for the subgroup class (exhaustion down
+the fold tower), Dirichlet and Euclid for the progression class (best
+rotation by continued fractions; three-gap theorem), and Kronecker and
+Weyl for the uniform class.
+
+### 65.2 No linear shift cover reaches uniform supports
+
+**[P, sketch]** A linear shift interpolant with an arbitrary pattern
+Sigma (|Sigma|=s, shifts of order at least k) needs at least
+D+k=((1+sigma)n+sk)/(s+1) pattern starts x with x*Sigma in S; the proof
+of (62.3) does not depend on the pattern. If S has density a and every
+nontrivial Fourier coefficient is o(n), the number of pattern starts is
+(a^s+o(1))n for every fixed Sigma, by the standard counting lemma. So a
+cover needs a^s>(1+s*rho)/(s+1). At s=2 this is a^2>(1+2*rho)/3, which
+at rate 1/2 means a>0.816, worse than Johnson (0.707). Larger s is
+worse. Uniform supports are outside every shift cover. This is a no-go
+for the mechanism, not for the prize.
+
+### 65.3 Intersecting interpolants removes R^r from the count
+
+**[P]** Let K be the space of interpolants of (62.1). Every covered
+witness at z lies in the intersection of W_z(Q) over Q in K. If that
+intersection has generic dimension 0, then the argument of §62.2 runs
+with r_0=0 and no chains:
+
+```text
+#{bad covered z} <= k*e + n*(k*e+1)/(A-k) + n.                        (65.1)
+```
+
+At n=2^20, rate 1/2, A-k=2^13 and e about 2^7, this is about 2^33.
+Positive generic dimension requires B_Z(omega^l) to vanish identically
+for some l and for every Q in K. That is a degeneracy of the line, and
+it should be tied to Conjecture A; this is not proved. The reach is
+unchanged: the interpolation bound (62.6), beta<gamma^2/(4(1-rho)), was
+already the binding limit, not the count.
+
+### 65.4 Census: the conductor-32 zero set by regularity
+
+**[T, exact on the complete set; scratch scripts reg32.py and freq.py]**
+These are the 723 280 zeros of e_7 on 14-subsets of mu_32 (round note
+§220, data `notes/o026_scripts/middle32_20261021/zeros_e7_n32_t14.npz`),
+with the §220 classes and the class-(c) mechanism labels. The control is
+200 000 random 14-subsets.
+
+*Boundary.* Minimal arcs over the 16 unit rotations: zeros have b* with
+mode 8 (6--9 for 89 %); random sets have mode 6. Bad sets do not have low
+boundary. This is expected, since (62.6) admits nothing at n=32. So the
+progression class plays no role at the horizon.
+
+*Fourier energy by 2-adic valuation of the frequency.* Mean |T^(m)|^2;
+Parseval fixes the nontrivial total at 252, about 8.13 per frequency:
+
+```text
+class        v2=0    v2=1    v2=2  | v2=3    v2=4      count
+random       8.13    8.12    8.14  |  8.14    8.14
+all zeros    4.93    6.03    6.56  | 32.39   33.94    723 280
+a anti       0.00   16.80   16.80  | 16.80   16.80     11 440
+a refl       7.25    8.51    8.54  |  8.54   16.70     79 520
+b pad        4.60    4.93    5.44  | 39.00   39.12    553 984
+b lift       4.00   10.59   13.35  | 17.08   15.69     28 032
+c free       5.56   10.78    9.11  |  8.89   22.67      9 216
+c mirror     6.66    8.18   10.14  | 10.56   18.33     30 592
+c sporadic   6.66   10.51    8.88  |  6.05   13.76     10 496
+```
+
+The window e_7 sees, through the Newton identities, exactly the power
+sums p_m with m<=7 and their Galois conjugates: the frequencies with
+v2<=2. The structured zeros (padding, the largest class) move energy out
+of these visible frequencies into the invisible ones (8, 16, 24). The
+sporadic zeros do not: their visible energy is at the random level.
+
+### 65.5 The Pythagorean identity behind it
+
+**[P]** Let H be a subgroup of Z/N of order h, with annihilator H^perp.
+For T in Z/N let n_c=|T cap c| for the cosets c of H. Projecting 1_T
+onto H-periodic functions and applying Parseval gives
+
+```text
+sum over m in H^perp     of |T^(m)|^2 = (N/h) * sum_c n_c^2,
+sum over m not in H^perp of |T^(m)|^2 = (N/h) * sum_c n_c (h - n_c).    (65.2)
+```
+
+So the energy visible outside H^perp is a sum of local Pythagorean
+defects, one per coset. It vanishes exactly when every coset is full or
+empty, and it is small exactly when few cosets are partially occupied.
+For e_7 on mu_32, H^perp={0,8,16,24}, H=4Z/32 (cosets of mu_8), and the
+visible energy is 4*sum_c n_c(8-n_c) over four residue classes mod 4.
+
+**[P]** If T is a union of mu_(2^a)-cosets with 2^a>j, then
+prod over x in T of (1+x*w) is a polynomial in w^(2^a), so e_j(T)=0. That
+is the zero-energy extreme of (65.2). The padding class is its
+perturbation: a full/empty pattern on most cosets, plus a few partial
+cosets whose pairs' squares form a core that kills the window.
+
+### 65.6 What a volume proof would be, and where it stops
+
+**[D]** Geometrically: 1_T lies on the Parseval sphere of radius
+sqrt(|T|(N-|T|)). The window splits the frequencies into a visible and
+an invisible orthogonal subspace, and (65.2) identifies the invisible
+part with coset occupancy. Zeros come in two kinds:
+
+1. **Energy-displaced zeros.** The visible component is short. Their
+   number is at most the number of sets with few partially occupied
+   cosets: an elementary count (choose the full/empty pattern, then the
+   partial cosets), and an honest volume of a spherical cap of the
+   occupancy simplex. This is the structured half, proved in closed form
+   by occupancy counting. It reproduces the families: when all
+   cosets are full or empty, the count is the binomial coefficient of
+   full cosets, as in the clique layer.
+2. **Arithmetic zeros.** The visible component has generic length, yet
+   the window vanishes exactly. Volume heuristics (local central limit
+   theorem for the visible moments) predict their number on average.
+   §186 already found that random-wave statistics overestimate them by a
+   factor of at least 7 at conductor 32. In characteristic 0 these are
+   the sporadics, which the user reports fully explained at the horizon.
+   Modulo the prize prime they are the accidents of Conjecture B.
+
+A volume argument bounds kind 1 pointwise and kind 2 only on average.
+Pointwise control of kind 2 at one prime is Conjecture B restricted to
+uniform supports, which is strictly smaller than B but still beyond the
+no-go triangle of STATE (exponential sums, rigidity, heights). The
+geometric content of this section is that the boundary between the two
+kinds is a Pythagorean identity, so the structured half closes by
+elementary occupancy counting and the arithmetic half is isolated
+exactly.
+
+### 65.7 Next
+
+1. Bank (65.2) and the occupancy count of kind 1 as an inequality,
+   counting T with sum_c n_c(h-n_c)<=tau for the subgroup H blind to a
+   given window (any conductor, any window, in particular the Hankel
+   windows of the prize lines). Check it against the §220 classes (a),
+   (b).
+2. Run the §65.4 profile on conductor 64 samples, to see whether the
+   sporadics stay at random visible energy as N grows.
+3. For kind 2 modulo p: the visible moment vector of a uniform set is
+   near-Gaussian, and the window is a fixed polynomial in it. A
+   pointwise statement would be a minor-arc estimate for that
+   polynomial at one prime. That is the circle-method form of B, and it
+   is the open problem.
+
+**Status.** §65.2, (65.1) given its hypothesis, (65.2) and the
+coset-zero lemma are proved. §65.4 is an exact census with scratch
+scripts (harness owed). §65.6 is a reading. The prize is not proved.
+
+## 66. The classical picture: MCA counts rulings of a rational normal scroll (2026-10-31)
+
+### 66.1 The shortened dual
+
+**[P, standard]** Let C=RS_k on D (|D|=n) with dual pairing <g,w>=sum_x lambda_x g(x) w(x), so that
+C^perp={g : deg g<n-k} (GRS duality). For E subset of D with |E|=e=n-A, a word w agrees with some
+codeword off E exactly when
+
+```text
+L_i^E(w) := < X^i * Lambda_E , w > = 0     for i = 0, ..., a-1,      a := A-k (the rung),   (66.1)
+```
+
+with Lambda_E=prod over x in E of (X-x). The dual codewords vanishing on E are exactly Lambda_E*g
+with deg g<a.
+
+### 66.2 Bad challenges are rulings
+
+**[P]** Fix a line u+z*v. For a locator Lambda put
+
+```text
+M(Lambda) = [ L_i(u)  L_i(v) ]_(i<a)  in  F^(a x 2),      L_i(w) = <X^i Lambda, w>,          (66.2)
+```
+
+which is linear in the coefficients of Lambda. By (66.1), E is a bad support for z exactly when
+M(Lambda_E)*(1,z)^T=0. Hence:
+
+* **M(Lambda_E)=0** means both u and v agree with codewords off E: the support is jointly explained
+  (coherent).
+* **rank M(Lambda_E)=1** with kernel (1,z) gives exactly one challenge z(E). This is the noncoherent
+  case counted by MCA.
+* **rank 2** means E is never bad.
+
+In the projective space of locators of degree e, the locus {rank M<=1} is the 2x2-minor variety of a
+2xa matrix of linear forms. When it has the expected codimension a-1 it is a rational normal scroll
+of degree a (Eagon--Northcott). Its rulings are the linear spaces
+
+```text
+R_z = { Lambda : M(Lambda)*(1,z)^T = 0 }        (codimension a),                             (66.3)
+```
+
+any two of which meet in the vertex V={M=0} (codimension 2a), the coherent locus. Let
+Sigma_e(D)={Lambda_E : |E|=e} be the split set (Vieta image of the e-subsets of the domain). Then
+
+```text
+q * eps_mca(line) = #{ z : the ruling R_z meets Sigma_e(D) outside the vertex V }.          (66.4)
+```
+
+**The prize is the statement that, at rung a*=8193, no line's scroll has more than q*2^(-128)
+rulings meeting the split set off the vertex.** Everything else is bookkeeping.
+
+### 66.3 The known results in this picture
+
+**[D, each item checked against the cited sections]**
+
+* **The REM frontier.** The scroll has codimension a-1 and each ruling codimension a. If split points
+  were in general position, about C(n,e)/q^(a-1) of them would lie on the scroll, on
+  min(q, C(n,e)/q^(a-1)) rulings. The budget q*2^(-128) is crossed at
+  a about log2 C(n,e)/log2 q + 1, which for e about n/2 is the REM rung (about 4115 at the prize,
+  route-B note). The answer point 8193 lies one bracket above, where the structured families live
+  (ratio about 2, as in the crystal frontier).
+* **Structured families are sub-scrolls.** Locators of mu_M-coset unions are polynomials in X^M, a
+  linear subspace. The scroll meets it in the scroll of the quotient line at level n/M: this is the
+  polyphase reduction (§187) and pull-back monotonicity, read as linear sections. Coset-union split
+  points are therefore not in general position: they fill whole sub-scrolls, and that is the
+  attack.
+* **Linear shift covers (§62)** bound the split points whose E has long runs along a rotation: on
+  those, the locator equations reduce to a degree-1 cover, so few rulings are hit.
+* **The energy identity (65.2)** says which linear sections are blind to which windows: the
+  invisible frequencies are those of the subgroups whose sub-scrolls the window cannot see.
+
+### 66.4 What a classical proof would have to be
+
+**[D]** A classical geometric proof of the safety half is a Bezout-type theorem for split points:
+
+```text
+(SB) For every line, the split points of Sigma_e(D) on its scroll, off the vertex, meet at most
+     q*2^(-128) rulings, beyond those accounted for by the sub-scrolls of subgroups
+     (the families) at rung a*.
+```
+
+Three classical tools stop short of (SB), each for a precise reason:
+
+1. **Bezout and dimension counting** (degree a, codimension a-1) bound the points of a variety, not
+   of a finite grid image on it. The grid form (points of D^e on a variety of dimension r and degree
+   delta number at most delta*n^r) gives a saving of n^(-(a-1)) where (SB) needs q^(-(a-1)). With
+   n=2^20 and q=2^255, that misses by 235*(a-1) bits.
+2. **Interpolation covers** (hidden derivatives, shifts) reach only supports with exploitable
+   structure (§§60--65). The uniform supports are outside them (§65.2).
+3. **Averaging over primes** proves (SB) for almost every prime (round note §183), never at the
+   given one.
+
+The factor q^(-(a-1)) in (SB) is arithmetic: whether a split point lies on a ruling is a congruence
+modulo the prize prime. A proof by incidence, dimension and degree alone is valid uniformly for all
+primes of the same size, so it would prove (SB) at every such prime at once. Classical geometry can
+deliver that only if (SB) holds at the worst prime of the size, which nobody has established. This is
+the precise sense in which the remaining step is Conjecture B, restricted (§65) to uniform supports.
+
+### 66.5 The classical result that does hold
+
+**[P]** Combining 66.2 with §62 and §65:
+
+1. Coherence is the vertex of the scroll, so joint explanation is a linear condition (classical: a
+   point on every ruling).
+2. Structured families are the split points of subgroup sub-scrolls, counted exactly by the quotient
+   (pull-back monotonicity).
+3. Split points whose supports are long-run sets along some unit rotation meet at most
+   k*e+n*R^r*[(k*e+1)/(A-k)+1] rulings (62.4), and at most k*e+n*(k*e+1)/(A-k)+n under the
+   generic-point hypothesis of §65.3.
+
+The open piece is the split points of uniform supports, the step (SB) above.
+
+**Status.** 66.1--66.2 are classical and proved; 66.3 is a reading consistent with the route-B note
+and round note §187; 66.4 states the remaining step and why incidence geometry alone does not reach
+it. The prize is not proved.
