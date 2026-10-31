@@ -8119,3 +8119,2306 @@ using proof randomness that preserves every adversarial endpoint.
 It also quantifies why a low-order replica truncation may be unable
 to close. The cumulative estimate (47.7), or a stronger resummation
 or trial-pressure version, remains unproved in the prize window.
+
+## 48. Framework selection and an unconditional resummation (2026-10-29)
+
+### 48.1 What the two-part programme does and does not establish
+
+**[D]** The structured/arithmetic split is a useful proof architecture:
+control the characteristic-zero configurations, then control additional
+incidences at the actual characteristic and prime ideal. It becomes a
+sufficient two-conjecture reduction only after stating the two bounds,
+their uniform quantifiers, their budgets, and the theorem assembling them.
+It is not a universal decomposition of every code or protocol.
+
+The CA connection in §§45--47 is an exact boundary-state counting
+representation. We have not constructed a reduction to or from the
+[Rule 30 prize problems](https://rule30prize.org/), which concern the
+center column from a particular initial condition. In particular those
+open problems are not additional assumptions needed for our certificates.
+
+Likewise the spin-glass representation permits rigorous finite-sum
+identities, interpolation, fractional moments, and variational bounds.
+It does not establish the Gaussian covariance, disorder law, overlap
+identities, or limiting hypotheses needed to import the Parisi formula
+or ultrametricity theorems. The signed remainder in §33 is the transfer
+test. The exact arithmetic matrix must survive that test.
+
+### 48.2 Resum the replica series by concavity
+
+**[P, paper derivation]** Keep the setup and exclusions of §47: a fixed
+line L with N_L>0 and Q_m>0, a random ordered dual basis, and 0<theta<1.
+Set d=m-j and
+
+```text
+kappa_d=(q^(d-1)-1)/(q^d-1),
+alpha_j=sum_z nu_j(z)*Y_L(z)/Z_j(z).
+```
+
+Terms with Z_j(z)=0 have nu_j(z)=0 and are omitted. These definitions
+retain the fully valid witnesses, which survive every subsequent row.
+For the next random row w, let
+
+```text
+R_j(w)=Q_(j+1)/Q_j=sum_z nu_j(z)*p_(z,w)^theta.
+```
+
+Apply concavity of x^theta to the joint probability space of z,w.
+Using the exact first-rank moment from §47.2 gives
+
+```text
+E_w R_j(w)
+ <= (E_w sum_z nu_j(z)*p_(z,w))^theta
+ = [kappa_d+(1-kappa_d)*alpha_j]^theta.       (48.1)
+```
+
+Convexity of -log then yields the conditional cavity loss
+
+```text
+E_w log(Q_j/Q_(j+1))
+ >= -theta*log[kappa_d+(1-kappa_d)*alpha_j].  (48.2)
+```
+
+This inequality sums the full survival-fraction dependence without a
+finite replica cutoff. It therefore avoids the truncation ceiling
+(47.8); that ceiling still applies to the particular truncated
+certificate (47.7). There is no contradiction and no new rank-distribution
+assumption. Concavity can, however, lose information about heterogeneity.
+
+A stronger bound retaining the challenge-resolved zero-residual masses
+is available by applying concavity separately for each z:
+
+```text
+E_w R_j(w)
+ <= sum_z nu_j(z)*[kappa_d+(1-kappa_d)*Y_L(z)/Z_j(z)]^theta
+ <= [kappa_d+(1-kappa_d)*alpha_j]^theta.       (48.3)
+```
+
+Use the middle expression in -log whenever it can be bounded more
+effectively. No independence between different challenges is asserted.
+
+### 48.3 The remaining inequality is posterior control
+
+**[P, paper derivation]** Telescoping (48.2) along the flag gives
+
+```text
+log(M_L/q) <= log(Q_m/q)
+ <= theta*log N_L
+  + theta*E_flag sum_(j=0)^(m-1)
+        log[kappa_(m-j)+(1-kappa_(m-j))*alpha_j].       (48.4)
+```
+
+Consequently a sufficient lambda_MCA-bit certificate, uniform in L, is
+
+```text
+inf_L {E_flag sum_j
+       -log[kappa_(m-j)+(1-kappa_(m-j))*alpha_j]
+       -log N_L} >= lambda_MCA*log(2)/theta.           (48.5)
+```
+
+This is conditional only at the step of proving its numerical lower
+bound. Equations (48.1)--(48.4) are unconditional finite inequalities.
+For example, deterministic bounds alpha_j<=A_j(L)<=1 valid at every
+reachable flag give
+
+```text
+M_L/q <= N_L^theta * product_j
+  [kappa_(m-j)+(1-kappa_(m-j))*A_j(L)]^theta.           (48.6)
+```
+
+The trivial A_j=1 gives no contraction. The unavailable estimate is
+precisely how quickly true witnesses take over the posterior after
+false witnesses are eliminated. The quantities Y_L already encode the
+hard endpoint; merely defining alpha_j is not an independent bound.
+In physics language this is posterior condensation along constraint
+revelation. Here that phrase describes an observable; it supplies no
+theorem about its value. At d=1, kappa_d=0, so a small-survival assertion
+cannot silently discard the zero-residual mass.
+
+The most useful combined framework is therefore exact finite-field
+constraint counting, a trial measure or positive boundary potential,
+and a proved interpolation/cavity loss. Structured clusters can be
+charged collectively. Arithmetic rank drops must remain in the same
+state or be bounded uniformly at the specified prime. A typical-instance
+or average-prime calculation cannot replace that last quantifier.
+
+### 48.4 Beyond Johnson: distinguish the existing theorem from our target
+
+**[D, literature status checked 2026-10-29]**
+[Harsha--Kumar--Saptharishi, Theorems 1.1--1.2](https://arxiv.org/html/2610.08610v1)
+present capacity-approaching list decoding and proximity gaps for
+arbitrary prescribed RS evaluation sets in large characteristic
+(their statements assume p>k). These are fixed-slack, asymptotic
+guarantees, not a certificate for our exact prize parameters.
+
+The abstract of
+[Dao--Kominers--Thaler 2026/2056](https://eprint.iacr.org/2026/2056)
+reports an explicit first-derivative agreement threshold a_1(rho)<sqrt(rho),
+with list size O_rho(n/eta^2) and MCA error O_rho(n^2/(q eta^4)) at
+agreement a_1(rho)+eta, in sufficiently large characteristic. The PDF
+fetch was blocked in this pass; no exact constants or characteristic
+cutoff have been independently audited here. This is the direct
+comparison target for a useful unconditional bound.
+
+[Dao--Kominers--Thaler--Zheng, TR26-237](https://eccc.weizmann.ac.il/report/2026/237/)
+give binary-field counterexamples to a general beyond-Johnson proximity
+gap claim. Thus no conclusion covering all hash-based SNARKs follows
+from the large-characteristic results or the physics representation.
+
+**[P, conditional protocol arithmetic]** If a proved bound yields a
+protocol algebraic term A(delta) and the established protocol reduction
+gives A(delta)+(1-delta)^t, then security target 2^(-lambda) requires
+
+```text
+A(delta)<2^(-lambda),
+t >= ceil(log(1/(2^(-lambda)-A(delta)))/(-log(1-delta))).
+```
+
+For example, a certified A(delta)<=C(rho)*n^2/(q*eta^4) would require
+q>C(rho)*n^2*2^lambda/eta^4 before query amplification can help. List,
+round-composition, and commitment terms must be included where the
+actual reduction requires them. The certified delta* is the supremum
+of radii satisfying the entire budget, as in §44; it is neither the
+minimum distance nor a universal spin-glass transition.
+
+**Status.** A full-series cavity inequality has been proved on paper;
+the uniform posterior estimate (48.5) is open. Existing literature
+already supplies beyond-Johnson results under characteristic and slack
+conditions. Our exact prize certificate and its arithmetic estimates
+remain unproved. No experiments or new formal verification were run.
+
+## 49. An optimal two-moment cavity bound and its projective order parameter (2026-10-29)
+
+### 49.1 A finite variational lemma
+
+**[P, paper derivation]** Let X be any random variable in [0,1],
+0<theta<1, c=E X, and u=E X^2. Thus c^2<=u<=c. Define
+
+```text
+F_theta(1,1)=1.
+For c<1:
+  a=(c-u)/(1-c),
+  pi=(u-c^2)/(1-2c+u),
+  F_theta(c,u)=pi+(1-pi)*a^theta.                     (49.1)
+```
+
+Here 0<=a<=c<1, 0<=pi<=1, and 0^theta=0. Then
+
+```text
+E X^theta <= F_theta(c,u) <= c^theta.                (49.2)
+```
+
+Moreover F_theta is the OPTIMAL upper bound knowing only c and u:
+the random variable supported at a and 1, with mass pi at 1,
+has exactly these moments and attains (49.2)'s first bound.
+In particular
+
+```text
+F_theta(c,c^2)=c^theta,    F_theta(c,c)=c.            (49.3)
+```
+
+**Proof.** The endpoint c=1 is deterministic. For c<1 and a>0,
+let P be the quadratic interpolant with
+
+```text
+P(a)=a^theta,  P'(a)=theta*a^(theta-1),  P(1)=1.
+```
+
+The third derivative of f(x)=x^theta is positive on (0,1].
+The Hermite interpolation remainder has the sign of
+(x-a)^2*(x-1), hence f(x)<=P(x) for x in (0,1].
+Continuity includes x=0. Therefore E f(X)<=E P(X).
+The two-point law described above has mean c and second moment u:
+its second moment is c-(1-c)*a=u. As P and f agree on its
+support, E P(X)=F_theta(c,u). Jensen on this law proves the
+second inequality in (49.2). If a=0 then u=c, so
+E[X(1-X)]=0 and X is supported on {0,1}; the bound is exact.
+This also covers c=u=0. The endpoint a=0 does not require a
+quadratic with finite derivative at zero. QED.
+
+This is an explicitly signed finite variational bound. It needs no
+Gaussian disorder, limiting free energy, or replica-symmetry ansatz.
+Optimality concerns the two-moment information, not all information
+available from the actual code.
+
+### 49.2 Apply the lemma to one syndrome row
+
+**[P, paper derivation]** At a reachable state W_j of §47, fix a
+challenge z with Z_j(z)>0. Let p_z(w) be its survival fraction for
+the next uniform nonzero residual functional. Compute
+
+```text
+c_z=E_w p_z(w),      u_z=E_w p_z(w)^2.
+```
+
+These are EXACTLY the one- and two-replica rank probabilities,
+without a truncation of the binomial series. Consequently
+
+```text
+E_w[Q_(j+1)/Q_j | W_j]
+ <= F_j := sum_z nu_j(z)*F_theta(c_z,u_z).            (49.4)
+```
+
+Separate challenge-wise application is at least as strong as
+applying the same lemma after mixing z and w: both moments of
+that mixture are known, and its extremal two-point bound is an
+upper bound for the mixture of the challenge-wise extremal laws.
+
+For comparison with §48, F_theta(c_z,u_z)<=c_z^theta.
+Thus (49.4) improves or matches the challenge-resolved concavity
+bound (48.3). It uses a different, globally valid majorant, rather
+than the first two terms of a positive-series truncation. The
+finite-cutoff ceiling (47.8) does not apply to this majorant.
+
+### 49.3 The second replica is exact projective concentration
+
+**[P, paper derivation]** Let d=m-j>=2. Under the current uniform
+fiber measure mu_(j,z), write
+
+```text
+alpha_z = Pr[v=0],
+b_z(ell) = Pr[v is nonzero and span(v)=ell],
+beta_z = sum_(ell in projective(W_j^perp)) b_z(ell)^2,
+v_d = (q^d-1)/(q-1),
+kappa = (q^(d-1)-1)/(q^d-1),
+g_2 = (q^(d-2)-1)/(q^d-1).
+```
+
+Two independent residuals have rank zero with probability alpha_z^2,
+rank one with probability 2*alpha_z*(1-alpha_z)+beta_z, and rank two
+with the remaining probability. Hence
+
+```text
+c_z = alpha_z+(1-alpha_z)*kappa,
+u_z = alpha_z^2
+    + kappa*[2*alpha_z*(1-alpha_z)+beta_z]
+    + g_2*[(1-alpha_z)^2-beta_z].                     (49.5)
+```
+
+Subtracting c_z^2 gives the especially simple identity
+
+```text
+Var_w p_z(w)
+ = q^(d-2)*(q-1)/(q^d-1)
+       *[beta_z-(1-alpha_z)^2/v_d].                 (49.6)
+```
+
+The bracket is nonnegative by Cauchy--Schwarz. It is exactly the
+excess collision probability of nonzero residual directions above
+the uniform-projective baseline. No independent-entry or isotropy
+assumption was used. At d=1 every nonzero functional has kernel zero,
+so p_z(w)=alpha_z deterministically, c_z=alpha_z, u_z=alpha_z^2.
+
+Two limiting examples clarify the sign of the cluster correction:
+
+* If alpha_z=0 and all nonzero residual mass is on one projective
+  direction, p_z(w) is 0 or 1. Then c_z=u_z=kappa and the exact
+  fractional survival is kappa, rather than the looser kappa^theta.
+* If alpha_z=0 and nonzero residual mass is uniform over all v_d
+  projective directions, every w sees survival kappa. Then
+  u_z=c_z^2 and the exact fractional survival is kappa^theta.
+
+Thus clustering can HELP eliminate entire challenge fibers. It is
+not correct to treat every cluster as a safety loss. The zero-residual
+atom is different: it survives every row and can obstruct contraction.
+These examples describe possible residual measures, not asserted
+properties of the STARK configuration.
+
+For fixed c_z, the extremal upper bound decreases as the supplied
+second moment u_z increases. One can see this without differentiation:
+the quadratic majorant in the proof has nonpositive quadratic
+coefficient, so increasing u can only lower the optimum dual bound.
+Thus a certified LOWER bound on beta_z, with alpha_z fixed, can
+improve the cavity upper bound. Approximate inputs still need a
+proved envelope over all admissible (alpha_z,beta_z); estimates of
+the two coordinates cannot be substituted with arbitrary signs.
+
+### 49.4 Reveal whole blocks: the same theorem uses only ranks
+
+**[P, paper derivation]** Instead of one row, choose uniformly a
+b-dimensional subspace A of the residual dual, 1<=b<=d, and impose
+all its constraints. For h replicas whose residual span has
+dimension s, their common survival probability is
+
+```text
+g_(d,b)(s) = GaussianBinomial(d-s,b;q)
+                         /GaussianBinomial(d,b;q),   (49.7)
+```
+
+with numerator zero if b>d-s. This counts the b-subspaces of the
+annihilator of that residual span. For b=1 it is (47.3).
+
+In (49.4), replace c_z,u_z by the first two moments computed from
+g_(d,b) and the current rank-zero/one/two distribution. This gives
+a valid block bound F_(W,b). In particular it permits blocks with
+strong contraction to compensate for other blocks with little loss.
+For b=d the block is the entire residual dual and survival is
+deterministic p_z=Y_L(z)/Z_j(z); this is exact but does not make
+the endpoint count easier to bound.
+
+Block size may depend on the current state. At each choice the
+distribution over the next subspace is uniform as specified, and
+after at most m rows of total dimension the endpoint is the same
+Q_m for every proof path. This is proof randomness at fixed H and L.
+
+### 49.5 A general closing certificate, and what is still missing
+
+**[P, paper derivation]** For any such finite block policy, let S_t
+be its current constraint state and F_t=F_(S_t,b_t). On a line with
+Q_m>0 all ratios and bounds used below are positive. Jensen and
+(49.4) imply
+
+```text
+log(M_L/q)
+ <= theta*log N_L + E_policy sum_t log F_t.           (49.8)
+```
+
+Thus the single cumulative condition
+
+```text
+inf_L { E_policy sum_t [-log F_t] - theta*log N_L }
+                                      >= lambda_MCA*log 2       (49.9)
+```
+
+is sufficient. No positive contraction at every individual step is
+assumed, no line is averaged away, and no attack families are listed.
+
+There is also a direct positive-potential formulation. Seek V_L(S)>=0
+with V_L(S_terminal)>=1 and
+
+```text
+E_A [ (Q_(S+A)/Q_S)*V_L(S+A) | S ] <= V_L(S).        (49.10)
+```
+
+Then Q_S*V_L(S) is a supermartingale and the endpoint is independent
+of the proof path, so
+
+```text
+M_L/q <= Q_m/q <= N_L^theta*V_L(S_initial).           (49.11)
+```
+
+A uniform bound N_L^theta*V_L(S_initial)<=2^(-lambda_MCA)
+therefore closes this component. The two-moment bound (49.4) can
+verify (49.10) when an appropriate upper envelope for the successor
+potential is available. Unweighted survival moments alone do not
+control their correlation with an arbitrary successor potential.
+
+The boundary state can be exact, but a useful proof must give an
+explicit potential with an inequality justified by accessible code
+structure. Defining V from the unknown endpoint would be circular.
+Similarly, (49.9) is not established merely by expressing its inputs
+as ranks. The open work is a uniform bound on their evolution, or a
+potential proving it, with constants strong enough for the prize.
+
+**[D, programme]** This is the general framework to pursue: block
+cavity interpolation with an optimal two-moment variational bound,
+using zero-residual mass and excess projective concentration as local
+observables. Fold geometry and prime-dependent dependencies both enter
+the same actual rank law. Its next proof target is (49.10), rather
+than an assumed ultrametric classification. The Rule 30 dictionary
+already in conditional note §9.16 and the paper remains relevant to
+the distinction between average laws and the fixed arithmetic object;
+it is richer than the CA boundary representation alone.
+
+**Status.** The variational lemma, exact projective variance, block
+rank formula, and conditional certificate are proved on paper. No
+uniform potential satisfying the prize budget has been proved. The
+prize remains open in this repository. No experiments or new Lean
+verification were performed.
+
+## 50. Backtrack: the missing estimate, and a stronger geometric counting lemma (2026-10-29)
+
+### 50.1 The cavity potential has not closed the problem
+
+**[P, diagnostic identity]** For the fixed line and fixed endpoint of
+§49, the least possible nonnegative potential satisfying (49.10) and
+the terminal condition is
+
+```text
+V_*(S)=Q_m/Q_S.                                      (50.1)
+```
+
+Indeed every admissible potential obeys Q_S V(S)>=Q_m by iterating
+its inequality from S to the deterministic endpoint. Conversely
+(Q_(S+A)/Q_S)*V_*(S+A)=Q_m/Q_S for every successor, so V_* attains
+equality. Likewise every complete reveal path has exactly
+
+```text
+sum_t log(Q_(S_t)/Q_(S_(t+1)))=log(q*N_L^theta/Q_m).
+```
+
+Thus an unrestricted optimization over potentials is the original
+endpoint counting problem. The inequalities in §§47--49 remain valid,
+but no independently bounded potential or posterior profile was
+constructed. Their existence alone is not evidence of a closing proof.
+
+There is a further limitation on the two-moment compression. If
+c^2<=u<c with c>0, its extremal law in §49 is supported on two
+STRICTLY POSITIVE values (one value when u=c^2). Therefore those
+moments cannot force any positive probability that a whole fiber
+dies. Correspondingly F_theta(c,u)->1 as theta->0. The endpoint
+u=c is different: then the law is Bernoulli. This explains why an
+optimal moment bound can still discard precisely the occupancy
+information needed for a sharp bad-challenge count.
+
+**[D, backtrack decision]** Retain §§47--49 as conditional tools.
+Stop treating "find a potential" as a completed reduction in difficulty.
+Return to §29's geometric cover, where dimension and degree can be
+bounded by a separate algebraic construction. A useful improvement
+there can be proved without knowing the endpoint.
+
+### 50.2 Correct the all-line scope before attempting assembly
+
+**[X, scope correction to the earlier strategy]** Model-line
+Conjecture B plus the model fold recursion is not established to
+imply safety for all adversarial lines. The source itself retracts
+that implication in conditional note §4 and replaces it in
+[§9.45](CONDITIONAL_THEOREM_20261022.md#945-the-lifting-lemma-every-line-over-f_p-is-a-characteristic-0-line-or-an-elimination-accident-4-restated-for-every-line-2026-10-25-p-for-the-lemma-theorem-1-and-corollary-2-x-on-4-d-for-the-readings).
+Its replacement requires characteristic-zero extremality over ALL
+lines, an all-line descent clause, and control of exceptional
+specialization at the named prime. Grouping these into "structure"
+and "primes" does not prove the missing coverage or descent clause.
+The Rule 30 dictionary does not supply those clauses either.
+
+### 50.3 Count rich isolated points by incidence, not by cut sequences
+
+**[P, paper derivation]** Work over the algebraic closure of any field.
+Fix distinct evaluation points x_1,...,x_n, 1<=k<n, and arbitrary
+words f_1,f_2. In affine space with coordinates (z,c_0,...,c_(k-1)),
+let the n agreement hyperplanes be
+
+```text
+H_i: sum_(j=0)^(k-1) c_j*x_i^j=f_1(i)+z*f_2(i).
+```
+
+Fix an INTEGER agreement threshold k+1<=A<=n. Let W be the set
+of points lying on at least A of these hyperplanes for which the
+intersection of ALL their agreement hyperplanes is a single point.
+These are exactly the noncoherent witness points of §29.5. In
+particular W is finite, since each such point is isolated by a
+subset of the finite hyperplane arrangement.
+
+Write
+
+```text
+m=n-k,               R=(n-k+1)/(A-k+1).
+b_0=1,               b_d=m*R^(d-1) for d>=1.         (50.2)
+```
+
+For EVERY affine algebraic variety V, if D_d is the sum of degrees
+of its distinct irreducible components of dimension d, then
+
+```text
+|W intersect V| <= sum_d D_d*b_d.                    (50.3)
+```
+
+No generic position assumption on V or the words is needed. Degree
+here is the degree of the projective closure; the standard hyperplane
+section inequality bounds the sum of component degrees of a proper
+section by the original degree.
+
+**Proof.** It suffices to treat an irreducible component V of degree D
+and dimension d. Let c be the number of H_i containing V identically.
+Any k distinct agreement equations solve the k coefficients uniquely
+as affine functions of z, by Vandermonde inversion. Their intersection
+is therefore an affine line.
+
+If d>=2, necessarily c<=k-1. Every point of W intersect V belongs
+to at least A-c hyperplanes which do NOT contain V. Each such proper
+section has dimension d-1 and cumulative degree at most D. Induction
+and incidence double counting give
+
+```text
+(A-c)*|W intersect V| <= (n-c)*D*b_(d-1).
+```
+
+Since A<=n, the ratio (n-c)/(A-c) increases with c, and consequently
+is at most R when c<=k-1. This proves the induction step d>=2.
+
+For d=1 and c<=k-1, the same incidence count with zero-dimensional
+sections gives |W intersect V|<=D*R. Since A>=k+1,
+R<=(m+1)/2<=m, which gives the claimed D*b_1.
+
+For d=1 and c>=k, V is the entire affine line cut out by some k
+agreement equations, and D=1. A point of W on this line must lie
+on at least one H_i which does not contain the line: otherwise its
+full agreement intersection would contain the line, contradicting
+the definition of W. Each of the n-c remaining hyperplanes meets
+the line in at most one point. Thus |W intersect V|<=n-c<=m.
+Finally a zero-dimensional component contributes at most its degree.
+Summing over components, with overcounting harmless, proves (50.3).
+QED.
+
+The exceptional final line is where a coherent polynomial pencil can
+live. The proof pays at most n-k for its noncoherent intersections;
+all higher-dimensional steps pay the agreement ratio R. It does not
+classify which pencils or witness families occur.
+
+### 50.4 The scalar-list version and explicit cover budgets
+
+**[P, paper derivation]** For a fixed received word, work instead in
+coefficient space with no z coordinate. Any k agreement hyperplanes
+intersect in a single point. Thus EVERY positive-dimensional component
+has c<=k-1, and the same induction starts at b_0=1 without a special
+line case. If a scalar-list cover has cumulative degree L_d in
+dimension d, then
+
+```text
+list size <= sum_d L_d*R^d.                          (50.4)
+```
+
+Suppose, uniformly over the actual adversarial words and lines, an
+independent construction covers the noncoherent witnesses outside
+at most E challenge values by a variety of dimension at most s>=1
+and cumulative degree D. Then (50.3) yields
+
+```text
+M_L <= min(q, E + D*(n-k)*R^(s-1)).                  (50.5)
+```
+
+If the scalar-list cover has dimension at most s_list and cumulative
+degree D_list, then L_1<=D_list*R^s_list. The elementary two-interleaved
+bound L_2<=L_1^2 remains available where the protocol needs it.
+All cover existence and characteristic hypotheses must be supplied
+separately; (50.3)--(50.4) themselves work in every characteristic.
+
+This improves the cover-to-count conversion in (29.11), which charged
+D*sum_(j<=s) n^j by counting cut sequences. It uses the multiplicity
+of incidences at each rich point. No novelty relative to the pruning
+literature is asserted here.
+
+For the MCA allocation epsilon=2^(-lambda), E<q*epsilon and
+
+```text
+log_2 D + log_2(n-k) + (s-1)*log_2 R
+                      <= log_2(q*epsilon-E)         (50.6)
+```
+
+are sufficient. With error radius r=floor(n*delta), A=n-r, the ratio
+is exactly R=(n-k+1)/(n-k-r+1), provided r<=n-k-1.
+This retains finite rounding, the actual field, and every prefactor.
+
+For scale only, at n=2^20, k=n/2 and A=k+8193, R is approximately
+64. With E=0, the cover costs about
+log_2 D + 19 + 6*(s-1) bits. This is an analytic reading of (50.6),
+not a cover construction or a certified prize answer point.
+
+### 50.5 Where this genuinely moves the proof, and where it stops
+
+**[P]** Taking V to be the whole ambient space gives unconditional,
+usually coarse bounds
+
+```text
+M_L <= min(q, (n-k)*R^k),
+L_1 <= R^k.                                         (50.7)
+```
+
+Their exponential cost at large k does not close the intended prize
+parameters. Their role is to make the missing improvement explicit:
+replace ambient dimension k+1 by a small dimension s while keeping
+the cumulative degree D and exceptional count E within (50.6).
+
+**[D, next algebraic task]** Use an independently constructed
+interpolating differential equation or other bounded-complexity
+constraint to supply that cover. Audit its finite (E,D,s) bounds,
+its characteristic restrictions, and its coverage of exact
+noncoherent supports. The hidden-derivative literature cited in
+§48.4 is an actual source of such constructions; no admissible
+numerical triple for our target has been established here.
+
+This backtrack leaves a stronger proved geometric counting lemma
+and removes the unsupported suggestion that the cavity formulation
+or model-line B was already a route closing all lines. A cover
+defined as the set of unknown witnesses would again be circular;
+its small complexity must come from the algebraic construction.
+
+**Status.** No closing proof. The all-line scope correction is
+inherited from the repository's existing retraction. Equations
+(50.3)--(50.7) are proved on paper; a sufficiently small uniform
+cover and the exact prize frontier remain open here. No experiments
+or new formal verification were performed.
+
+## 51. Entropy--Brascamp--Lieb: an exact dependency cost, and the limit of a Sanov shortcut (2026-10-29)
+
+### 51.1 The literature inequality that survives the transfer test
+
+**[D, primary sources checked]**
+[Carlen--Cordero-Erausquin](https://arxiv.org/abs/0710.0870)
+establish the duality between Brascamp--Lieb inequalities and entropy
+subadditivity, including optimal constants. For finite abelian groups,
+[Christ, Theorem 1.1](https://arxiv.org/pdf/1307.8442)
+identifies the optimal functional constant by a maximum over subgroups.
+These results supply an applicable finite inequality without a Gaussian
+or random-code hypothesis. The derivation below spells out what it
+counts in our setting; it does not assert a new version of those theorems.
+
+Let G be a finite abelian group, B_i:G->G_i homomorphisms, and
+0<s_i<=1. Define
+
+```text
+K_s = max_(U subgroup G)
+          [log|U| - sum_i s_i*log|B_i U|].            (51.1)
+```
+
+The finite-group theorem says that exp(K_s) is the optimal constant
+in the corresponding multilinear norm inequality. Its entropy form is
+
+```text
+H(X) <= sum_i s_i*H(B_i X) + K_s                    (51.2)
+```
+
+for EVERY distribution X on G. For G=F_p^d and F_p-linear maps,
+
+```text
+K_s = log(p)*max_(U <= F_p^d)
+          [dim U - sum_i s_i*dim B_i U].             (51.3)
+```
+
+For extension fields, (51.1) remains valid with all additive
+subgroups; equivalently use underlying F_p-subspaces and log p.
+One must not silently replace that maximization by F_q-subspaces.
+
+**[P, finite entropy deduction from the cited theorem]** Let nu_i
+be the law of B_i X. Apply the functional theorem to f_i=nu_i^s_i;
+their required norms are one. The finite Gibbs inequality gives
+
+```text
+H(X) + E log product_i nu_i(B_i X)^s_i
+ <= log sum_(x in G) product_i nu_i(B_i x)^s_i <= K_s.
+```
+
+The left side is H(X)-sum_i s_i H(B_i X), proving (51.2).
+Zero marginal probabilities are handled on the support of X.
+Uniform X on a maximizing subgroup attains the entropy constant.
+
+The directly related energy--entropy inequality, for real functions
+phi_i on G_i, is
+
+```text
+log sum_(x in G) exp(sum_i phi_i(B_i x))
+ <= K_s + sum_i s_i*log sum_(y in G_i) exp(phi_i(y)/s_i).
+                                                               (51.4)
+```
+
+Its left side is a finite free energy. Its right side consists of
+local partition functions plus an EXACT dependency cost K_s. The
+cost increases when common directions are poorly seen by the maps.
+All quantities concern the actual maps over the actual field.
+
+### 51.2 Apply it to occupied challenges, with witness entropy removed
+
+**[P, paper derivation]** Fix any RS code on distinct x_i, any line
+f_1+z f_2, and integer radius r. Suppose its noncoherent bad-challenge
+set has size M>0. For each bad z let Y(z) be the number of nearby
+polynomials with noncoherent exact agreement support. Choose Z
+uniformly among bad challenges, then choose the polynomial C
+uniformly among its Y(Z) witnesses. Regard X=(Z,coeff(C)) as a
+random variable on the additive group G=F_q^(k+1), and set
+
+```text
+B_i(z,c)=sum_(j=0)^(k-1) c_j*x_i^j - z*f_2(i),
+alpha_i=Pr[B_i X != f_1(i)],
+h_q(t)=-t log t-(1-t) log(1-t)+t log(q-1).
+```
+
+Every sampled witness has at most r errors, hence sum_i alpha_i<=r.
+The elementary entropy bound for a variable with a specified atom
+of mass 1-alpha_i is H(B_i X)<=h_q(alpha_i). The chain rule and
+(51.2) therefore give the family-free inequality
+
+```text
+log M
+ <= K_s + sum_i s_i*h_q(alpha_i)
+                 - (1/M)*sum_(z bad) log Y(z).        (51.5)
+```
+
+The last term subtracts witness multiplicity exactly: the left side
+counts occupied challenges, not configurations. No distribution of
+the adversary, no generic rank, and no ultrametricity were assumed.
+The distribution used to prove the inequality exists for every fixed
+line; using it in a certificate still requires bounds on its marginals.
+
+One unconditional relaxation drops the nonnegative subtraction and
+maximizes sum_i s_i h_q(alpha_i) subject to alpha_i in [0,1] and
+sum_i alpha_i<=r. This is an explicit concave optimization problem.
+For equal weights s_i=s and r/n<=1-1/q it is at most s*n*h_q(r/n).
+The exact rank cost K_s must still be bounded uniformly in f_2.
+
+Equation (51.5) is a valid entropy-versus-dependence inequality.
+It is not yet a useful numerical prize bound: the relaxed marginal
+entropy is generally extensive, and the witness subtraction can
+vanish when every bad challenge has just one witness.
+
+### 51.3 Why plain coordinate entropy is not enough
+
+**[P, paper derivation]** On any dimension-h MDS code C in F_q^n,
+every h coordinates determine the entire codeword. For any law nu
+on C and any h-subset I,
+
+```text
+H_nu(X)=H_nu(X_I)<=sum_(i in I) H_nu(X_i).
+```
+
+Averaging over I proves
+
+```text
+H_nu(X) <= (h/n)*sum_i H_nu(X_i).                    (51.6)
+```
+
+With U_C uniform on C and U_q uniform on F_q, this is equivalently
+
+```text
+D_KL(nu || U_C) >= (h/n)*sum_i D_KL(nu_i || U_q).
+                                                               (51.7)
+```
+
+The coefficient h/n cannot be replaced by 1 uniformly: for a
+point mass on a codeword the two sides before the coefficient are
+h log q and n log q. This obstruction persists for a nonzero word.
+
+Using the finite Gibbs variational identity, (51.6) gives, for any
+strictly positive f:F_q->R,
+
+```text
+log E_(X uniform C) product_i f(X_i)
+ <= h*log E_(v uniform F_q) f(v)^(n/h).               (51.8)
+```
+
+This is a rigorous product-test bound, but it only uses the MDS
+property. It has no way to distinguish different RS evaluation
+domains with that same property. For the positive odd-sector tilt
+f(v)=1+kappa*cos(2*pi*v/p), it need not give the polynomial bound
+needed in the model-line programme. A stronger bound must use the
+particular tilt, additional algebraic relations, or controlled
+conditioning, rather than assert full product-measure entropy.
+
+### 51.4 A full Sanov bound is too strong, even for a positively tilted type
+
+**[X, correction to a proposed route, not to the counting identities]**
+Conditional note §9 describes an unrestricted type-class/Sanov bound
+as equivalent to its positive partition-function bound. A bound for
+one family of exponential tests does not imply that full type-class
+bound. The following elementary obstruction also covers a type with
+positive logarithmic tilt for some kappa>0.
+
+**[P, counterargument]** Work over an odd prime p, with 2n dividing
+p-1 and p>4n. Choose one representative x_i from each antipodal pair
+of mu_(2n). The dimension-h odd-window code, 1<=h<n, consists of
+evaluations of sum_(j=0)^(h-1) eta_j X^(2j+1) on these n points.
+It is a GRS code: divide coordinate i by x_i and use the distinct
+evaluation points x_i^2. In particular it contains g_a(x)=a*x for
+each nonzero a. Each such word has n distinct values, so its empirical
+type rho_a has entropy log n and KL(rho_a || U_p)=log(p/n).
+
+Since at least one codeword has that type,
+
+```text
+Pr_(X uniform C)[type(X)=rho_a] >= p^(-h).
+```
+
+A proposed Sanov inequality with prefactor P(n) would give instead
+P(n)*exp[-n*KL(rho_a||U_p)]=P(n)*(n/p)^n. Thus it requires
+
+```text
+P(n) >= p^(n-h)/n^n.                                (51.9)
+```
+
+This cannot be a polynomial in n uniform in p. The exact fair-share
+type-class version is even stronger, replacing n^n by n!.
+
+To ensure positive tilt, set T(a)=sum_i cos(2*pi*a*x_i/p).
+Character orthogonality and the distinctness of all +/-x_i give
+
+```text
+sum_(a in F_p) T(a)=0,
+sum_(a in F_p) T(a)^2=p*n/2,
+T(0)=n.
+```
+
+If all nonzero a had T(a)<=0, then T(a)^2<=-n*T(a), giving
+p*n/2-n^2<=n^2 and hence p<=4n, a contradiction. Choose a with
+T(a)>0. For sufficiently small positive kappa,
+sum_i log[1+kappa*cos(2*pi*a*x_i/p)]>0 by its derivative at zero.
+The same type therefore violates the proposed uniform Sanov scaling
+even within the positive-tilt class. This does NOT refute the much
+weaker partition-function conjecture: one tilted codeword contributes
+only its actual product weight divided by p^h to that average.
+
+### 51.5 The restricted inequality worth targeting
+
+**[D, research decision]** The applicable general tool is (51.2),
+with the exact dependency correction (51.1), and its occupied-label
+form (51.5). It does not establish the required small entropy by
+itself. The model odd-sector problem needs a RESTRICTED exponential
+moment bound for its specific cosine tilt, not a full Sanov theorem.
+That model problem still does not cover all adversarial lines, as
+§50.2 records.
+
+For all-line safety, the concrete target remains an entropy bound
+using algebraic compression, such as the cover inequality (50.5),
+or a strengthening of (51.5) that uses compatibility beyond the
+ordinary coordinate marginals. Any purported strengthening must
+survive the point-mass test in (51.7) and count distinct challenges.
+The finite-group theorem supplies a rigorous connection between
+free energy, entropy, and arithmetic dependencies; it does not make
+the outstanding arithmetic estimate automatic.
+
+**Status.** The cited functional theorem is established literature;
+the entropy application, MDS limitation, and Sanov counterargument
+are proved above on paper. No inequality closing the prize budget
+has been proved. No experiments or new Lean verification were run.
+
+## 52. The hidden torus: spins, Mellin transforms, and a finite crossing dictionary (2026-10-29)
+
+### 52.1 Identify the pi reference and what it supplies
+
+**[D, primary sources checked]** The names are Arnab Priya Saha and
+Aninda Sinha. Their
+[Field Theory Expansions of String Theory Amplitudes, PRL 132, 221601 (2024)](https://journals.aps.org/prl/pdf/10.1103/PhysRevLett.132.221601)
+constructs parameterized, crossing-symmetric representations of
+Euler-Beta/string amplitudes and obtains a series for pi at a special
+argument. It does not establish a coding-theoretic bound.
+The methodological lesson is that a representation preserving the
+full identity can be much more effective to truncate or estimate.
+
+**[P, elementary identity]** The circle behind the relevant special
+value is explicit:
+
+```text
+B(1/2,1/2)=integral_0^1 dx/sqrt(x*(1-x))=pi.
+```
+
+Substituting x=sin(phi)^2 turns this into twice the integral over
+phi from 0 to pi/2. No conjectured physical mechanism is needed
+for this occurrence of pi. A tunable representation is useful to
+our proof only if its truncation remainder has a certified sign or
+magnitude bound.
+
+### 52.2 The actual hidden circle in the arithmetic count
+
+**[P, paper derivation]** Let B be an h-by-d matrix over F_p, with p
+odd. The model odd-window count concerns pairs of occupation bits
+(x_i^+,x_i^-) in {0,1}^2 and the constraint
+
+```text
+B*(x^+-x^-)=0 in F_p^h.
+```
+
+Let Z_B(y) count these configurations with weight
+y^(sum_i(x_i^++x_i^-)), for y>0. Character orthogonality gives
+
+```text
+theta_i(eta)=2*pi*(B^T eta)_i/p,
+Z_B(y)=p^(-h)*sum_(eta in F_p^h)
+              product_i [1+y^2+2*y*cos theta_i(eta)]. (52.1)
+```
+
+The entries in theta are represented modulo p; the exponential is
+well-defined independently of their integer lifts. No embedding
+of the FIELD F_p into C is being asserted. The map
+x -> exp(2*pi*i*x/p) is an additive character into U(1).
+
+Consider the function on the d-dimensional torus
+
+```text
+F_y(theta)=product_i [1+y^2+2*y*cos theta_i].
+```
+
+Its normalized Haar average is (1+y^2)^d. Its Fourier expansion is
+
+```text
+F_y(theta)=sum_(t in {-1,0,1}^d)
+            y^wt(t)*(1+y^2)^(d-wt(t))*exp(i*t.dot(theta)).
+```
+
+The finite subgroup consisting of theta(eta) has annihilator
+Bt=0 mod p. Therefore the exact normalized excess is
+
+```text
+Z_B(y)/(1+y^2)^d
+ = 1 + sum_(t!=0, t in {-1,0,1}^d, Bt=0 mod p)
+                         [y/(1+y^2)]^wt(t).          (52.2)
+```
+
+The constant term counts x_i^+=x_i^- for every pair: precisely the
+antipodally closed configurations at this fold. The other terms are
+nonzero frequencies aliased to zero by the modular sampling map.
+This is an exact Fourier meaning for the modular excess in this
+paired model. For an arbitrary B those nonzero terms need not all
+be new relative to a characteristic-zero algebraic model; that
+identification requires the appropriate cyclotomic independence.
+
+There are thus two related circles in the programme: the complex
+roots of unity used for the characteristic-zero domain, and the
+additive-character circle enforcing constraints modulo p. For h
+constraints and many coordinates the latter is naturally a torus,
+not a single geometric circle. The factor 2*pi normalizes its
+period; it does not itself bound the aliased frequencies.
+
+### 52.3 Spin one-half is an exact local representation
+
+**[P, character identity]** For
+g_theta=diag(exp(i*theta/2),exp(-i*theta/2)) in SU(2), write
+
+```text
+chi_0(theta)=1,
+chi_(1/2)(theta)=2*cos(theta/2),
+chi_1(theta)=1+2*cos theta.
+```
+
+The tensor-product identity one-half tensor one-half = zero plus one
+is the elementary character identity
+
+```text
+chi_(1/2)(theta)^2=chi_0(theta)+chi_1(theta)
+                              =2+2*cos theta.        (52.3)
+```
+
+More generally, our fugacity-weighted pair factor is
+
+```text
+1+y^2+2*y*cos theta
+ = (y^2-y+1)*chi_0(theta)+y*chi_1(theta).             (52.4)
+```
+
+Both coefficients are positive for y>0. This decomposes the local
+factor into spin-zero and spin-one characters. Individual characters
+can have negative values; coefficient positivity does not authorize
+dropping arbitrary character terms in an upper bound.
+
+At the occupation level, the difference x^+-x^- has values -1,0,1,
+with two states at zero. These are the four states represented by
+the character in (52.3). The spin-zero summand of a representation
+must not be identified with the TWO neutral occupation states;
+the two decompositions have different bases.
+
+Only the torus character and the finite subgroup projection are
+used in (52.1). The arithmetic interaction has not been shown to
+possess full SU(2) symmetry, and replacing its finite average by
+SU(2) Haar integration would change the problem.
+
+Since Z_B has nonnegative coefficients, its fixed-occupation count
+C_j obeys the exact coefficient bound
+
+```text
+C_j <= inf_(y>0) y^(-j)*Z_B(y).                      (52.5)
+```
+
+This is the chemical-potential/entropy bound available from the spin
+representation. Estimating Z_B beyond (52.2)'s unknown arithmetic
+sum is still necessary. These paired model counts do not restore
+the missing all-line reduction discussed in §50.2.
+
+### 52.4 Mellin acts on scale; use a convergent positive transform
+
+**[P, paper derivation]** A bare polynomial in the fugacity generally
+has no Mellin integral over (0,infinity) without regularization.
+For our finite witness counts there is instead a convergent identity:
+for 0<theta<1 and Y>=0,
+
+```text
+Y^theta = theta/Gamma(1-theta)
+             *integral_0^infinity (1-exp(-t*Y))*t^(-1-theta) dt.
+                                                               (52.6)
+```
+
+For Y>0 substitute u=tY and integrate by parts; the boundary
+terms vanish and the remaining integral is Gamma(1-theta)/theta.
+For Y=0 both sides vanish. Summing over challenges gives the
+fractional partition sum from the positive heat-kernel statistic
+
+```text
+S_L(t)=sum_z [1-exp(-t*Y_L(z))].
+```
+
+Because each occupied challenge has integer Y_L(z)>=1,
+
+```text
+S_L(t) <= M_L <= S_L(t)/(1-exp(-t)),       t>0,       (52.7)
+lim_(t->infinity) S_L(t)=M_L.
+```
+
+Thus a UNIFORM bound S_L(t)<=q*epsilon*(1-exp(-t)) at even one
+positive t would certify the MCA target. The transform preserves
+distinct-challenge occupancy and has a positive kernel. It does
+not supply this upper bound: expanding S_L in witness moments
+produces an alternating series, and uncontrolled truncation remains
+invalid. This is a possible resummation interface, not a solved
+large-deviation problem.
+
+### 52.5 Conformal inspiration: finite cross-ratios and positivity
+
+**[D, literature]**
+[Gopakumar--Kaviraj--Sen--Sinha](https://arxiv.org/abs/1611.08407)
+use Mellin-space crossing-symmetric expansions and consistency
+constraints in the conformal bootstrap. We have not established
+a conformal field theory for the arithmetic problem. There is,
+however, an elementary finite counterpart of two of its ingredients.
+
+**[P, finite construction]** Fix a syndrome plane U, identify P(U)
+with X=P^1(F_q), and let w(x) indicate its occupied exceptional
+directions. For g uniform in PGL_2(F_q), set a_g(x)=w(g*x). The
+four-point function
+
+```text
+C(t)=E_g a_g(0)*a_g(1)*a_g(infinity)*a_g(t),
+                                  t != 0,1,infinity,
+```
+
+satisfies
+
+```text
+C(t)=C(1-t)=C(1/t).                                  (52.8)
+```
+
+Indeed a projective change of coordinates preserves the averaging
+measure, and permuting the four factors preserves their product.
+The six usual cross-ratios are the resulting orbit. This is the
+projective geometry already present in the framing of §43.
+
+For unordered pairs A={x,y}, define v_g(A)=a_g(x)*a_g(y). Then
+
+```text
+K(A,B)=E_g v_g(A)*v_g(B) is positive semidefinite,    (52.9)
+```
+
+since c^T K c=E_g (sum_A c_A v_g(A))^2>=0. Thus crossing and
+positivity have genuine finite meanings without postulating CFT
+unitarity or a continuum limit. The averaging changes the chart
+of one FIXED plane; it does not average away an adversarial plane.
+
+These properties alone allow w identically one, so they cannot
+give a small exceptional count. Any useful bootstrap must ALSO
+impose the code-specific constraints, such as the actual-field
+rank identities in §§43--44, with occupied directions distinguished
+from support multiplicities. No finite-field conformal block basis
+or positive spectral expansion sufficient for the prize is claimed.
+
+### 52.6 What to carry into the proof
+
+**[D, research direction]** The hidden torus and spin identities
+provide exact representations. Mellin supplies a positive resummation
+of the occupied-label statistic. Cross-ratio symmetry and Gram
+positivity supply admissibility tests for a proposed comparison.
+The potentially useful move is to choose a representation in which
+the arithmetic constraints and a signed upper-bound remainder are
+simultaneously simple. A faster series for the same unknown count,
+or a basis change without a bound, does not close the proof.
+
+The theta-series direction has already been considered in conditional
+note §9.10; its recorded estimates do not control the required small
+coefficients at the named prime. A Mellin transform of that series
+would still need new coefficient control. It should not be presented
+as an unexamined shortcut around the arithmetic obstruction.
+
+**Status.** Equations (52.1)--(52.9) are finite identities or bounds
+proved above on paper. The physical interpretations are readings.
+No SU(2) invariance, conformal limit, or prize-closing arithmetic
+estimate is assumed or proved. No experiments or Lean changes.
+
+## 53. Choose algebraic compression: a finite all-line certificate (2026-10-29)
+
+### 53.1 Strategy and its precise stopping point
+
+**[D, strategy choice]** Use hidden-derivative interpolation to compress
+ALL agreeing polynomials into a low-dimensional algebraic cover, then
+apply (50.3). This avoids classifying locator families. The physical
+interpretation is an upper bound on the number of surviving states;
+the proof mechanism is algebraic dimension, degree, and incidence.
+Neither ultrametricity nor an ensemble hypothesis is an input.
+
+The recent [Harsha--Kumar--Saptharishi preprint, Sections 5--6](https://arxiv.org/html/2610.08610v1)
+constructs differential interpolants and uses geometric pruning to
+obtain large-characteristic, fixed-slack proximity bounds. Its displayed
+asymptotic constants do not certify our finite prize point. Ordinary
+correlated agreement alone also must not be substituted for MCA.
+
+The concrete target remains a uniform triple (E,Delta,s) satisfying
+
+```text
+E + Delta*(n-k)*[(n-k+1)/(A-k+1)]^(s-1) <= q*epsilon_MCA. (53.1)
+```
+
+Here E counts exceptional challenge values and Delta is cumulative
+degree, not the number of witnesses. A construction must work for
+every pair of received words at the actual field characteristic.
+The following makes the interpolation part finite without assuming
+that such a sufficiently cheap triple already exists.
+
+### 53.2 An explicit finite interpolation test
+
+**[P, paper derivation]** Fix distinct x_i in F_q, arbitrary words
+u,v, and y_i(Z)=u_i+Z*v_i. Choose differential order 0<=d<k,
+multiplicity mu>=1, and a finite nonempty set J of distinct monomials
+X^a Y_0^alpha_0 ... Y_d^alpha_d. Put
+
+```text
+N=|J|,
+T=max_J [a+sum_(j=0)^d (k-1-j)*alpha_j],
+B=max_J sum_j alpha_j,        b=max_J alpha_0.
+```
+
+Define a FINITE index set C as follows. For each (a,alpha) in J,
+each 0<=ell<=a, and each tuple b_0,...,b_d,w>=0 with
+b_0+...+b_d+w=alpha_0, include
+
+```text
+(h,beta_1,...,beta_d,w),
+h=ell+sum_(j=1)^d j*b_j+(d+1)*w < mu,
+beta_j=alpha_j+b_j.
+```
+
+Repeated indices are included only once. If
+
+```text
+N > n*|C|,                 T < mu*A,                (53.2)
+```
+
+there exists a nonzero polynomial Q(Z,X,Y_0,...,Y_d), supported
+on J in its X,Y variables, with
+
+```text
+deg_Z Q <= b*min(n*|C|,N-1),   deg_Y Q <= B,          (53.3)
+```
+
+whose coefficients have gcd 1 in F_q[Z]. For EVERY z and EVERY
+polynomial f of degree <k agreeing with u+z*v at >=A positions,
+
+```text
+Q(z,X,f,f^[1],...,f^[d])=0 identically.              (53.4)
+```
+
+Moreover Q(z,X,Y) is nonzero at every z in the algebraic closure.
+The interpolation statement itself needs no characteristic restriction.
+
+**Proof.** Impose at each i the polynomial congruence
+
+```text
+Q(Z,x_i+t,
+  y_i(Z)+sum_(j=1)^d (-1)^(j+1)*t^j Y_j+t^(d+1)*V,
+  Y_1,...,Y_d) = 0 mod t^mu.                        (53.5)
+```
+
+The index set C contains every possible coefficient of this remainder
+in t,Y_1,...,Y_d,V. Thus these are at most n*|C| homogeneous
+linear equations in N coefficients over F_q(Z). Each matrix entry
+has Z-degree at most b. Equation (53.2) gives a nonzero kernel.
+If the matrix rank is h, signed maximal minors of h independent
+rows and h+1 suitably selected columns give a kernel vector of
+degree <=bh. Divide its common polynomial factor. This preserves
+the equations and degree bound and makes the vector primitive.
+Primitivity prevents simultaneous vanishing at any algebraic z.
+This kernel-vector step is also [Jeronimo, Lemma 5.1](https://arxiv.org/html/2609.05870v1).
+
+The Hasse--Taylor identity, evaluated backwards from X to x_i,
+gives, whenever f(x_i)=y_i(z),
+
+```text
+f(X)=y_i(z)+sum_(j=1)^d (-1)^(j+1)*(X-x_i)^j f^[j](X)
+                    +(X-x_i)^(d+1)*V_i(X)
+```
+
+for a polynomial V_i. Substitute this into (53.5). Each agreement
+position supplies a root of multiplicity >=mu of the left side
+of (53.4). That polynomial has degree <=T<mu*A, so it is zero.
+QED. The coefficient index set can overcount constraints; this only
+makes (53.2) sufficient rather than necessary. No numerical search
+or generic-rank assumption enters the argument.
+
+### 53.3 From interpolation to the actual closing inequality
+
+**[D, imported theorem and derived assembly]**
+[Jeronimo, Theorem 5.5](https://arxiv.org/html/2609.05870v1)
+provides the needed parametric jet cover: if k-1<p, B<p and
+Q is primitive with deg_Z Q,deg_X Q<=D_0, D_0>=2, then
+
+```text
+s<=d+1,
+E+Delta <= (D_0+k+1)^C_0(d,B),                      (53.6)
+```
+
+with an effective exponent. The theorem covers all polynomial
+solutions outside E exceptional parameters. We have not extracted
+a numerical value of C_0; effectivity is not a finite security estimate.
+
+For (53.2), an independently bounded choice is
+
+```text
+D_0=max(2, max_J a, b*min(n*|C|,N-1)).
+```
+
+Apply this cover to the exact noncoherent witness points of §50.
+Since all their full agreement intersections are isolated, (50.3)
+counts them directly. Coherent pencils need not be discarded by
+guessing their families. The resulting derived bound is
+
+```text
+M_L <= min(q, (D_0+k+1)^C_0(d,B) * (n-k) * R^d),
+R=(n-k+1)/(A-k+1),                A>=k+1.           (53.7)
+```
+
+Indeed E+Delta*(n-k)*R^d is at most the displayed expression
+because (n-k)*R^d>=1. A sufficient finite closing condition is
+
+```text
+C_0(d,B)*log_2(D_0+k+1) + log_2(n-k) + d*log_2 R
+                      <= log_2 q - lambda_MCA.      (53.8)
+```
+
+This exposes a real optimization: higher derivative order can make
+interpolation possible closer to capacity, but increases geometric
+complexity. Optimizing agreement alone can destroy the security budget.
+Use the sharper separated E and Delta whenever available.
+
+The obligations are now explicit: construct J meeting (53.2), obtain
+usable jet-degree constants or a sharper cover for that J, check
+p>max(k-1,B), and verify (53.1). No acceptable finite tuple for the
+prize has been established in this section. In particular, (53.8)
+with an unspecified exponent is not a prize certificate.
+
+### 53.4 Relation to delta* and the limits of the claim
+
+**[D]** At relative radius delta set A=n-floor(n*delta).
+The supremum of radii for which these certificates meet the chosen
+MCA budget is a certified lower bound on the intrinsic MCA safety
+threshold at that budget. It is not the code's relative minimum
+distance and is not automatically an attained endpoint. For the
+protocol version of delta*, combine the certificate with the actual
+reduction's query, list, round, and cryptographic errors as in §44;
+an MCA estimate alone is not a complete STARK soundness theorem.
+
+Physics supplies the useful question: can the enormous apparent
+configuration space be compressed before counting it? Here the
+derivative order measures remaining degrees of freedom and the
+cumulative degree charges branching. A Parisi formula for a random
+ensemble is not a substitute for this worst-case, fixed-field charge.
+
+**Status.** Strategy selected. Equations (53.2)--(53.5) have the paper
+proof above; (53.6) is an imported preprint theorem, and (53.7)--(53.8)
+are its assembly with §50. No exact prize closure, no asserted optimal
+frontier, no experiments, and no new Lean verification. This is a
+research-note continuation, not a banked campaign result.
+
+## 54. Cover only what must be counted: one anchor and incomplete jets (2026-10-29)
+
+### 54.1 The proposed signature move
+
+**[P, paper derivation using the jet recurrence below]** The cover in
+§53 is stronger than counting needs. We need a small-dimensional
+superset of finitely many bad witnesses, not a description of the
+entire differential-equation solution locus. Two savings follow:
+
+1. Choose one generic Taylor anchor simultaneously for all nonsingular
+   witnesses in a finite set. There is no need to union over a hitting
+   set of anchors large enough for every possible polynomial solution.
+2. Extend the triangular Taylor recurrence to all initial jets obeying
+   its first equation and having nonzero separant. Discard the later
+   consistency equations. The resulting overcover still has small
+   dimension; it need not consist entirely of genuine ODE solutions.
+
+The algebraic tools behind this are the triangular recurrence and
+rational-graph degree bound in
+[Jeronimo, Lemmas 5.4--5.7](https://arxiv.org/html/2609.05870v1).
+Here they are applied to a different, weaker covering obligation.
+No novelty claim is made without a separate literature audit.
+
+### 54.2 A finite-witness covering lemma with explicit constants
+
+Let Q be Z-primitive as in §53, with
+
+```text
+deg_X Q, deg_Z Q <= D,     deg_Y Q <= B,
+D>=2, B>=1,               p>max(k-1,B),
+0<=d<k.
+```
+
+Let T be ANY finite set of pairs (z,f), over the algebraic closure,
+with deg f<k and Q(z,X,f,...,f^[d]) identically zero. Then, outside
+at most BD values of z, T is covered by algebraic sets of dimension
+at most d+1 and total cumulative degree at most
+
+```text
+Delta_fin = B*(D+B)*[8*(D+B)*(k+1)^2+2]^(d+1).      (54.1)
+```
+
+The cover can depend on T. The bound does not, and does not involve
+|T|. This is an existential counting certificate, not an algorithm
+for recovering the witnesses or a cover of all ODE solutions.
+
+**Proof: nonsingular step.** Let s<=d be the highest derivative
+variable on which the current primitive polynomial Q depends. Put
+H=partial Q/partial Y_s. Since 0<deg_(Y_s) Q<p, H is nonzero.
+For every witness under consideration for which
+
+```text
+H(z,X,f,...,f^[s]) is not identically zero,
+```
+
+its zeros in X are finite. The union of those zero sets over finitely
+many witnesses is finite. Choose alpha in the infinite algebraic
+closure outside that union. This one anchor works simultaneously.
+It need not belong to the evaluation domain or even to F_q.
+
+Write f(alpha+U)=sum_(j=0)^(k-1) c_j U^j and let
+
+```text
+Q_alpha(z,c_0,...,c_s)=Q(z,alpha,c_0,...,c_s),
+H_alpha=partial Q_alpha/partial c_s.
+```
+
+For 1<=t<=k-1-s, the coefficient of U^t in the ODE equals
+
+```text
+binom(s+t,s)*H_alpha*c_(s+t) + G_t(z,c_0,...,c_(s+t-1)).
+```
+
+The binomial coefficient is nonzero because s+t< p. Thus, on
+H_alpha!=0, these equations recursively define c_(s+t) as rational
+functions of the initial variables (z,c_0,...,c_s).
+
+For completeness, the degree estimate needed here is
+
+```text
+c_(s+t)=N_t/H_alpha^(2*t-1),
+deg N_t <= 4*(D+B)*t^2.                             (54.2)
+```
+
+Constant nonzero binomial factors are absorbed into N_t. To check
+this recurrence, any monomial contributing to coefficient U^t has
+noninitial indices s+h_1,...,s+h_v with sum h_i<=t. Once the
+isolated linear term is removed, either sum h_i<=t-1 or v>=2.
+Consequently its denominator exponent is at most 2*t-2. Clearing
+that denominator and dividing by H_alpha gives 2*t-1. For t>=2,
+sum h_i^2<=t^2-2*t+2. The numerator-degree induction closes using
+
+```text
+1 + 4*(t^2-2*t+2) + (2*t-2) <= 4*t^2.
+```
+
+The t=1 case follows directly from G_1. Factors involving only
+initial jets and the coefficients of Q contribute degree at most
+D+B in this estimate.
+
+Now take the whole constructible base
+
+```text
+U_alpha = { Q_alpha=0, H_alpha!=0 }
+```
+
+in the s+2 initial variables. Do NOT impose the remaining ODE
+coefficient equations. If this base is nonempty, Q_alpha is nonzero,
+its closure has dimension <=s+1 and cumulative degree <=D+B.
+Indeed it is the union of components of the hypersurface Q_alpha=0
+not contained in H_alpha=0. Saturation by H_alpha removes those
+components; it cannot increase this degree bound.
+
+Extend the rational Taylor recurrence over U_alpha. Set
+E_0=4*(D+B)*(k+1)^2. Its numerator degrees and its common-denominator
+degree are <=E_0 by (54.2). Clearing denominators in the projective
+graph map gives forms of degree at most 2*E_0+2. Pulling back a
+generic linear slice of codimension at most s+1 and applying Bezout
+bounds the graph closure's cumulative degree by
+
+```text
+(D+B)*(2*E_0+2)^(s+1).                              (54.3)
+```
+
+The graph retains its initial variables, so dimension is unchanged.
+Changing from Taylor to monomial coefficients is invertible linear.
+Every nonsingular witness lies on this graph, even though arbitrary
+points of the graph need not solve all ODE coefficient equations.
+
+**Proof: singular step.** Factor H=c(Z)*Q_next with Q_next primitive
+in Z. Exclude the roots of c, at most D values. Every remaining
+singular witness solves the differential equation Q_next=0. Its
+total Y-degree has decreased by at least one; its X- and Z-degrees
+remain <=D. Repeat, using one generic anchor for the nonsingular
+finite witnesses at each stage. There are at most B stages.
+
+When the polynomial becomes independent of Y, Z-primitivity means
+it cannot specialize to the zero polynomial in X, so it has no
+polynomial-solution witnesses. Thus the recursion ends. Summing
+(54.3) over at most B stages proves (54.1), with at most BD
+exceptional parameter values. QED.
+
+The finite-set anchor choice is not circular: avoidance of a finite
+union of roots over an infinite field needs no bound on its size.
+The degree estimate is uniform in alpha. Nor does extending scalars
+replace the adversarial finite field: we still count only the original
+F_q challenge values; the auxiliary varieties live over its closure.
+
+### 54.3 Explicit assembly and what it buys
+
+**[P, derived bound]** For each bad challenge select one noncoherent
+polynomial witness. These form a finite set T with distinct z values.
+Use Q from §53 and the cover just proved, then apply (50.3). With
+R=(n-k+1)/(A-k+1) and A>=k+1, this gives
+
+```text
+M_L <= min(q, BD + Delta_fin*(n-k)*R^d).            (54.4)
+```
+
+Thus (53.2), the characteristic conditions, and
+
+```text
+BD + B*(D+B)*[8*(D+B)*(k+1)^2+2]^(d+1)
+                         *(n-k)*R^d <= q*2^(-lambda_MCA)
+                                                               (54.5)
+```
+
+are a completely explicit sufficient certificate. D can be the
+D_0 of §53.3; there is no unspecified C_0 in this version. Every
+assumption and constant remains visible. If B=0, a primitive
+interpolant has no solution witnesses, so that case is treated
+directly rather than through the displayed formula.
+
+This saves the union over anchors and the degree cost of imposing
+all residual consistency equations in the initial-jet space. It
+does not establish that the resulting certificate is numerically
+strong enough: the graph degree still costs roughly
+(d+1)*[2*log_2(k)+log_2(D+B)+3] bits, besides the other factors.
+Interpolation close to capacity may require d large enough to make
+even this improved estimate unusable. Optimizing J and replacing
+total graph degree by a sharper incidence estimate remain substantive
+tasks, not consequences of the covering lemma.
+
+**[D, physics interpretation]** This is controlled overcounting:
+retain enough constraints to bound the degrees of freedom and charge
+the remaining branches, while allowing extra states. Its advantage
+is a one-sided certificate; it makes no claim that the physical
+analogy determines the answer. A sharp delta* still requires the
+finite inequality and the protocol composition to pass.
+
+**Status.** Explicit paper bound, not Lean-verified. No finite prize
+parameter tuple has been certified, no optimal frontier claimed,
+and no experiments run. This continues the research note without
+banking a campaign result.
+
+## 55. Charge numerator degree against its pole order (2026-10-29)
+
+### 55.1 A linear degree bound for Taylor reconstruction
+
+**[P, paper derivation]** The quadratic numerator estimate in §54 is
+valid but unnecessary for this overcover. Track numerator degree
+together with the exponent of the common denominator. This improves
+the bound without adding any assumptions.
+
+At a nonsingular stage use the notation of §54: s is the highest
+derivative order, H=H_alpha, and L=D+B. For
+1<=t<=K:=k-1-s, write the triangular reconstruction with the fixed
+denominator exponent e_t=2*t-1. Then
+
+```text
+c_(s+t)=N_t/H^(2*t-1),
+deg N_t <= (2*t-1)*L.                              (55.1)
+```
+
+All degrees here are total degrees in the base variables
+(z,c_0,...,c_s). Nonzero scalar binomial factors are absorbed in N_t.
+
+**Proof.** Each coefficient equation before reconstruction has total
+degree <=L in z and all Taylor coefficients. After isolating the
+linear term in c_(s+t), a monomial of G_t can be written as an
+initial-variable polynomial of degree <=L times a product of
+noninitial coefficients c_(s+h_1),...,c_(s+h_v). As in §54,
+
+```text
+sum_i (2*h_i-1) <= 2*t-2.                          (55.2)
+```
+
+For t=1 there are no such noninitial coefficients and deg N_1<=L.
+For the induction step substitute the earlier fractions and put
+all terms over H^(2*t-2). By induction their numerator degrees
+are at most
+
+```text
+L + sum_i e_(h_i)*L
+       + [2*t-2-sum_i e_(h_i)]*deg H
+    <= (2*t-1)*L,
+```
+
+since deg H<=L. Solving for c_(s+t) adds one factor of H to the
+denominator and none to the numerator. This proves (55.1). QED.
+
+This bookkeeping is why the recurrence need not accumulate a
+quadratic degree: clearing a missing denominator power consumes
+the same degree allowance already assigned to that power.
+
+### 55.2 Smaller graph degree, with singular stages kept separate
+
+**[P, paper derivation]** Let ell=max(0,2*K-1). After putting all
+reconstructed coefficients over H^ell, (55.1) bounds each numerator
+degree by ell*L. The initial coordinates, including z, have
+numerators of degree at most 1+ell*L. Hence the projective graph
+map has degree at most
+
+```text
+F_s=1+max(0,2*(k-1-s)-1)*(D+B).                    (55.3)
+```
+
+When K=0 the map is the identity and F_s=1. The base hypersurface
+has cumulative degree <=D+B and dimension <=s+1. The same generic
+linear-section argument as §54 therefore gives the stage bound
+
+```text
+Delta_stage <= (D+B)*F_s^(s+1).                    (55.4)
+```
+
+For a specific primitive-derivative chain Q_j, let B_j be its
+total Y-degree, s_j its highest derivative order, and D_j>=2 a
+bound on both coefficient degrees. Keep the actual chain data:
+
+```text
+L_j=D_j+B_j,
+F_j=1+max(0,2*(k-1-s_j)-1)*L_j,
+E <= sum_j deg(content_Z(partial Q_j/partial Y_(s_j))),
+M_L <= min(q, E + (n-k)*sum_j L_j*F_j^(s_j+1)*R^(s_j)),
+R=(n-k+1)/(A-k+1).                                (55.5)
+```
+
+There are at most B stages. The first bound is on the union of
+roots of the contents; repeated roots or values need be counted
+only once. Equation (55.5) follows from the dimension-specific
+bound (50.3), rather than rounding every stage to dimension d+1.
+It applies to a constructed Q. A uniform all-line theorem still
+needs uniform chain bounds or the envelope below; favorable data
+for one line do not establish safety for all lines.
+
+With only the original uniform bounds D,B,d known, put
+
+```text
+L=D+B,                    F=1+2*k*L.
+```
+
+The deliberately loose inequality F_j<=F gives the simple uniform
+replacement for (54.4):
+
+```text
+M_L <= min(q, BD + B*L*F^(d+1)*(n-k)*R^d).          (55.6)
+```
+
+The previous estimate remains valid. This one replaces its
+quadratic-in-k map-degree factor by a linear-in-k factor. It is
+still potentially expensive when the required differential order
+is large, and neither estimate claims an optimal degree bound.
+
+### 55.3 Optimize interpolation and counting together
+
+**[P, rearrangement of a sufficient certificate]** Suppose the
+MCA error allocation is 2^(-lambda). For a proposed monomial set
+J and its resulting bounds B,D,d, let
+
+```text
+Q_budget=q*2^(-lambda)-BD.
+```
+
+If Q_budget<=0 this envelope cannot certify the target. Otherwise
+(55.6) is within budget exactly when its untruncated numerator is,
+which is the finite inequality
+
+```text
+d*log_2(F*R)
+ <= log_2 Q_budget - log_2(B*L) - log_2(n-k) - log_2 F.
+                                                               (55.7)
+```
+
+This statement assumes 0<2^(-lambda)<1, so the trivial truncation
+at q cannot itself pass. The bound does not assume D and B are
+independent of d: recompute them for each candidate J. A negative
+right-hand side rejects that candidate even at order zero.
+
+The joint analytic design problem is therefore
+
+```text
+|J| > n*|C(J,mu)|,
+max_(a,alpha in J) [a+sum_j(k-1-j)*alpha_j] < mu*A,
+p>max(k-1,B(J)),
+and (55.7), with D from (53.3).
+```
+
+Taking multiplicity or differential order to infinity is not a
+free limiting argument for the finite prize. Both alter the
+counting cost. The stage-specific expression (55.5), or a sharper
+uniform estimate for it, can outperform this envelope.
+
+### 55.4 An analytic baseline checks where an improvement must enter
+
+**[P, exact monomial count and its asymptotic consequence]** For
+k>=2 and derivative order zero, take the usual weighted triangle
+
+```text
+J_mu={(a,b): a,b>=0, a+(k-1)*b < mu*A},
+b_max=floor((mu*A-1)/(k-1)).
+```
+
+Its exact size and a sufficient local constraint count are
+
+```text
+N_mu=(b_max+1)*mu*A
+                -(k-1)*b_max*(b_max+1)/2,
+|C| <= mu*(mu+1)/2.                                (55.8)
+```
+
+Indeed the local substitution is Y=y_i+t*V, and its remainder
+only contains t^h*V^w with 0<=w<=h<mu. The sufficient finite
+interpolation test is N_mu>n*mu*(mu+1)/2. Its leading terms are
+
+```text
+N_mu=mu^2*A^2/[2*(k-1)] + O_(A,k)(mu),
+n*mu*(mu+1)/2=n*mu^2/2+O_n(mu).
+```
+
+Thus this standard order-zero construction, in its large-multiplicity
+limit, crosses at A^2=n*(k-1): the familiar Johnson agreement
+threshold. This is a diagnosis of this construction, not a no-go
+theorem for all possible interpolants or codes. Finite boundary
+effects are governed by (55.8), not suppressed into an assertion
+at equality.
+
+The order-zero baseline exposes the two distinct requirements:
+hidden-derivative interpolation must improve the agreement threshold,
+while the pole-order and finite-witness arguments must keep its
+counting cost within the field's security budget. Improving only
+one side does not close the proof.
+
+**Status.** Equations (55.1)--(55.8) are paper derivations, not new
+Lean certificates. The linear degree bound strengthens §54. No
+finite beyond-Johnson prize tuple is certified here; no experiment,
+commit, or campaign-result banking is performed.
+
+## 56. Audit and retain the Taylor-order coupling (2026-10-29)
+
+### 56.1 Audit of the inputs and of the quantifiers
+
+**[P, paper audit; not Lean-verified]** The arguments in §§50 and
+53--55 survive the following checks. These checks concern those
+arguments, not the earlier proposed physics or heights closures.
+
+* In §50, any k agreement hyperplanes intersect in an affine line,
+  by the Vandermonde equations. An exact support of size at least
+  k+1 is either jointly explained, or its full intersection is one
+  point. A jointly explained exact support is automatically maximal:
+  its explaining pair is unique on any k positions, and any additional
+  joint agreement would also be an agreement of the original witness.
+  Thus the isolated-point count really counts the MCA failures.
+* In §53, the local equations are polynomial identities in the hidden
+  variables. No independence of their coefficients is assumed. Dividing
+  a polynomial kernel vector by its content preserves those identities
+  in the integral domain F_q[Z]. Primitivity prevents a zero
+  specialization, including after extending to the algebraic closure.
+* In §54, select one witness per bad challenge before choosing anchors.
+  This is a finite set. At each derivative stage the nonzero evaluated
+  separants have finitely many roots, so a common anchor exists over
+  the algebraic closure. The degree estimate is uniform in that anchor.
+  At a nonempty nonsingular stage Q_alpha is a genuine nonzero
+  hypersurface equation: its derivative H_alpha is nonzero there.
+* In §55, a remainder monomial with noninitial excesses h_i has
+  sum_i(2h_i-1)<=2t-2. This bounds both the denominator and the
+  numerator after clearing denominators. Generic linear slices of
+  the rational image give the stated degree bound; saturation only
+  removes hypersurface components. Singular differentiation decreases
+  total Y-degree, and content roots account for the excluded z values.
+
+The only characteristic requirements used in this cover proof are
+p>k-1 for the triangular binomial factors and p>B for nonvanishing
+ordinary partial derivatives. The local interpolation uses Hasse
+derivatives and does not require p>mu or p>deg_X Q.
+
+The hidden-derivative mechanism and rational-graph framework are
+consistent with [Harsha--Kumar--Saptharishi, §3.3.1](https://arxiv.org/html/2610.08610v1)
+and [Jeronimo, §5](https://arxiv.org/html/2609.05870v1).
+The finite estimates below are proved here; neither preprint's
+unspecified asymptotic exponent is used as a security certificate.
+
+### 56.2 The coupled count for an arbitrary finite tail set
+
+**[P]** Fix k>=2, 0<=d<k, integer mu>=1, and a finite nonempty
+S subset of N^d. Write kappa=k-1 and, for beta in S, set
+
+```text
+T_beta = mu*A - sum_(j=1)^d (k-1-j)*beta_j,
+J = { X^a Y_0^r Y_1^beta_1 ... Y_d^beta_d :
+      beta in S, a,r>=0, a+kappa*r<T_beta }.
+```
+
+Discard beta with T_beta<=0. The exact number of unknown monomials is
+
+```text
+N = sum_(beta in S) sum_(r>=0) max(0,T_beta-kappa*r).       (56.1)
+```
+
+All quantities inside max are integers, so this is exactly the number
+of allowed a, with no endpoint adjustment. Define the Minkowski sum
+of exponent sets in the ordinary additive sense and put
+
+```text
+Lambda(ell) = { gamma in N^d : sum_(j=1)^d j*gamma_j<=ell },
+C = sum_(w=0)^floor((mu-1)/(d+1))
+       sum_(ell=0)^(mu-1-(d+1)*w) |S+Lambda(ell)|.          (56.2)
+```
+
+There are at most C local coefficient constraints. Consequently
+
+```text
+N > n*C                                                     (56.3)
+```
+
+suffices to construct a primitive symbolic interpolant covering every
+polynomial with at least A agreements, for every received-word pair.
+
+**Proof of the coupled count.** In (53.5), an output monomial has the
+form t^nu Y^(beta+gamma) V^w. If e is the Taylor power selected from
+(x_i+t)^a, then
+
+```text
+nu = e + sum_j j*gamma_j + (d+1)*w.
+```
+
+For a fixed surviving pair (nu,w), put ell=nu-(d+1)*w. Necessarily
+gamma belongs to Lambda(ell), rather than merely Lambda(mu-1).
+Summing the possible Y-exponents over all such pairs gives (56.2).
+Restrictions from r, from a, and from vanishing multinomial
+coefficients can reduce this count further. They cannot increase it.
+Thus C is a bound on the number of coefficient slots, not an assertion
+about the rank of the local map. The weighted degree of every monomial
+in J is <mu*A, so §53's root-multiplicity proof applies. QED.
+
+For use in the cover, exact degree bounds read
+
+```text
+b = max_(T_beta>0) floor((T_beta-1)/kappa),
+B = max_(T_beta>0) [|beta|_1+floor((T_beta-1)/kappa)],
+D_X = max_(T_beta>0) (T_beta-1).                           (56.4)
+```
+
+Here b bounds deg_(Y_0), while B bounds total Y-degree. They must not
+be interchanged. We assume N>0 whenever using these maxima.
+
+### 56.3 One derivative: exact finite formulas
+
+**[P]** For k>=3, d=1 and S={0,...,h}, write tau=k-2. For each
+0<=b_tail<=h, put T=mu*A-tau*b_tail. If T>0, its contribution to N is
+
+```text
+j=floor((T-1)/kappa),
+(j+1)*T-kappa*j*(j+1)/2.                                 (56.5)
+```
+
+The contribution is zero if T<=0. The coupled constraint bound becomes
+
+```text
+C_(mu,h) = sum_(w=0)^floor((mu-1)/2)
+             sum_(ell=0)^(mu-1-2w) (h+ell+1).
+
+C_(2m,h)   = m*(m+1)*[h+(4m+5)/6],
+C_(2m+1,h) = (m+1)^2*(h+1)+m*(m+1)*(4m+5)/6.             (56.6)
+```
+
+These are exact evaluations of the sufficient count C, not exact
+local ranks. They follow by summing t*(h+1)+t*(t-1)/2 over
+t=mu,mu-2,... . They keep the Taylor/derivative coupling that is
+lost by replacing every h+ell+1 with h+mu.
+
+## 57. Optimize the one-derivative comparison before taking limits (2026-10-29)
+
+### 57.1 A finite multiplicity condition without hidden constants
+
+**[P]** Let c>0 be rational, choose an even mu with h=c*mu an integer,
+and assume c<=A/tau. Left-endpoint sums dominate the integrals of the
+nonnegative decreasing functions in (56.1). Therefore
+
+```text
+N >= mu^3 * I(c),
+I(c) = [A^3-(A-tau*c)^3]/(6*kappa*tau),
+
+C_(mu,c*mu) = mu^3*(c/4+1/12)
+                +mu^2*(c/2+3/8)+5*mu/12.                 (57.1)
+```
+
+For clarity, first sum over r to obtain at least
+(mu*A-tau*b_tail)^2/(2*kappa), then integrate b_tail from 0 to h.
+No asymptotic remainder is needed for the lower bound on N.
+
+Define the normalized positive slack, when it exists, by
+
+```text
+g(c) = I(c)/n - c/4 - 1/12.
+```
+
+A fully finite sufficient test is
+
+```text
+g(c)>0,
+mu*g(c) > c/2+3/8+5/(12*mu).                             (57.2)
+```
+
+In particular, it suffices to take an even denominator-compatible mu
+such that mu>(c/2+7/12)/g(c). The latter uses mu>=2. The cover's
+separate requirement p>B must still be checked: one cannot send mu
+to infinity inside a fixed finite-characteristic application.
+
+### 57.2 Exact optimizer of the leading comparison
+
+**[P]** The leading slack G(c)=I(c)-n*(c/4+1/12) is maximized at
+
+```text
+u=sqrt(n*kappa/2),
+c_*=(A-u)/tau                                             (57.3)
+```
+
+when A>u. If A<=u its maximum over c>=0 is at c=0 and is negative.
+Here extend I(c) by replacing A-tau*c with its positive part when
+c>A/tau. On the relevant interval,
+
+```text
+G'(c)=(A-tau*c)^2/(2*kappa)-n/4.
+```
+
+It changes sign once, from positive to negative, and beyond A/tau
+the derivative is -n/4. Substitution gives
+
+```text
+G(c_*) = (A-u)^2*(A+2u)/(6*kappa*tau)-n/12.               (57.4)
+```
+
+Thus the optimized strict leading condition is
+
+```text
+A>sqrt(n*(k-1)/2),
+2*(A-sqrt(n*(k-1)/2))^2*(A+2*sqrt(n*(k-1)/2))
+                                      > n*(k-1)*(k-2).   (57.5)
+```
+
+With strict slack, choose a rational c sufficiently close to c_* and
+then use (57.2). This converts the leading comparison into a finite
+interpolation statement. It does not by itself pass a field budget.
+
+At the finite Johnson agreement J=sqrt(n*(k-1)), (57.5) reduces to
+
+```text
+(k-2)^2/[n*(k-1)] < 3-2*sqrt(2).                         (57.6)
+```
+
+This tests whether the leading comparison has room immediately below
+J; the integer threshold A and finite mu must still pass (56.3).
+When k/n tends to a fixed rate rho, the cutoff becomes exactly
+rho<3-2*sqrt(2). The proposed low-rate conclusion is therefore correct.
+It does not include rate 1/2 (or rate 1/4).
+
+Equivalently, with a=A/n at fixed rate, the optimized boundary is
+
+```text
+2*(a-sqrt(rho/2))^2*(a+2*sqrt(rho/2)) = rho^2,
+a>sqrt(rho/2).                                           (57.7)
+```
+
+The left side is strictly increasing in this range. For
+rho<3-2*sqrt(2), its unique crossing lies below sqrt(rho).
+This is an optimization of this sufficient one-derivative monomial
+count, not an impossibility theorem for other interpolants, for
+higher derivative orders, or for the actual codes.
+
+## 58. Spend interpolation surplus on challenge degree (2026-10-29)
+
+### 58.1 A polynomial-kernel bound from dimension alone
+
+**[P]** The maximal-minor degree bound of §53 is unnecessarily large
+when N substantially exceeds the number of equations. Let M=n*C,
+assume N>M, and let b bound deg_(Y_0) in J. The interpolation matrix
+has entries of Z-degree at most b. Seek each of its N unknown
+coefficients as a polynomial in Z of degree at most e.
+
+There are N*(e+1) scalar unknowns and at most M*(e+b+1) scalar
+equations. Hence any nonnegative integer e satisfying
+
+```text
+(N-M)*(e+1) > M*b                                         (58.1)
+```
+
+works uniformly for every received-word pair. In particular, take
+
+```text
+e = floor(M*b/(N-M)).                                    (58.2)
+```
+
+Divide the resulting nonzero vector by its common polynomial factor.
+This gives a primitive Q with deg_Z Q<=e and the same monomial
+support and multiplicity guarantees as before. This proof needs
+neither a rank computation nor a favorable choice of the adversarial
+line. If b=0, e=0 suffices. Since N-M is a positive integer, (58.2)
+is never worse than the old bound b*M.
+
+At a fixed positive fractional surplus, M/(N-M) is bounded as n
+grows. Challenge degree e can therefore be independent of n, even
+though the number of interpolation equations grows with n.
+
+### 58.2 Remove deg_X Q from the cover-degree charge
+
+**[P]** Revisit §§54--55 with separate bounds
+
+```text
+deg_Z Q<=e,       deg_Y Q<=B,       deg_X Q finite,
+p>max(k-1,B),     L=e+B.
+```
+
+There is no need to include deg_X Q in L. After choosing alpha,
+the coefficients of Q(Z,alpha+U,Y) are polynomials in Z,Y of total
+degree at most e+B. Powers of alpha and their binomial coefficients
+are scalars. Every coefficient equation used in the Taylor recurrence
+therefore has degree at most L in Z and the Taylor coefficients,
+regardless of deg_X Q.
+
+The numerator proof of (55.1) now gives
+
+```text
+deg N_t <= (2t-1)*(e+B).                                 (58.3)
+```
+
+At a singular step, the Z-content of the highest-variable derivative
+has degree at most e. Dividing it out does not increase e or the
+X-degree. Finite X-degree is enough for anchor avoidance; the number
+of excluded anchor values is never charged against challenge values.
+This is the precise reason the X-degree can disappear from this
+finite-witness cover. It would not follow from a requirement that
+one fixed finite anchor set work for all polynomial solutions.
+
+With F=1+2*k*L, at most B derivative stages now give the all-line bound
+
+```text
+U_M = B*e + B*L*F^(d+1)*(n-k)*R^d,
+R=(n-k+1)/(A-k+1),
+M_bad <= min(q,U_M).                                    (58.4)
+```
+
+Its proof is exactly the finite-witness construction followed by
+(50.3), with the degree bookkeeping just established. In particular
+there is no uncontrolled exceptional-prime set. The bound holds over
+every F_q of characteristic p>max(k-1,B), for every evaluation set
+and every pair u,v in F_q^n. Stages of lower order can still be charged
+separately using (55.5), with e_j in place of D_j.
+
+### 58.3 The corresponding scalar-list bound
+
+**[P]** For a fixed scalar received word, interpolation can be performed
+over F_q without Z. Repeat the finite-witness proof in coefficient
+space, choosing anchors for the finite list of F_q-polynomials.
+Each nonsingular base has dimension at most s, rather than s+1,
+and degree at most B. There are no exceptional challenge values.
+Using §50.4, a uniform scalar-list bound is
+
+```text
+F_0=1+2*k*B,
+U_1=B^2*F_0^d*R^d,
+L_1<=U_1,                  L_2<=U_1^2.                  (58.5)
+```
+
+The second inequality holds because both rows of a two-interleaved
+list member are scalar list members at the same agreement threshold.
+No independence of their supports is asserted. If an interpolant has
+B=0, it has no polynomial-solution witnesses and is handled directly.
+
+### 58.4 The joint finite objective
+
+**[P, certificate interface]** Equations (56.1)--(56.4), (58.1),
+and (58.4) supply a fully explicit optimization problem:
+
+```text
+choose d,mu,S,e with N>n*C and (N-n*C)*(e+1)>n*C*b;
+require p>max(k-1,B), A>=k+1;
+minimize B*e+B*(e+B)*[1+2*k*(e+B)]^(d+1)*(n-k)*R^d.
+                                                               (58.6)
+```
+
+At the same time retain U_1 from (58.5) if the application needs a
+list bound. To allocate lambda_MCA bits to this single MCA event,
+require U_M<=q*2^(-lambda_MCA). More explicitly, for B>=1 and
+q*2^(-lambda_MCA)>B*e, this is
+
+```text
+log2(B*(e+B))+(d+1)*log2(1+2*k*(e+B))
+       +log2(n-k)+d*log2 R
+                   <= log2(q*2^(-lambda_MCA)-B*e).        (58.7)
+```
+
+The choice maximizing interpolation slack need not minimize (58.6).
+Larger mu increases B and e, while too little surplus makes (58.2)
+expensive. These formulas expose that tradeoff without an experiment
+or a generic-rank assumption. For fixed interpolation parameters,
+fixed rate and positive slack, this cover costs O(n^(d+2)) for MCA
+and O(n^d) for the scalar list, with explicit constants above.
+
+## 59. An unconditional finite beyond-Johnson certificate (2026-10-29)
+
+### 59.1 A uniform rate-1/16 family with explicit constants
+
+**[P, paper theorem; not Lean-verified]** Let n>=512 be a multiple
+of 16, and set
+
+```text
+k=n/16,       A=ceil(6*n/25),       delta=1-A/n.
+```
+
+Let F_q have characteristic p>max(k-1,517), with q>=n. For EVERY
+set of n distinct evaluation points in F_q and EVERY pair of
+received words u,v in F_q^n, the number of challenges admitting a
+degree-below-k explanation with at least A agreements whose exact
+support is noncoherent satisfies
+
+```text
+M_bad <= min(q, 2^49*n^3).                                (59.1)
+```
+
+The scalar and two-interleaved lists at the same radius obey
+
+```text
+L_1 < 2^27*n,             L_2 < 2^54*n^2.                (59.2)
+```
+
+The proof below also gives the strict inequality M_bad<2^49*n^3;
+it does not assert M_bad<q when the polynomial bound is vacuous.
+These are all-line and all-word bounds over the stated actual field,
+not results for random lines or selected witness families.
+
+**Proof of interpolation, including every constant.** Choose
+
+```text
+d=1,     mu=h=128,     S={0,...,128}.
+```
+
+The exact constraint bound from (56.6) is
+
+```text
+C=64*65*[128+261/6]=713440.
+```
+
+For c=1, A>=6n/25, kappa<=n/16 and tau<=n/16. On 0<=x<=1,
+A-tau*x is positive. Therefore (57.1) implies
+
+```text
+N/(n*128^3) >= 288/625-3/25+1/96
+            = 21073/60000 = 1/3+1073/60000.
+
+C/128^3 = 1/3+7/1024+5/196608 < 341/1000,
+(N-n*C)/(n*128^3)
+       >=1073/60000-7/1024-5/196608 > 11/1000.           (59.3)
+```
+
+These are rational inequalities, not sampled counts. In particular
+N>n*C with a uniform fractional surplus.
+
+All tail exponents are active. From (56.4),
+
+```text
+b=floor((128*A-1)/(k-1)) <=511,
+B=floor((128*A+127)/(k-1)) <=517.                        (59.4)
+```
+
+For example, these follow directly from A<=6n/25+1 and
+
+```text
+128*A-1 <=(768/25)*n+127 <512*(n/16-1),
+128*A+127 <=(768/25)*n+255 <518*(n/16-1),
+```
+
+where both strict inequalities hold for n>=512. Thus
+
+```text
+b*n*C/(N-n*C) < 511*(341/11)=15841.
+```
+
+Taking e=15841 satisfies (58.1). We consequently have a primitive
+interpolant with deg_Z Q<=15841 and total Y-degree at most 517,
+uniformly in u,v. A smaller e can be retained from (58.2), but is
+unnecessary for this certificate.
+
+**Proof of the counts.** Use the uniform envelopes
+
+```text
+L=e+B<=16358<2^14,
+F=1+2*k*L <2^11*n,
+R <=((15/16)*n+1)/((71/400)*n+1) <375/71<6,
+B*e<2^24.
+```
+
+Equation (58.4) gives
+
+```text
+U_M <2^24 + 6*2^46*n^3 <2^49*n^3.
+```
+
+For the scalar list, F_0=1+2kB<=65n. Hence (58.5) gives
+
+```text
+U_1 <=517^2*65*n*6 =104242710*n <2^27*n.
+```
+
+Squaring proves the two-interleaved bound. QED.
+
+Finally this radius is strictly beyond even the finite Johnson
+threshold based on k-1. Indeed, for n>=512,
+
+```text
+A^2 <=(6*n/25+1)^2 < n*(n/16-1)=n*(k-1).                (59.5)
+```
+
+The difference in the last strict inequality is
+(49*n^2-14800*n-10000)/10000, which is positive in this range.
+Thus delta>1-sqrt((k-1)/n)>3/4, while
+delta>=19/25-1/n. There is no asymptotic qualification in
+(59.1)--(59.5).
+
+### 59.2 A protocol block for which the query dependence is proved
+
+**[P, explicitly scoped ideal-oracle consequence]** The preceding
+MCA theorem is not by itself a full STARK soundness reduction.
+Here is a self-contained block to which it does apply. This is the
+same kind of constrained-code experiment discussed in §27 and in
+the [Arnon--Boneh--Fenzi survey](https://eprint.iacr.org/2026/680).
+
+The words u,v are fixed as oracles before a uniform z in F_q is
+sampled. A public linear functional ell on coefficient vectors and
+targets a_0,a_1 are fixed as well. After seeing z, the prover sends
+the coefficients of a polynomial f of degree <k. The verifier checks
+
+```text
+ell(f)=a_0+z*a_1
+```
+
+and then samples t independent uniform domain positions, with
+replacement, checking f(x_i)=u_i+z*v_i at every sampled position.
+The extraction relation asks for degree-below-k polynomials g,h
+jointly agreeing with (u,v) on at least A coordinates and satisfying
+ell(g)=a_0 and ell(h)=a_1.
+
+For ANY certified bounds U_M on the bad-challenge count and U_1 on
+the scalar list, the probability of acceptance without this
+extraction guarantee is at most
+
+```text
+epsilon_block <= (U_M+U_1^2)/q + (A/n)^t.                 (59.6)
+```
+
+**Proof.** Outside the at most U_M MCA challenges, a response f with
+at least A agreements has a jointly explained exact support S. The
+unique pair g,h is recovered by interpolating u,v on any k points
+of S, and f=g+zh by agreement on those k points. This pair belongs
+to the two-interleaved list of (u,v). If it violates either target
+constraint, the verifier's linear check becomes a nonzero affine
+equation in z and holds for at most one z. Union over all such
+listed pairs costs at most U_1^2 challenges. This union is fixed
+before z is sampled; the prover may choose f adaptively afterward.
+
+If f has fewer than A agreements, it is fixed before the fresh
+query positions are drawn, so its probability of passing all t
+checks is at most (A/n)^t. Conditioning on any prover randomness
+does not change this bound. The extractor can evaluate the two
+oracles and f on the domain to recover S and then interpolate;
+it needs no enumeration of the algebraic overcover. This proves
+(59.6) for the stated experiment. QED.
+
+For lambda security bits, write H=(U_M+U_1^2)/q. Whenever
+H<2^(-lambda), a sufficient query count is
+
+```text
+t >= ceil( log2(1/(2^(-lambda)-H)) / log2(n/A) ).          (59.7)
+```
+
+For (59.1)--(59.2), a simpler conservative allocation is
+
+```text
+q >= 2^(lambda+51)*n^3,
+t >= ceil((lambda+1)/log2(n/A)).                         (59.8)
+```
+
+Indeed U_M+U_1^2 <2^49*n^3+2^54*n^2 <2^50*n^3 for
+n>=512. The algebraic term then consumes less than half of the
+target error budget, and the query term consumes at most half.
+
+For multiple blocks the same reasoning is usable conditionally on
+each prior transcript, because the MCA theorem is uniform over the
+resulting words. If a proved extraction composition permits a union
+bound, allocate error to each block and add the other reduction errors.
+Shared queries, commitment binding, Fiat--Shamir, grinding, and the
+relation to a computation statement require their own reductions.
+Nothing in (59.6) supplies these automatically.
+
+### 59.3 An actual-field finite arithmetic certificate
+
+**[P, arithmetic specialization of the paper theorem]** Take the
+BLS12-381 scalar prime
+
+```text
+p=q=52435875175126190479447740508185965837690552500527637822603658699938581184513.
+```
+
+This is the scalar prime, not the curve's 381-bit base-field modulus;
+see the primary [Zcash specification, §5.4.9.2](https://zips.z.cash/protocol/protocol.pdf)
+and [Aiken scalar-field definition](https://aiken-lang.github.io/stdlib/v3.1.0/aiken/crypto/bls12_381/scalar.html).
+In particular 2^254<p<2^255. For every multiple of 16 with
+512<=n<=2^25, the characteristic condition holds and
+
+```text
+2^(128+51)*n^3 <=2^254 < q.
+```
+
+Thus (59.8) is a finite 128-bit certificate for the stated block,
+at k=n/16 and A=ceil(6n/25). Since A/n<=1/4 for n>=512,
+t=65 queries always suffice; t=63 suffices when n>=2600, as shown
+below. This works for every evaluation set
+in that field, for example the distinct elements 0,...,n-1; it also
+applies unchanged to any available multiplicative evaluation domain.
+
+One explicit point is
+
+```text
+n=1048576=2^20,      k=65536=2^16,
+A=251659,           delta=796917/1048576,
+mu=h=128,           e=15841,          B<=517.
+
+M_bad <2^109,        epsilon_MCA <2^(-145),
+L_2 <2^94,          L_2/q <2^(-160),
+(A/n)^63 <2^(-129).
+```
+
+For the last inequality, n>=2600 gives
+A/n<=6/25+1/n<=25/104=(1/4)*(25/26). By the binomial theorem,
+
+```text
+(26/25)^21 >=1+21/25+210/625 >2,
+(A/n)^63 <=2^(-126)*(25/26)^63 <2^(-129).
+```
+
+Consequently epsilon_block <2^(-145)+2^(-160)+2^(-129)
+<2^(-128). All inequalities come from the displayed symbolic
+envelopes; no experiment, parameter search, or line enumeration is
+being used. The deliberately rounded constants and query choices
+are sufficient bounds, not optimized performance claims.
+
+### 59.4 What is now established, and what remains open
+
+**[P]** There is now an unconditional paper proof of a finite,
+uniform beyond-Johnson MCA bound with explicit characteristic,
+field-size, radius, and security dependencies. It covers every
+adversarial line over the actual field in its stated regime. It is
+accompanied by scalar/interleaved list bounds and an explicit proof
+of soundness for the ideal-oracle block of §59.2.
+
+**[D, scope]** This does not solve the Ethereum Proximity Prize.
+The one-derivative interpolation comparison does not reach the
+rate-1/2 target, and this low-rate safety point neither determines
+an optimal delta* nor supplies matching attacks or a complete
+deployed-STARK reduction. The earlier proposed 8193 frontier and
+model-line/height arguments are not inputs. The older Ethereum
+deployment estimates are not validated by this new theorem.
+
+The next analytic task is to use (58.6) with higher-order tail sets
+or sharper local rank bounds while retaining the two degree savings:
+polynomial-coefficient interpolation and the removal of X-degree
+from the finite-witness cover. The remaining prize obligation is a
+finite certificate at its actual target parameters, followed by the
+required optimality and protocol statements; an asymptotic claim
+cannot replace it.
+
+**Status.** §§56--59 are paper derivations, not Lean certificates.
+Only this working note was continued. No experiments, commit, push,
+or campaign-result banking were performed.
