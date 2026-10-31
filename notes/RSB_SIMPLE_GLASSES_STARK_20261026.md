@@ -11189,7 +11189,7 @@ conductor where every set can be enumerated.
 1. **Accidents are not more frequent than random.** Summed over the 542 primes, accidental sets
    number 0.09 to 0.69 times the random-model expectation, line by line (for example 864 against
    1244 for the worst line, rate 1/4, U=X^7, V=X^13).
-2. **They come in whole orbits.** Every accidental count is a multiple of 16: one norm divisible by
+2. **They come in whole orbits.** For the monomial lines every accidental count is a multiple of 16 (§69.1; the two-term line at p=17 is an exception, [X] in §69.1): one norm divisible by
    the prime makes an entire rotation orbit of error sets bad at once, as in the "classes through
    the prime" of round note §225. Measured per set, the worst single prime is 27.5 to 33 times the
    random rate (p=13649 and p=16529, each carrying one orbit of 16 sets). Measured per orbit it is
@@ -11222,3 +11222,85 @@ conductor 32 (rate 1/8, rung 2, 906 192 sets), which needs a streaming version o
 
 **Status.** (SB-orb) is a conjecture supported at conductor 16; it is Conjecture B in a uniform,
 orbit-quantized form. The prize is not proved.
+
+## 69. What can be proved about (SB-orb), and what cannot (2026-10-31)
+
+Notation of §68: for a line (u,v) with entries in Z[zeta_N], a rung-2 error set E (agreement set S,
+|S|=A), and
+
+```text
+L_i(w)(E) = sum_(x in S) x^i w(x) / prod_(m in S\x)(x-m),
+alpha_E   = L_0(u) L_1(v) - L_1(u) L_0(v).                                       (69.0)
+```
+
+N^2*alpha_E is an algebraic integer, since it equals the Lambda-form minor up to a power of zeta. E is
+accidental at a prime frak p (above p, p not dividing N) exactly when alpha_E is nonzero and lies in
+frak p.
+
+### 69.1 Orbit lemma
+
+**[P]** Let u=X^(c_1) and v=X^(c_2) (a monomial line), and E'=zeta^t*E. Substituting x'=zeta^t*x,
+
+```text
+L_i(w)(E') = zeta^(t(i+c-A+1)) * L_i(w)(E)     for w = X^c,
+alpha_(E') = zeta^(t(1+c_1+c_2-2A+2)) * alpha_E,
+z(E')      = zeta^(t(c_1-c_2)) * z(E).                                          (69.1)
+```
+
+So alpha generates the same ideal on a whole rotation orbit, and an accident at frak p always takes
+the entire orbit (16 sets at N=16 for free orbits). **[X] correction to §68 item 2:** "every
+accidental count is a multiple of 16" holds for the monomial lines, as this lemma proves. It fails
+for the two-term rate-1/2 line at p=17 (232 sets), where the line is not rotation-homogeneous.
+
+### 69.2 Galois transport
+
+**[P]** For a unit u mod N, sigma_u(zeta)=zeta^u sends the monomial line (X^(c_1),X^(c_2)) to
+(X^(u c_1),X^(u c_2)) and E to u*E, and
+
+```text
+alpha_(uE)(line^u) = sigma_u( alpha_E(line) ).                                  (69.2)
+```
+
+### 69.3 The only pointwise bound: the product formula over a Galois-closed family
+
+**[P]** Let F be the Galois orbit of a monomial line, of size at most phi(N), and let frak p be one
+prime of degree 1 above p. Then
+
+```text
+sum over l in F of #{E : alpha_E(l) in frak p}
+   = sum over E of #{u : alpha_E(line) in sigma_u^(-1)(frak p)}
+  <= sum over E of v_p(N(N^2 alpha_E)) <= #sets * phi(N) * log H / log p,      (69.3)
+```
+
+where H bounds every archimedean conjugate of N^2*alpha_E. This is the conjugacy lever (round note
+framework §385) for this family. It is deterministic at the one given prime, but it saves only a
+factor log H/log p, not the factor 1/p of the random model. At N=16, log2 H is about 26 to 29, so it
+is vacuous below p of about 2^29 and certifies no accident only once p^... exceeds N(alpha), that is
+at the floor.
+
+### 69.4 The floor
+
+**[P]** If p > max over E of |N(N^2 alpha_E)|, there are no accidents at any prime above p. At N=16
+this is about 2^157 to 2^210, while §68 measures the last accident at about 2^14.
+
+### 69.5 Why (SB-orb) is not proved here
+
+**[D]** (SB-orb) asks, for each single frak p, that
+
+```text
+#{E : alpha_E in frak p, alpha_E != 0} <= C * #{E} / p + O(orbit size * log #primes).   (69.5)
+```
+
+That is an equidistribution statement for the values alpha_E modulo one prime, at the residue 0.
+The tools available are:
+
+* the product formula (69.3), which saves log H/log p, not 1/p;
+* the floor (69.4), which needs p > H^phi;
+* averaging over primes (round note §183), which is not pointwise;
+* character sums over the e-subsets, which cap at the square root of the number of sets (§219).
+
+None of them yields (69.5). Proving (69.5) for liftable lines is Conjecture B in orbit form, and the
+conductor-16 data is evidence, not proof. The gap is the same as in §66.4: a factor 1/p per prime has
+to come from arithmetic of the residues, and nothing geometric supplies it.
+
+**Status.** 69.1 to 69.4 are proved. (SB-orb) remains a conjecture. The prize is not proved.
