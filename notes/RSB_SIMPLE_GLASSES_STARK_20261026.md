@@ -11304,3 +11304,948 @@ conductor-16 data is evidence, not proof. The gap is the same as in §66.4: a fa
 to come from arithmetic of the residues, and nothing geometric supplies it.
 
 **Status.** 69.1 to 69.4 are proved. (SB-orb) remains a conjecture. The prize is not proved.
+
+## 70. The general pencil as a polygon-rooted series approximation (2026-10-31)
+
+**Scope [D].** Working derivation, not a banked prize result. Everything below is for arbitrary
+words u,v and arbitrary supports; no monomial or symmetry assumption. The place is the split,
+unramified prime: n=2^m divides p-1, D=mu_n in F_p, k+A-k=A=k+a, e=n-A.
+No archimedean positivity or ramified valuation is used.
+
+### 70.1 Exact series equivalence
+
+**[P]** Define m_j(w)=n^(-1) sum_(x in D) x^(j+1)w(x) and
+F_w(t)=sum_(j>=0) m_j(w)t^j=n^(-1)sum_x xw(x)/(1-xt).
+The moments are n-periodic. Every polynomial word of degree <k has m_j=0 for
+0<=j<n-k: the relevant monomial exponents run from 1 to n-1. These n-k independent
+Fourier equations characterize RS_k.
+
+For E of size e put Q_E(t)=prod_(x in E)(1-xt). Then
+
+    w agrees with RS_k outside E
+    iff Q_E F_w = P mod t^(e+a), for some deg P<e.                 (70.1)
+
+Proof: a word supported on E has a generating function P/Q_E of that form. Conversely,
+partial fractions of P/Q_E define a word supported on E; the first n-k moments of its
+difference from w vanish. This proves both directions, including zero coefficients at
+some points of E. For e=0, read P=0.
+
+Let B_E(w) be the a-vector of coefficients of Q_E F_w in degrees e through e+a-1.
+For the pencil the equations are B_E(u)+Z B_E(v)=0. Both vectors zero means coherence;
+a finite noncoherent solution has B_E(v) nonzero and determines exactly one Z.
+
+### 70.2 The split-root constraint is Boolean convolution
+
+**[P]** Put b_j=sum_(x in E)x^j. Then
+
+    -t Q'_E/Q_E = sum_(j>=1)b_j t^j
+                = (sum_(j=1)^n b_j t^j)/(1-t^n),
+    sum_(l mod n) b_l b_(j-l) = n b_j.                           (70.2)
+
+Indeed the inverse Fourier transform epsilon_r=n^(-1)sum_j b_j omega^(-rj)
+is the indicator of E, so epsilon_r^2=epsilon_r. Conversely (70.2) implies that
+the inverse transform is Boolean. The additional equation b_0=e selects size e:
+cardinalities lie between 0 and n<p, so there is no modular ambiguity.
+
+**[D]** These equations, not unrestricted rational approximation, retain the split polygon.
+Frobenius fixes its vertices (x^p=x); rotation-as-Frobenius in §61 uses a different,
+nonsplit auxiliary algebra and is not an extra equation on these vertices.
+
+### 70.3 Smooth descent without throwing away singleton pairs
+
+**[P]** For each pair {x,-x}, choose a representative x and set
+c_x=epsilon_x+epsilon_(-x), d_x=epsilon_x-epsilon_(-x). Then
+
+    d_x^2=c_x(2-c_x),       (c_x-1)d_x=0,                        (70.3)
+    b_(2j)=sum_pairs c_x (x^2)^j,
+    b_(2j+1)=sum_pairs x d_x (x^2)^j,
+    Q_E(t)Q_E(-t)=prod_pairs (1-x^2 t^2)^(c_x).                 (70.4)
+
+The four states are (c,d)=(0,0),(2,0),(1,1),(1,-1). Conversely (70.3) has exactly
+these states in odd characteristic: either d=0 and c=0 or 2, or c=1 and d=+/-1.
+Thus this is an exact encoding for every support. The folded occupancy has multiplicities
+0,1,2; it is not itself a subset indicator. Further descent must retain this additional
+state and its orientation data, not simply apply the Boolean equations again to c.
+
+**Status.** The identities and equivalence above are proved algebraically. They supply no
+challenge-count bound yet. The prize is not proved.
+
+## 71. Backtracking from the bound: eliminate supports, preserve challenges (2026-10-31)
+
+### 71.1 An exact one-variable object for the target
+
+**[P]** For each size-e support with B_E(v) nonzero, define the monic polynomial
+
+    g_E(Z)=gcd_(0<=i<a) (B_E(u)_i + Z B_E(v)_i).
+
+The gcd is either 1 (inconsistent equations) or Z-z_E (one finite challenge).
+Omit supports with B_E(v)=0: they are either inconsistent or coherent, and contribute
+no finite noncoherent challenge. Define
+
+    G_(u,v)(Z)=lcm_E g_E(Z),                                    (71.1)
+
+with empty lcm equal to 1. Every factor splits over F_p and is simple. Consequently
+deg G is exactly the number of distinct finite challenges having a noncoherent size-e
+support. This is the support-incidence target of §66.2, before any additional global
+coherence exclusions a chosen MCA definition may require. Such exclusions can only
+reduce this count. Supports with more than A agreements are covered by size-e supports.
+
+Proof: gcd intersects the a linear conditions for a fixed support; lcm takes the union
+of the resulting singleton sets over supports, retaining each challenge once.
+
+### 71.2 What an actual descent inequality must say
+
+**[D]** Partition the supports into any disjoint classes I and J, for example by the
+occupancy states of §70.3. Their challenge polynomials satisfy
+
+    G_(I union J)=lcm(G_I,G_J),
+    deg G_(I union J)=deg G_I+deg G_J-deg gcd(G_I,G_J).             (71.2)
+
+This identity identifies the saving that counting locators misses: overlap of challenges
+between support branches. It also identifies the danger in a naive binary induction:
+discarding the gcd term is just a union bound and can retain the exponential number
+of supports. The coupling (70.3) is necessary for exact descent but by itself supplies
+no lower bound on this gcd.
+
+**[C, intuition, not a theorem]** The most promising general proof would construct a
+low-degree polynomial H_(u,v)(Z), nonzero at the actual split prime, divisible by every
+nontrivial g_E. Then G divides H and the challenge bound follows without proving a
+random-rate bound for the number of supports. At the prize one needs deg H <= p*2^(-128).
+Such an H is a sufficient certificate; defining it to be G proves no bound.
+
+### 71.3 Backtracking obligations
+
+**[D]** Work backward in this order:
+
+1. Target a degree bound for the squarefree challenge eliminant, not a count of locators.
+2. Seek a descent operation on the pencil's recurrence equations that retains the SAME
+   challenge Z and the singleton orientations. A folded support alone is insufficient.
+3. Prove a compression statement: either many branch polynomials share factors, or their
+   union divides a controlled-degree polynomial obtained directly from the parent pencil.
+4. Treat coherent branches before forming an eliminant. An identically zero family of
+   equations must be removed, not mistaken for a polynomial vanishing at every bad Z.
+5. Establish nonvanishing directly over F_p. A characteristic-zero eliminant can become
+   identically zero after reduction and would not be a certificate at the split prime.
+
+**[D]** This is a distinct sufficient route from per-prime random-rate equidistribution:
+many accidental supports may share few challenges. No claim is made that §70 forces
+the compression in item 3. That is the precise missing lemma, rather than a hidden
+consequence of trigonometry or of splitting.
+
+**Status.** (71.1)--(71.2) are exact algebraic reformulations. The proposed low-degree
+certificate and its descent are unproved. No census, new numerical bound, or banked
+result is claimed. The prize is not proved.
+
+## 72. Exact series fold: a unit transfer, not yet a compression (2026-10-31)
+
+**Scope [D].** This is the series form of the shared-certificate descent already in
+O026 §126 (and the deeper polyphase description in §144), not a new descent mechanism.
+It tests the proposed certificate route of §71 for every support and every pencil.
+All identities hold over the actual split prime, with no characteristic-zero lift.
+
+### 72.1 Fold the equations, keeping the same challenge
+
+**[P]** Write s=t^2 and decompose uniquely
+
+    Q(t)=A(s)+t B(s),
+    F_(u+Zv)(t)=C_Z(s)+t D_Z(s).
+
+Both C_Z and D_Z are affine in the SAME Z. Multiplication by the locator becomes
+
+    even(QF)=A C_Z+s B D_Z,
+    odd(QF) =B C_Z+A D_Z,
+    T_Q(s)=[[A,sB],[B,A]].                                    (72.1)
+
+For L=e+a, the exact folded conditions from (70.1) are
+
+    [s^j](A C_Z+s B D_Z)=0 for ceil(e/2)<=j<ceil(L/2),
+    [s^j](B C_Z+A D_Z)=0   for floor(e/2)<=j<floor(L/2).         (72.2)
+
+There are exactly a scalar equations in total. Their degrees in Z remain at most one.
+Their gcd in F_p[Z] is precisely the gcd of the original a equations: folding merely
+reorders them. In particular one must intersect the two conditions, by gcd of their
+equation polynomials, not choose a separate challenge for each half. An identically
+zero half contributes no restriction; both halves zero is the coherent case removed
+in §71.
+
+### 72.2 The determinant and what splitting actually guarantees
+
+**[P]** The determinant is
+
+    det T_Q=A(s)^2-s B(s)^2
+           =Q(t)Q(-t)
+           =prod_(pairs {x,-x})(1-x^2 s)^(c_x)=:R(s).           (72.3)
+
+Since Q(0)=1, R(0)=1. Thus T_Q is invertible over F_p[[s]], and over every
+truncated series ring F_p[s]/(s^h), with inverse
+
+    T_Q^(-1)=R^(-1)*[[A,-sB],[-B,A]].                          (72.4)
+
+This is a local-at-t=0 statement, valid for every support. The roots of R are at
+the nonzero inverse squared polygon vertices; its multiplicities are 0,1,2 and
+its degree in s is e. It is not generally a squarefree locator on the smaller domain.
+Although R is a unit locally, its global split factorization retains the support
+information. Invertibility does not preserve a prescribed degree window or justify
+discarding the low coefficients of QF.
+
+### 72.3 Backtracking consequence
+
+**[D]** The one-step fold proves the first obligation of §71.3: the challenge is
+preserved exactly. It does not prove the compression obligation. For a fixed Q the
+map on full jets is invertible, and the a scalar restrictions are simply distributed
+between two channels. Repetition doubles the number of channels as it shortens them.
+There is no automatic rank loss or factor-of-two saving in the challenge count.
+
+**[D]** The relevant invariant is therefore global, not just the rank of T_Q at zero:
+the same Q has (i) split roots with occupancy 0/1, (ii) a prescribed degree, and
+(iii) a product with the pencil series having a prescribed zero window. The norm R
+forgets singleton orientations while T_Q retains them. Bounding norms alone would
+lose exactly the information needed to intersect the channels at a common challenge.
+
+**[C, sharpened proof intuition]** A useful general theorem would control the union
+of challenge roots over all split transfer matrices T_Q satisfying the degree budget,
+using the simultaneous zero windows (72.2). One possible form is a common annihilating
+polynomial of controlled degree as in §71, derived from compatibility across channels.
+The hard statement is uniform in Q; no single-support determinant estimate proves it.
+This remains a proposal, not evidence that such a polynomial has the required degree.
+
+**Status.** (72.1)--(72.4) follow by polynomial multiplication and parity indexing.
+They recover the known shared-certificate descent and expose its exact counting gap.
+No numerical claim, new safety bound, or banked result. The prize is not proved.
+
+## 73. Eliminate the locator only together with its split complement (2026-10-31)
+
+### 73.1 Why ordinary series compatibility cannot give the certificate
+
+**[P]** Suppose e>=a. For moments m_j=m_j(u+Zv), seek an unrestricted normalized
+polynomial Q=1+q_1 t+...+q_e t^e with the zero window of §70. The equations are
+
+    sum_(l=1)^e m_(e+j-l) q_l = -m_(e+j),  0<=j<a.             (73.1)
+
+This is an a-by-e affine linear system. Let Delta(Z) be any a-by-a minor of its
+coefficient matrix that is not identically zero. Then deg Delta<=a, and for every
+z with Delta(z)!=0 the system has a normalized solution. Thus unrestricted series
+approximation holds at all but at most a challenges for any pencil admitting such
+a minor. It is generically feasible, not an exceptional condition.
+
+The generic full-row-rank assertion is literal: choose moments m_(e-1)=1 and all
+other moments through e+a-1 zero. Columns l=1,...,a of the coefficient matrix then
+form the identity. These moments are realizable on D since e+a=n-k<=n and the
+Fourier transform is invertible. This proves the minor is not the zero polynomial
+on the space of words. No assertion about every exceptional pencil is made.
+
+**[D]** Therefore an annihilating polynomial obtained solely by eliminating an
+unrestricted locator from the zero-window equations will not isolate the bad
+challenges in this regime. Folding those same equations cannot repair that loss.
+At the rate-1/2 answer point e greatly exceeds a, so this obstruction applies to
+the proposed unrestricted relaxation. It does not refute a split-locator bound.
+
+### 73.2 A compact exact replacement retaining the whole polygon
+
+**[P]** Put L=e+a=n-k and
+
+    H_w(t)=sum_(j=0)^(n-1) m_j(w)t^j,
+    F_w(t)=H_w(t)/(1-t^n).
+
+For a genuine support E, put R_E(t)=prod_(x in D minus E)(1-xt). Then
+
+    Q_E R_E=1-t^n,
+    Q_E F_w=H_w/R_E.
+
+Because R_E(0)=1, (70.1) is equivalent to the simultaneous polynomial conditions
+
+    QR=1-t^n,  Q(0)=R(0)=1,  deg Q=e, deg R=A,
+    H_u+Z H_v = P R mod t^L,  deg P<e.                         (73.2)
+
+Conversely the first line forces Q and R to partition the simple, split factors
+of 1-t^n, so every solution of (73.2) gives a genuine support and a valid agreement
+certificate. The noncoherence condition of §71 must still be imposed. This is a
+general equivalence, not a reduction to a special family.
+
+### 73.3 The next proof obligation is a simultaneous factorization bound
+
+**[D]** The promising elimination problem is (73.2), not (73.1): one factorization
+of the fixed polygon polynomial and one truncated factorization of the pencil
+numerator, sharing R. Both must be retained throughout any degree estimate.
+In particular R cannot be replaced by a freely varying denominator after a fold.
+
+**[C, revised intuition]** An elegant proof, if this route succeeds, would bound
+the distinct Z for which these two factorizations are compatible. The smooth
+factorization tower of 1-t^n supplies the recursive geometry; the common factor R
+couples that geometry to the pencil. The needed estimate is on the projection to Z,
+with coherent components removed, not on the number of choices of R. No such estimate
+is proved here, and the compact equations alone do not guarantee a small eliminant.
+
+**Status.** The unrestricted-feasibility lemma and the split-complement equivalence
+are proved by linear algebra and formal series multiplication. This narrows the
+certificate search; it gives no new safety bound. The prize is not proved.
+
+## 74. A local challenge certificate from injective syndrome geometry (2026-10-31)
+
+**Scope [D].** This uses the MDS/circuit geometry already in §§39--40, not a new
+multi-challenge rank theorem. It makes a local instance of the certificate sought
+in §71 explicit. It holds for every pencil and any common coordinate set of the
+stated size; there is no symmetry assumption on the supports or words.
+
+### 74.1 A certificate of degree at most the common support size
+
+**[P]** Let H:F_p^n -> F_p^L be a parity-check map for RS_k, L=n-k, and put
+s(Z)=Hu+Z Hv. Fix J subset D with |J|<=L. H restricted to vectors supported on J
+is injective: its kernel would be a nonzero codeword of weight <=L, whereas the
+minimum distance is L+1. Let V_J be its image.
+
+If s(Z) is not identically in V_J, it belongs to V_J for at most one finite Z.
+Indeed two distinct such Z imply both Hu and Hv belong to V_J. A nonzero linear
+functional on the quotient syndrome space therefore gives a polynomial of degree
+at most one vanishing at every feasible challenge (or a nonzero constant if none).
+
+If the whole syndrome pencil lies in V_J, its unique lift supported on J is
+
+    r(Z)=r_0+Z r_1.
+
+Let K be the coordinates where r_x(Z) is not the zero polynomial. Define
+
+    H_J(Z)=prod_(x in K) (r_(0,x)+Z r_(1,x)).                   (74.1)
+
+This is nonzero and has degree <=|J|. Suppose a support E subset J explains a
+challenge z, so its error vector is supported on E. Injectivity forces that error
+to equal r(z). If K subset E, the support is coherent: u-r_0 and v-r_1 are
+codewords, and both r_0,r_1 are supported on E. Otherwise some x in K minus E
+has r_x(z)=0, and H_J(z)=0. Thus every noncoherent support E subset J contributes
+a root of (74.1). Empty products are 1. For J empty there are no such supports.
+
+### 74.2 Why this does not yet globalize
+
+**[P]** If J_1,...,J_M, each of size <=L, cover all size-e supports in the sense
+that each support is contained in some J_i, the product of the preceding local
+certificates vanishes on all their noncoherent challenges and has degree at most
+L*M (for L>=1). Its lcm can only have smaller degree. More generally it suffices
+to cover the supports that actually contribute noncoherent challenges.
+
+**[D]** Covering ALL supports by size-L sets cannot itself give an inexpensive
+certificate: elementary counting requires
+
+    M >= binom(n,e)/binom(L,e).                               (74.2)
+
+Each block contains at most binom(L,e) size-e supports. At the prize both n and e
+are large; this covering cost must not be silently omitted. A useful proof needs
+either a much smaller cover of contributing supports or substantial common factors
+between the H_J. No such improvement is established here.
+
+**[D]** This supplies an actual, directly nonzero certificate over the split prime
+on each injective coordinate chart. It locates the remaining issue in combining
+charts. The rank constraint for larger unions is already §40.3: independent error
+vectors of rank t require union size >=L+t-2. Re-deriving that inequality does not
+bound the number of challenge colors and is not a substitute for combining charts.
+
+**Status.** The local certificate and covering implication are proved by injectivity
+and affine linearity. They use only the MDS property; exploiting smoothness to reduce
+the global degree remains open. No prize bound or banked result is claimed.
+
+## 75. Adjacent coordinate charts: exact transport and its counting cost (2026-10-31)
+
+### 75.1 The transition is one minimum-weight codeword
+
+**[P]** Use the moment parity-check matrix H_(j,x)=lambda_x x^j for 0<=j<L,
+where lambda_x=x/n. Let J have size L and J'=J minus {b} plus {c}, with c outside J.
+Both H_J and H_J' are invertible. On T=J union {c}, of size L+1, define
+
+    h_x=1/(lambda_x prod_(y in T minus {x})(x-y)), x in T,
+    h_x=0 outside T.                                         (75.1)
+
+Lagrange interpolation gives sum_(x in T) x^j/prod_(y!=x)(x-y)=0 for j<L.
+Hence Hh=0, and every coordinate of h on T is nonzero. If r_J(Z) and r_J'(Z)
+are the unique supported lifts of the syndrome pencil, then
+
+    r_J'(Z)=r_J(Z)-(r_J(Z)_b/h_b) h.                          (75.2)
+
+The right side has the same syndrome and has coordinate b zero, proving the formula.
+In particular r_J'(Z)_c=-(h_c/h_b)r_J(Z)_b. The exchanged coordinate factors are
+proportional; if this polynomial is nonzero, its root is shared by both chart
+certificates. At such a root the entire error vectors agree, not just their syndromes.
+If it is identically zero, the lifts agree identically and that coordinate supplies
+no challenge factor. This distinction is essential for coherent components.
+
+### 75.2 The connected set of charts of one witness
+
+**[P]** Fix a challenge z with an error vector r of exact support E, |E|=t<=e.
+Every size-L chart J containing E has r_J(z)=r by injectivity. These charts form
+the connected exchange graph of (L-t)-subsets of D minus E: adjoining or removing
+coordinates outside E transports the same vector by (75.2), since the removed
+coordinate is zero at z. There are exactly
+
+    binom(n-t,L-t)                                           (75.3)
+
+such charts. If E is noncoherent, each chart certificate H_J vanishes at z:
+otherwise the generic support of the lift would be contained in E, explaining
+that support for the whole pencil. The count (75.3) is at least binom(n-e,L-e).
+
+### 75.3 Why shared factors alone have not yet saved enough
+
+**[P]** Summing the degree bound L over all binom(n,L) chart certificates and
+dividing by the guaranteed witness multiplicity yields at most
+
+    L binom(n,L)/binom(n-e,L-e)
+      = L binom(n,e)/binom(L,e)                              (75.4)
+
+distinct noncoherent challenges. This is precisely the elementary covering scale
+of §74, not a new saving. Shared factors under zero-coordinate exchanges are real,
+but their guaranteed multiplicity alone cancels only the multiplicity of charts.
+One must not claim that connectedness of the witness charts bounds the number of
+different roots carried by all these connected sets.
+
+### 75.4 Where the polygon can still enter
+
+**[D]** Formula (75.1) is explicit over the split prime, with all denominators
+nonzero. Over the complex polygon each difference also has the chord expression
+x-y=2i exp(i(theta_x+theta_y)/2) sin((theta_x-theta_y)/2). Thus the transition
+coefficients have exact chord-product formulas. Their algebraic identities transfer
+to the split prime; real inequalities between chord lengths do not automatically
+transfer. The extra theorem would have to control correlations of (75.2) across
+different witness supports using these coefficients, beyond the forced zero-coordinate
+transport already counted in (75.4). No such correlation bound is established here.
+
+**Status.** The chart transition, connected witness charts, and cancellation of the
+naive multiplicity saving are proved. This tests and limits the intuition of §74;
+it supplies no improvement to the prize bound. The prize is not proved.
+
+## 76. Sharp local counting and the freedom of a pencil (2026-10-31)
+
+### 76.1 The zero budget counts local challenges more sharply
+
+**[P]** Fix a size-L chart J as in §74, and let s be the generic support size of
+its lift r_J(Z). Let d be the number of coordinates that are nonconstant affine
+polynomials in Z; thus d<=s. At a challenge z write q(z) for the number of these
+nonzero coordinate polynomials that vanish. Each such polynomial has at most one
+root, and distinct challenges consume disjoint coordinates, so sum_z q(z)=d.
+
+To have an error of weight <=e requires q(z)>=s-e. To have a noncoherent support
+inside this chart requires q(z)>=1 as well: with no coordinate disappearing, every
+support containing the error also contains the generic support and is coherent.
+Consequently the number of locally noncoherent challenges is at most
+
+    floor(d/max(1,s-e)) <= floor(s/max(1,s-e)).                 (76.1)
+
+For s=L this gives floor(L/a), since e=L-a. Uniformly in s it gives at most e+1
+when e<L. For s<=e use s<=e; for s>e put r=s-e>=1 and use s/r=1+e/r<=e+1.
+This concerns the support-level notion used in §§70--75; globally coherent lines
+may require further exclusions and cannot increase this upper bound.
+
+### 76.2 The full-support local bound can be attained
+
+**[P]** In any fixed size-L chart choose arbitrary alpha_x in F_p and nonzero
+b_x, and set r_J(Z)_x=b_x(Z-alpha_x). This is realizable by an arbitrary received
+pencil: take u_x=-b_x alpha_x and v_x=b_x on J and zero outside J. Its chart
+lift is exactly the specified vector. Thus the local root positions can be prescribed
+freely, regardless of the polygon geometry or the split prime, provided p>n.
+
+For s=L, a challenge has weight <=e precisely when its alpha value occurs at
+least a times. Partition the L coordinates into floor(L/a) groups of size >=a
+(distributing any remainder among them), and give the groups distinct alpha values.
+There are exactly floor(L/a) such challenges. Each is noncoherent as a support
+inside J: the generic support is J, while the error has size <=e<L; injectivity
+forbids any other lift supported in that smaller support. If a size-e support is
+required, pad the error within J. It still omits a generic nonzero coordinate.
+For at least two groups the two syndrome directions are independent. No assertion
+of global MCA badness after additional coherence exclusions is made.
+
+**[D, symbolic horizon example]** L=4, e=2, a=2: on any four-coordinate chart
+take r_J(Z)=(Z-alpha,Z-alpha,Z-beta,Z-beta), alpha!=beta. Exactly alpha and beta
+have weight two. This verifies the mechanism directly without a census.
+
+### 76.3 What this says about the prospective geometric proof
+
+**[D]** A single-chart argument can improve the crude degree L to the zero-budget
+bound (76.1), but cannot beat it uniformly: the root clusters are arbitrary. The
+dyadic polygon does not constrain a pencil inside one invertible chart. Its extra
+content can enter only through simultaneous constraints in several charts, where
+the same u,v must realize all root assignments via (75.2).
+
+**[D]** This also refines the global accounting: replacing L in (75.4) by e+1
+is valid uniformly. Replacing it by L/a requires full generic support in every
+chart being counted and must not be done without that hypothesis. Neither the
+uniform improvement nor this conditional improvement removes the covering cost.
+
+**Status.** The local zero-budget bound, prescribed-root construction, and the
+full-support sharpness example are proved directly. This locates a necessary
+multi-chart ingredient; no global safety theorem or banked result is claimed.
+
+## 77. All adjacent charts at once: weighted rich lines in a plane (2026-10-31)
+
+### 77.1 The plane configuration
+
+**[P]** Fix T subset D of size N=L+1, where L=n-k and e=L-a with a>=1.
+Let h be the nonzero kernel vector of H_T from (75.1), with every h_x nonzero.
+Choose any lifts u^T,v^T supported on T with Hu^T=Hu and Hv^T=Hv; they exist
+because H_T has rank L. Assign to each coordinate the plane point
+
+    P_x=(V_x,U_x)=(v^T_x/h_x,u^T_x/h_x).                      (77.1)
+
+Coincident points are allowed and carry their coordinate multiplicities. Changing
+the two chosen lifts translates every point by the same vector, since ker H_T is
+the line spanned by h. Thus directions and collinearities are intrinsic.
+
+The lift in chart T minus {b} is
+
+    r^(b)_x(Z)=h_x[(U_x-U_b)+Z(V_x-V_b)].                     (77.2)
+
+Its zero coordinates are exactly the points on the line U+Z V=U_b+Z V_b.
+This simultaneously describes all N neighboring charts with the SAME plane points.
+
+### 77.2 Exact support-level incidence equivalence
+
+**[P]** A finite challenge z admits a noncoherent support E subset T of size e
+if and only if some line of the form
+
+    U+z V=c                                                 (77.3)
+
+contains at least a+1 coordinate points counted with multiplicity, including at
+least two DISTINCT plane points.
+
+Proof: every error lift on T is u^T+z v^T-c h. It is supported on E precisely
+when U_x+z V_x=c for all x in T minus E, a set of a+1 coordinates. The support E
+is coherent precisely when the two lifts can separately be made zero there, which
+means U_x and V_x are both constant on T minus E. Thus noncoherence means that
+these complementary coordinates include distinct plane points. Conversely, from
+a line of weight >=a+1 with distinct points choose a+1 coordinates including two
+distinct points, and use their complement as E. Lines V=constant are omitted:
+they correspond to the projective challenge at infinity, not a finite z.
+
+### 77.3 An elementary bound across the entire collection of charts
+
+**[P]** Let the distinct plane points have positive integer weights w_1,...,w_s,
+with sum w_i=N. A line of weight m>=a+1 containing distinct points contains at
+least m-1>=a pairs of coordinates at distinct point locations. Indeed, among
+partitions of m into at least two positive parts, the cross-part pair count is
+minimized by (m-1,1), giving m-1. Each pair at distinct locations determines just
+one line. Consequently the number of these lines, and hence of their finite
+challenge directions, is at most
+
+    floor((N^2-sum_i w_i^2)/(2a)) <= floor(N(N-1)/(2a)).       (77.4)
+
+If all points are distinct, every qualifying line uses at least binom(a+1,2)
+pairs, giving the stronger bound
+
+    floor(N(N-1)/(a(a+1))).                                  (77.5)
+
+These are upper bounds; parallel lines share a challenge, which only reduces the
+direction count. No real-plane incidence theorem or ordering is used, so the proof
+is valid at the split prime. Multiplicity matters: (77.5) must not be used when
+points coincide, even though a line supported on just one location is excluded.
+
+### 77.4 What has and has not been compressed
+
+**[D]** This replaces a collection of adjacent-chart root equations by one exact
+plane-incidence problem and handles coherence as coincident points. However the
+configuration on any fixed T can be arbitrary: choose u^T_x=h_x U_x and
+v^T_x=h_x V_x for any assigned points. Therefore a stronger polygon-specific
+constraint must relate configurations on different T, not restrict this one in
+isolation. The smooth-domain coefficients h give the explicit changes between
+these configurations, but no global estimate for those changes is proved here.
+
+**Status.** The weighted plane model and pair-count bounds are proved for all
+pencils on each size-(L+1) coordinate set. This is a local geometric continuation,
+not a bound for all supports in D. The prize is not proved.
+
+## 78. Audit of the subspace-design shortcut: the scalar rank obstruction (2026-10-31)
+
+### 78.1 The source and the hypothesis to check
+
+**[D, source]** Alrabiah--Goyal--Guruswami, *Explicit Reed-Solomon Subspace Designs:
+Optimal List and Line Decoding*, arXiv:2610.36215v1, Definition 2.1 and §8.2:
+https://arxiv.org/html/2610.36215v1#S8.SS2 . Their reduction uses a bound
+average_i dim U_i <= tau dim U for coordinate kernels U_i. The proof applies it
+both to spans selected from witness generators and to subspaces obtained during
+coordinate pruning. Their extension-field/subfield setting is material.
+
+### 78.2 Exact obstruction over the scalar prime field
+
+**[P, independent specialization]** Let U be ANY nonzero M-dimensional subspace
+of F_p^n, and let h be the fraction of coordinates on which every vector of U is
+zero. At a common-zero coordinate dim U_i=M. At every other coordinate, evaluation
+is a nonzero scalar linear functional, so dim U_i=M-1. Therefore
+
+    (1/n) sum_i dim U_i = M-1+h,
+    tau >= 1-(1-h)/M >= 1-1/M.                              (78.1)
+
+This holds for witness-generated spaces as well as arbitrary spaces. Restricting
+the quantifier does not defeat it. If one needs tau below 1/2+8193/2^20, any
+M>=3 is already impossible, since tau>=2/3. Common zeros only worsen the bound.
+
+Moreover F_p has no proper subfield. The challenge-product spaces in the source's
+Lemma 8.4 have dimension one when the base and ambient field both equal F_p.
+The scalar specialization removes the nontrivial extension-field dimension mechanism;
+it does not create the required design property.
+
+### 78.3 Consequence for the suggested restricted theorem
+
+**[X, correction of the preceding conversation's proposed shortcut]** Proving the
+SAME near-rate subspace-design inequality only for witness-generated spaces is not
+a viable direct route if those spaces can have dimension >=3. Formula (78.1) rules
+it out before any cyclotomic analysis. A theorem forcing those spaces to have
+dimension <=2 would be a separate strong statement, not a consequence of the
+restricted design hypothesis. Also, the source's pruning invokes further subspaces,
+so checking only the initial witness span would not justify its proof.
+
+**[D]** An extension field alone does not repair this: the subfield-linear coordinate
+ranks of the embedded original witness space remain at most one. Grouping several
+evaluations can raise coordinate rank, but agreement at one point does not imply
+agreement on that block. That is exactly the agreement-coverage issue of §§61--65,
+not a free application of the new theorem.
+
+### 78.4 What can still be borrowed
+
+**[D]** The usable principle is simultaneous pruning toward a common codeword line,
+not its scalar dimension inequality. A replacement would have to retain the
+challenge labels and coordinate agreement incidences, rather than only dim U_i:
+the latter is completely determined by M and the common-zero count in (78.1).
+The weighted plane configurations of §77 retain such labels and incidences, but
+no global pruning inequality for them has been established.
+
+**Status.** The scalar rank obstruction is proved exactly. This rejects a proposed
+transfer of the literature result; it does not reject that result or a different
+geometric proof. The prize is not proved.
+
+## 79. Direct core target: cover witness codewords by affine codeword lines (2026-10-31)
+
+### 79.1 One codeword line has a finite exception budget
+
+**[P]** Fix the received pencil u+zv and a codeword pencil g+zh, with g,h in RS_k.
+Let J={x:u(x)=g(x) and v(x)=h(x)}, j=|J|. At each x outside J the equation
+
+    u(x)+z v(x)=g(x)+z h(x)
+
+holds at at most one finite challenge. Thus, if S_z is the exact agreement set
+of these two words, S_z contains J for every z, and
+
+    sum_(z in F_p) (|S_z|-j) <= n-j.                          (79.1)
+
+The sets S_z minus J are disjoint. If j<A, there are at most
+
+    floor((n-j)/(A-j)) <= n-A+1=e+1                          (79.2)
+
+parameters with |S_z|>=A. If j>=A, all parameters have a common explanation on J;
+any support-level noncoherent agreement for this particular witness must involve
+at least one point outside J, hence occurs at at most n-j<=e parameters.
+In either case a codeword pencil contributes at most e+1 support-level exceptions.
+For the last assertion, an agreement support contained in J is coherent by g,h.
+
+### 79.2 A precise sufficient closing lemma
+
+**[P, conditional reduction]** Let the witness graph consist of ALL pairs (z,f)
+with f in RS_k and agreement(u+zv,f)>=A. Suppose it is contained in the union of
+K affine codeword graphs {(z,g_l+z h_l):z in F_p}. Then (79.1)--(79.2) imply
+
+    # parameters with any noncoherent size-A agreement support <= K(e+1).  (79.3)
+
+Consequently K(e+1)<=p*2^(-128) is sufficient for the desired support-level bound,
+and hence for any weaker notion excluding further globally coherent cases. Covering
+only one arbitrarily selected witness per parameter does NOT prove this assertion:
+other witnesses at the same parameter may have noncoherent supports.
+
+### 79.3 Intuition disciplined by the actual target
+
+**[C]** A possible closing theorem is a bound on affine-line covering complexity of
+this witness graph, using D=mu_(2^m), at the prescribed prime. This asks for a
+controlled collection of affine dependencies among the polynomial witnesses, not
+for a low-dimensional span of all of them. The distinction matters after §78:
+a union of many affine lines may have large span and still admit the exception
+bound (79.3). The allowed K is explicitly p*2^(-128)/(e+1), not an unspecified
+small constant. This is only a sufficient route; it may be stronger than necessary.
+
+**[D]** The work needed is now a single quantitative statement: cover the FULL
+witness graph with that budget, or prove a comparable weighted version of (79.1)
+without a literal cover. Nothing in §§70--78 establishes this cover. The new
+subspace-design theorem cannot be imported to prove it by §78. A proof must use
+constraints on the witness graph specific to the smooth evaluation domain, and
+must accommodate the known attack families rather than assume generic position.
+
+**Status.** The exception budget and conditional reduction are elementary proved
+statements. The proposed covering theorem is open, not a solution of the core.
+The prize is not proved.
+
+## 80. Basel conservation tested on arbitrary supports (2026-10-31)
+
+### 80.1 The algebraic lighthouse identity
+
+**[P]** Set B(z)=-z/(1-z)^2. Away from poles,
+
+    B(z)+B(-z)=4 B(z^2),
+    sum_(omega in mu_n) B(z omega)=n^2 B(z^n), n=2^m.         (80.1)
+
+The first identity is direct addition; the second follows by pairing antipodes
+and induction. These are rational identities valid at every odd split prime.
+On the complex unit circle B(exp(i theta))=1/(4 sin^2(theta/2)), and the two
+normalized summands are cos^2(theta/2) and sin^2(theta/2). This is the finite
+polygon conservation mechanism suggested by the geometric Basel proof; see
+https://mattbaker.blog/2018/03/14/circles-the-basel-problem-and-the-apparent-brightness-of-stars/ .
+Positivity is an archimedean fact, not a consequence of the finite-field identity.
+
+### 80.2 The exact defect for a subset
+
+**[P]** For an arbitrary E subset mu_n let epsilon_x be its indicator, and use
+c_x=epsilon_x+epsilon_(-x), d_x=epsilon_x-epsilon_(-x) from §70. Define
+I_E(z)=sum_x epsilon_x B(zx). Then
+
+    I_E(z)=sum_pairs [2c_x B(z^2 x^2)
+                     +(d_x/2)(B(zx)-B(-zx))].               (80.2)
+
+Thus the complete-polygon conservation (80.1) does NOT give a closed recursion
+for arbitrary supports: singleton pairs carry an orientation-dependent term.
+Over the complex circle the total I_E is nonnegative, but this contrast term
+can have either sign. Over the split prime it remains an exact rational term,
+with no real ordering. Discarding it loses the same singleton information as
+discarding the off-diagonal channel in §72.
+
+### 80.3 A positive conservation law, and its exact limitation
+
+**[P, real combinatorial identity]** For each j=0,...,m let f_j(x) be the average
+of the Boolean indicator of E on the coset x mu_(2^j). Use the real inner product
+<f,g>=n^(-1)sum_x f(x)g(x). These are nested orthogonal projections,
+f_0=1_E and f_m=theta=|E|/n. Pythagoras gives
+
+    sum_(j=0)^(m-1) ||f_j-f_(j+1)||_2^2=theta(1-theta).       (80.3)
+
+Proof: the successive differences are orthogonal and telescope to 1_E-theta.
+At the first level a singleton antipodal pair contributes 1/(2n) to the squared
+norm; a full or empty pair contributes zero. This extends the occupancy-energy
+identity of §65.5 across the whole subgroup tower, not a new source of positivity
+in F_p. It is a real identity about finite sets, so it can be applied to supports
+defined by modular conditions without assigning an order to field elements.
+
+**[D]** Equation (80.3) shows precisely why unweighted support energy cannot close
+the problem: EVERY size-e support has the same total energy, whether or not its
+RS recurrence vanishes at the split prime. Applying this conservation separately
+to each witness still charges every witness separately. Neither (80.1) nor (80.3)
+proves a lower bound per distinct bad challenge against a shared global budget.
+
+### 80.4 What the core would still require
+
+**[C, sharpened target]** A useful conserved mass must depend jointly on the pencil,
+the challenge, and the support's orientation data. It must use the simultaneous
+RS windows B_E(u)+zB_E(v)=0 to connect masses of DIFFERENT witnesses, while counting
+one challenge once. The split prime guarantees those equations and transfer
+denominators are meaningful; it supplies neither positivity nor independence.
+No incidence-sensitive positive mass with the required bound has been constructed.
+
+**Status.** The rational conservation, subset defect, and real telescoping identity
+are proved. They test the Basel analogy on arbitrary supports and expose the missing
+bridge to RS incidence. The prize is not proved.
+
+## 81. Return to the existing geometric budget: nonlinear families are cheaper (2026-10-31)
+
+**Scope [D].** The following is an explicit polynomial-family specialization of
+§50.3, not a new geometric counting theorem. It corrects the emphasis on affine
+families in §79 and makes the certificate search less restrictive.
+
+### 81.1 A direct budget for a nonlinear polynomial family
+
+**[P]** Let F(Z,X)=sum_(j=0)^d Z^j f_j(X), with deg_X f_j<k, d>=2 and f_d nonzero.
+Consider parameters z for which F(z,.) agrees with u+zv at >=A=k+a coordinates.
+At coordinate x the discrepancy F(Z,x)-u(x)-Zv(x) is either identically zero or
+a nonzero polynomial of degree <=d. Let c count the identically zero coordinates.
+Each of those is a root of f_d, so c<=k-1. If t parameters meet the agreement
+threshold, counting their incidences outside these c coordinates gives
+
+    t(A-c) <= d(n-c),
+    t <= d(n-k+1)/(A-k+1)=d R.                               (81.1)
+
+The last inequality uses monotonicity of (n-c)/(A-c) in c. The argument holds at
+the actual prime and for arbitrary received words and evaluation sets. It counts
+ALL such parameters, not merely their noncoherent subset. No real positivity or
+characteristic-zero lifting is involved. For d>=p the estimate may be weak, but
+the polynomial root bound remains valid.
+
+### 81.2 A mixed cover is a more flexible sufficient target
+
+**[P, conditional]** Suppose the entire witness graph is covered by K affine
+codeword families and nonlinear polynomial families with sum of challenge degrees
+D_tot. Combining (79.3) and (81.1) gives
+
+    #noncoherent challenges <= (e+1)K + R D_tot.              (81.2)
+
+Overlaps only reduce the union count. A cover of only selected witnesses is still
+insufficient. Arbitrary interpolation of the witnesses supplies no useful degree
+bound and must not be substituted for an independent construction of this cover.
+
+**[D]** At n=2^20, k=2^19, a=8193, e=516095 and
+R=524289/8194<64. Thus an affine family costs at most 516096 exceptions under §79,
+whereas a nonlinear degree-d polynomial family costs less than 64d. A quadratic
+family costs fewer than 128 challenges. Requiring a cover solely by affine lines
+was unnecessarily restrictive: low-degree nonlinear curves have an inexpensive,
+already-proved incidence budget. The codeword witness graph need not have small
+linear span for (81.2) to hold.
+
+### 81.3 Research consequence
+
+**[D]** The core task is an independent bounded-degree cover construction using
+the smooth-domain equations, not another derivation of the cover-to-count step.
+The general algebraic-variety version and its dimension-degree budget already
+appear in §50.3--50.4; finite interpolation constructions are investigated in
+§§54--65. The Basel potential of §80 has not supplied such a construction or an
+alternative bound. Its unconstrained existence would repeat the circular-potential
+problem already diagnosed in §50.1.
+
+**Status.** (81.1)--(81.2) are proved conditional counting tools, with (81.1) a
+specialization of the existing incidence lemma. A cover satisfying the prize
+budget is not constructed. The prize is not proved.
+
+## 82. Arbitrary supports occur: structure must follow from many challenges (2026-10-31)
+
+### 82.1 Every large agreement set is a noncoherent witness on some pencil
+
+**[P]** Let S be ANY subset of D with |S|=A>k. Define words
+
+    u(x)=0 for x in S, u(x)=1 otherwise;     v(x)=x^k.
+
+At z=0 the zero codeword agrees with u exactly on S. This support is noncoherent:
+if g,h of degree <k jointly explained u,v on S, then h(X)-X^k would have more
+than k distinct roots while having degree k and leading coefficient -1, impossible.
+Thus no necessary condition on the support alone can restrict all noncoherent
+witnesses to periodic, low-boundary, or otherwise special subsets of the polygon.
+This uses the RS degree bound and works at the split prime without lifting.
+
+**[D]** In particular an individual support's disorder is not evidence against its
+being a witness. The sought inverse statement must start from MANY distinct
+challenges of the SAME pencil. The construction above establishes one challenge,
+not a large exceptional set, and is not a counterexample to the desired safety bound.
+
+### 82.2 Correct the Fourier step in §65.2
+
+**[X]** The assertion in §65.2 that small nontrivial Fourier coefficients imply
+(alpha^s+o(1))n starts for every fixed shift pattern is false. Even the fixed
+two-point correlation need not have that value. This retracts that inference;
+the random-support obstruction to universal shift coverage has a different proof below.
+
+**[P, probabilistic existence proof]** In the exponent cycle Z/n, choose independent
+Bernoulli(1/2) variables X_j for j=0,...,n/2-1 and include both 2j and 2j+1 when
+X_j=1. The density tends to 1/2. Every nontrivial Fourier coefficient has mean zero
+and is a sum of independent bounded terms, so a concentration bound and union
+bound give maximum magnitude O(sqrt(n log n))=o(n) with probability tending to one.
+But the number of adjacent included pairs is
+
+    sum_j X_j + sum_j X_j X_(j+1) = (3/8+o(1))n,
+
+not (1/4+o(1))n. Concentration of this count follows because changing one X_j
+changes it by at most three. The example concerns translations in the exponent
+cycle, hence rotations of the smooth domain. It is an analytic existence argument,
+not a sampled or computed census.
+
+### 82.3 The valid obstruction to covering every support by shift patterns
+
+**[P, fixed pattern size, asymptotic]** Instead choose each coordinate independently
+with probability alpha. For a pattern Sigma of s distinct shifts, the expected
+number of starts is n alpha^s. Changing one membership bit changes this count by
+at most s. Bounded-difference concentration and a union bound over at most n^s
+patterns imply, for fixed s, that simultaneously for ALL such patterns
+
+    r_Sigma(S)=n alpha^s+o(n)
+
+with probability tending to one. This also holds simultaneously for any fixed
+finite range of s. The support density is alpha+o(1). This proof does not claim
+that every Fourier-uniform set has these correlations.
+
+Combined with §62's interpolation threshold, whenever alpha^s<(1+s*rho)/(s+1)
+by a fixed margin, these supports evade those shift covers. By §82.1 they can
+nevertheless be exact noncoherent agreement sets on some pencils. Hence full
+coverage cannot follow from a universal per-support shift lemma. This is not
+a claim that every method using rotations fails or a finite prize-scale estimate.
+
+### 82.4 The corrected closing-proof question
+
+**[C, target only]** If one pencil has more than the allowed number of distinct
+noncoherent challenges, must a sufficiently large part of its FULL witness graph
+lie in algebraic families within the degree budget of §81 (or the general budget
+of §50)? The quantifier over many challenges is essential. Neither Boolean support
+energy nor one-support structure can supply that implication, by §82.1.
+
+**Status.** Arbitrary-support realizability and the correction to Fourier uniformity
+are proved. The random-support obstruction is an asymptotic existence proof with
+fixed shift order, not a prize certificate. The global inverse statement is open.
+The prize is not proved.
+
+## 83. Eliminate the received pencil: the simultaneous compatibility matrix (2026-10-31)
+
+### 83.1 Exact equations on the witness codewords alone
+
+**[P]** Choose t>=2 DISTINCT finite challenges z_1,...,z_t and assigned polynomial
+witnesses f_i of degree <k with agreement sets S_i of size >=A. At coordinate x put
+I_x={i:x in S_i}, m_x=|I_x|. The existence of scalar received values u_x,v_x
+consistent with these agreements is exactly the condition that the values f_i(x),
+i in I_x, are affine functions of z_i. If m_x>=2 choose a,b in I_x. For each
+i in I_x minus {a,b}, the independent local equations are
+
+    (z_b-z_i) f_a(x)+(z_i-z_a) f_b(x)+(z_a-z_b) f_i(x)=0.     (83.1)
+
+For m_x<=2 there is no equation. Conversely these equations allow one to recover
+u_x,v_x coordinate by coordinate (with freedom when m_x<2). They impose agreement
+on the selected sets; extra agreements elsewhere are permitted. Thus u,v are
+eliminated exactly, not by a generic-position relaxation.
+
+### 83.2 Projective tensor form
+
+**[P]** Let V_z=span{(1,...,1),(z_1,...,z_t)} subset F_p^t and define
+
+    C_x={lambda in F_p^t: supp lambda subset I_x,
+                            sum_i lambda_i=sum_i z_i lambda_i=0},
+    nu_k(x)=(1,x,...,x^(k-1)).
+
+Then dim C_x=(m_x-2)_+, and the row space of (83.1) on all polynomial coefficients is
+
+    R = sum_(x in D) C_x tensor span{nu_k(x)}
+      subset V_z^perp tensor F_p^k.                          (83.2)
+
+The kernel always contains the 2k-dimensional space f_i=g+z_i h. It contains ONLY
+those affine families precisely when
+
+    dim R=(t-2)k.                                           (83.3)
+
+This follows from rank-nullity: the ambient coefficient space has dimension tk,
+and V_z has dimension two because the challenges are distinct. Geometrically the
+second tensor factor ranges over the rational normal curve at polygon vertices;
+the first records the projective relations between challenges agreeing there.
+
+### 83.3 The surplus and the missing rank theorem
+
+**[P]** The number of local rows is
+
+    C=sum_x (m_x-2)_+ >= sum_x m_x-2n >= tA-2n.
+
+Subtracting the required rank (t-2)k gives a lower bound on the row surplus:
+
+    C-(t-2)k >= t a-2(n-k).                                 (83.4)
+
+At n=2^20,k=2^19,a=8193 this lower bound is positive already for t=128:
+128*8193-2*524288=128. This is ONLY a row count. Local independence at each x
+does not imply independence of their tensor rows across x. No rank conclusion
+is drawn from this surplus, and no generic theorem is asserted at the split polygon.
+
+**[P, consequence if full rank holds]** If (83.3) holds for actual witnesses,
+they all lie on one affine codeword family. By §79, at most e+1 of the selected
+distinct challenges can have the selected witness explain a noncoherent support.
+In particular any collection of more than e+1 such witnesses necessarily gives
+a rank-deficient matrix (83.2). Conversely a rank-deficient matrix alone does NOT
+ensure many noncoherent challenges: the kernel may encode other degeneracies.
+
+### 83.4 Where the smooth domain enters exactly
+
+**[P]** Write each witness f_i(X)=g_i(X^2)+X h_i(X^2), with degrees bounded by
+ceil(k/2)-1 and floor(k/2)-1 respectively. A relation lambda in C_x becomes
+
+    sum_i lambda_i g_i(x^2)+x sum_i lambda_i h_i(x^2)=0.
+
+At -x the sign changes, but the allowable relation space is C_(-x), which need
+not equal C_x. Only relations in C_x intersect C_(-x) separate into even and odd
+equations by addition and subtraction. The prime being split and odd makes this
+operation valid and 2x invertible. The unmatched relation spaces must remain
+coupled. Ignoring them would repeat the singleton-loss error at the matrix level.
+
+**[C, direct core target]** Bound the number of challenge labels compatible with
+large, noncoherent agreement sets by controlling the persistent rank defects of
+(83.2) through this coupled descent. Neither full rank for all configurations nor
+simple row-count genericity is a viable unproved assumption. The theorem needed
+must quantify the defect and its associated affine or nonlinear witness families.
+
+**Status.** The compatibility equations, tensor rank criterion, surplus, and exact
+fold are proved by linear algebra. They expose the global arithmetic rank problem
+without replacing it by an assumption of independence. The prize is not proved.
