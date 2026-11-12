@@ -1,0 +1,1209 @@
+# Binary carries toward a parametric nonvanishing proof
+
+Working research note, 2026-11-12. This records the present conversation's
+derivations and failed routes, and continues them with an explicit hole
+certificate. It is not a banked numbered result or a change to the scoreboard.
+
+**Status: the general nonvanishing conjecture and the prize remain open.**
+`[P]` below means a mathematical derivation supplied here, not a Lean proof.
+`[T]` checks use `experiments/binary_carry_proof_audit.py` (stdlib only).
+
+## 1. Scope and relation to the existing campaign
+
+Let N=2d be a power of two, zeta a primitive N-th root, and
+R=Z[zeta]. Normalize v(1-zeta)=1, so v(2)=d and v(0)=infinity.
+An exponent set T is pair-free if it contains no pair differing by d.
+Write E_T(z)=product over t in T of (1+zeta^t z), and e_j(T)=[z^j]E_T.
+
+The immediate target is `[C]` e_j(T) != 0 for every pair-free T and
+0 <= j <= |T|. This is O026 section 99's existing non-lacunarity conjecture.
+It is not the full uniform pencil census, and it does not establish safety
+at a specified split prime or soundness of an entire SNARK protocol.
+
+Prior art within the repository matters: NS1003 section 32 already gives the
+antipodal-energy reformulation; its section 52 already identifies the first
+carry obstruction; the complete-section valuation law is recorded in
+`experiments/o026yh_complete_sections.py`. NS1003's
+complement/displacement calculations and the current defect calculus already
+use complete homogeneous functions of holes. The certificate below is a
+self-contained specialization of that machinery, not a claim of novelty.
+
+## 2. Cancellation and the failed energy shortcuts
+
+`[P]` Let c_r count j-subsets of T whose exponent sum is r modulo N. Then
+
+    e_j(T) = sum_{0 <= r < d} (c_r-c_{r+d}) zeta^r.
+
+The powers form a rational basis, so zero means exact antipodal balance of
+the subset-sum multiset. Its Galois mean squared magnitude is
+
+    energy(e_j(T)) = sum_{r<d} (c_r-c_{r+d})^2.
+
+This is an equivalent formulation, not an independent lower bound.
+
+`[X]` Proposed energy >= number of j-subsets: false. `[T]` At N=16,
+T={5,8,9,10,12,15}, j=3, the imbalance is
+(1,0,0,-1,0,-1,-1,0). Energy is 4, although there are 20 triples.
+
+`[X]` Proposed compression to consecutive exponents decreases energy: false.
+`[T]` At N=16, T={8,9,10,11,12,13,15}, j=2 has energy 29;
+seven consecutive exponents have energy 37.
+
+## 3. Deletion identities do not add a constraint
+
+`[P]` Here x denotes a root, not an exponent. Put m=|T|, E=e_j(T), and
+B_x=e_{j-1}(T minus {x}). Then
+
+    e_j(T minus {x}) = E-x B_x,
+    sum_x x B_x = jE,
+    sum_x (|e_j(T minus {x})|^2-|B_x|^2) = (m-2j)|E|^2.
+
+The last identity holds pointwise at every complex embedding. Thus positivity
+of its left side, for m>2j, is exactly nonvanishing again. At m=2j each
+individual difference is zero by complement duality on the odd-sized deletion.
+
+`[P]` For two deleted roots x,y, put A=e_j(T minus {x,y}),
+B=e_{j-1}(T minus {x,y}), C=e_{j-2}(T minus {x,y}). Both deletion
+equations under an assumed zero expand to
+
+    A+(x+y)B+xyC=0.
+
+`[X]` Subtracting these equations supplies useful divisibility by x-y:
+false as a proof step; their difference is identically zero. A proof using
+phases needs an independent arithmetic restriction.
+
+## 4. The successful base mechanism: complete sections
+
+`[P, existing]` If S contains one root from every antipodal pair, then
+
+    v(e_j(S)) = d - 2^v_2(j),    0<j<d.
+
+Proof. For S_0={0,...,d-1}, the Gaussian binomial formula is
+
+    e_j(S_0)=zeta^(j(j-1)/2) product_{i=0}^{j-1}
+             (1-zeta^(d-i))/(1-zeta^(i+1)).
+
+Using v(1-zeta^a)=2^v_2(a) for 0<a<N, and
+v_2(d-i)=v_2(i) for 0<i<d, the valuation sum telescopes to
+d-2^v_2(j). Every other section differs by sign changes, hence its
+coefficients agree with S_0 modulo 2. Their difference has valuation >=d,
+strictly above the computed valuation. The endpoints are units.
+
+`[T]` All complete sections at N=4,8,16 satisfy this law in exact arithmetic.
+
+`[X]` Extending section-independent valuations to arbitrary partial bases:
+false. `[T]` At N=32, the base and sign choice
+
+    V=[0,2,3,4,5,6,8,9,10,11,12,14]
+    T=[16,18,19,20,21,6,8,25,26,11,28,30]
+
+give v(e_2(V))=16 and v(e_2(T))=18. This reaches precisely the carry
+threshold d=16. It refutes rigidity, not nonvanishing.
+
+## 5. A parametric certificate using the missing points
+
+Complete any pair-free T to a complete section S, and put H=S minus T.
+Let h_k(H) be the complete homogeneous symmetric function of its roots,
+defined by product_{x in H}(1-xz)^(-1)=sum_k h_k(H)z^k.
+
+`[P]` Since E_T=E_S/E_H, coefficient extraction gives
+
+    e_j(T)=sum_{r=0}^j (-1)^(j-r) e_r(S) h_{j-r}(H).
+
+For 1<=j<d, define L(j)=2^floor(log_2 j) and b(d,j)=d-L(j).
+All terms with r>=1 have valuation at least b(d,j):
+the complete-section law gives v(e_r(S))=d-2^v_2(r), and every h_k
+is integral. Therefore
+
+    e_j(T) = (-1)^j h_j(H) modulo pi^b(d,j).
+
+In particular, the following is an unconditional sufficient certificate:
+
+    v(h_j(H)) < b(d,j)
+      implies v(e_j(T))=v(h_j(H))<infinity.
+
+This proof does not assume e_j(T) is nonzero. It is parametric in conductor,
+subset size, coefficient index, and hole positions. For indices beyond the
+middle, use complement duality first if that gives a larger threshold.
+Failure of the strict inequality gives no conclusion.
+
+### One missing point
+
+`[P]` If |H|=1, h_j(H) is a unit, so every coefficient of T is a unit.
+The same conclusion follows from Lucas since |T|=d-1. This is a base case,
+not a new conjecture or a new result for the campaign.
+
+### Two missing points: an explicit binary criterion
+
+`[P]` Suppose H={zeta^a,zeta^b}, let u=v_2(a-b), and let
+q=N/2^u be the order of zeta^(a-b). Distinct antipodal classes guarantee
+q>=4. Then
+
+    h_j(H)=(zeta^(a(j+1))-zeta^(b(j+1)))/(zeta^a-zeta^b).
+
+If q divides j+1 this is zero. Otherwise its valuation is exactly
+
+    v(h_j(H))=2^u (2^v_2(j+1)-1).
+
+Thus the strict inequality
+
+    2^u (2^v_2(j+1)-1) < d-2^floor(log_2 j)
+
+certifies nonvanishing whenever q does not divide j+1. For example,
+when j is even the left side is zero. If a-b is odd and j=3, it is 3,
+so the certificate works for every power-of-two d>=8.
+
+This is the useful feature: the obstruction is localized by the binary
+digits of j+1 and the separation of the holes. It is not an unspecified
+phase argument.
+
+## 6. Backtracking from a possible closing proof
+
+`[D]` The hole certificate closes an explicit region; it does not cover all
+partial sets. In the remaining region h_j(H) is deep or zero, so it can
+cancel against the r>=1 terms. More sign choices for the missing points do
+not fix this first-digit issue: h_j(H) changes by a multiple of 2, and the
+threshold b(d,j) is below d. Its shallow certificate is sign-independent.
+
+`[C, programme]` Build a carry-depth bound by retaining the exact remainder
+
+    C_j = sum_{r=1}^j (-1)^(j-r) e_r(S) h_{j-r}(H),
+
+and proving that cancellation between (-1)^j h_j(H) and C_j cannot persist
+indefinitely. A successful recurrence needs a strictly decreasing parameter
+on the exceptional cases. Hole count is a candidate parameter, but neither
+this formula nor the binary split proves it decreases. In particular,
+passing from e_j to h_j is not itself a reduction: h_j allows repeated roots.
+
+Required next theorem: a bound on the cancellation depth of this sum,
+derived without presupposing its nonzero value. A norm upper bound conditional
+on nonzero would be circular. No such bound is established here.
+
+## 7. Verification and fences
+
+Run `python3 experiments/binary_carry_proof_audit.py`. It checks the
+complete-section valuations, the exact hole congruence over all complete
+sections and all one-/two-hole deletions at N=4,8,16, strict certificate
+conclusions, deletion-energy identities, and the listed counterexamples.
+
+`[T]` Passing run: 1,844 complete-section coefficients; 57,736 hole
+congruences, of which 53,640 satisfy the strict certificate; 28,572 deletion
+energy identities. These are incidences and include different completions of
+the same partial set, not counts of distinct certified sets. The two-hole
+valuation formula, including its zero cases, is checked in the same run.
+
+All arithmetic uses integer coefficient vectors in Z[t]/(t^d+1).
+Valuations use exact division by 1-t; there are no numerical tolerances.
+The closed forms above have algebraic proofs; finite checks are regression
+evidence, not proofs at untested conductors.
+
+Place fence: ramified/characteristic zero. No result here supplies the
+named-prime unramified certificate or the all-line counting bound.
+
+**The prize is not proved.**
+
+## 8. Continuation: compare every hole term, then locate the barrier
+
+`[P]` The coarse bound in section 5 can be sharpened without choosing the
+occupied signs. Fix H with one root in each missing antipodal class, and put
+
+    w_0 = v(h_j(H)),
+    w_r = d-2^v_2(r)+v(h_{j-r}(H)),    1<=r<=j<d.
+
+These are the exact valuations of the summands in the completion identity,
+not estimates. If their minimum w is attained once, then
+
+    v(e_j(T))=w
+
+for EVERY section T of the remaining classes. Indeed S=T union H is always
+a complete section, whose coefficient valuations are independent of its
+sign choices. Multiplication adds valuations and a unique minimum survives
+addition in the discrete valuation ring. This gives an explicit sufficient
+certificate for exponentially many sections from the hole data alone.
+It is an elementary ultrametric certificate, not a new nonvanishing theorem
+for all sets.
+
+`[T]` At N=16 take H={15,10,3,4} and j=2. The three term depths are
+
+    (w_0,w_1,w_2)=(7,9,6).
+
+The coarse threshold is 6, so section 5 does not certify this case. The
+r=2 correction is uniquely shallow, proving valuation 6 for all 16 sign
+choices on the remaining classes {0,1,5,6}. This illustrates a correction
+term supplying the certificate; safety(2) itself was already proved.
+
+`[P, limitation]` This sharper test STILL cannot enter the actual carry
+regime. Since h_0=1, its last term always has
+
+    w_j=d-2^v_2(j)<d.
+
+Consequently its minimum is below d. Every unique-minimum certificate is a
+shallow, mod-2 certificate. If a record has valuation >=d, at least two of
+these shallow terms must tie and cancel. Comparing individual valuations
+alone cannot resolve that tie. The unique-minimum test is also weaker than
+computing the full coefficient modulo 2, which can resolve some ties.
+
+`[D]` This is the revised stopping point: completion does provide concise
+parametric certificates, but the general proof must evaluate the leading
+residues of tied terms and their subsequent carries. Repeatedly sharpening
+valuation bounds on individual summands cannot supply that missing step.
+The earlier statement that a carry-depth bound is required remains unchanged.
+
+`[T]` The harness checks every canonical hole set at N=16 with at least two
+occupied classes, every coefficient through the middle, and every occupied
+sign choice whenever the unique-minimum test applies. It also checks the
+displayed noncanonical-hole example exactly.
+
+Passing counts: 440 certified (canonical-hole-set, index) pairs, including
+16 not certified by section 5's coarse threshold, and 14,576 exact checks
+over their occupied sign choices. These counts are regression evidence at
+N=16; the uniform-in-conductor assertion follows from the proof above.
+
+**The general conjecture and the prize remain unproved.**
+
+## 9. Symbolic resummation: cancellation is a divided difference
+
+`[P, existing mechanism restated]` Fix a complete section S and define
+
+    U_j(x) = sum_{k=0}^j (-x)^k e_{j-k}(S).
+
+For x in S, U_j(x)=e_j(S minus {x}); these values are units for
+0<=j<=d-1, by the one-hole result. Let H={x_1,...,x_q} with distinct
+roots, q>=1. Partial fractions over Q(zeta) give
+
+    1/product_i(1+x_i z)
+      = sum_i [x_i^(q-1)/product_{l!=i}(x_i-x_l)]/(1+x_i z).
+
+Multiplying by E_S and extracting coefficients resums the entire hole
+expansion:
+
+    e_j(S minus H)
+      = sum_i x_i^(q-1) U_j(x_i)/product_{l!=i}(x_i-x_l)
+      = [x_1,...,x_q](x^(q-1) U_j(x)).
+
+The last expression is the ordinary divided difference of order q-1.
+For two holes x,y this is the exact identity
+
+    (x-y)e_j(S minus {x,y})=x U_j(x)-y U_j(y).
+
+This is the general completion form of NS1003 sections 91 and 96's
+wall resummation. It does not by itself settle the cancellations.
+
+`[P]` The denominator geometry is explicit: for exponent representatives
+a_i, the Vandermonde has valuation
+
+    v(product_{i<l}(x_i-x_l)) = sum_{i<l} 2^v_2(a_i-a_l).
+
+Thus the problem can be phrased as controlling the numerator determinant
+of a divided-difference table beyond its known denominator valuation.
+Unlike an individual-term minimum, this expression retains tied residues.
+
+`[P, fence]` Unit-valuedness and low degree alone do not prevent cancellation.
+Already with two distinct unit roots x,y, the polynomial U(t)=x+y-t has
+U(x)=y and U(y)=x, both units, but xU(x)-yU(y)=0. A successful proof MUST
+use that all coefficients of U_j come from the SAME complete section.
+Replacing that coefficient constraint by arbitrary units loses the problem.
+
+`[T]` The harness checks the two-hole resummation and both unit assertions
+for every complete section and every pair of holes at N=4,8,16.
+
+## 10. Geometric certificate: an open half-plane excludes every lacuna
+
+`[P]` Suppose some odd dilation a puts all roots zeta^(at), t in T, in an
+open semicircle. Then EVERY coefficient of E_T is nonzero.
+
+Proof. Rotate that semicircle so all roots of F(z)=product_t(z-zeta^(at))
+have positive real part. For Re(z)<=0,
+
+    F'(z)/F(z)=sum_t 1/(z-zeta^(at))
+
+has strictly negative real part: each denominator has negative real part.
+Thus F' has no root in the closed left half-plane. Repeat for every
+derivative, whose roots again have positive real part. In particular no
+derivative of F vanishes at zero. Every coefficient, being a derivative
+at zero divided by a factorial, is nonzero. Rotating roots scales each
+coefficient by a nonzero factor; Galois dilation preserves whether it is
+zero. This proves the assertion for the original T.
+
+This is the half-plane specialization of the derivative convex-hull
+principle, with its proof included. It is parametric, analytic, and proves
+all indices at once. It supplies no quantitative named-prime guarantee.
+
+`[T]` Exact geometric coverage, testing all odd dilations and integer gaps:
+
+| N | nonempty pair-free sets | open-semicircle certificate |
+|---|---:|---:|
+| 4 | 8 | 8 |
+| 8 | 80 | 80 |
+| 16 | 6,560 | 5,216 |
+
+The criterion is that the largest circular gap of some dilated set exceeds
+N/2 strictly. This can be checked without floating-point trigonometry.
+At N=16 all sets of size <=4 are covered. A five-point obstruction is
+T={6,8,9,10,15}: no odd dilation puts it in an open semicircle. This is a
+counterexample to universal geometric coverage, NOT to nonvanishing.
+
+`[D]` Hence a hypothetical zero must be geometrically balanced in every
+Galois embedding: zero lies in the convex hull of every dilated root set.
+Those simultaneous convex-hull conditions are real constraints, but the
+five-point example shows they are consistent with pair-freeness.
+
+## 11. Updated proof target after the symbolic/geometric audit
+
+`[D]` Two independently checkable obstructions to a zero are now explicit:
+an open semicircle in some Galois embedding, or a surviving shallow digit
+from the hole expansion. Their failures do not imply a zero.
+
+`[C, research target]` Control the divided differences of the SPECIFIC
+polynomial x^(q-1)U_j(x), uniformly over completions S, using the coupled
+coefficient identities of E_S. This retains the cancellations that termwise
+valuation discarded. A proof needs an independent restriction on these
+divided differences, not merely their unit evaluations, denominator
+valuations, or the folded norm identity. No such restriction closing all
+cases has been proved in this note.
+
+The folded identity remains useful bookkeeping:
+
+    E_T(z)E_T(-z)=product_{t in T}(1-zeta^(2t)z^2).
+
+It removes occupied signs but is satisfied by every section, so it cannot
+be treated as a new inequality or a contradiction on its own.
+
+**The general conjecture, uniform census, and prize remain open.**
+
+## 12. Concrete block elimination: an affine layer and a quadratic obstruction
+
+This continuation makes the proposed elimination architecture explicit.
+The sign expansion and affine/quadratic carry layers already occur in
+NS1003 sections 63--65 and 83. The purpose here is to extract a compact,
+independently checkable dual certificate, not claim the expansion is new.
+
+Let V be a set of distinct representatives in {0,...,d-1}. For a bit vector
+s, let T_s contain v+d*s_v at each occupied class. Define
+
+    E=e_j(V),
+    D_v=zeta^v e_{j-1}(V minus {v}),
+    D_vw=zeta^(v+w) e_{j-2}(V minus {v,w}).
+
+`[P]` The exact sign expansion implies
+
+    e_j(T_s) = E - 2 sum_v s_v D_v
+                   +4 sum_{v<w} s_v s_w D_vw  (mod 8R).
+
+If E is not in 2R there are no sections in 4R. Otherwise membership in
+4R is exactly the affine system
+
+    sum_v s_v (D_v mod 2R) = E/2 mod 2R.
+
+Here R/2R is a d-dimensional binary VECTOR SPACE, not a field. Expand in
+the power basis to obtain ordinary Gaussian elimination over F_2.
+
+`[P, rank-loss fence]` Rank deficiency alone cannot force an antipodal pair.
+Indeed sum_v D_v=jE, so whenever E is in 2R, the all-ones vector is in
+the kernel of the linear map above. This is the unavoidable global-sign
+symmetry, not forbidden root geometry.
+
+Suppose the affine solution set is a+K t, with addition interpreted as XOR
+and t in F_2^k. Define the next carry on that space by
+
+    Q(t)= e_j(T_{a+Kt})/4 mod 2R.
+
+`[P]` Q is a vector-valued Boolean polynomial of degree at most TWO. To see
+this without assuming anything about its values, write XOR as its integer
+multilinear polynomial. Terms of degree r have coefficients divisible by
+2^(r-1). Inserting them in the sign expansion shows terms of degree >=3
+vanish modulo 8. All remaining coefficients are divisible by 4 because the
+function is in 4R on every Boolean input (coefficient extraction by finite
+differences preserves that divisibility). Divide by 4 and reduce modulo 2.
+
+Thus Q is exactly determined by its values at 0, the k basis vectors, and
+their pairwise sums: only 1+k+binom(k,2) record evaluations are needed.
+
+`[P]` A dual certificate is a binary linear functional ell:R/2R -> F_2
+such that
+
+    ell(Q(0))=1,
+    ell(each nonconstant coefficient of Q)=0.
+
+Then ell(Q(t))=1 for every t, so no affine solution lifts to 8R. Together
+with the affine elimination, this proves e_j(T_s) not in 8R for every
+original sign choice. In normalized valuation language it gives v<3d.
+The search for ell is another LINEAR system, not enumeration of 2^k inputs.
+Failure to find ell does not imply Q has a zero.
+
+### First extracted certificate
+
+`[T]` Harness: `experiments/binary_carry_separator.py`.
+Take N=64, d=32,
+
+    V={0,...,31} minus {0,16},     j=15.
+
+There are 30 sign variables. The affine system has rank 6 and dimension 24.
+The quadratic carry has a dual separator with bit mask 0x5554, namely
+
+    ell(sum_{r=0}^{31} c_r zeta^r)=c_2+c_4+...+c_14 (mod 2).
+
+It is 1 on the constant term and 0 on all linear and quadratic terms.
+This certifies all 2^30 sections, including the 2^24 affine survivors,
+without enumerating them. At N=16 and N=32 for the corresponding family,
+the affine system is already inconsistent, so no second-carry separator
+is needed. These are finite exact certificates, not a parametric theorem.
+
+`[T]` The corresponding N=128 family has 62 sign variables, affine rank 10,
+and 52 free variables. Its separator mask is 0x44555444, with the same
+power-basis convention. Only 1+52+binom(52,2)=1,379 evaluations determine
+the quadratic carry, versus 2^52 affine solutions. This was obtained by
+the same exact elimination procedure; reproduce with
+`python3 experiments/binary_carry_separator.py 128` (takes longer than the
+default small-conductor run). At N=64 the number of evaluations is 301.
+The masks depend on the chosen coordinate convention; the asserted
+functional identities, not the hexadecimal appearance, are the certificates.
+
+`[C, sharper next target]` Derive a uniform separator from the binary
+positions of the holes, or prove a bounded-degree dual certificate when
+a linear separator fails. The successful N=64 mask suggests testing a sum
+of selected even power-basis coordinates, but one conductor does not justify
+a formula. The second conductor gives a different selected mask and still
+does not establish a uniform rule. A parametric proof must derive the annihilation of EVERY
+nonconstant carry coefficient from the root geometry.
+
+This is a concrete instance of block elimination, with its remaining lemma
+exposed. It does not establish the conjectured bound for arbitrary holes,
+arbitrary coefficients, arbitrary pencils, or the named split prime.
+
+**The prize remains unproved.**
+
+## 13. Retraction of the uniform third-carry guess
+
+`[X]` The extrapolation that the two-hole middle family is never divisible
+by 8 is FALSE. The finite N=64 and N=128 certificates remain valid.
+
+`[T]` At N=256, d=128, V={0,...,127} minus {0,64}, j=63, enumerate V in
+increasing order and choose signs by the binary mask
+
+    0x2eabc08cd4ed868e498db097911d2088.
+
+Bit i selects v_i+128 instead of v_i. The exact resulting record satisfies
+
+    e_63(T) != 0,     v_pi(e_63(T))=384=3d.
+
+Thus it belongs to 8R but not to the next pi-adic ideal. The harness verifies
+this fixed witness directly, independent of the search that produced it.
+It does not refute nonvanishing or any statement at the deployed split prime.
+
+Search audit: the original affine system has rank 18 and 108 free variables;
+no linear separator exists for its quadratic carry. Extracting linear
+consequences of the quadratic equations and substituting them reduces the
+variable counts 108 -> 84 -> 76 -> 73. The remaining quadratic equation space
+has rank 3. A deterministic seeded search in that reduced space found the
+displayed witness, which was then checked by direct exact records. This
+search history is not needed to verify the witness.
+
+`[D]` Any general carry-depth theorem must permit this depth. A fixed
+third-digit separator cannot be the uniform closing theorem. Rank deficiency
+and failure of a linear separator alone had not proved existence of a lift;
+the explicit witness now proves existence at this conductor.
+
+## 14. The smooth-domain structure that survives at a split prime
+
+`[P]` Let p be odd with N=2^m dividing p-1 and fix zeta in F_p of order N.
+The subgroup tower mu_1 < mu_2 < ... < mu_N is defined over F_p. At each
+level, writing f(X)=A(X^2)+X B(X^2), we have
+
+    A(x^2)=(f(x)+f(-x))/2,
+    B(x^2)=(f(x)-f(-x))/(2x).
+
+The local change of coordinates has determinant -2x, a unit. Thus the binary
+decomposition itself loses no information at the split prime. The group
+algebra F_p[C_N] is split and semisimple: X^N-1 has N distinct roots there.
+Neither fact prevents a selected submatrix or a sum of contributions from
+losing rank. Invertible full transforms do not imply nonzero minors.
+
+`[D]` This is the appropriate binary structure for the actual finite-field
+prize: subgroup cosets, Fourier projections, and exact recursive rank
+identities. It is not the ramified carry ring R/2^kR. At a prime above p,
+2 and 1-zeta are units, and Frobenius fixes the N-th roots because p=1 mod N.
+There is no nontrivial Frobenius descent on those roots to exploit.
+
+`[C, general target]` A rank-loss classification for the recursively
+decomposed incidence matrices: every large pierced family either concentrates
+on explicitly counted subgroup/dihedral configurations or requires a residual
+minor relation controlled at the named prime. The states must retain the
+coupled subspaces and algebraic degrees; folding a pencil generally produces
+a conic, not another pencil. A proof must bound that degree/rank complexity
+and count distinct challenges, respecting the campaign's collision fences.
+
+This separates the structural theorem from the arithmetic exception bound.
+A characteristic-zero nonzero minor can still vanish modulo p; its survival
+must be proved or its contribution bounded for this particular p, not for an
+average prime. Nothing in sections 12--13 supplies that missing certificate.
+
+**The full structural classification and named-prime bound are open.**
+
+## 15. At the actual counting bottleneck: an exact boundary-rank identity
+
+Scope correction: the conditional theorem note's section 4 was explicitly
+retracted on 2026-10-25 as an every-line statement. Its line-free moment
+hypothesis controls a model line, not all pencils. We therefore work with
+the polynomial-window map directly. O026 sections 221--223 already identify
+complete versus truncated Sylvester rows as the distinction to preserve.
+
+Let F be any field, S a set of s distinct points in F, and
+f_S(X)=product_{x in S}(X-x). Let P_D be the polynomials of degree <=D,
+D>=0. For a coefficient window W={l,...,l+a-1} contained in
+{0,...,D+s}, define
+
+    L_W: P_D -> F^a,       g -> coefficients of f_S*g on W.
+
+Let B={0,...,D+s} minus W, and let V_B(S) be the evaluation matrix
+with rows x in S and columns b in B, entry x^b.
+
+`[P]` The exact rank formula is
+
+    rank(L_W) = a-s+rank(V_B(S)).
+
+Proof. Multiplication by f_S identifies ker(L_W) with polynomials supported
+on B which vanish on S. The latter are ker(V_B(S)); their dimension is
+|B|-rank(V_B(S)). Hence
+
+    rank(L_W)=D+1-(D+s+1-a-rank(V_B(S))).
+
+No genericity, characteristic-zero argument, or ramified valuation is used.
+Pair-freeness is not needed for this identity; distinctness of S is enough.
+It remains exact at the deployed split prime.
+
+`[P]` If S consists of nonzero points and either boundary interval has at
+least s exponents, V_B contains an invertible consecutive Vandermonde block.
+Then rank(V_B)=s and rank(L_W)=a. Thus loss of full row rank is confined to
+windows for which BOTH boundary intervals have fewer than s exponents.
+In the overdetermined regime a>D+1, full row rank is impossible anyway;
+the exact formula, rather than this corollary, is the appropriate statement.
+
+This formula is an elementary interpolation reformulation of the truncation
+obstruction, not a claimed proof of the uniform incidence bound.
+
+### Explicit split-prime obstruction
+
+`[T]` In F_97 let zeta=8, of order 16, and take exponent set
+
+    S_exp={8,9,10,12,5,6,15}.
+
+The seven classes modulo 8 are distinct, so S is pair-free. Nevertheless
+e_6(S)=0 in F_97. Thus f_S has zero X^1 coefficient. For D=0 and W={1},
+
+    rank(L_W)=0,
+    rank(V_{0,2,3,4,5,6,7}(S))=6 instead of 7.
+
+This is a genuine finite-field dependence despite pair-freeness and a split
+domain. It does not contradict characteristic-zero nonvanishing or establish
+an attack at the prize parameters. It demonstrates why a field-independent
+claim that all relevant boundary minors are nonzero would be false.
+
+Harness `experiments/split_boundary_rank_audit.py` checks this witness and
+1,200 exact window/boundary identities across N=8,16,32 and split primes
+17,41,97,193. Its configurations are sampled deterministically; each reported
+rank and equality is computed exactly. The parametric assertion follows
+from the dimension proof, not from this sampling.
+
+## 16. Binary transfer has a simple quotient; truncation retains the difficulty
+
+`[P]` Assume char(F)!=2 and S is pair-free, with all its points nonzero.
+Write f_S(X)=A(Y)+XB(Y), Y=X^2. Multiplication by f_S on parity components
+is the polynomial matrix
+
+    M_S(Y) = [[A(Y), Y B(Y)], [B(Y), A(Y)]].
+
+Its determinant is
+
+    A(Y)^2-YB(Y)^2 = f_S(X)f_S(-X)
+                  = (-1)^s product_{x in S}(Y-x^2).
+
+Pair-freeness implies gcd(A,B)=1: a common root Y would produce roots
+X and -X of f_S (Y=0 would contradict f_S(0)!=0). The invariant factors
+over the PID F[Y] are therefore 1 and det(M_S), up to units. Its cokernel
+is a direct sum of s one-dimensional evaluation quotients at the DISTINCT
+nodes x^2. More explicitly the quotient map on an output parity pair (U,V)
+is
+
+    (U,V) -> (U(x^2)+x V(x^2))_{x in S}.
+
+Its kernel is exactly the image of M_S: those evaluations vanish precisely
+when U(X^2)+XV(X^2) is divisible by f_S(X).
+
+This normal form is valid over the split field itself. It gives a clean
+binary description of the full multiplier, but the unimodular coordinate
+changes need not preserve a coefficient window. Section 15 identifies the
+window obstruction explicitly rather than silently discarding it.
+
+## 17. The precise remaining all-line counting problem
+
+For a fixed singles set S and paired quotient locator g(Y), an arbitrary
+syndrome pencil gives the two-dimensional candidate input space
+
+    U_g = g(X^2) span{Q_u(X),Q_w(X)} subset P_D
+
+(when the two generators are independent). The actual window condition is
+the restriction L_W|_{U_g}. The full-space rank formula in section 15 does
+NOT control the position of U_g relative to ker(L_W).
+
+`[P]` A finite bad challenge with nonzero second column occurs when the two
+window vectors are proportional and the Q_w vector is nonzero. This is
+rank one of the restricted map, with the zero-second-column and rank-zero
+cases excluded. It is not equivalent to rank loss of L_W on all of P_D.
+
+`[C, central target]` Bound, for every fixed pencil, the number of DISTINCT
+challenges realized as g ranges over split divisors on the quotient domain
+and S ranges over compatible singles. The binary quotient describes the
+constraints, but an inverse theorem must control how often the restricted
+spaces U_g align with the boundary kernel. Subgroup, reflection, and
+barycentric-charge families must be retained; a field-specific remainder
+must be bounded at the named prime. Counting only generic matrices or only
+the model line cannot establish this.
+
+The gain here is a precise localization: the open issue is repeated
+alignment of restricted pencil spaces with boundary evaluation kernels,
+not singularity of the binary Fourier transform itself.
+
+**No uniform alignment bound or prize proof is claimed.**
+
+## 18. Prior-art fence, and a rigidity dichotomy that bounds the conductor
+
+### What is NOT new
+
+`[audit]` An attempt to restart from power sums rediscovered existing results.
+The L^2 argument for e_2 is NS1003 section 32 (safety(2)). The Newton-Hoelder
+mass bound |T| <= C(j) at every conductor is O026 sections 77, 80(g), 82 and
+NS1003 sections 39-40, with better constants than a crude rederivation gives.
+The short-arc statement is O026 section 88. Safety(3) is proved (O026 section
+79). The campaign's own verdict (THE_GENERAL_CHAIN, "why there is no fifth
+link") already says the 2-adic tower is the address and the closing move is
+archimedean and Galois-theoretic. Sections 5-13 above are consistent with it:
+they are certificates at one place, and section 13 shows their depth is not
+bounded. The standing wall is O026 section 80(e'), (g): at rung j >= 4 the
+surviving masses n <= C(j) have no endgame, and the conductor is unbounded.
+
+### The dichotomy
+
+Let T={t_1,...,t_n} be any subset of Z/N, 1<=j<n, and suppose e_j(T)=0.
+Zero means antipodal balance (section 2), so there is a bijection phi of the
+j-subsets with sum(phi(J)) = sum(J)+d modulo N. Let M be the integer matrix
+with rows m_J = 1_{phi(J)} - 1_J. Every row has sum zero and m_J.t = d mod N.
+
+`[P]` **Split.** Suppose the rational kernel of M contains a nonconstant
+integer vector w. Then some PROPER subset G of T and some 1<=j'<|G| have
+e_{j'}(T_G)=0.
+
+Proof. w(phi(J))=w(J), so phi permutes each level set of J -> w(J), and on
+it x_{phi(J)}=-x_J; hence the sum of x_J over each level set vanishes. Take
+the top level. With theta the j-th largest entry of w, U={w_i>theta} and
+G={w_i=theta}, the maximizers are U union I with I a j'-subset of G,
+j'=j-|U|>=1. Their sum is x_U e_{j'}(T_G). It is a single monomial if j'=|G|,
+so j'<|G|; and G is proper because w is not constant.
+
+`[P]` **Rigid.** Otherwise rank M = n-1. Delete the last column and choose
+n-1 independent rows; call the determinant Delta (nonzero). Rotating so that
+t_n=0, Cramer gives Delta t_i = 0 mod d for every i. Hence, with
+kappa=v_2(Delta),
+
+    T - t_n  is contained in the roots of unity of order 2^(kappa+1),
+
+and Hadamard bounds |Delta| <= (2 min(j,n-j))^((n-1)/2), since a row has at
+most 2 min(j,n-j) nonzero entries, all +-1.
+
+`[P]` **Corollary (the conductor is not a free parameter).** A subset of a
+pair-free set is pair-free. So a pair-free zero of minimal mass n is rigid,
+and after rotation it lives at conductor
+
+    N <= 2 (2 min(j,n-j))^((n-1)/2).
+
+Rotation multiplies e_j by a root of unity and preserves pair-freeness.
+Therefore the conjecture for all sets of mass <= n at EVERY conductor follows
+from its verification at conductors up to this bound. With the mass bound
+|T| <= C(j), safety(j) for a fixed j is a finite statement in the strict
+sense: finitely many masses, each at finitely many conductors.
+
+`[D]` Reading: in the language of STATE (2026-10-25), a pair-free zero of
+minimal mass is an isolated torsion point of the hypersurface e_j=0 in the
+n-torus. Positive-dimensional torsion cosets through a pair-free zero do not
+need Laurent's theorem here; the top level set of the coset direction hands
+back a smaller pair-free zero. I did not find this conductor bound in the
+round notes (searched for torsion-coset, Hadamard, Smith-form and
+conductor-bound statements); treat novelty as unverified.
+
+### Fences
+
+The bound is exponential in the mass. At j=4, n=8 it gives N <= 2048, which
+is finite and not enumerable naively; at n=57 it gives N <= 2^85. This does
+not close safety(4). It does not touch the middle coefficients, where
+n <= C(j) is vacuous, except to say that a minimal middle zero is also rigid.
+The matching phi is not unique; the dichotomy holds for each choice, and a
+proof may choose phi to enlarge the kernel. Nothing here is a statement at
+the split prime: Lam-Leung balance, the first step, is characteristic zero.
+
+`[T]` Harness `experiments/binary_carry_rigidity_audit.py` (one second).
+Zeros exist only with antipodal pairs in the tested range, which makes the
+mechanism testable. Every subset of Z/8: 60 split zeros, 9 rigid. Every
+subset of Z/16 of size <= 6: 708 split, 8 rigid. In each split case the
+predicted smaller zero is verified exactly; in each rigid case the Cramer
+containment and the Hadamard bound are asserted (worst ratio 0.707). No
+pair-free set in range (72 and 5,264 sets) has an interior zero.
+
+`[C, next target]` Sharpen rigidity into a contradiction. A rigid zero has
+n-1 independent antipodal relations P-Q=d with |P|=|Q|>=2 (size 1 is a
+pair), all holding inside a group of order at most 2|Delta|, while
+pair-freeness forces n <= |Delta|. Two routes: (i) choose phi adapted to the
+even/odd split of O026 section 80 so that the kernel is forced to be large
+at the surviving masses; (ii) show that pair-freeness and n-1 independent relations force
+|Delta| < n, contradicting n <= |Delta|. Neither is done.
+
+**The general conjecture and the prize remain unproved.**
+
+## 19. One fold step on the smooth domain at a split prime
+
+Charge: no families, no rung-by-rung cases; use only that the domain is
+smooth and the prime split. F is a field of odd characteristic containing
+the N-th roots of unity, D that group, D' its squares, d=N/2. Everything
+marked `[P]` here holds over F itself, so it is valid at the named prime.
+Harness `experiments/binary_carry_fold_step_audit.py` (under a second).
+
+### What the two hypotheses give, exactly
+
+`[P]` **Syndromes interleave.** With s_i(f)=sum_{x in D} f(x)x^i and
+f(x)=f_e(x^2)+x f_o(x^2),
+
+    s_{2i}(f)=2 s'_i(f_e),      s_{2i-1}(f)=2 s'_i(f_o).
+
+`[P]` **The fold of a locator is one quadratic map.** For monic Q of degree
+s put Q(X)Q(-X)=(-1)^s G(Q)(X^2). If Q=A(X^2)+XB(X^2), the multiplier matrix
+of section 16 satisfies adj(M_Q)=M_{Q(-X)} and det(M_Q)=A^2-YB^2=+-G(Q).
+So Q a locator of f gives G(Q) a common locator of f_e and f_o. The
+locators of degree s on D are exactly the points Q with G^m(Q)=(Y-1)^s.
+
+`[P]` **Pair-free is unramified.** In coefficient coordinates
+
+    det dG_Q = +- 2^s e_s(Q) prod_{i<k}(x_i+x_k),
+
+since dG_Q(delta)=delta(X)Q(-X)+Q(X)delta(-X) has a kernel exactly when
+Q(X) and Q(-X) share a factor. G is a local isomorphism at Q if and only
+if the root set of Q is pair-free.
+
+`[P]` **Kill challenge.** Fold f to the pencil f_e+z f_o. An error pair
+(e(x),e(-x)) on the fibre over y=x^2 leaves the pencil at exactly one
+challenge. For a single at x that challenge is z=-x, a point of D. This
+uses the split prime: challenge and domain lie on one line.
+
+`[P]` **Layer expansion.** Every subset E of D is uniquely a tower of
+pair-free layers: singles S_0 in D, then the pair fibres form a subset of
+D', whose singles are S_1, and so on. Then
+
+    Lambda_E(X) = prod_i f_{S_i}(X^(2^i)),    |E| = sum_i 2^i |S_i|.
+
+Pair-free sets are the digits of an error set. A pair-closed layer keeps
+its relative weight under the fold; a single doubles it. Hence a bad
+challenge at relative distance delta on D is bad at some distance in
+[delta, 2 delta] on D', with equality on the left only without singles.
+(The peel-pairs form of this is already in STATE, 2026-10-25.)
+
+### Retraction
+
+`[X]` "Bad challenges are created only at pairs and singles transport them
+one-to-one down the tower" (stated in conversation before this section):
+false, and backwards. Pair-closed error sets are the inherited part: their
+locators are g(X^2), the fixed locus of X -> -X, and they are the level-d
+problem verbatim. Singles are what is NEW at each level.
+
+`[X]` "The fibre count of the fold on the scroll can jump only on the
+ramification divisor": false. Let X be the union over z of the locator
+spaces V_z=ker(H_u+zH_w), and X~ its preimage in root coordinates. Two
+locators in X have the same fold exactly when one is a sign twist of the
+other, so the jump locus is the union of X~ meet eps.X~ over sign vectors
+eps. The ramification divisor is only the part fixed by a twist. Two
+pair-free sections of the same classes can both lie on the scroll, at two
+different challenges, with the fold unramified at both.
+
+### The obstruction, stated once
+
+`[P]` **Blindness.** G^m is constant on the set of all locators of degree
+s: every one of them folds to (Y-1)^s. Any quantity built from the fold
+tower alone therefore cannot tell which locators lie on a given scroll.
+
+`[D]` So the smooth structure and the split prime identify the objects
+cleanly and elementarily, and stop there:
+
+    locators       = one orbit of the group (roots of unity)^s, mod order;
+    bad challenges = translates of the scroll by that group which pass
+                     through the identity point;
+    structure      = translates fixed by a subgroup (cosets, reflections);
+    remainder      = translates meeting the identity with no stabilizer.
+
+The count of the remainder is the alignment problem of section 17. Nothing
+in this section bounds it. The elementary mechanism is real; it is a
+dictionary, not an inequality. An inequality has to come from how the
+Hankel scroll of a pencil meets its own sign twists, i.e. from the pencil,
+not from the domain.
+
+`[T]` 10,800 exact identities over F_97 (order 16) and F_193 (order 32):
+syndrome interleave, fold of locators, the Jacobian formula and its
+vanishing exactly at pairs, the kill challenge, blindness, and the layer
+expansion on random subsets.
+
+**No counting bound is proved. The prize is not proved.**
+
+## 20. The move: one weight per line (pair-freeness disappears)
+
+Return to characteristic zero and the conjecture of section 1. The move is
+to stop treating T as a set. Let d=N/2 and consider the d lines
+Q.zeta^v, 0<=v<d. Put one weight w_v on each line and define
+
+    Phi_j(w) = e_j(w_0, w_1 zeta, ..., w_{d-1} zeta^(d-1)).
+
+Weights in {-1,0,1} are exactly the pair-free sets (the sign is the choice
+of section, 0 is a hole). An antipodal pair is two points on ONE line, so
+it cannot be written in this form: pair-freeness is no longer a hypothesis,
+it is the shape of the object.
+
+`[C]` **Weighted nonvanishing (WN).** For rational weights with at least j
+nonzero, Phi_j(w) != 0. Section 1's conjecture is the case of weights
+{-1,0,1}.
+
+### What the weighted form buys
+
+`[P]` **Symmetry.** Phi_j is multilinear, so the full torus of rescalings
+w_v -> c_v w_v acts on the problem, together with rotation (a negacyclic
+shift of the weights), the Galois group, and inversion: e_{n-j}(y) =
+e_n(y) e_j(1/y), and 1/y_v lies on the line of zeta^(-v). The set
+formulation only sees the finite part of this group.
+
+`[P]` **Insertion becomes linear algebra.** For S supported off the line v,
+
+    Phi_j(S + w_v on line v) = Phi_j(S) + w_v zeta^v Phi_{j-1}(S).
+
+So a weighted zero is exactly PROPORTIONALITY over Q of the two coordinate
+vectors Phi_j(S) and zeta^v Phi_{j-1}(S). By induction on the support, WN
+is equivalent to: these two vectors are never proportional. Equivalently,
+with the Euclidean form of section 2, the Cauchy-Schwarz inequality
+
+    <Phi_j(S), zeta^v Phi_{j-1}(S)>^2 < |Phi_j(S)|^2 |Phi_{j-1}(S)|^2
+
+is always strict. After rotating v to 0 this reads: for S avoiding the
+real line, e_j(S)/e_{j-1}(S) is irrational, i.e. it is not fixed by the
+Galois group. The original conjecture only asked that it differ from +-1.
+
+`[P]` **The low and high rungs hold for REAL weights.** For j=1 the lines
+are a basis. For j=2, with a = sum w_v zeta^v and D = sum w_v^2 zeta^(2v),
+a zero is a^2 = D; the mean of |a|^2 over the embeddings is sum w_v^2,
+while |D| < sum w_v^2 at every embedding once two weights are nonzero
+(the points zeta^(2v), v<d, are distinct). This is the safety(2) argument
+of NS1003 section 32, and it never used that the weights were +-1. By
+inversion the same holds for j = n-1 and j = n-2 on a support of size n.
+For d=4 every rung holds over any integral domain (each coordinate of
+Phi_2 and Phi_3 is a monomial or a two-term form; direct check).
+
+`[D]` **Why it should be true: the count.** Over the reals Phi_j is a
+homogeneous map from R^d to K tensor R = R^d. Projectively that is d
+equations in d-1 unknowns: overdetermined by exactly one, at every d and
+every j. The forced solutions (fewer than j nonzero weights) are the
+coordinate subspaces. Nothing else is expected. This is the first
+formulation in this note in which the margin of the conjecture is visible
+as a dimension count rather than as a heuristic about random subsets.
+
+### Evidence
+
+`[T]` Harness `experiments/binary_carry_weighted_lines_audit.py` (seven
+seconds; run from `experiments/`). No zero for integer weights with
+|w|<=6 at d=4 (28,561 weight vectors) and |w|<=2 at d=8 (390,625 weight
+vectors), every j. Non-proportionality holds in all 81,648 cases at N=16
+(every pair-free S, every unused line, every j) and in 199,467 cases from
+4,000 seeded random pair-free sets at N=32.
+
+`[M]` Real weights, scratch runs (numpy/scipy, not in the harness). Put
+r_j(w) = |Phi_j(w)|^2 / e_j(w^2). At d=8 the infimum over real weights is
+0.326 at j=2,6 and exactly 0.200 at j=3,4,5, attained at +-1 weights; the
+value 1/5 is the energy 4 against 20 triples of section 2. So at d=8 the
+corrected form of the failed energy shortcut holds with constant 1/5, for
+real weights. At d=16 the search finds local minima of order 1e-5 to 1e-6
+at j=3,4,5 with fifteen nonzero weights and a reflection symmetry; a
+Levenberg-Marquardt solve from the best of them stalls at a positive
+residual, and 40 random starts find no exact real zero. These are small
+searches: they do not establish WN over the reals at d=16.
+
+### Fences
+
+`[D]` There is no uniform constant: the infimum falls from 1/5 to about
+1e-5 between d=8 and d=16, so "energy >= c e_j(w^2)" is not the theorem.
+Over the reals K tensor R is not a field, so the induction of the previous
+paragraph must be run over Q (or stated as non-proportionality), not
+embedding by embedding; at a single embedding the statement is false
+already for j=1 (three lines in a plane are dependent).
+
+`[D]` The near-zeros at d=16 are symmetric under a reflection composed
+with a Galois involution. On such configurations Phi_j lies in a subspace
+of half the dimension, so the count there is d/2 equations in about d/2
+unknowns: not overdetermined. That is the locus a proof must treat
+separately, and it is where the arithmetic (rational, not real, weights)
+has to enter.
+
+`[C, target]` Prove non-proportionality of Phi_j(S) and Phi_{j-1}(S) for S
+off the real line, by induction on the support, using the torus action to
+normalise. The statement is scale-free, has no pair hypothesis and no
+valuation in it. It is not proved here for any j between 3 and n-3.
+
+**The general conjecture and the prize remain unproved.**
+
+## 21. Classical devices, adapted
+
+Charge: take the oldest tricks and extend them to this problem. Three adapt
+to exact, general statements. Harness
+`experiments/binary_carry_classical_audit.py` (one second; run from
+`experiments/`). None of them closes the conjecture.
+
+### Euclid's algorithm on the even and odd parts
+
+Write E_T(z)=a(z^2)+z b(z^2). Euclid's algorithm on the pair (a, zb) is the
+Routh scheme, and its pivots are ratios of the Hurwitz determinants
+Delta_k = det(e_{2c-r})_{1<=r,c<=k}, with e_0=1.
+
+`[P, classical]` By the dual Jacobi-Trudi formula Delta_k is the Schur
+function of the staircase (k, k-1, ..., 1), and the top one is Orlando's
+formula:
+
+    Delta_{n-1}(e_0,...,e_n) = +- prod_{i<k} (x_i + x_k).
+
+So pair-freeness is itself the nonvanishing of one polynomial in the
+records. (Section 19's Jacobian of the fold is the same quantity.)
+
+`[P]` **Exact depth, unconditionally.** For pair-free T,
+v(x_i+x_k) = 2^v_2(t_i-t_k), because 1+zeta^a = 1-zeta^(a+d) and
+v_2(a+d)=v_2(a) when a is not a multiple of d. Therefore
+
+    v(Delta_{n-1}(e)) = D(T) := sum_{i<k} 2^v_2(t_i - t_k),
+
+the same number as the Vandermonde depth of section 9. This holds without
+assuming any record is nonzero.
+
+`[P]` **A carry bound that does not presuppose nonvanishing** (the item
+section 6 asked for). Expand the determinant: at least one permutation term
+prod_r e_{2 pi(r) - r} has valuation <= D(T). The records cannot all be
+deep at once; their depths are tied to the 2-adic spread of T. At the
+complete section of N=8 the terms have depths 8, 6, 6 against D=8, so the
+bound is attained and the two shallower terms cancel to leading order.
+`[D]` For a single record this is weak: section 13's depth 3d is far
+below D there. It is a joint constraint on a product of n-1 records.
+
+`[D]` **The conjecture as one implication between Schur functions.**
+Records are column Schur functions, e_j = s_(1^j). So section 1 reads:
+
+    on n-tuples of 2-power roots of unity,
+    s_staircase(x) != 0   implies   s_(1^j)(x) != 0   for every j.
+
+Because the functions on mu_N^n form a reduced finite ring, this is
+equivalent to an ideal membership over Q:
+
+    prod_{i<k}(x_i+x_k) = e_j(x) Q_j(x) + sum_i (x_i^N - 1) R_i(x).
+
+A general parametric proof in this language is a closed form for Q_j. For
+n=2, j=1 it is Q=1 with no torsion term. For n=3 the identity
+prod(x_i+x_k) = e_1 e_2 - e_3 shows the torsion term is essential: the
+equilateral triangle has e_1=0 and no antipodal pair.
+
+### Parity descent (the argument for the square root of two)
+
+`[P]` **The lowest 2-adic layer decides.** Take integer weights w_v on the
+lines of section 20. Let alpha be the j-th smallest 2-adic valuation among
+them, U the lines strictly below it, G the lines at it, j'=j-|U|, and
+c = sum_U v_2(w_v) + j' alpha. Every term of Phi_j(w) has 2-adic valuation
+>= c, with equality exactly on U together with a j'-subset of G, so
+
+    Phi_j(w) / 2^c = zeta^(sum U) e_{j'}(G) modulo 2,
+
+where e_{j'}(G) is the record of G as a SET. If binom(|G|, j') is odd
+then v(Phi_j(w)) = c d exactly. In particular weights with pairwise
+distinct 2-adic valuations never vanish.
+
+`[D]` So equal-valuation weights, and among them the +-1 weights of the
+original conjecture, are the 2-adically hardest case of weighted
+nonvanishing: every other valuation profile reduces to a smaller set
+problem by one step of descent. This is Lucas's digit in weighted form.
+
+### False position and the lever
+
+`[P, restated]` Phi_j is affine in each weight, so one line is solved by
+false position: the unique weight that kills it is
+-Phi_j(S)/(zeta^v Phi_{j-1}(S)), which must be rational. A Galois
+automorphism that fixes every line and moves the weight of exactly one
+line gives two zeros on an affine line, hence a zero of smaller support.
+The only such automorphism is zeta -> -zeta, which flips the odd lines;
+this recovers O026 section 80's floor on the odd half and nothing more.
+Archimedes' lever is the deletion identity of section 3: e_j(T) is the
+balance point of e_j(T minus x) and x e_{j-1}(T minus x) with arms n-j
+and j. Neither device adds a constraint beyond sections 3 and 20.
+
+`[T]` Orlando's identity on 600 random root sets over F_97 and F_193; the
+depth identity and the term bound on all 3,472 pair-free sets of size <= 5
+at N=16, in exact arithmetic; the parity layer on 7,397 weighted records at
+d=8 with the predicted valuation.
+
+**The general conjecture and the prize remain unproved.**
+
+## 22. Following Euclid: the cofactor does not exist in closed form; what does
+
+Harness `experiments/binary_carry_routh_audit.py` (five seconds; run from
+`experiments/`).
+
+### The cofactor route closes negatively
+
+`[P]` Section 21 asked for Q_j with staircase = e_j Q_j modulo torsion.
+No integral Q_j exists, at any conductor where a record has an odd prime
+factor. The staircase prod(x_i+x_k) is a unit times a power of 1-zeta,
+because each 1+zeta^a is. A record is not: section 15's witness is a
+pair-free set at N=16 with a prime above 97 dividing e_6. So
+Q_j = staircase/e_j has odd primes in its denominator, and those primes
+change with T. `[D]` An identity with a uniform closed-form cofactor is
+therefore not to be expected. The implication "staircase nonzero implies
+columns nonzero" is true or false for arithmetic reasons that an identity
+over Q[x] cannot carry. This route is closed.
+
+### What Euclid's algorithm does show
+
+`[T]`, `[C]` **Routh regularity.** For every pair-free T at N=16 with
+|T| <= 5, every Hurwitz leading minor Delta_k, 1 <= k < |T|, is nonzero
+(11,536 minors, exact). A scratch run of the same code gives the same at
+|T| = 6 (20,496 minors in all). So in range Euclid's algorithm on the even
+and odd parts of E_T runs its full length with no zero pivot, i.e. every
+staircase Schur function of T is nonzero, not only the top one. Conjecture:
+this holds for every pair-free T. Like section 1 it is a nonvanishing
+statement; unlike section 1 its last member is a theorem (Orlando).
+
+### A tempting generalisation, refuted
+
+Columns and staircases are both partitions with consecutive parts differing
+by at most 1 (the 2-restricted partitions). In the Fourier matrix this is:
+rows T, columns B with all gaps in {1,2}.
+
+`[X]` "Every Fourier minor with pair-free rows and column gaps <= 2 is
+nonzero": false. `[T]` It holds for |T| <= 5 at N=16 (39,648 minors), and
+at |T| = 6 the column set (0,1,3,5,7,8) gives exactly 64 zeros. That
+column set contains the antipodal pair {0,8}.
+
+`[D]` The Fourier matrix is symmetric, so rows and columns must be treated
+alike: pair-freeness is needed on BOTH sides. Section 1's columns
+[0,n] minus one point are pair-free on the column side except at the
+complete section, where the answer is known. The symmetric reading of the
+conjecture is: e_j(T) is, up to Vandermonde factors, the Schur function
+of the partition of T evaluated on an arc with one hole. The transposed
+statement is the same statement; it gives no new constraint.
+
+### The separation of signs from support
+
+`[P, classical]` log(E_T(z)/E_T(-z)) = 2 sum_{k odd} p_k z^k / k, and for
+odd k the power sum p_k is the Galois conjugate sigma_k(e_1(T)). With
+alpha = e_1(T), whose coordinates in the power basis are exactly the signs,
+and W_V(w) = prod_{v in V} (1 - zeta^(2v) w) depending only on the
+occupied classes,
+
+    E_T(z) = sqrt(W_V(z^2)) . F_alpha(z),
+    F_alpha(z) = exp( sum_{k odd} sigma_k(alpha) z^k / k ).
+
+F is a homomorphism: F_{alpha+beta} = F_alpha F_beta, F_alpha(z)F_alpha(-z)=1,
+and F_alpha(zeta^r z) = F_{zeta^r alpha}(z). The signs enter the records
+only through e_1(T) and its conjugates. E_T(z)/E_T(-z) = F_alpha^2 is the
+generating function of Schur's Q-functions, the ring of symmetric functions
+in which an antipodal pair cancels: f(t,-t,x_3,...) = f(x_3,...). That
+cancellation law is the layer expansion of section 19 in symmetric-function
+language, and the Hall-Littlewood parameter t=-1 is where the factors
+x_i+x_k of Orlando's formula come from.
+
+`[D]` So the hypothesis (pair-free), the invariant (the staircase), and
+the sign data (e_1 and its conjugates) all live in the Q-function ring;
+the records do not, because sqrt(W_V) involves the even power sums. A
+proof in this language must cross from the Q-function ring to the full
+ring of symmetric functions through the single factor sqrt(W_V). That is
+the precise form of the remaining step. It is not done.
+
+**The general conjecture and the prize remain unproved.**
+
+## 23. The lattice form: multiplicities, powers, and one homomorphism
+
+Harness `experiments/binary_carry_multiset_audit.py` (fifteen seconds; run
+from `experiments/`).
+
+`[audit]` Correction of emphasis for section 22: the separation
+E_T = sqrt(W_V) F_alpha is Newton's series log E = sum (-1)^(r-1) p_r z^r/r
+grouped by the 2-adic valuation of r; the factor F_alpha is the group
+v_2(r)=0. It is exact and classical, not a new identity. What it suggests
+is the following enlargement, which is new to this note.
+
+### Statement
+
+For a nonzero alpha = sum_v m_v zeta^v in Z[zeta], with integer m_v of
+either sign, put
+
+    E_alpha(z) = prod_v (1 + sgn(m_v) zeta^v z)^|m_v|.
+
+The roots form a MULTISET of N-th roots of unity with no antipodal pair,
+of size |alpha|_1 = sum |m_v|. Pair-free sets are the lattice points with
+all m_v in {-1,0,1}, where alpha = e_1(T).
+
+`[P]` alpha -> B_alpha := E_alpha(z)/E_alpha(-z) is an injective group
+homomorphism from (Z[zeta],+) to rational functions:
+
+    B_{alpha+beta} = B_alpha B_beta,    B_{m alpha} = B_alpha^m,
+    B_{zeta alpha}(z) = B_alpha(zeta z),  B_{sigma alpha} = sigma(B_alpha),
+
+and E_alpha is the numerator of B_alpha in lowest terms. An antipodal pair
+is exactly a cancellation alpha + (-alpha) = 0. In the language of section
+21, B_alpha is the Einstein sum of the velocities sgn(m_v) zeta^v z under
+y (+) y' = (y+y')/(1+yy').
+
+`[C]` **Lattice nonvanishing (LN).** For every nonzero alpha in Z[zeta],
+E_alpha has no zero coefficient. Section 1 is the case of coordinates in
+{-1,0,1}. In particular LN asserts that every power E_T^m of a pair-free
+record polynomial has full support.
+
+### What is proved
+
+`[P]` LN holds whenever some odd dilation of the support lies in an open
+half-plane: the argument of section 10 uses only the convex hull of the
+roots, so multiplicities are free. All 80 nonempty pair-free supports at
+N=8 satisfy this, so **LN is a theorem for N <= 8**, and at N=16 for the
+5,216 supports of section 10's table with arbitrary multiplicities.
+
+`[P]` LN holds at index 2 for every alpha and every conductor: a zero is
+alpha^2 = sum |m_v| zeta^(2v); the mean of |alpha|^2 is sum m_v^2, the right
+side has modulus at most sum |m_v| <= sum m_v^2, and equality throughout
+forces a single root. (The safety(2) argument again.)
+
+`[P]` **Powers are a polynomial in the exponent.** For fixed T and j,
+p_j(m) := [z^j] E_T(z)^m is a polynomial in m of degree j with leading
+coefficient e_1(T)^j/j!, of binomial type: sum_j p_j(m) z^j = exp(m log E_T).
+It vanishes at the integers 0 <= m < j/|T| because E_T^m has degree
+m|T| < j. LN for powers says p_j has no other non-negative integer root.
+
+### Evidence
+
+`[T]` No zero coefficient at any of the 14,641 lattice points with
+|m_v| <= 5 at d=4 (covered by the theorem above), nor at any of the
+390,625 lattice points with |m_v| <= 2 at d=8. No zero coefficient in
+E_T^m for every pair-free T at N=16 with |T| <= 4 and m <= 6 (10,176
+polynomials), nor for the five-point set {6,8,9,10,15} of section 10,
+which lies in no open half-plane, up to m=12.
+
+### Why this is the right enlargement, and its fence
+
+`[D]` Sections 20 and 23 enlarge the conjecture in two independent
+directions: real weights on the lines (a torus), and integer
+multiplicities on the lines (a lattice). In both, pair-freeness stops
+being a hypothesis and becomes the shape of the index set, and in both
+the low rung is proved by the same mean-square argument. The lattice form
+has what the set form lacked: an addition law. A proof by descent can now
+move in Z[zeta] itself (subtract a root of unity, halve, apply Galois)
+instead of among subsets.
+
+`[D]` Fence. The addition law is for B_alpha, not for E_alpha: numerators
+multiply only when no cancellation occurs, and "has full support" is not
+preserved by products in general. Nothing here shows that LN at alpha and
+beta implies LN at alpha+beta. That implication, in any usable form, is
+the missing lemma. LN is strictly stronger than section 1 and could be
+false at conductors or multiplicities beyond the tests.
+
+**The general conjecture and the prize remain unproved.**
