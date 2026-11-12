@@ -1207,3 +1207,103 @@ the missing lemma. LN is strictly stronger than section 1 and could be
 false at conductors or multiplicities beyond the tests.
 
 **The general conjecture and the prize remain unproved.**
+
+## 24. Continuing Chebotarev's theorem to 2-power order: what the smooth domain and the split prime each contribute
+
+Charge: the smooth domain and the split prime should let a traditional
+theorem be continued so that it gives the structural part. The theorem is
+Chebotarev's: at prime order every minor of the Fourier matrix is nonzero.
+Harness `experiments/binary_carry_chebotarev_audit.py` (two seconds; run
+from `experiments/`).
+
+`[audit]` Prior art. This lineage is where the campaign already stands:
+the compatibility-matrix note, section 18, states the missing lemma as a
+window uncertainty principle, with a characteristic-0 structural half
+(WUP-0, "a Chebotarev theorem for 2-power order with an explicit
+exception set") and an arithmetic half (WUP-p), and names Meshulam's
+inequality as the benchmark. Section 1 of the present note is the simplest
+instance of WUP-0: rows pair-free, columns an interval with one hole.
+Nothing below proves WUP-0. The items are what the two hypotheses supply
+exactly.
+
+Write M(T,B) = det(zeta^(t b)) for rows T and columns B in Z/N, N=2^m.
+
+### What Chebotarev's proof becomes
+
+`[P]` The classical proof reduces modulo 1-zeta, where every root of unity
+becomes 1, and counts the multiplicity of the root 1 of a polynomial with
+|B| terms. At 2-power order this reduction forgets T entirely and returns
+Lucas's digit. The smooth domain offers a second reduction: modulo 2, where
+R/2R = F_2[C_d] and a pair-free T remains a SET (section 22's remark that
+pair-free means distinct modulo 2). There the argument becomes: M(T,B)=0
+implies a nonzero element of F_2[C_d][X] supported on B, with a unit
+coefficient, divisible by prod_{t in T}(X - g^t). In coordinates this is a
+subset of B x Z/d meeting every line r + t b = s, t in T, in an even number
+of points: a discrete X-ray statement modulo 2. For an interval B no such
+set exists, because the divisor is monic of degree |B|. For an interval
+with one hole it exists exactly when the record is even. So the continued
+proof is the mod-2 certificate of sections 5-8 and stops at the same
+wall: it decides the first d digits, and section 13 needs more.
+
+### What the smooth domain contributes exactly
+
+`[P]` **Two-by-two law.** M({t,t'},{b,b'}) = 0 if and only if
+v_2(t-t') + v_2(b-b') >= m.
+
+`[P, Poisson; cf. compatibility note 17-18.3]` **Fold identity.** If the
+columns are pair-closed, B = B' + {0, N/2}, then M(T,B) = 0 unless T has
+as many even as odd elements, and otherwise
+
+    M_N(T,B) = (unit) 2^(n/2) M_{N/2}(T_even/2, B') M_{N/2}((T_odd-1)/2, B').
+
+The same holds with rows and columns exchanged, since the matrix is
+symmetric.
+
+`[T]` **The hypothesis has to be two-sided.** With rows and columns
+normalised to contain 0: at N=8 there are 5, 45, 149 vanishing minors of
+sizes 2, 3, 4, and none has both sides pair-free. At N=16 size 2 there are
+17, of which 4 have both sides pair-free, all given by the two-by-two law
+(for example rows {0,4}, columns {0,4}). At N=16 size 3 there are 945,
+none with both sides pair-free; a scratch run at size 4 gives 18,977 of
+207,025, again none. `[D]` So pair-freeness of the rows alone is the wrong
+hypothesis for a 2-power Chebotarev theorem (section 22 found the same
+from the column side), and pair-freeness of both sides is not sufficient
+either once a block with v_2(t-t') + v_2(b-b') >= m fits inside. The
+exception set is a joint 2-adic condition on rows and columns.
+
+### What the split prime contributes exactly
+
+`[P]` **The 2-part principle.** A minor that is a unit times a power of
+1-zeta is nonzero in every field of odd characteristic containing zeta,
+in particular at every split prime; and its vanishing or not is then
+decided by the tower alone. A minor with an odd prime of degree one in its
+norm vanishes at some split prime. So "the structural part at the split
+prime" has an exact meaning: it is the set of minors whose norm is a power
+of 2, together with those that vanish identically.
+
+`[P]` Vandermonde minors (either side an arithmetic progression) are of
+this kind, and the fold identity preserves the property. So every minor
+that the fold identity reduces to Vandermonde minors is decided over the
+split field by 2-adic combinatorics, with no arithmetic input. This is the
+Reed-Solomon/BCH bound continued down the subgroup tower.
+
+`[T]` The class is large. Nonzero minors whose norm is a power of 2:
+all 44 of size 2, 360 of 396 of size 3 and all 1,076 of size 4 at N=8;
+all 208 of size 2 and 6,768 of 10,080 of size 3 at N=16. The fold identity
+is checked on all 12,740 minors of size 4 at N=16 with pair-closed columns.
+
+`[D]` Reading. The structural part is not empty and not small: at these
+conductors most minors are decided by the tower. What is left, the 36
+minors at N=8 and 3,312 at N=16 of size 3 with an odd prime in the norm,
+is the arithmetic part: those can vanish at a split prime and no argument
+over the tower can prevent it (section 15's F_97 zero is one). The records
+of section 1 lie in the arithmetic part from N=16 on.
+
+`[C, target]` Characterise the minors whose norm is a power of 2 by the
+2-adic trees of T and B. The fold identity and Vandermonde give a
+sufficient recursive class; size 3 shows it is not all of them, since an
+odd-sized minor cannot be pair-closed. A complete characterisation would
+be the structural half of a 2-power Chebotarev theorem at the split prime,
+stated without reference to characteristic 0.
+
+**WUP-0, the general conjecture and the prize remain unproved.**
