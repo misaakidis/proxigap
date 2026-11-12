@@ -1295,8 +1295,9 @@ is checked on all 12,740 minors of size 4 at N=16 with pair-closed columns.
 `[D]` Reading. The structural part is not empty and not small: at these
 conductors most minors are decided by the tower. What is left, the 36
 minors at N=8 and 3,312 at N=16 of size 3 with an odd prime in the norm,
-is the arithmetic part: those can vanish at a split prime and no argument
-over the tower can prevent it (section 15's F_97 zero is one). The records
+is the arithmetic part: where that odd prime has degree one the minor
+vanishes at a split prime, and no argument over the tower can prevent it
+(section 15's F_97 zero is one). The records
 of section 1 lie in the arithmetic part from N=16 on.
 
 `[C, target]` Characterise the minors whose norm is a power of 2 by the
