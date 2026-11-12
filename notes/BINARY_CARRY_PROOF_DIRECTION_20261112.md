@@ -1397,10 +1397,9 @@ at N=16). Two mechanisms extend it.
 either end of the tower. Claim: M has 2-power norm if SOME order gives a
 unique live routing. First step: implement the four one-stage expansions
 and take the minimum routing count over orders; measure against 6,768.
-(ii) Binomial closure. A sum of two terms that are units times powers of
-1-zeta is again of that form when the two differ by a root of unity times
-a power of 2 with a root of unity added, because zeta^a + zeta^b is a root
-of unity times 1+zeta^(a-b). Claim: the routing sums with 2-power norm are
+(ii) Binomial closure. If two routing terms have ratio a root of unity w
+other than -1, their sum is again a unit times a power of 1-zeta, because
+1+w is; if the ratio is -1 they cancel. Claim: the routing sums with 2-power norm are
 exactly those that collapse, by this rule applied recursively, to one
 term. Test for both: explain all 360 and 1,076 at N=8, then the 6,768.
 Kill: a minor with 2-power norm whose routing sum does not collapse; then
