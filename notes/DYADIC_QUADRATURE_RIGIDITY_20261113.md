@@ -1932,3 +1932,83 @@ stated as a statement about excess intersection. It is not proved.
 **The per-line theorem 21.2, the excess-dimension formula and the
 fixed-line description 21.3 are proved. Excess implies isotropy, WUP-p and
 the prize remain open.**
+
+## 22. Excess implies isotropy is Conjecture L; a coding form and its private-point theorems
+
+Continuation, 2026-11-14. Analytic.
+
+### 22.1 Identification
+
+`[audit]` The conjecture at the end of 21.4 is not new. It is Conjecture A
+in equivariant form and its unified target, Conjecture L, stated in
+`notes/DIRECTION_FIVE_STATEMENTS_20261020.md` ("the unified target",
+2026-10-21): for N = 2^m, a linear subspace W of the polynomials of degree
+<= t contains at most N^O(1) max_H |Div_t ∩ W^H| squarefree degree-t
+divisors of X^N - 1, H ranging over subgroups of the dihedral group D_N.
+Section 21's derivation reaches it from excess intersection: the
+exponential families are split locators on the linear sections
+ker H(u + z v) of the scroll R_L. `notes/GENERAL_LINE_RIGIDITY_WORKING_20261025.md`
+adds that Conjecture L applied to each image direction separately does not
+suffice: the closing lemma must couple the directions. 21.4's conjecture is
+withdrawn as a new statement and kept as a reading of Conjecture A.
+
+### 22.2 Conjecture L as a statement about minimum-weight codewords
+
+`[P]` Evaluation on mu_N is injective on polynomials of degree <= t < N and
+maps them onto RS[N, t+1], whose minimum distance is N - t. A polynomial of
+degree <= t vanishes on exactly t points of mu_N if and only if it is a
+nonzero multiple of a split locator Lambda_T, |T| = t. So the minimum-weight
+codewords of RS[N, t+1] are exactly the multiples of the Lambda_T, with
+support the complement of T, and
+
+    |Div_t ∩ W| = #(projective minimum-weight codewords of RS[N, t+1] lying in the subcode ev(W)).
+
+`[D]` Conjecture L is therefore: a subcode of codimension c of RS[N, t+1]
+over a field containing mu_N inherits at most N^O(1) times the largest
+H-invariant number of minimum-weight codewords. In the subcode, of
+dimension t + 1 - c, these codewords have weight N - t, which is c below the
+subcode's Singleton bound: they are codewords of Singleton defect c, and
+generic subcodes have none.
+
+### 22.3 Private-point theorems in locator space
+
+`[P]` **Theorem (dual private points).** Let Lambda_(T_1), ..., Lambda_(T_m)
+lie in W, and suppose every complement C_i = mu_N \ T_i has a point y_i lying
+in no other complement (equivalently y_i is a root of every Lambda_(T_j),
+j != i, and not of Lambda_(T_i)). Then the Lambda_(T_i) are linearly
+independent, so m <= dim W = t + 1 - c.
+
+Proof. Evaluate a relation sum mu_j Lambda_(T_j) = 0 at y_i: every term but
+the i-th vanishes, and Lambda_(T_i)(y_i) != 0.
+
+`[P]` **Theorem (dual shelling).** If the complements can be ordered so
+that each C_i is not contained in C_(i+1) ∪ ... ∪ C_m, the same conclusion
+holds (back-substitution as in 20.2). The combinatorial bound for such an
+ordering is t + 1 (the unions grow from N - t to at most N points); the
+algebra improves it by the codimension c.
+
+`[D]` Consequence. A linear subspace rich in split divisors (more than
+dim W of them) must have complements that are hereditarily covered: no
+dim W + 1 of them can be shelled. The H-invariant families of Conjecture L
+are of this kind (an H-orbit of complements covers each of its points
+|H|-fold); so are the sunflowers of the dual (all complements inside one
+set of size N - t + 1). Conjecture L asserts that, up to a polynomial
+factor, these are the only covered configurations of this size. As in
+section 19, the private-point part is polynomial and the problem sits in
+the covered part.
+
+### 22.4 The coupling across image directions
+
+`[D]` The objection in `GENERAL_LINE_RIGIDITY_WORKING` is that bounding
+Div_t ∩ W(l) for each image direction l separately loses the union over l.
+Theorem 19.3 is a coupled statement of exactly the requested kind, for
+the private part: its bound |U| - D + 2 counts distinct challenges of one
+line across all image directions at once, using only that the received
+words u' + z_i v' lie in a plane. Its locator-space twin 22.3 is the
+uncoupled one. So the joint statement needed for the closing lemma is
+proved for private families, and is open, exactly as in Conjecture L, for
+covered families.
+
+**Identification with Conjecture A/L recorded; the coding form and the
+dual private-point and shelling theorems are proved. Conjecture L, WUP-p
+and the prize remain open.**
