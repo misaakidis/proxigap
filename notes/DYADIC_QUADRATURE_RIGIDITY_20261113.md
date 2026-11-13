@@ -2903,3 +2903,42 @@ concentrate on H-invariant sets. Peer's round note 235 (commit 4444a4db)
 proves the ruler law (q-factorial elementary divisors of the flip module)
 for complete supports; that is a 2-adic statement and enters only through
 r_A in 31.1, not through this energy.
+
+### 31.4 The inverse energy conjecture fails as stated in codimension one
+
+`[T], peer (proxigap-20, 2026-11-14, scratch)` kappa^2 = Galois-averaged squared
+cosine ||imb_t(T ⊎ T')||^2 / (Ebar_T Ebar_T') (the normalisation of 24.2; the square
+root in a message of this session was a slip), exact in Z[zeta], 150 members
+per class, 4000 sampled pairs, random baseline 1/(t+1):
+
+| window | class | mean kappa^2 / baseline | median kappa^2 |
+|---|---|---:|---:|
+| e_3 on 6-subsets, N = 16 | antipodal | 1.78 | 0.125 |
+| | reflection | 1.28 | 0.125 |
+| | mu_4-coset plus 2 | 1.27 | 0.188 |
+| | random pair-free | 1.50 | 0.049 |
+| e_7 on 14-subsets, N = 32 | antipodally closed | 2.57 | 0.052 |
+| | structured, classes a, b | 1.38 | 0.032 |
+| | class c, non-sporadic | 1.47 | 0.026 |
+| | sporadic (O026 198) | 1.35 | 0.040 |
+| | random pair-free | 1.90 | 0.0033 |
+
+`[X]` The inverse theorem of 24.3 in the form "high union-middle energy
+forces symmetry" is false in codimension one: sporadic zeros of e_7 are as
+coherent as structured ones (by mean and by median), and only the
+antipodally closed class is clearly elevated. Membership in a hyperplane
+raises the median about tenfold over random pair-free sets, but symmetry
+adds nothing further. Means are dominated by tails (random pair-free sets
+have the largest mean and a median twenty times below baseline), so
+medians or trimmed means are the right statistic.
+
+`[D]` Two readings. (i) In codimension one the energy inequality is
+weak by construction: it forces only dim W >= about 1/mean kappa^2, here about 11
+of 15, so it cannot distinguish families. (ii) The natural baseline for
+vectors inside W is 1/dim W, not 1/(t+1); against 1/dim W = 1/14 at N = 32 the
+zero classes sit near 1.3 times baseline, about what vectors confined to W
+give. The inverse theorem, if true, must be stated as excess energy over
+the 1/dim W baseline, and tested where dim W is well below t + 1. The peer
+is computing the joint zero set of (e_6, e_7) on 14-subsets of mu_32
+(codimension two), where Conjecture A predicts that almost all zeros are
+structured.
