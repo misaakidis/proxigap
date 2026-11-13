@@ -1,3 +1,12 @@
+## 2026-11-14 — The field half in spin-1 character form (round note §233, harness `o026yr`): the coordinate line at rung 8193 is the tripotent statement; size-based certificates stop at constraint/freedom 1.284 against the answer rung's 1.256; a proof needs 72 % of square-root cancellation
+
+**Do not repeat:**
+- `L¹`, large-sieve or Fourier-majorant certificates for the field half (capped at `1.436^D`, attained by the dual code);
+- `ℓ²`, norm, Minkowski or theta-series certificates at the answer rung (about `2^{23406}` lattice points in the relevant ball);
+- spin, Clebsch–Gordan or fold-factorization rewrites offered as bounds (they are identities).
+
+**Next:** Conjecture P₇₂ (partial square-root cancellation of `∏ χ_1` over the dual Reed–Solomon code in the sparse regime), or an obstruction to it; for lines other than the coordinate line, (L1) and (L2) remain. The prize is not proved.
+
 ## 2026-10-26 — Sine ratios are Dirichlet kernels (round note §232, harness `o026yq`): size-1 compatible relations `≤ h(h−1) = 2^{12}`, so (D0) reduces to relations of size `≥ 2`
 
 **Do not repeat:**

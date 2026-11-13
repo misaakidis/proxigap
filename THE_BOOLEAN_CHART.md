@@ -469,6 +469,8 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Spin-1 character form of the field half (round note §233; `o026yr`) `[P]`+`[T]`+`[C]`:** at rung 8193 the coordinate line needs no nonzero odd `F` of degree `≤ n − a` with `F³ = F` on `μ_n`; the count is the mean of `∏(1 + 2cos θ)` over the dual code, the fold is a Clebsch–Gordan step, size-based certificates stop at ratio 1.284 against the answer's 1.256, and a proof needs 72 % of square-root cancellation (Conjecture P₇₂). The prize is not proved.
+
 - **Dirichlet-kernel relations (round note §232; `o026yq`) `[P]`:** a ratio of class sines is a shifted Dirichlet kernel, so size-1 compatible relations are at most `h(h−1) = 2^{12}` per sum, under (D0)'s `2^{14.9}`. What remains of (D0) is relations of size `≥ 2`, which need an inverse theorem for long kernels on structured sums. The prize is not proved.
 
 - **`[X]` of the §229 harness, and compatible-associate growth (round note §231) `[X]`+`[T]`:** two numerical bugs (a signed zero in a hash key; numpy's `pinv` cutoff) produced §229's small classes. Corrected, associate classes are large at every size. The quantity (D0) needs, compatible associates per sum, grows `1.68 → ~4.8` from `n = 32` to `64`, about 40 at 256 by extrapolation against `2^{14.9}`. The prize is not proved.
