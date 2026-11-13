@@ -762,3 +762,148 @@ random or folded RS codes is unverified.
 **The positive quadrature conjecture and the two-place dichotomy are
 refuted with verified certificates. Quadrature rigidity, WUP-0, WUP-p and
 the prize remain open.**
+
+## 13. The equivariant interpolation step: the shifts help exactly on the stabiliser
+
+Continuation, 2026-11-13, on the conjecture of 12.5. Harness:
+`experiments/dyadic_equivariant_interpolation_audit.py` (stdlib, a few
+seconds; exact arithmetic over F_97 at N = 16 and F_193 at N = 32). Place
+fence: the identities hold over any field containing mu_N, in particular at
+the split prime.
+
+Setting: RS[mu_N, k], rate rho = k/N, a received word u on mu_N, gamma in
+mu_N of order M, s <= M shifts. For an agreement set A put
+A_s = {x : gamma^i x in A for 0 <= i < s}.
+
+### 13.1 Three lemmas
+
+`[P]` **Interpolation.** With D = floor((N - k - s)/(s+1)) + 1 there are
+polynomials A_0, ..., A_s, not all zero, deg A_0 <= D + k - 1 and
+deg A_i <= D, with A_0(x) + sum_i A_i(x) u(gamma^(i-1) x) = 0 for every x in
+mu_N (more unknowns than equations). If f has degree < k and agrees with
+u on A, then R_f = A_0 + sum A_i(X) f(gamma^(i-1) X) has degree <= D+k-1 and
+vanishes on A_s, so R_f = 0 identically when |A_s| >= D + k. (A_1..A_s are
+not all zero: otherwise A_0 vanishes on mu_N with degree < N.)
+
+`[P]` **Eigenvalue lemma.** The h of degree < k with
+sum_i A_i(X) h(gamma^(i-1) X) = 0 form a space of dimension at most
+(s - 1) ceil(k/M). Proof: divide by the largest power of X dividing every
+A_i and let a_i be the constant terms, not all zero. The coefficient of
+X^j gives B(gamma^j) h_j = (a combination of h_l, l < j), with
+B(y) = sum_i a_i y^(i-1) nonzero of degree <= s - 1. So h_j is free only
+when gamma^j is one of the at most s - 1 roots of B, and each root is
+gamma^j for at most ceil(k/M) values j < k. The bound is attained (harness,
+45 settings). This is the Guruswami-Wang argument; the only change is the
+order M of gamma, which on the smooth domain divides N.
+
+`[P]` **Shift cost.** |A_s| >= s|A| - (s - 1)N, with equality possible, and
+|A_s| = |A| if A is a union of cosets of <gamma>.
+
+### 13.2 What follows
+
+`[P]` **Aperiodic agreement sets lose.** For a worst-case A the condition
+|A_s| >= D + k needs s a - (s-1) N >= (N + s k)/(s+1), that is
+
+    a/N >= (s + rho)/(s + 1).
+
+At s = 1 this is unique decoding, (1 + rho)/2, and it increases with s. So
+for agreement sets without a stabiliser, every shift moves the radius away
+from capacity.
+
+`[P]` **Periodic agreement sets gain, but the quotient already gives
+more.** If A is a union of cosets of <gamma>, the condition is a >= D + k,
+that is a/N >= (1 + s rho)/(s + 1) up to O(s/N), which tends
+to capacity as s -> M grows, with list dimension at most
+(M-1) ceil(k/M), close to k. Lemma 3 of the harness gives a sharper
+statement with no interpolation at all: writing f(X) = sum_{r<M} X^r
+f_r(X^M), the values of f on a coset of mu_M are an invertible M-point
+transform of (f_r(x^M))_r (this uses that M is invertible and mu_M is in
+the field: the split prime). So agreement on c cosets of mu_M is agreement
+of M interleaved words of degree < k/M at c points of mu_(N/M), and the
+codeword is unique as soon as c >= k/M, i.e. a >= k: capacity, exactly.
+
+`[D]` So the equivariant interpolation step closes, negatively. The shifts
+of the smooth domain buy agreement only through the stabiliser of the
+agreement set. On the stabiliser part the quotient by mu_M does strictly
+better, and that part is the campaign's periodic side, already closed with
+exact counts (O026 section 116; the M-folded code is the interleaved code
+on the quotient). On the aperiodic part the shifts cost agreement. The
+conjecture of 12.5 is therefore `[X]`: interpolation over the 2-group
+cannot reach the aperiodic remainder, which is the sporadic/arithmetic
+layer.
+
+`[P]` **What survives: a defect-tolerant periodic decoder.** If
+A ⊇ P minus E with P a union of cosets of <gamma>, then |A_s| >= |P| - s|E|,
+and the interpolation radius holds whenever |P| - s|E| >= D + k. This is a
+decoding statement of the shape of the campaign's gap conjecture (O2Z,
+"periodic up to a census-free defect"): agreement sets that are periodic
+up to a small defect are decoded by the shifts; it says nothing about sets
+far from periodic.
+
+### 13.3 Answers recorded with this section
+
+`[D]` *Are the obstructions of section 12 related to the prime?* No. The
+refutations of 12.2 and 12.3 are statements in characteristic 0 (elements
+of Z[zeta] and real trigonometric polynomials). The campaign separates
+three layers: structure (coset and dihedral families, characteristic 0),
+sporadics (characteristic 0; O026 sections 214-224: "small-prime
+coincidences", i.e. associate relations between numbers of small, mostly
+2-power, norm, Conjecture U), and the prime (accidents modulo p, WUP-p).
+The uncertified zeros of BC 31.3 cancel through (1-i)^2 = -2i, an associate
+relation between 2-power-norm numbers: they are the sporadic layer, seen
+from the minor side.
+
+`[D]` *Are the sporadics explained at the horizon?* Partly, per the
+campaign's records: at (N, size) = (32, 14) the e_7 zero set is 93.05%
+structured or lifted from N = 16 (O026 sections 214, 217, 220), 5.50%
+cosets, and 1.45% (10,496) sporadic, and the sporadic count grows like
+2^(0.36 N) (section 198). The sporadics are associate coincidences, not
+lifts. Every isolated two-column zero found contains an antipodal pair:
+there are no pair-free sporadics in range (conditional note 9.37). The
+minor-side census at N = 32, size 5, which tests whether new
+non-symmetry cancellation zeros first appear at N = 32, is reported in 13.4.
+
+`[D]` *Can the structural part be proved, leaving the prime aside?* Not in
+the form of a classification: the characteristic-0 zero set contains a
+sporadic layer of exponential size, and the pair-free nonvanishing
+conjecture is the corner of WUP-0 with no symmetry (BC 25, Direction 2).
+What is proved structurally: the transversal expansion and tree zeros
+(BC 31), the periodic side (O026 116), complete sections and the
+first-digit criterion (BC 4, 12.3 above), zeros of fixed-degree windows
+nearly coset-closed (O026 206, 211), and the stabiliser decomposition of
+this section. The provable target is an inequality: the aperiodic layer of
+any pencil is bounded, the form O026 202 already adopted for Conjecture A.
+
+`[D]` *What else the smooth domain, split prime and order 2 offer,
+unused so far.*
+
+1. Square roots inside the field. At BLS12-381 r, 2^32 divides r - 1, so
+   mu_N sits in a 2-tower of length 32 in F_r: every domain point and every
+   kill challenge has square roots in F_r. Folding has an inverse
+   (unfolding) inside the field. Pull-back monotonicity (O026 176) uses the
+   tower downward only.
+2. Inversion x -> 1/x preserves mu_N and reverses coefficients
+   (e_j <-> e_(n-j) e_n): the reflection symmetry. With x -> -x it
+   generates a Klein four-group acting on every pencil; the dihedral
+   families are its fixed points. A count by orbits under this group is
+   available at the split prime, where both maps are F_p-rational.
+3. The Graeffe identity G G* = 2^(-n) G_(T^2)(2 phi) and its finite-field
+   form E_T(z) E_T(-z) = E_(T^2)(-z^2) are exact at the split prime: the
+   norm from level N to level N/2 is computed inside F_p, which gives one
+   multiplicative equation per level on any bad challenge.
+4. The kill challenge of a single error is a domain point (BC 19), so the
+   bad challenges of the fold pencil generated by singles are
+   F_p-points of mu_N itself, a set of size N, before any counting.
+
+None of these is developed here.
+
+### 13.4 Horizon census for minors
+
+`[T]` (to be filled from the background census of BC 31 at N = 32, size 5:
+total zeros, tree zeros, cancellation zeros, and how many cancellation
+zeros are not explained by the rules (S), (E), (O) or by lifting from
+N = 16.)
+
+**The equivariant interpolation conjecture of 12.5 is retracted with a
+proof of why it cannot reach the aperiodic layer. Quadrature rigidity,
+WUP-0, WUP-p and the prize remain open.**
