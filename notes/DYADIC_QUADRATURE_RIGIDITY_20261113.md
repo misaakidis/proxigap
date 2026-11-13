@@ -1782,3 +1782,153 @@ the exceptional set.
 
 **The Gram-rank and shelling theorems are proved. Covered families, WUP-p
 and the prize remain open.**
+
+## 21. Fulton's excess intersection applied to covered families
+
+Continuation, 2026-11-14. Analytic, no computation. Setting and notation
+of section 19: C = RS[mu_N, k], D = N - k, t errors, a = D - t >= 2, s(x) the
+unit syndrome, V_T = span{s(x) : x in T}, Pi_T its projectivisation (a
+(t-1)-plane through t points of the rational normal curve), a line L given
+by syndromes u, v. G = Gr(2, D), of dimension 2(D-2). References to Fulton,
+"Intersection Theory" (chapters 6, 9, 12), are from memory and must be
+checked before citation.
+
+### 21.1 The ambient intersection problem
+
+`[P]` Sigma_T = {L : L meets Pi_T} is a Schubert variety of codimension
+a - 1 in G, cut out on G by linear equations in Plucker coordinates (the
+wedge of L with a t-vector of V_T vanishes); STATE (2026-10-25, lifting
+lemma) records the same linear Plucker forms. For a family T_1, ..., T_r the
+lines meeting all of them form W = Sigma_T1 ∩ ... ∩ Sigma_Tr, of expected
+dimension 2(D-2) - r(a-1). A covered family (section 19) is one for which W
+has a component Z of larger dimension: an excess component.
+
+`[D, Fulton]` On a homogeneous space such as G, whose tangent bundle is
+globally generated, Fulton's excess intersection formula writes the
+Schubert number sigma_(a-1)^r (when r(a-1) = 2(D-2)) as the sum of the
+contributions of the distinguished varieties of W, and these contributions
+are nonnegative (Fulton, chapter 12). So excess components can only reduce
+the number of isolated lines through a family below the Schubert number.
+Over F_p, Lang-Weil turns the dimension of a component into its point
+count p^(dim), so the factorial moments of the per-line bad count,
+sum over L of C(#Bad(L), r) = sum over families of #W(F_p), are dominated by
+the excess components. These statements are about moments over all lines,
+not about the maximum over lines, which the prize needs. The exact content
+for a single line is the next two subsections.
+
+### 21.2 Linear excess: hidden codewords, exactly
+
+Define the joint support s(L) = min{|U| : u, v in V_U}. Any D points of the
+curve span F^D, so s(L) <= D. If s(L) <= t the line has correlated agreement
+and no bad challenges. Assume t < s = |U| <= D. Since the s(x), x in U, are
+independent (Vandermonde), u and v have unique coordinates e_u, e_v on U,
+and by minimality no x in U has e_u(x) = e_v(x) = 0. Put
+rho(x) = -e_u(x)/e_v(x), the kill value of x (section 14).
+
+`[P]` **Theorem (per line).** Every bad challenge z of L is of one of two
+kinds:
+
+(a) a value of rho taken on at least s - t points of U; there are at most
+    floor(s/(s - t)) such values, and each is bad;
+(b) a challenge whose bad set T has |T \ U| >= D - s + 1.
+
+Proof. Let u + z v lie in V_T. If |T ∪ U| <= D, the points of T ∪ U are
+independent, so V_T ∩ V_U = V_(T∩U): the vector e_u + z e_v vanishes on
+U \ T, a set of at least s - t points, so rho = z there. Conversely a value
+taken on a set B of at least s - t points makes u + z v a combination of
+s(x), x in U \ B, at most t points. Otherwise |T ∪ U| > D, which is (b).
+
+`[P]` Corollaries.
+- Sunflower lines (s = t + 1): kind (a) gives the t + 1 kill values (fewer
+  if two coincide), exactly as built in section 18.
+- In the unique-decoding range 2t + 1 <= D every bad set of a line with
+  s <= D - t would need more than t points outside U, so every bad
+  challenge is of kind (a): at most floor(s/(s - t)) of them.
+- In general, the bad challenges carried by a hidden codeword of radius s
+  number at most floor(s/(s - t)) <= t + 1. Hidden-codeword structure is
+  polynomial and exactly described.
+
+`[P]` **Excess dimension.** Let T_1, ..., T_r be t-subsets of U, |U| = s <= D,
+and let B_1, ..., B_c be the connected components of the hypergraph of their
+complements U \ T_i. A line inside Pi_U is a 2 x s matrix of coordinates
+(e_u; e_v) modulo GL_2 (dimension 2s - 4), and it meets Pi_(T_i) when rho is
+constant on U \ T_i, hence on each component. So the lines inside Pi_U
+meeting all r planes, with these as their ratio classes, form a family of
+dimension 2s - 4 - sum_j (|B_j| - 1). Against the expected dimension
+2(D-2) - r(a-1), the excess is
+
+    excess = r(a-1) - 2(D - s) - sum_j (|B_j| - 1)
+           = (D - s)(r - 2) + [sum_i |U \ T_i| - |∪_i (U \ T_i)|] - (r - c),
+
+where the bracket minus (r - c) is nonnegative (each merge of components
+needs a shared point). For the sunflower (s = t + 1, r = t + 1, singleton
+complements) it is (a - 1)(t - 1), which at (D, t, a) = (8, 5, 3) is the 8
+found in 19.2. The challenge count on this component is c, the number of
+ratio classes, not r: overlapping complements are bad at the same z.
+
+### 21.3 Equivariant excess: the fixed lines are the monomial lines
+
+`[P]` Rotating the received word by zeta multiplies the j-th syndrome by
+zeta^j. The characters j -> zeta^j, 1 <= j <= D < N, are distinct, so mu_N acts
+on P^(D-1) with one-dimensional eigenspaces, the coordinate points.
+Rotation sends s(x) to s(zeta x), hence Pi_T to Pi_(zeta T). Consequently:
+
+- the mu_N-invariant lines are exactly the coordinate lines
+  span(e_j, e_j'), the monomial (x^k) lines of O026 sections 116-118 and the
+  free-row pencils of section 123;
+- for H = mu_M, the eigenspaces are E_c = span{e_j : j = c mod M}, of
+  dimension about D/M; the H-invariant lines lie in one E_c or are spanned
+  by w_1 in E_c and w_2 in E_c'; on the latter, if T is bad at z then hT is
+  bad at z times (chi_c'/chi_c)(h), so bad challenges come in orbits of
+  the order of chi_c'/chi_c.
+
+`[D]` If the incidences of whole H-orbits met the fixed locus G^H
+transversally, a line in P(E_c) x P(E_c') (dimension d_c + d_c' - 2) would
+carry at most (d_c + d_c' - 2)/(a - 1) orbits, hence at most about
+2(D - M)/(a - 1) bad challenges: no more than the generic dimension count.
+But the monomial lines, which are isolated fixed points (dimension 0), carry
+census C(N, r) in the campaign's computations (O026 section 123). So on
+them the incidence conditions are not transversal at all. They collapse:
+for a coordinate line the a - 1 rank conditions on T reduce to a few
+equations in the elementary symmetric functions of T, with the challenge
+determined by one of them (section 123: gamma = -1/e_1(J) for the twisted
+RS line).
+
+### 21.4 What Fulton gives, and where the remaining excess lives
+
+`[D]` Three conclusions.
+
+1. Linear excess (joint support at most D) is exactly the hidden-codeword
+   layer, and it is polynomial: at most floor(s/(s-t)) <= t + 1 challenges
+   per hidden codeword (21.2). Fulton's formula is not needed for this;
+   Vandermonde suffices.
+2. Excess in the space of lines, analysed equivariantly, does not produce
+   more than the dimension count either, as long as orbits meet the fixed
+   locus transversally (21.3).
+3. The exponential families sit on the maximally symmetric lines (fixed
+   points of mu_N and of its subgroups), and their size comes from a
+   collapse of the incidence conditions in the space of error sets, not
+   from excess in the space of lines. For a fixed line L the bad sets are
+   the split locators on R_L, the scroll of kernels of the Hankel pencil
+   (dimension t - a + 1 in the space P^t of degree-t locators). On a
+   monomial line R_L is cut out by few symmetric-function equations, and the
+   count is the number of split locators (subsets of mu_N) on that
+   subvariety: the count Z_t of sections 15-17 (sets with vanishing
+   elementary symmetric functions).
+
+So applying excess intersection in the Grassmannian identifies the covered
+families but does not bound them; it relocates the problem to the locator
+space, and there it reproduces the campaign's central count.
+
+`[C]` **Excess implies isotropy.** If a line carries more than
+floor(2(D-2)/(a-1)) + (t + 1)L_hidden + (k + 2) bad challenges (dimension
+count, hidden codewords, private part), then its incidence conditions
+collapse on an exponential family, and the line lies within bounded
+distance (in G) of an H-invariant line for a nontrivial subgroup H of the
+dihedral group, its bad family being H-invariant up to bounded defect. This
+is O026 section 117's gap conjecture (periodic up to a census-free defect)
+stated as a statement about excess intersection. It is not proved.
+
+**The per-line theorem 21.2, the excess-dimension formula and the
+fixed-line description 21.3 are proved. Excess implies isotropy, WUP-p and
+the prize remain open.**
