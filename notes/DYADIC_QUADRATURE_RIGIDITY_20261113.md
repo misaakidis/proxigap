@@ -1327,3 +1327,105 @@ theorem about this method.
 **Theorem 16.3 and the barrier 16.4 are proved. The per-image conjecture
 of 15.4 is retracted. Level decorrelation at the horizon, Conjecture B and
 the prize remain open.**
+
+## 17. A proposed closing mechanism (theta on the ideal lattice), tested and falsified; the counts are Poisson in orbits
+
+Continuation, 2026-11-14. Harness: `experiments/dyadic_theta_orbit_audit.py`
+(numpy, a few seconds). Place fence: F_p with N | p - 1; the lattice is in
+the coefficient embedding of Z[zeta_N].
+
+### 17.1 The proposal
+
+`[P]` Write the signed-singles vector of A as c in {-1,0,1}^d, d = N/2,
+c_v = 1_A(v) - 1_A(v + d). For odd j, p_j(A) = sum_v c_v g^(jv), so the odd
+conditions say exactly that c lies in the lattice
+
+    a = {C in Z^d : C(g^j) = 0 mod p for odd j <= h} = prod over j of (p, zeta - g^j),
+
+of index p^h'. This is O3's ternary-vectors-in-a-prime-ideal (TIV)
+formulation. The frequencies xi of section 16 are the dual lattice a*
+modulo Z^d, w(xi) = (f_xi(g^v)/p mod 1)_v, and the ternary count of weight s
+is exactly
+
+    T_s = p^(-h') sum over w in a*/Z^d of e_s(2 cos 2 pi w_v).
+
+`[C, proposed]` Section 16 showed that a proof must use cancellation
+between frequencies. The classical source of such cancellation is the theta
+transformation on a lattice. The proposal: the deviation of T_s from the
+random model C(d, s) 2^s p^(-h') is carried by the few shortest vectors of
+a* (the structured frequencies), and the remaining terms cancel to
+square-root size, so a proof needs only the successive minima of a and a*.
+
+### 17.2 The test
+
+`[T]` N = 32, J = (1, 3), every prime p = 1 mod 32 below 1500 (scratch run),
+and in the harness p = 97, 193, 257, 353:
+
+- there are no short dual vectors: the shortest nonzero w has torus length
+  0.53 to 0.69 at every prime (the largest possible is 2);
+- the 128 shortest dual vectors do not carry the deviation: at s = 8 the
+  deviation is -62.2, -56.5, -17.9, -26.4 at p = 97, 193, 257, 353 and the
+  128 shortest dual vectors give +7.2, -14.8, -12.6, -13.2;
+- the sum of absolute values of the terms is about 800 at s = 8, against
+  deviations of order 10.
+
+`[X]` The theta mechanism is false here. The deviation is not concentrated
+on short dual vectors, because there are none, and no truncation of the
+dual sum captures it.
+
+### 17.3 What the counts are instead
+
+`[T]` Every T_s with s >= 1 is a multiple of 32: rotation c -> zeta c (a
+negacyclic shift of the coefficients) preserves a and acts freely on the
+nonzero ternary vectors in it. So T_s = 32 k_s with k_s the number of
+orbits.
+
+`[M]` The orbit counts are Poisson at the random-model mean
+lambda = C(d, s) 2^s / (32 p^2): over all entries with lambda >= 0.3 at the 14
+primes, sum of (k - lambda)^2/lambda is 15.8 over 13 entries; at the four primes
+of the harness, 13.7 over 11. Examples: p = 97, s = 8, 9 orbits against
+10.9; p = 193, s = 8, 1 against 2.8; p = 449, s = 8, 1 against 0.5.
+
+`[D]` Reading. At the horizon the accidental count is a Poisson variable in
+the orbits of the smooth domain's own symmetry, with the random-model mean.
+Its deviation from the mean is counting noise at the scale of one orbit,
+which no identity in the frequencies can remove: an exact formula (Fourier
+or theta) reproduces the noise but cannot make it small. Together with
+16.4 this rules out the analytic route to a bits-exact horizon statement,
+for this count.
+
+### 17.4 Revised intuition for the closing mechanism
+
+`[D]` What the measurements now support, in order:
+
+1. Count orbits, not sets (Burnside). The symmetry group of the smooth
+   domain (rotations, and the dihedral and Klein isotropy of the fold/unfold
+   note's alphabet law) acts on bad configurations. Configurations with a
+   nontrivial stabiliser H are counted exactly on a quotient alphabet; this
+   is the structured layer and the alphabet law already computes its
+   constant c*(rho).
+2. Free orbits behave like the random model, as Poisson variables (17.3;
+   level decorrelation for accidents, 15.3). Their expected number at the
+   prize is far below one per line at the safety rung.
+3. A per-line deterministic upper bound for free orbits cannot come from
+   counting (point 2 is noise of size one orbit). It has to come from
+   algebra: the bad challenges of a fixed pencil are the roots of the
+   resolvent R_P of BC 29, a polynomial over F_p whose degree is the number
+   of distinct bad challenges. The task is then to bound deg R_P by the
+   structured count plus a constant, uniformly over pencils. This is a
+   degree statement (Bezout along the fold tower, the "kernel descent with
+   halving windows followed by Bezout at the base" of O026 section 111),
+   not an equidistribution statement.
+
+`[C]` So my current intuition: the elegant closing proof is a degree bound
+for the challenge resolvent, computed through the fold tower with the
+isotropy strata removed exactly, and it uses the split prime only to make
+the resolvent a polynomial over F_p with all roots in the field. This is
+the campaign's (S1) / Bezout route; the measurements of sections 15-17
+say why the analytic routes (Fourier, transfer operator, theta) cannot
+replace it at the horizon. It is not tested here; the first test is the
+degree of R_P along one fold step, at N = 16 and 32, against the number
+of free orbits of bad configurations.
+
+**The theta mechanism is falsified; orbit counts are Poisson at the
+random-model mean. The prize is not proved.**
