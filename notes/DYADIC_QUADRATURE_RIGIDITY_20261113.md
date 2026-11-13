@@ -2012,3 +2012,120 @@ covered families.
 **Identification with Conjecture A/L recorded; the coding form and the
 dual private-point and shelling theorems are proved. Conjecture L, WUP-p
 and the prize remain open.**
+
+## 23. A Kneser-type fold descent, derived: what the fold carries, what it cannot
+
+Continuation, 2026-11-14. Analytic. The proposal under test: covered
+relations at level N push down under the fold to relations at level N/2,
+and a Kneser-type theorem (Dyson e-transform compressing toward a
+stabiliser) closes the count. Notation of section 19: one line u', v'; bad
+challenges z_1, ..., z_r with u' + z_i v' = c_i + e_i, c_i in C = RS[mu_N, k]
+(k even), T_i = supp e_i, U their union; Lambda = {lambda : sum lambda_i = 0,
+sum lambda_i z_i = 0}; Phi(lambda) = sum lambda_i e_i = -sum lambda_i c_i, a
+codeword supported in U; K_0 = ker Phi (covered relations); rho = rank Phi;
+r - 2 = dim K_0 + rho.
+
+### 23.1 The fold splits a line into two lines, and the bookkeeping is exact
+
+`[P]` For f on mu_N put f_e(y) = (f(x) + f(-x))/2 and f_o(y) = (f(x) - f(-x))/(2x),
+y = x^2. The map f -> (f_e, f_o) is a fibrewise isomorphism, and it maps
+RS[mu_N, k] onto RS[mu_(N/2), k/2] x RS[mu_(N/2), k/2]. Applied to the line:
+(u'_e, v'_e) and (u'_o, v'_o) are lines at level N/2, the same z_i are
+challenges of both, with errors (e_i)_e and (e_i)_o supported in pi(T_i)
+and codewords (c_i)_e, (c_i)_o. Then exactly
+
+    K_0 = K_0^e ∩ K_0^o,      Phi = (Phi_e, Phi_o),
+
+the covered relations at level N being the relations common to the two
+channels (the two-channel descent of BC 26, seen per line). Iterating to
+level 1 gives the full butterfly, i.e. the Fourier transform on the
+2-adic tower, and the statement becomes sum lambda_i e_i = 0 again.
+
+`[D]` So the linear fold is a change of coordinates. Pushed down, a
+relation stays the same relation; nothing is compressed, and no stabiliser
+can appear from the bookkeeping alone. The rank side gives nothing new
+either: rho <= rank Phi_e + rank Phi_o <= 2|pi(U)| - D, which is never better
+than the level-N bound |U| - D, since |U| <= 2|pi(U)|. This refutes the
+"pushdown" mechanism of the previous intuition in its linear form.
+
+### 23.2 The codeword side has no stabiliser correction
+
+`[D, classical]` Kneser's theorem refines Cauchy-Davenport by the stabiliser
+of the sumset. In Fourier language Meshulam's uncertainty inequality on a
+cyclic group plays the same role: supports and spectra may both be small
+only along subgroups.
+
+`[P]` For the codewords Phi(lambda), whose spectrum is an interval of k
+consecutive frequencies, the subgroup correction is absent: RS on mu_N is
+MDS, so every codeword supported in U has |supp| >= D + 1 and the space of
+such codewords has dimension exactly |U| - D, for every U. That is a
+Cauchy-Davenport statement with no exceptions (the interval beats any
+subgroup). The stabilisers therefore cannot live on the codeword side of
+the relations; they live on the error side (the supports T_i), which is
+where Conjecture L places them.
+
+### 23.3 A bound that does come out: codeword curves
+
+`[P]` **Theorem (codeword curves).** Suppose the decoded codewords of a
+family of bad challenges lie on a curve c(z) = C_0 + z C_1 + ... + z^delta C_delta
+(the C_j codewords), meaning u' + z v' - c(z) has at most t nonzero
+coordinates at each bad z. Let X_0 be the set of coordinates where
+u' + z v' - c(z) vanishes identically in z and s = N - |X_0|. If s > t, the
+number of bad challenges on this curve is at most
+
+    max(delta, 1) . s / (s - t).
+
+Proof. Each coordinate x outside X_0 is a nonzero polynomial in z of degree
+at most max(delta, 1), so it vanishes for at most that many z. A bad z needs
+at least N - t zero coordinates, hence at least s - t zeros outside X_0.
+Counting incidences, (number of bad z)(s - t) <= s max(delta, 1).
+
+`[P]` Checks. delta = 1 with s = t + 1 is the sunflower: t + 1 kill values
+(18.2). delta = 1 in general is the hidden-codeword bound floor(s/(s-t)) of
+21.2(a). So 21.2 is the degree-one case.
+
+`[P]` **Corollary.** If a line has r bad challenges and every codeword curve
+through their decoded codewords has degree at least delta_min, then
+r <= delta_min s/(s - t), i.e. delta_min >= r (s - t)/s. Exponential families
+(r near 2^127 at the prize) have no low-degree codeword curve: their
+decoded codewords are spread in z, not organised by a polynomial
+parametrisation. (Any r codewords lie on a curve of degree r - 1 by
+Lagrange interpolation in z, so the corollary is consistent.)
+
+### 23.4 Where a Dyson transform would have to act
+
+`[D]` Combining 23.1-23.3: the linear fold cannot compress, the codeword
+side is MDS, and polynomial structure in z is ruled out for exponential
+families. The structure of the exponential families (O026 section 123:
+z = -1/e_1(J) for the twisted RS line) is arithmetic in the configuration:
+z is a symmetric-function value of the error set, and the family is the
+set of error sets on which a few symmetric functions satisfy linear
+equations. So the stabiliser has to be produced in locator space, on the
+split divisors of a linear subspace (Conjecture L, 22.2).
+
+`[D]` In locator space the natural fold is not linear. The locator of an
+error set folds by the Graeffe map Q(X)Q(-X) = +-G(Q)(X^2) (BC 19), a
+quadratic map that does not preserve linear subspaces; its linear part
+Q -> (Q_e, Q_o) is again a change of coordinates. A Kneser-type proof would
+need an e-transform on families of split divisors in a linear subspace W
+that (i) keeps the divisors in a linear subspace of the same codimension,
+(ii) does not decrease their number, and (iii) has the H-invariant
+families as its fixed points. Graeffe's map satisfies (iii) (pair-closed
+sets are its fixed locus, BC 19) and fails (i). The polynomial Pell
+identity A_H^2 - y B_H^2 = sigma_H of the polyphase-apolar lemma
+(`notes/CONJECTURES_A_B_STRATEGY_20261020.md`) is the exact relation such a
+transform would have to respect.
+
+`[C]` **Missing construction.** A compression operator on families of
+split divisors of X^N - 1 lying in a linear subspace of codimension c,
+mapping them to a family in a subspace of codimension at most c at level
+N or N/2, with no loss in count up to a factor N^O(1), whose fixed points are
+the H-invariant families. With it, Conjecture L would follow by iteration,
+as Kneser's theorem follows from Dyson's transform. Without it, the fold
+descent is bookkeeping.
+
+**Proved: the exact two-channel bookkeeping (and that it compresses
+nothing), the absence of a stabiliser correction on the codeword side,
+and the codeword-curve bound max(delta,1) s/(s-t), which contains 21.2.
+The Kneser-type compression is identified but not constructed.
+Conjecture L, WUP-p and the prize remain open.**
