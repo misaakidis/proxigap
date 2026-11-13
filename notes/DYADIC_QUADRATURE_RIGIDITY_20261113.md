@@ -2786,3 +2786,29 @@ columns.
 **30.2 is proved. The two-scale certificate, lower bounds for k(A) on
 actual families, and block combination remain open. The prize is not
 proved.**
+
+### 30.3 Peer result: the flip module has q-factorial elementary divisors
+
+`[T], peer (proxigap-20, 2026-11-14; to be banked as round note 234)` For the
+complete support R = [0, d), the matrix with rows a (the common row mod 2)
+and delta_r (r in R), columns j = 1..t, over F_2[y]/(y^d), has invariant-factor
+depths exactly 0, 0, s_1, ..., s_K with s_k = sum_(i<=k) 2^(v_2(i)) (1, 3, 4, 8, 9,
+11, 12, 20, ...), the pi-adic valuation of the q-factorial prod_(i<=k)(1 - zeta^i),
+and K = max{k : s_k < d}. Ranks 9, 16, 25 at N = 32, 64, 128. Every two-hole
+support has the same profile except holes at distance d/2 (rank one less).
+Since s_k is about (k/2) log_2 k, the rank is about 2d / log_2 d.
+
+`[D]` Scope of this cap. It bounds what the second-order certificate of
+30.2 can certify: a k x k minor of a same-support family with k above this
+rank has zero leading F_2 determinant, so it lies deeper than (k - 1)d and
+30.2 is silent. It does not bound the true characteristic-0 rank of the
+family: the rows are exactly a + 2 Delta_T over Z[zeta], and deeper digits
+(the quadratic carry layer of BC 12 and beyond) can still separate them.
+So at large N, same-support families must be controlled in 28.3 either
+through their rotation sets (k(Fh)) or through certificates at depth
+beyond 2d, where BC 13 shows the depth itself is not uniformly bounded.
+
+`[D]` The q-factorial divisors match the complete-section valuation law
+v(e_j(S)) = d - 2^(v_2(j)) (BC 4), which comes from the Gaussian binomial
+formula; a proof of 30.3 by the q-binomial form of complete sections is the
+natural route (peer's suggestion).
