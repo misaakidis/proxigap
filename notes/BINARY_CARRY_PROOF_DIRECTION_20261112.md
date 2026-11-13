@@ -1767,3 +1767,145 @@ Place fence: characteristic zero. This narrows the first unsolved branch
 of section 26 but gives no bound for the named-prime alignment problem.
 **The middle ternary-quotient exclusion, larger branches, WUP-0, WUP-p,
 and the prize remain open.**
+
+## 28. Other directions: a Galois certificate, and a split-prime correction
+
+Continuation, 2026-11-13. Harness:
+`experiments/binary_carry_galois_ideal_audit.py` (stdlib, seconds).
+This audits Directions 1, 3, 4 and 5 rather than assuming their proposed
+characterisations. The characteristic-zero nonvanishing problem stays open.
+
+### Direction 4: the ideal criterion is correct, with a nonzero hypothesis
+
+`[P]` Let K=Q(zeta_N), R=Z[zeta_N], N=2^m>=8, and alpha!=0 in R.
+Let content(alpha) be the gcd of its integer power-basis coefficients.
+Then the following are equivalent:
+
+    (i) |Norm(alpha)| is a power of 2;
+    (ii) sigma_-1(alpha)/alpha and sigma_5(alpha)/alpha belong to R,
+         and content(alpha) has no odd prime divisor.
+
+Proof. The two automorphisms generate Gal(K/Q): -1 supplies the sign and
+5 generates the subgroup congruent to 1 modulo 4. The latter has order
+2^(m-2), as follows by induction from v_2(5^(2^k)-1)=k+2.
+If sigma(alpha)=q alpha with q integral and sigma of finite order h,
+iteration gives product_{i=0}^{h-1} sigma^i(q)=1. Thus q is a unit.
+Checking these two integral quotients therefore makes (alpha) Galois
+invariant.
+
+For any odd rational prime p, the primes above p are unramified and
+permuted transitively by the Galois group. In an invariant ideal their
+exponents are equal. A positive exponent would imply (alpha) is contained
+in (p), hence p divides every power-basis coefficient. The content
+condition excludes this. The only remaining prime ideal is the unique
+prime (1-zeta_N) above 2, whose residue field has size 2; the norm is
+therefore a power of 2. Conversely a 2-power norm forces the ideal to be
+a power of that unique prime, so it is invariant and has no odd content.
+
+`[P, certificate form]` It suffices to supply two integral vectors Q_-,Q_5
+and verify
+
+    sigma_-1(alpha)=Q_- alpha,
+    sigma_5(alpha)=Q_5 alpha,
+
+together with alpha!=0 and the content condition. Multiplication and
+Galois action are exact integer-vector operations. No assertion about the
+cyclotomic unit subgroup is needed for this certificate. A proof that the
+Q's arise uniformly from the row/column trees would add real structure;
+the criterion itself does not construct them from combinatorics.
+
+`[D, boundary]` These identities cannot prove alpha!=0: when alpha=0 they
+hold vacuously for arbitrary Q's. Consequently Direction 4 is a test for
+the 2-power-norm part AFTER nonvanishing, not a proof of Direction 2.
+Also ideal invariance alone is insufficient: alpha=3 has all Galois
+quotients equal to 1 but odd norm. The content clause is essential.
+
+### A correction: split-prime safety is weaker than 2-power norm
+
+`[X]` Section 25 Direction 5's assertion that testing only split primes
+below the norm bound decides whether the norm is a power of 2 is false.
+An odd norm factor need not be a split prime. A norm bound does not change
+its residue degree.
+
+`[T]` At N=8 take T=B=(0,1,3). The minor is
+
+    alpha=-2 zeta + 2 zeta^2 + 2 zeta^3,
+    Norm(alpha)=144=2^4*3^2.
+
+The prime 3 is not split at conductor 8 (its order modulo 8 is 2).
+No split prime divides this norm, so the minor is nonzero at every split
+prime although its norm is NOT a power of 2. Its conjugation quotient is
+
+    sigma_-1(alpha)/alpha=(1+2 zeta+2 zeta^3)/3,
+
+which is not integral. Thus the Galois ideal test correctly rejects it
+from the 2-power-norm class, while split-prime testing cannot reject it.
+At N=16 a second example is T=(0,1,3), B=(0,1,7), with norm
+784=2^4*7^2; again 7 has residue degree 2, not 1.
+
+`[X, correction of scope]` Section 24's wording that the 2-power-norm
+class gives the exact structural meaning of nonvanishing at all split
+primes is too strong if read as an equivalence. It is a sufficient class,
+not the whole class of such minors. For a nonzero alpha, the exact
+criterion for nonvanishing at every split prime and every corresponding
+reduction is that no rational prime p congruent to 1 modulo N divides
+Norm(alpha). Odd factors of larger residue degree are invisible there.
+The earlier implication from 2-power norm to split-prime safety remains
+correct. No correction here supplies a uniform pencil count.
+
+### Direction 1: the next census still supports the first-level condition
+
+`[T]` At N=16 size 4, rows and columns each normalised to contain 0:
+
+    total minors                      207,025
+    no live routing                    17,825
+    live routings but zero minor        1,152
+    nonzero minors                    188,048
+
+At every one of these inputs, a live routing exists if and only if the
+class-size inequalities in section 25 hold. Thus there is no new
+higher-level flow obstruction in this range; the additional zeros are
+cancellation, not failed feasibility. The total zero count is 18,977,
+consistent with section 24. This is finite evidence, not a Hall theorem
+at arbitrary conductor or size, and does not classify the 1,152 cancellations.
+
+### Direction 3: distinguish sufficiency, necessity, and unit factors
+
+`[P]` A unique live routing in any valid recursive expansion certifies
+2-power norm, by the same induction as section 25. Changing expansion
+order can enlarge this sufficient class. A completeness claim would
+require the CONVERSE: every 2-power-norm minor admits such an order.
+That converse is not proved by the stated one-way implication.
+
+`[P]` The binomial merge rule is also sound: two nonzero 2-power-norm
+terms with root-of-unity ratio w merge to a 2-power-norm term if w!=-1,
+and cancel if w=-1. In this field w has 2-power order. For w=1 the new
+factor is 2; otherwise 1+w=1-(-w) has norm a power of 2. This proves the
+rule, not completeness of recursive merging.
+
+`[D]` For Direction 4's cyclotomic factor search, distinguish products
+with nonnegative exponents from products with integer exponents. Ratios
+(1-zeta^a)/(1-zeta) for odd a are units; allowing only division that leaves
+an integral remainder does not by itself exhaust all possible expressions
+with such unit ratios. The two-generator ideal certificate above avoids
+any assumption about completeness of a cyclotomic-unit search. No claim
+that a particular conductor is the first possible failure is used here.
+
+### What would advance the structural proof
+
+`[D]` The remaining jobs are distinct. A Hall theorem would settle routing
+existence. A restriction on cancellation would settle characteristic-zero
+nonvanishing. A construction of the two integral Galois quotients, plus
+odd-content control, would certify the 2-power-norm class. Classification
+of split-prime-safe minors is broader, as the explicit examples show.
+An exhaustive census can test each proposal but cannot replace these
+uniform implications.
+
+`[T]` In addition to the size-four census, the harness checks the exact
+Galois criterion on all 1,516 nonzero normalised N=8 minors of sizes 2,3,4,
+the two nonsplit-prime examples, and alpha=3 as a check on the content
+clause. No floating-point arithmetic or numerical factor recognition is used.
+
+**Direction 4 now has an explicit two-generator certificate. Direction 5's
+split-prime norm test is retracted. The general structural proof and the
+prize remain open.**
