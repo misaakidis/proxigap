@@ -1017,3 +1017,149 @@ by the earlier session, the transfer operator of the doubling map, remains
 untried.
 
 **No new bound. WUP-0, WUP-p and the prize remain open.**
+
+## 15. The transfer operator of the doubling map
+
+Continuation, 2026-11-13: the item that `notes/CONJECTURES_A_B_STRATEGY_20261020.md`
+("the octaves as a symmetry") recorded as untried, the transfer operator
+of the doubling map, used for correlations between levels. Prior mentions
+in the repository: `notes/ORCH_the_lp_ladder.md` and
+`notes/ORCH_the_fifth_moment_architecture.md` set transfer operators aside
+because they compute averages and the prize is a maximum;
+`notes/WHAT_IS_HARD_20260813.md` proposes a tree transfer operator on a band
+of scales; `notes/hmax_is_probably_3_and_the_techniques_that_could_work.md`
+lists it beside reflection positivity. None computes with it. Harness:
+`experiments/dyadic_transfer_operator_audit.py` (stdlib, about ten
+seconds). Census: `experiments/dyadic_level_correlation_census.c` (exhaustive
+over all 2^32 subsets of mu_32, about ten minutes per prime; numbers below
+are from scratch runs at p = 97, 193, 257, 353 and at 998244353 as a
+characteristic-0 stand-in).
+
+### 15.1 Three exact identities
+
+`[P]` **The FRI fold is a weighted transfer operator.** On mu_N at a split
+prime,
+
+    fold_z(e)(y) = sum over x^2 = y of g_z(x) e(x),     g_z(x) = (x + z)/(2x).
+
+This is the Ruelle-Perron-Frobenius operator of x -> x^2 with potential
+g_z. The kill value of a single (section 14) is the zero of the potential.
+
+`[P]` **Geometric challenges telescope to evaluation.** With challenges
+z, z^2, z^4, ..., the product of potentials along a backward orbit is
+
+    prod_i g_(z^(2^i))(x^(2^i)) = (1 - z^N) x / (N (x - z)),
+
+because prod (x^(2^i) + z^(2^i)) = (x^N - z^N)/(x - z) and x^N = 1. So the
+full fold is the barycentric formula: for e the values of a polynomial f of
+degree < N it returns f(z). General challenges replace the Cauchy kernel by
+a product of potentials.
+
+`[P]` **The unweighted operator is nilpotent on mean-zero functions.** For
+z = 0 the operator averages over fibres; it sends x^k to y^(k/2) for k even
+and kills odd k, so it kills x^k after v_2(k) + 1 steps. Under the uniform
+measure, correlations between levels vanish exactly except at resonant
+frequencies. The spectral gap is infinite and contains no information: the
+content cannot be in the Haar average, consistent with the repository's
+earlier verdict.
+
+### 15.2 Where the content is: the counting recursion
+
+The repository's central count is the number Z_N(h, t) of t-subsets A of
+mu_N with p_1(A) = ... = p_h(A) = 0 in F_p (equivalently e_1 = ... = e_h = 0
+for h < p; the fold/unfold note, section 0 item 1, for the model line).
+
+`[P]` **Split by the doubling map.** Let B be the image multiset of A under
+squaring: pairs {x, -x} in A give points of multiplicity 2, singles give
+points of multiplicity 1. Then p_(2j)(A) = p_j(B), and for odd j,
+p_j(A) = sum over singles y of s_y w_y^j, w_y a fixed square root of y and
+s_y = +-1 the sign of the chosen root. Hence, with E_h(B) the even
+conditions and G_h(B) the number of sign vectors meeting the odd ones,
+
+    Z_N(h, t) = sum over images B with E_h(B) of G_h(B),
+
+and the Fourier identity (checked exactly in the harness)
+
+    G_h(B) = 2^|S| p^(-h') sum over xi in F_p^h' of prod over y in S of cos(2 pi xi.v_y / p),
+
+h' the number of odd j <= h, v_y = (w_y^j)_(j odd), S the singles of B. This
+is the transfer operator of the count: one level is the even recursion on
+the image, times the step operator of a signed random walk on F_p^h'.
+(The split itself is round note 209's "odd power sums see only the
+singles"; the Fourier form of the odd factor is the step that is new.)
+
+`[P]` **Characteristic 0.** There the odd factor is the indicator of "no
+singles" (a vanishing sum of 2-power roots of unity is a union of
+antipodal pairs, Lam-Leung), so Z_N(h) = Z_(N/2)(floor(h/2)) on pair-closed
+sets: the recursion is exact and every zero is structural.
+
+### 15.3 Measurement: the levels decorrelate for accidents
+
+`[T]` Exhaustive over all subsets of mu_32, sizes 6 to 26. The
+characteristic-0 counts (structural zeros, present at every prime) are
+238 sets meeting both the odd and the even conditions for h <= 3, and 14
+for h >= 4. Removing them, the joint accidental count is compared with the
+prediction that the odd and even conditions are independent apart from
+structure, sum over t of (O_t E_t - O0_t E0_t)/C(32, t):
+
+| p | h = 2 | h = 3 | h = 4 |
+|---|---|---|---|
+| 97 | 455,488 / 456,589 (1.00) | 6,336 / 6,290 (1.01) | 160 / 72 (2.2) |
+| 193 | 116,256 / 115,560 (1.01) | 768 / 824 (0.93) | 0 / 5.8 |
+| 257 | 65,344 / 64,954 (1.01) | 128 / 389 (0.33) | 0 / 3.2 |
+| 353 | 31,936 / 35,392 (0.90) | 160 / 182 (0.88) | 0 / 0.9 |
+
+(observed / predicted (ratio)). Counts come in rotation orbits of up to 32
+sets, so a prediction of 72 is about two orbits; the h = 4 column is within
+orbit-level noise. The one significant deviation is p = 257, h = 3: four
+orbits against about twelve. 257 = 2^8 + 1 is a Fermat prime, 2 has order
+16 in F_257, so mu_32 contains small integers and short relations are
+favoured or suppressed; this is the "digital prime" resonance that
+`CONJECTURES_A_B_STRATEGY` found at 65537 for collisions.
+
+`[D]` Reading. Correlation between levels is structure, and only
+structure, in this range: the characteristic-0 zeros satisfy the
+conditions at every level at once, and the accidents at one level are
+independent of the inherited conditions, except at a digital prime. This
+is the decorrelation that the untried item asked for, measured at one
+conductor.
+
+### 15.4 What a proof along this line needs
+
+`[D]` By 15.2, decorrelation is a statement about G_h(B) uniformly over
+images B: the cosine-product sum over xi != 0 must be small compared with
+its xi = 0 term for all but a controlled set of images, the controlled set
+being the structured ones. This is a Halasz-type (inverse Littlewood-
+Offord) estimate in F_p for signed sums of points on the odd moment curve
+w -> (w^j)_(j odd), with the w_y running over subsets of mu_(2N).
+
+Two facts available now:
+
+- `[P]` No exact resonance once |S| > h. For xi != 0 the odd polynomial
+  sum_j xi_j w^j has at most h roots, so xi.v_y = 0 for at most h of the
+  singles. A Halasz bound needs more: few y with xi.v_y close to 0 modulo p
+  in the sense of ||xi.v_y / p||.
+- `[D]` For complete subgroups the needed equidistribution is the
+  Bourgain-Glibichuk-Konyagin bound for exponential sums over
+  multiplicative subgroups of size p^epsilon (from memory; verify), which is
+  the sum-product input the fold/unfold note (section 0 item 8) already
+  named for Conjecture B. For the subsets S that arise, the estimate must
+  fail exactly on structured S (cosets, reflections) and on digital primes.
+
+`[C]` **Level decorrelation.** For every image B outside an explicit
+structured family, G_h(B) = 2^|S| p^(-h') (1 + O(p^(-c))) with c > 0
+depending only on h/|S|, at every prime p with N | p - 1 that is not
+digital at conductor N. With the exact recursion of 15.2 this would give
+Z_N(h, t) = (structural count) + C(N, t) p^(-h) (1 + o(1)) level by level,
+which is Conjecture B for the model line. It is not proved.
+
+`[D]` Fences. The identities of 15.1 and 15.2 are exact. The decorrelation
+is measured at N = 32 with p <= 353, where C(32, t)/p^h runs from about 1
+to 10^5; the prize is at C(N, t) close to p with N up to 2^32 and
+p about 2^255. The model line is not every line (round note
+retraction of 2026-10-25). Digital primes must be excluded explicitly, and
+BLS12-381 r is not digital at conductor 256 (fold-clock note section 60,
+as cited in `CONJECTURES_A_B_STRATEGY`).
+
+**Exact identities and a measured decorrelation; no bound. WUP-p, the
+prize and Conjecture B remain open.**
