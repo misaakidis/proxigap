@@ -1,0 +1,342 @@
+# Quadrature rigidity on a dyadic domain: a framing, and the gluing step
+
+Working note, 2026-11-13. It restates the problem of
+`notes/BINARY_CARRY_PROOF_DIRECTION_20261112.md` (cited below as BC, with
+section numbers) in one framework, records where each proved piece sits in
+it, and isolates the one step that is missing. It is a framing document, not
+a banked numbered result and not a change to the scoreboard.
+
+**Status: nothing here proves the conjecture. The prize is not proved.**
+Tags as in AGENTS.md. `[P]` marks a derivation given here or in BC; `[T]`
+and `[M]` quote BC's harnesses and add no new computation; `[C]` is a
+conjecture; `[D]` is a reading. References to the literature are listed in
+section 8 and are from memory: check each before it is cited in a paper.
+
+## 1. The statement, in the form to target
+
+Let N = 2^m, D the group of N-th roots of unity, T a subset of D with n
+points and no antipodal pair (pair-free), and 0 <= j <= n.
+
+`[P, BC 26]` The following are equivalent.
+
+1. e_j(T) = 0, where e_j is the coefficient of z^j in prod_{x in T}(1 + xz).
+2. The Fourier minor with rows T and columns {0,...,n} minus {n-j} is zero.
+3. There are weights w_x, x in T, not all zero, with
+
+       sum over x in T of w_x x^k = 0    for every k in [-(n-j), j], k != 0.
+
+   Then the total weight is not zero, and after scaling the weights form a
+   **quadrature rule on the nodes T that is exact on the n+1 consecutive
+   frequencies -(n-j),...,j**.
+
+Proof of the last clause: if the total weight vanished, w would be a nonzero
+vector on n points whose transform vanishes on n+1 consecutive frequencies,
+which the Vandermonde determinant forbids (the BCH bound).
+
+`[C]` **Quadrature rigidity (BCH plus one).** On a dyadic domain, n nodes
+carry a rule exact on n+1 consecutive frequencies only if two of the nodes
+are antipodal.
+
+`[D]` Why this form. The BCH bound says n points cannot annihilate n
+consecutive frequencies. The conjecture is the first statement past it: n
+points annihilating n of n+1 consecutive frequencies. It is false on a
+general domain and on D without the hypothesis (a coset of a subgroup of
+order M >= 2 is exact on every frequency not divisible by M), and every
+known exception is built from cosets. So the conjecture is a rigidity
+statement: one step beyond equality, the only extremal configurations are
+the subgroup ones. The equality case of the uncertainty principle on a
+finite abelian group has the same shape (Donoho-Stark; Meshulam for the
+interpolation between subgroup orders), and Chebotarev's theorem is the
+statement that at prime order there are no exceptions at all (Stevenhagen-
+Lenstra; Tao).
+
+## 2. The category: locators, the fold, and atoms
+
+`[P, BC 19]` Every subset E of D is uniquely a tower of pair-free layers
+S_0, S_1, ..., with S_i a pair-free subset of the 2^i-th powers, and
+
+    Lambda_E(X) = prod over i of f_{S_i}(X^(2^i)).
+
+`[D]` The fold X -> X^2 is the only map the smooth domain has. Under the
+transform the tower becomes a binary digit expansion: the spectrum of
+Lambda_E is the sumset of the spectra of the layers, scaled by 2^i. So
+pair-free sets are the atoms of the locator monoid, zeros of composite sets
+are carries between digits, and the conjecture is the atomic statement: an
+atom has full spectral support. The same decomposition in other languages:
+
+- root squaring (Dandelin, Lobachevsky, Graeffe): E_T(z) E_T(-z) = W(z^2);
+- filter banks: T is pair-free exactly when E_T(z) and E_T(-z) are coprime,
+  which is the Bezout condition for perfect reconstruction in a two-channel
+  filter bank (Cohen-Daubechies-Feauveau; Daubechies);
+- representation theory: e_j(T) is the trace of a generator of the cyclic
+  group on the j-th exterior power of the sum of the characters in T, and
+  pair-free means no two constituents differ by the sign character (BC 26).
+
+## 3. The combinatorial half: which terms exist
+
+`[P, BC 31.1]` A Fourier minor of 2-power order is the signed sum of
+zeta^(sum t pi(t)) over the bijections pi: T -> B with
+(t - t')(pi(t) - pi(t')) != 0 modulo N for all pairs, that is, over the sets
+of n points in the grid T x B, one per row and column, with at most one
+point in each dyadic box of N points.
+
+`[D]` This is the Lindstrom-Gessel-Viennot lemma on the butterfly network
+(Karlin-McGregor in the probabilistic form). In physical language the
+butterfly is a free-fermion transfer matrix with m time steps, a minor is
+an n-particle amplitude, and the lemma is Wick's theorem: only
+configurations in which no two particles share a state at any time survive.
+The states at time r are the cells of the r-th dyadic tiling of the
+time-frequency plane, so the exclusion principle and the uncertainty
+principle are the same statement here. Which configurations exist depends
+only on the two 2-adic trees. The arithmetic is confined to the phases.
+
+## 4. The analytic half: a zero and a certificate are two measures
+
+For T with angles theta_t put G(phi) = prod_t sin((phi - theta_t)/2).
+
+`[P, BC 33]` G is real, vanishes exactly on T, and e_j(T) is a unit times
+2^n times its Fourier coefficient at f = j - n/2. Let K = max(j, n-j) and
+V = G cos(f phi + psi). Then:
+
+- a zero of e_j is a signed measure on T that integrates every
+  trigonometric polynomial of degree <= K as Lebesgue measure does
+  (section 1, item 3);
+- if a positive measure with the same property is carried by one sign of V
+  and charges a point where V != 0, then e_j(T) != 0.
+
+`[D]` Both are representing measures of one truncated moment functional
+(the trigonometric moment problem of Caratheodory and Toeplitz; Krein-
+Nudelman for the general theory; Jones-Njastad-Thron for quadrature on the
+circle). They exclude each other because V integrates to 0 against the
+first and to something positive against the second. This is the mechanism
+of Delsarte's linear-programming bound, of the Beurling-Selberg one-sided
+approximations (Vaaler), and of dual certificates in super-resolution
+(Candes-Fernandez-Granda): to show that no object of one kind exists,
+exhibit a positive object of the dual kind.
+
+`[M, BC 33.3]` Every pair-free set at N = 16 has such a certificate at every
+index. A seeded sample at N = 32 has one at every index j >= 3, including
+the middle coefficient of complete sections. For sampled complete sections
+at N = 32 a certificate exists at only 2 to 10 of the 16 Galois conjugates.
+
+`[C, BC 33.4]` Positive quadrature conjecture: a certificate exists at some
+conjugate, for every pair-free T and every j. It implies section 1.
+
+## 5. The bridge between the two halves
+
+`[P, BC 33.2]` **Flip identity.** The derivative of the Fourier coefficient
+of G in theta_t is -1/2 times the coefficient for the set in which x_t is
+replaced by -x_t.
+
+`[P]` **Graeffe identity in trigonometric form.** With
+G*(phi) = G(phi + pi) = prod_t cos((phi - theta_t)/2),
+
+    G(phi) G*(phi) = 2^(-n) prod over t of sin(phi - theta_t) = 2^(-n) G_{T^2}(2 phi),
+
+where T^2 is the set of squares, a subset of the domain one level down,
+with n distinct points because T is pair-free.
+
+`[D]` The first identity says that the continuous deformation of a set and
+the discrete choice of a section (which of x, -x) are the same operation.
+The second says that the pair (G, G*) upstairs determines one function
+downstairs. Together they are the two halves of a double cover: G and G*
+are the two sheets, their product descends, and their ratio does not.
+
+## 6. The gluing step
+
+The induction that the tower suggests is on the level: a certificate for a
+set one level down should produce one for T. This section isolates exactly
+what has to be carried through, and what is missing.
+
+Let p: phi -> 2 phi be the doubling map of the circle. A measure mu on the
+circle is a measure nu = p_* mu downstairs together with, at each point y
+downstairs, a division of the mass nu(y) between the two preimages. Fix a
+branch phi(y) of the half angle and write the division as
+(1 + s(y))/2 and (1 - s(y))/2 with -1 <= s(y) <= 1.
+
+`[P]` **Lifting lemma.** mu is exact to degree K if and only if
+
+(even) nu is exact to degree floor(K/2), and
+(odd)  the signed measure s nu satisfies
+       integral of e^(i k phi(y)) s(y) d nu(y) = 0 for every odd k, |k| <= K.
+
+Proof. For k = 2l the function e^(i k phi) is the pull-back of e^(i l psi),
+so its integral against mu is that of e^(i l psi) against nu, whatever s
+is. For k odd the two preimages of y contribute with opposite signs, which
+leaves s(y) times the value on the chosen branch.
+
+`[P]` Two special cases.
+
+- s = 0 (equal division): the odd conditions hold identically, so the
+  symmetric lift of a measure exact to degree K' is exact to degree
+  2K' + 1. This is why cosets of subgroups are over-exact, and it is the
+  only mechanism by which the smooth domain produces exactness for free.
+- s = +-1 everywhere (all the mass on one sheet): mu is carried by a
+  section of the cover, and the odd conditions are n' genuine equations.
+
+`[P]` **What the sign constraint does to the lift.** A certificate must be
+carried by {G >= 0} (take V = G; the general case is the same with V). By
+the Graeffe identity the points y downstairs are of three kinds:
+
+- G G* > 0 with both positive: both sheets allowed, s(y) free in [-1, 1];
+- G G* < 0: exactly one sheet allowed, s(y) forced to +1 or -1;
+- both negative: nu(y) = 0.
+
+The set where G G* < 0 is {G_{T^2} < 0} pulled back: it is determined one
+level down. On it the sheet is forced, and the forced sheet is the one
+where G is positive.
+
+`[D]` **The insight.** A certificate upstairs is therefore a certificate
+downstairs for the squared set, in half the degree, **together with a
+section of the double cover over the negative set of G_{T^2}**, and the
+only new conditions are the odd moments of that section. The object that
+the induction has to carry is not a positive measure but a positive measure
+with values in the rank-two local system (trivial plus sign) of the cover:
+the pair (nu, s nu). The even part is the problem one level down. The odd
+part is what is new at each level, and it is the same alternative that
+defines the set itself: T is a section of D -> D^2 over its classes, and
+the certificate is a section of the same cover over the negative arcs.
+
+`[D]` This matches every earlier appearance of the obstruction in BC:
+
+- the two channels U_j, V_j of BC 26 are the even and odd conditions;
+- "singles are what is new at each level" (BC 19) is the forced section;
+- the central obstruction of BC 27 (the defect vanishes identically at the
+  middle) is the statement that the even part alone carries no information
+  about the middle coefficient.
+
+`[C]` **Gluing conjecture.** Let T be pair-free. Among the measures nu
+downstairs that certify the relevant coefficient of T^2 with slack, one can
+be chosen whose forced section over {G_{T^2} < 0} has vanishing odd moments
+up to K after a suitable choice of the free values s(y) on the positive
+set.
+
+`[D]` Why this might be provable where the direct statement was not. The
+free set is large: wherever G and G* are both positive the division of
+mass is unconstrained, so the odd conditions are K linear equations on a
+function s constrained only by |s| <= 1 on the free set and by its values
+on the forced set. That is a moment problem of Markov type (prescribed
+moments of a function bounded between -1 and 1), for which the classical
+criterion is again a positivity statement and the extremal solutions are
+bang-bang (Krein-Nudelman). The condition for solvability is that the
+forced part is not too heavy against the free part in the odd moments, a
+balance between the negative arcs of G_{T^2} and the positive arcs of both
+G and G*. I have not proved this balance, and I have not tested the gluing
+conjecture numerically. It is the next computation: take the certificates
+found by linear programming at N = 32, push them down, and check whether
+the pushed-down measures certify T^2 with the stated structure.
+
+`[D]` Fences on the gluing step. T^2 need not be pair-free, so the
+induction must be on the layer tower of section 2 and not on pair-free sets
+alone; the composite case downstairs has genuine zeros (carries), and the
+inductive hypothesis has to be the right statement for composite sets, not
+nonvanishing. The degree halves but the number of points does not, so the
+problem downstairs is not smaller in every sense. Neither difficulty is
+resolved here.
+
+## 7. Analogies for the gluing step
+
+Each line names a place where the same two-part structure (a symmetric
+part that descends, and an antisymmetric part that is a section of a double
+cover) is the engine of a classical argument.
+
+- **Multiresolution analysis.** The refinement equation splits a filter
+  into m(phi) and m(phi + pi); orthogonality is |m|^2 + |m*|^2 = 1 and
+  biorthogonality is a Bezout identity between the two. Cohen's criterion
+  for a filter to generate a basis is a condition on zeros along the orbit
+  of the doubling map, with antipodal zero pairs as the obstruction
+  (Mallat; Daubechies; Cohen-Daubechies-Feauveau).
+- **Even and odd parts of a polynomial.** Hermite-Biehler and
+  Routh-Hurwitz decide stability from the interlacing of the even and odd
+  parts; the Hurwitz determinants are the Schur functions of BC 21
+  (Gantmacher).
+- **Induction and restriction for an index-two subgroup.** A representation
+  restricted to the subgroup splits by the sign character; Mackey's theorem
+  and Clifford theory describe exactly when an irreducible splits or fuses
+  (Serre). Pair-free is "no constituent is fixed by the sign twist".
+- **Double covers of curves.** Functions on the cover split into the part
+  pulled back from the base and the anti-invariant part; the Jacobian
+  splits into the Jacobian of the base and the Prym variety (Mumford). The
+  odd conditions of the lifting lemma are the Prym part.
+- **Spin structures and Z/2 gauge fields.** A section of a double cover
+  over a region, with the cover non-trivial around the excluded points, is
+  a choice of sign that cannot be made globally; the sign of G flips at
+  each point of T in the same way a spinor flips around a puncture. The
+  free-fermion picture of section 3 and this one are the two sides of the
+  Jordan-Wigner correspondence.
+- **Block-spin renormalisation.** One step replaces a system by a coarser
+  one plus the fluctuations inside each block (Kadanoff; Wilson). The fold
+  is one such step, the even part is the renormalised system, and the odd
+  part is the fluctuation. A proof by induction on the tower is a
+  statement that positivity is preserved by one renormalisation step.
+- **Lee-Yang and stability preservers.** Nonvanishing of a multi-affine
+  polynomial on a product of regions, proved by showing that each
+  elementary operation preserves the nonvanishing region (Lee-Yang; Asano;
+  Borcea-Branden). The two-block theorem of BC 32 is the one-step version
+  through Grace-Walsh-Szego.
+- **Gauss quadrature and the moment problem.** Positivity of the weights of
+  an over-exact rule, and the description of all representing measures of a
+  truncated moment sequence, are the classical forms of section 4
+  (Jones-Njastad-Thron; Krein-Nudelman).
+
+## 8. References (from memory; verify before citing)
+
+- E. Candes, C. Fernandez-Granda, Towards a mathematical theory of
+  super-resolution, Comm. Pure Appl. Math. 67 (2014).
+- A. Cohen, I. Daubechies, J.-C. Feauveau, Biorthogonal bases of compactly
+  supported wavelets, Comm. Pure Appl. Math. 45 (1992).
+- I. Daubechies, Ten Lectures on Wavelets, SIAM (1992).
+- P. Delsarte, An algebraic approach to the association schemes of coding
+  theory, Philips Res. Rep. Suppl. 10 (1973).
+- D. Donoho, P. Stark, Uncertainty principles and signal recovery, SIAM J.
+  Appl. Math. 49 (1989).
+- F. R. Gantmacher, The Theory of Matrices, vol. 2, Chelsea (1959).
+- I. Gessel, G. Viennot, Binomial determinants, paths, and hook length
+  formulae, Adv. Math. 58 (1985); B. Lindstrom, On the vector
+  representations of induced matroids, Bull. London Math. Soc. 5 (1973).
+- A. S. Householder, Dandelin, Lobacevskii, or Graeffe?, Amer. Math.
+  Monthly 66 (1959).
+- D. B. Hunter, The positive-definiteness of the complete symmetric
+  functions of even order, Math. Proc. Cambridge Philos. Soc. 82 (1977).
+- W. B. Jones, O. Njastad, W. J. Thron, Moment theory, orthogonal
+  polynomials, quadrature, and continued fractions associated with the unit
+  circle, Bull. London Math. Soc. 21 (1989).
+- L. P. Kadanoff, Scaling laws for Ising models near T_c, Physics 2 (1966).
+- S. Karlin, J. McGregor, Coincidence probabilities, Pacific J. Math. 9
+  (1959).
+- M. G. Krein, A. A. Nudelman, The Markov Moment Problem and Extremal
+  Problems, Amer. Math. Soc. (1977).
+- T. Y. Lam, K. H. Leung, On vanishing sums of roots of unity, J. Algebra
+  224 (2000).
+- T. D. Lee, C. N. Yang, Statistical theory of equations of state and phase
+  transitions II, Phys. Rev. 87 (1952); J. Borcea, P. Branden, The Lee-Yang
+  and Polya-Schur programs II, Comm. Pure Appl. Math. 62 (2009).
+- S. Mallat, Multiresolution approximations and wavelet orthonormal bases
+  of L^2(R), Trans. Amer. Math. Soc. 315 (1989).
+- R. Meshulam, An uncertainty inequality for finite abelian groups,
+  European J. Combin. 27 (2006).
+- D. Mumford, Prym varieties I, in Contributions to Analysis, Academic
+  Press (1974).
+- Q. I. Rahman, G. Schmeisser, Analytic Theory of Polynomials, Oxford
+  (2002), for the Grace-Walsh-Szego theorem.
+- J.-P. Serre, Linear Representations of Finite Groups, Springer (1977).
+- P. Stevenhagen, H. W. Lenstra, Chebotarev and his density theorem, Math.
+  Intelligencer 18 (1996).
+- T. Tao, An uncertainty principle for cyclic groups of prime order, Math.
+  Res. Lett. 12 (2005).
+- J. D. Vaaler, Some extremal functions in Fourier analysis, Bull. Amer.
+  Math. Soc. 12 (1985).
+
+## 9. What is proved, what is not
+
+Proved (here or in BC): the equivalences of section 1; the layer tower; the
+transversal expansion; the positive quadrature criterion and its dual form;
+the flip identity; the Graeffe identity in trigonometric form; the lifting
+lemma and the trichotomy of section 6.
+
+Not proved: quadrature rigidity; the positive quadrature conjecture; the
+gluing conjecture, which is also untested. Nothing in this note is a
+statement at a named split prime, where the question is a count of
+accidental zeros and not a nonvanishing theorem (BC 14, 15, 31.4).
+
+**The general conjecture, WUP-0, WUP-p and the prize remain open.**
