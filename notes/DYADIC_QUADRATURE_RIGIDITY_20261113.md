@@ -2718,3 +2718,71 @@ peer is building the atlas of which hole sets are tropically collinear on
 
 **Recorded: P4 and P8 refuted; complete-section families are bounded
 only through their rotation sets.**
+
+## 30. Two scales for k(A): supports by tropical profiles, signs by F_2 flip determinants
+
+Continuation, 2026-11-14. Characteristic 0, pi-adic valuation v,
+v(2) = d = N/2, Z[zeta]/(2) = F_2[y]/(y^d) with y = 1 + x (x = zeta mod 2).
+
+### 30.1 Peer input (proxigap-20, scratch, 2026-11-14)
+
+`[P]+[T], peer` **Profile law below the hole threshold.** For pair-free T
+with missing classes H and b(d, j) = d - 2^(floor log_2 j), BC 5 gives
+e_j(T) = (-1)^j h_j(H) modulo pi^b(d,j); so v(e_j(T)) = v(h_j(H)) whenever the
+latter is below b(d, j), independently of the signs of T. One hole: 0. Two
+holes at distance 2^u (q = N/2^u): h_j = 0 if q | j + 1, otherwise
+v = 2^u (2^(v_2(j+1)) - 1). Checked by the peer on every two-hole support at
+N = 32, 64 (2912 and 27392 cases).
+
+`[P], peer` **2 x 2 collinearity.** Two two-hole sections with hole
+distances u_1, u_2 are tropically collinear on columns (j, j') below the
+threshold iff u_1 = u_2 or v_2(j+1) = v_2(j'+1), since the tropical minor
+degenerates iff (2^(u_1) - 2^(u_2))(2^(v_2(j+1)) - 2^(v_2(j'+1))) = 0. Sections over
+the same support are always collinear below the threshold: kappa_trop
+sees supports, never signs.
+
+`[P]+[T], peer` **Mod-4 certificate, 2 x 2.** For two rows over one support,
+minor(j, j') = 2(a_j Delta_j' - a_j' Delta_j) modulo 4, a the common row mod 2,
+Delta = (row_2 - row_1)/2 mod 2 = sum of flip derivatives
+delta_r = x^r ebar_(j-1)(R - r) over the symmetric difference of the flip sets;
+its valuation is d + (y-depth of that F_2 expression) when the latter is
+below d. Checked by the peer on 400 random minors of complete-section
+families at N = 32.
+
+### 30.2 The k x k version
+
+`[P]` **Lemma.** Let T_1, ..., T_k be sections over one support (same occupied
+classes), with coefficient rows E_1, ..., E_k restricted to a column set J of
+size k. Then E_i = E_1 modulo 2 for all i, Delta_i = (E_i - E_1)/2 has entries
+in Z[zeta], and
+
+    det[E_1; E_2; ...; E_k] = 2^(k-1) det[E_1; Delta_2; ...; Delta_k].
+
+Hence v(minor) >= (k - 1) d, and if the F_2[y]/(y^d) determinant
+D = det[a; Delta_2 mod 2; ...; Delta_k mod 2] has y-depth delta < d, then
+v(minor) = (k - 1) d + delta exactly. Proof: subtract the first row from the
+others (determinant unchanged), factor 2 out of each of the k - 1 new rows,
+and read the remaining determinant modulo 2, where v(2) = d.
+
+`[D]` Combined picture for the class matrix A of 28.1. Order its rows by
+support. Across supports, valuations below the threshold are given by the
+hole profiles (30.1) and certified tropically. Within a support, minors
+start at depth (k - 1)d and are certified by determinants over F_2[y]/(y^d) of
+the flip derivatives delta_r = x^r ebar_(j-1)(R - r). A minor mixing supports
+is certified when its leading part is block-triangular for this two-scale
+order: a unique tropical optimum across supports, times nonzero F_2 flip
+determinants within each support. So k(A) is bounded below by a
+combination of (i) the number of tropically independent hole types among
+the supports and (ii) the F_2[y]/(y^d)-rank of the flip derivatives within
+each support.
+
+`[D]` The flip derivatives within a support are records of the support
+minus one point, reduced mod 2: the same objects as BC 12's affine layer.
+Their F_2-span is what decides (ii); the peer measured spans of dimension
+3 to 9 out of 16 at N = 32 for single columns. The relevant quantity here
+is the rank of the matrix [delta_r(j)]_(r, j in J) over F_2[y]/(y^d), across
+columns.
+
+**30.2 is proved. The two-scale certificate, lower bounds for k(A) on
+actual families, and block combination remain open. The prize is not
+proved.**
