@@ -1660,3 +1660,125 @@ and covering).
 
 **The secant picture, the sunflower excess and the private-point theorem
 are proved. Bounding covered families is open. The prize is not proved.**
+
+## 20. Euclidean norms and the rest of the standard toolkit, mapped onto section 19
+
+Continuation, 2026-11-14, prompted by the table of contents of Evan Chen's
+"An Infinitely Large Napkin" (https://venhance.github.io/napkin/toc.txt).
+Analytic; no computation. Each topic was checked against the repository
+(grep over `notes/`, STATE, PRIZE_GRAPH) before it was assessed.
+
+### 20.1 The Euclidean norm: a quantitative private-point theorem
+
+Section 19.3 proved: if every error support has a private point, a family
+of m bad challenges on one line has m <= |U| - D + 2. Private points are an
+exact, combinatorial certificate of linear independence. An inner product
+gives a robust one.
+
+`[P]` **Rank inequality.** For a Hermitian positive semidefinite matrix G,
+rank G >= (tr G)^2 / tr(G^2) (Cauchy-Schwarz on the nonzero eigenvalues).
+
+`[P]` **Theorem (characteristic 0).** Work over K = Q(zeta_N) with a fixed
+complex embedding, so RS[mu_N, k] over C is MDS. Let z_1, ..., z_m be
+distinct bad challenges of a line, with errors e_i in C^N, union of supports
+U. Then
+
+    (sum_i ||e_i||^2)^2 / sum_{i,j} |<e_i, e_j>|^2  <=  max(0, |U| - D) + 2  <=  k + 2.
+
+Proof. As in 19.3, lambda -> sum lambda_i e_i maps the (m-2)-dimensional space
+Lambda into the codewords vanishing off U, of dimension max(0, |U| - D).
+Restricting the matrix E = [e_1 ... e_m] to a subspace of codimension 2
+lowers its rank by at most 2, so rank E <= max(0, |U| - D) + 2. Apply the
+rank inequality to G = E*E, with rank G = rank E.
+
+`[P]` **Corollary.** Normalise ||e_i|| = 1 and let mu^2 be the mean of
+|<e_i, e_j>|^2 over ordered pairs i != j. Then
+
+    m <= (k + 2)(1 + (m - 1) mu^2),   so   mu^2 >= (m/(k+2) - 1)/(m - 1).
+
+A family of m >> k + 2 bad challenges on one line must have mean squared
+coherence at least about 1/(k + 2).
+
+`[D]` What it adds to 19.3. Private points are an exact property of the
+supports. The Euclidean bound sees phases: <e_i, e_j> is a sum over the
+overlap T_i ∩ T_j of e_i(x) conj(e_j(x)). Errors on heavily overlapping
+supports with unrelated phases have |<e_i, e_j>|^2 of order 1/|overlap| in
+the normalised scale, about 1/N in the prize regime (t and k both near
+N/2). Against the threshold 1/(k + 2), about 2/N, such a family is capped at
+a constant multiple of N members. So families of the size that matters
+(2^127) cannot be random-phase even when their supports overlap; their
+errors must be phase-correlated across the family. The covered families of
+19.4 are therefore covered in phase as well as in support.
+
+`[D]` Fence. This lives in characteristic 0, where an inner product
+exists. At the split prime there is no positivity. The statement transfers
+to F_p only for lines that lift (the lifting lemma of STATE, 2026-10-25:
+every line over F_p is a characteristic-0 line or an elimination accident);
+for accidents the exact versions (19.3 and 20.2) are what is available.
+
+### 20.2 A sharper exact version, valid in every field
+
+`[P]` **Theorem (shelling).** If the bad supports can be ordered
+T_1, ..., T_m so that each T_i is not contained in T_(i+1) ∪ ... ∪ T_m, then
+m <= max(0, |U| - D) + 2.
+
+Proof. The same map, now shown injective by back-substitution. If
+sum lambda_j e_j = 0, take x_1 in T_1 outside the later supports: the sum at
+x_1 is lambda_1 e_1(x_1), so lambda_1 = 0; repeat with x_2 in T_2 outside
+T_3 ∪ ... ∪ T_m; and so on.
+
+`[D]` Comparison. The unions W_i = T_i ∪ ... ∪ T_m of a shelling increase
+strictly, so combinatorics alone gives m <= |U| - t + 1. The algebra
+improves this by D - t - 1 = a - 1: the longest shelling of the bad
+supports of any line is shorter than the combinatorial maximum by the
+window size minus one. Private-point families are shellings in every
+order, so 19.3 is the special case.
+
+### 20.3 Euclidean domains and class groups
+
+`[D, from memory; verify before citing]` Z[zeta_(2^m)] is a principal
+ideal domain for 2^m <= 32 and not for 2^m = 64 (class number 17), and its
+class groups grow quickly with m. Q(zeta_16) is norm-Euclidean. Relevance
+here is limited to one reading: in the ideal-lattice form of 17.1, a
+degree-one prime above p at conductor 256 is, generically, a non-principal
+ideal in a large class group, so its lattice behaves like a generic ideal
+lattice rather than a principal one with a small generator. Section 17's
+measurement at conductor 32, where every ideal is principal, already found
+no short dual vectors. No argument here uses the Euclidean algorithm beyond
+BC 21-22 (Routh-Hurwitz), where it is already recorded.
+
+### 20.4 The other topics, against the repository
+
+| Napkin topic | in the repository | verdict for the open step (covered families) |
+|---|---|---|
+| groups, actions, Burnside | alphabet law, Klein families (round note 178-184), 17.3 orbits | the structured layer; already the counting tool |
+| rings, ideals, PIDs, structure theorem | BC 16 (cokernel over F[Y]), BC 28 | used; the module of annihilators (O026 121) is the PID route |
+| linear algebra, determinants, inner products | throughout; 20.1-20.2 new | 20.1 (Gram rank) and 20.2 (shelling) are the new uses |
+| Fourier analysis, Pontryagin duality | sections 15-17, BC 26 | barrier at the horizon (16.4); no further gain expected |
+| representation theory, characters | BC 26 (exterior powers), BC 30 | reformulation only so far |
+| quantum algorithms (Shor) | `notes/can_we_do_shor.md` (the NTT is the classical twin of the QFT) | structured families are hidden subgroups of mu_N; reading, not a bound |
+| p-adic numbers, power series | BC 4-13, the 2-adic tower | decides first digits; unbounded depth (BC 13) |
+| complex analysis, root location | BC 10, 32 (Grace-Walsh-Szego, half-plane) | archimedean certificates; refuted as universal (section 12) |
+| measure theory, probability, martingales | 17 notes; Poisson orbits (17.3) | averages; the prize is a maximum per line |
+| differential geometry, Riemann surfaces, Riemann-Roch | 11 notes mention Riemann-Roch or Riemann-Hurwitz | curves would enter if the challenge resolvent of BC 29 defines a curve; untried in that form |
+| algebraic number theory: norms, Minkowski, discriminants, Pell | Minkowski in 116 notes (O3 floor), Pell in the polyphase-apolar lemma | the floor certifies small weights only (PRIZE_GRAPH O3) |
+| Galois theory, finite fields, Frobenius, Artin reciprocity | 17 notes; BC 14 (no Frobenius descent at a split prime) | split prime: Frobenius is trivial on mu_N, so no leverage |
+| algebraic topology: covering spaces, homology | monodromy in many notes; homology rare | the fold is a covering of degree 2; no homological invariant used yet |
+| category theory | none relevant | no content for a finite counting problem |
+| algebraic geometry: varieties, Bezout, sheaves, schemes | Bezout in 69 notes (O026 111: kernel descent then Bezout) | the route 17.4 and 19 point to: covered families as an intersection problem |
+| set theory, forcing | none | irrelevant to a finite problem |
+
+`[D]` Reading. Two items are genuinely new here: the Euclidean (Gram-rank)
+form of the private-point theorem, which shows that large bad families must
+be phase-correlated, not just support-overlapping, in characteristic 0;
+and the shelling form, valid in every field. The table points the same way
+as 17.4 and 19: the remaining step is algebraic-geometric (Bezout on the
+intersection of secant planes and a line, with the covered families as
+excess components), and the classical source for counting excess
+components is intersection theory, Fulton's excess intersection formula,
+which `notes/hmax_is_probably_3_and_the_techniques_that_could_work.md`
+already lists as computing the diagonal term but saying nothing about
+the exceptional set.
+
+**The Gram-rank and shelling theorems are proved. Covered families, WUP-p
+and the prize remain open.**
