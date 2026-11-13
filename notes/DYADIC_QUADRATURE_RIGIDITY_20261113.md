@@ -2693,3 +2693,28 @@ the rest is WUP-p.
 
 **29.1 is proved. Lower bounds for kappa_trop on actual families, block
 combination (28.4), WUP-p and the prize remain open.**
+
+### 29.3 Addendum: no uniform depth bound, and complete sections are tropically collinear
+
+`[X, peer scratch]` The peer's P4 (e_j(T) not 0 modulo 4 for pair-free T,
+true exhaustively at N = 16, 32) fails from N = 64 (two-hole all-plus family
+V = [0, d) minus {0, d/2}, j = d/2 - 1, depth 2d at N = 64). Its proposed
+replacement P8 (depth < 5d/2) also fails: BC 13's witness is a signed
+section of V at N = 256 with v(e_63) = 384 = 3d, checked again here by
+`experiments/binary_carry_separator.py` (check_depth_counterexample). The
+all-plus V has depth 314 = 5d/2 - 6 there; the sign freedom reaches 3d. The
+bound 5d/2 - 5 of the conditional note (9.46) is a theorem for complete
+sections only. So no statement "depth < c d" with c <= 3 holds uniformly
+for pair-free sets, as BC 13 already concluded.
+
+`[P, from BC 4]` All complete sections share the valuation profile
+v(e_j) = d - 2^(v_2(j)), 0 < j < d. Hence for a family of complete sections
+every 2 x 2 tropical minor ties, kappa_trop = 1, and 29.1 gives nothing: the
+bound of 28.3 for such families must come from k(Fh), i.e. from the
+rotation sets. Sections with holes have profiles j -> v(h_j(H)) below the
+threshold d - 2^(floor(log_2 j)) (BC 5), which differ between hole sets; the
+peer is building the atlas of which hole sets are tropically collinear on
+2-4 columns.
+
+**Recorded: P4 and P8 refuted; complete-section families are bounded
+only through their rotation sets.**
