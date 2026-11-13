@@ -930,3 +930,202 @@ computed case. Identifying it with a coefficient on the quotient group
 is the step that would let the induction pass `N = 16`.
 
 **The general conjecture, WUP-0, WUP-p and the prize remain open.**
+
+## 18. One light channel in the fold
+
+The framework that matches the remaining step is the fold of a section.
+A pair-free locator uses both sides of the butterfly, and `{1, ζ}` is a
+basis of `Q(ζ)` over `Q(η)`, so the coefficient of degree `k` vanishes
+only if both blocks do. The blocks are the channels of §12,
+
+    U = ∑_t η^t e_{k-2t}(A) e_{2t}(C),
+    V = ∑_t η^t e_{k-2t-1}(A) e_{2t+1}(C),
+
+and `A`, `C` are pair-free locators on the half domain. A channel is one
+summand. The monomial `η^t` is a unit.
+
+`[P]` **The quadratic step is totally ramified of index 2.** For
+`α ∈ Z[η]`, `v_λ(α) = 2 v_{1-η}(α)`. Indeed `1 - η = 1 - ζ^2 = λ(1+ζ)`
+and `v_λ(1+ζ) = 1`, since `1+ζ = 2 - λ` and `v_λ(λ) = 1 < v_λ(2)`. The
+prime above 2 does not split in the cyclotomic tower, so on the subfield
+the big valuation is exactly twice the small one. In particular a unit of
+`Z[η]` remains a unit of `Z[ζ]`.
+
+`[T]` For every pair-free coefficient at `N = 8`, the valuation after
+embedding `η = ζ^2` into `μ_16` is twice the valuation at `N = 8`.
+216 coefficients, no exceptions. Harness
+`experiments/smooth_channel_fold_channel.py`.
+
+`[P]` **A unique lightest channel survives.** Suppose every child
+coefficient that appears has odd `|I|`, so by §17 it equals a `λ`-unit
+of the half ring times `(1-η)` to the least odd index. Embedded, that
+child has big valuation exactly twice the half valuation, and its leading
+coefficient is a unit of `Z[ζ]`. A product of two such children, times
+`η^t`, has valuation the sum of the valuations and leading coefficient a
+unit. In a sum of channels, a term whose valuation is strictly smaller
+than every other term of the same block is not cancelled. That block is
+nonzero, and therefore `e_k ≠ 0`.
+
+The other block may meet the same valuation and cancel the leading piece
+of the sum `U + ζ V`. It cannot cancel the block itself: a nonzero block
+is a nonzero element of `Z[η]`, and `{1, ζ}` is a basis. Partial
+cancellation raises the valuation of `e_k` and leaves it nonzero.
+
+At conductor 32 the children live at conductor 16, where §17 gives
+`|I| = 1` for every coefficient, so every channel has a unit leading
+form. The step applies to every degree in which one block has a unique
+lightest channel.
+
+`[T]` Every pair-free set at `N = 32` of size at most 5 has, in every
+positive degree, a unique lightest channel in at least one block, and
+the coefficient is nonzero. There are `829792` such coefficients and no
+exceptions. The same census finds tied channels inside a block from size
+6 upward (161 of 2400 random degree-slots at size 6; none in a sample of
+400 sets at sizes 7 and 9; present again at sizes 8 and 10–12). A tie
+inside one block is a sum of units of equal valuation, the same
+leading-form problem one butterfly deeper. Harness
+`experiments/smooth_channel_fold_channel.py`.
+
+`[D]` The odd-cardinality theorem of §17 is the syndrome of a section
+modulo `λ`. The unique-channel step is that syndrome read on the folded
+locators: one lightest product of half-domain coefficients is already a
+nonzero block. Every pair-free coefficient at conductor 32 and size at
+most 5 is reached by this reading. The first open reading is a tie
+between two channels of one block, which begins at size 6.
+
+**The general conjecture, WUP-0, WUP-p and the prize remain open.**
+
+## 19. Three guesses for the tie, and where they break
+
+The shape left by §18 is an even number of lightest channels in a block.
+Three ways of naming their sum were tested against the sets at conductor
+16 and the sections they form at conductor 32.
+
+`[X]` **The two channels are equal, or one is a root-of-unity rotate of
+the other.** On 113 tied pairs, 3 are equal and 15 are rotates. The other
+95 are neither, and the quotient of their sum by the gcd of its
+coordinates is not a rotate of either channel. A fibre correction that
+only multiplies by `ζ^r` does not describe a general tie.
+
+`[X]` **`e_k(A) + η^t e_k(C)` never vanishes.** It does. On `μ_16`, for
+pair-free sets of size at most 4, there are 6064 solutions with `t ≠ 4`
+(the excluded value `η^4 = -1` kills every vector against itself). The
+fold exponent occurs among them: with
+
+    A = {0, 4, 6, 11},  C = {1, 6, 11, 15},
+
+`e_2(A) + η e_2(C) = 0` in `Z[ζ_16]`. These classes are the two sides of
+the section
+
+    T = {0, 3, 8, 12, 13, 22, 23, 31} ⊂ μ_32,
+
+which is pair-free, and the even block of its degree-2 coefficient is
+exactly that sum, hence zero. The odd block is the single channel
+`e_1(A) e_1(C)`, nonzero by §14 and §16. The degree-2 coefficient of `T`
+is nonzero. A block is allowed to vanish. The coefficient is then carried
+by the other side of the butterfly.
+
+`[X]` **One of the two blocks always has an odd count of lightest
+channels.** The count is the parity that §17 reads in `F_2`, and an odd
+count does force the block to be nonzero. Both counts can be even. In
+samples of 300 sets at `N = 32`, both blocks have an even lightest count
+for 129 of 1800 degree-slots at size 6, 106 of 2400 at size 8, 849 of
+3000 at size 10, and 851 of 3600 at size 12. One instance is
+`T = {2, 5, 14, 17, 26, 31}`, degree 3, two light channels in each block.
+Both blocks are nonzero (`v_λ = 2` each) and the coefficient is nonzero
+(`v_λ = 3`). The parity test is sufficient and not necessary.
+
+`[D]` What survives is the division of labour inside one section. The
+odd block at degree 2 is one channel, so it cannot be the block that
+vanishes; every even vanishing found above is rescued by it. At a general
+degree either block may be the one that vanishes, and the samples have
+not produced a degree where both do. The norm identity
+
+    P(z) σ(P)(z) = P_A(z)^2 ∏_{c ∈ C} (1 - η^c z^2),
+
+with `σ(ζ) = -ζ`, has degree-`k` coefficient
+`∑_{i+j=k} (U_i U_j - η V_i V_j)`. The two end terms are `2 U_k`. They
+drop out when `U_k = 0`, and the cross terms remain, so a zero of both
+blocks at one degree does not by itself put a zero in the norm
+polynomial. The norm identity does not close the tie.
+
+The statement that would close it is narrower than any of the three
+guesses: for each degree of a section, at least one butterfly block is
+nonzero. Odd lightest-count gives one proof of a block. A vanished block
+is a relation `e_a(A) e_b(C) = -η^t e_c(A) e_d(C)` between half-domain
+coefficients, and the other block is the same relation with the opposite
+sheet. Pair-free is the assertion that the two sheets are not the same
+point.
+
+**The general conjecture, WUP-0, WUP-p and the prize remain open.**
+
+## 20. The even class factors out of both resolvents
+
+Work in the polynomial ring. Let `P_A(z) = ∏_{a ∈ A} (1 + η^a z)` and
+write the odd class through `P_C(ζ z) = f(z^2) + ζ z g(z^2)`, where
+
+    f(w) = ∑_{t ≥ 0} η^t e_{2t}(C) w^t,
+    g(w) = ∑_{t ≥ 0} η^t e_{2t+1}(C) w^t.
+
+The coefficients of `f` and of `g` lie in `Z[η]`. Then
+
+    ∏_{t ∈ T} (1 + ζ^t z)
+        = P_A(z) f(z^2) + ζ \, z \, P_A(z) g(z^2).
+
+The basis `{1, ζ}` separates the summands, so
+
+    U(z) = P_A(z) f(z^2),
+    V(z) = z \, P_A(z) g(z^2).
+
+Both resolvents vanish in degree `k` exactly when
+
+    [z^k] \, P_A(z) f(z^2) = 0
+    and
+    [z^{k-1}] \, P_A(z) g(z^2) = 0.
+
+The even class is one coefficient sequence, convolved against the even
+samples of `f` and, shifted by one, against the odd samples of `g`.
+
+`[P]` **An odd class of size at most 2 leaves a single surviving term.**
+The coefficients of `P_A` are nonzero by induction on the conductor.
+Outside `0 ≤ m ≤ |A|` they are zero.
+
+If `C` is empty, then `f = 1`, `g = 0`, and `[z^k] U = e_k(A)`.
+
+If `|C| = 1`, then `f = 1` and `g = η^c`. The two conditions are
+`e_k(A) = 0` and `e_{k-1}(A) = 0`. The degree of the product is
+`|A| + 1`. For `1 ≤ k ≤ |A| + 1` one has `0 ≤ k - 1 ≤ |A|`, so
+`e_{k-1}(A) ≠ 0`. Degree 0 is `1`.
+
+If `|C| = 2`, write `φ = η^c + η^d` and `ψ = η^{c+d+1}`. Pair-free
+forces `φ ≠ 0`, and `ψ` is a unit. Then
+
+    [z^k] U = e_k(A) + ψ e_{k-2}(A),
+    [z^{k-1}] V = φ \, e_{k-1}(A).
+
+The second vanishes only for `k - 1 ∉ [0, |A|]`. The degree is
+`|A| + 2`. For `1 ≤ k ≤ |A| + 1` the second is nonzero. At `k = 0` the
+first is `1`. At `k = |A| + 2` the first is `ψ e_{|A|}(A) ≠ 0`.
+
+So an odd class of size at most 2 never kills both resolvents. This is
+the Cauchy-product form of §12.
+
+`[T]` **No degree through size 6 at `N = 32` has both resolvents zero.**
+Counting pair-free sets of size `n ≤ 6`, each with `n` positive degrees,
+gives 32, 960, 13440, 116480, 698880, 3075072, together `3904864`
+coefficients. Size at most 5 is the unique-channel theorem of §18. Size
+6 includes degrees with an even lightest-channel count in both blocks.
+The blocks are still not both the zero element.
+
+`[D]` The core is this pair of convolutions. For `|C| ≤ 2` one sample is
+a single nonzero term, so one resolvent survives at every degree. The
+two series are tied by the norm of the odd class,
+
+    f(w)^2 - η w g(w)^2 = ∏_{c ∈ C} (1 - (ζ η^c)^2 w).
+
+The first open product is `|C| = 3`, where each side has two terms:
+
+    e_k(A) + η e_2(C) \, e_{k-2}(A),
+    e_1(C) \, e_{k-1}(A) + η e_3(C) \, e_{k-3}(A).
+
+**The general conjecture, WUP-0, WUP-p and the prize remain open.**
