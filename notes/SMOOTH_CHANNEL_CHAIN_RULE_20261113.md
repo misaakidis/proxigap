@@ -514,4 +514,56 @@ extension is the basis split of section 6. Every pair-free set is a
 product, along that chain, of these leaves. The product of two leaves of
 size at least 3 is the step the basis split does not evaluate.
 
+## 13. The same statements at a split prime
+
+The basis split uses `{1, ζ}` as a basis of `Q(ζ)` over `Q(ζ^2)`. At a
+split prime that basis does not exist: both roots lie in `F_p`. The
+q-binomial product does not use the basis. It uses only `ζ^a ≠ 1` for
+`0 < a < N`, which remains true in `F_p` because the order of `ζ` is
+still `N`. So the two proved families need not behave the same way after
+reduction. They do not.
+
+`[T]` Arithmetic progressions survive. For every length `n ≤ N/2`, every
+Gaussian binomial `[n choose k]_ζ` is nonzero in `F_17` at `N = 8` and
+at `N = 16`, and in `F_97` at `N = 16`. The product formula has no zero
+factor in these fields.
+
+`[T]` The size-at-most-2 step does not survive. In `F_17`, with `ζ` of
+order 16, 1456 of the 6560 nonempty pair-free sets have a zero
+coefficient. Of those, 64 have parity type `(1, 2)`. Characteristic zero
+proves every coefficient of a type-`(1, 2)` set is nonzero; the
+reduction is not. One example is `T = {4, 6, 15}`, whose coefficient of
+`z` is `0` in `F_17` and nonzero in `C`. In `F_97` the same census finds
+256 sets, none of type with a class of size 1, starting at size 4. In
+`F_17`, `F_41` and `F_73`, at order 8, none of the 80 nonempty pair-free
+sets has a zero coefficient.
+
+`[T]` Odd composite order, where there is no element of order 2, already
+has zero coefficients, and every such set in the samples contains a
+3-term arithmetic progression. All 33 subsets of `μ_9` with a zero
+coefficient contain one, and all 66 such subsets found in a scan of
+`μ_15` contain one. Six of the `μ_9` examples are the progression
+itself, with `e_1 = e_2 = 0`. The rest properly contain one, and the
+vanishing coefficient is not always `e_1`. Prime order has neither
+phenomenon: no subset of `μ_7` has a zero coefficient, which is
+Chebotarev's theorem for a one-hole window.
+
+`[D]` The traditional nonvanishing theorem is Chebotarev's, and it is a
+statement about prime order. The smooth domain replaces the prime by a
+power of 2, whose only prime-order subgroup is `{1, -1}`. Excising the
+cosets of that subgroup is the exact analogue of excising the 3-term
+progressions at order 9, and in characteristic zero the tests agree:
+pair-free sets up to order 16 have no zero coefficient, while every
+zero at orders 9 and 15 meets a 3-term progression. The split prime adds
+zeros that contain no such progression. Those are reductions of nonzero
+algebraic integers, and they appear already in the family the basis
+split proves. A proof at the split prime cannot be the characteristic-zero
+induction read modulo `p`. The product formula for progressions can,
+because it never divides by the different of `Q(ζ)/Q(ζ^2)`.
+
+The remaining characteristic-zero step is unchanged: the convolution of
+two pair-free sets of size at least 3 on the half domain. The
+split-prime statement, even for a parity class of size 1, is a separate
+question about which primes divide the norm.
+
 **The general conjecture, WUP-0, WUP-p and the prize remain open.**
