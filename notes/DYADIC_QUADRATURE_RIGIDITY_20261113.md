@@ -586,3 +586,179 @@ on that grid and must be retested with finer nodes before it is abandoned.
 
 **Nothing here is proved beyond sections 1-10. The positive quadrature
 conjecture, quadrature rigidity, WUP-0, WUP-p and the prize remain open.**
+
+## 12. Which conjugates certify, the conjecture at N = 64, and the two-place dichotomy
+
+Continuation, 2026-11-13. Harness for every `[P]`/`[T]` claim below:
+`experiments/dyadic_quadrature_refutation_audit.py` (numpy, scipy; about ten
+seconds). Place fence: archimedean, characteristic 0, and the first
+ramified digit. Floating point for the linear programs; a dual polynomial
+is verified on every arc of the carrying set by sampling plus the
+Bernstein bound |q'| <= K sum |coefficients|, so a refutation below does
+not depend on the grid.
+
+### 12.1 What separates good conjugates
+
+`[M]` Six complete sections drawn with seed 7, middle coefficient, grid
+2,048, every odd dilation.
+
+| | N = 32 | N = 64 |
+|---|---|---|
+| certified conjugates per section | 10, 4, 4, 2, 8, 4 of 16 | 2, 12, 6, 8, 12, 0 of 32 |
+| largest wrong-sign arc, good conjugates | 2 or 3 steps of 2pi/N | 3 steps |
+| largest wrong-sign arc, bad conjugates | 3 to 6 steps | 3 to 11 steps |
+| median of mean(G)/mean(abs G), good / bad | 0.82 / 0.27 | 0.88 / 0.41 |
+
+The wrong-sign set of G is every second gap of the dilated set, since G
+changes sign at each point. In both samples every good conjugate has all
+its wrong-sign gaps of length at most 3 steps, below the Szego spacing
+2 pi/(K+1) (about 3.6 steps at N = 32 and 3.8 at N = 64), and every
+conjugate with a wrong-sign gap of 4 steps or more is bad. A gap of 3 steps
+occurs on both sides, so the gap is necessary in the sample, not
+sufficient. The ratio mean(G)/mean(abs G), a measure of how one-signed G
+is, separates with accuracy 0.81 at the best threshold at both conductors.
+
+`[D]` So a good conjugate is one that interleaves the points of T finely
+enough that every arc where G has the wrong sign is shorter than a node
+spacing of the quadrature. That is a Sturm-type separation condition on
+the dilated set, and odd dilations scramble the gaps, which is why only a
+minority of conjugates satisfy it.
+
+### 12.2 The positive quadrature conjecture is false at N = 64
+
+`[P]` (verified dual certificates) The sixth section of the N = 64 sample,
+
+    T = {0,1,5,6,7,10,11,12,13,14,15,17,23,24,26,27,28,34,35,36,40,41,
+         48,50,51,52,53,54,57,61,62,63},
+
+has no positive quadrature certificate for e_16 at any of its 32
+conjugates. For each conjugate the harness exhibits a real trigonometric
+polynomial q of degree 16 with mean -1 and q >= 6.36 on the carrying set
+{sigma G >= 0}; integrating q against a positive measure exact to degree
+16 on that set would give -1. The grid search found no certificate at
+2,048, 4,096 or 8,192 points either.
+
+`[P]` Yet e_16(T) != 0: T is a complete section, so v(e_16) = d - 2^4 = 16
+by the complete-section law (BC 4), and the harness confirms it exactly.
+
+`[X]` The positive quadrature conjecture (BC 33.4, section 4 above) is
+false. The margin is large (no conjugate is close), so this is not a
+resolution effect. The archimedean certificate fails exactly on a family
+the first 2-adic digit settles for every sign choice.
+
+### 12.3 The two-place dichotomy is also false
+
+`[P]` Modulo 2, a pair-free T reduces to its set of classes V modulo d and
+the signs disappear: e_j(T) mod 2 = e_j(x^V) in F_2[x]/(x^d+1), with
+x^d+1 = (x+1)^d. If this is nonzero, v(e_j(T)) < d for all 2^|V| sign
+choices at once. Call (V, j) the carry regime when it is zero.
+
+`[T]` The carry regime is small: at d = 16, 488 of the 180,241 pairs
+(V, j) with |V| >= 4 and 2 <= j <= |V|/2.
+
+`[M]` Over 200 seeded carry-regime instances at N = 32 outside every open
+half circle, positive quadrature certified 196.
+
+`[P]` (verified duals and exact arithmetic) Three of the four others are
+definite. For
+
+    {0,1,2,3,4,6,10,21,24,25,27,28,29,30},
+    {1,2,3,4,7,9,10,12,14,15,16,22,24,27},
+    {1,3,11,12,15,16,18,20,22,23,24,25,26,30}
+
+and j = 7: e_7 != 0, its valuation is 22, 24, 24 (at least d = 16, so the
+first digit vanishes), and all 16 conjugates have a verified dual of degree
+7. The fourth, {0,3,7,8,9,10,12,13,15,17,20,21,22,27} (valuation 20), has
+verified duals at 14 conjugates; two are undecided.
+
+`[X]` "Every coefficient is certified either by the first 2-adic digit or
+by positive quadrature at some conjugate" is false at N = 32, n = 14.
+These coefficients are decided by the second 2-adic digit (valuation
+d + 4 to d + 8), which is sign-dependent (the affine layer of BC 12).
+
+### 12.4 Reading: three places, three partial certificates
+
+`[D]` The certificates found so far each live at one place and each fails
+on a family that another settles:
+
+| place | certificate | sees signs? | fails on |
+|---|---|---|---|
+| combinatorial (the two 2-adic trees) | no transversal bijection (BC 31) | no | every cancellation zero |
+| ramified, first digit | e_j(V) != 0 mod 2 | no | the carry regime (488 of 180,241 at d = 16) |
+| ramified, deeper digits | affine and quadratic layers (BC 12) | yes | unbounded depth (BC 13) |
+| archimedean | positive quadrature (BC 33) | yes | complete sections at N = 64 (12.2); some carry-regime sets at N = 32 (12.3) |
+
+Per instance one place suffices, since a nonzero algebraic integer is
+nonzero everywhere. A uniform proof needs either one certificate that sees
+all places, or a partition of the instances by the place that certifies
+them. The examples above say the partition is not by first digit versus
+archimedean sign structure. The carry-regime sets of 12.3 are the
+smallest instances where the second digit is needed and the archimedean
+place does not help: they are the right test bed for any proposed
+combination.
+
+### 12.5 What the four hypotheses supply jointly, and a traditional technique to extend
+
+`[D]` The prize's hypotheses (a smooth domain, a split prime, a
+Reed-Solomon code, an FRI/AIR protocol) combine into one property. The
+domain mu_N is a group; RS[mu_N, k] is the sum of its characters
+x^0,...,x^(k-1), so the code is cyclic and its dual is again an interval of
+characters; one FRI fold is the quotient by the 2-torsion {+-1}, and maps
+RS[mu_N, k] onto two copies of RS[mu_(N/2), k/2]; AIR transition
+constraints are invariant under the shift x -> omega x; and at a split
+prime every character is F_p-rational, 2 and 1 - zeta are units, and the
+kill challenge of a single error lies in the domain (BC 19). In short:
+**the code, the protocol and the domain are all equivariant for one
+2-group, and at the split prime that group acts by F_p-points.** See also
+`notes/SMOOTH_CHANNEL_CHAIN_RULE_20261113.md`, which reads the same
+hypotheses as one polynomial that folds.
+
+The traditional techniques that use exactly "a multiplicative subgroup of
+F_p together with an auxiliary polynomial vanishing with multiplicity" are
+Stepanov's method (Heath-Brown and Konyagin for subgroups; Kelley and Owen
+for sparse polynomials on cosets) and its coding form, the
+Guruswami-Sudan interpolation that BCIKS use to prove proximity gaps up to
+the Johnson bound. The capacity-achieving extensions (Guruswami-Rudra
+folded RS; Guruswami-Wang linear-algebraic list decoding) replace one
+evaluation by a block f(x), f(gamma x), ..., f(gamma^(s-1) x) and need the
+shift x -> gamma x to have order at least k, so that the shift has distinct
+eigenvalues on the message space and the solution space of the
+interpolation identity is small.
+
+`[D]` FRI's fold is the degenerate case of that construction: gamma = -1,
+order 2, so the shift has two eigenspaces and Guruswami-Wang gives no
+bound. On the smooth domain, however, every shift x -> zeta^c x preserves
+the domain, so the received word supplies u(zeta^c x) for every c. The
+price is agreement: a shifted block agrees with the codeword only where
+the whole orbit x, zeta^c x, ... lies in the agreement set A. That loss is
+controlled by one invariant, the stabiliser of A in mu_N:
+
+- if A is a union of cosets of mu_M, the shifts by mu_M lose nothing,
+  and those are exactly the structured families that attain the known
+  attacks (subgroup, reflection and clique families of the campaign);
+- if A has trivial stabiliser, every shift costs agreement, and the
+  question is whether the gain from distinct eigenvalues exceeds the loss.
+
+`[C, untested]` **Equivariant interpolation dichotomy.** For the fold
+pencil of RS[mu_N, k] at a split prime, a Guruswami-Wang-type
+interpolation using the shifts by the stabiliser of the agreement set
+bounds the number of bad challenges by the structured count plus a term
+that decays with the size of the orbit of A. This would be the prize's
+"structure plus arithmetic remainder" (WUP) in a form where the remainder
+is controlled by an interpolation identity instead of a nonvanishing
+statement for each minor. Neither half is proved; the first step is to
+write the Guruswami-Wang identity for the 2-interleaved code
+(f_e, f_o) on mu_(N/2) with the extra shifts and compute the dimension of
+its solution space at N = 16, 32.
+
+`[D]` Fences. The references in this subsection are from memory and must
+be checked before citation. The Guruswami-Wang mechanism is a list-size
+argument for one received word; MCA asks for a count of challenges along a
+line, and the transfer between the two is the step BCIKS perform with
+Hensel lifting in the challenge variable. The novelty of the dichotomy
+relative to the STIR/WHIR line and to recent capacity results for
+random or folded RS codes is unverified.
+
+**The positive quadrature conjecture and the two-place dichotomy are
+refuted with verified certificates. Quadrature rigidity, WUP-0, WUP-p and
+the prize remain open.**
