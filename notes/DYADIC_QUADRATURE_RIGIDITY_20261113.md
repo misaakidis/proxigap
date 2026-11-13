@@ -2328,3 +2328,102 @@ classes is the same coupling problem as in 22.4, now in locator space.
 reduces Conjecture L on rotation orbits to the vanishing of Fourier minors
 of mu_N, the WUP of the compatibility note. Coupling across classes,
 WUP-0, WUP-p and the prize remain open.**
+
+## 26. Further properties of (smooth domain, split prime), and a coupled rank constraint at the prize prime
+
+Continuation, 2026-11-14, on the user's point that the two hypotheses have
+more useful properties. Analytic. Each property was checked against the
+repository first. Setting: F = F_p, N = 2^m divides p - 1, mu_N in F,
+t < N, t < p.
+
+### 26.1 Rotation-invariant subspaces are coordinate subspaces
+
+`[P]` Rotation acts on coefficient space by Delta = diag(zeta^(t-i)) with
+distinct eigenvalues in F_p (25.1). A subspace invariant under a diagonal
+operator with distinct eigenvalues is spanned by coordinate vectors, so
+the rotation-invariant subspaces of locator space are exactly the
+coordinate subspaces F^I. For a subgroup H = mu_M, Delta^(N/M) has
+eigenvalue zeta^((t-i)N/M), which depends only on i mod M, so the
+H-invariant subspaces are the sums of the blocks {i : i = r mod M}
+intersected with any subspace of each block.
+
+`[P]` Consequences.
+- A rotation-closed family of divisors lies in a codimension-c subspace iff
+  every member has the same c coefficients equal to zero: e_(t-i)(T) = 0
+  for i not in I. Rotation-closed rich families are exactly lacunary
+  families, the "single-e_j windows" of O026 sections 191-211.
+- The H-invariant divisors (unions of cosets of mu_M) have
+  Lambda_T in F[X^M] X^(t mod M), i.e. support in one residue class mod M:
+  they are binomial products, the sparsest divisors.
+- Consistency: this is the isotypic decomposition behind O026 section
+  194 (a_eff bounded by Schur's lemma over every subgroup of D_N), here in
+  locator coordinates.
+
+### 26.2 Inversion is a conjugation defined over F_p
+
+`[P]` The map x -> x^(-1) preserves mu_N, and for a t-set T,
+e_j(T^(-1)) = e_(t-j)(T)/e_t(T) in F_p. Define, over F_p, the sesquilinear
+pairing <E, E'> = sum_i E_i Ebar'_i with Ebar the coefficient vector of the
+reversed (inverted-root) locator, normalised as in 24.1. The computation of
+24.1 is purely algebraic (Vandermonde convolution), so it holds over F_p:
+
+    <E_T, E_T'> = e_t(T ⊎ T') / e_t(T')   in F_p.
+
+The DFT on mu_N is "unitary" for this pairing (F Fbar^T = N I with Fbar the
+DFT at inverted points), and N is invertible in F_p. What is lost relative
+to characteristic 0 is only positivity.
+
+`[P]` **Coupled rank constraint at the split prime.** For any family D of
+t-subsets of mu_N whose locators lie in a subspace W,
+
+    rank over F_p of the matrix [ e_t(T ⊎ T') ]_(T, T' in D)  <=  dim W.
+
+Proof: the matrix is E Ebar^T times an invertible diagonal matrix, with E
+the |D| x (t+1) matrix of coefficient vectors, whose rows lie in W.
+
+`[D]` Why this matters. 25.2 controls one rotation class at a time; the
+open step was coupling the classes through the shared W (25.3, 22.4). The
+matrix above couples every member of the family with every other one, in
+one object, at the prize prime, with no lifting. Its entries are middle
+coefficients of unions of two error sets, the campaign's central
+nonvanishing objects. Concretely:
+
+- an "orthogonal" family, in which e_t(T ⊎ T') = 0 mod p for all T != T' and
+  e_t(T ⊎ T) != 0, has at most dim W members;
+- a family with more than dim W members has every (dim W + 1)-minor of its
+  union-middle matrix equal to zero modulo p, a system of polynomial
+  identities in the elementary symmetric functions of its members;
+- in characteristic 0 the same matrix, now Hermitian positive
+  semidefinite, gives the energy inequality of 24.2.
+
+### 26.3 Catalogue
+
+| property of (mu_N, split p) | exact statement | in the repository | use for the open step |
+|---|---|---|---|
+| X^N - 1 splits into distinct linear factors | F_p[C_N] split semisimple; locator algebra reduced (BC 30) | yes | presentations; no bound by itself |
+| squaring tower, fold | f -> (f_e, f_o) isomorphism; RS folds to RS x RS | yes (FRI, BC 19, 23.1) | bookkeeping; compresses nothing (23.1) |
+| rotation diagonal, distinct eigenvalues | 25.1, 26.1 | partly (O026 194, isotypic form) | orbits = Fourier minors (25.2); invariant subspaces = coordinate (26.1) |
+| inversion = conjugation over F_p | 26.2 | new here | coupled rank constraint (26.2) |
+| power sums of mu_N vanish | p_j(mu_N) = 0 for 0 < j < N; complement duality | yes | symmetries t <-> N - t |
+| dilations x -> x^u (u odd) | permute power-sum coordinates j -> uj; counts depend on the Aff(Z/N)-orbit of the window | yes ("dilation by odd q is the void lever", `notes/WHAT_IS_HARD_20260813.md`) | relates different windows, not one window to itself |
+| coset locators are binomials | H-invariant divisors are polynomials in X^M (26.1) | yes (coset families throughout) | the structured layer is the sparse layer |
+| Teichmuller lift | mu_N in Z_p canonically; accidents are p-adic valuations of characteristic-0 quantities | yes (`notes/baker_fixed_embedding.md`) | separates accidents from structure |
+| Galois permutes the N/2 primes above p | accident counts equal at each prime above p | yes (`notes/CONJECTURES_A_B_STRATEGY_20261020.md`, "the only averaging at a fixed prime") | about 12/128 of the trivial bound; insufficient |
+| subgroups of F_p^* for every m dividing p - 1 | bad challenges of H-eigen lines are unions of cosets of mu_m in F_p^* (21.3) | yes (Klein families, lattice distinctness) | distinct-challenge counting as a lattice problem |
+| 2^32 divides r - 1 at BLS12-381, r - 1 smooth | discrete logarithms easy; square roots of domain points exist | yes (`CONJECTURES_A_B_STRATEGY`) | unfolding upward; larger domains are harder |
+| N tiny against p | short relations among roots of unity modulo p lift to characteristic 0 by the norm bound | yes (O3 floor, Minkowski) | certifies low weight only |
+
+`[D]` Reading. Most properties are already in use. The two that are new
+here act exactly on the open coupling step: 26.1 identifies the invariant
+subspaces (so the structured side of Conjecture L is explicit: lacunary,
+sparse, binomial), and 26.2 gives one coupled constraint on all members
+of a family at the prize prime, the union-middle matrix having rank at most
+dim W. The missing statement is now concrete: show that the union-middle
+matrix of a family of t-subsets of mu_N has rank at least a function of
+its size growing faster than polynomially unless the family concentrates
+on H-invariant sets. In characteristic 0 positivity gives the energy form
+(24.2); modulo p it must come from nonvanishing minors, the campaign's
+middle-coefficient statements (BC 1, P', WUP).
+
+**26.1 and 26.2 are proved. A rank lower bound for union-middle matrices,
+Conjecture L, WUP-p and the prize remain open.**
