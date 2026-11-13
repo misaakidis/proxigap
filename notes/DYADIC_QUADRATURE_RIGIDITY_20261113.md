@@ -2427,3 +2427,130 @@ middle-coefficient statements (BC 1, P', WUP).
 
 **26.1 and 26.2 are proved. A rank lower bound for union-middle matrices,
 Conjecture L, WUP-p and the prize remain open.**
+
+## 27. The coupled object at every place: characteristic 0, the 2-adic place, the split prime
+
+Continuation, 2026-11-14. Analytic. Object: for a family D = {T_1, ..., T_k}
+of t-subsets of mu_N, the coefficient matrix E (rows E_(T_a), columns
+i = 0..t) and its union-middle Gram matrix M = [e_t(T_a ⊎ T_b)/e_t(T_b)]
+(26.2), with entries in R = Z[zeta_N]. pi = 1 - zeta, v the pi-adic
+valuation (v(2) = N/2), Pfrak a degree-one prime above the split prime p.
+
+### 27.1 Characteristic 0: a totally positive determinant
+
+`[P]` By Cauchy-Binet, det M = sum over k-subsets J of columns of
+det E_J . conj(det E_J), where conj is the inversion conjugation. Every
+complex embedding sends it to sum_J |sigma(det E_J)|^2 >= 0, so det M is a
+totally positive element of the real subfield, nonzero exactly when
+rank E = k. Hadamard's inequality for a positive semidefinite Gram matrix
+gives sigma(det M) <= prod_a sigma(||E_(T_a)||^2), the product of the members'
+coefficient energies.
+
+### 27.2 Galois acts by dilating the family
+
+`[P]` sigma_u (u odd) sends zeta to zeta^u, hence e_j(T) to e_j(T^u), so
+sigma_u(det M(D)) = det M(D^u), D^u = {T^u : T in D}. Consequently D is
+dependent modulo the prime sigma_u^(-1)(Pfrak) iff D^u is dependent modulo
+Pfrak. This is the repository's averaging principle
+(`notes/CONJECTURES_A_B_STRATEGY_20261020.md`) seen on the coupled object.
+
+### 27.3 The 2-adic place: the rows agree to high order
+
+`[P]` First digit (Lucas). Every root of unity is 1 modulo pi, so
+e_j(T) = C(t, j) modulo pi for every t-set T: all rows of E agree modulo pi,
+equal to the binomial row b.
+
+`[P]` Second digit. Write each element of T as zeta^a. Since
+zeta^a = (1 - pi)^a = 1 - a pi modulo pi^2 and 2 = 0 modulo pi^2 (N >= 4),
+
+    e_j(T) = C(t, j) - pi C(t-1, j-1) S(T)   modulo pi^2,
+
+with S(T) the sum of the exponents of T, read modulo 2. So modulo pi^2 the
+rows lie in the span of b and b' = (C(t-1, j-1))_j, and the second digit of
+a row records only the parity of its exponent sum.
+
+`[P]` Consequence for minors. Over a discrete valuation ring, if the rows
+of a matrix span a space of rank at most rho_j modulo pi^j, its k x k minors
+have valuation at least sum_j max(0, k - rho_j). With rho_1 = 1 and
+rho_2 = 2, every k x k minor of E has valuation at least
+(k - 1) + (k - 2) for k >= 2, and det M has valuation at least twice that.
+
+`[D]` Higher digits follow the same pattern: zeta^a = sum_r C(a, r)(-pi)^r, so
+the digit of e_j(T) at pi^s, for s below N/2, is a polynomial over F_2 in
+the counts of exponents with given binary patterns (Lucas on C(a, r)).
+This is the record automaton and carry calculus of the conditional note
+(sections 9.46-9.49) organised as a rank filtration on families: deep
+coupling between many members is forced to live deep in the 2-adic
+expansion.
+
+### 27.4 The split prime: a product-formula budget with a 2-adic deduction
+
+`[P]` For alpha = det M nonzero in R, the product formula gives
+
+    #{primes Pfrak' above p with alpha in Pfrak'}  <=  (log |Norm(alpha)| - v(alpha) log 2) / log p,
+
+and log |Norm(alpha)| <= sum_a log Norm(||E_(T_a)||^2) by 27.1. The 2-adic depth of
+27.3 is subtracted from the budget available for accidents at p.
+
+`[D]` At the prize this budget is weak: coefficient energies are about 2^t
+per embedding, so the right side is of order k N t / log p, far above the N/2
+primes above p. As recorded in `CONJECTURES_A_B_STRATEGY`, product-formula
+averaging alone cannot close the count.
+
+### 27.5 Combining the places on rotation orbits: a field-free certificate
+
+`[P]` **Theorem.** Let T be a t-subset of mu_N, S a set of rotation exponents
+with Lambda_(zeta^c T) in W for c in S (W a subspace over F_p, p a split
+prime), and J a set of |S| exponents of the form t - i with i in I(T).
+Suppose
+
+(a) the Fourier minor det F[S, J] (characteristic 0, in R) has norm a power
+    of 2, and
+(b) e_(t-i)(T) is nonzero modulo Pfrak for every t - i in J.
+
+Then |S| <= dim W.
+
+Proof. By 25.2 the |S| x |S| minor of the rotation-orbit matrix on columns
+J is det F[S, J] times the product of the Lambda_(T,i), i with t - i in J. By
+(a) the first factor is a unit times a power of pi, so it is nonzero modulo
+every prime of odd residue characteristic, in particular modulo Pfrak (BC
+24, 28). By (b) the second factor is nonzero modulo Pfrak. So the |S|
+rotated locators are independent over F_p and lie in W.
+
+`[P]` Certificates for (a). A unique live routing of (S, J) through the
+butterfly (BC 25), more generally any expansion in which the routing terms
+collapse by the binomial merge rule (BC 28), certifies 2-power norm. Both
+are decided by the 2-adic trees of S and J, i.e. by the binary calculus,
+with no reference to p.
+
+`[D]` Reading. Each ingredient sits at one place:
+
+- the DFT and the smooth domain: the orbit matrix is a Fourier minor
+  (25.2);
+- the binary/carry calculus (characteristic 2 in the sense of the residue
+  field of pi): decides whether that minor is a unit times a power of pi,
+  through routings on the 2-adic trees;
+- characteristic 0: the minor is an algebraic integer, and a 2-power norm
+  is a statement about it;
+- the split prime: odd residue characteristic, so 2 and pi are units and a
+  2-power-norm element cannot vanish; the only place p can act is
+  condition (b), the vanishing of single coefficients e_j(T) modulo p,
+  which is the single-coefficient form of WUP-p (Conjecture B for one
+  window).
+
+So on rotation orbits, the structural part of Conjecture L at the split
+prime is field-free and decided by binary routing, and the arithmetic
+part is reduced to nonvanishing of individual elementary symmetric
+functions modulo p.
+
+`[C, next]` Extend 27.5 beyond single orbits. For a family with several
+rotation classes, the coupled minor of 26.2 is a sum over column sets of
+products of Fourier minors and coefficient products (Cauchy-Binet across
+classes). A certificate needs one column set on which the block structure
+is triangular across classes (a shelling, 20.2 and 22.3, between classes)
+and 2-power-norm within each class. That would give the coupling of 25.3
+for families whose classes admit such a shelling.
+
+**27.1-27.5 are proved, except the higher-digit description in 27.3
+(stated as a reading). Coupling across classes beyond shellings, WUP-p
+for single coefficients, and the prize remain open.**
