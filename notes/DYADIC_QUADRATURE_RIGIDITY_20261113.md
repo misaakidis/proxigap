@@ -340,3 +340,170 @@ statement at a named split prime, where the question is a count of
 accidental zeros and not a nonvanishing theorem (BC 14, 15, 31.4).
 
 **The general conjecture, WUP-0, WUP-p and the prize remain open.**
+
+## 10. The gluing step, tested
+
+Continuation, 2026-11-13. Place fence: archimedean, characteristic 0.
+Middle coefficient only, so n is even, f = 0 and V = ±G. The arithmetic
+below is floating point (a uniform grid, moments matched by a linear
+program, HiGHS). A feasible grid point is a
+certificate up to the recorded residual. An infeasible grid is not a
+counterexample: nodes that miss the grid are invisible, and BC 33.3
+already supplies an equal-weight certificate for every complete section
+at N = 16 outside an open half circle. No harness is added; the seeds
+below rerun in seconds.
+
+### 10.1 The two regions, and the sign
+
+`[P]` For even n the points of T ∪ (T+π) are 2n distinct N-th roots.
+Crossing any one of them flips exactly one of G and G*, so the arcs
+alternate between opposite signs (the forced region F = {G G* < 0}) and
+equal signs. Equal signs split into both positive and both negative.
+Checked on every pair-free set at N = 16: the alternation holds for
+every even n, and the circular sequence of labels fails to alternate
+for every odd n.
+
+`[D]` For odd n, G(φ+2π) = −G(φ), so the sign of G is not a function on
+the circle. The product G G* is still single-valued, and the Graeffe
+identity still names F, but the labels "both positive" and "both
+negative" swap when the angle crosses a branch cut. Every run in this
+section has even n, where that ambiguity is absent.
+
+`[P]` The choice σ = ±1 of which sign carries the measure swaps the two
+equal-sign regions and flips the allowed sheet on F. The free set P_σ
+is the downstairs image of the pairs of preimages that both lie in
+{σ G > 0}. The forbidden set for σ is P_{−σ}.
+
+`[P]` For a complete section, T ∪ (T+π) is every N-th root and T² is
+the subgroup of order M = N/2. The sine product gives
+
+    G_{T²}(ψ) = 2^{1−M} sin(M ψ / 2),
+
+and section 5's Graeffe identity matches the constant against the full
+product 2^{1−N} sin(N φ / 2): both sides equal 2^{1−2M} sin(M φ) for
+M even (N ≥ 8). The forced region therefore has measure half the
+circle. The polynomial of the full subgroup is 1 − z^M, so e_j(T²) = 0
+for 0 < j < M.
+
+### 10.2 Symmetric gluing
+
+`[P]` If a positive measure ν on P_σ is exact to degree K' = ⌊K/2⌋,
+the symmetric lift (equal mass on the two preimages, s = 0) is a
+positive measure on {σ G > 0}, exact to degree 2K'+1. That degree
+equals K when K is odd and equals K+1 when K is even. For the middle
+coefficient the integral of G against the lift has sign σ, and is
+nonzero if ν charges a point where G ≠ 0. The lift is then a
+certificate, and e_{n/2}(T) ≠ 0.
+
+Proof. The s = 0 case of the lifting lemma (section 6) gives exactness
+2K'+1 and kills the odd conditions. The support is the definition of
+P_σ. The integral of G equals its mean because the lift is exact
+through degree K = n/2, and G has degree n/2.
+
+`[D]` This is the gluing step on the sets whose free region is thick
+enough. The downstairs measure is one-signed for G_{T²}, since P_σ sits
+inside {G_{T²} > 0}, and its degree is ⌊K/2⌋ rather than the degree
+n/2 that a coefficient of an n-point set would require. The number of
+atoms in a basic solution is 1 + 2⌊K/2⌋.
+
+`[M]` The grid program finds this lift, with no forced mass, for:
+
+- N = 16, T = {2, 3, 6, 8, 13, 15}, n = 6, K = 3, σ = +1, grid 256.
+  Three free atoms, moment residual 1.4×10^{-16}.
+- N = 32, three complete sections outside every open half circle, middle
+  index K = 8, σ = +1, grid 384. Nine free atoms, residual below
+  10^{-15}. The sections, drawn as below, are
+  {7, 8, 14, 15, 16, 17, 18, 19, 20, 21, 22, 25, 26, 27, 28, 29},
+  {1, 2, 5, 6, 10, 11, 13, 14, 15, 16, 19, 20, 23, 24, 25, 28},
+  {1, 2, 5, 6, 7, 10, 13, 14, 15, 16, 19, 20, 24, 25, 27, 28}.
+
+The draw is: seed 7, sixteen independent fair coins, one element of each
+antipodal pair {c, c+16}, identity embedding only. These three are
+iterations 9, 14 and 22, three of the six iterations at which that
+embedding had a feasible point at t = 1 on this grid. Iterations 1
+through 8 are also outside every open half circle and had no such grid
+point; odd dilations were not searched. BC 33.3 uses them. Nothing is
+claimed about those eight sections.
+
+### 10.3 The forced correction
+
+`[M]` On all six complete sections at N = 32 retained by that filter
+(iterations 9, 10, 11, 14, 22, 24 of the same draw, σ = +1, grid 384),
+a certificate exists with |s| ≤ 3/4. The three sections of section 10.2
+are the ones with a symmetric lift. Of the other three, iteration 10,
+
+    {6, 9, 10, 12, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 27, 29},
+
+first succeeds at t = 1/2, and iterations 11 and 24,
+
+    {0, 1, 5, 6, 7, 10, 11, 12, 13, 14, 15, 18, 19, 20, 24, 25},
+    {2, 4, 10, 11, 14, 16, 17, 19, 21, 22, 23, 24, 25, 28, 29, 31},
+
+first succeed at t = 3/4. At that threshold the forced mass is 0.31,
+0.39 and 0.51 respectively, and the pushforward charges both signs of
+G_{T²}. Residuals are below 10^{-14}.
+
+`[M]` At N = 16 the section T = {1, 4, 6, 7, 8, 10, 11, 13} (n = 8,
+K = 4, σ = +1) has no solution on grids 512 and 640 at t = 0 or
+t = 1/2, and has one at t = 3/4. On grid 512 the free mass is 0.35, the
+forced mass is 0.65, there are four free atoms and five forced atoms,
+|s| on the free set meets 3/4, and the moment residual is 3×10^{-16}.
+The opposite sign has no solution on grid 640 at t = 1.
+
+`[D]` The balance left open in section 6 is this correction. Changing s
+on the free set does not change the even moments, so the odd moments of
+the forced section are a Markov problem on the free set alone. The
+basic linear-programming certificates are the endpoint t = 1: |s| = 1
+on the free atoms that carry mass, mass on both regions, residual about
+10^{-15} on these grids. Their pushforwards meet both signs of G_{T²}.
+
+### 10.4 The pushed certificate does not certify a coefficient of T²
+
+`[P]` A middle certificate is exact to degree n/2, so the lifting lemma
+makes its pushforward exact to degree ⌊n/4⌋, and to no higher degree
+unless the measure has slack. Every index of an n-point set requires
+exactness at least ⌈n/2⌉. For n > 0 that is strictly more than ⌊n/4⌋.
+A pushforward with only that exactness is not a positive-quadrature
+certificate for any coefficient of T².
+
+`[M]` Slack is not automatic. For T = {0, 3, 6, 9} at N = 16, which
+lies in an open half circle, a basic certificate of the middle
+coefficient (K = 2, five atoms) pushes to a measure whose first
+downstairs moment vanishes to 10^{-9} and whose second has size 0.19.
+This is the exactness ⌊K/2⌋ = 1 and nothing past it. The set is not one
+of the hard instances; the degree count is.
+
+`[D]` The computation named at the end of section 6 was run on these
+seeds. The basic certificates push down onto the union of the free set
+and the forced arcs, with the sheet on the forced arcs equal to the
+allowed one, and they do not certify a coefficient of T². For a
+complete section there is a second reason: section 10.1, the
+intermediate coefficients of T² vanish, so no positive measure
+certifies them. The measure that the symmetric lift consumes is a
+different one, carried by the free set alone.
+
+`[X]` Two sentences are withdrawn. In section 6, "I have not tested the
+gluing conjecture numerically": the test is this section. In section 9,
+"the gluing conjecture, which is also untested": same reason. The
+balance itself is not withdrawn; it is not proved.
+
+### 10.5 Where the direction stands
+
+`[D]` Quadrature rigidity and the positive quadrature conjecture remain
+open. The symmetric lift proves the middle coefficient nonzero on any
+pair-free set whose free region carries a positive measure of degree
+⌊K/2⌋. The grid finds that measure for some of the sampled sections and
+does not find it for others; a miss does not prove the region is too
+thin. Where the grid uses the forced arcs, the odd-moment balance holds
+with |s| ≤ 3/4 on the six complete sections at N = 32 and on the one
+section recorded at N = 16. That balance is a sample.
+
+The gluing conjecture in section 6, read as a one-sign certificate of a
+coefficient of the same-size set T² plus a Markov correction, asks the
+downstairs measure for a degree the middle coefficient does not provide.
+The object that lifts is the half-degree measure on the free set, or
+the pair (ν, sν) with |s| ≤ 1 when the forced arcs are used.
+
+Nothing in this section is a statement at a named split prime.
+
+**The general conjecture, WUP-0, WUP-p and the prize remain open.**
