@@ -507,3 +507,82 @@ the pair (ν, sν) with |s| ≤ 1 when the forced arcs are used.
 Nothing in this section is a statement at a named split prime.
 
 **The general conjecture, WUP-0, WUP-p and the prize remain open.**
+
+## 11. The gluing step over every Galois conjugate: the obstruction is the coupling
+
+Continuation, 2026-11-13. Section 10 worked at the identity embedding.
+This section runs the same question over all 16 odd dilations of six
+complete sections at N = 32, the setting of BC 33.4, and tests whether the
+two halves of the lifting lemma can be solved one after the other. Harness:
+`experiments/dyadic_gluing_dilations_audit.py` (numpy, scipy; under a
+minute). Place fence: archimedean, characteristic 0. Floating point; grid
+2,048 upstairs and 1,024 downstairs; the caveat of section 10 applies: a
+feasible point is a certificate up to solver tolerance, an infeasible grid
+proves nothing.
+
+Setting: middle coefficient, K = 8, sigma the sign of the mean of G, six
+sections drawn with seed 7 outside every open half circle, 96 pairs
+(section, dilation).
+
+`[M]` Results.
+
+| question | pairs, of 96 |
+|---|---:|
+| a certificate exists (all moments 1..8) | 32 |
+| feasible with only the even moments imposed | 96 |
+| feasible with only the odd moments imposed | 96 |
+| symmetric lift exists (section 10.2: free set, degree 4) | 6 |
+| a decoupled downstairs measure admits a division of mass | 0 |
+
+Per section the number of certified dilations is 10, 4, 4, 2, 8, 4.
+
+"Decoupled" means: choose nu downstairs on the allowed set, exact to degree
+4, without looking at the odd moments, and then ask for a division s of its
+mass between the two sheets (|s| <= 1 where both sheets are allowed, forced
+elsewhere) that kills the odd moments up to 8. Two choices of nu were
+tried, the measure of smallest maximal weight and an average of 30 random
+vertices. Neither admits a division at any pair, including the 32 pairs at
+which a certificate exists.
+
+`[M]` The mass a measure puts on the forced region: between 0.17 and 0.62
+(mean 0.39) for the certificates, and at least 0.46 (mean 0.73) for the
+decoupled measures.
+
+`[D]` Reading.
+
+1. Neither half of the lifting lemma is the obstruction. The even
+   conditions (the problem one level down) can always be met on these
+   samples, and so can the odd ones. Where no certificate is found, what
+   fails is meeting both with one measure. The obstruction is the coupling
+   between the base and the section, not a property of either.
+2. The induction cannot be run in two stages. A measure that is good
+   downstairs and chosen without reference to the cover does not lift,
+   even when a lift of some other measure exists. The downstairs measure
+   has to be chosen for the section it will carry: certificates keep the
+   forced mass low, generic measures do not. So the inductive object is
+   the pair (nu, s nu) of section 6, taken jointly. This confirms the form
+   in which section 10.5 left the question and rules out the weaker
+   reading in which nu comes first.
+3. The symmetric lift, the one mechanism that is a theorem (section 10.2),
+   applies at 6 of 96 pairs. It is not the generic way a certificate
+   arises.
+4. Two thirds of the conjugates have no certificate on this grid. A proof
+   through positive quadrature must therefore select a conjugate, and the
+   selection rule is unknown. Every section in the sample has at least
+   two.
+
+`[X]` Section 6's gluing conjecture, in the reading "among the measures
+downstairs that work, choose one and then correct it on the free set", is
+refuted as a procedure by item 2: the correction is infeasible for measures
+chosen downstairs first. The conjecture that some pair (nu, s nu) exists is
+the positive quadrature conjecture itself and is untouched.
+
+`[C, next]` Two measurable questions. (i) What selects the good
+conjugates: compare the 32 with the 64 on the forced-region geometry (arc
+lengths of {G G* < 0} against those of the free set). (ii) Whether the
+number of good conjugates per section stays positive at N = 64; if it
+reaches zero for some section, the positive quadrature conjecture is false
+on that grid and must be retested with finer nodes before it is abandoned.
+
+**Nothing here is proved beyond sections 1-10. The positive quadrature
+conjecture, quadrature rigidity, WUP-0, WUP-p and the prize remain open.**
