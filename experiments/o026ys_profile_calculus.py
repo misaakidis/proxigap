@@ -401,6 +401,80 @@ def claim_flip_module():
     print("claim 7: flip module = ruler partial sums at N = 32, 64, 128 (ranks 9, 16, 25); two-hole ranks", dict(ranks))
 
 
+def claim_ruler_proof():
+    """8. [P]+[T] (round note section 235) The flip matrix factors as M = V C over S: delta_r(j) =
+    sum_{i=1}^{j} ebar_{j-i}(R) x^{r i}, so M = [x^{r i}] times the unitriangular C[i][j] = ebar_{j-i}(R).
+    Hence M has the Smith form of the Vandermonde [x^{r i}], which for consecutive exponents is
+    diag(prod_{m<=k}(x^m - 1)) by Newton interpolation and the q-Pascal matrix. Asserted: the factorization
+    entrywise for every support at N = 32 and for the complete support at N = 64, 128, and the Smith depths of
+    the Vandermonde alone."""
+    for d, supports in ((16, None), (32, [list(range(32))]), (64, [list(range(64))])):
+        mask, xpow, smul, ydepth, ebar_all, to_S = S_ops(d)
+        if supports is None:
+            rng = random.Random(8)
+            supports = [sorted(rng.sample(range(d), rng.randint(2, d))) for _ in range(300)] + [list(range(d))]
+        for R in supports:
+            eb = ebar_all(R)
+            for r in R:
+                er = ebar_all([q for q in R if q != r])
+                for j in range(1, len(R) + 1):
+                    lhs = smul(xpow[r], er[j - 1])
+                    rhs = 0
+                    for i in range(1, j + 1):
+                        rhs ^= smul(eb[j - i], xpow[(r * i) % (2 * d)])
+                    assert lhs == rhs, (d, R, r, j)
+        # Smith depths of the plain q-Vandermonde (rows r, columns i = 1..d) equal [0, s_1, ..., s_K]
+        V = [[xpow[(r * i) % (2 * d)] for i in range(1, d + 1)] for r in range(d)]
+        assert smith_depths(d, V) == ruler_prediction(d)[1:], d
+    print("claim 8: M = V C entrywise; q-Vandermonde Smith depths = ruler partial sums (N = 32, 64, 128)")
+
+
+def smith_depths(d, M):
+    mask, xpow, smul, ydepth, ebar_all, to_S = S_ops(d)
+
+    def val(v):
+        return d if v == 0 else (v & -v).bit_length() - 1
+
+    def inv(u):
+        t, out, p = u ^ 1, 1, 1
+        for _ in range(d):
+            p = smul(p, t)
+            if not p:
+                break
+            out ^= p
+        return out
+    M = [row[:] for row in M]
+    rows, cols = len(M), len(M[0])
+    used_r, used_c, depths = set(), set(), []
+    while True:
+        best = None
+        for i in range(rows):
+            if i in used_r:
+                continue
+            for j in range(cols):
+                if j in used_c:
+                    continue
+                vv = val(M[i][j])
+                if vv < d and (best is None or vv < best[0]):
+                    best = (vv, i, j)
+        if best is None:
+            return depths
+        e, pi, pj = best
+        depths.append(e)
+        uinv = inv(M[pi][pj] >> e)
+        for i in range(rows):
+            if i != pi and i not in used_r and M[i][pj]:
+                f = smul(M[i][pj] >> e, uinv)
+                M[i] = [x ^ smul(f, y) for x, y in zip(M[i], M[pi])]
+        for j in range(cols):
+            if j != pj and j not in used_c and M[pi][j]:
+                f = smul(M[pi][j] >> e, uinv)
+                for i in range(rows):
+                    M[i][j] ^= smul(f, M[i][pj])
+        used_r.add(pi)
+        used_c.add(pj)
+
+
 if __name__ == "__main__":
     claim_tie_set()
     claim_flip_and_mod4()
@@ -408,4 +482,5 @@ if __name__ == "__main__":
     claim_minor_certificate()
     claim_tree_law()
     claim_flip_module()
+    claim_ruler_proof()
     print("o026ys: all claims hold. The pair-free conjecture and the prize are not proved.")

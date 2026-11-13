@@ -1,3 +1,9 @@
+## 2026-11-14 — Ruler law proved for complete supports (round note §235, `o026ys` claim 8); joint status: the structural part reduces to an inverse theorem for the union-middle energy (dyadic note §31)
+
+**Do not repeat:** rotation-only arguments for Conjecture L's exponential families (they bound `s ≤ N`, not the number of classes).
+
+**Next:** an inverse theorem for `E(D) = Σ |e_t(T ⊎ T′)|²` (many split divisors in a low-dimensional `W` force dihedral structure); two-hole universality of the ruler law. The prize is not proved.
+
 ## 2026-11-14 — 2-adic profile calculus for pair-free coefficients (round note §234, harness `o026ys`; joint with dyadic note §§28–30): exact tie-set valuation formula; mod-4 nonvanishing true at `N ≤ 32`, false from `N = 64`; two-hole profile law; flip module = ruler partial sums
 
 **Do not repeat:**
