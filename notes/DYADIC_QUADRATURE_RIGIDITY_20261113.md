@@ -2129,3 +2129,109 @@ nothing), the absence of a stabiliser correction on the codeword side,
 and the codeword-curve bound max(delta,1) s/(s-t), which contains 21.2.
 The Kneser-type compression is identified but not constructed.
 Conjecture L, WUP-p and the prize remain open.**
+
+## 24. The Gram matrix of split divisors is the middle-coefficient matrix: an energy form of Conjecture L
+
+Continuation, 2026-11-14. Analytic. Place fence: characteristic 0, with a
+fixed complex embedding of Q(zeta_N) (roots of unity have modulus 1, so
+complex conjugation inverts them). This is where Conjecture L lives (22.1);
+the statement modulo p is Conjecture B.
+
+Notation. For a t-subset T of mu_N let Lambda_T(X) = prod_{y in T}(X - y),
+with coefficient vector E_T = (Lambda_(T,0), ..., Lambda_(T,t)), so
+Lambda_(T,i) = (-1)^(t-i) e_(t-i)(T). For a multiset M, e_j(M) is the j-th
+elementary symmetric function with multiplicity; T ⊎ T' is the multiset
+union (2t points).
+
+### 24.1 The inner products are middle coefficients
+
+`[P]` For t-subsets T, T' of mu_N,
+
+    <E_T, E_T'> = e_t(T ⊎ T') / e_t(T'),        ||E_T||^2 = e_t(T ⊎ T) / e_t(T),
+
+and |e_t(T')| = 1. Proof. Conjugation inverts roots of unity, so
+conj(e_j(T')) = e_j(T'^(-1)) = e_(t-j)(T')/e_t(T'). Hence
+sum_i Lambda_(T,i) conj(Lambda_(T',i)) = sum_i e_(t-i)(T) e_i(T') / e_t(T'), and
+the sum is e_t(T ⊎ T') by the Vandermonde convolution
+e_t(A ⊎ B) = sum_i e_(t-i)(A) e_i(B).
+
+`[D]` So the Gram matrix of the coefficient vectors of a family of split
+divisors is, up to unimodular factors, the matrix of middle elementary
+symmetric functions of pairwise unions. Its diagonal is the coefficient
+energy sum_i |e_i(T)|^2 (Parseval: (1/N) sum over mu_N of |Lambda_T|^2). The
+middle coefficient of a multiset of 2t roots of unity is the object of
+BC sections 1, 20, 23 (non-lacunarity, weighted and lattice forms) and of
+BC 33 (the mean of a sine product).
+
+### 24.2 The energy inequality
+
+`[P]` **Theorem.** Let D be a family of t-subsets of mu_N whose locators
+all lie in a linear subspace W of the polynomials of degree <= t. Then
+
+    ( sum_{T in D} ||E_T||^2 )^2  <=  dim W . sum_{T, T' in D} |e_t(T ⊎ T')|^2.
+
+Proof. The E_T lie in W, so their Gram matrix G is Hermitian positive
+semidefinite of rank at most dim W, and rank G >= (tr G)^2 / tr(G^2). By 24.1,
+|G_(T,T')| = |e_t(T ⊎ T')|.
+
+`[P]` **Corollary (coherence threshold).** Write
+kappa(T, T') = |e_t(T ⊎ T')| / (||E_T|| ||E_T'||) <= 1 (equality only for T = T').
+If kappa <= kappa_0 for all distinct pairs in D and dim W . kappa_0^2 < 1, then
+
+    |D| <= dim W (1 - kappa_0^2) / (1 - dim W . kappa_0^2).
+
+More generally |D| <= dim W (1 + (|D| - 1) mu^2), mu^2 the mean of kappa^2 over
+distinct pairs: a family with more than 2 dim W members has mean squared
+normalised union-middle coefficient at least 1/(2 dim W).
+
+`[D]` Scale. The coefficient vectors live in dimension t + 1; vectors with
+unrelated phases have kappa^2 of order 1/(t+1). Against the threshold
+1/dim W = 1/(t + 1 - c), such families are capped at about (t+1)^2/c: a
+polynomial. Exponentially large divisor families in a subspace of
+codimension c must have union-middle coefficients well above the random
+level on average. The H-invariant families of Conjecture L do: rotation by
+an element of H fixes each member, and within an H-orbit of a set, kappa is
+the Fourier transform of the coefficient-energy distribution
+i -> |e_(t-i)(T)|^2 at the rotation, which equals 1 on H.
+
+### 24.3 The analogy, made exact
+
+`[D]` In additive combinatorics, Cauchy-Schwarz gives
+|A|^4 <= |A + A| . E(A), with E(A) the additive energy, and the
+Balog-Szemeredi-Gowers theorem is the inverse: large energy forces a large
+structured piece. 24.2 has the same shape: |D| (weighted by coefficient
+energy) is controlled by dim W, playing |A + A|, times the union-middle
+energy
+
+    E(D) = sum_{T, T' in D} |e_t(T ⊎ T')|^2.
+
+So the Kneser-type compression asked for in 23.4 has an analytic
+replacement: an inverse theorem for the union-middle energy.
+
+`[C]` **Inverse union-middle theorem.** If a family D of t-subsets of mu_N
+(N = 2^m) has E(D) >= |D|^2 (sum ||E_T||^2 / |D|)^2 / K, then a subfamily of
+size at least |D| / K^O(1) is contained, up to N^O(1) defect, in the
+H-invariant sets of one subgroup H of the dihedral group with
+|H| >= K^(-O(1)) . (something explicit). With 24.2 this would give Conjecture L
+with a loss polynomial in N and K.
+
+`[D]` Why this form is more promising than the earlier ones. (i) It is an
+inequality, not a nonvanishing statement, so it tolerates the sporadic
+layer: isolated coincidences contribute to E(D) but cannot make it large
+without structure. (ii) Its input, |e_t(T ⊎ T')|, is the middle coefficient
+of a multiset of roots of unity, for which the campaign has the geometric
+description (BC 33: the mean of the sine product; large when the multiset
+leaves a long arc of one sign) and the 2-adic description (BC 4-8:
+complete sections give exact valuations). Large |e_t(T ⊎ T')| for many pairs
+is a statement that T and T' are spectrally close on the circle, which is
+what symmetry produces and what random sets do not.
+
+`[D]` Fences. 24.2 is characteristic 0; at the split prime there is no
+positivity, and the transfer is through the lifting lemma for lines that
+lift. The inverse theorem is a conjecture; its constants are not yet
+even formulated precisely. Novelty of 24.1 (the Gram matrix as a matrix
+of union-middle coefficients) relative to the literature is unverified;
+it is a Parseval-Vandermonde computation.
+
+**24.1-24.2 are proved. The inverse union-middle theorem, Conjecture L,
+WUP-p and the prize remain open.**
