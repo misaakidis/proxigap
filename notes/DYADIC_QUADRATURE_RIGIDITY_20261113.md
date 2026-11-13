@@ -907,3 +907,113 @@ N = 16.)
 **The equivariant interpolation conjecture of 12.5 is retracted with a
 proof of why it cannot reach the aperiodic layer. Quadrature rigidity,
 WUP-0, WUP-p and the prize remain open.**
+
+## 14. The four levers of 13.3: what the repository already has, and the fold kill map
+
+Continuation, 2026-11-13. Each lever of 13.3 item list was checked against
+the repository before any work. Harness for the new material (14.2):
+`experiments/dyadic_fold_kill_audit.py` (stdlib, a few seconds; exact
+arithmetic over F_97 at N = 16 and F_193 at N = 32).
+
+### 14.1 Levers 1-3 were already developed
+
+`[audit]` *Square roots and the tower upward.* `notes/CONJECTURES_A_B_STRATEGY_20261020.md`
+("the structural features of r", "the octaves as a symmetry", "transfers
+to easier domains") records 2^32 | r - 1, reads the tower as the
+cyclotomic Z_2-extension, and concludes that a larger domain does not
+help: pull-back transports every horizon attack upward, so safety on
+mu_(2^32) is at least as hard as on mu_256. Its polyphase-apolar lemma
+already uses the square roots (half fibres P_H(z) = prod (z - s_y sqrt y),
+the Pell equation A_H^2 - y B_H^2 = sigma_H). The one item it marks untried
+is the transfer operator of the doubling map (Ruelle), for correlations
+between levels. Nothing is added here.
+
+`[audit]` *The Klein four-group.* Round note sections 178-184 (the Klein
+family on the level-2 line is one product torsion coset per even size; its
+exact distinct-challenge count at (64, 32, 3) is 2^30.65; the challenge
+factors over orbits as cyclotomic numbers over a dipole sum), Ethereum note
+12.10 (the mixed stratum of reflections and antipodes), and the alphabet
+law of `notes/FOLD_UNFOLD_TOWER_20261021.md` section 0 item 5, where the
+Klein-even orbit polynomial 1 + Y + Y^2 gives the attack constant
+c*(1/2) = (5/2) log_2 3. The Klein group is the isotropy of the extremal
+structured family; it is used on the attack side, and orbit counting under
+it is how those counts were obtained. Nothing is added here.
+
+`[audit]` *Graeffe per level.* The fold law (fold/unfold note 0.4), the
+identity E_T(z) E_T(-z) = E_(T^2)(-z^2) (conditional note 9.37), the norm
+form prod over omega in mu_M of P_H(omega z) = sigma_H(z^M) (polyphase-apolar
+lemma), and the Graeffe descent for fixed-degree windows (round note 206).
+Nothing is added here.
+
+### 14.2 Lever 4: the kernel of the fold and its kill values
+
+Only BC 19 mentioned the kill challenge. Fold at challenge z:
+fold_z(e)(x^2) = (e(x) + e(-x))/2 + z (e(x) - e(-x))/(2x), on mu_N at a split
+prime.
+
+`[P]` **Kernel.** fold_z(e) = 0 if and only if e(x) = lam(x^2)(x - z) for a
+function lam on mu_(N/2). Proof: write e = E_e(X^2) + X E_o(X^2) on each
+fibre; fold_z(e) = E_e + z E_o vanishes iff E_e = -z E_o, i.e.
+e = E_o(X^2)(X - z).
+
+`[P]` **Kill value.** On a fibre {x, -x} carrying a nonzero error (c_1, c_2),
+the folded error vanishes at exactly one challenge in F_p ∪ {inf}:
+
+    kappa = x (c_2 + c_1)/(c_2 - c_1)        (inf if c_1 = c_2).
+
+With rho = c_2/c_1 this is kappa = x C(rho), C(rho) = (rho+1)/(rho-1) the
+Cayley transform, an involution of the projective line. A single error
+(rho = 0 or inf) has kappa = -x or x: a point of the domain.
+
+`[P]` **Drop count.** Fix a codeword H and the residual r = u - H. The
+number of erroneous fibres of fold_z(r) equals that of r minus the number
+of fibres with kappa = z. Consequently:
+
+(a) if no fibre has both points wrong, the count drops by at most one, and
+    only at challenges z in mu_N;
+(b) the challenges at which the count drops by at least m number at most
+    F/m, F the number of erroneous fibres.
+
+(b) is the FRI distortion count of Ben-Sasson, Bentov, Horesh and Riabzev
+(from memory; verify), with the kill values named. The new reading is (a)
+at the split prime.
+
+`[D]` **What (a) says at the prize.** Relative to any one codeword, the
+single errors of the residual make bad challenges only inside mu_N: at most
+N values of p, a probability of at most N/p, about 2^(-220) at BLS12-381 r
+with N up to 2^32. So the fold's bad challenges outside the domain have
+exactly two sources:
+
+1. fibres where both points are wrong (the paired layer), each contributing
+   one kill value x C(rho), arbitrary in F_p; a drop of m at z needs m
+   paired fibres with c_2/c_1 = (z + x)/(z - x), one projective condition
+   per fibre;
+2. codeword switching: fold_z(u) may be closer to a codeword that is not
+   fold_z(H) for the codeword H nearest to u.
+
+`[T]` Switching happens below the prize's scale: at N = 16, k = 4 over
+F_97, a word u at distance 6 from its unique nearest codeword H (RS[16,4]
+has distance 13) folds at z = 74, outside mu_16, to a word at distance 5
+from RS[8, 2] but 6 from fold_z(H).
+
+`[D]` Relation to the layer tower. BC 19 found that singles are what is
+new at each level of the locator tower. At the fold challenge the roles
+reverse: singles are harmless (they kill only domain challenges) and the
+paired layer carries all the freedom of the kill map. So the prize's
+content at one fold, beyond the classical unique-decoding count, is
+codeword switching, which is the list-decoding statement (mutual
+correlated agreement) itself, plus coincidences of the Cayley images of
+paired fibres. This is a precise localisation, not a bound.
+
+### 14.3 Verdict on the four levers
+
+`[D]` Levers 1-3 were developed by earlier sessions with explicit verdicts
+(1: no help, larger domains are harder; 2: the extremal structured family;
+3: the fold and norm laws everywhere). Lever 4 gives an exact statement at
+the split prime (singles kill only domain challenges) and reduces one fold
+to codeword switching plus paired-fibre coincidences. None of the four
+supplies an inequality for the aperiodic layer. The untried item recorded
+by the earlier session, the transfer operator of the doubling map, remains
+untried.
+
+**No new bound. WUP-0, WUP-p and the prize remain open.**
