@@ -566,4 +566,367 @@ two pair-free sets of size at least 3 on the half domain. The
 split-prime statement, even for a parity class of size 1, is a separate
 question about which primes divide the norm.
 
+## 14. The pairing law, and the first convolution
+
+`[P]` **Vanishing sums of 2-power roots of unity are antipodal
+pairings.** Let `η` have order `M = 2^m`, `m ≥ 1`, and let
+`∑_{i=1}^n η^{t_i} = 0`, repeats allowed. Reduce each term by
+`η^{t+M/2} = -η^t` into the basis `1, η, ..., η^{M/2-1}`. The
+coefficient of `η^r` is the number of terms congruent to `r` minus the
+number congruent to `r + M/2`. The sum vanishes if and only if these
+counts are equal for every `r`, if and only if the terms can be
+partitioned into pairs `{η^t, η^{t+M/2}}`. In particular the number of
+terms is even, and a sum of distinct roots of unity with no two
+antipodal is nonzero: each basis coefficient that appears is `+1`.
+
+`[P]` **Every set of size at most 3 has every coefficient nonzero.**
+Size at most 2 is the antipodal check: the linear coefficient of
+`(1 + α z)(1 + β z)` is `α + β`, zero only if `β = -α`. For a
+3-element set the coefficient `e_k` is the sum of the `k`-fold subset
+products. There are `C(3, k) ∈ {1, 3}` of them, an odd count, and they
+are distinct: the elements are distinct, the unique triple product is
+one root, and the three pairwise products are `σ - a` as `a` runs
+through the set, for `σ` the sum of all three exponents. An odd number
+of distinct 2-power roots does not vanish. Pair-free is not required
+for this size.
+
+`[P]` **A pair-free 3-set has `|e_1| ≠ 1`.** Translate so that one root
+is `1`; translation multiplies `e_1` by a root of unity. Let the others
+be `η^x, η^y`, with `x, y, y-x` all nonzero modulo `M` and none equal
+to `M/2`, which is pair-free. Then
+
+    |1 + η^x + η^y|^2
+        = 3 + (η^x + η^{-x}) + (η^y + η^{-y}) + (η^{x-y} + η^{y-x}).
+
+Equality with `1` rearranges to
+
+    2 + (η^x + η^{-x}) + (η^y + η^{-y}) + (η^{x-y} + η^{y-x}) = 0.
+
+In the basis, the coefficient of `1` on the left is `2`. None of the
+six roots is `±1`: that would force `x`, `y` or `y - x` to be `0` or
+`M/2`. The coefficient `2` is not zero, so the magnitude is not `1`.
+
+`[P]` **The first two-term convolution does not vanish.** Let `A` and
+`C` be 3-element subsets of `Z/M`, `M ≥ 4`, and let `σ` denote the sum
+of the three exponents. The pairwise products are a sum of three
+distinct roots,
+
+    e_2(A) = η^{σ(A)} ∑_{a ∈ A} η^{-a},
+
+and likewise for `C`. Suppose `e_2(A) + η e_2(C) = 0`. Then
+
+    ∑_{a ∈ A} η^{-a} + ∑_{c ∈ C} η^{k - c} = 0
+
+for `k = 1 + σ(C) - σ(A)`. The two inverted triples `U` and `V` are
+pair-free. Their multiset union sums to zero, so it is a union of
+antipodal pairs. Neither triple contains an antipodal pair, and a
+repeated exponent cannot be repaired by the other triple: a point of
+`U ∩ V` occurs twice, its antipode is absent from `U`, and `V` has
+distinct elements so the antipode occurs at most once. The basis
+coefficient is then nonzero. The only remaining possibility is
+`V = U + M/2`. Thus `C` is a translate `A + b`, and
+
+    e_2(A + b) = η^{2b} e_2(A).
+
+The supposed relation becomes `e_2(A) (1 + η^{1+2b}) = 0`. The first
+factor is nonzero. The second says `1 + 2b ≡ M/2` modulo `M`. The left
+side is even and the right side is odd, since `M/2` is even for
+`M ≥ 4`. This is impossible.
+
+`[D]` These are the leaves of the remaining convolution. A pair-free set
+whose two parity classes both have size 3 has, in each bidegree that
+uses only `e_2`, a sum `e_2(A) + η e_2(C)`, which does not vanish. Its
+linear coefficient is `e_1` of six roots with no antipodal pair, which
+does not vanish either. The coefficients that still mix `e_1` with
+`e_3` are the part not covered by the pairing. The exact check that
+every product of two size-3 pair-free generating functions on `μ_16`
+has every coefficient nonzero — 448 such sets, 200704 products, in the
+basis of `Z[ζ_{32}]` — is consistent with those mixed coefficients
+being nonzero as well. It is a finite verification at one conductor,
+not the inductive step.
+
+## 15. The excess is a sum of two squares
+
+`[P]` Let `c_k(h)` be the number of `k`-subsets of `T` with sum `h` in
+`Z/NZ`. The basis coefficient of `1` in `|e_k|^2` equals
+
+    Δ(T, k) = ∑_h c_k(h)^2 - ∑_h c_k(h) c_k(h + N/2)
+            = (1/2) ∑_h (c_k(h) - c_k(h + N/2))^2.
+
+Thus `Δ ≥ 0`, and `Δ = 0` if and only if `c_k` is invariant under
+translation by `N/2`, if and only if `e_k = 0`. The diagonal pairs
+`(S, S)` contribute `C(|T|, k)` to the first sum.
+
+`[P]` **The parity identity.** Write the elements of `T` as `2a` for
+`a ∈ A` and `2c+1` for `c ∈ C`, and let `c^A_j`, `c^C_j` be the
+subset-sum counting functions of `A` and `C` on `Z/MZ`, `M = N/2`. For
+`0 ≤ i ≤ k` let `p_i` be the convolution `c^A_{k-i} ∗ c^C_i` on
+`Z/MZ`, and let `d_i = p_i - τ p_i` with `τ` the translation by `M/2`.
+Define
+
+    F(h) = ∑_{α ≥ 0} d_{2α}(h - α),
+    G(h) = ∑_{α ≥ 0} d_{2α+1}(h - α),
+
+the sums running over those `α` for which the subset sizes are legal.
+Then
+
+    Δ(T, k) = (1/2) ∑_h F(h)^2 + (1/2) ∑_h G(h)^2.
+
+In particular `e_k = 0` if and only if `F` and `G` are identically
+zero. The two squares do not mix: `F` sees subsets with an even number
+of odd elements, `G` an odd number.
+
+Proof. A `k`-subset with `i` odd elements and half-sum `s ∈ Z/MZ` has
+sum `2s + i` in `Z/NZ`. For two such subsets, `2s + i ≡ 2s' + i'`
+modulo `N` if and only if `i ≡ i'` modulo `2` and `s' ≡ s + d` modulo
+`M`, where `d = (i - i')/2`. The sums differ by `N/2` if and only if
+the same holds with `s' ≡ s + d - M/2`. Therefore
+
+    Δ = ∑_{i ≡ i' (2)} ∑_h p_i(h) (p_{i'}(h+d) - p_{i'}(h+d-M/2)).
+
+The parenthesis is `d_{i'}(h+d)`. The even part of `p_i` is orthogonal
+to every translate of `d_{i'}`, because `d_{i'}` changes sign under
+`τ` and the even part does not. Only the odd part `d_i/2` remains, and
+the sum is `(1/2) ∑_h d_i(h) d_{i'}(h+d)`. Reindex `h ↦ h + α` on the
+even indices `i = 2α` and on the odd indices `i = 2α+1`. Each sector
+becomes half the squared norm of `F` or of `G`.
+
+`[T]` The identity holds for every pair-free `T` at `N = 8` and
+`N = 16`, every `k`. Harness `experiments/smooth_channel_excess_identity.py`.
+
+`[D]` This is the missing addition rule. The excess on `T` is not the
+sum of the excesses of `A` and of `C`. It is the squared norm of one
+linear form in the convolutions `c^A_{k-i} ∗ c^C_i`, shifted by the
+number of odd elements. Vanishing upstairs is the simultaneous
+vanishing of those two forms. A class that is empty leaves only one
+convolution, the form reduces to the excess on the half-size group, and
+induction applies. Two nonempty classes leave the shifts `α` in `F` and
+`G`, which are the convolution written as a square rather than as a
+cross term that might cancel.
+
+**The general conjecture, WUP-0, WUP-p and the prize remain open.**
+
+## 16. Odd multiplicity, and the (3,3) coefficient
+
+The forms `F` and `G` of §15 are the antipodal imbalances of two
+counting functions. Those counting functions are the convolutions
+themselves. With `A` the even class and `C` the odd class, §12 writes
+
+    U = ∑_{t ≥ 0} η^t e_{k-2t}(A) e_{2t}(C),
+    V = ∑_{t ≥ 0} η^t e_{k-2t-1}(A) e_{2t+1}(C),
+
+and `e_k = U + ζ V`. Each factor `e_j` is a sum of binomial-many roots
+of unity, every coefficient `+1`, so `U` is a sum of
+
+    μ_U = ∑_t C(|A|, k-2t) C(|C|, 2t)
+
+roots and `V` a sum of
+
+    μ_V = ∑_t C(|A|, k-2t-1) C(|C|, 2t+1)
+
+roots. The shift by `η^t` does not change the count.
+
+`[P]` **Odd multiplicity.** If `μ_U` is odd then `U ≠ 0`. If `μ_V` is
+odd then `V ≠ 0`. Either one forces `e_k ≠ 0`.
+
+The count is the total multiplicity, collisions included. Vanishing in
+`Z[η]` requires the multiplicity of every residue to equal the
+multiplicity of its antipode (§14), and `M/2` is a nonzero translation,
+so the total is even. An odd total cannot vanish. The same cut applies
+inside the even powers alone, and inside the odd powers alone: `M/2` is
+even for `M ≥ 4`, so an antipode stays in its parity class.
+
+`[P]` **The bidegrees this kills.** For type `(3,3)` the multiplicities
+`(μ_U, μ_V)` are `(3,3), (6,9), (10,10), (9,6), (3,3), (0,1)` at
+`k = 1, ..., 6`. Only `k = 3` has both even. For type `(4,3)` they are
+`(4,3), (9,12), (16,19), (19,16), (12,9), (3,4), (0,1)`, an odd entry
+at every `k`. For type `(5,3)` every `k` likewise has an odd entry
+(`(5,3), (13,15), (25,31), (35,35), (31,25), (15,13), (3,5), (0,1)`).
+Swapping the classes is translation by `1`, which multiplies `e_k` by
+`ζ^k`.
+
+`[P]` **`e_2` never vanishes, for every pair-free set of size at least
+2.** If both classes are nonempty, `V` at `k = 2` is the single product
+`e_1(A) e_1(C)`. Each factor is a sum of distinct roots with no
+antipodal pair, hence nonzero (§14), and `Z[η]` is an integral domain.
+If one class is empty the coefficient is the same coefficient on the
+half domain. Dividing out the common factor of 2 keeps the size and
+reaches a set with both parities represented.
+Reciprocity `e_{n-k}(T) = e_n(T) e_k(T^{-1})` gives `e_{n-2}`, since
+`e_n` is a root of unity and `T^{-1}` is pair-free.
+
+`[P]` **The middle coefficient of a `(3,3)` set does not vanish.** Let
+`|A| = |C| = 3` and `M ≥ 8`, so both classes exist. Degrees other than
+3 have odd multiplicity. Degree 3 has
+
+    V = e_2(A) e_1(C) + η e_3(C).
+
+The identity `e_2(A) = e_3(A) ∑_{a ∈ A} η^{-a}` rewrites the first
+factor, and `e_3(A)` is a unit, so `V = 0` if and only if
+
+    e_1(B) e_1(C) = -η \, e_3(B) e_3(C),
+
+where `B = -A`. Negation preserves pair-free sets and preserves the
+parity of every exponent. Both triple products are single roots, and
+`-1 = η^{M/2}`. The right side is the single root
+`η^{1+M/2+σ(B)+σ(C)}`. For `M ≥ 4` the shift `M/2` is even, so this
+root has exponent parity `1 + b_1 + c_1`, where `b_1` is the number of
+odd elements of `B` and `c_1` the number for `C`.
+
+The nine products that make up `e_1(B) e_1(C)` split by parity into
+`b_0 c_0 + b_1 c_1` even exponents and `b_0 c_1 + b_1 c_0` odd
+exponents, with `b_0 = 3 - b_1` and `c_0 = 3 - c_1`. The root on the
+right meets only one of these two classes. The other class has odd
+multiplicity:
+
+- if `b_1 ≡ c_1 \pmod{2}`, the root is odd. Here `b_0 ≡ b_1 + 1` and
+  `c_0 ≡ c_1 + 1`, so `b_0 ≡ c_0`. The even count is
+  `b_0 c_0 + b_1 c_1`. One of `(b_0, c_0)` and `(b_1, c_1)` is a pair of
+  odds and the other a pair of evens, so the sum is `1 \pmod{2}`;
+- if `b_1 ≢ c_1 \pmod{2}`, the root is even. Then `b_1 ≡ c_0` and
+  `b_0 ≡ c_1`, so the odd count is
+  `b_0 c_1 + b_1 c_0 ≡ c_1 + c_0 ≡ 1 \pmod{2}`.
+
+That class receives nothing from the right side. Its multiplicity is
+odd, and antipodes preserve parity, so its sum is nonzero in `Z[η]`.
+Therefore `V ≠ 0`, and `e_3 ≠ 0`.
+
+Every coefficient of a `(3,3)` set is nonzero: the odd-multiplicity
+degrees directly, and degree 3 by the count above. Degree `6-k` follows
+by reciprocity, and degree 3 is its own complement.
+
+`[P]` **Every pair-free set of size at most 7 has every coefficient
+nonzero.** Induction on the conductor. At `N ≤ 8` the half domain has
+order at most 4, so every class has size at most 2, and §12 applies
+from the base `N = 2`. At `N ≥ 16`, a set of size at most 7 is one of
+three kinds. A pure set is a set of size at most 7 on the half domain,
+and the inductive hypothesis applies.
+A set with a class of size 1 or 2 has its other class of size at
+most 6, nonzero coefficientwise by the inductive hypothesis, and §12
+supplies the one convolution term. A set with both classes of size at
+least 3 has size 6 or 7, hence type `(3,3)` or `(4,3)`, both settled
+above. The inductive call is only to size at most 7 on a strictly
+smaller conductor.
+
+`[P]` **Types `(6,2)` and `(7,1)` follow, and so does every set with a
+class of size at most 2 whose other class has size at most 7.** The
+large class is a pair-free set of size at most 7 on the half domain, so
+its coefficients are nonzero, and §12 again supplies a single term.
+Type `(5,3)` is the odd-multiplicity list above, at every conductor.
+
+`[T]` **The first open bidegree is type `(4,4)`, degrees 3 and 4.**
+For `(4,4)` both multiplicities are even at `k = 1, ..., 7`
+(`(4,4), (12,16), (28,28), (38,32), (28,28), (12,16), (4,4)`), and the
+top degree is the single root `(1,0)`. Degrees 1 and 7 are `e_1` of
+`T` or of `T^{-1}`, degree 2 and 6 are `e_2`, and degree 5 is degree 3
+of `T^{-1}`. What remains inside `(4,4)` is `k = 3` and `k = 4`.
+
+At `k = 3`,
+
+    V = e_2(A) e_1(C) + η e_3(C)
+
+is nonzero modulo 2 for every pair of pair-free 4-sets on `Z/MZ`: all
+256 pairs at `M = 8`, and all `1,254,400` pairs at `M = 16`. At `k = 4`,
+
+    V = e_3(A) e_1(C) + η e_1(A) e_3(C)
+
+is zero modulo 2 for all 256 pairs at `M = 8`, and for `402,432` of the
+`1,254,400` pairs at `M = 16`. The mod-2 obstruction that is available
+for degree 3 is not available for degree 4. Neither degree is the zero
+element of `Z[ζ]` for any pair-free set at `N = 16`, by the census in
+§12. Harness `experiments/smooth_channel_odd_mass.py`.
+
+`[D]` Odd multiplicity is the pairing law applied to a whole
+convolution rather than to one sum. The `(3,3)` count is the same law
+one parity finer, used at the unique degree where both raw
+multiplicities are even. Every pair-free set of size at most 7 is
+settled, and so is every bidegree whose convolution has odd size. The
+characteristic-zero statement that remains is a convolution of two
+classes of size at least 4 in a degree where both multiplicities are
+even. The smallest case is `(4,4)` at degrees 3 and 4. A
+characteristic-zero nonvanishing still says nothing about the norm, so
+the split-prime statement is untouched.
+
+**The general conjecture, WUP-0, WUP-p and the prize remain open.**
+
+## 17. The weight in the uniformizer
+
+Let `λ = 1 - ζ`, so `ζ = 1 - λ` and `v_λ(2) = N/2` for `N = 2^m`,
+`m ≥ 2`. Fix representatives of `T` in `{0, ..., N-1}`, and write `σ(S)`
+for the integer sum of a subset. Every power `(1-λ)^{σ(S)}` is `ζ^{σ(S)}`,
+and the binomial theorem gives
+
+    e_k = ∑_{i ≥ 0} c_i (−λ)^i,
+    c_i = ∑_{|S| = k} C(σ(S), i).
+
+The `c_i` are nonnegative integers, `c_0 = C(|T|, k)`, and
+`c_{σ_max} = 1` where `σ_max` is the unique maximum `k`-subset sum: the
+sum of the `k` largest representatives. Thus some `c_i` is odd for every
+set of distinct representatives, pair-free or not.
+
+The term `c_i (−λ)^i` has valuation `i + (N/2) v_2(c_i)`. Let `I` be the
+set of indices achieving the minimum weight `w*`, and write
+`c_i = 2^{f_i} d_i` with `d_i` odd. Using `2 = u λ^{N/2}` for a unit `u`,
+
+    c_i (−λ)^i = d_i (−1)^i u^{f_i} λ^{w*}.
+
+Every unit and every odd integer is congruent to `1` modulo `λ`, and
+`-1 ≡ 1` modulo `λ` because `λ` divides `2`. Each summand is therefore
+congruent to `λ^{w*}`, and the leading coefficient is congruent to `|I|`
+modulo `λ`.
+
+`[P]` **Odd cardinality of the minimum.** If `|I|` is odd, the leading
+coefficient is nonzero in the residue field, so `v_λ(e_k) = w*` and
+`e_k ≠ 0`.
+
+In particular, if the least index `i*` with `c_{i*}` odd satisfies
+`i* < N/2`, then `i*` is the unique minimizer. Every other odd `c_j`
+has larger index. Every even `c_j` has weight at least `N/2`. So
+`|I| = 1` and `v_λ(e_k) = i*`.
+
+`[P]` **An odd binomial coefficient is a unit.** If `C(|T|, k)` is odd
+then `c_0` is odd, so `i* = 0 < N/2` and `v_λ(e_k) = 0`. The coefficient
+is not divisible by `1 - ζ`. Pair-free is not used. This is the top
+layer of §16, with the valuation named: every subset of `μ_{2^m}` of
+size `2^a - 1` has every coefficient a `λ`-unit, and so does `e_2` of
+every 6-element set.
+
+`[P]` **The linear coefficient, with its valuation.** Let `T` be
+pair-free and nonempty, and split it into `L = T ∩ {0, ..., N/2 - 1}`
+and `H = {t - N/2 : t ∈ T, t ≥ N/2}`. Pair-free says `L` and `H` are
+disjoint. For `i < N/2` the binomial theorem and
+`(1+x)^{N/2} = 1 + x^{N/2} + 2Q(x)` give
+
+    ∑_{t ∈ T} (1+x)^t
+        ≡ ∑_{t' ∈ L ∪ H} (1+x)^{t'}    (mod 2),
+
+in degrees below `N/2`. The right-hand side is a sum of distinct
+polynomials of degree less than `N/2`, and the coefficient of
+`x^{max(L ∪ H)}` is `1`. The correction from `2Q` is even, so the same
+degree is odd on the left. The least odd index therefore satisfies
+`i* < N/2`, so `|I| = 1` and `v_λ(e_1) = i*`.
+
+`[T]` For every pair-free set at `N = 8` and at `N = 16`, and every
+positive degree, `|I| = 1`. The least odd index is strictly below `N/2`
+except for 256 coefficients at `N = 16`, all of type `n = 6`, `k = 3`,
+where it equals `N/2` and `v_2(C(6, 3)) = 2`, so the weight of `c_0` is
+`N` and does not tie. The expansion identity itself holds for every
+pair-free coefficient at `N = 8`. Harness
+`experiments/smooth_channel_lambda_weight.py`.
+
+`[T]` The odd-cardinality step is not the whole statement. At `N = 32`
+the pair-free set `{4, 6, 7, 16, 17, 18, 21, 24, 30, 31}` has, in degree
+5, two indices of weight 18, namely `i = 2` (`v_2(c_2) = 1`) and
+`i = 18` (`c_18` odd). The leading form cancels through order 4 and the
+coefficient has `v_λ = 22`, still finite.
+
+`[D]` The general step is this weight. Odd `|I|` is the pairing law one
+uniformizer down: an odd number of identical leading residues cannot
+cancel. It contains the odd-binomial layer, the linear coefficient, and
+every coefficient at `N ≤ 16`. An even `|I|` is the same sum multiplied
+by the fixed unit `u = 2 λ^{-N/2}`, taken to the order at which those
+powers of `u` first differ. That difference was nonzero in the one
+computed case. Identifying it with a coefficient on the quotient group
+is the step that would let the induction pass `N = 16`.
+
 **The general conjecture, WUP-0, WUP-p and the prize remain open.**
