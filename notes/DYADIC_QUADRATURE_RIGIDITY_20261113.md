@@ -2642,3 +2642,54 @@ bound; its content grows with the rotation multiplicity.
 **28.2-28.3 are proved over every field containing mu_N. Combining blocks
 with different rotation sets, the characterisation of small k(A), WUP-p and
 the prize remain open.**
+
+## 29. A tropical certificate for k(A), fed by exact 2-adic valuations
+
+Continuation, 2026-11-14. Analytic. Place fence: characteristic 0 (the
+2-adic valuation v = v_pi of Z[zeta_N], pi = 1 - zeta). Input from the peer
+session (proxigap-20, scratch, not yet banked, reported 2026-11-14):
+(P4) e_j(T) is not 0 modulo 4 for every pair-free T and every j, exhaustive
+at N = 16 and N = 32, so v(e_j(T)) < N there; and a tie-set formula giving
+v(sum_s zeta^s W_s) exactly from the 2-adic data of polyphase coordinates
+(the case k = m - 1 gives v(e_j(T)) from the integer antipodal imbalances).
+
+### 29.1 The lemma
+
+`[P]` **Tropical determinant.** Let M be a k x k matrix over Z[zeta_N] and
+V = (v(M_(a,b))). If the min-plus assignment problem
+min over permutations sigma of sum_a V_(a, sigma(a)) has a unique minimiser, then
+det M != 0 and v(det M) equals that minimum. Proof: in the Leibniz expansion
+exactly one term has the minimal valuation, and v is non-archimedean.
+
+`[P]` **Corollary (tropical Kruskal rank).** Let A = [e_j(T_l)] as in 28.1 and
+V(A) its valuation matrix. Define kappa_trop(V) as the largest k such that for
+every set of k columns there are k rows on which the assignment problem has
+a unique optimum. Then k(A) >= kappa_trop(V(A)) in characteristic 0, and by
+28.3,
+
+    kappa_trop(V(A)) + k(Fh) <= |J_0| + 1 - c_0
+
+for every family of q classes with a common rotation set inside W of
+effective codimension c_0 >= 1.
+
+### 29.2 How the peer's valuations enter
+
+`[D]` Every entry of V(A) is v(e_j(T_l)), finite for pair-free T_l by the
+peer's target and below N where P4 holds, and computable exactly by the
+tie-set formula from the antipodal imbalances of T_l. Two classes give a
+nonzero 2 x 2 minor on columns j, j' as soon as
+v(e_j(T_1)) + v(e_j'(T_2)) != v(e_j'(T_1)) + v(e_j(T_2)). So k(A) is small only if the
+valuation profiles j -> v(e_j(T_l)) of the classes are "tropically
+collinear" on every small set of columns, a strong combinatorial
+restriction on their 2-adic depths. When the assignment problem has ties,
+the tie-set formula applied to the whole minor (expanded in the polyphase
+basis zeta^s) decides it exactly.
+
+`[D]` Fences. This certifies nonvanishing in characteristic 0 only. A
+unique-minimum certificate does not make a minor a unit times a power of
+pi, so it says nothing at the split prime; there 27.5's 2-power-norm
+certificates (unique live routing) are the available field-free tool, and
+the rest is WUP-p.
+
+**29.1 is proved. Lower bounds for kappa_trop on actual families, block
+combination (28.4), WUP-p and the prize remain open.**
