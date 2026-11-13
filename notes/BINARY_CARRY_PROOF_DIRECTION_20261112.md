@@ -1909,3 +1909,182 @@ clause. No floating-point arithmetic or numerical factor recognition is used.
 **Direction 4 now has an explicit two-generator certificate. Direction 5's
 split-prime norm test is retracted. The general structural proof and the
 prize remain open.**
+
+## 29. A Lagrange resolvent for a fixed pencil: count values, not locators
+
+Continuation, 2026-11-13. This makes the resolvent proposal precise over the
+split field. It is an algebraic certificate framework, NOT a uniform degree
+bound or a prize proof. Harness: `experiments/binary_carry_resolvent_audit.py`
+(stdlib, seconds). The historical inspiration is Lagrange's treatment of
+coincident values of root-functions and the residual equation needed to
+separate them: https://fr.wikisource.org/wiki/Page:Joseph_Louis_de_Lagrange_-_%C5%92uvres,_Tome_3.djvu/383.
+The following constructions and proofs are supplied here in modern notation.
+
+### The finite locator algebra
+
+Let F=F_p with N=2^m dividing p-1, and D=mu_N in F. Fix a locator degree
+s, a coefficient window W, and a pencil Q_u+c Q_w. For a locator
+Q_E(X)=product_{x in E}(X-x), |E|=s, define vectors
+
+    a(E)=coeff_W(Q_E Q_u),    b(E)=coeff_W(Q_E Q_w).
+
+More generally the same construction applies to section 17's admissible
+(S,g) configurations and their window vectors. Let Omega be precisely the
+finite set of configurations under consideration, with any compatibility
+restrictions already imposed. Define A=F^Omega, the algebra of functions
+on configurations, with coordinatewise operations.
+
+`[P]` For all s-subsets of D there is an explicit presentation
+
+    A = F[z_x : x in D] / (z_x^2-z_x for all x, sum_x z_x-s).
+
+The Boolean relations split the algebra into one copy of F for each
+0/1 assignment. Since N<p, the last equation selects exactly s ones,
+not other cardinalities congruent to s modulo p. Thus dim_F A=binom(N,s).
+Locator coefficients are functions in this algebra, obtained by expanding
+product_{x in D}(1-z_x+z_x(X-x)). This presentation retains the selected
+roots and the coefficient window; it does not collapse all locators to
+one fully folded polynomial.
+
+### Select exactly the rank-one incidences
+
+We count the section 17 convention: b(E)!=0 and a(E)+c b(E)=0. Cases
+with a=b=0 are excluded; if another application counts them, they must
+be treated separately since they satisfy every challenge.
+
+Index the window coordinates by h=0,...,w-1. In A put
+
+    delta(t)=t^(p-1),
+    e_h=delta(b_h) product_{l<h}(1-delta(b_l))
+         product_i (1-delta(a_i b_h-a_h b_i)),
+    e=sum_h e_h,
+    C=sum_h e_h (-a_h b_h^(p-2)).
+
+`[P]` Each e_h is a 0/1-valued idempotent. They are mutually orthogonal:
+the nonzero one, if it exists, chooses the FIRST nonzero coordinate of b.
+The last product enforces proportionality of a and b. Hence e is exactly
+the indicator of the admissible incidences, and on those configurations
+C is their unique challenge. Off that set C=0. Fermat's identity justifies
+the inverse formula on the selected patch; no inverse of a zero is taken.
+The formulas are exact but their high polynomial degrees in p are not
+claimed to be an efficient representation.
+
+### The resolvent is a minimal polynomial
+
+`[P]` Work in the selected algebra eA, whose identity element is e.
+Let B_P be the set of DISTINCT challenge values attained on e=1. Then
+
+    R_P(Z)=product_{c in B_P}(Z-c)
+
+is the minimal polynomial of multiplication by C on eA. In particular
+
+    deg R_P = |B_P|,
+    R_P divides Z^p-Z,
+    dim_F span{e,C,C^2,...} = |B_P|.
+
+For an empty selected set use R_P=1 and dimension zero. Proof: evaluation
+at each configuration diagonalises multiplication by C. A polynomial
+annihilates it precisely when it vanishes at each attained challenge.
+Distinct linear factors are coprime, so their product is the minimal
+annihilator. The powers span the functions of the challenge value; a
+Vandermonde matrix on its distinct values has full rank.
+
+The characteristic polynomial instead is
+
+    product_{c in B_P}(Z-c)^(number of configurations producing c).
+
+Its degree counts configurations, not challenges. The minimal polynomial
+removes multiplicities exactly, even when they are divisible by p.
+
+`[P, sufficient certificate]` To prove |B_P|<=B it suffices to construct
+r_0,...,r_B in F, not all zero, with the identity
+
+    r_0 e + r_1 C + ... + r_B C^B = 0 in A.
+
+The coefficients may depend on the fixed pencil; the degree bound must
+hold uniformly over the intended pencil family. This identity can in
+principle be proved in the presented quotient algebra without listing all
+configurations. Merely defining R_P, or computing it by enumerating Omega,
+is NOT a proof of a useful uniform bound. What is missing is a uniform
+construction of a short nonzero recurrence modulo the locator relations.
+
+### How the smooth tower acts on the resolvent
+
+`[P]` Partition D into even and odd exponent cosets D_0,D_1. The locator
+algebra decomposes as
+
+    A_{N,s} = product_i (A_{D_0,i} tensor_F A_{D_1,s-i}),
+
+over feasible i. Each factor records the two child locators, and their
+product is the original Q_E. Transport a,b,e,C to each factor, retaining
+the same fixed pencil and window. If R_i is the selected challenge minimal
+polynomial on that factor, then
+
+    R_P = lcm_i R_i.
+
+Proof: configurations split disjointly by i, but their challenge images
+can overlap. A polynomial annihilates C globally if and only if it
+annihilates C in every factor. The annihilator ideals therefore intersect,
+and intersection in F[Z] is generated by the least common multiple.
+
+This is an exact recursion for DISTINCT challenges. Multiplying the R_i
+would count duplicates. Repeated subdivision gives the analogous rule
+for any finite partition by locator data. Nothing here bounds the degrees
+of the R_i or guarantees enough overlap between their root sets; those
+are the missing estimates. The transported state need not remain a pencil
+of the original simple form after other fold operations.
+
+### Two shortcuts that this formulation rules out
+
+`[X, tested candidate]` Trace moments alone recover the challenge set over
+F_p: false. On A=F_p^p let C=0 and e=1. Every trace Tr(C^k), INCLUDING
+Tr(e) at k=0, is zero in F_p. Yet the challenge set is {0}, and its minimal
+polynomial is Z, not 1. A fibre of size divisible by p disappears from all
+trace moments. Likewise the single operation f/gcd(f,f') is not a general
+squarefree-part algorithm in characteristic p when f has p-th-power
+factors. Use the minimal polynomial or a correct radical computation.
+
+`[P, obstruction to a generic small bound]` Even a one-coordinate window
+can yield N distinct challenges. Take s=1, Q_E=X-x, Q_u=X, Q_w=1, W={1}.
+Then a=-x, b=1, and the challenge is c=x. Therefore
+
+    R_P(Z)=Z^N-1,    deg R_P=N.
+
+This example is not asserted to be in the prize's constrained pencil
+family. It proves that smoothness, splitting, and a short window alone
+cannot supply a bound smaller than N in this general framework. A useful
+prize bound must use its particular degree/rate/distance restrictions.
+
+### Galois descent and finite-field resolvents are different operations
+
+`[P]` Over the split field, for q|N and omega of order q,
+
+    Pi_r f(X)=(1/q) sum_{l=0}^{q-1} omega^(-rl) f(omega^l X)
+             = sum_{k congruent r mod q} f_k X^k.
+
+This follows by a finite geometric sum and extracts coefficient classes
+exactly. It does NOT imply that an evaluated sum U+omega V=0 has U=V=0.
+For example at p=17 the primitive eighth root omega=2 gives -2+omega=0.
+The characteristic-zero quadratic-subfield independence in section 26
+is unavailable in one split component.
+
+To retain the Galois action one must instead keep the full algebra
+
+    Z[zeta_N] tensor F_p = product_{a odd mod N} F_p,
+
+with Galois permuting components. A named-prime zero is a zero in one
+component, not automatically in all components. The locator-algebra
+resolvent above is deliberately defined directly over the chosen field
+and component; it makes no illicit conjugation inference there.
+
+`[T]` The harness exhausts all degree-three locators within 60 seeded
+small pencils at (p,N)=(17,8),(41,8),(97,16), checks the selectors against
+an independent search over all challenges, checks locator splitting,
+constructs the distinct-value resolvent, and verifies its power-span rank.
+It also verifies the degree-N example and the trace-blindness example.
+The split into child challenge sets is checked as a union, equivalent to
+the least-common-multiple rule for their squarefree products.
+
+**The new explicit proof target is a uniformly short recurrence for C in
+the selected locator algebra, using the prize's actual pencil constraints.
+No such degree bound has been proved. WUP-0, WUP-p, and the prize remain open.**
