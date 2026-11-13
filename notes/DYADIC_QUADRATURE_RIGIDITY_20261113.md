@@ -2812,3 +2812,71 @@ beyond 2d, where BC 13 shows the depth itself is not uniformly bounded.
 v(e_j(S)) = d - 2^(v_2(j)) (BC 4), which comes from the Gaussian binomial
 formula; a proof of 30.3 by the q-binomial form of complete sections is the
 natural route (peer's suggestion).
+
+## 31. A complete theorem for progression rotation sets: excess implies isotropy (Krylov form), and the limit of rotation coupling
+
+Continuation, 2026-11-14. Analytic, any field F containing mu_N (in
+particular F_p with N | p - 1). Peer's banked round note section 234
+(commit 18ce5a5e) supplies the class-rank inputs.
+
+### 31.1 The theorem
+
+Setting of 28.1, reindexed j = 0..t: classes T_1, ..., T_q with coefficient
+rows (e_j(T_l))_j spanning a subspace V of F^(t+1), r_A = dim V; rotation by
+zeta^c acts by D^c, D = diag(zeta^j). For a step g let M = ord(zeta^g) and,
+for a residue rho modulo M, let pi_rho be the coordinate projection onto
+{j : j = rho mod M}. Define the H-hull of V, H = <zeta^g>, as
+
+    hull_g(V) = direct sum over rho of pi_rho(V).
+
+`[P]` **Theorem.** If W contains every rotated locator zeta^c T_l with
+c in {c_0, c_0 + g, ..., c_0 + (s-1)g} and l <= q, then
+
+    dim W >= min(dim hull_g(V), r_A + s - 1).
+
+Equivalently: either r_A + s <= dim W + 1, or W contains D^(c_0) hull_g(V), a
+subspace invariant under H, and isotropy holds.
+
+Proof. The rotated rows span D^(c_0)(V + D_g V + ... + D_g^(s-1) V), with
+D_g = D^g = diag(zeta^(gj)). Let K_i = V + D_g V + ... + D_g^i V. If K_(i+1) = K_i then
+K_i is D_g-invariant. D_g is diagonal with eigenvalue zeta^(gj), which depends
+exactly on j mod M, so its invariant subspaces are direct sums over residues
+of subspaces of the coordinate blocks, and the smallest one containing V
+is hull_g(V). So dim K_i grows by at least one per step until it reaches
+hull_g(V), and dim K_(s-1) >= min(dim hull_g(V), r_A + s - 1). Multiplying by the
+invertible D^(c_0) preserves dimensions, and all of it lies in W.
+
+`[P]` **Corollaries.**
+1. If M > t (the step has order larger than the window, e.g. g odd with
+   t < N), every residue block is a single coordinate and hull_g(V) is the
+   coordinate subspace on the union support of the classes. For classes
+   whose union support is all of [0, t] (for instance any family containing
+   a complete section: BC 4 shows e_j(S) != 0 for all j), hull_g(V) is the
+   whole space, so W proper forces r_A + s <= dim W + 1 <= t + 1 - c + 1.
+2. If M <= t, the alternative "W contains hull_g(V)" is the statement that W
+   contains the H-saturation of the classes' coefficient space: the
+   H-invariant mechanism of Conjecture L, now forced rather than assumed.
+3. The inputs are only r_A (an ordinary rank, not a Kruskal rank) and the
+   progression. r_A is bounded below by the peer's certificates: tropical
+   profiles across supports and F_2 flip determinants within a support
+   (round note 234; 30.2 here).
+
+### 31.2 The limit of rotation coupling
+
+`[D]` 28.3, 31.1 and every argument through rotations bound the rotation
+multiplicity s of a family, at most N. The exponential families of
+Conjecture L are exponentially many classes (the H-invariant sets are
+unions of cosets chosen in C(N/M, ...) ways), each with small rotation
+multiplicity. For many classes with s = 1, 31.1 reduces to r_A <= dim W,
+which says nothing about q: q classes can have dependent coefficient rows
+far beyond dim W. Bounding the number of classes is a point count of split
+divisors inside a linear space, and linear algebra on rotations cannot do
+it. The tools that bound class counts are the private-point and shelling
+theorems (19.3, 22.3: combinatorial certificates of independence) and, in
+characteristic 0, the union-middle energy inequality (24.2), whose inverse
+theorem (24.3 [C]) is the missing step. So the structural closing proof of
+Conjecture L needs the inverse energy theorem (or an equivalent count of
+classes), not more rotation coupling.
+
+**31.1 is proved over every field containing mu_N. Conjecture L, its
+inverse energy step, WUP-p and the prize remain open.**
