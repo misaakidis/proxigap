@@ -1429,3 +1429,107 @@ of free orbits of bad configurations.
 
 **The theta mechanism is falsified; orbit counts are Poisson at the
 random-model mean. The prize is not proved.**
+
+## 18. Testing the core of 17.4 on lines: three layers, and the residual is the dimension count
+
+Continuation, 2026-11-14. The claim of 17.4, per line: the distinct bad
+challenges are the structured ones plus a small number of free ones, and a
+degree-type count, not a frequency count, bounds the free ones. Tested
+directly on lines of RS[mu_16, 8] with a = 3 recurrence checks and t = 5
+errors, the horizon cell (C(16,5)/p^2 = 0.46 at p = 97, 0.12 at p = 193).
+Harness: `experiments/dyadic_line_structure_audit.py` (stdlib, under a
+second). Search script: `experiments/dyadic_line_residual_search.py`
+(numpy; about 25 minutes per prime; runs reported below).
+
+Definitions. A line is a pair of syndrome vectors (u, v) in F_p^8. An error
+set T (|T| = 5) is bad at z if K_T(u + z v) = 0 and K_T v != 0, K_T the
+recurrence checks of prod_{x in T}(X - x). T is free if no map
+x -> zeta^c x^(+-1) (the dihedral group) fixes it. Generic lines: the
+Grassmannian Gr(2, 8) has dimension 12 and each incidence has codimension
+a - 1 = 2, so a generic line meets at most 6 error sets; lines through 5
+prescribed incidences (T_i, z_i) are found by linear algebra.
+
+### 18.1 First test: falsified as stated
+
+`[M]` Hill-climbing over lines through 5 prescribed free incidences, to
+maximise the number of distinct bad challenges coming from free sets: the
+maximum is 14 at both p = 97 and p = 193, against at most 3 on 300 random
+lines and a dimension count of 5-6. Equal maxima at two primes point to
+characteristic-0 structure, not accidents.
+
+`[T]` The 14-line found at p = 193 has bad sets: all six 5-subsets of
+S_A = {2,4,7,8,a,f}, all six 5-subsets of S_B = {5,6,7,8,b,d}, and two
+others. Every one has trivial dihedral stabiliser.
+
+### 18.2 The missing layer: hidden codewords (sunflowers)
+
+`[P]` If u and v are syndromes of errors supported on one set S with
+|S| = t + 1, then u + z v is the syndrome of an error on S, and that error
+loses one point exactly at the kill value z_x = -e_u(x)/e_v(x) of section
+14. So every t-subset of S is bad, at the |S| kill values: t + 1 bad
+challenges from free sets. If c is a codeword supported on S_A u S_B
+(here 10 points; it is a degree-7 polynomial vanishing on the other six),
+splitting c = e_A - e_B with e_A on S_A and e_B on S_B gives errors with
+equal syndromes. Doing it twice gives a line with both sunflowers, 2(t+1) =
+12 bad challenges. The harness builds such lines at p = 97 and 193 and
+checks all 12 five-subsets bad, every one free. (A single sunflower gives
+exactly its kill values: 6 at p = 193, 5 at p = 97 where two coincide.)
+
+`[D]` This is the hidden-codeword mechanism of O026 section 118 seen per
+line: a line whose generators lie within t + 1 of L codewords carries
+about L(t+1) bad challenges. It is a list-decoding phenomenon with
+polynomial size, harmless at the prize, where only counts near
+eps* |F| = 2^127 matter. The stabiliser classification of 17.4 missed it,
+because these sets are free.
+
+### 18.3 Second test: the residual
+
+`[M]` Removing bad challenges explained by stabilisers or by sunflowers
+(three or more bad 5-subsets of one 6-set), the search maximises the
+residual:
+
+| p | lambda = C(16,5)/p^2 | residual maximum | final values over restarts |
+|---|---:|---:|---|
+| 97 | 0.46 | 10 | 7: 30, 8: 25, 9: 3, 10: 1 (60 restarts) |
+| 193 | 0.12 | 7 | 6: 26, 7: 13 (40 restarts) |
+
+`[D]` Against the model "5 prescribed incidences plus Poisson(lambda)
+accidents", with about 9,000 lines visited at p = 97 and 6,000 at p = 193,
+the expected maxima are about 5 + 4 to 5 and 5 + 2. The observed values fit.
+A residual line at p = 97 with value 8 has its 5 prescribed sets plus 3
+extras with no common 6-set and distinct challenges.
+
+### 18.4 What the test supports
+
+`[D]` Per line at the horizon cell, the bad challenges split into three
+layers, each with its own counting law:
+
+1. stabiliser structure (dihedral and Klein isotropy): exponential
+   families, counted on quotients by the alphabet law;
+2. hidden codewords (sunflowers): about L(t+1) per line, L the list size of
+   the line's generators at radius t + 1; polynomial;
+3. the residual: the dimension count 2(D-2)/(a-1) of the Grassmannian,
+   plus Poisson(lambda) accidents.
+
+Layer 3 is what a degree bound has to control. The measured maximum is
+the dimension count plus a Poisson tail, with nothing systematic beyond it
+at two primes. The dimension count is a degree statement (how many
+codimension-(a-1) incidences a 2-plane can meet). This supports 17.4's
+claim that the per-line bound is algebraic.
+
+`[D]` Fences. One cell (N = 16, rate 1/2, a = 3), two primes, a local search
+that visits a vanishing fraction of the p^12 lines. A larger residual
+could exist off the search's paths. The sunflower filter (three bad
+subsets of one 6-set) is a heuristic classification, not a proof that the
+removed challenges come from hidden codewords. Nothing here is at the
+prize's scale.
+
+`[C, next]` The degree claim in its first testable form: for every line,
+residual free bad challenges <= floor(2(D-2)/(a-1)) + (accidents), with the
+accidents bounded by a Bezout count at the split prime. Test exhaustively
+at N = 8 (every line is enumerable), then at N = 16 on the lines through
+6 prescribed incidences, which reach the dimension count exactly.
+
+**The core of 17.4 survives in refined form: stabiliser structure plus
+hidden codewords plus a residual at the dimension count. The prize is not
+proved.**
