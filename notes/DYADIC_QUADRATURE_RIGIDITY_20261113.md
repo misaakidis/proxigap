@@ -1533,3 +1533,130 @@ at N = 8 (every line is enumerable), then at N = 16 on the lines through
 **The core of 17.4 survives in refined form: stabiliser structure plus
 hidden codewords plus a residual at the dimension count. The prize is not
 proved.**
+
+## 19. The per-line structure, derived: secant planes, excess intersection, and the private-point theorem
+
+Continuation, 2026-11-14. Analytic, no new computation. It derives the
+three layers of 18.4 and replaces the heuristic sunflower filter by a
+theorem. Place fence: everything holds over any field containing mu_N
+(at the split prime in particular) and uses only that RS[mu_N, k] is MDS.
+
+Notation. C = RS[mu_N, k], D = N - k, t errors, a = D - t >= 2 checks.
+s(x) = (x, x^2, ..., x^D) is the syndrome of a unit error at x; for an error
+set T, V_T = span{s(x) : x in T} (dimension |T| for |T| <= D, by
+Vandermonde). A line is given by received words u', v' with syndromes u, v;
+z is a bad challenge with error set T when u + z v lies in V_T and v does
+not, i.e. u' + z v' = c + e with c in C and supp e = T, while (u', v') has
+no correlated agreement on T.
+
+### 19.1 Bad challenges are secant incidences
+
+`[P]` The points s(x) lie on the rational normal curve of degree D - 1 in
+P^(D-1); V_T projectivises to the (t-1)-plane Pi_T spanned by t of them.
+The bad challenges of the line are the points of the projective line
+P(span(u, v)), parametrised by z, that lie on some Pi_T, excluding lines
+contained in a Pi_T. (Round note 227 states MCA in this language.)
+
+`[P]` Dimension count. Lines meeting a fixed (t-1)-plane form a Schubert
+cycle of codimension (D-1) - (t-1) - 1 = a - 1 in Gr(2, D), which has
+dimension 2(D-2). So a line in general position with respect to r of the
+planes exists only for r(a-1) <= 2(D-2), and a generic line meets at most
+floor(2(D-2)/(a-1)) of them. At N = 16, k = 8, a = 3 this is 6, the value
+used in section 18.
+
+### 19.2 Sunflowers are an excess intersection
+
+`[P]` Let |S| = t + 1. By Vandermonde the t + 1 points s(x), x in S, are
+independent, so Pi_S is a t-plane and the Pi_T, T a t-subset of S, are its
+t + 1 coordinate hyperplanes in the basis s(x). A line L inside Pi_S has
+coordinates c_x(z) = e_u(x) + z e_v(x) and meets the hyperplane Pi_(S - x)
+exactly where c_x vanishes, at the kill value z_x = -e_u(x)/e_v(x) of
+section 14. So L carries the t + 1 kill values (fewer when two coincide),
+which is the computation of 18.2.
+
+`[P]` This is excess intersection, not an accident. The lines in Pi_S form
+Gr(2, t+1), of dimension 2(t-1), and every one of them meets all t + 1 planes
+Pi_(S - x). The expected dimension of lines meeting t + 1 planes in general
+position is 2(D-2) - (t+1)(a-1), which is 0 at (D, t, a) = (8, 5, 3) against
+the actual 8. The excess comes from one linear relation: the t + 1 planes
+all lie in the t-plane Pi_S, so they are not in general position. Every
+excess of this kind is a statement that some planes Pi_T share a span
+smaller than general position allows, which happens exactly when the union
+of their sets is small (at most D points), by Vandermonde.
+
+### 19.3 The private-point theorem
+
+`[P]` **Theorem.** Let z_1, ..., z_m be distinct finite bad challenges of
+one line, with u' + z_i v' = c_i + e_i, c_i in C, T_i = supp e_i, and
+U = T_1 ∪ ... ∪ T_m. If every T_i has a private point (a point in no other
+T_j), then
+
+    m <= max(0, |U| - D) + 2 <= k + 2.
+
+Proof. Let Lambda = {lambda in F^m : sum lambda_i = 0, sum lambda_i z_i = 0}, of
+dimension m - 2 since the z_i are distinct. For lambda in Lambda,
+sum lambda_i (u' + z_i v') = 0, so sum lambda_i e_i = -sum lambda_i c_i is a
+codeword supported in U. The map lambda -> sum lambda_i e_i is injective:
+evaluating at the private point x_i of T_i leaves lambda_i e_i(x_i), and
+e_i(x_i) != 0. Its image lies in the codewords vanishing off U, a space of
+dimension max(0, k - (N - |U|)) = max(0, |U| - D) because C is MDS (any k
+positions are an information set). Hence m - 2 <= max(0, |U| - D).
+
+Nothing in the proof uses the error weight t, the subgroup, or the prime:
+only that C is MDS and that the challenges are distinct.
+
+`[P]` **Corollary (covering dichotomy).** For every line, every subfamily
+of its bad challenges with more than k + 2 members contains a member whose
+error support is covered by the union of the others' supports. Applied
+hereditarily: the bad family of any line has private-point number at most
+k + 2.
+
+`[P]` **The relations that remain are 2-covered.** In general,
+m - 2 = dim K_0 + rank, where rank <= max(0, |U| - D) as above and
+K_0 = {lambda in Lambda : sum lambda_i e_i = 0}. If lambda is in K_0, then at
+every point x the sum over i with x in T_i of lambda_i e_i(x) vanishes, so
+every point of the union of the supports with lambda_i != 0 is covered at
+least twice by them. The three-term relations of K_0 are exactly
+e_3 = (affine combination of e_1, e_2 in the z-parameter): three errors on
+one z-affine pencil alpha + z beta, which is the hidden-codeword (sunflower)
+layer; larger relations are higher-order coverings.
+
+### 19.4 Reading
+
+`[D]` Per line, the bad challenges split exactly as follows.
+
+1. A private part: any family whose supports each have a private point has
+   at most |U| - D + 2 <= k + 2 members. This is the analytic form of layer 3
+   of 18.4, with the constant identified. At N = 16, k = 8 the bound is 10,
+   which is the residual maximum found at p = 97 in 18.3; the theorem says
+   no line can exceed it with private supports.
+2. A covered part: relations sum lambda_i e_i = 0 supported on families
+   that cover every point of their union at least twice. The sunflowers
+   (each point of S lies in t of the t + 1 sets) are the smallest case;
+   the coset, reflection and Klein families of the campaign are covered
+   families of exponential size.
+
+`[D]` Consequence for the prize. k + 2 is polynomial (about N/2), far below
+eps* |F| = 2^127. So every count that matters for safety at the prize comes
+from covered families: families of t-subsets of mu_N in which every
+subfamily of size k + 3 has a member covered by the others. Random-looking
+families of the size that matters cannot occur on any line: a family of
+2^127 sets with independent-looking supports would contain k + 3 sets with
+private points. The open problem is therefore exactly: bound the size of
+covered families of bad supports on one line. This is a structural
+statement (supports that overlap hereditarily, linked by the relations of
+K_0), not a statement about accidents.
+
+`[D]` What it does not give. Coverings can be exponentially large
+combinatorially (all t-subsets of a set of N - a + 1 points have
+private-point number at most k + 2), so the dichotomy does not bound the
+count alone. It moves the problem from "accidents modulo p" to "covered
+families", where the campaign's structured families live and where the
+relations K_0 are linear identities among error vectors that can be studied
+fold by fold. Novelty: the injectivity argument is elementary and close to
+standard MDS rank arguments; I found no statement of the private-point
+bound in the repository (searched for private point, cover-free, union-free
+and covering).
+
+**The secant picture, the sunflower excess and the private-point theorem
+are proved. Bounding covered families is open. The prize is not proved.**
