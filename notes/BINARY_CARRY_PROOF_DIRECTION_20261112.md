@@ -2210,3 +2210,428 @@ full rank 56 of the Schur evaluation matrix at N=8,s=3,p=17.
 
 **The algebraic presentations and progression certificates are proved;
 the uniform elimination-degree bound and the prize remain open.**
+
+## 31. The butterfly as a path network: every minor is a signed sum over dyadic transversals
+
+Continuation, 2026-11-13. Charge: no subfamilies; one device that treats
+every minor of the Fourier matrix at once and uses exactly the two
+hypotheses, the smooth domain and the split prime. Harness:
+`experiments/binary_carry_kernel_symmetry_audit.py` (stdlib, about two
+minutes from the repository root). Scratch census:
+`experiments/binary_carry_kernel_symmetry_census.c`. Novelty relative to the
+literature is unverified; I found no statement of 31.1 or 31.3 in the
+repository (searched for Gale-Ryser, monomial automorphism, stabiliser and
+path-system statements).
+
+Notation as in section 24: N=2^m, M(T,B)=det(zeta^(tb)) for s-subsets T, B
+of Z/N. Everything marked `[P]` in 31.1-31.3 is an identity in Z[X]/(X^N-1)
+or uses only that 1-w is nonzero for a root of unity w != 1 of 2-power order.
+It therefore holds verbatim in F_p with zeta replaced by an element of order
+N, at every split prime.
+
+### 31.1 The transversal expansion
+
+Call a bijection pi: T -> B **transversal** if
+
+    (t - t') (pi(t) - pi(t')) != 0 modulo N    for all t != t' in T,
+
+equivalently v_2(t-t') + v_2(pi(t)-pi(t')) < m. Write Pi(T,B) for the set
+of transversal bijections.
+
+`[P]` **Theorem.**
+
+    M(T,B) = sum over pi in Pi(T,B) of sgn(pi) zeta^(sum_t t pi(t)).
+
+Proof. Leibniz's formula is the same sum over all bijections, so it suffices
+to cancel the others. For 0 <= r <= m call the pair
+(t mod 2^(m-r), b mod 2^r) the level-r cell of the point (t,b). A bijection
+is not transversal exactly when two points of its graph share a cell at some
+level. Given such pi, take the smallest such level r, the smallest cell at
+that level holding at least two points, and the two smallest rows t < t' in
+it; let pi' exchange the images of t and t'. For levels r' <= r the new
+point (t, pi(t')) has the cell of the old (t, pi(t)), because pi(t) and
+pi(t') agree modulo 2^r. For r' >= r it has the cell of the old
+(t', pi(t')), because t and t' agree modulo 2^(m-r). So the occupied cells,
+with multiplicity, are the same at every level, the same (r, cell, t, t') is
+selected for pi', and pi -> pi' is an involution. It reverses the sign, and
+it changes the exponent by (t-t')(pi(t)-pi(t')), a multiple of N. The
+non-transversal terms cancel in pairs.
+
+`[D]` What this is. The cells at level r are the states of the butterfly
+after r stages (section 25: zeta^(tb) = X[t, b mod 2^r] Y[t mod 2^(m-r), b]),
+so the butterfly is a layered network with exactly one path from each row to
+each column, of weight zeta^(tb), and the theorem is the
+Lindstrom-Gessel-Viennot lemma on it: a minor is the signed sum over
+vertex-disjoint path systems. A cell is a box of N points in the N x N grid
+of (row, column) pairs; the m+1 levels are the m+1 dyadic tilings of the grid
+by such boxes. A transversal bijection is a set of s points in T x B, one in
+each row and column, with at most one point in every box: a partial dyadic
+net. On T=B=Z/N these are the (0,m,2)-nets in base 2. In time-frequency
+language no two points may share an uncertainty cell of any shape.
+
+`[P]` **Consequences**, each for every T, B, N at once.
+
+(a) *The support is a tree statement.* Pi(T,B) depends only on the 2-adic
+distances inside T and inside B. It is unchanged by independent affine maps
+t -> ut+a, b -> vb+c (u, v odd), in particular by one-sided dilation (the
+Galois action in characteristic 0), and more generally by any pair of
+bijections preserving v_2 of differences. Only the phases
+sgn(pi) zeta^(sum t pi(t)) see more than the two trees.
+
+(b) *Tree zeros.* If Pi(T,B) is empty then M(T,B)=0 in every ring. A live
+routing in the sense of section 25 exists if and only if Pi(T,B) is nonempty:
+a routing is the sequence of occupied cells of a path system, and one stage
+between two cell sets is block diagonal with invertible 2x2 blocks having no
+zero entry, so it is nonzero exactly when a matching exists.
+
+(c) *One level is Gale-Ryser.* Fix r. A transversal bijection occupies
+distinct level-r cells, with row margins the class sizes of T modulo
+2^(m-r) and column margins the class sizes of B modulo 2^r. So a 0/1 matrix
+with those margins must exist; by Gale-Ryser this is the system of
+inequalities c_1+...+c_k <= sum_j min(r_j, k). Its first member is the
+class-size condition of section 25.
+
+(d) *Parity.* For s >= 2 the number of transversal bijections is even:
+modulo 1-zeta every term is 1 and the matrix has rank one.
+
+(e) *Zeros in characteristic 0.* M(T,B)=0 if and only if the signed
+exponents of Pi(T,B) are antipodally balanced (section 2's criterion on a
+smaller set). Every zero is therefore of exactly one of two kinds:
+a **tree zero** (Pi empty) or a **cancellation zero** (Pi nonempty,
+balanced). The first kind is decided by the two trees; only the second
+involves the phases.
+
+`[T]` (c) is not sufficient, and it is not the class-size condition.
+At N=16, T=B=(0,1,2,4,5,8,9) passes the class-size condition at every level
+and fails Gale-Ryser at level 2 (margins (3,3,1) against (3,3,1)). At N=16,
+T=(0,1,2,4,9), B=(0,1,2,8,10) passes Gale-Ryser at every level and has no
+transversal bijection. This answers Direction 1 of section 25: the Hall
+condition for the two trees is the emptiness of Pi, a matching problem
+across all levels jointly, and level-by-level feasibility is strictly
+weaker from size 5.
+
+### 31.2 The symmetry of the kernel
+
+`[P]` The maps (t,b) -> (ut+a, u^(-1)b+c), u odd, form a group Gamma of
+order N^3/2 (a 2-group), and
+
+    zeta^((ut+a)(u^(-1)b+c)) = zeta^(tb) . zeta^(uct) . zeta^(a u^(-1) b) . zeta^(ac).
+
+So Gamma, with transposition, acts on pairs (T,B) and changes M(T,B) by a
+sign times a power of zeta. The factors are N-th roots of unity and signs:
+all of them lie in F_p at a split prime, and none is lost on reduction.
+
+`[P]` **Rule (S).** Suppose uT+a=T and u^(-1)B+c=B, with permutation signs
+eps_T, eps_B. Then
+
+    (eps_T eps_B - zeta^(s a c + u c sum(T) + a u^(-1) sum(B))) M(T,B) = 0,
+
+so M(T,B)=0 unless the sign equals the phase. Proof: compute
+det(zeta^(g(t) h(b))) once by permuting rows and columns and once by pulling
+out the phases.
+
+`[P]` **Rule (R).** After translating 0 into T and B, let 2^alpha, 2^beta
+be the largest powers of 2 dividing every element of T, of B. Then
+M_N(T,B) = M_(N')(T/2^alpha, B/2^beta) at N' = N/2^(alpha+beta), and the
+minor is zero if two rows or two columns collide modulo N'.
+
+`[T]` Worked case, the first cancellation zero of section 25: N=8,
+T=(0,1,2,5), B=(0,1,3,4). Here 3T+2=T by an even permutation, 3B=B by one
+transposition, and the phase is 1, so M = -M. The minor has 16 transversal
+bijections and four live routings; this one symmetry is why they cancel.
+Section 25's first step for Direction 2 ("write the four terms and exhibit
+the pairing") is answered by rule (S).
+
+`[D]` Rule (S) is not a Galois statement. In characteristic 0 it can be read
+as sigma_u M = M(uT,B) = M(T,uB), but the proof uses only the identity
+zeta^((ut)b) = zeta^(t(ub)) of the kernel, which is why it survives at a
+split prime, where a single component has no Galois action (section 29).
+
+### 31.3 A sound calculus, and how far it reaches
+
+Write (H) for the tree rule "Pi(T,B) is empty". Besides (H), (R) and (S), two rules follow from one butterfly
+stage (section 25), taken on the row side or on the column side:
+
+- `[P]` **(E)** every term has a factor already certified to be zero;
+- `[P]` **(O)** the remaining terms, grouped by the Gamma-classes (with (R)
+  and transposition) of their two factors, cancel inside every group. Terms
+  in one group are a sign and a power of zeta times a common product, so
+  this is a statement about roots of unity only.
+
+Every rule holds in every field of odd characteristic containing zeta. A
+certified zero is a zero at every split prime.
+
+`[T]` Exact census, all pairs (T,B) with 0 in both. The zero test is the
+determinant modulo four split primes of about 31 bits, which is exact
+because their product exceeds the norm bound s^(sN/4); the harness repeats
+sizes <= 4 at N=8, 16 in Z[zeta] and asserts those rows.
+
+| N | size | pairs | zeros | tree zeros | cancellation zeros |
+|---|---:|---:|---:|---:|---:|
+| 8 | 2, 3, 4 | 49; 441; 1,225 | 5; 45; 149 | 5; 45; 117 | 0; 0; 32 |
+| 16 | 2, 3 | 225; 11,025 | 17; 945 | 17; 945 | 0; 0 |
+| 16 | 4 | 207,025 | 18,977 | 17,825 | 1,152 |
+| 16 | 5 | 1,863,225 | 172,025 | 159,225 | 12,800 |
+| 16 | 6 | 9,018,009 | 844,857 | 778,905 | 65,952 |
+| 16 | 7 | 25,050,025 | 2,390,073 | 2,280,313 | 109,760 |
+| 32 | 2, 3 | 961; 216,225 | 49; 12,321 | 49; 12,321 | 0; 0 |
+| 32 | 4 | 20,205,025 | 1,137,569 | 1,114,529 | 23,040 |
+
+Tree zeros that pass Gale-Ryser at every level: none through size 4;
+3,200, 36,864 and 131,712 at N=16 sizes 5, 6, 7. The class-size condition
+and Gale-Ryser first differ at size 7 (2,098,425 against 2,148,601 zeros).
+No rule fires on a nonzero minor anywhere in the census.
+
+How the cancellation zeros are certified:
+
+| N, size | (S) | (E) | (O) | not certified |
+|---|---:|---:|---:|---:|
+| 8, 4 | 32 | 0 | 0 | 0 |
+| 16, 4 | 1,152 | 0 | 0 | 0 |
+| 32, 4 | 23,040 | 0 | 0 | 0 |
+| 16, 5 | 0 | 12,800 | 0 | 0 |
+| 16, 6 | 11,808 | 40,320 | 4,608 | 9,216 |
+| 16, 7 | 0 | 40,768 | 18,816 | 50,176 |
+
+Every cancellation zero of size 4 has exactly 16 transversal bijections and
+is a symmetry zero. Every one of size 5 has 32 and is certified by one
+butterfly stage whose terms all contain a zero factor at conductor 8 (for
+example T=(0,1,2,4,10), B=(0,1,3,4,8) at N=16: the column pair {0,8} leaves
+one term, whose factor is the worked case above).
+So through size 5 at N=16 and size 4 at N=32,
+
+    M(T,B) = 0  if and only if  Pi(T,B) is empty or a symmetry forces it,
+
+possibly after butterfly stages. `[C]` This is the candidate exact form of
+WUP-0 in that range.
+
+`[X]` It is not the exact form beyond. The 9,216 uncertified zeros at N=16
+size 6 are not symmetry zeros at any stage. In each of them one of the two
+expansions has live terms that cancel inside classes of associates (equal up
+to a sign and a power of zeta), without a symmetry relating the factors. The
+smallest instance: T=(0,1,2,3,4,9), B=(0,1,3,5,8,9); on the column side the
+two live terms are
+
+    M_8((0,1,3),(0,1,2)) M_8((0,1,5),(0,1,4))  and
+    M_8((0,1,5),(0,1,2)) M_8((0,1,3),(0,1,4)),
+
+and they cancel through (1-i)^2 = -2i: a multiplicative relation between
+numbers of 2-power norm, not a symmetry. At size 7, of the 50,176
+uncertified zeros, 37,632 are of this kind and 12,544 have live terms that
+cancel only across classes of associates, on both sides. So "cancellation is a symmetry" (Direction 2) is a theorem-shaped
+statement through size 5 and false as stated from size 6; the exception set
+of WUP-0 must also contain unit relations of the kind displayed.
+
+### 31.4 What the whole view gives, and what it does not
+
+`[D]` Gains.
+
+1. One formula for every minor, valid at the split prime, in which the
+   hypothesis "smooth domain" appears as the network and nothing else. The
+   2-adic trees of T and B decide which terms exist; the arithmetic is
+   confined to their phases. This is the separation sections 24 and 25 asked
+   for, and it is exact, not a census regularity.
+2. Direction 1 is settled in form: "no live routing" is "no partial dyadic
+   net in T x B". It is a combinatorial matching problem, decidable without
+   arithmetic, and it is strictly stronger than any single-level count.
+3. Direction 2 has an exact answer in range and a located failure: symmetry
+   accounts for every cancellation zero through size 5, and the first zeros
+   it does not explain are written down.
+4. The link to the line problem is direct. For an agreement set A of size a
+   and u = sum_b u^_b x^b, the coefficient of X^c in the interpolant of u on
+   A is
+
+       u^_c + sum_(b >= a) u^_b . (+-) M(A, ([0,a) minus {c}) + {b}) / M(A, [0,a)),
+
+   by Cramer's rule (this is the hook Schur function already in the campaign's
+   vocabulary, not a new identity). So the window vectors of section 17 are
+   linear in the spectrum of the line with coefficients that are signed sums
+   over transversal bijections of A with an interval carrying one hole and
+   one outlier.
+
+`[D]` Fences.
+
+- Nothing here proves a minor nonzero. The converse of the calculus,
+  "not certified implies nonzero in characteristic 0", contains section 1's
+  conjecture and is open; the census supports it only through size 5.
+- Nothing here bounds the arithmetic zeros at a named prime (section 15's
+  F_97 witness has a nonempty, unbalanced Pi whose phase sum is divisible by
+  a prime above 97). The expansion says where such a zero must come from: a
+  relation, modulo the prime, among the at most #Pi phases. It does not
+  count them.
+- No bound on distinct bad challenges for a pencil follows. Item 4 states
+  the problem in the new coordinates; it is not an estimate.
+- The transversal expansion has between 0 and s! terms and is not small in
+  general; at the sizes of the prize it is a structural statement, not an
+  algorithm.
+
+`[C, next targets]`
+(i) A Hall theorem for partial dyadic nets: decide emptiness of Pi(T,B)
+from the two trees by an explicit deficiency condition (Gale-Ryser at every
+level is the first layer; the size-5 example shows a joint condition is
+needed).
+(ii) The exact exception set for cancellation zeros: symmetry, butterfly
+stages, and the unit relations of 31.3; test at N=32 size 5 and N=64 size 4.
+(iii) Use (a): since Pi is invariant under independent tree isometries of
+rows and columns while the phases are not, average or compare the phase sum
+over that group. A zero that persists under a one-sided dilation is a
+characteristic-0 zero; one that does not is arithmetic. This is the form in
+which the split prime can be separated from the structure for a whole
+family of minors at once.
+
+**The transversal expansion, the tree-zero criterion and rules (R), (S),
+(E), (O) are proved. The classification of cancellation zeros is exact only
+in the stated range. WUP-0, WUP-p, the general conjecture and the prize
+remain open.**
+
+## 32. Symmetric functions, the binomial theorem and a coincidence theorem, adapted
+
+Continuation, 2026-11-13. Charge: take symmetric polynomials, the binomial
+theorem and the classical inequalities, and adjust them to the problem; look
+for the series identity or necessary condition that the smooth domain and the
+split prime supply. Harness: `experiments/binary_carry_coincidence_audit.py`
+(numpy; about four minutes from the repository root). Place fence for 32.2:
+archimedean, characteristic 0. Nothing here is a statement at a named prime.
+
+### 32.1 The geometric series: one identity, three readings
+
+The two hypotheses give exactly one product formula: the domain is all the
+roots of a binomial,
+
+    prod over x in mu_N of (1 - x z) = 1 - z^N,
+
+so 1/(1 - z^N) = 1 + z^N + z^(2N) + ... turns every product over a subset
+into a product over its complement.
+
+`[P]` (a) For any subset T of mu_N, h_k(T) = (-1)^k e_k(complement of T) for
+k < N, and k -> h_k(T) is N-periodic up to that sign pattern. (This is the
+relation set of section 30 read as a series.)
+
+`[P]` (b) For pair-free T, let H2 be the set of zeta^(2v) over the classes v
+modulo d that T does not meet. Then for 0 <= j < N
+
+    e_j(T) = sum over b of h_(j-2b)(T) h_b(H2).
+
+Proof: E_T(z) prod_T (1 - x z) prod_(H2) (1 - y z^2) =
+prod_T (1 - x^2 z^2) prod_(H2) (1 - y z^2) = 1 - z^N, because the squares of
+T and H2 together are mu_d. For a complete section S there are no holes and
+h_j(S) = e_j(S): E_S(z) E_S(-z) = 1 - z^N, each of the 2^d sections is a
+square root of the binomial in this sense.
+
+`[P]` (c) Moment form. For independent standard exponential variables,
+h_k(x) = E[(sum x_i xi_i)^k]/k! (the multinomial theorem and
+E[xi^a] = a!). With (b),
+
+    e_j(T) = E[Z^j] / j!,    Z = sum over t in T of xi_t zeta^t
+                                 + sum over holes v of lambda_v zeta^v,
+
+where lambda_v is a difference of two exponentials (a Laplace variable).
+Every line of section 20 carries a random real weight: one-signed where T
+has a point, symmetric where it has a hole.
+
+`[D]` The classical inequality here is Hunter's: h_(2k) > 0 on nonzero real
+vectors, which is (c) with Z real. It does not extend as it stands. Z^j is a
+harmonic polynomial of the weights, so its mean over any measure symmetric
+on every line vanishes; that is e_j of the empty set, 0 for 0 < j < N. All
+positivity must come from the one-signed lines. (c) is weighted nonvanishing
+(section 20) with a canonical measure, and it shows what an inequality has to
+do: bound a harmonic moment on an orthant away from zero. No such bound is
+proved here.
+
+`[T]` (b) is checked in Z[zeta] for every pair-free T and every j < N at
+N = 8, 16 (648 and 104,976 instances).
+
+### 32.2 A coincidence theorem for blocks
+
+e_j is symmetric and affine in each variable. For such polynomials there is
+a classical theorem that replaces a cluster of points by one point.
+
+`[P, classical: Grace-Walsh-Szego]` If Phi(y_1,...,y_n) is symmetric and
+multiaffine and y_1,...,y_n lie in a closed disc or closed half-plane C,
+then Phi(y_1,...,y_n) = Phi(xi,...,xi) for some xi in C.
+
+`[P]` **Two-block theorem.** Let T = T_1 + T_2 (disjoint, sizes n_1, n_2)
+and let D_1, D_2 be closed discs or half-planes containing the roots of
+T_1, T_2. Put
+
+    J(rho) = sum over a of C(n_1,a) C(n_2,j-a) rho^a = [z^j] (1+rho z)^(n_1) (1+z)^(n_2).
+
+If e_j(T) = 0 then one of the following holds:
+D_1 meets rho D_2 for some root rho of J; or 0 is in D_2 and j > n_1; or 0 is
+in both.
+
+Proof. Apply the coincidence theorem to the variables of T_1, with T_2
+fixed, then to those of T_2:
+
+    e_j(T) = [z^j] (1 + xi_1 z)^(n_1) (1 + xi_2 z)^(n_2)
+           = sum over a of C(n_1,a) C(n_2,j-a) xi_1^a xi_2^(j-a),
+
+with xi_i in D_i. This is the binomial theorem applied to each block. If
+xi_2 != 0 it is xi_2^j J(xi_1/xi_2); if xi_2 = 0 it is C(n_1,j) xi_1^j.
+
+`[T]` The roots of J are real and non-positive for n_1 + n_2 <= 12 (J is a
+Jacobi polynomial; the general statement is classical and not reproved
+here). So a zero forces two blocks to face each other across the origin at
+one of at most min(j, n_1) prescribed ratios of distance.
+
+`[P]` **Corollary (an arc and one point).** Let T minus {x} lie in an arc of
+angle alpha < pi. Then e_j(T) != 0 whenever
+
+    j/(n-j) < cos(alpha/2)    or    (n-j)/j < cos(alpha/2).
+
+Proof: n_2 = 1 gives J(rho) = rho^(j-1) (C(n-1,j) rho + C(n-1,j-1)), with
+roots 0 and -j/(n-j). Take D_1 the closed half-plane cut off by the chord
+of the arc; its points have modulus at least cos(alpha/2), and D_2 = {x}.
+The second inequality is the first for the index n-j, by complement duality.
+The point x is arbitrary, so this is outside the half-plane certificate of
+section 10. Only indices with cos(alpha/2) <= j/(n-j) <= 1/cos(alpha/2)
+remain.
+
+`[T]` Reach of the two-block theorem (floating point with margin 1e-9; all
+odd dilations, all splits into two cyclic blocks each inside an arc shorter
+than a half circle, nine discs per block, complement duality). At N = 16
+there are 1,344 pair-free sets that lie in no open half circle under any
+dilation, the sets section 10 does not reach; they give 7,616 instances
+(T, j). The theorem certifies 3,584 of them. It certifies every index for
+all 64 such sets of size 5, including the five-point obstruction
+{6,8,9,10,15} of section 10, and for no set of size 6, 7 or 8, where it
+reaches only the indices near the ends. Soundness: over every subset of Z/16
+of size at most 6 it certifies none of the 716 actual zeros.
+
+`[D]` What it is and where it stops. The theorem turns any pair-free set
+into a two-point multiset with real multiplicities, the lattice object of
+section 23, and reads off its zeros from a real-rooted polynomial. That is
+the binomial theorem doing work the q-binomial theorem did only for arcs.
+It stops at the middle indices because J has about j roots there, spread
+along the negative axis, and discs around two blocks cannot avoid all of
+them. More blocks give a multiset on more points whose zero set is no
+longer a list of ratios. The single-block form with a one-point block is
+exact but empty: it restates e_j(T) != 0.
+
+### 32.3 Assessment
+
+`[D]` The three devices give three kinds of necessary condition for a zero,
+one per place, and they do not combine yet.
+
+- Geometric series (unramified in form, valid at the split prime): the
+  identity (b). It is exact and loses nothing, so it cannot by itself
+  exclude anything; it moves the signs of T into h(T) and the support into
+  h(H2).
+- Binomial theorem at the ramified place: Lucas and the carries of sections
+  4-13, unbounded in depth (section 13).
+- Binomial theorem at the archimedean place: the two-block theorem, strong
+  at the ends of the index range and for small or clustered sets, empty in
+  the middle.
+
+A zero of a middle coefficient of a large spread-out pair-free set passes
+all three tests as they stand. The missing step is an inequality for the
+harmonic moment in (c) on an orthant, or equivalently a root-location
+statement for the multi-block polynomial that uses that the blocks are
+2-power roots of unity and not arbitrary points of the circle. The second
+form is where the smooth domain can enter an archimedean argument: the
+block centres are then cyclotomic numbers and the forbidden ratios are
+roots of integer polynomials, so a coincidence is an algebraic identity
+that can be tested 2-adically.
+
+**The identities of 32.1 and the two-block theorem are proved. They do not
+prove the general conjecture. WUP-0, WUP-p and the prize remain open.**
