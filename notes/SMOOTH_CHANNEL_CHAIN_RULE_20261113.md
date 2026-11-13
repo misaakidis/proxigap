@@ -402,4 +402,116 @@ Nothing in this section computes `ε_mca`. The decomposition is proved.
 The identification of bad challenges with folded challenges plus one
 minor is not.
 
+## 12. What these properties prove
+
+Two statements are proved here. Both use that the domain is a cyclic
+group of 2-power order, so it has a unique element of order 2 and a
+unique subgroup of each order. The first is the geometric-progression
+case, where the traditional q-binomial theorem applies verbatim because
+the order is longer than the progression. The second is the inductive
+step across that unique subgroup, which closes whenever one side of the
+subgroup is small. The remaining case is named at the end.
+
+`[P]` **An arithmetic progression shorter than the order has every
+coefficient nonzero.** Let `ζ` be a primitive `N`-th root of unity,
+`N = 2^m ≥ 2`, in `C` or in a field whose characteristic does not divide
+the denominators below. For `0 ≤ k ≤ n < N`,
+
+    [n choose k]_ζ = ∏_{0 ≤ i < k} (ζ^n - ζ^i)/(ζ^k - ζ^i).
+
+Each factor is nonzero: `0 < k - i < N` and `0 < n - i < N`, so neither
+`ζ^{k-i}` nor `ζ^{n-i}` equals 1. The q-binomial theorem gives
+
+    ∏_{0 ≤ i < n} (1 + z ζ^{a+i})
+        = ∑_{0 ≤ k ≤ n} z^k ζ^{a k + k(k-1)/2} [n choose k]_ζ.
+
+Every coefficient is a power of `ζ` times a nonzero Gaussian binomial.
+If `n ≤ N/2`, the exponents `a, a+1, ..., a+n-1` span a diameter
+`n - 1 < N/2`, so the set contains no pair differing by `N/2`. Thus
+every pair-free arithmetic progression of this form — in particular
+every interval of length at most half the domain — has `e_k ≠ 0` for
+every `k`. The full group, `n = N`, is the case the same product kills:
+`ζ^N - ζ^i = 1 - ζ^i` vanishes in the numerator as soon as a hole is
+asked for, and that set contains antipodes. The length restriction is
+sharp.
+
+`[P]` **Parity splits as a product, along the unique index-2
+subgroup.** Let `N ≥ 4`, `η = ζ^2`, and let `T` be pair-free. Write
+`A = {t/2 : t ∈ T, t even}` and `C = {(t-1)/2 : t ∈ T, t odd}`. Both are
+pair-free subsets of the unique subgroup of index 2, read on `μ_{N/2}`:
+a difference `N/4` there would be a difference `N/2` in `T`. In the
+polynomial ring,
+
+    ∏_{t ∈ T} (1 + ζ^t z) = P_A(z) · P_C(ζ z),
+
+where `P_A` and `P_C` are the same generating functions for `A` and `C`
+at the root `η`. This is the chain. There is no sum and no choice of
+routing: each exponent has one parity.
+
+`[P]` **In characteristic zero the two sides of the product cannot
+cancel each other.** Let `e_j(A)` and `e_j(C)` be the coefficients of
+`P_A` and `P_C`, lying in `Z[η]`. The coefficient of `z^n` in the
+product is
+
+    ∑_{i+j = n} e_i(A) e_j(C) ζ^j.
+
+Group even and odd `j`. Since `ζ^2 = η` and `{1, ζ}` is a basis of
+`Q(ζ)` over `Q(η)`,
+
+    e_n(T) = U_n + ζ V_n,    U_n, V_n ∈ Q(η),
+
+and `e_n(T) = 0` if and only if `U_n = V_n = 0`. A single nonzero side
+is enough.
+
+`[P]` **If either parity class has size at most 2, every coefficient is
+nonzero, by induction on the conductor.** The base `N = 2` is the
+polynomial `1` or `1 ± z`. If one class is empty, `T` is a pair-free set
+on the half domain and the inductive hypothesis applies. If the odd
+class has size 1 or 2, the odd part of the convolution that produces
+`V_n` has exactly one term: it is a coefficient of `P_A`, nonzero by
+induction, times `e_1(C)` or a root of unity. For size 1, `e_1(C)` is a
+root of unity. For size 2 it is a sum of two roots of unity of order
+`N/2`, which vanishes only if those two are antipodal, and `C` is
+pair-free. Thus `V_n ≠ 0` for every `n` that meets this term, and the
+basis split gives `e_n(T) ≠ 0`. The top coefficient is a product of
+roots of unity. The even class is the same argument after translating
+`T` by 1, which multiplies `e_n` by `ζ^n`.
+
+This is the step that uses characteristic zero in an essential way.
+Over a split prime, `ζ` and `η` lie in the same copy of `F_p` and
+`{1, ζ}` is not a basis of anything. The identity `e_n = U_n + ζ V_n`
+remains true as an equality of field elements, but vanishing of the sum
+no longer forces the two sides to vanish separately. A characteristic-zero
+nonzero value still reduces to a nonzero value at `p` whenever `p` does
+not divide its norm. BC 24 records that from `N = 16` those norms meet
+odd primes, so the reduction step does not make the split-prime
+statement automatic.
+
+`[T]` Every pair-free subset of `μ_8` and of `μ_16` has every coefficient
+nonzero. The check is exact, in the basis `1, ζ, ..., ζ^{N/2-1}` of
+`Z[ζ]`, by multiplying `∏ (1 + ζ^t z)` and recording that no coefficient
+vector is the zero vector. Counts: all `3^{N/2}` sets, 81 at `N = 8` and 6561 at `N = 16`,
+including the empty product. Harness
+`experiments/smooth_channel_coeff_audit.py`.
+
+`[C]` **The remaining inductive step.** Assume the theorem known on
+`μ_{N/2}`, and let both parity classes of `T` have size at least 3.
+Then `P_A` and `P_C` have every coefficient nonzero, and `e_n(T)`
+vanishes only if the two convolutions `U_n` and `V_n` both vanish.
+Those convolutions are no longer single terms. Proving they do not
+vanish is the whole of the remaining characteristic-zero statement.
+The arithmetic-progression theorem is not contained in this step: an
+interval of length `N/2` has both parity classes of size `N/4`, and for
+`N ≥ 16` that is already at least 3, but its coefficients are the
+Gaussian binomials above and do not need the induction.
+
+`[D]` The two proved families are the two ways the smooth tower is
+rigid. An arithmetic progression is a geometric section of the cyclic
+group, and the q-binomial theorem is the Vandermonde product in that
+coordinate. A set with a small parity class is a section that is a leaf
+of the unique subgroup chain, and linear independence over the quadratic
+extension is the basis split of section 6. Every pair-free set is a
+product, along that chain, of these leaves. The product of two leaves of
+size at least 3 is the step the basis split does not evaluate.
+
 **The general conjecture, WUP-0, WUP-p and the prize remain open.**
