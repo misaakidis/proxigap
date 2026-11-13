@@ -2235,3 +2235,96 @@ it is a Parseval-Vandermonde computation.
 
 **24.1-24.2 are proved. The inverse union-middle theorem, Conjecture L,
 WUP-p and the prize remain open.**
+
+## 25. Where the smooth domain and the split prime act: rotation orbits in a rich subspace are Fourier minors
+
+Continuation, 2026-11-14, on the user's point that the smooth domain and
+the split prime supply the mechanism. Analytic. Place fence: over F_p with
+N | p - 1 (the prize setting) and equally in characteristic 0; no
+positivity is used, unlike section 24.
+
+Notation of 24: E_T is the coefficient vector of Lambda_T, indices
+i = 0..t, and Lambda_(T,i) = (-1)^(t-i) e_(t-i)(T). Let I(T) = {i : Lambda_(T,i) != 0}
+be its support (the non-lacunary coefficients).
+
+### 25.1 Rotation is diagonal with distinct eigenvalues in F_p
+
+`[P]` Lambda_(zeta T)(X) = zeta^t Lambda_T(X/zeta), so
+
+    E_(zeta^c T) = Delta^c E_T,     Delta = diag(zeta^(t-i))_(i=0..t).
+
+The eigenvalues zeta^(t-i), 0 <= i <= t, are pairwise distinct because t < N,
+and they lie in F_p because N divides p - 1. This is the split prime at
+work: the rotation group of the smooth domain acts on locator space by a
+diagonal matrix defined over the field itself, with no extension and no
+repeated eigenvalue.
+
+### 25.2 The rotations of one divisor inside W
+
+`[P]` **Theorem.** Let T be a t-subset of mu_N, W a linear subspace of the
+polynomials of degree <= t, and S a set of exponents c with
+Lambda_(zeta^c T) in W. Then
+
+    rank F[S, t - I(T)] <= dim(W ∩ F^(I(T))) <= min(|I(T)|, dim W),
+
+where F[S, J] = (zeta^(c j))_(c in S, j in J) is the submatrix of the Fourier
+matrix of mu_N with rows S and columns J = {t - i : i in I(T)}, and F^(I) is
+the coordinate subspace on I.
+
+Proof. The vectors Delta^c E_T, c in S, all lie in W and in F^(I(T)). Their
+coordinates are (zeta^(c(t-i)) Lambda_(T,i))_(i in I(T)), which is
+F[S, t - I(T)] times the invertible diagonal matrix diag(Lambda_(T,i)). So
+their span has dimension rank F[S, t - I(T)].
+
+`[P]` **Corollaries.**
+
+1. If the Fourier minors with rows S and columns t - I(T) are nonsingular,
+   then |S| <= dim W whenever |S| <= |I(T)|: a codimension-c subspace holds at
+   most t + 1 - c rotations of a non-lacunary divisor.
+2. A proper subspace (c >= 1) cannot contain the full rotation orbit of T
+   unless T is lacunary in the sense |I(T)| <= t + 1 - c: the full orbit spans
+   F^(I(T)), since the full Fourier matrix is invertible. In characteristic
+   0, BC section 1's conjecture (no coefficient of a pair-free set
+   vanishes) says pair-free T are never lacunary; at the split prime,
+   lacunarity is a vanishing of some e_j(T) modulo p.
+3. More rotations of T than dim W in W force a singular Fourier minor
+   F[S, J] with |S| > dim W >= |J|-deficiency, i.e. a vanishing minor of the
+   Fourier matrix of mu_N with |S| rows chosen among the rotations.
+
+### 25.3 What this identifies
+
+`[D]` The two hypotheses act at two separate places, and nowhere else in
+this orbit analysis:
+
+- The split prime makes the rotation group act diagonally over F_p with
+  distinct eigenvalues (25.1), so the span of any set of rotations of a
+  divisor is exactly a Fourier minor of mu_N over F_p (25.2). No
+  conjugation, positivity or lifting is needed: the bound holds at the
+  prize field.
+- The smooth domain (N = 2^m) decides when those minors vanish. At prime
+  order every Fourier minor is nonzero (Chebotarev), so 25.2 would cap
+  rotations of a divisor in W by dim W outright. At 2-power order minors
+  vanish structurally: no transversal bijection (the 2-adic trees of S
+  and J, BC 31.1) or a kernel symmetry (stabiliser, BC 31.2), plus the
+  cancellation zeros of BC 31.3 from size 6. Modulo the split prime they
+  can also vanish accidentally, which is WUP-p.
+
+So Conjecture L restricted to rotation orbits is the window uncertainty
+principle in exactly its campaign form, WUP-0 plus WUP-p
+(`notes/COMPATIBILITY_MATRIX_DYADIC_DESCENT_20261031.md` 18.7), with rows S
+the rotations present and columns the non-lacunary coefficients. The
+structured families are those whose rotation sets S and coefficient
+supports I(T) have 2-adic trees that defeat transversality, and the
+H-invariant families of Conjecture L are the case where S contains a
+subgroup and I(T) lies in one residue class modulo its order (stabiliser).
+
+`[D]` What remains beyond orbits. A general family is a union of partial
+rotation orbits of different classes [T]. 25.2 controls each class
+separately; the classes interact only through the shared subspace W, and
+the total rank is at most dim W but need not split as a sum. Coupling the
+classes is the same coupling problem as in 22.4, now in locator space.
+
+**25.2 is proved, over F_p at the split prime and in characteristic 0. It
+reduces Conjecture L on rotation orbits to the vanishing of Fourier minors
+of mu_N, the WUP of the compatibility note. Coupling across classes,
+WUP-0, WUP-p and the prize remain open.**
