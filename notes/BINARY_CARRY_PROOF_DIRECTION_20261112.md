@@ -2764,6 +2764,14 @@ section 1.
    through the nodes (cosets of mu_M give exact rules for M > K) and
    through the dilations, not through the block centres as 32.3 guessed.
 
+`[M]` The dilation is essential. For six of the sampled complete sections
+at N = 32 (scratch run, grid 2,048, middle coefficient), a certificate
+exists at only 2 to 10 of the 16 odd dilations, always on the side whose
+sign is that of the mean, never on both, and with 17 = 2K+1 support points.
+So the conjecture asks for one good Galois conjugate, not for all, and the
+fraction of good conjugates may shrink with the conductor; that is the
+first thing to measure at N = 64.
+
 `[D]` Fences. The conjecture is at least as strong as section 1's and is
 not proved for any new family. The evidence is two conductors, and at
 N = 32 it is a sample. The criterion is archimedean and says nothing at a
