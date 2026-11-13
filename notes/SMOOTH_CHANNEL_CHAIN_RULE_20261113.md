@@ -1129,3 +1129,88 @@ The first open product is `|C| = 3`, where each side has two terms:
     e_1(C) \, e_{k-1}(A) + η e_3(C) \, e_{k-3}(A).
 
 **The general conjecture, WUP-0, WUP-p and the prize remain open.**
+
+## 21. The two ratios sit at different degrees
+
+Write the two convolutions of §20, for an odd class of size 3, as
+
+    S_k = e_k(A) + η e_2(C) \, e_{k-2}(A),
+    T_k = e_1(C) \, e_{k-1}(A) + η e_3(C) \, e_{k-3}(A).
+
+Both resolvents of degree `k` vanish exactly when `S_k` and `T_k` do.
+The link `e_2(C) = e_3(C) e_1(C^{-1})` makes the two target ratios
+`-η e_2(C)` and `-η e_3(C)/e_1(C)` dependent. The test is whether one
+pair-free product `A` can attain both at the same degree.
+
+`[P]` **The three multipliers are `λ`-units.** Pair-free keeps the three
+pairwise products `η^{c_i+c_j}` in distinct classes modulo the unique
+element of order 2, so `e_1(C)`, `e_2(C)` and `e_3(C)` are sums of one
+or three distinct units. Every unit is congruent to `1` modulo `λ`, and
+an odd count of them remains a `λ`-unit. Multiplying by `η` does not
+change the valuation. A vanishing `S_k` therefore forces
+`v_λ(e_k(A)) = v_λ(e_{k-2}(A))`, and a vanishing `T_k` forces the same
+one step lower.
+
+`[T]` **That weight does not separate the ratios.** On every pair-free
+subset of `μ_16`, the gaps `v_λ(e_k) - v_λ(e_{k-2})` for `2 ≤ k ≤ |A|`
+are
+
+    -6: 384,  -4: 1440,  -2: 4672,  -1: 512,  0: 14416,
+     1: 512,   2: 4672,   4: 1440,   6: 384.
+
+The two valuations agree 14416 times. Both parities agree at the same
+degree, `v_λ(e_k) = v_λ(e_{k-2})` and `v_λ(e_{k-1}) = v_λ(e_{k-3})`,
+5568 times. An equal weight leaves a sum of two `λ`-units free to
+cancel.
+
+`[T]` **The two ratios never cancel at the same degree.** The half group
+is `μ_16`, every pair-free `A` (6561 sets, including empty) against
+every pair-free 3-set `C` (448 sets), every degree from 0 through
+`|A| + 3`. No degree has `S_k = T_k = 0`.
+
+Each ratio does cancel, and only in one place. `S_k = 0` occurs 128
+times, all with `|A| = 8` and `k = 7`. `T_k = 0` occurs 128 times, all
+with `|A| = 8` and `k = 4`. These are the same 64 complete sections —
+one element from each antipodal pair — and on each section the same two
+3-sets. The two 3-sets differ by `8`. Replacing `C` by `C + 8`
+multiplies `e_j(C)` by `(-1)^j`, so `η e_2` is unchanged and both
+factors of `T_k` change sign: the two sets are one kernel. For that
+kernel `S_7 = 0` while `T_7 ≠ 0`, and `T_4 = 0` while `S_4 ≠ 0`.
+
+`[P]` **A complete section satisfies `P(z) P(-z) = 1 - z^{16}`.** Its
+exponents meet every residue class modulo 8 once, so the doubled
+exponents are all the even classes and
+`∏ (1 - η^{2s} z^2) = 1 - z^{16}`. In even and odd degree,
+`E(w)^2 - w O(w)^2 = 1 - w^8`. This is the identity that makes a
+one-sided cancellation possible; below size 8 neither ratio is attained.
+Checked on all 256 sections.
+
+`[P]` **Translation by one swaps the two classes.** For `T ⊂ μ_32`,
+the polynomial of `T + 1` is `P(ζ z)`, so the coefficient of degree `k`
+is multiplied by `ζ^k`. Pair-free is preserved and the parity classes
+are exchanged. Vanishing on an odd class of size 3 is therefore the
+same statement as vanishing on an even class of size 3.
+
+`[T]` **The witness matches the subset-sum coefficient.** Take the
+interval section `A = {0,…,7}` and `C = {2, 12, 7}`. The corresponding
+set in `μ_32` is
+
+    {0, 2, 4, 5, 6, 8, 10, 12, 14, 15, 25}.
+
+In every degree from 0 through 11 the pair `(S_k, T_k)` is the even and
+odd part of the subset-sum coefficient. Degree 4 has `S_4 ≠ 0` and
+`T_4 = 0`. Degree 7 has `S_7 = 0` and `T_7 ≠ 0`. Shifting the set by
+one multiplies that coefficient by `ζ^k`.
+
+`[D]` The missing step is a degree offset, not an absent ratio. On the
+half group of conductor 32 a 3-set kernel meets a coefficient sequence
+only when that sequence comes from a complete section, and then it
+meets the even block at degree `|A| - 1` and the odd block at degree
+`|C| + 1`. Those degrees differ by `|A| - |C| - 2 = 3`, so one block
+survives in each degree. The `λ`-weight cannot see this, because the
+multipliers are units and equal weights are common. The same offset is
+what a proof for a general conductor has to produce. Conductors above
+32, and an odd class of size at least 4, are not reached.
+
+**The general conjecture, WUP-0, WUP-p and the prize remain open.**
+
