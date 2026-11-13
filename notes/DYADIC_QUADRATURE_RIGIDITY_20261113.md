@@ -899,10 +899,33 @@ None of these is developed here.
 
 ### 13.4 Horizon census for minors
 
-`[T]` (to be filled from the background census of BC 31 at N = 32, size 5:
-total zeros, tree zeros, cancellation zeros, and how many cancellation
-zeros are not explained by the rules (S), (E), (O) or by lifting from
-N = 16.)
+`[T]` Exhaustive census of BC 31 at N = 32, size 5, every pair (T, B)
+with 0 in both (990,046,225 pairs; `experiments/binary_carry_kernel_symmetry_census.c`
+split over eight processes, then the rules of
+`experiments/binary_carry_kernel_symmetry_audit.py` on the dumped zeros;
+scratch run of 2026-11-13, several hours):
+
+| | count |
+|---|---:|
+| zeros | 51,697,425 |
+| fail Gale-Ryser at some level | 49,521,425 |
+| pass Gale-Ryser, no transversal bijection (tree) | 640,000 |
+| cancellation zeros (transversals exist) | 1,536,000 |
+| of which certified by one butterfly stage (E) | 1,536,000 |
+| not certified | 0 |
+
+Of the cancellation zeros, 1,126,400 are primitive at conductor 32 (rule R
+does not reduce them) and 409,600 reduce. All are certified by (E): one
+butterfly stage, on the row or column side, leaves only terms with a factor
+that is a zero at conductor 16.
+
+`[D]` Answer at this size: no new kind of zero first appears at N = 32.
+Every size-5 zero at N = 32 is a tree zero or descends in one stage to a
+zero at the horizon N = 16, as at N = 16 itself (BC 31.3, size 5: 12,800
+cancellation zeros, all by (E)). The non-symmetry (associate) cancellations
+of BC 31.3 begin at size 6 at N = 16; whether size 6 at N = 32 contains
+zeros not descending to N = 16 is the next census (about 1.1 x 10^10
+pairs; not run).
 
 **The equivariant interpolation conjecture of 12.5 is retracted with a
 proof of why it cannot reach the aperiodic layer. Quadrature rigidity,
