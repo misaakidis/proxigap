@@ -2088,3 +2088,125 @@ the least-common-multiple rule for their squarefree products.
 **The new explicit proof target is a uniformly short recurrence for C in
 the selected locator algebra, using the prize's actual pencil constraints.
 No such degree bound has been proved. WUP-0, WUP-p, and the prize remain open.**
+
+## 30. Hidden variables, symmetric locators, and the binomial base cases
+
+Continuation, 2026-11-13. This records the intervening discussion and
+supplies proofs for the locator algebra used below. Harness:
+`experiments/binary_carry_symmetric_locator_audit.py` (stdlib, under a second).
+These are exact presentations, not a new uniform counting bound.
+
+### A quadratic hidden-variable system
+
+`[P]` Fix 1<=s<N and monic unknown polynomials Q,H of degrees s,N-s.
+The coefficient equations
+
+    Q(X)H(X)=X^N-1
+
+are quadratic and describe exactly the s-subsets of mu_N when N|p-1.
+Indeed X^N-1 is split and squarefree, so Q chooses s distinct roots and
+H is its unique complement. The scheme is reduced: its tangent equation
+H deltaQ+Q deltaH=0, with deg(deltaQ)<s, deg(deltaH)<N-s, implies Q divides
+deltaQ because gcd(Q,H)=1; hence both variations are zero. The finite
+solution scheme therefore consists of binom(N,s) reduced F_p points.
+
+For a fixed pencil, the window functions a_i(Q),b_i(Q) are affine-linear
+in the coefficients of Q. On the patch where b_h is the first nonzero
+coordinate, introduce an inverse variable t and impose
+
+    a_i(Q)+c b_i(Q)=0 for all i,
+    t b_h(Q)=1,    b_l(Q)=0 for l<h.
+
+These equations remain quadratic, independently of p. They replace the
+Fermat-power selectors of section 29 without changing the incidences.
+Every selected Q determines c,t uniquely, so the patch algebra is again
+finite, reduced and split. If J_h is this ideal, then
+
+    J_h intersect F_p[c] = (R_h(c)),
+
+where R_h is the product over distinct challenges on the patch; the full
+resolvent is lcm_h R_h. An identity expressing a nonzero low-degree
+polynomial in c as a combination of the equations would certify a bound.
+Low degree of the INPUT equations does not bound elimination degree sharply.
+
+`[D, literature]` Hiding c and eliminating the other variables is the
+hidden-variable resultant strategy; compare Bhayani, Kukelova and Heikkila,
+https://arxiv.org/abs/2007.10100. Here the required certificate is an exact
+finite-field ideal identity, not a numerical eigenvalue estimate. A raw
+resultant may retain multiplicities or extraneous factors; the elimination
+ideal or minimal polynomial is the precise object.
+
+### Eliminate H using symmetric functions
+
+Write Q=X^s-e_1 X^(s-1)+...+(-1)^s e_s and define h_k by
+
+    sum_{k>=0} h_k z^k = 1/(1-e_1 z+e_2 z^2-...+(-1)^s e_s z^s).
+
+`[P]` The locator algebra has the presentation
+
+    A_{N,s}=F_p[e_1,...,e_s]/(h_{N-s+1},...,h_{N-1},h_N-1).
+
+Proof. Reverse the factorisation QH=X^N-1. Its left first factor is
+1-e_1 z+...+(-1)^s e_s z^s, so the reversed H is
+(1-z^N) sum h_k z^k. Requiring degree at most N-s forces the stated s
+relations. Conversely define reversed H=sum_{k=0}^{N-s}h_k z^k.
+The relations and the recurrence defining the h_k make its product with
+the reversed Q exactly 1-z^N. Thus this is elimination of H as a scheme,
+not just a necessary condition on point values. It reduces variables at
+the cost of increasing equation degrees.
+
+`[D, established connection]` This is the standard Grassmannian quantum
+cohomology presentation with quantum parameter q specialised to
+(-1)^(s+1), then base-changed to F_p. The usual final relation is
+h_N+(-1)^s q. Schur multiplication may therefore be calculated with the
+quantum Pieri/Giambelli rules. References: Buch,
+https://arxiv.org/abs/math/0106268, and Rietsch's root-of-unity viewpoint,
+https://arxiv.org/abs/math/0112022. This is an identification with existing
+mathematics, not a newly discovered ring or a claimed positivity theorem
+for arbitrary root configurations modulo p.
+
+### An elementary proof of the Schur basis at the split prime
+
+`[P]` A basis of A_{N,s} is given by s_lambda for partitions lambda inside
+an s by (N-s) rectangle. This can be proved here without quantum geometry.
+Let F=(x^b) have rows x in mu_N and columns 0<=b<N; it is invertible.
+The matrix of all s by s minors is the matrix of wedge^s F, also invertible.
+Its columns are indexed by exponent subsets B={b_1<...<b_s}, equivalently
+by lambda_i=b_{s+1-i}-(s-i). Divide each row by its nonzero Vandermonde
+minor with columns {0,...,s-1}. The entries become the Schur evaluations
+s_lambda(x_E), by the alternant formula. Row rescaling preserves rank,
+so these binom(N,s) functions form a basis of the locator algebra.
+This proof works directly in every field containing N distinct roots.
+
+`[D]` This gives a concrete basis for the multiplication and window
+operators. Its size is still binom(N,s). To improve the resolvent bound
+one must control the challenge-generated subspace AFTER restricting to
+the actual pencil incidence; the full Schur basis alone supplies no gain.
+
+### What the two binomial theorems prove
+
+`[P, existing mechanism]` In characteristic zero, reduction modulo
+1-zeta sends E_T(z) to (1+z)^|T|, so an odd binomial coefficient
+binom(|T|,j) certifies e_j(T)!=0. When the binomial coefficient is even,
+this reduction says nothing about subsequent carries. It is the first
+digit of sections 4-8, not a closing argument.
+
+`[P]` If the roots form a geometric progression a,a q,...,a q^(n-1),
+where q has order L and n<L, the Gaussian binomial formula gives
+
+    e_j=a^j q^(j(j-1)/2)
+        product_{r=1}^j (1-q^(n-j+r))/(1-q^r).
+
+All exponents in these factors lie between 1 and n<L, so every factor
+is nonzero, including at a split prime preserving the order L. This
+certifies each progression block. For unions of blocks the convolution
+of their elementary coefficients can still cancel; no assertion that
+blockwise nonvanishing survives convolution is made.
+
+`[T]` The harness checks all 788 locators of sizes 1,2,3 at (p,N)=(17,8),
+(97,16), including QH, the homogeneous relations and reconstruction of H.
+It checks 170 Gaussian coefficient formulas on proper initial arcs and
+full rank 56 of the Schur evaluation matrix at N=8,s=3,p=17.
+
+**The algebraic presentations and progression certificates are proved;
+the uniform elimination-degree bound and the prize remain open.**
