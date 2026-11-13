@@ -1,0 +1,4 @@
+{"test":"controls","antipodal_zero":true,"one_block_zero":true}
+{"N":32,"lexicographic":0,"proposals":900000,"accepted":74603,"mixed_one_block_zero":5736,"both_zero":0,"minimum_energy":2,"min_j":4,"min_T":[15,30,5,17,12,26,19,18],"rescue_j":6,"rescue_T":[31,28,9,13,20,1,30,27,19,18,23,5],"rescue_energy":32}
+{"N":64,"lexicographic":0,"proposals":900000,"accepted":41346,"mixed_one_block_zero":76,"both_zero":0,"minimum_energy":4,"min_j":4,"min_T":[50,30,21,27,23,61,22,14],"rescue_j":4,"rescue_T":[23,48,18,39,19,54,42,21],"rescue_energy":12}
+{"N":128,"lexicographic":0,"proposals":900000,"accepted":20602,"mixed_one_block_zero":4,"both_zero":0,"minimum_energy":6,"min_j":4,"min_T":[113,58,110,16,107,15,101,40],"rescue_j":4,"rescue_T":[113,58,116,16,107,15,101,40],"rescue_energy":6}

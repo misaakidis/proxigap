@@ -1,0 +1,4 @@
+{"test":"controls","antipodal_zero":true,"one_block_zero":true}
+{"N":32,"lexicographic":2,"proposals":300000,"accepted":1501,"mixed_one_block_zero":0,"both_zero":0,"minimum_energy":40,"min_j":7,"min_T":[17,2,19,21,22,23,8,25,10,27,12,29,30,15],"rescue_j":0,"rescue_T":[],"rescue_energy":0}
+{"N":64,"lexicographic":2,"proposals":300000,"accepted":619,"mixed_one_block_zero":0,"both_zero":0,"minimum_energy":2232,"min_j":15,"min_T":[33,34,3,37,6,7,8,9,42,43,44,13,14,47,16,49,18,51,20,21,54,55,24,57,58,59,60,29,62,63],"rescue_j":0,"rescue_T":[],"rescue_energy":0}
+{"N":128,"lexicographic":2,"proposals":300000,"accepted":1197,"mixed_one_block_zero":0,"both_zero":0,"minimum_energy":3901864,"min_j":31,"min_T":[65,66,3,69,6,7,72,73,74,11,12,77,78,15,16,81,82,19,84,85,22,87,24,25,90,27,92,29,30,31,32,97,34,35,36,37,38,103,40,41,42,43,108,109,110,47,112,49,114,51,52,117,54,55,120,121,58,123,124,125,126,63],"rescue_j":0,"rescue_T":[],"rescue_energy":0}
