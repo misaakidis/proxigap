@@ -2880,3 +2880,26 @@ classes), not more rotation coupling.
 
 **31.1 is proved over every field containing mu_N. Conjecture L, its
 inverse energy step, WUP-p and the prize remain open.**
+
+### 31.3 The energy inequality averaged over Galois: a statement about integers
+
+`[P]` For a multiset M of roots of unity and an index j let
+imb_j(M) = (c_r - c_(r+d))_(r<d), where c_r counts the j-submultisets with
+exponent sum r modulo N. By BC 2 the mean of |sigma(e_j(M))|^2 over the N/2
+complex embeddings sigma is ||imb_j(M)||^2. Apply 24.2 to each conjugate family
+(sigma maps the family to its dilate inside sigma(W), of the same dimension)
+and average; by Cauchy-Schwarz the mean of the squared left sides is at least
+the square of their mean. So, for a family D of t-subsets whose locators lie
+in W,
+
+    ( sum_(T in D) Ebar_T )^2  <=  dim W . sum_(T, T' in D) ||imb_t(T ⊎ T')||^2,
+    Ebar_T = sum_(j=0..t) ||imb_j(T)||^2.
+
+`[D]` Every quantity is a nonnegative integer computed from subset-sum
+distributions, so the inverse theorem of 24.3 can be posed purely
+combinatorially: a family whose pairwise middle-index imbalance energies of
+unions are, on average, a 1/dim W fraction of its self-energies must
+concentrate on H-invariant sets. Peer's round note 235 (commit 4444a4db)
+proves the ruler law (q-factorial elementary divisors of the flip module)
+for complete supports; that is a 2-adic statement and enters only through
+r_A in 31.1, not through this energy.
