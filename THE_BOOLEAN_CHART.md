@@ -469,6 +469,8 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **2-adic profile calculus (round note §234; `o026ys`) `[P]`+`[T]`+`[X]`:** the valuation of a polyphase sum is `2^k·(least block valuation) + L(tie set)`, so ties between residue classes never cancel; mod-4 nonvanishing of pair-free coefficients holds at `N ≤ 32` and fails from `N = 64`; below the hole threshold profiles depend only on the hole tree (two holes: `2^u(2^{v_2(j+1)} − 1)`); the flip module's invariant depths are the ruler partial sums. The prize is not proved.
+
 - **Spin-1 character form of the field half (round note §233; `o026yr`) `[P]`+`[T]`+`[C]`:** at rung 8193 the coordinate line needs no nonzero odd `F` of degree `≤ n − a` with `F³ = F` on `μ_n`; the count is the mean of `∏(1 + 2cos θ)` over the dual code, the fold is a Clebsch–Gordan step, size-based certificates stop at ratio 1.284 against the answer's 1.256, and a proof needs 72 % of square-root cancellation (Conjecture P₇₂). The prize is not proved.
 
 - **Dirichlet-kernel relations (round note §232; `o026yq`) `[P]`:** a ratio of class sines is a shifted Dirichlet kernel, so size-1 compatible relations are at most `h(h−1) = 2^{12}` per sum, under (D0)'s `2^{14.9}`. What remains of (D0) is relations of size `≥ 2`, which need an inverse theorem for long kernels on structured sums. The prize is not proved.

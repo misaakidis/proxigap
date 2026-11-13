@@ -1,3 +1,12 @@
+## 2026-11-14 — 2-adic profile calculus for pair-free coefficients (round note §234, harness `o026ys`; joint with dyadic note §§28–30): exact tie-set valuation formula; mod-4 nonvanishing true at `N ≤ 32`, false from `N = 64`; two-hole profile law; flip module = ruler partial sums
+
+**Do not repeat:**
+- finite-digit (mod 4, mod 8) uniform closings of the pair-free conjecture (two-hole family reaches `2d` at `N = 64`; BC 13 reaches `3d`);
+- tropical (valuation-profile) certificates inside one support (profiles coincide below the hole threshold);
+- reading the flip-module rank `~2d/log₂ d` as a cap on `k(A)`: it caps second-order certificates only.
+
+**Next:** prove the ruler law (q-Vandermonde elementary divisors); identify the fourth-hole invariant (tie-set parity at the tied depth); in the dyadic note's framework, control complete-section families through their rotation sets `k(F_S)`. The pair-free conjecture, Conjecture L and the prize are not proved.
+
 ## 2026-11-14 — The field half in spin-1 character form (round note §233, harness `o026yr`): the coordinate line at rung 8193 is the tripotent statement; size-based certificates stop at constraint/freedom 1.284 against the answer rung's 1.256; a proof needs 72 % of square-root cancellation
 
 **Do not repeat:**
