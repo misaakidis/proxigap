@@ -2635,3 +2635,140 @@ that can be tested 2-adically.
 
 **The identities of 32.1 and the two-block theorem are proved. They do not
 prove the general conjecture. WUP-0, WUP-p and the prize remain open.**
+
+## 33. The middle coefficient is real: a positive quadrature criterion
+
+Continuation, 2026-11-13, on the step left open in 32.3. Harness:
+`experiments/binary_carry_quadrature_audit.py` (numpy and scipy; about one
+minute from the repository root). Place fence: archimedean, characteristic 0.
+The criterion below is proved; that it always applies is a conjecture.
+
+### 33.1 Why the two-block theorem stops in the middle
+
+For T with angles theta_t = 2 pi a_t / N and n = |T| put
+
+    G(phi) = prod over t of sin((phi - theta_t)/2).
+
+`[P]` G is real and changes sign exactly at the points of T. Writing
+1 + x_t e^(i phi) = 2 cos((phi + theta_t)/2) e^(i(phi + theta_t)/2) in
+E_T(e^(i phi)) and shifting phi by pi,
+
+    e_j(T) = (unit) 2^n (1/2pi) integral of G(phi) e^(-i f phi) d phi,    f = j - n/2.
+
+So e_j(T) = 0 says that the real function G is orthogonal to cos(f phi) and
+to sin(f phi): two real equations. For n = 2j the frequency is 0 and there
+is one equation,
+
+    e_(n/2)(T) = 0   if and only if   the mean of G over the circle is 0,
+
+equivalently the sum of cos(pi (eps . a)/N) over sign vectors eps with
+sum(eps) = 0 vanishes. The middle coefficient is a real number up to a
+known unit (complement duality), its zero set has codimension one, and the
+ratio test of 32.2 has nothing to grip: for S in an open half circle and n
+odd, |e_j(S)| = |e_(j-1)(S)| at j = (n+1)/2 identically. This is the central
+obstruction of section 27 in one line.
+
+### 33.2 The criterion
+
+`[P]` **Positive quadrature.** Let K = max(j, n-j) and V(phi) =
+G(phi) cos(f phi + psi) for some phase psi. Suppose a measure mu >= 0 on the
+circle integrates every trigonometric polynomial of degree at most K as
+Lebesgue measure does, is carried by {V >= 0} (or by {V <= 0}), and charges
+a point where V != 0. Then e_j(T) != 0.
+
+Proof. V is a trigonometric polynomial of degree n/2 + |f| = K, so its mean
+equals its integral against mu, which is not zero; and the mean of V is the
+real part of e^(i psi) times the Fourier coefficient of G at f.
+
+`[P]` Equal weights on M > K equally spaced nodes are such a measure, for
+every offset. For the middle coefficient the criterion then reads: the
+circle can be cut into M > n/2 equal arcs each containing an even number of
+points of T. On the smooth domain the nodes may be taken as a coset of a
+subgroup, and the hypothesis is a statement about how T sits in the cosets.
+
+`[P, classical moment duality]` For a closed set S, a measure of the
+required kind carried by S exists if and only if no real trigonometric
+polynomial q of degree at most K has q >= 0 on S and negative mean. In the
+middle case S is the union of the n/2 arcs where G >= 0 and the polynomials
+q with the extremal sign pattern are the products G_(T') for T' obtained
+from T by shrinking the arcs where G < 0. So the criterion asks that the
+middle coefficient keep its sign under every such shrinking.
+
+`[P]` **Flip identity.** For every frequency f,
+
+    d/d theta_t of the coefficient of T  =  -1/2 (the coefficient of T with x_t replaced by -x_t),
+
+because the derivative of sin((phi - theta)/2) in theta is
+-1/2 sin((phi - (theta - pi))/2). Moving a point of a pair-free set
+infinitesimally is the same as flipping it to its antipode, which is the
+other choice of section on that line. The sign expansion of section 12 is
+the finite form of this identity.
+
+### 33.3 Evidence
+
+`[M]` (floating point; nodes and weights searched on finite grids; a
+certificate, once found, is rigorous up to the stated margins).
+
+At N = 16, over the 1,344 pair-free sets in no open half circle and every
+j <= n/2 (4,160 instances; the other indices follow by complement duality):
+
+| rule | certified |
+|---|---:|
+| two-block theorem (section 32) | 1,792 |
+| equal weights, M <= 40 | 3,968 |
+| weights by linear programming on the remaining 192 | 192 |
+
+So every pair-free set at N = 16 has a positive quadrature certificate at
+every index, including the middle coefficient of each of the 192 complete
+sections that lie in no half circle, where the two-block theorem certifies
+none.
+
+At N = 32, 12 seeded pair-free sets of each size 6, 8, ..., 16 in no open
+half circle, every j <= n/2 (396 instances): linear programming on 1,024
+grid points and 12 phases certifies 386, namely all 252 with j >= 3,
+including the middle coefficient of every sampled complete section, and all
+but 10 with j = 1, 2 at sizes 14 and 16. Equal weights alone fall off from
+size 12, as they must: the number of equal arcs with even occupancy that a
+generic section admits decays exponentially.
+
+Soundness: equal weights certify none of the 716 zeros among subsets of
+Z/16 of size <= 6; linear programming certifies none of the 212 of size
+<= 5.
+
+`[D]` The ten misses are at the indices where K = n - j is largest and the
+phase and grid resolution matter most; j = 1, 2 are theorems by other means
+(sections 20, 26). I have not determined whether a finer search certifies
+them, so they are recorded as misses.
+
+### 33.4 The target this gives
+
+`[C]` **Positive quadrature conjecture.** For every pair-free subset T of
+the 2-power roots of unity and every index j there are an odd dilation, a
+phase and a measure as in 33.2. By 33.2 this implies the conjecture of
+section 1.
+
+`[D]` What changes.
+
+1. The object to construct is positive. Sections 2-30 tried to exclude a
+   cancellation; this asks to exhibit a measure. A certificate with slack
+   survives small perturbations of T, so the certified configurations form
+   an open set and the task is to show that 2-power pair-free
+   configurations lie in it.
+2. The dual form is a statement about one-parameter motion: the middle
+   coefficient does not change sign while the negative arcs of G shrink.
+   By the flip identity the velocity of that motion is the coefficient of a
+   flipped set. So the conjecture is a monotonicity statement along paths
+   whose derivatives are again records of pair-free sets, which is the
+   shape an induction on the signs of a section needs.
+3. This is where the smooth domain can enter an archimedean argument:
+   through the nodes (cosets of mu_M give exact rules for M > K) and
+   through the dilations, not through the block centres as 32.3 guessed.
+
+`[D]` Fences. The conjecture is at least as strong as section 1's and is
+not proved for any new family. The evidence is two conductors, and at
+N = 32 it is a sample. The criterion is archimedean and says nothing at a
+named prime. Linear programming finds certificates; it does not explain
+them, and no closed-form family of weights is known beyond equal weights.
+
+**The criterion, its dual form and the flip identity are proved. The
+positive quadrature conjecture, WUP-0, WUP-p and the prize remain open.**
