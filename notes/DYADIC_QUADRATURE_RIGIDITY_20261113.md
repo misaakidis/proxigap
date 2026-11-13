@@ -2554,3 +2554,91 @@ for families whose classes admit such a shelling.
 **27.1-27.5 are proved, except the higher-digit description in 27.3
 (stated as a reading). Coupling across classes beyond shellings, WUP-p
 for single coefficients, and the prize remain open.**
+
+## 28. Coupling across rotation classes: a Kruskal-rank theorem
+
+Continuation, 2026-11-14. Analytic. Division of labour (agreed with a peer
+session, 2026-11-14): this note takes Conjecture L for general subspaces W,
+i.e. coupling across rotation classes (27.5 [C, next]); the peer takes the
+coordinate hyperplanes {e_j = 0} and the pair-free core.
+
+Setting: any field F containing mu_N (characteristic 0, or F_p with
+N | p - 1). For a t-subset T and an exponent c, the coefficient vector of
+the rotated locator Lambda_(zeta^c T), reindexed by j = t - i and with the
+fixed column signs (-1)^j dropped, is (e_j(T) zeta^(cj))_(j=0..t) (25.1).
+
+### 28.1 The family matrix is a Khatri-Rao product
+
+`[P]` Let T_1, ..., T_q be t-subsets in distinct rotation classes and S a set
+of exponents such that the sets zeta^c T_l (l <= q, c in S) are distinct and
+their locators all lie in W. Let J_0 be the set of j in [0, t] with
+e_j(T_l) != 0 for some l. Put
+
+    A = [e_j(T_l)]_(l <= q, j in J_0),     Fh = [zeta^(cj)]_(c in S, j in J_0).
+
+The q|S| coefficient vectors form the matrix U whose column j is the
+Kronecker product a_j ⊗ f_j of the j-th columns of A and Fh: U is the
+column-wise Khatri-Rao product A ⊙ Fh.
+
+### 28.2 The Kruskal-rank lemma
+
+For a matrix X let k(X) be its Kruskal rank: the largest k such that every
+k columns are linearly independent (0 if some column is zero).
+
+`[P]` **Lemma (Sidiropoulos-Bro; proof included).** k(A ⊙ Fh) >= min(k(A) + k(Fh) - 1, |J_0|).
+
+Proof. Suppose a combination sum_(j in J') mu_j a_j ⊗ f_j vanishes, with all
+mu_j != 0, |J'| = s <= k(A) + k(Fh) - 1. As a q x |S| matrix this says
+A_J' diag(mu) Fh_J'^T = 0. Sylvester's inequality gives
+0 >= rank(A_J') + rank(Fh_J') - s >= min(k(A), s) + min(k(Fh), s) - s, which is
+at least 1 in each case (s at most both Kruskal ranks; between them; or
+above both, where it is k(A) + k(Fh) - s >= 1). Contradiction. The argument
+is linear algebra over any field.
+
+### 28.3 Theorem (coupling across classes)
+
+`[P]` In the setting of 28.1, let c_0 = |J_0| - dim(W ∩ F^(J_0)), the
+codimension of W on the common coefficient support. If c_0 >= 1, then
+
+    k(A) + k(Fh) <= |J_0| + 1 - c_0.
+
+Proof. The rows of U are supported on J_0 and lie in W, so
+rank U <= |J_0| - c_0 < |J_0|. By 28.2, rank U >= k(U) >= min(k(A) + k(Fh) - 1, |J_0|),
+and the minimum cannot be |J_0|.
+
+`[P]` **Corollary (polynomial unless degenerate).** If the classes are in
+general position (k(A) = min(q, |J_0|)) and the rotation set is
+Fourier-nondegenerate on J_0 (k(Fh) = min(|S|, |J_0|)), then
+q + |S| <= |J_0| + 1 - c_0, so the family has at most
+((|J_0| + 1 - c_0)/2)^2 <= (t + 1)^2/4 members.
+
+### 28.4 What the two degeneracies are
+
+`[D]` An exponential family in W must therefore make k(A) or k(Fh) small.
+
+- k(Fh) small: some k columns of the Fourier submatrix with rows S are
+  dependent, i.e. a Fourier minor of mu_N with rows S vanishes. On the
+  smooth domain this happens structurally exactly as in BC 31: no
+  transversal bijection (2-adic trees) or a kernel symmetry. The extreme
+  case is S a coset of the exponent subgroup of order M: frequencies
+  j, j' with j = j' mod M give proportional columns, so k(Fh) = 1 as soon
+  as J_0 contains two frequencies in one residue class mod M. This is the
+  H-invariant family of Conjecture L. Modulo a split prime the minors can
+  also vanish accidentally (WUP-p); 2-power-norm minors cannot (27.5).
+- k(A) small: some k frequencies carry linearly dependent coefficient
+  columns across the classes, e.g. the classes share a lacunary pattern
+  (a frequency where e_j vanishes on all but few classes) or have
+  proportional coefficient columns. In characteristic 0 for pair-free
+  sets, single zero columns are excluded by the peer's pair-free target;
+  dependent columns across classes are the new, coupled condition.
+
+`[D]` Scope. 28.3 needs a common rotation set S across the q classes. A
+general family is a union of such blocks (group the classes by their
+rotation sets, or pass to common sub-sets of rotations), and the blocks
+interact only through W; combining blocks is the remaining coupling step.
+For single members (|S| = 1) the theorem reduces to the trivial rank
+bound; its content grows with the rotation multiplicity.
+
+**28.2-28.3 are proved over every field containing mu_N. Combining blocks
+with different rotation sets, the characterisation of small k(A), WUP-p and
+the prize remain open.**
