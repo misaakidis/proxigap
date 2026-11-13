@@ -1186,3 +1186,144 @@ as cited in `CONJECTURES_A_B_STRATEGY`).
 
 **Exact identities and a measured decorrelation; no bound. WUP-p, the
 prize and Conjecture B remain open.**
+
+## 16. Level decorrelation: the per-image form is false, the averaged form is a theorem, and where it stops
+
+Continuation, 2026-11-14, on the conjecture of 15.4. Harness:
+`experiments/dyadic_newton_jensen_audit.py` (stdlib, about half a minute).
+Place fence: everything is over F_p with N | p - 1; nothing is
+characteristic 0 except where stated.
+
+Notation. D = mu_N in F_p, h < N, xi in F_p^h, f_xi(x) = sum_{j<=h} xi_j x^j,
+e_p(a) = exp(2 pi i a/p),
+
+    W_xi = sum over x in D of e_p(f_xi(x))        (window Weyl sum),
+    Z_t  = #{A in D : |A| = t, p_1(A) = ... = p_h(A) = 0},
+    omega = max over xi != 0 of |W_xi| / N.
+
+Z_t is the count of 15.2 (for h < p the power-sum and elementary-symmetric
+conditions agree, by Newton's identities).
+
+### 16.1 Retraction of the per-image form
+
+`[X]` 15.4's conjecture asserted G_h(B) = 2^|S| p^(-h') (1 + O(p^(-c))) for
+every non-structured image B. It is false as stated. G_h(B) is a
+non-negative integer, and at the horizon C(N, t) ~ p^h the main term
+2^|S| p^(-h') is below 1 (|S| <= t and 2^t < p^(h/2) there), so for most
+images G_h(B) = 0 against a positive main term, and for the others G_h(B)
+>= 1 is far above it. Equidistribution per image can only hold when
+2^|S| is much larger than p^h', and even then it fails for images whose
+singles are chosen to make one odd polynomial f_xi small on them. What can
+be true is a statement about the sum over images, which is Z_t itself.
+
+### 16.2 The Newton-Jensen formula
+
+`[P]` By orthogonality, Z_t = p^(-h) sum over xi of S_t(xi), with
+S_t(xi) = [u^t] P_xi(u) and P_xi(u) = prod over x in D of (1 + u e_p(f_xi(x))),
+since sum_j xi_j p_j(A) = sum over x in A of f_xi(x). Taking logarithms
+(Newton's identity for the power sums of the unit vectors e_p(f_xi(x))),
+for |u| < 1
+
+    log P_xi(u) = sum over k >= 1 of (-1)^(k+1) u^k W_(k xi) / k,
+
+because sum over x of e_p(f_xi(x))^k = W_(k xi). So the generating function
+of every coefficient is the exponential of a series in Weyl sums of the
+multiples of xi. For xi = 0 it is (1+u)^N; Jensen's formula says the
+geometric mean of |P_xi| over a circle |u| = r < 1 is exactly 1 for every
+xi, so the coefficients of P_xi are small exactly when the Weyl sums are.
+
+The level structure of 15.2 is visible inside W. Splitting
+f_xi = f_odd + f_even with f_even(x) = g(x^2),
+
+    W_xi = sum over y in mu_(N/2) of e_p(g(y)) . 2 cos(2 pi f_odd(w_y)/p),
+
+the Weyl sum of the inherited part one level down, weighted by the odd
+part. Level decorrelation in the averaged sense is the smallness of these
+weighted sums.
+
+### 16.3 Theorem (averaged level decorrelation)
+
+`[P]` Let omega* = max(omega, 1/p) and suppose omega* <= 1/2. Then for every
+0 <= t <= N,
+
+    |Z_t - C(N, t)/p^h| <= exp(1 + omega* N log(e/omega*)).
+
+Proof. By complement (p_j(D) = 0 for 1 <= j <= h < N, so Z_t = Z_(N-t)) take
+t <= N/2. For xi != 0 and r = 1 - omega*, Cauchy's estimate and 16.2 give
+
+    |S_t(xi)| <= r^(-t) max over |u| = r of |P_xi(u)|
+              <= r^(-t) exp(sum over k of r^k |W_(k xi)| / k).
+
+If p does not divide k then k xi != 0 and |W_(k xi)| <= omega N; if p divides
+k then W_(k xi) = N. Hence the exponent is at most
+omega* N log(1/(1-r)) + (N/p) log(1/(1-r^p)). With r = 1 - omega*:
+r^(-t) <= exp(2 omega* t) <= exp(omega* N) (as -log(1-w) <= 2w for w <= 1/2 and
+t <= N/2); log(1/(1-r)) = log(1/omega*); and r^p <= exp(-p omega*) <= 1/e, so
+the last term is at most (N/p) log(e/(e-1)) < 1. Finally
+|Z_t - C(N,t)/p^h| <= p^(-h) sum over xi != 0 of |S_t(xi)| <= max over
+xi != 0 of |S_t(xi)|.
+
+`[P]` An averaged version that does not need a uniform omega: for every
+0 < r < 1 and t <= N/2,
+
+    |Z_t - C(N,t)/p^h| <= e r^(-t) . p^(-h) sum over xi != 0 of exp(log(1/(1-r)) |W_xi|).
+
+Proof: as above, then apply convexity of exp to the weights
+(r^k/k)/log(1/(1-r)) over k with p not dividing k, and use that xi -> k xi
+permutes the nonzero xi. So the count is controlled by one exponential
+moment of the window Weyl sums.
+
+### 16.4 What the Weyl sums are, and the barrier
+
+`[P]` **Gaussian up to order h.** For 1 <= m <= h with m < p,
+
+    p^(-h) sum over all xi of |W_xi|^(2m) = #{(x, y) in D^m x D^m : y is a rearrangement of x} <= m! N^m,
+
+because equal power sums of order 1..m determine a multiset of size m
+(Newton's identities, m < p). This is exactly the moment sequence of a
+complex Gaussian of variance N, up to order h.
+
+`[P]` **Barrier.** If p >= N^2 and 1 <= m <= min(h, N - 1), then
+
+    omega >= (m! N!/(N-m)! / 2)^(1/(2m)) / N   >=   sqrt(m (N - m)/(e N^2)) . 2^(-1/(2m)).
+
+Proof: the sum over xi != 0 of |W_xi|^(2m) is p^h R_m - N^(2m), with
+R_m >= m! N!/(N-m)! the rearrangement count; and N^(2m) <= p^m <= p^h, so
+the maximum of |W_xi|^(2m) over xi != 0 is at least R_m - 1 >= R_m/2.
+
+`[D]` Consequence for the prize. Take m = min(h, N/2). Then
+omega >= sqrt(min(h, N/2)/(2eN)) up to the factor 2^(-1/(2m)), and the error
+in 16.3 is at least exp(c sqrt(hN)) for an absolute c > 0. At the prize,
+h log p is close to log C(N, t) (the horizon), so h is about N H(delta)/log p, a
+fixed fraction of N, and the error exp(Theta(N)) exceeds the main term
+C(N,t)/p^h, which is 2^(margin) with margin a few bits. So 16.3 proves the
+count equals its random model only for
+
+    h log p <= log C(N, t) - omega* N log(e/omega*),
+
+a deficit of order sqrt(hN) nats below the horizon. This is a barrier for
+every argument that bounds |S_t(xi)| one frequency at a time (the triangle
+inequality over xi): with about p^h frequencies, extreme values of W_xi
+are a constant fraction of N. The averaged form of 16.3 does not escape it
+either, since its weight exp(log(1/(1-r)) |W_xi|) is dominated by the same
+extreme values. The harness checks the barrier at (N, p, h) = (8, 97, 2),
+(8, 97, 3), (16, 257, 2): the true omega is 0.95, 0.96, 0.76.
+
+`[D]` What this establishes. Level decorrelation holds, as a theorem, in
+the averaged form and away from the horizon: the count of sets with h
+vanishing power sums is C(N,t) p^(-h) up to an additive
+exp(omega N log(e/omega)), for every N, p, h, t, with omega the maximal
+normalised window Weyl sum over mu_N. With square-root cancellation
+(omega about N^(-1/2)) it would give the count up to exp(O(sqrt(N) log N)),
+an asymptotic threshold delta* = 1 - rho - o(1) for the model line; the
+moment barrier shows that over p^h frequencies square-root cancellation is
+not available uniformly. At the horizon, where the prize is decided to a
+few bits, any proof must use cancellation between frequencies, not bounds
+for each. That is the conclusion `CONJECTURES_A_B_STRATEGY` reached by
+another road ("a single-field proof needs an exact identity, the analogue
+of the theta transformation ... not averaging"); 16.3-16.4 make it a
+theorem about this method.
+
+**Theorem 16.3 and the barrier 16.4 are proved. The per-image conjecture
+of 15.4 is retracted. Level decorrelation at the horizon, Conjecture B and
+the prize remain open.**
