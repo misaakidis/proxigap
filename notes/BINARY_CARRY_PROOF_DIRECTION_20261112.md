@@ -1439,3 +1439,331 @@ behaviour at the named prime is WUP-p. Neither is reached by a tree
 argument; sections 18, 20 and 23 are the available handles on the first.
 
 **WUP-0, the general conjecture and the prize remain unproved.**
+
+## 26. Harmonic analysis, interpolation, and a quadratic Galois descent
+
+Continuation, 2026-11-13. This is an exploratory appendix, not a banked
+numbered campaign result. The identities below are mathematical derivations,
+not Lean proofs. Harness: `experiments/binary_carry_galois_tower_audit.py`
+(stdlib only; about one second from the repository root).
+
+### Harmonic and representation-theoretic targets
+
+`[P, reformulation]` Let c_j(r) count j-subsets of T with sum r modulo
+N=2d. In the integral group ring,
+
+    C_j(X) = [u^j] product_{t in T}(1+u X^t),    X^N=1.
+
+Since Phi_N(X)=X^d+1, the following are equivalent:
+
+    e_j(T)=0;
+    c_j(r)=c_j(r+d) for every 0<=r<d;
+    (1-X^d) C_j(X)=0 in Z[X]/(X^N-1).
+
+Thus the object to preserve through the tower is the antisymmetric
+subset-sum distribution, not merely its support or the number of routings.
+Writing b_r=c_j(r)-c_j(r+d), character orthogonality gives
+
+    (1/d) sum_{a odd mod N} |e_j(zeta^(aT))|^2 = sum_{r<d} b_r^2.
+
+Indeed the average of zeta^(a(r-s)) over odd a is zero for distinct
+r,s in [0,d), and one for r=s. This is section 2's energy identity again;
+it supplies no positivity beyond the sought nonzero vector b.
+
+`[P, reformulation]` Let chi_t be the complex character of C_N taking a
+chosen generator to zeta^t, and V_T be the direct sum of chi_t over T.
+The multiplicity of chi_r in the exterior power wedge^j V_T is c_j(r).
+Consequently
+
+    e_j(T)=0 iff wedge^j V_T is isomorphic to chi_d tensor wedge^j V_T.
+
+Pair-freeness says that V_T has no two constituents exchanged by chi_d.
+The missing representation-theoretic theorem is that its exterior powers
+cannot acquire this twist symmetry. This formulation uses both the cyclic
+2-power group and the exterior-power constraint; arbitrary representations
+can certainly have that symmetry.
+
+### Lagrange interpolation identifies the same missing theorem
+
+`[P]` Put n=|T| and P(X)=product_{t in T}(X-zeta^t). For 0<=j<=n,
+the coefficient of X^(n-j) in P is (-1)^j e_j(T). A singular Fourier
+minor with columns B={0,...,n} minus {n-j} is equivalent to a nonzero
+polynomial supported on B vanishing on all n distinct roots. Its degree
+is at most n, so it must be a nonzero scalar multiple of P. Equivalently,
+the alternant is a nonzero Vandermonde factor times e_j(T), up to the
+ordering sign. Interpolation therefore makes the target exact but does
+not forbid its missing coefficient. The divided differences in section 9
+are another form of the same constraint.
+
+### The useful descent: two independent channels at each field step
+
+`[P]` Assume N>=4, put eta=zeta^2, K=Q(zeta), L=Q(eta), and split the
+exponents by parity:
+
+    A={t/2 : t in T even},
+    C={(t-1)/2 : t in T odd}.
+
+Both A and C are pair-free sets modulo N/2: a difference N/4 downstairs
+would give a difference N/2 upstairs. Write a=|A|, c=|C|, and
+
+    a_l=e_l(eta^A),    c_k=e_k(eta^C),
+
+with out-of-range coefficients zero. The extension K/L is quadratic,
+with involution tau(zeta)=-zeta. Direct coefficient extraction yields
+
+    e_j(T)=U_j + zeta V_j,
+    U_j=sum_{k even} eta^(k/2) a_{j-k} c_k,
+    V_j=sum_{k odd}  eta^((k-1)/2) a_{j-k} c_k.
+
+Therefore
+
+    e_j(T)=0 iff U_j=0 AND V_j=0.
+
+Proof: 1,zeta are linearly independent over L; equivalently apply tau
+and add/subtract. This is stronger bookkeeping than one sum of routing
+terms: cancellation must occur separately in both field channels.
+It still does not prove that either channel survives.
+
+`[P]` This decomposition also splits energy without a cross term. Express
+U_j and V_j in the power basis 1,eta,...,eta^(d/2-1). Their integer
+coordinates are respectively the even and odd coordinates of e_j(T) in
+the zeta basis. Consequently
+
+    energy_K(e_j(T)) = energy_L(U_j) + energy_L(V_j),
+
+where energy is the mean squared magnitude over embeddings, equivalently
+the squared Euclidean norm of these integer coordinate vectors. Neither
+summand has a known uniform positive lower bound in the general case.
+
+### A rigorous reduction: a minimal counterexample needs both parity classes large
+
+`[P]` Suppose the conjecture is true at all smaller conductors. If either
+parity class of T has size at most two, every coefficient of T is nonzero.
+
+Proof. Translation of T by 1 exchanges the parity classes and multiplies
+e_j by zeta^j, preserving nonvanishing. Thus assume c<=2.
+If c=0, the assertion is the lower-conductor assertion for A.
+If c=1 or 2, the odd channel has exactly one possible term:
+
+    V_j=a_{j-1} c_1,    1<=j<=a+1.
+
+The first factor is nonzero by the lower-conductor hypothesis. The second
+is nonzero: for c=1 it is a root of unity; for c=2, a sum of two roots
+vanishes only when they are antipodal, excluded by pair-freeness of C.
+For c=1 this covers every nonconstant coefficient. For c=2 it covers
+all except the top coefficient j=a+2, which is a product of roots and
+hence nonzero. The constant coefficient is one.
+
+`[D]` Thus a hypothetical counterexample at the smallest conductor must
+have at least three even and three odd exponents. This is a necessary
+condition, not a classification or a proof that such a counterexample
+exists. The argument is a structural reduction rather than a claim of
+novelty relative to the campaign's existing low-size certificates.
+
+`[P, low-index check]` The same descent proves nonvanishing at j=2 without
+assuming the general conjecture. If both parity classes are nonempty,
+
+    V_2=a_1 c_1 != 0.
+
+For any nonempty pair-free set at a dyadic conductor, e_1 is nonzero:
+its power-basis coefficients are 0,+1,-1 with at least one nonzero entry.
+If one class is empty, translate if necessary and descend in conductor.
+The conductor decreases strictly until a mixed split is reached; a
+pair-free set of size at least two cannot persist down to conductor 2.
+This recovers the already known safety(2), not a new open-item closure.
+
+### The first unresolved simultaneous equations
+
+`[P]` With c=3 and j=3 the two channels are
+
+    U_3=a_3 + eta a_1 c_2,
+    V_3=a_2 c_1 + eta c_3.
+
+Even assuming every lower-conductor coefficient is nonzero, that does
+not preclude either two-term cancellation, or their simultaneous
+occurrence. The lower coefficients are coupled because each family
+comes from one pair-free set. A closing argument must use that coupling.
+For general c,j there are more terms in both channels.
+
+`[C, precise remaining target]` Prove that U_j and V_j cannot vanish
+simultaneously for pair-free A,C and 0<=j<=a+c. A useful inductive lemma
+must derive this from strictly smaller-conductor information stronger
+than nonvanishing alone (for example a proved restriction on the ratios
+occurring in the displayed equations). Merely naming the equations a
+Galois obstruction, or asserting positivity of their energies, is circular.
+
+### What this says about Direction 2
+
+`[P, limitation]` A fully expanded butterfly routing has weight a signed
+power of 2 times a root of unity. Splitting the integer weight into copies
+and absorbing signs into exponents produces a sum of N-th roots. If that
+sum is zero, its contributions pair antipodally by Phi_N=X^d+1. Such a
+pairing exists for every zero, regardless of its origin. It need not pair
+whole routings of equal weight or arise from local exchanges of input
+row/column pairs. Thus an abstract cancelling involution is insufficient;
+Direction 2 needs a geometric restriction on which pairings are possible.
+
+`[D, clarification to section 25]` Absence of pairs at the original level
+does not mean absence at every descendant level. For example {0,2} is
+pair-free modulo 8 but antipodal after reduction modulo 4. The parity
+split above, which halves exponents after separating parity classes,
+DOES preserve pair-freeness within each child; it is different from this
+plain reduction. Any routing-symmetry proof must specify which operation
+and which level its forbidden pair belongs to.
+
+`[T]` The harness checks all pair-free sets at N=4,8,16 (including the
+empty set), every coefficient: 41,871 exact channel and energy splits,
+including 9,682 single-term odd-channel certificates. Arithmetic is in
+Z[zeta] using integer vectors, with no numerical tolerances. These are
+finite regression checks of the formulas, not evidence of an induction
+step beyond the sparse-parity case proved above.
+
+Place fence: characteristic zero / the ramified 2-power tower. No claim
+here controls reduction at a named split prime or the full all-line census.
+
+**The general non-lacunarity conjecture, WUP-0, WUP-p, and the prize remain
+unproved. The concrete progress is a two-channel descent and its exclusion
+of parity classes of size at most two in a minimal-conductor counterexample.**
+
+## 27. Eliminating a cubic branch: the correlation defect and a ternary quotient
+
+Continuation, 2026-11-13. The objective is to constrain simultaneous
+cancellation in section 26, rather than rename it. The following reduction
+is proved algebraically; novelty relative to the full campaign is unverified.
+It does not close the conjecture. Harness:
+`experiments/binary_carry_cubic_branch_audit.py` (stdlib, a few seconds).
+
+### Eliminate the three roots before estimating anything
+
+Use section 26's notation, with lower conductor M=N/2>=4 and |C|=3.
+Write a_l=e_l(eta^A), c_k=e_k(eta^C), with zero outside their degrees.
+For unit-modulus roots, c_2=c_3 conjugate(c_1), and c_3 conjugate(c_3)=1.
+The two channels at every index are
+
+    U_j=a_j + eta c_2 a_{j-2},
+    V_j=c_1 a_{j-1} + eta c_3 a_{j-3}.
+
+`[P]` Define the correlation defect of A alone by
+
+    D_j(A)=a_j conjugate(a_{j-1}) - a_{j-2} conjugate(a_{j-3}).
+
+There is an exact elimination identity
+
+    D_j(A)=U_j conjugate(a_{j-1})
+           - eta c_3 a_{j-2} conjugate(V_j).
+
+Proof: expand the right side, cancel the terms using
+c_2=c_3 conjugate(c_1), and use |c_3|^2=1. Thus a zero upstairs forces
+D_j(A)=0, independently of the choice of the three roots in C. This is
+an obstruction on the large branch alone, rather than a test over all C.
+
+### The central obstruction survives this elimination identically
+
+`[P]` If a=|A|=2j-3, then D_j(A)=0 for EVERY unit-circle root set A.
+Indeed complement duality gives
+
+    a_j=a_a conjugate(a_{j-3}),
+    a_{j-1}=a_a conjugate(a_{j-2}),    |a_a|=1.
+
+Substitution makes the two products in D_j equal. This is precisely the
+middle coefficient upstairs, since |T|=a+3=2j. Consequently no proof
+based solely on nonvanishing of this defect can settle the middle case.
+
+`[C]` A possible noncentral lemma is D_j(A)!=0 for pair-free A whenever
+3<=j<=a and a!=2j-3. It is stronger than the needed exclusion for a cubic
+branch and is NOT proved here. Even a proof would leave the central case
+and all branches with more than three roots.
+
+`[T]` Exact exhaustive checks: at M=8 all 32 noncentral (A,j) instances
+have nonzero defect; at M=16 all 18,624 do. Central defects vanish as
+proved. `[M]` Seeded samples at M=32 and 64 also give no noncentral zero
+(the harness reports the sample counts). Sampling uses exact integer
+arithmetic; `[M]` refers to coverage, not numerical approximation.
+
+### The exact arithmetic condition left in the middle
+
+`[P]` Assume a_{j-1}!=0 and put q=a_{j-3}/a_{j-1} in Q(eta).
+Define the finite set
+
+    H_3(M) = {eta^r + eta^s + eta^t :
+              r,s,t distinct and pair-free modulo M,
+              r+s+t odd}.
+
+Then there exists a pair-free three-root branch C with U_j=V_j=0
+if and only if
+
+    D_j(A)=0  AND  q belongs to H_3(M).
+
+Here the two parity branches are independent: even roots 2A and odd roots
+2C+1 are pair-free together exactly when each child is pair-free.
+
+Proof of necessity. V_j=0 gives q=-eta^(-1)c_1/c_3. If the roots of C
+have exponents t_1,t_2,t_3 and S=t_1+t_2+t_3, the three summands of q have
+exponents
+
+    y_i = M/2 - 1 + t_i - S modulo M.
+
+Their differences are t_i-t_k, so they remain distinct and pair-free.
+Their sum is 3(M/2-1)-2S, which is odd since M>=4 is a power of two.
+The defect vanishes by the elimination identity.
+
+Proof of sufficiency. Given q=sum_i eta^(y_i) in H_3(M), solve
+
+    2s = M/2 - 3 - sum_i y_i modulo M.
+
+The right side is even, so there are exactly two solutions modulo M,
+differing by M/2. Set c_3=eta^s and x_i=-eta c_3 eta^(y_i).
+The x_i are distinct, pair-free, and their product is c_3 by this equation.
+They define C, with c_1=-eta c_3 q and eta c_2=-conjugate(q).
+Thus V_j=0. Also D_j=0 and a_{j-1}!=0 imply
+
+    a_j=a_{j-2} conjugate(q),
+
+so U_j=0. The two solutions give C and its global antipodal translate.
+This proves the equivalence, including reconstruction, not merely a
+necessary norm or trace condition.
+
+`[D]` In a minimal-conductor counterexample the lower coefficient
+ a_{j-1} is nonzero whenever its index is in range, by minimality. At the
+middle, 3<=j<=a and a=2j-3, the entire cubic-branch question is therefore
+whether this coefficient quotient lies in H_3(M). No unknown branch C
+remains to choose. In power-basis coordinates, membership requires exactly
+three nonzero entries, each +1 or -1, with the corresponding root exponents
+having odd sum. This is an exact sparsity AND integrality target.
+
+`[C, concrete missing lemma]` For a pair-free A of odd size a>=3,
+j=(a+3)/2, with a_{j-1}!=0, prove
+
+    a_{j-3}/a_{j-1} not in H_3(M).
+
+Such a lemma would exclude the middle cubic branch. It is not proved and
+is equivalent to this subfamily of the original problem; the benefit is
+that it is a statement about ONE lower-conductor set and an explicitly
+reconstructible ternary quotient. It is not an assertion that a general
+quotient of adjacent coefficients cannot be sparse.
+
+### Why a quick energy argument is not the missing proof
+
+`[X, tested candidate]` The Galois energies of e_j(A) increase toward the
+middle: false. At M=16, A={3,4,5,7,14} is pair-free and its coefficient
+energies are (1,5,4,4,5,1). Thus monotonicity cannot justify a comparison
+of the quotient's numerator and denominator.
+
+`[P, necessary checks only]` Membership q in H_3(M) implies q is integral,
+has Galois mean squared magnitude 3, and all conjugate magnitudes are at
+most 3. These conditions are weaker than membership. In particular a
+bound on the average numerator energy divided by average denominator
+energy does not bound the average squared quotient: division occurs
+separately in each embedding. No such replacement is used here.
+
+`[T]` The harness checks all 480 pair-free triples at M=8,16: the derived
+quotient triples have odd exponent sum and reconstruct exactly C and -C.
+It checks the elimination identity on 600 seeded pairs of branches at
+M=8,16,32 and the energy counterexample exactly, alongside the defect
+censuses above. These tests validate the algebra and finite evidence;
+they do not establish either missing lemma.
+
+Place fence: characteristic zero. This narrows the first unsolved branch
+of section 26 but gives no bound for the named-prime alignment problem.
+**The middle ternary-quotient exclusion, larger branches, WUP-0, WUP-p,
+and the prize remain open.**
