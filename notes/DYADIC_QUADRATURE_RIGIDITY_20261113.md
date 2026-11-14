@@ -3110,3 +3110,40 @@ symmetric configuration with U.
 
 **32.5 is proved. Part (b) in this form is O026 117(d)'s conjecture at level
 N/2. The prize is not proved.**
+
+### 32.6 Galois doubling of the descent conditions (characteristic 0)
+
+`[P]` Let tau be the automorphism zeta_N -> -zeta_N of Q(zeta_N); it fixes
+Q(zeta_(N/2)). The pair locator Q(w) = prod (1 - u w), u in mu_(N/2), has
+coefficients in Q(zeta_(N/2)), so tau(Q) = Q. Applying tau to the odd-window
+conditions [w^m](Q R_S) = 0 (m in J') gives [w^m](Q tau(R_S)) = 0. Hence
+
+    Q in W(R_S) ∩ W(tau R_S) = W(span{R_S, tau R_S}).
+
+Writing R_S = R^A + zeta_N R^B with R^A, R^B over Q(zeta_(N/2)), this says Q must
+satisfy the window conditions for both channels R^A and R^B (the two-channel
+descent of BC 26, applied to the singles). If R_S and tau(R_S) are not
+proportional, each odd condition becomes two independent conditions on Q.
+The same holds for the even conditions with R_S^even.
+
+`[P]` The exceptional singles are those with tau(R_S) proportional to R_S. They
+include every one-parity S (S inside one coset of mu_(N/2): then R_S lies in
+zeta^epsilon Q(zeta_(N/2))[w]). For |S| = 4, where R_S = e_1(S) + e_3(S) w,
+proportionality is exactly rho(S) = -e_3(S)/e_1(S) in Q(zeta_(N/2)).
+
+`[T], peer (proxigap-20, scratch)` Over all 575,360 pair-free 4-subsets of
+mu_64: rho(S) lies in Q(zeta_32) for 65,408 (11.37%): the 58,240 one-parity
+sets, and 7,168 mixed-parity sets (most common pairwise 2-adic distance
+patterns (1,1,1,2,2,3), (1,1,1,1,2,2), (1,1,1,1,2,3)).
+
+`[D]` Reading. For generic singles the descent doubles the codimension of
+the condition on the pair locator, so zeros with such singles must come
+from a double gap of Q at level N/2, which is Conjecture A one level down.
+Zeros with a single gap need tau-symmetric singles. This is the mechanism
+behind O026 section 214's finding (symmetric singles necessary for the
+dominant sporadic shape), now a characteristic-0 statement for every
+window with an odd condition. Characteristic-0 only: at a split prime there
+is no tau (BC 29).
+
+**32.6 is proved. Classifying the tau-symmetric singles and the remaining
+matching problem are open. The prize is not proved.**
