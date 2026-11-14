@@ -3094,10 +3094,15 @@ an odd (even) window J at level N iff the augmented multiset U ⊎ V_S
 no odd virtual point (V_S empty), which is 32.2; for |S| = 4 there is one,
 -e_3(S)/e_1(S) up to inversion.
 
-`[D]` This is the gap theorem for augmented multisets of O026 section
-117(d) (PRIZE_GRAPH, O2), reached from the opposite direction: there the
-augmented multiset came from a line's structure, here from the singles of
-one error set under the fold. Part (b) of 32.4 is therefore: at level N/2,
+`[D]` This is the shape of the gap theorem for augmented multisets of O026
+section 117(d) (PRIZE_GRAPH, O2), reached from the opposite direction:
+there the augmented multiset came from a line's structure, here from the
+singles of one error set under the fold. One difference: 117(d) takes the
+augmenting multiset D inside Z/2^m (roots of unity), while the virtual
+points V_S are general algebraic numbers. Part (b) needs 117(d) extended to
+algebraic augmenting points of this specific form (roots of the odd part of
+a pair-free locator), and reduces to 117(d) itself only when they are roots
+of unity. Part (b) of 32.4 is therefore: at level N/2,
 the window zeros of U ⊎ V_S, U a set of roots of unity and V_S the virtual
 points of a pair-free S, are structured or absent. Structured cases are
 those where the virtual points are themselves roots of unity completing a
