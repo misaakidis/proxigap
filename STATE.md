@@ -1,3 +1,9 @@
+## 2026-11-14 — `N = 64`, four singles: every odd-window zero needs antipodal pairs at level 32 (round note §237, `o026yu`); pair-free 13-subsets of `μ₃₂` never make a two-column minor vanish
+
+**Do not repeat:** listing codimension-one matches at `N = 64` (hundreds of millions; count only); single-prime zero counts without a second prime.
+
+**Next:** the same census for `|S| = 2, 6` and for the even windows (they involve `R_S^{even}`); the level-32 rigidity of `U` with pairs, which is the next descent step. The prize is not proved.
+
 ## 2026-11-14 — Codimension three removes the sporadic zeros at `N = 32` (round note §236, `o026yt`); energy route retired (dyadic note §31.4–31.5)
 
 **Do not repeat:** energy (`κ²`) inverse theorems as the closing route (sporadic and structured zeros are equally coherent in codimension one).
