@@ -3210,3 +3210,34 @@ Characteristic 0 only (no Galois action at a split prime, BC 29).
 
 **32.8 is proved. Classifying Galois-degenerate layers, the multi-scale
 statement, WUP-p and the prize remain open.**
+
+### 32.9 Two singles at N = 64 (peer), and the six-singles case split
+
+`[P]+[T], peer (proxigap-20, 2026-11-14, scratch)` For |S| = 2, R_S = e_1(S) is
+constant, so the odd window (e_15, e_(2m+1)) holds iff e_7(U) = e_m(U) = 0 at
+level 32. The zeros are exactly (round note 236's level-32 window zeros)
+times 612 = C(18, 2).4, the pair-free S avoiding U's classes: 11,440 . 612,
+28,048 . 612 and 11,440 . 612 for m = 1, 3, 5, none for m = 2, 4, 6 (18 random
+cases verified exactly). The even windows have e_(2m)(T) = q_m + s_1 s_2 q_(m-1)
+with s_1 s_2 in mu_64; since the q lie in Q(zeta_32), a zero needs s_1 s_2 in mu_32
+or q_m = q_(m-1) = 0, and exhaustively over all 723,280 e_7-zeros U neither
+happens: no even-window zeros with two singles. So R(64, J) holds for two
+singles: odd windows structured through level 32, even windows empty.
+Both outcomes were predicted by 32.8.
+
+`[P]` **Six singles, odd windows with two odd conditions.** Put
+r = (e_1, e_3, e_5)(S) and v_k = (q_k, q_(k-1), q_(k-2)) over Q(zeta_32), fixed by tau.
+The conditions are r . v_7 = r . v_m = 0, and by tau also tau(r) . v_7 = tau(r) . v_m = 0.
+
+- If S does not descend (r and tau(r) independent), both lie in the
+  orthogonal complement of span(v_7, v_m), so rank[v_7; v_m] <= 1: two
+  equations on U alone, after which S needs only r . v_7 = 0.
+- If rank[v_7; v_m] = 2, then r is proportional to v_7 x v_m, a point of
+  P^2(Q(zeta_32)), so S must descend (tau r proportional to r).
+
+So the six-singles census splits into a scan of U alone (rank-one
+condition) and a join restricted to descending S, never the full
+U x S product.
+
+**32.9's case split is proved; the six-singles census is the peer's next
+run.**
