@@ -2942,3 +2942,38 @@ the 1/dim W baseline, and tested where dim W is well below t + 1. The peer
 is computing the joint zero set of (e_6, e_7) on 14-subsets of mu_32
 (codimension two), where Conjecture A predicts that almost all zeros are
 structured.
+
+### 31.5 Codimension two: the count follows Conjecture A, the energy does not; the energy route is retired
+
+`[T], peer (proxigap-20, 2026-11-14, to be banked in the round note)` On all
+723,280 zeros of e_7 on 14-subsets of mu_32 (O026 220), with every e_j computed
+exactly:
+
+| window | zeros | antipodal | structured a/b | class c other | sporadic |
+|---|---:|---:|---:|---:|---:|
+| e_7 | 723,280 | 1.58% | 91.46% | 5.50% | 1.45% |
+| e_7, e_1 | 11,440 | 100% | 0 | 0 | 0 |
+| e_7, e_3 | 28,048 | 40.79% | 59.21% | 0 | 0 |
+| e_7, e_5 | 11,440 | 100% | 0 | 0 | 0 |
+| e_7 with e_2, e_4 or e_6 | 0 | | | | |
+
+By reciprocity e_j and e_(14-j) vanish together, so the window (e_7, e_j) is
+the coordinate subspace {e_7 = e_j = e_(14-j) = 0}, codimension three for
+j != 7. The (e_7, e_1) row is a theorem: e_1 = p_1 = 0 forces pair-closure
+(Lam-Leung). Against the measured span dimension of each family, kappa^2
+shows no excess for the surviving structured families (median 0.38-0.60 of
+1/dim span).
+
+`[D]` Conclusions. (i) The count behaves as Conjecture A predicts: every
+sporadic zero and every class-(c) mechanism of the codimension-one window
+disappears once a second coefficient must vanish, leaving antipodal
+closure or the structured classes a/b. (ii) The union-middle energy does
+not see symmetry at any codimension tested, so the inverse energy theorem
+(24.3) is retired as a route; 24.2 and 31.3 remain true inequalities. (iii)
+The closing structural statement to target is a rigidity theorem: the
+joint zeros of two window coefficients (with their reciprocal partners)
+are antipodally closed or lie over a structured configuration one level
+down. It holds exhaustively for the e_7 windows at N = 32 (peer).
+
+**The energy route is retired. Codimension-two rigidity is the target;
+it is not proved.**
