@@ -1,3 +1,7 @@
+## 2026-11-14 — `N = 64`, two singles: window rigidity holds outright (round note §238, `o026yv`)
+
+**Next:** six singles via the case split of dyadic note §32.8 (non-descending `S` need `rank[v_7; v_m] ≤ 1`, a scan over `U` alone; descending `S` are joined against `v_7 × v_m`), at two primes; even windows with four singles. The prize is not proved.
+
 ## 2026-11-14 — `N = 64`, four singles: every odd-window zero needs antipodal pairs at level 32 (round note §237, `o026yu`); pair-free 13-subsets of `μ₃₂` never make a two-column minor vanish
 
 **Do not repeat:** listing codimension-one matches at `N = 64` (hundreds of millions; count only); single-prime zero counts without a second prime.
