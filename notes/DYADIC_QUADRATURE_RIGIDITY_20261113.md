@@ -3042,3 +3042,38 @@ structured description of it; the base cases are finite and exhaustive.
 **32.1 is proved; 32.2 is proved with an exhaustive check at N = 16. The
 induction, Conjecture L at level N/2 for general W(S), WUP-p and the prize
 remain open.**
+
+### 32.4 The induction, stated precisely
+
+Peer's round note 236 (commit 9b14f637, harness `experiments/o026yt_codim_rigidity.py`)
+banks the codimension census; the (e_7, e_5) row at N = 32 is exhaustive
+there. 32.1-32.2 supply its conceptual proof route.
+
+`[P]` For a window J of coefficient indices and a subset T of mu_N with
+pairs U = {y_i^2} (a subset of mu_(N/2)) and singles S, 32.1 gives:
+
+- **No singles (T pair-closed).** All odd e_j(T) vanish and
+  e_(2m)(T) = (-1)^m e_m(U). So T is a zero of J iff U is a zero of the halved
+  even window J/2 = {m : 2m in J} at level N/2. Pair-closed zeros at level N
+  are exactly lifts of zeros one level down.
+- **Nonempty singles.** T is a zero of J iff Q = prod (1 - u w), u in U, lies in
+
+      W_J(S) = {Q : [w^m](Q R_S) = 0 for 2m + 1 in J, [w^m](Q R_S^even) = 0 for 2m in J},
+
+  with R_S != 0 for nonempty pair-free S (Lam-Leung).
+
+`[C]` **Rigidity induction.** Call a window zero at level N structured if it
+is a lift of a structured zero at level N/2 (no singles) or lies in a listed
+symmetric family. Then rigidity R(N, J) follows from
+
+(a) R(N/2, J/2) (the pair-closed part, by the first bullet);
+(b) for every nonempty pair-free S: the split divisors of w^(N/2) - 1 inside
+    W_J(S) are structured or absent (Conjecture L at level N/2 for W_J(S));
+(c) for T with no pairs: the pair-free statement for the window J (the
+    peer's lane).
+
+32.2 is one instance of (b): J = {5, 7, 9}, N = 32, |S| = 2, where W_J(S) forces
+e_2 = e_3 = e_4 = 0 on a 6-subset of mu_16, and there is none.
+
+**The induction is stated; (b) for general S and (c) are the open inputs.
+The prize is not proved.**
