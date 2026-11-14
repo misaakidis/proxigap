@@ -3147,3 +3147,28 @@ is no tau (BC 29).
 
 **32.6 is proved. Classifying the tau-symmetric singles and the remaining
 matching problem are open. The prize is not proved.**
+
+### 32.7 Peer census at N = 64, four singles: every zero goes through pairs one level down
+
+`[T], peer (proxigap-20, 2026-11-14, banking as round note 237)` Exhaustive
+over all 347,373,600 13-subsets U of mu_32 and all 575,360 pair-free 4-sets S
+of mu_64, for the windows (e_15, e_(2m+1), e_(29-2m)), computed modulo a 61-bit
+prime p = 1 mod 64, with 120 sampled zeros verified exactly in Z[zeta_64]:
+
+- No pair-free U has D_m(U) = q_7 q_(m-1) - q_m q_6 = 0 for any m in 1..6, and
+  none has a double gap q_6 = q_7 = 0. A nonzero residue modulo p is a
+  nonzero algebraic integer, so this nonvanishing is exact in
+  characteristic 0 (theorem by exhaustion).
+- The even-m windows (e_5, e_9, e_13) have no U with D_m = 0 at all.
+- The odd-m windows are populated only by U containing antipodal pairs at
+  level 32 (for example m = 3, U = {0,1,2,3,4,5,6,8,9,16,17,20,24},
+  S = {7,11,31,51}, e_15 = e_7 = e_23 = 0 exactly).
+- The zero counts themselves are counts modulo one prime (upper bounds for
+  the characteristic-0 counts, exact for the verified samples); a rerun at
+  a second prime is requested.
+
+`[D]` In the language of 32.4: part (c) never fires in this stratum, and
+every zero passes through pairs at level 32, the next descent step of 32.1,
+where U splits again into level-32 pairs and singles with their own
+virtual points. The recursion of 32.4 is the mechanism the data follow at
+N = 64 for four singles.
