@@ -3163,12 +3163,50 @@ prime p = 1 mod 64, with 120 sampled zeros verified exactly in Z[zeta_64]:
 - The odd-m windows are populated only by U containing antipodal pairs at
   level 32 (for example m = 3, U = {0,1,2,3,4,5,6,8,9,16,17,20,24},
   S = {7,11,31,51}, e_15 = e_7 = e_23 = 0 exactly).
-- The zero counts themselves are counts modulo one prime (upper bounds for
-  the characteristic-0 counts, exact for the verified samples); a rerun at
-  a second prime is requested.
+- The zero counts agree exactly at a second prime
+  p' = 2305843009213692097 = 1 mod 64, so they are exact unless the same
+  accident occurs at both primes. Banked as round note 237 (commit
+  49961a8b, harness `experiments/o026yu_*`, C census
+  `experiments/o026yu_window64_census.c`).
 
 `[D]` In the language of 32.4: part (c) never fires in this stratum, and
 every zero passes through pairs at level 32, the next descent step of 32.1,
 where U splits again into level-32 pairs and singles with their own
 virtual points. The recursion of 32.4 is the mechanism the data follow at
 N = 64 for four singles.
+
+### 32.8 Galois amplification along the layer tower (characteristic 0)
+
+`[P]` By the layer expansion (BC 19), E_T(z) = prod_i E_(S_i)(eps_i z^(2^i)) with
+pair-free layers S_i in mu_(N/2^i) and signs eps_i. For 0 <= r <= m split
+
+    E_T(z) = A_r(z) . B_r(z^(2^r)),   A_r = prod_(i<r) E_(S_i)(eps_i z^(2^i)),   B_r(w) = prod_(i>=r) E_(S_i)(eps_i w^(2^(i-r))),
+
+so B_r has coefficients in Q(zeta_(N/2^r)). Let G_r = Gal(Q(zeta_N)/Q(zeta_(N/2^r))),
+of order 2^r; it fixes B_r. If [z^j](A_r(z) B_r(z^(2^r))) = 0 for j in J, then for
+every sigma in G_r also [z^j](sigma(A_r)(z) B_r(z^(2^r))) = 0. Hence the deep part
+B_r satisfies the window conditions against every element of
+
+    calA_r = span over Q(zeta_(N/2^r)) of {sigma(A_r) : sigma in G_r},
+
+and the number of independent conditions on B_r is multiplied by
+dim calA_r <= 2^r (up to dependences inside the window).
+
+`[P]` r = 1 is 32.6 (A_1 = E_(S_0), B_1 = Q). dim calA_r < 2^r exactly when the
+shallow layers are Galois-degenerate: their product has fewer independent
+conjugates over Q(zeta_(N/2^r)), as for one-parity layers or the descending
+4-sets of 32.6.
+
+`[D]` Reading for rigidity. A window zero must either have Galois-degenerate
+shallow layers, or have deep layers B_r satisfying dim calA_r times as many
+conditions as the window imposes, at every r. Generic shallow layers
+therefore push the problem to ever more constrained deep layers, which is
+the mechanism the N = 64 census of 32.7 shows (no pair-free U; every zero
+through pairs one level down). The base layer statement (r = 0, one layer)
+is the pair-free conjecture; the full statement is a multi-scale
+non-lacunarity for products of pair-free layer polynomials at scales
+1, 2, 4, ..., with exceptions only from Galois-degenerate layers.
+Characteristic 0 only (no Galois action at a split prime, BC 29).
+
+**32.8 is proved. Classifying Galois-degenerate layers, the multi-scale
+statement, WUP-p and the prize remain open.**
