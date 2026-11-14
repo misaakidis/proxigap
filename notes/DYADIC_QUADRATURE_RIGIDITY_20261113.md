@@ -2977,3 +2977,68 @@ down. It holds exhaustively for the e_7 windows at N = 32 (peer).
 
 **The energy route is retired. Codimension-two rigidity is the target;
 it is not proved.**
+
+## 32. Odd-window descent: codimension rigidity at level N is Conjecture L at level N/2
+
+Continuation, 2026-11-14. Harness: `experiments/dyadic_odd_window_descent_audit.py`
+(stdlib, about one second). Exact identities in any field containing mu_N.
+
+### 32.1 The descent identity
+
+`[P]` Write a subset T of mu_N as antipodal pairs {+-y_i} (i <= n_P) and
+singles S, pair-free and in classes disjoint from the pairs. Then
+E_T(z) = prod_i (1 - y_i^2 z^2) . E_S(z), so with
+
+    Q(w) = prod_i (1 - y_i^2 w),     R_S(w) = sum_m e_(2m+1)(S) w^m,     R_S^even(w) = sum_m e_(2m)(S) w^m,
+
+    e_(2m+1)(T) = [w^m](Q . R_S),     e_(2m)(T) = [w^m](Q . R_S^even).
+
+The squares y_i^2 are distinct points of mu_(N/2), so Q is a split divisor
+of w^(N/2) - 1 of degree n_P. (The harness checks the identity on 300 random
+sets at N = 16, 32.)
+
+`[P]` **Reduction.** For a set J' of indices, the T with e_(2m+1)(T) = 0 for
+all m in J' and singles S are exactly the T whose pair locator Q lies in the
+linear subspace
+
+    W(S) = {Q : [w^m](Q R_S) = 0 for m in J'}
+
+of polynomials of degree n_P. So the number of odd-window zeros with a
+given singles set S is |Div_(n_P)(w^(N/2) - 1) ∩ W(S)|, restricted to roots
+outside the squares of S's classes: Conjecture L at level N/2, for a
+subspace determined by S. Odd-window rigidity at level N is a family of
+Conjecture-L instances one level down, indexed by the singles.
+
+`[P]` **The two ends.** If S is empty, every odd coefficient of T vanishes
+(T is pair-closed): the antipodal family. If S is nonempty and pair-free,
+R_S != 0 in characteristic 0: otherwise e_1(S) = 0, which forces S to be
+pair-closed (Lam-Leung). If T is pair-free (no pairs), Q = 1 and the
+conditions are the vanishing of odd coefficients of a pair-free set: the
+peer's pair-free target.
+
+### 32.2 The (e_5, e_7, e_9) window at N = 32, two singles
+
+`[P]+[T]` For |T| = 14 and |S| = 2, R_S is the nonzero constant e_1(S), so the
+conditions m = 2, 3, 4 say e_2(U) = e_3(U) = e_4(U) = 0 for the 6-subset
+U = {y_i^2} of mu_16. No 6-subset of mu_16 has e_2 = e_3 = 0 (exhaustive over
+8008 subsets: 7616 have no vanishing e_1..e_5, 336 have only e_3 = 0, and
+the 56 pair-closed ones have e_1 = e_3 = e_5 = 0). So two singles never give
+a zero of this window. This is one case of the peer's exhaustive
+observation that every (e_7, e_5) zero at N = 32 is antipodal, now explained
+by descent.
+
+### 32.3 What this gives the joint programme
+
+`[D]` The descent turns the codimension rigidity of round note 236 into
+the general-W problem of this note (Conjecture L at level N/2 with
+W = W(S)), so the two halves of the agreed split meet here. For few singles,
+R_S has low degree and W(S) is close to the window condition on Q itself,
+so the recursion is self-similar: a window at level N with s singles
+becomes a window of about the same codimension at level N/2 on the
+pair locator. A proof of rigidity by induction on N would need, at each
+level, either an empty Div ∩ W(S) for nonempty S (as in 32.2) or a
+structured description of it; the base cases are finite and exhaustive.
+
+**32.1 is proved; 32.2 is proved with an exhaustive check at N = 16. The
+induction, Conjecture L at level N/2 for general W(S), WUP-p and the prize
+remain open.**
