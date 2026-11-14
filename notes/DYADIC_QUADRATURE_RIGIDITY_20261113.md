@@ -3077,3 +3077,31 @@ e_2 = e_3 = e_4 = 0 on a 6-subset of mu_16, and there is none.
 
 **The induction is stated; (b) for general S and (c) are the open inputs.
 The prize is not proved.**
+
+### 32.5 The singles become virtual points: descent lands on augmented multisets
+
+`[P]` For nonempty pair-free S, R_S(0) = e_1(S) != 0 (Lam-Leung), so over an
+algebraic closure R_S(w) = e_1(S) prod_k (1 - rho_k w) with
+deg R_S = floor((|S| - 1)/2), and likewise R_S^even(w) = prod_k (1 - sigma_k w)
+(constant term 1). Hence, with Q = prod_(u in U)(1 - u w),
+
+    e_(2m+1)(T) = (-1)^m e_1(S) e_m(U ⊎ V_S),     e_(2m)(T) = (-1)^m e_m(U ⊎ V'_S),
+
+where V_S = {rho_k} and V'_S = {sigma_k} are the virtual points of the singles
+(algebraic numbers, roots of unity only in special cases). So T is a zero of
+an odd (even) window J at level N iff the augmented multiset U ⊎ V_S
+(U ⊎ V'_S) is a zero of the halved window at level N/2. For |S| = 2 there is
+no odd virtual point (V_S empty), which is 32.2; for |S| = 4 there is one,
+-e_3(S)/e_1(S) up to inversion.
+
+`[D]` This is the gap theorem for augmented multisets of O026 section
+117(d) (PRIZE_GRAPH, O2), reached from the opposite direction: there the
+augmented multiset came from a line's structure, here from the singles of
+one error set under the fold. Part (b) of 32.4 is therefore: at level N/2,
+the window zeros of U ⊎ V_S, U a set of roots of unity and V_S the virtual
+points of a pair-free S, are structured or absent. Structured cases are
+those where the virtual points are themselves roots of unity completing a
+symmetric configuration with U.
+
+**32.5 is proved. Part (b) in this form is O026 117(d)'s conjecture at level
+N/2. The prize is not proved.**
