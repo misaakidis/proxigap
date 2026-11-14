@@ -1,3 +1,9 @@
+## 2026-11-14 — Codimension three removes the sporadic zeros at `N = 32` (round note §236, `o026yt`); energy route retired (dyadic note §31.4–31.5)
+
+**Do not repeat:** energy (`κ²`) inverse theorems as the closing route (sporadic and structured zeros are equally coherent in codimension one).
+
+**Next:** prove `e_5 = e_7 = e_9 = 0 ⟹ antipodal` for 14-subsets of `μ₃₂` by the odd-power-sum descent; test codimension-three rigidity at `N = 64` (sampled); identify the mechanism of the 16 608 structured sets of the `(e_7, e_3)` window. The prize is not proved.
+
 ## 2026-11-14 — Ruler law proved for complete supports (round note §235, `o026ys` claim 8); joint status: the structural part reduces to an inverse theorem for the union-middle energy (dyadic note §31)
 
 **Do not repeat:** rotation-only arguments for Conjecture L's exponential families (they bound `s ≤ N`, not the number of classes).

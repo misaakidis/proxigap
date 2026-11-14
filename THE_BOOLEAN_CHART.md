@@ -469,6 +469,8 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Codimension three removes the sporadics (round note §236; `o026yt`) `[T]`+`[X]`:** at `N = 32` the `e_7` zero set has 6.95 % non-structured sets; adding a reciprocal pair `e_j = e_{14−j} = 0` leaves only antipodal and structured sets, and `j = 2, 4, 6` leave none. The energy statistic does not separate the classes, so codimension-three rigidity replaces the energy inverse theorem as the target. The prize is not proved.
+
 - **Ruler law proved (round note §235; `o026ys`) `[P]`:** the flip matrix is a `q`-Vandermonde times a unitriangular matrix, so its elementary divisors are the `q`-factorials `∏(q^m − 1)`. Jointly with the dyadic note §31, the structural part reduces to an inverse theorem for the union-middle energy. The prize is not proved.
 
 - **2-adic profile calculus (round note §234; `o026ys`) `[P]`+`[T]`+`[X]`:** the valuation of a polyphase sum is `2^k·(least block valuation) + L(tie set)`, so ties between residue classes never cancel; mod-4 nonvanishing of pair-free coefficients holds at `N ≤ 32` and fails from `N = 64`; below the hole threshold profiles depend only on the hole tree (two holes: `2^u(2^{v_2(j+1)} − 1)`); the flip module's invariant depths are the ruler partial sums. The prize is not proved.
