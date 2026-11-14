@@ -3213,7 +3213,8 @@ statement, WUP-p and the prize remain open.**
 
 ### 32.9 Two singles at N = 64 (peer), and the six-singles case split
 
-`[P]+[T], peer (proxigap-20, 2026-11-14, scratch)` For |S| = 2, R_S = e_1(S) is
+`[P]+[T], peer (proxigap-20, 2026-11-14; banked as round note 238, commit
+b0a64c4a, harness `experiments/o026yv_two_singles64.py`)` For |S| = 2, R_S = e_1(S) is
 constant, so the odd window (e_15, e_(2m+1)) holds iff e_7(U) = e_m(U) = 0 at
 level 32. The zeros are exactly (round note 236's level-32 window zeros)
 times 612 = C(18, 2).4, the pair-free S avoiding U's classes: 11,440 . 612,
