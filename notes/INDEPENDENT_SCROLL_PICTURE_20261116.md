@@ -439,3 +439,57 @@ the order of the digits (arcs, handled by the rotation), and full rank both ways
 open case and is the meaning to give to "normal". A proximity gap says that contracting one
 factor with a general `(1, z)` does not lower the distance to the code; for the transfer operator
 that is an inequality of Lasota–Yorke type, and nothing here proves it.
+
+## 11. One mechanism behind the three cases: views through a window, and the sumset `T + G`
+
+Harness `experiments/o026zl_sumset_criterion.py` (PASS, about 20 seconds).
+
+`[D]` **The mechanism.** The rotations of the domain preserve the code. Choose a window
+`G ⊂ Z/N` and look at a word through it: at each point `x` record the `|G|` values
+`u(ζ^g x)`, `g ∈ G`. This turns one word into `|G|` *views* and one error set `T` into the
+polluted set `T − G`: a point is clean iff none of its views is in error. Decoding from the
+views is one multivariate interpolation `Q(X, Y_g : g ∈ G)`. Two things decide what it gives.
+
+1. *How the views are tied.* If `G` is a progression with a step of order at least `k`, the views
+   are `P(γ^i X)` and the operator `P ↦ P(γX)` has distinct eigenvalues on the code: the
+   solutions form an affine space of dimension below `|G|` (§4). This is winding. If `G` is a
+   subgroup of order `m`, the operator has `m` eigenvalues, each repeated `k/m` times: the views
+   are the `m` coset components, tied to nothing, and one gets `m` interleaved words at level
+   `N/m` (§6, §10). This is interleaving; its degenerate cases are where coset attacks live.
+   A pencil is the same object with two views that are two independent words.
+2. *How many clean points there are.* `N − |T − G|`.
+
+`[D]` **Why there are three cases.** `|T − G|` is a sumset in the cyclic group `Z/N`. It is at
+least about `|T| + |G|`, and the classical structure theorems say when it can be that small:
+Kneser's theorem (a sumset below `|T| + |G| − 1` is a union of cosets of a non-trivial subgroup),
+Vosper's and Kemperman's (equality is reached by arithmetic progressions with a common
+difference, and by recursive combinations of these with cosets), and Freiman's theorem in
+abelian groups (a set with small sumset sits efficiently inside a subgroup plus a progression,
+a *coset progression*). So an error set is economical to look at through some window exactly
+when it is built from cosets and progressions; these are the two structured cases, and their
+mixtures. A set for which every window is nearly fully polluted is the third case. In `Z/2^n`
+the subgroups form a chain, which is why the coset case is a tower.
+
+`[T]` **Test** (`N = 64`, `k = 4`, `p = 193`, windows of 6 with an odd step chosen to minimise
+`|T − G|`, `D = 11`, 12 trials per case). The planted codeword is recovered exactly when
+`N − |T − G| > D`, in every trial:
+
+| error set | size | least `|T − G|` | recovered |
+|---|---|---|---|
+| an arc | 40 | 45 | 12 of 12 |
+| `μ_4` + an arc of 8 (coset progression) | 32 | 52 | 12 of 12 |
+| two step-5 progressions | 36 | 38 | 12 of 12 |
+| random | 12, 8 | 31–42, 24–31 | 12 of 12 |
+| `μ_8` + an arc of 4 | 32 | 64 | 0 of 12 |
+| eight random cosets of `μ_4` | 32 | 60–64 | 0 of 12 |
+| random | 32 | 57–62 | 0 of 12 |
+
+The two coset-heavy rows fail with progression windows, as they should: their small sumset is
+with a subgroup window, which is the interleaving branch.
+
+`[D]` **What the open case is, in these terms.** A set with large sumset against every window
+(additively expanding, the reverse of Freiman's hypothesis). For such a set no choice of views
+leaves enough clean points, so rigidity cannot come from a window. The experiments of §2, §6 and
+§7 say these sets behave like generic point sets; a proof would have to turn expansion itself
+into independence of the conditions of the bipartite system, the way expansion gives Hall's
+condition with room to spare. That step is not done here.
