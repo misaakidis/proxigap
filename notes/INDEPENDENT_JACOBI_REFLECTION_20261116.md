@@ -26,7 +26,7 @@ digits of `t/N` from the top.
 this reads `2·⟨2^{r−1} t⟩ < N`, i.e. the `r`-th digit of `t` is 0. ∎ (`[T]` at seven `(N, p)`.)
 
 **(b) Boolean operations.** For a Boolean function `φ` of the digits put `𝔞_φ = ∏_{φ(t)=1} 𝔭_t`.
-Then `𝔞_{φ∧ψ} = 𝔞_φ + 𝔞_ψ`, `𝔞_{φ∨ψ} = 𝔞_φ ∩ 𝔞_ψ`, and `𝔞_{¬b_r} … = (J̄_r)`: complex conjugation
+Then `𝔞_{φ∧ψ} = 𝔞_φ + 𝔞_ψ`, `𝔞_{φ∨ψ} = 𝔞_φ ∩ 𝔞_ψ`, and negation is conjugation, `𝔞_{b_r = 1} = (J̄_r)`: complex conjugation
 is `t ↦ N − t`, which flips every digit of an odd `t` above the last. So every window ideal is an
 expression in the `J_r`, `J̄_r` under sum and intersection, read off the ANF of the window's
 indicator. In particular the interval window `t < N/2^r` is `(J_1, …, J_r)`: **the syndrome
