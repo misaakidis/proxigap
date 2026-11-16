@@ -6,7 +6,7 @@ Harness for notes/INDEPENDENT_TWO_KINDS_CENSUS_20261116.md section 8.  Runtime a
 sum c_b v_b = 0 mod p, for (a) v_b = omega^b, omega of order 32; (b) 16 random residues;
 (c) v_b = g^b with g random.  Expected count (3^16 - 1)/p in each case.
 
-Claims encoded by the asserts ([M], 400 primes per range, seed 5).
+Claims encoded by the asserts ([M], 400 primes per range, each range seeded with 5).
 Range A, primes from 400033 (expected 97.7 per prime): totals 40640, 38990, 38372 against 39099.9;
    primes with no relation 13, 0, 0.
 Range B, primes from 20000033 (expected 2.1 per prime): totals 672, 818, 892 against 858.6;
@@ -55,6 +55,7 @@ if __name__ == "__main__":
     assert (tot["smooth"], tot["random"], tot["geometric"]) == (40640, 38990, 38372), tot
     assert (zero["smooth"], zero["random"], zero["geometric"]) == (13, 0, 0) and abs(exp - 39099.9) < 0.1
     print("A ", tot, zero, round(exp, 1))
+    rng = np.random.default_rng(5)          # each range is seeded separately
     tot, zero, exp = run(20000000, 400, rng)
     assert (tot["smooth"], tot["random"], tot["geometric"]) == (672, 818, 892), tot
     assert (zero["smooth"], zero["random"], zero["geometric"]) == (379, 141, 198) and abs(exp - 858.6) < 0.1

@@ -146,3 +146,25 @@ ratio to the binomial is `2^{−2.05}, 2^{−4.01}, 2^{−7.93}`.
 Parseval ceiling in any prime-averaged budget (`M.prime_averaged_accident_budget`). It tightens
 that budget by a constant factor (0.75 at the parameters above) and changes nothing about a
 named prime.
+
+## 8. The smooth domain against two controls `[M]`
+
+Harness `experiments/o026zy_orbit_poisson.py` (PASS, about 1 minute, each range seeded). For 400
+primes `p ≡ 1 (mod 32)` in each of two ranges, the number of nonzero `c ∈ {−1,0,1}^{16}` with
+`Σ c_b v_b ≡ 0 (mod p)`, for three choices of `v`: the smooth domain (`v_b = ω^b`, `ω` of order
+32), sixteen random residues, and a geometric progression with a random ratio.
+
+| range (expected per prime) | | smooth | random | geometric |
+|---|---|---|---|---|
+| from 400 033 (97.7) | total / 39 099.9 expected | 40 640 | 38 990 | 38 372 |
+| | primes with no relation | 13 | 0 | 0 |
+| from 20 000 033 (2.1) | total / 858.6 expected | 672 | 818 | 892 |
+| | primes with no relation | 379 | 141 | 198 |
+
+`[D]` In the mean the smooth domain is ordinary (ratio 1.04 in the dense range, 0.78 in the
+sparse one). Its fluctuations are not: a relation of the smooth domain comes with its 32
+rotations, so relations arrive in bundles of 32 where a random set has bundles of 2 (`c`, `−c`).
+The fraction of primes with no relation is then `exp(−E/32)` rather than `exp(−E/2)`: 379 of 400
+observed against 375 predicted, and 141 against 140 for the random set. At equal expected count
+the smooth domain is free of accidents far more often than a generic point set, and when it is
+not, it has at least a full rotation orbit of them.
