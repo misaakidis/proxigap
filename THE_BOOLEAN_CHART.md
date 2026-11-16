@@ -469,6 +469,8 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Joint FRI/AIR carry and error module (round note §240; `o026yx`) `[P]`+`[T]`:** folding multiplication has correction `(α^r−y)Carry`, with carry `V²` for a radix-two square. The error-locator multiplication matrix retains each fiber's error count by corank, and the Euler derivative carries its index weights. Exact checks cover 12,816 support/radix cases. These are simultaneous invariants, not yet a stronger proximity bound. The prize is not proved.
+
 - **Binary AIR distance below half degree (round note §239; `o026yw`) `[P]`+`[T]`:** on `μ_N ⊂ F_p*`, every nonconstant degree-`d` polynomial with `d < N/2` has distance at least `max(N−2d, ceil((N−d)/2))` from every binary word. The shared-locator differential certificate has leading coefficient `−2d`, a unit; 7,736,091 polynomials checked. Smoothness is not needed; the half-degree translation obstruction is explicit. No O1–O6 status changes. The prize is not proved.
 
 - **`N = 64`, two singles (round note §238; `o026yv`) `[P]`+`[T]`:** odd windows factor through §236's level-32 zeros, even windows have no zeros at all, so codimension-three rigidity holds outright for two singles. The prize is not proved.
