@@ -597,3 +597,53 @@ So ultrametricity turns the characteristic-0 half into a digit-by-digit problem 
 first step whenever the condition number is 0, and with a loss equal to the condition number
 otherwise. A bound on how the bad challenges branch from one digit to the next is what would
 make it an inequality on the count; that is not derived here.
+
+## 14. A rank formula over partitions, and the decomposition into rigid blocks
+
+Harness `experiments/o026zi_partition_rank.py` (PASS, about 2 seconds).
+
+For a partition `𝒫` of the challenges put `σ` = number of singleton blocks, `r` = number of
+blocks of size at least 2, `cross(𝒫)` = number of rows of the system of §6 not internal to one
+block, and
+
+    def(𝒫) = (σ + 2r − 2)k − cross(𝒫).
+
+`[P]` **Lower bound.** The non-trivial solutions have dimension at least `max(0, max_𝒫 def(𝒫))`:
+the rows internal to a block `B` have rank at most `(|B| − 2)k`, since the block has its own
+`2k`-dimensional trivial solutions.
+
+`[M]` **Equality for challenges in general position.** `N = 16`, `k = 4`, families of four kinds
+(uniform, mixed sizes, two clusters, sunflower), `M = 4, …, 7`, challenges drawn at random,
+prime `2 147 483 489` as a stand-in for characteristic 0. Scratch run `partformula.py`: equality in
+400 of 400 families on random 16-point sets and in 400 of 400 on `μ_16`; at `p = 97` on `μ_16` in
+397 of 400, the other three having a larger solution space. (The one-block version of the formula
+fails on a two-cluster family: two blocks rigid separately, joined by fewer than `2k` rows.)
+
+`[P]` **Decomposition** (for a family at which equality holds). Take a maximising partition.
+1. Every block is rigid. (Refining a block `B` by a partition `𝒬` of `B` adds `def_B(𝒬)` to the
+   deficiency, so a deficient block would contradict maximality.)
+2. If the family is not rigid, `(σ + 2r)·c < 2w`, with `c = a − k`, `w = N − k`. (A point in two
+   sets of a block counts twice and every block contains two sets, so
+   `cross ≥ (σ + 2r)a − 2N`; compare with `cross < (σ + 2r − 2)k`.) `[T]` in every deficient
+   equal-size family of the runs above.
+3. Hence some rigid block has more than `Mc/w − 2` members, and by the agreement lemma of §12
+   the pencil has correlated agreement on at least `a − t/(Mc/w − 3)` points.
+
+So, where equality holds, `M` bad challenges without correlated agreement at `t + s` errors
+force `M < (w/c)(t/s + 3)`: of order `N/η` for `s = 1`, bounded for `s` proportional to `N`, up
+to capacity.
+
+`[D]` **The gap, stated exactly.** Equality is measured for challenges in general position. The
+challenges of an actual pencil are not: a pencil without correlated agreement *is* a non-trivial
+solution, so its challenge values lie on the locus where the rank drops. Treating the challenge
+values as unknowns adds `M` parameters and a 4-dimensional reparametrisation, and the count in
+step 2 becomes `(σ + 2r)·c ≤ 2w + M − 4`; the block-size conclusion then weakens from `Mc/w` to
+about `2cM/(2w + M)`, which tends to `2c`, giving correlated agreement at about `t/(2c)` extra
+errors. That count is a dimension count for a bilinear system and is not proved, on any
+evaluation set. What is proved is the percolation and agreement lemmas (§12), which hold at the
+actual challenges; what is measured is that `μ_16` has the generic rank at general challenges.
+
+`[D]` **Where the three ingredients now sit.** Reed–Solomon geometry gives the system and both
+lemmas. The smooth domain enters only in whether the rank formula holds at the points `μ_N`
+(measured: yes at general challenges, structured families included). The prime enters only in
+whether it holds modulo `𝔭` (measured: three accidents in 400 at `p = 97`).
