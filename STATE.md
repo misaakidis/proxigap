@@ -1,3 +1,11 @@
+## 2026-11-16 — One line for every challenge past the divisibility threshold (round note §246, `o026zd`)
+
+**Result:** if `t+2` challenges lie on one codeword line, the weight sum `|U|(|A|−1) ≤ |A|t` forces `|U| ≤ t`, so every challenge is within distance `t` `[P]`. The §245 sentence that `|U| ≥ t+2` admits no close challenge is false `[X]`. Berlekamp–Welch over `F(β)` and the Polishchuk–Spielman test produce the line once `|S| > (t+1)N/(N−d−t+1)`, inside `d+2t+1 ≤ N` `[P]`. At positive rate that threshold has order `N`. The sharp count `t+2` holds by census at `(7,2,2)` `[T]`. At length `8`, degree `< 2`, radius `3`, exactly `8` challenges are close and the joint disagreement has size `6` `[T]`.
+
+**Do not repeat:** reading `|U| ≥ t+2` as an empty close set; using `t+2` as a proved threshold at positive rate; dropping the hypothesis `d+2t+1 ≤ N`.
+
+**Next:** a divisibility lemma that reaches `|S| = t+2` when `N` is only a little larger than `d+2t+1`. The prize is not proved.
+
 ## 2026-11-16 — A disagreement set larger than `t` admits at most `t+1` close challenges (round note §245, `o026zc`)
 
 **Result:** for a fixed codeword pair, each disagreement cancels at most one challenge `[P]`. If the disagreement set has size `≥ t+2`, no challenge is within distance `t` of that line. Size `t+1` with distinct ratios gives exactly those `t+1` challenges; size `≤ t` gives every challenge, and inside `d+2t+1 ≤ N` the codeword is unique. The monic Berlekamp–Welch locator of a fixed support satisfies the key equation for both `u_0` and `u_1`, at `(8,2,2)` and at the gap point `(16,4,5)` `[T]`.

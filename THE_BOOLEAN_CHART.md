@@ -469,7 +469,9 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
-- **Disagreement count for a fixed line (round note §245; `o026zc`) `[P]`+`[T]`:** once a codeword pair disagrees in at least `t+2` positions, no challenge is within distance `t` of that line; `t+1` distinct ratios give exactly `t+1` close challenges. The monic Berlekamp–Welch locator of a fixed support is a key equation for both words. The prize is not proved.
+- **One line past the divisibility threshold (round note §246; `o026zd`) `[P]`+`[T]`+`[X]`:** the weight sum forces disagreement at most `t` once `t+2` challenges lie on one line. Berlekamp–Welch over `F(β)` plus Polishchuk–Spielman produces that line once the number of close challenges exceeds `(t+1)N/(N−d−t+1)`. The sharp count `t+2` holds at `(7,2,2)` and is out of reach of the test at positive rate. `|S| = N` does not force a line once `d+2t+1 > N`. The prize is not proved.
+
+- **Disagreement count for a fixed line (round note §245; `o026zc`) `[P]`+`[T]`:** `t+1` distinct ratios give exactly `t+1` close challenges, and a disagreement set of size at most `t` makes every challenge close. The claim that size at least `t+2` admits no close challenge is retracted in §246. The monic Berlekamp–Welch locator of a fixed support is a key equation for both words. The prize is not proved.
 
 - **Berlekamp–Welch degree in the line parameter (round note §244; `o026zb`) `[P]`+`[T]`:** on a smooth split domain the BW matrix of `u_0+β u_1` depends on `β` only through `t+1` locator columns, so every minor has degree `≤ t+1`. At least `t+2` challenges inside the unique radius make the key equation identical in `β`. Fixed-support fibers share one monic locator; `t+1` distinct cancellation ratios are the sharp count. A `β`-free locator is the remaining step. The prize is not proved.
 
