@@ -121,3 +121,28 @@ exponential sums give no usable saving at the prize's subgroup size.
 
 **Do not repeat.** Looking for a prime-uniform exclusion of accidents from the 2-adic place alone:
 the bits paid at 2 do not grow with `N` for generic sets (§4).
+
+## 7. The exact second moment of `e_j` over all `s`-subsets `[P]`, `[T]`
+
+For any `N` and `0 ≤ j ≤ s < N`,
+
+    Σ_{E ⊂ μ_N, |E| = s} |e_j(E)|²  =  Σ_{k=0}^{min(j, s−j)} (−1)^k · N/(N−k) · C(N−k, k) · C(N−2k, s−2k) · C(s−2k, j−k).
+
+*Proof.* The left side is `[y^s t^j u^j] ∏_{x∈μ_N} (1 + y(1+tx)(1+u/x))`. Writing the factor as
+`A + Bx + C/x` with `A = 1 + y + ytu`, `B = yt`, `C = yu` and factoring `A + Bx + C/x = (a + Bx)(1 + c/x)`,
+`a + Bc = A`, `ac = C`, the product over `x^N = 1` is `a^N + (BC/a)^N − B^N − C^N`, and
+`a^N + (BC/a)^N = Σ_k (−1)^k N/(N−k) C(N−k, k) (BC)^k A^{N−2k}` (the Lucas polynomial in `BC`
+for the roots of `X² − AX + BC`). Extracting `y^s (tu)^j` gives the sum; `B^N`, `C^N` contribute
+nothing for `s < N`. ∎
+
+`[T]` Checked against brute force for `N = 6, 8, 9, 12`, all `(s, j)` (harness part D). The `k = 0`
+term is `C(N, s) C(s, j)`, the value for independent phases; the alternating corrections are what
+the full group of roots removes. At `N = 256`, `s = 126`, `j = 63` the mean of `|e_j|²` is
+`2^{91.88}` against `C(126, 63) = 2^{122.18}`; at `N = 16, 32, 64` (half density, middle `j`) the
+ratio to the binomial is `2^{−2.05}, 2^{−4.01}, 2^{−7.93}`.
+
+`[D]` By Jensen and Galois invariance of the family of subsets,
+`mean_E log₂|N(e_j(E))| ≤ (N/4)·log₂(mean |e_j|²)`, so this is the exact averaged form of the
+Parseval ceiling in any prime-averaged budget (`M.prime_averaged_accident_budget`). It tightens
+that budget by a constant factor (0.75 at the parameters above) and changes nothing about a
+named prime.

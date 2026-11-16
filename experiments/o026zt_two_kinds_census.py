@@ -29,6 +29,12 @@ C. [M] N = 32, |S| = 16, stratified by the number q of antipodal pairs (seeded s
    The longer scratch run named in the note (300 000 sets per stratum, 32 primes below 4000)
    gives the window-two and window-three ratios.
 
+D. [P]/[T] Second moment.  For 0 <= j <= s < N (any N),
+       sum over s-subsets E of mu_N of |e_j(E)|^2
+         = sum_{k=0}^{min(j, s-j)} (-1)^k N/(N-k) C(N-k, k) C(N-2k, s-2k) C(s-2k, j-k),
+   checked against brute force for N = 6, 8, 9, 12 and all (s, j); at N = 256, s = 126, j = 63
+   the mean of |e_j|^2 is 2^91.88 against C(126, 63) = 2^122.18.
+
 The prize is not proved by any of this.
 """
 import math
@@ -240,7 +246,35 @@ def part_c(n=60000, pmax=1300):
               + "  ".join(f"l={l}: {T[l][0]}/{T[l][1]:.1f}" for l in (1, 2, 3)))
 
 
+def second_moment(N, s, j):
+    from fractions import Fraction
+    return sum(Fraction((-1) ** k * N, N - k) * math.comb(N - k, k) * math.comb(N - 2 * k, s - 2 * k)
+               * math.comb(s - 2 * k, j - k) for k in range(min(j, s - j) + 1))
+
+
+def part_d():
+    import cmath
+    import itertools
+    for N in (6, 8, 9, 12):
+        z = [cmath.exp(2j * math.pi * a / N) for a in range(N)]
+        for s in range(1, N):
+            for j in range(s + 1):
+                tot = 0.0
+                for E in itertools.combinations(range(N), s):
+                    e = [1] + [0] * j
+                    for a in E:
+                        for i in range(j, 0, -1):
+                            e[i] += z[a] * e[i - 1]
+                    tot += abs(e[j]) ** 2
+                c = second_moment(N, s, j)
+                assert c.denominator == 1 and abs(tot - c) < 1e-6 * max(1, c), (N, s, j)
+    m2 = math.log2(second_moment(256, 126, 63) / math.comb(256, 126))
+    assert abs(m2 - 91.88) < 0.01 and abs(math.log2(math.comb(126, 63)) - 122.18) < 0.01
+    print(f"D  second-moment closed form: OK; N=256, s=126, j=63: mean |e_j|^2 = 2^{m2:.2f}")
+
+
 if __name__ == "__main__":
+    part_d()
     part_a()
     part_b()
     part_c()
