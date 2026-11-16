@@ -469,6 +469,8 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Binary AIR distance below half degree (round note §239; `o026yw`) `[P]`+`[T]`:** on `μ_N ⊂ F_p*`, every nonconstant degree-`d` polynomial with `d < N/2` has distance at least `max(N−2d, ceil((N−d)/2))` from every binary word. The shared-locator differential certificate has leading coefficient `−2d`, a unit; 7,736,091 polynomials checked. Smoothness is not needed; the half-degree translation obstruction is explicit. No O1–O6 status changes. The prize is not proved.
+
 - **`N = 64`, two singles (round note §238; `o026yv`) `[P]`+`[T]`:** odd windows factor through §236's level-32 zeros, even windows have no zeros at all, so codimension-three rigidity holds outright for two singles. The prize is not proved.
 
 - **`N = 64`, four singles (round note §237; `o026yu`) `[P]`+`[T]`:** odd codimension-three windows reduce to two-column minors of the pair set at level 32; no pair-free 13-subset of `μ₃₂` makes one vanish, so every zero at `N = 64` in this stratum goes through the next descent step. The prize is not proved.
