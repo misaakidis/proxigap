@@ -89,3 +89,48 @@ at `N = 16`. Limits: one size, three random sets, searches by forced interpolati
 types of bad-pair families whose conditions are dependent for generic points (the source of the
 excess in §2). (3) For one non-degenerate type, write its rank condition as a polynomial in the
 points and decide its vanishing on `μ_N` in characteristic 0.
+
+## 4. The one rigidity the smooth domain provably has: rotation, not folding
+
+Harness `experiments/o026zq_rotation_window.py` (PASS, about 20 seconds).
+
+`[X]` Correction to §3. The transfer conjecture there named antipodal structure as the only
+characteristic-0 degeneracy. The corpus records pair-free sets on which Toeplitz minors vanish
+(`M.toe`, refuted), so the exceptions in characteristic 0 are a finite set that is not only
+antipodal. The conjecture stands only with "degenerate in characteristic 0" left unspecified.
+
+`[D]` **Two maps act on the domain, and they do opposite things.** The squaring map `x ↦ x²`
+(the fold) has fibres of size 2; on polynomials it is `P ↦ (P_e, P_o)` and it has a kernel in
+every degree, which is where the coset attacks live. The rotation `x ↦ γx`, `γ` of order at
+least `k`, acts on `1, X, …, X^{k−1}` with `k` distinct eigenvalues `γ^i`. That distinctness is
+exactly the hypothesis under which folded Reed–Solomon codes are decodable by linear algebra,
+and `RS[k]` on `μ_N` with its points grouped into arcs is such a code.
+
+`[P]` **Rotation-window decoding.** Let `γ = ζ^g` have order at least `k`, `s ≥ 1`,
+`D = ⌊(N − 1 + s(k − 2))/(s + 1)⌋ + 1`. For any word `u` there is a nonzero
+`Q = A_0(X) + Σ_{i<s} A_{i+1}(X) Y_i` with `deg A_0 ≤ D`, `deg A_i ≤ D − k + 1`, vanishing at
+`(x, u(x), u(γx), …, u(γ^{s−1}x))` for all `x ∈ μ_N` (more unknowns than conditions). If `P` has
+degree below `k` and error set `E`, then `A_0(X) + Σ A_{i+1}(X) P(γ^i X)` has degree at most `D`
+and vanishes at every `x` outside `E ∪ γ^{−1}E ∪ … ∪ γ^{−(s−1)}E`. So if
+
+    N − |E ∪ γ^{−1}E ∪ … ∪ γ^{−(s−1)}E|  >  D,
+
+`P` solves an affine system in its `k` coefficients whose homogeneous part is
+`P ↦ Σ A_{i+1}(X) P(γ^i X)`; because the `γ^i`-eigenvalues are distinct on degrees below `k`, its
+solutions form an affine space of dimension at most `s − 1`. ∎ (The argument is the
+linear-algebraic folded Reed–Solomon decoder, run on all `N` cyclic windows.)
+
+`[T]` `N = 64`, `k = 4`, `p = 193`, `s = 6`, `D = 11` (unique radius 30, Johnson radius 48),
+20 seeded trials each: error sets made of two arcs of 20, one arc of 46, or two step-5
+progressions of 20 are decoded to a single codeword every time. Random error sets of 32 or 40
+leave at most 3 good windows and nothing is recovered; random sets of 9 are recovered.
+
+`[D]` **What this is and is not.** `|E ∪ γ^{−1}E ∪ …|` is `|E|` plus `s − 1` times the number of
+runs of `E` along the step `g`, and the number of runs is `|E|` minus the autocorrelation of `E`
+at `g`. So the rotation gives rigidity beyond the unique-decoding radius exactly for error sets
+with large autocorrelation at a rotation of large order, and for an unstructured set the union
+has size about `s·|E|` and the bound is worse than unique decoding. An adversary's bad sets
+therefore cannot be additively clustered, and by descent they are constrained when they are
+invariant under a rotation of small order; the case that carries the prize is the set with
+neither structure, which §2 found to behave like a random point set and for which this note
+has no argument.
