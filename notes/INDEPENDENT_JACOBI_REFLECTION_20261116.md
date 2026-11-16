@@ -167,3 +167,34 @@ prime tested, and what is missing is still a proof of it.
 
 **Do not repeat.** Assuming minimal window vectors are reflection-fixed (§6 `[X]`).
 **Open.** A lower bound for `min Tr(γ r²)` on `Z[ζ + ζ^{-1}]` that sees more of `γ` than its norm.
+
+## 9. The three ingredients as the three local parts of one Artin symbol
+
+Harness `experiments/o026zw_reciprocity_defect.py` (PASS, about 10 seconds).
+
+`[D]` Because `K` contains `μ_N`, it carries `N`-th power residue symbols and a reciprocity law.
+For `α, β` odd and coprime, `(α/β)_N = (β/α)_N · h(α, β)` with `h` a product of local symbols at
+the prime above 2. `[T]` at `N = 16`: the defect depends on `α` only modulo `2N = 32` (every
+sampled pair congruent modulo 32 agrees; pairs congruent only modulo 16 do not always).
+
+`[T]` For `β` a prime element of norm `N + 1 = 17`, the residue field is `F_17 = μ_16 ∪ {0}`, so
+`(α/β)_16` *is* the value of `α` at a 16th root of unity of `F_17`: the number-theoretic transform
+of the coefficient vector over the Fermat field. At `N = 256` the same holds with `257`.
+
+`[D]` Put together, for an accident `α` with `(α) = 𝔭·𝔠`:
+
+    α(θ^t) mod (N+1)   =   χ_𝔭(β_t) · χ_𝔠(β_t) · h(α mod 2N, β_t),        t odd,
+
+where `θ` generates `F_{N+1}^×`, `β_t` generates the prime `(N+1, ζ − θ^t)` (when principal) and
+`χ_𝔮(β) = (β/𝔮)_N`. The left side is a Reed–Solomon evaluation of `α` over the Fermat field (the
+tame local symbol), `h` is a digit character of `α` (the wild local symbol at 2), and the prime
+enters only through `χ_𝔭(β_t) = β_t(ω)^{(p−1)/N}`, its Frobenius in the fixed Kummer extension
+`K(β_t^{1/N})`. This is Artin reciprocity for that extension; nothing in it is new mathematics.
+
+`[D]` What it gives. For an accident with trivial cofactor (a generator of `𝔭` times a power of
+`1 − ζ`, which §6 found to be the usual shape of a minimal vector) the right side is known up to
+the digit character, so the vector is pinned modulo `N + 1` by data computed from `p` alone.
+What it does not give: a count. The cofactor character `χ_𝔠` is free, ideals of the admissible
+norm cover every class many times at the prize parameters, and the statement then says no more
+than `(α) = 𝔭·𝔠`. It moves information exactly from the named prime to small primes, which no
+other tool in this note does, but it does not bound how many `α` satisfy it.
