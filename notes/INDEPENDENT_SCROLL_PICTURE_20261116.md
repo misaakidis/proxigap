@@ -221,3 +221,70 @@ is a polynomial in the `z_i` with coefficients in `Z[ζ]`, it is not identically
 tested, and a pencil with too many bad challenges is a zero of it. The statement to prove next is
 that this polynomial is non-zero for every family that passes the sub-family count; the
 statement at the prime is that it stays non-zero modulo `𝔭`.
+
+## 7. The adversary: imposed challenges, a Poisson remainder, and correlated agreement one error out
+
+Harness `experiments/o026zp_adversarial_pencils.py` (PASS, about 10 seconds).
+
+`[X]` Correction to §2. The search there counted every pencil without a vertex hit at `t`. Two
+kinds of pencil it kept are not counterexamples to anything: degenerate pencils (the two
+syndromes proportional, which is one word), and pencils with correlated agreement at `t + 1`
+errors, for which each of the `t + 1` common error points is removed by one challenge. The
+maxima of 10 to 19 reported in §2 came from the second kind. The comparison between domains in
+§2 stands; its reading of the tail does not.
+
+`[M]` **Experiment.** `N = 16`, `k = 8`, `t = 5`, `c = 3`, `λ = C(16, 5)/p²`, Schubert count
+`2(w − 2)/(c − 1) = 6`. A pencil is built by imposing five random bad pairs with distinct
+challenges and is then classified. Scratch run `adv2.py`: 3000 pencils per domain at each of
+`p = 97, 193, 449, 1009, 4001`; the harness repeats 1200 at `p = 193, 1009`.
+
+| class | smooth, `p = 97 … 4001` | random set, `p = 97 … 4001` |
+|---|---|---|
+| imposed system of rank below 15 | 390, 383, 377, 377, 376 | 387, 380, 380, 378, 376 |
+| degenerate (one word) | 986, 994, 999, 999, 1000 | 990, 996, 996, 998, 1000 |
+| correlated agreement at `t` | 54, 51, 51, 51, 51 | 53, 54, 51, 51, 52 |
+| correlated agreement at `t + 1` | 161, 147, 124, 117, 117 | 152, 129, 121, 116, 113 |
+| none up to `t + 1` | 1409, 1425, 1449, 1456, 1456 | 1418, 1441, 1452, 1457, 1459 |
+
+For pencils with no correlated agreement up to `t + 1`, bad challenges beyond the five imposed:
+
+| `p` | `λ` | mean extra, smooth | mean extra, random | totals, smooth |
+|---|---|---|---|---|
+| 97 | 0.464 | 0.413 | 0.414 | 5: 927, 6: 397, 7: 72, 8: 11, 9: 2 |
+| 193 | 0.117 | 0.120 | 0.117 | 5: 1265, 6: 149, 7: 11 |
+| 449 | 0.022 | 0.023 | 0.024 | 5: 1418, 6: 29, 7: 2 |
+| 1009 | 0.004 | 0.006 | 0.004 | 5: 1447, 6: 9 |
+| 4001 | 0.0003 | 0.003 | 0.004 | 5: 1451, 6: 5 |
+
+Pencils with correlated agreement at `t + 1` have 6, 8 or 9 bad challenges in almost every case
+(one has 13), with the same counts on both domains and at every prime.
+
+`[D]` **Reading.**
+1. The classes are combinatorial: they do not depend on the prime beyond `p = 193`, and they are
+   the same on the smooth domain and on a random point set to within sampling error.
+2. Without correlated agreement, the bad challenges beyond those imposed follow a Poisson law of
+   mean `λ` (at `p = 97`: 0.658, 0.282, 0.051, 0.008 observed against 0.662, 0.273, 0.056, 0.008),
+   on both domains. They are accidents at random density.
+3. At large `p` no pencil without correlated agreement up to `t + 1` has more than 6 bad
+   challenges, the Schubert count; a few reach it at every prime (5 of 1456 at `p = 4001`).
+4. Many bad challenges with no accident means correlated agreement one error out.
+
+`[C]` **The shape of the statement.** For a pencil with no correlated agreement at `t + 1` errors,
+
+    #bad challenges  ≤  ⌊2(w − 2)/(c − 1)⌋ + (accidents),
+
+and the number of pencils with `j` accidents is governed by the first moment: over the
+`p^{2(w−2)}` pencils, `j` accidents cost `λ^j`. The largest count over all pencils is then about
+`2(w − 2) / ((c − 1) − log_p C(N, t))`, finite below the entropy threshold `λ = 1` and unbounded
+at it.
+
+`[D]` **What a proof needs, and what it does not.** In characteristic 0 there are no accidents,
+so the statement is: a pencil with more than `2(w − 2)/(c − 1)` bad challenges has correlated
+agreement one error out. A pencil violating it contains a family of `⌊2(w − 2)/(c − 1)⌋ + 1`
+challenges whose bipartite system (§6) is over-determined, so the characteristic-0 half is a
+statement about families of *bounded* size, about `2(1 − ρ)/η + 1` challenges at rate `ρ` and gap
+`η`, not about all orders. The half at the prime is the first-moment count of accidents among
+over-determined families; that is where a named prime enters and where this note has no proof.
+
+Limits: one size, one radius, five imposed challenges chosen at random (an adversary may choose
+them better), and "one error out" is 6% of the length at `N = 16`.
