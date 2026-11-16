@@ -493,3 +493,63 @@ leaves enough clean points, so rigidity cannot come from a window. The experimen
 §7 say these sets behave like generic point sets; a proof would have to turn expansion itself
 into independence of the conditions of the bipartite system, the way expansion gives Hall's
 condition with room to spare. That step is not done here.
+
+## 12. Rigidity percolates: the arithmetic is confined to a core of bounded size
+
+Harness `experiments/o026zk_percolation.py` (PASS, about 1 second).
+
+In the system of §6 call a set `I` of challenges *trivial* (for a given solution) if
+`P_i = P_0 + z_i V` for all `i ∈ I`, and call a family *rigid* if all its solutions are trivial.
+
+`[P]` **Percolation lemma** (any evaluation set, any field). If `I` is trivial and `A_j` has at
+least `k` points each lying in at least two of the `A_i`, `i ∈ I`, then `I ∪ {j}` is trivial.
+*Proof.* At such a point `x`, two trivial challenges put `(z_i, P_i(x))` on the line
+`y = P_0(x) + zV(x)`, and collinearity puts `(z_j, P_j(x))` on it. So `P_j − P_0 − z_jV`, of
+degree below `k`, has `k` roots. ∎
+
+`[P]` **Agreement lemma.** If `M'` challenges are trivial, the pencil has correlated agreement on
+at least `a − t/(M' − 1)` points (`t = N − a`). *Proof.* Put `u' = u − P_0`, `v' = v − V` and
+`Z = {u' = v' = 0}`. Off `Z` a point determines `z = −u'/v'`, so it lies in at most one `A_i`;
+hence `M'(a − |Z|) ≤ N − |Z|`. ∎ In particular `M' ≥ t + 2` gives agreement `a`.
+
+`[P]` **Consequence.** If a family of bad challenges contains a rigid sub-family (a *core*) whose
+closure under the percolation rule has `M'` members, the pencil has correlated agreement on at
+least `a − t/(M' − 1)` points. Nothing about the domain, the field or the prime is used outside
+the core.
+
+`[T]` The rule on `μ_16` at `p = 97` (`k = 4`, `a = 9`, ten challenges, 100 families): a rigid
+initial core exists (4 challenges on average in the scratch run `perc.py`) and the full solution
+space restricted to its closure is exactly the `2k`-dimensional trivial space, in every case.
+
+`[M]` How small a core percolates (`N = 256`, rate ¼, random families of 60 sets of density `α`;
+combinatorics only; Johnson agreement 0.5). Smallest initial core whose closure reaches 90% of
+the family, against the Schubert count `2(1 − ρ)/(α − ρ)` that a core needs in order to be rigid:
+
+| `α` | 0.60 | 0.50 | 0.45 | 0.40 | 0.35 | 0.30 |
+|---|---|---|---|---|---|---|
+| core that percolates | 2–3 | 3 | 3–4 | 4–5 | 6 | 8–10 |
+| Schubert count | 4.3 | 6.0 | 7.5 | 10.0 | 15.0 | 30.0 |
+
+So for sets that overlap like random ones the binding requirement is the rigidity of the core,
+not the percolation, and a core has about `2(1 − ρ)/η` challenges, independent of `N`.
+
+`[D]` **What this does to the problem.** The statement to prove splits into a combinatorial part
+and an arithmetic part of bounded size.
+
+- *Arithmetic.* Every family of at most `m_0 ≈ 2(1 − ρ)/η + O(1)` challenges that has enough rows
+  in every sub-family is rigid. For generic points this is the generic-rank statement; on `μ_N`
+  in characteristic 0 it is the finiteness of the defect of §9 for families of bounded size; at
+  the prime it is the absence of accidents among families of bounded size.
+- *Combinatorial.* Every large family of bad challenges contains such a core whose closure is
+  most of the family. `[D]` sketch: a random sub-family of `m` sets double-covers a point of
+  degree `d` in the family with probability about `1 − (1 + md/M)e^{−md/M}`, the total degree is
+  `Ma`, and all but a small share of the sets have at least `k` points of high degree once
+  `m ≳ η^{−1} log η^{−1}`. Not proved here, and an adversary can try to choose sets whose
+  overlaps avoid every small core; the sets of §2–§7 did not.
+
+`[C]` With both parts, a pencil with more than about `t/s` bad challenges beyond a core has
+correlated agreement at `t + s` errors, on any domain where bounded-size families are rigid.
+
+Limits: the combinatorial part is a sketch; "rigid core" is assumed, not produced, in test 2;
+the arithmetic part at a named prime is the same open statement as before, now for families of
+bounded size.
