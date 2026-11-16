@@ -469,6 +469,14 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Disagreement count for a fixed line (round note §245; `o026zc`) `[P]`+`[T]`:** once a codeword pair disagrees in at least `t+2` positions, no challenge is within distance `t` of that line; `t+1` distinct ratios give exactly `t+1` close challenges. The monic Berlekamp–Welch locator of a fixed support is a key equation for both words. The prize is not proved.
+
+- **Berlekamp–Welch degree in the line parameter (round note §244; `o026zb`) `[P]`+`[T]`:** on a smooth split domain the BW matrix of `u_0+β u_1` depends on `β` only through `t+1` locator columns, so every minor has degree `≤ t+1`. At least `t+2` challenges inside the unique radius make the key equation identical in `β`. Fixed-support fibers share one monic locator; `t+1` distinct cancellation ratios are the sharp count. A `β`-free locator is the remaining step. The prize is not proved.
+
+- **Half-domain lines (round note §243; `o026za`) `[P]`+`[T]`:** for even \(N\), agreement \(N/2+1\) on at least \(N/2+1\) challenges forces one affine symbol of full multiplicity, since a second line costs \(N+2\) positions. The same count fails for degree \(<2\): on \(\mu_8\subset\mathbb{F}_{17}\), five challenges have agreement \(5\) and every codeword line matches in at most \(4\) positions. General degree is proved only out to distance \(\lfloor(N-d)/3\rfloor\). The prize is not proved.
+
+- **Dyadic tree versus split syndrome incidences (round note §242; `o026yz`) `[P]`+`[T]`:** roots cluster at the ramified place but have unit differences at an odd split prime. Support-space intersections need not follow the support tree. One actual `N=8` RS pencil has an integral degree-24 bad-challenge eliminant, while another has all 56 three-support hits distinct at `p=65537`; antichain labels alone do not force compression. The prize is not proved.
+
 - **Full binary degree balance (round note §241; `o026yy`) `[P]`+`[T]`:** outside the forced half-degree character resonance, `2t+d+max(0,2d−N)≥N`. The zero certificate reduces to `XY′=NY`; small pole multiplicities force either the subgroup character or, only at `p=N+1`, a translated quadratic character. All 24,169,642 polynomials in the horizon degree boxes pass; the bounds are sharp at `N=8,p=17,d=3,4,5`. No O1–O6 status changes. The prize is not proved.
 
 - **Joint FRI/AIR carry and error module (round note §240; `o026yx`) `[P]`+`[T]`:** folding multiplication has correction `(α^r−y)Carry`, with carry `V²` for a radix-two square. The error-locator multiplication matrix retains each fiber's error count by corank, and the Euler derivative carries its index weights. Exact checks cover 12,816 support/radix cases. These are simultaneous invariants, not yet a stronger proximity bound. The prize is not proved.

@@ -1,3 +1,37 @@
+## 2026-11-16 — A disagreement set larger than `t` admits at most `t+1` close challenges (round note §245, `o026zc`)
+
+**Result:** for a fixed codeword pair, each disagreement cancels at most one challenge `[P]`. If the disagreement set has size `≥ t+2`, no challenge is within distance `t` of that line. Size `t+1` with distinct ratios gives exactly those `t+1` challenges; size `≤ t` gives every challenge, and inside `d+2t+1 ≤ N` the codeword is unique. The monic Berlekamp–Welch locator of a fixed support satisfies the key equation for both `u_0` and `u_1`, at `(8,2,2)` and at the gap point `(16,4,5)` `[T]`.
+
+**Do not repeat:** treating `t+1` close challenges as already a global line (the distinct-ratio example meets `t+1` and stops); folding to cross the unique-radius gap.
+
+**Next:** show the leading `β`-coefficient of a content-1 kernel locator is a scalar multiple of the constant term. The counting lemma then puts their common zero set at size `≤ t`, which is one line for every challenge. The prize is not proved.
+
+## 2026-11-16 — BW minors of a line have β-degree `t+1` (round note §244, `o026zb`)
+
+**Result:** on `μ_N ⊂ F_p` the Berlekamp–Welch matrix of `u_0+β u_1` is `M_0+β M_1` with `M_1` supported on the `t+1` locator columns `[P]`. Every minor has degree `≤ t+1`. Inside the unique radius `d+2t+1 ≤ N`, at least `t+2` challenges of distance `≤ t` make every maximal minor identically zero. Fixed-support errors share one monic locator on every 1-dimensional fiber; `t+1` distinct cancellation ratios produce exactly `t+1` close challenges and stop `[T]`. Four private one-point errors on `μ_8` collapse to global lines `[T]`.
+
+**Do not repeat:** expecting a fold to cross from `⌊(N−d)/3⌋` to the unique radius (a split support doubles relative distance); treating the §243 degree-2 witness as inside this regime (`d+2t+1 = 9 > 8`).
+
+**Next:** from a kernel vector of `β`-degree `≤ t+1`, deduce that its locator part is independent of `β` up to a scalar. The leading coefficient is then a common error locator for `u_0` and `u_1` via the FFT convolution on `k ≥ d+t`. The prize is not proved.
+
+## 2026-11-16 — One affine line at half the domain, degree 1 only (round note §243, `o026za`)
+
+**Result:** even \(N\), agreement \(k=N/2+1\), at least \(N/2+1\) challenges: the nearest-value curve is one affine symbol, multiplicity \(k\) `[P]`. A second line costs at least \(N+2\) positions because the surplus is \(2\). Sharp at \(|A|=N/2\) and at agreement \(N/2\) `[T]`. Degree \(<2\) on \(\mu_8\subset\mathbb{F}_{17}\): five challenges at agreement \(5\), every codeword line matches \((u_0,u_1)\) in at most \(4\) positions `[T]`. For degree \(<d\), triple intersections give one codeword line at distance \(\lfloor(N-d)/3\rfloor\) `[P]`. The open interval is from that radius up to the unique radius when \(d>1\).
+
+**Do not repeat:** reading a fold of a split support as a distance-preserving step (relative distance doubles); treating the degree-1 half-domain count as valid for degree \(\ge 2\).
+
+**Next:** close \(\lfloor(N-d)/3\rfloor < t \le \lfloor(N-d-1)/2\rfloor\) for \(d>1\), or show the degree-2 witness is the start of a family that occupies the whole interval. The prize is not proved.
+
+## 2026-11-16 — The sparse-syndrome ideal: a pattern-free root bound (`notes/SPARSE_SYNDROME_IDEAL_20261114.md`, harness `experiments/sparse_syndrome_ideal_audit.py`)
+
+**Result:** a form of degree `d` vanishing on every syndrome of weight `≤ e` bounds the close challenges of any line not inside one secant space by `d` (root bound, `[P]`). The ideal is defined over `Z`, so one form serves every split prime and `p` enters only through `ε^* p`. The prize reduces to the cut-out degree (regularity) of one subspace arrangement: the `e`-secant spaces of `μ_N` on the rational normal curve; the union bound is its Derksen–Sidman worst case. First degrees `[T]`: `d_0 = N − 1` for chords (`D = 4`) on `μ_8, μ_16`; `[C]` `d_0 = k + 3` at `D = 2e` on 2-power domains (six cases; fails off 2-powers). The fold rewrites the ideal as a 2-interleaved arrangement at level `N/2` with cost 1 per single and 2 per pair. Exact fold monotonicity of the bad count is false at `N = 8` (6 against 4). At `D = 2e` the lowest forms vanish on the whole `(e−1)`-secant variety of the rational normal curve (to order 2 along the curve for `e = 2`); by the MDS property of the whole curve that component is harmless, so the needed statement is a *line* cut-out degree (note §9). At `(8, 4, 2)` the forms of degree `≤ 8` cut out the chords plus the twisted cubic (Hilbert function `31d − 99` at `d = 11..13`), giving at most 8 bad challenges per line at that prime against an observed 6–7.
+
+**Line cut-out test (note §10):** the forms of low degree cut out the arrangement up to the harmless curve component at three points: `(8,4,2)` by degree 8, `(16,4,2)` by degree 20, and the list-decoding point `(8,5,3)` by degree 15 (the arrangement alone). Against the baseline (points in general position with the same incidence: 10, 24, 20) the saving is 0.26–0.42 bits (computed at one prime; persistence checked on finitely many degrees). At the prize the baseline degree fits under `ε^* p` from `a ≈ 9750` (`δ ≈ 0.4907` at rate ½) and is `2^{146.95}` at `a = 8193`: proving `c_line ≤` baseline would give a safety rung near 9750; the rung 8193 needs about 20 more bits from the smooth domain, which the small cases do not show. Rate-½ point `(16,8,4)`: `d_0 = 11 = k + 3`, as predicted. Polarization form `[P]`: degree-`d` forms are symmetric polynomials of degree `≤ D − 1` in each of `d` variables vanishing on the points of `μ_N^d` with at most `e` distinct coordinates.
+
+**Do not repeat:** fold monotonicity of the bad-challenge count alone (false at the horizon, note §8); pull-backs from locator space as low-degree forms (degree `2N − 2` against `N − 1`).
+
+**Next:** a regularity theorem `c_line ≤` baseline for the secant arrangement of `μ_N` on the rational normal curve (would give the rung near 9750); measure whether the saving grows in the list-decoding regime (it does not from `N = 8` to `16` at the unique-decoding edge); a proof of `d_0 = k + 3` in the polarization form (interpolation on the fat diagonal of `μ_N^d`). The prize is not proved.
+
 ## 2026-11-14 — `N = 64`, two singles: window rigidity holds outright (round note §238, `o026yv`)
 
 **Next:** six singles via the case split of dyadic note §32.8 (non-descending `S` need `rank[v_7; v_m] ≤ 1`, a scan over `U` alone; descending `S` are joined against `v_7 × v_m`), at two primes; even windows with four singles. The prize is not proved.
