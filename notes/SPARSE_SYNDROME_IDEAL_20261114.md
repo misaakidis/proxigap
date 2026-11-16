@@ -254,16 +254,18 @@ conditions per true weight `Σ j m_j`. Equality `J_{≤d} = K_s` in all high deg
 |---|---|---|---|---|---|---|
 | `(8, 4, 2)` | unique-decoding edge | 7 | 8 | chords `∪ C` (`J = K_1`) | 8–14 | 10 |
 | `(16, 4, 2)` | unique-decoding edge | 15 | 20 | chords `∪ C`, `C` doubled (`J = K_2`) | 24–28 | 24 |
-| `(8, 5, 3)` | list decoding (`a = 2 < e = 3`) | 12 | 15 | the arrangement alone (`J = I`) | 18 (see below) | 20 |
+| `(8, 5, 3)` | list decoding (`a = 2 < e = 3`) | 12 | 14 | the arrangement plus 32 points (`I − J = 32`) | 18–20 | 20 |
 
 At `(16, 4, 2)` the forms of degree `≤ 18` fall short of `K_2` by `70, 82, 94, 106` at `d = 25…28` (an extra curve of
-degree 12), and the degrees 19–20 remove it. At `(8, 5, 3)` the ideal is generated in degrees 12–15 (in degree 18 the
-forms of degree `≤ 14` span 1353 of 1395), and from degree 14 on there are forms that do not vanish on `C`, so its zero
-set is the arrangement alone. Harness claim 8 asserts the `(8, 4, 2)` row. The other two rows come from the scratch
+degree 12), and the degrees 19–20 remove it. At `(8, 5, 3)` the ideal is generated in degrees 12–15: the forms of degree
+`≤ 15` span all of `I_d` at `d = 18, 19, 20`. From degree 14 on there are forms that do not vanish on `C`, so the zero
+set of `I` is the arrangement alone. The forms of degree `≤ 14` fall short by `42, 32, 32` at `d = 18, 19, 20`. A
+constant deficit is a zero-dimensional excess, so they cut out the arrangement plus finitely many points, and finitely
+many points contain no line. Harness claim 8 asserts the `(8, 4, 2)` row. The other two rows come from the scratch
 script `heart2.py` (`/tmp` scratchpad; about 15 minutes for `(16, 4, 2)` and an hour for `(8, 5, 3)`).
 
 `[T]+[C]` **Consequence at these points.** If the equalities persist in all higher degrees, every line not inside a
-member `W_E` has at most 8, 20 and 15 bad challenges respectively, at the prime of the computation. Persistence is checked
+member `W_E` has at most 8, 20 and 14 bad challenges respectively, at the prime of the computation. Persistence is checked
 on 5–7 consecutive degrees, not certified; Gotzmann persistence would certify it. The exact monomial count of §3 gives
 11, 25 and 23. So the special arrangement is cut out *below the degree in which a generic arrangement with the same
 numbers has its first form*. The baseline here is the least `d` with
@@ -277,7 +279,7 @@ structure. It is sharper than §3's count, which counts the shared points once p
 - the root bound then counts at most the cut-out degree, at any split prime where the computation holds (the field).
 
 What is not shown is the scaling. The measured savings against the baseline are small constant factors:
-`10/8, 24/20, 20/15`, i.e. 0.32, 0.26 and 0.42 bits.
+`10/8, 24/20, 20/14`, i.e. 0.32, 0.26 and 0.51 bits.
 
 `[T]` **What the baseline gives at the prize** (`N = 2^{20}`, rate ½, `ε^* p = 2^{126.86}`, log-binomial arithmetic):
 the baseline degree is `2^{146.95}` at `a = 8193`, `2^{135.47}` at 9000, `2^{127.06}` at 9700 and `2^{125.96}` at 9800.
@@ -288,12 +290,12 @@ the baseline degree is `2^{146.95}` at `a = 8193`, `2^{135.47}` at 9000, `2^{127
    than points in general position. All three measured points satisfy it with room to spare. Reduction at special
    primes is a separate check, because the forms are integral but the cut-out can change modulo `p`.
 2. **The conjectured answer rung `8193`.** This needs about 20 more bits of saving from the smooth domain at the prize
-   scale. The small cases show 0.3–0.4 bits and no growth from `N = 8` to `N = 16`, so the data does not support it.
+   scale. The small cases show 0.3–0.5 bits and no growth from `N = 8` to `N = 16`, so the data does not support it.
 
 ## 11. What is open, stated without families
 
 1. **(Line cut-out degree.)** Bound `c_line(N, k, e)` of §9 for `N = 2^m` by a quantity whose logarithm is `o(N)` per
-   unit of `a`; the prize needs `c_line ≤ ε^* p` at the answer rung. Measured (§10): 8, 20, 15 at `(8,4,2)`,
+   unit of `a`; the prize needs `c_line ≤ ε^* p` at the answer rung. Measured (§10): 8, 20, 14 at `(8,4,2)`,
    `(16,4,2)`, `(8,5,3)`, against baselines 10, 24, 20. Target 1 of §10: prove `c_line ≤` baseline (a rung near
    9750 at the prize). Target 2: find about 20 bits of extra saving at the prize scale (the rung 8193).
 2. **(First-degree law.)** Prove `d_0 = k + 3` for `N = 2^m`, `D = 2e`, through the form of §9, and find the formula off
@@ -309,3 +311,102 @@ the baseline degree is `2^{146.95}` at `a = 8193`, `2^{135.47}` at 9000, `2^{127
 rewriting and the MDS lemma are proved. The line cut-out degrees of §10 are computed at one prime, with persistence
 checked on finitely many degrees. The first-degree law and the horizon bound of §9 are conjectures on computed data. The line cut-out
 degree, WUP and the prize remain open. The prize is not proved.**
+
+## 12. Target 1 worked symbolically: closed forms, the locator duality, and the slice
+
+Continuation, 2026-11-16. Harness claims 9–10. *Precision for §1:* the window `[k, N)` gives the syndromes of
+`RS[μ_N, k]` after the coordinate permutation `x ↦ x^{−1}` of `μ_N` (the true checks are the frequencies `[1, N − k]`).
+Supports, weights and all counts are invariant under that permutation, so nothing above changes.
+
+### 12.1 The baseline in closed form
+
+`[P]` For `d ≫ D`, `C(D + d − 1, d) ≈ d^{D−1}/(D−1)!` and `C(d − 1, e − 1) ≈ d^{e−1}/(e−1)!`. So the baseline inequality of
+§10 reads `d^a (e−1)!/(D−1)! > C(N, e)`, i.e. `d ≈ (C(N, e) · (D−1)!/(e−1)!)^{1/a} ≈ D · C(N, e)^{1/a}`.
+`[T]` (claim 10) At `N = 2^{20}`, rate ½, `log_2(baseline) − log_2 C(N, e)/a = log_2 D` to within 0.03 bits at
+`a = 4097, 8193, 9750, 16385`.
+
+`[D]` `C(N, e)^{1/a} = 2^{N H(e/N)/a}` is the pattern count at the scale of the `a`-fold quotient of the domain, which is
+the scale of the periodic attacks. At `a = 8193` it is `2^{127.96}`, against the attack census `C(127, 62) = 2^{123.13}` and
+`ε^* p = 2^{126.86}`. **So the global-ideal method at its baseline is "attack scale times `D`".** The factor `D = 2^{19}`
+comes from the `D` syndrome coordinates each polarized slot carries (§10). The pattern-count scale itself exceeds the
+budget at 8193 by 1.1 bits, so no bound at that scale reaches the rung 8193; only the census is below it.
+
+### 12.2 No free lunch
+
+`[P]` `c_line ≥ max(M_max, d_0)`, where `M_max` is the largest number of close challenges on a line not inside a member.
+If a line `P` has `M ≥ d + 1` close challenges, the `d`-th powers of those points span `Sym^d(P)`, so every form of degree
+`d` in `I_e` vanishes on `P`. Hence proving `c_line ≤ X` is at least as strong as proving `M_max ≤ X`. General regularity
+bounds cannot do it: the bound "regularity `≤` number of members" (Derksen–Sidman, from memory) is attained by ruled
+configurations, lines all meeting one transversal family, and those are exactly the attack lines. Target 1 is the safety
+half at the baseline rung, stated in another form; the reformulation gains certificates and tools, not an easier
+statement.
+
+### 12.3 The locator duality
+
+`[P]` For `s` in the syndrome space let `H(s)` be the `a × (e + 1)` Hankel matrix `H(s)_{r,c} = s_{k+r+c}`. Then
+**`s ∈ W_E` iff `H(s) σ_E = 0`**, where `σ_E = ∏_{x ∈ E}(z − x)`. Proof: for `s = Σ_{x ∈ E} w_x h_x`,
+`(H(s) σ_E)_r = Σ_x w_x x^{k+r} σ_E(x) = 0`. Conversely, `s ↦ H(s) σ_E` has rank `a`: its rows are `a` shifted copies of the
+coefficient vector of `σ_E`. So its kernel has dimension `D − a = e` and equals `W_E`. Consequently the close challenges of the
+line `s_0 + γ s_1` are the `γ` with `(H(s_0) + γ H(s_1)) σ = 0` for some split divisor `σ | z^N − 1` of degree `e`. These are
+the split divisors on the **scroll** `X_P = {σ : rank [H(s_0)σ | H(s_1)σ] ≤ 1} ⊂ P^e = Sym^e(P^1)`, the `2 × 2` minors of
+an `a × 2` matrix of linear forms (codimension `a − 1`, degree `a` when of expected dimension). The syndrome-side
+question (a line meeting members) and the locator-side question (split divisors on a scroll) are the same count.
+
+### 12.4 The Plücker coordinates of the members are the degree-`a` Veronese of `Sym^e(P^1)`
+
+`[P]` The `e × e` minors of the `D × e` matrix `(x^j)_{j ∈ [k,N), x ∈ E}` are `∏ x^k · V(E) · s_λ(E)`, `λ` running over the
+`C(D, a) = C(e + a, a)` partitions in the `e × a` box (rows `J^c` of the minor give `λ_i = j_{e+1−i} − (e − i)`). The Schur
+polynomials in the `e × a` box are a basis of the symmetric polynomials of degree `≤ a` in each variable. Those are the forms
+of degree `a` on `P^e = Sym^e(P^1)` written in the roots. So **`E ↦ W_E` is the Veronese embedding `ν_a` of `P^e`, restricted to
+the split divisors `Σ_e(μ_N)`.**
+
+### 12.5 The slice
+
+`[P]` Let `U ⊃ P` be an `(a + 1)`-dimensional subspace, `U = P ⊕ U′` with `U′` generic. Each member meets `U` in exactly one
+line through 0. The dimension is at least `e + a + 1 − D = 1`, and it equals `W_E ∩ P` when that is non-zero. Two members
+give the same point only through `W_E ∩ W_{E′}`, which has codimension `min(a + 1, 2a) ≥ a + 1`; so distinct points of `P(U)`
+off `P` are distinct members, and coincidences on `P` are list events (several `E` for one `γ`). The point of `W_E` is
+`t_i(E) = det[h_E | U_{−i}]`, linear in the Plücker coordinates of `W_E`. So
+
+    Z_U = π_U ( ν_a ( Σ_e(μ_N) ) ) ⊂ P(U) ≅ P^a,    |Z_U| ≤ C(N, e),
+
+a linear projection of the Veronese image of the split divisors. For each `(e − 1)`-subset `F` the points with `E ⊃ F`
+lie on a rational normal curve of degree `a`. That curve is the projection of the curve `C` from `span ν(F)`, since `U`
+maps isomorphically onto `F^D / W_F`.
+
+`[P]` **Slice bound.** If `Z_U` imposes independent conditions on forms of degree `d` on `P(U)`, then every line of
+`P(U)` contains at most `d + 1` of its points. A set of `d + 2` collinear points imposes at most `d + 1` conditions. In
+particular `P` has at most `d + 1` close challenges. The least possible `d` is
+`d_U = min{d : C(a + d, a) ≥ |Z_U|}`. `[T]` (claim 10) With `|Z_U| = C(N, e)`, `d_U = (a/𝑒) · C(N, e)^{1/a}`
+(`𝑒` Euler's number) to within 0.03 bits. This is `log_2(D 𝑒/a) ≈ 7.4` bits below the global baseline at the prize. The slice
+degree fits under `ε^* p` from a rung in `(9100, 9150]`, against about 9750 for the baseline. At the toy points
+`d_U = 6, 14, 10, 32` for `(8,4,2), (16,4,2), (8,5,3), (16,5,3)`.
+
+`[T]` **Tests** (claim 9; scratch `slice.py` for the rest). Every slice computed imposes independent conditions in degree
+`d_U`. That includes the extremal lines of `RS[μ_8, 4]` at agreement 6: 7 collinear slice points at `p = 17`, 6 at `p = 97`
+and `p = 257`, each with rank 28 = `|Z_U|` in degree 6. So the slice bound `d_U + 1 = 7` is attained at `N = 8`, `p = 17`:
+the method is sharp there. Random lines at `(8,4,2), (16,4,2), (8,5,3), (16,5,3)` give 28, 120, 56, 560 points, all
+independent in degree `d_U` (these lines have no close challenges, so they test the configuration, not the bound).
+
+### 12.6 Conjecture S and what it would give
+
+`[C]` **Conjecture S (slice independence).** For every line `P` of the syndrome space not inside a member, some
+`(a + 1)`-space `U ⊃ P` has a slice `Z_U` that imposes independent conditions on forms of degree `d_U` on `P(U)`.
+
+`[P]` **Conditional theorem.** Conjecture S implies
+`ε_mca(RS[F_p, μ_N, k], 1 − k/N − a/N) ≤ (d_U + 1)/p ≈ (a/𝑒) · C(N, N − k − a)^{1/a} / p` at every split prime. At
+`N = 2^{20}`, rate ½, `|F| ≈ 2^{255}`, this gives safety from `a ≈ 9150`, i.e. `δ ≈ 0.4913`. It does not reach the rung
+8193.
+
+`[D]` **Why Conjecture S is a uniform-distribution statement.** A finite set fails to impose independent conditions in
+degree `d` when it has more points on some subvariety than that subvariety's Hilbert function allows, or through a
+Cayley–Bacharach coincidence. The structures built into `Z_U` are harmless at the scale of `d_U`. The points sharing an
+`(e − j)`-core number `C(N − e + j, j) ≤ N^j`, and they lie on a `j`-dimensional slice of a secant variety (for `j = 1`,
+the rational normal curves of degree `a` above) whose Hilbert function at `d_U ≈ 2^{127}` is far above `N^j = 2^{20j}`. An
+obstruction therefore needs a low-degree subvariety carrying *exponentially* many points of `Z_U`. Its line case is a
+line with more than `d_U + 1` close challenges, which is what is to be excluded. So Conjecture S is an incidence theorem
+for one explicit point set (the projected Veronese image of the split divisors of `z^N − 1`) at one scale. The field
+enters only through `d_U ≤ ε^* p`.
+
+**12.1–12.5 are proved, apart from the tagged computations. Conjecture S, Target 1 and the prize remain open. The prize is
+not proved.**

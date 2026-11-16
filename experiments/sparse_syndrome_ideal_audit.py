@@ -30,6 +30,10 @@ span{h_x : x in E}, so the dimensions are those of I_e in that degree).
  8. Line cut-out at (8, 4, 2): the forms of degree <= 8 generate exactly I cap I(C) in
     degrees 8..12, so their zeros are the 28 chords and the twisted cubic (no other line);
     the N = 16 analogue (degree <= 20, order 2 along C) is quoted from a scratch run.
+ 9. Slice independence: the extremal lines at N = 8 (7 collinear slice points at p = 17, 6 at p = 97)
+    and random lines at (8,5,3), (16,5,3) have slices imposing independent conditions in the slice degree.
+10. Closed forms at the prize: baseline = D C(N,e)^(1/a), slice degree = (a/e) C(N,e)^(1/a) (0.03 bits);
+    slice threshold rung in (9100, 9150].
  5. The counting threshold: prod_{j<a} (e+d+j)/(e+j) >= (1 + d/D)^a, checked on a grid.
 
 Runtime: about 1 minute.  Needs numpy only.
@@ -466,6 +470,111 @@ def claim_8():
     print("(8,4,2): forms of degree <= 8 cut out exactly the chords and the twisted cubic")
 
 
+def slice_rank(N, D, e, s0, s1, p, xs, seed):
+    """Slice of the arrangement by U = span(s0, s1, a - 1 random vectors), a = D - e: one point per
+    e-subset E (kernel of the a x (a+1) matrix [H(u_i) sigma_E], H the a x (e+1) Hankel matrix of the
+    syndromes on the window [N - D, N)).  Returns (#points, #distinct, #points on the line, degree d,
+    rank of the degree-d monomials at the points), d least with C(a + d, a) >= C(N, e)."""
+    a = D - e
+    rng = np.random.default_rng(seed)
+    U = [np.array(s0) % p, np.array(s1) % p] + [rng.integers(0, p, D) for _ in range(a - 1)]
+    Hs = [np.array([[int(u[r + c]) for c in range(e + 1)] for r in range(a)], dtype=np.int64) for u in U]
+    pts = []
+    for E in combinations(range(N), e):
+        sg = [1]
+        for i in E:
+            nxt = [0] * (len(sg) + 1)
+            for c, v in enumerate(sg):
+                nxt[c] = (nxt[c] - xs[i] * v) % p
+                nxt[c + 1] = (nxt[c + 1] + v) % p
+            sg = nxt
+        sg = np.array(sg, dtype=np.int64)
+        A = np.stack([(H @ sg) % p for H in Hs], axis=1)
+        R = rref(A.copy(), p)
+        piv = [int(np.nonzero(row)[0][0]) for row in R]
+        free = [c for c in range(a + 1) if c not in piv]
+        assert len(free) == 1
+        t = np.zeros(a + 1, dtype=np.int64)
+        t[free[0]] = 1
+        for i, c in enumerate(piv):
+            t[c] = (-R[i, free[0]]) % p
+        pts.append(t)
+    norm = {tuple((t * pow(int(t[np.nonzero(t)[0][0]]), p - 2, p)) % p) for t in pts}
+    on_line = sum(1 for t in pts if all(t[2:] == 0))
+    d = 0
+    while comb(a + d, a) < comb(N, e):
+        d += 1
+    mons = list(cwr(range(a + 1), d))
+    M = np.ones((len(pts), len(mons)), dtype=np.int64)
+    for j, m in enumerate(mons):
+        for i in m:
+            M[:, j] = (M[:, j] * np.array([int(t[i]) for t in pts], dtype=np.int64)) % p
+    return len(pts), len(norm), on_line, d, len(rref(M, p))
+
+
+def claim_9():
+    """Slice independence (note section 12).  The extremal lines of RS[mu_8, 4] at agreement 6 (7 close
+    challenges at p = 17, 6 at p = 97; found by the Pluecker scan of section 8) have slices of 28
+    distinct points in P^2 imposing independent conditions on sextics (rank 28), so every such line
+    has at most d + 1 = 7 close challenges, attained at p = 17.  Random lines at (8,5,3) and (16,5,3)
+    (list decoding): 56 points independent in degree 10, 560 points independent in degree 32."""
+    lines = {17: ([0, 9, 9, 10], [8, 0, 3, 2], 7), 97: ([0, 59, 31, 8], [38, 0, 78, 53], 6)}
+    for p, (u, v, want) in lines.items():
+        w = next(w for w in (pow(g, (p - 1) // 8, p) for g in range(2, p)) if pow(w, 4, p) == p - 1)
+        xs = [pow(w, i, p) for i in range(8)]
+        for seed in (1, 2):
+            n, distinct, on_line, d, rk = slice_rank(8, 4, 2, u, v, p, xs, seed)
+            assert (n, distinct, on_line, d, rk) == (28, 28, want, 6, 28), (p, n, distinct, on_line, d, rk)
+    rng = np.random.default_rng(9)
+    for (N, D, e), (n_want, d_want) in {(8, 5, 3): (56, 10), (16, 5, 3): (560, 32)}.items():
+        p, xs = setup(N)
+        n, distinct, on_line, d, rk = slice_rank(N, D, e, rng.integers(0, p, D), rng.integers(0, p, D), p, xs, 3)
+        assert (n, distinct, d, rk) == (n_want, n_want, d_want, n_want)
+    print("slice independence: extremal lines at N = 8 (7 and 6 collinear points) and list-decoding slices")
+
+
+def claim_10():
+    """Closed forms at the prize (N = 2^20, rate 1/2, a = rung excess, e = D - a): the baseline degree of
+    section 10 is D * C(N, e)^(1/a) and the slice degree of section 12 is (a / e_Euler) * C(N, e)^(1/a),
+    both to within 0.03 bits at a = 4097, 8193, 9750, 16385; the slice degree fits under eps* p = 2^126.857
+    first between a = 9100 and a = 9150."""
+    from math import lgamma, log, log2
+
+    def lc(n, k):
+        if k == 0:
+            return 0.0
+        if n > 1e9 * max(k, 1):
+            return k * log2(n) - lgamma(k + 1) / log(2)
+        return (lgamma(n + 1) - lgamma(k + 1) - lgamma(n - k + 1)) / log(2)
+
+    def lsum(v):
+        m = max(v)
+        return m + log2(sum(2 ** (x - m) for x in v))
+
+    def bisect(ok):
+        lo, hi = 0.0, 1000.0
+        for _ in range(90):
+            mid = (lo + hi) / 2
+            if ok(mid):
+                hi = mid
+            else:
+                lo = mid
+        return hi
+
+    N, D = 2 ** 20, 2 ** 19
+    for a in (4097, 8193, 9750, 16385):
+        e = D - a
+        root = lc(N, e) / a
+        base = bisect(lambda L: lc(D + 2 ** L - 1, D - 1) > lsum([lc(N, j) + lc(2 ** L - 1, j - 1) for j in range(e - 60, e + 1)]))
+        sl = bisect(lambda L: lc(a + 2 ** L, a) >= lc(N, e))
+        assert abs(base - root - log2(D)) < 0.03
+        assert abs(sl - root - log2(a / 2.718281828)) < 0.03
+    budget = 126.857
+    assert bisect(lambda L: lc(9100 + 2 ** L, 9100) >= lc(N, D - 9100)) > budget
+    assert bisect(lambda L: lc(9150 + 2 ** L, 9150) >= lc(N, D - 9150)) < budget
+    print("closed forms: baseline = D C(N,e)^(1/a), slice = (a/e) C(N,e)^(1/a); slice threshold a in (9100, 9150]")
+
+
 if __name__ == "__main__":
     claim_5()
     claim_3()
@@ -475,4 +584,6 @@ if __name__ == "__main__":
     p8, I8 = claim_6()
     claim_7(p8, I8)
     claim_8()
+    claim_9()
+    claim_10()
     print("all claims pass")
