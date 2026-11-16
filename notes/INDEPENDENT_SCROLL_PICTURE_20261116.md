@@ -553,3 +553,47 @@ correlated agreement at `t + s` errors, on any domain where bounded-size familie
 Limits: the combinatorial part is a sketch; "rigid core" is assumed, not produced, in test 2;
 the arithmetic part at a named prime is the same open statement as before, now for families of
 bounded size.
+
+## 13. The right angle, archimedean and 2-adic
+
+Harness `experiments/o026zj_ultrametric_right_angle.py` (PASS, about 20 seconds).
+
+`[D]` **Archimedean.** The characters of `Z/N` are orthogonal, the code is the span of the first
+`k`, and a word's distance to it in the Euclidean sense is the energy of its syndrome
+(Pythagoras). Every norm argument of this session is this right angle plus the product formula,
+and it is saturated: it bounds sizes, and an accident needs only one prime.
+
+`[D]` **2-adic.** In an ultrametric the right angle is the absence of cancellation:
+`‖a + b‖ = max(‖a‖, ‖b‖)`. For a word `u = P + e` with `P` a codeword and `e` an error, codeword
+and error are orthogonal in this sense when interpolating `P` from the agreement set does not
+increase the 2-adic sup norm.
+
+`[T]` **When that holds.** For `k = 2^m` and a `k`-set `Y` of exponents, every Lagrange basis
+polynomial of `Y` is 2-adically integral at every point of `μ_N` exactly when `Y` is a
+transversal of the residue classes modulo `k`, i.e. `Y` has one point in each coset of the
+subgroup of order `N/k`. Exhaustive at `(N, k) = (16, 2), (16, 4), (16, 8), (32, 4)`.
+
+`[P]` given the above: if the agreement set of a word meets every coset of `μ_{N/k}`, then
+`‖P‖ ≤ ‖u‖` and `‖e‖ ≤ ‖u‖`, so `‖u‖ = max(‖P‖, ‖e‖)`. For an integral pencil and a bad
+challenge with such an agreement set, the whole decomposition reduces modulo `π`: the challenge
+is bad for the reduced pencil and the reduced code, which is the code of functions constant on
+the cosets of `μ_{N/k}` (§9), where being bad is a statement about plurality values on each
+coset.
+
+`[D]` **Does it give the missing inequality?** It gives an exact one on a part of the problem and
+not on the rest.
+
+- It is the right kind of inequality: an equality of valuations, no loss, and it fails exactly
+  when the error set contains a whole small coset. Structure is, once more, where the right
+  angle fails.
+- It applies to pencils defined over `Z[ζ]` only, so to the characteristic-0 half.
+- Beyond the Johnson radius it is usually not available: at `N = 32`, `k = 8`, a random agreement
+  set of 12 points meets every class in 24% of cases, of 24 points in 98%. In general an
+  agreement set of density `α` misses about `k(1 − α)^{N/k}` of the `k` cosets. The failure is
+  measured by a condition number, the excess of the least Vandermonde valuation over
+  `Σ_{e<k} W(e)` among `k`-subsets of the agreement set, which is the defect of §9 for one set.
+
+So ultrametricity turns the characteristic-0 half into a digit-by-digit problem with an exact
+first step whenever the condition number is 0, and with a loss equal to the condition number
+otherwise. A bound on how the bad challenges branch from one digit to the next is what would
+make it an inequality on the count; that is not derived here.
