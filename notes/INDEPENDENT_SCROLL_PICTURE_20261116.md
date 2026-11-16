@@ -335,3 +335,62 @@ gap 0 in 1 or 2 of 40 random families, means near 13 against near 48.
 
 Limits: one size, six challenges, one basis; the gap depends on the basis and on the challenge
 values, and no formula for it is proposed.
+
+## 9. Elementary divisors at 2: a universal content and a defect that measures structure
+
+Harness `experiments/o026zn_smith_layers.py` (PASS, about 10 seconds).
+
+`[M]` **First order over a larger residue field still fails.** Over the unramified extension
+`O' = W(F_8)[ζ]` the six challenges can be taken with distinct residues, so every difference of
+challenges is a unit and the leading term of §8 is a determinant over `F_8`. The gap
+`v(det) − trop` is still positive in every case (scratch run `trop8.py`: mean 9.0 over 16 random
+families, 47.2 over antipodal ones). The ties come from the points, which all coincide modulo
+`π`, not from the challenges. The tropical bound depends on the basis; the quantity to study is
+`v(det)` itself.
+
+`[P]` **Content.** With `W(e) = Σ_{j≤e} 2^{v_2(j)}` (`0, 1, 3, 4, 8, 9, …`), for every family
+whose system is square,
+
+    v_π(det)  ≥  (M − 2) · Σ_{e<k} W(e).
+
+*Proof.* Expand the determinant along the `M − 2` column blocks (one per free polynomial). A
+block minor uses `k` rows; if two of them sit at the same point they are proportional and the
+minor is 0, otherwise it is a product of challenge differences (units in `O'`) and the
+Vandermonde determinant of `k` distinct points of `μ_N`, of valuation `Σ_{pairs} 2^{v_2(a−b)}`.
+Among `k`-subsets of `Z/N` this sum is least for an initial segment, where it is `Σ_{e<k} W(e)`. ∎
+
+Call `v_π(det) − (M − 2)Σ_{e<k} W(e) ≥ 0` the **defect** of the family. Defect 0 means the
+determinant is the content times a 2-adic unit.
+
+`[M]` **Elementary divisors** (elimination with pivots of least valuation; `M = 6`, `k = 4`,
+`a = 8`, content 32).
+
+| families | typical divisors | defect |
+|---|---|---|
+| random sets | `0⁴, 1⁴, 3⁴`, then four between 4 and 20 | 2, 9, 11, 15, 15, 21, 24 |
+| antipodal sets | `0⁴`, `1, 1, 1, 2`, then eight between 8 and 14 | 48, 52, 52, 52, 52, 56, 60 |
+
+Scratch run `smith2.py`, other parameters (defects, random families): `M = 4, k = 4, a = 10`:
+3 to 24; `M = 5, k = 6, a = 10`: 0 to 22, with divisors `0³, 1³, 3³, 4³, 8³, 9, 16, 23` in one
+case; `M = 8, k = 4, a = 7`: 13 to 24. Antipodal families: `M = 4`: 24 (five times), 28, 36, 48.
+
+`[D]` **Reading.**
+1. For unstructured families the low layers are universal: the divisors are the digital values
+   `W(e)`, each repeated once per free polynomial, exactly in a good share of cases and nearly so
+   in the rest. All of the family's own 2-adic depth sits in the last `M − 2` divisors, the top
+   degree, which is where a square system is tight.
+2. For antipodally symmetric families half of the divisors are shifted by a whole binary digit
+   (`v(2) = N/2 = 8`): the fold splits the system into two copies and one of them is divisible
+   by 2. The defect is then a multiple of 4 and at least 48 at `M = 6`, against at most 24 for
+   the random families sampled.
+3. So the defect is a 2-adic invariant of a family that is 0 for a family in general position
+   in the strongest sense, small for unstructured families, and large and quantised for
+   structured ones. It is finite in every non-singular case, and its finiteness is exactly the
+   characteristic-0 statement that the family is not realisable.
+
+`[C]` For every family that passes the sub-family count of §6 and has no symmetry, the defect is
+finite, and it is carried by the Schur complement of the layers of degree below `k − 1`, an
+`(M − 2) × (M − 2)` matrix.
+
+Limits: `N = 16` only, seven to eight families per row, one gauge (`P_1 = P_2 = 0`); the
+universal-layer statement fails in a minority of cases and is not proved.
