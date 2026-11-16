@@ -695,3 +695,55 @@ coincide modulo `π`, not from the tower.
 radius. The elementary route stops at `1 − ρ^{1/3}`, as it does on every code; the global rank
 route reaches capacity for general challenges on the smooth domain, and its extension to
 adversarial challenges is not proved.
+
+## 16. Adversarial challenges: the count with the challenge values as unknowns
+
+Section 14 proves and measures the rank formula for challenges in general position. For the
+challenges of an actual pencil the values `z_i` are chosen by the adversary, so they are unknowns
+of the system, not parameters.
+
+`[D]` **The count.** Take a pencil with `M` bad challenges, codewords `P_i`, agreement sets `A_i`.
+Group the codewords into blocks, a block being a maximal class of at least three collinear
+codewords `P_i = P_0 + z_i V`; the rest are singletons. With `σ` singletons and `r` blocks, put
+`δ(x) = Σ_B min(d_B(x), 2) + #{singletons containing x}` and `cross = Σ_x (δ(x) − 2)^+`. A
+singleton carries `k` parameters and a block `2k`; the trivial solutions take `2k`; the challenge
+values add `M` and the affine changes of `z` together with the scalings of the pencil remove `4`.
+The slack is
+
+    slack = (σ + 2r − 2)·k + M − 4 − cross .
+
+A non-negative slack is what a dimension count allows; each unit of negative slack is one
+condition met with no parameter left to meet it.
+
+`[P]` **Block-free pencils.** Every `A_i` has at least `a` points, so `cross ≥ M·a − 2N` and
+`slack ≤ 2w − 4 − M(c − 1)`. For block-free pencils `slack ≥ 0` is therefore the Schubert bound
+`M ≤ 2(w − 2)/(c − 1)` of section 7, now read off the bipartite system.
+
+`[D]` **With blocks.** If each block also has at least `a` points lying in two of its members, the
+same step gives `(σ + 2r)·c ≤ 2w + M − 4`. With every block of size at most `b`, this is
+`σ(c − 1) + r(2c − b) ≤ 2w − 4`, hence `M ≤ (2w − 4)·max(1/(c − 1), b/(2c − b))` when `b < 2c`.
+For `b ≥ 2c` the count gives no bound: such blocks cost nothing. Their size is bounded by the
+agreement lemma of section 12 instead: `m` collinear codewords give correlated agreement on at
+least `a − t/(m − 1)` points.
+
+`[T]` **Measured** (`experiments/o026zg_bilinear_count.py`; `N = 16`, `k = 8`, `t = 5`; 1500
+forced-5 pencils per row, non-degenerate ones kept). Pencils with negative slack:
+
+| p | smooth domain | 16 random points |
+|---|---|---|
+| 97 | 90 of 811 | 81 of 810 |
+| 193 | 15 of 810 | 8 of 811 |
+| 1009 | 0 of 811 | 0 of 811 |
+| 4001 | 0 of 811 | 1 of 811 |
+
+At `p = 1009` and `4001` on the smooth domain every block-free pencil has `M ≤ 6`, and `M` from 7
+to 13 occurs only with a block (slack 0 to 2 throughout). The single exception on random points at
+`p = 4001` is a pencil with `M = 6`, one block, slack `−2`.
+
+`[D]` **Reading.** The count holds for adversarial challenges at large primes and fails at small
+primes at a rate that falls faster than `1/p`, on both domains alike. It is not a theorem: the
+exception at `p = 4001` shows that a pencil with a block can violate it without a small prime. The
+smooth domain shows no advantage over random points here. What remains open is the same two
+statements as before, now in one inequality: that the slack is non-negative for block-free
+configurations at the named prime, and a bound for configurations with blocks of size at least
+`2c`. The prize is not proved.
