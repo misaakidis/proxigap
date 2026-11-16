@@ -469,7 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
-- **Projection-fiber clique packing (round note §248; `o026zzb`) `[P]`+`[T]`:** four-check/two-error pencils project the rational normal cubic to `P^1`; close supports form fiber cliques of size at most three, giving `N−1` hits on dyadic domains. Exact horizon maximum: seven at 17, six at every other split prime. An order-three Mobius map gives sharp full-domain examples through `p=65537`. Three-error incidences need not partition into blocks. The prize is not proved.
+- **Projection-fiber clique packing (round note §249; `o026zzb`) `[P]`+`[T]`:** four-check/two-error pencils project the rational normal cubic to `P^1`; close supports form fiber cliques of size at most three, giving `N−1` hits on dyadic domains. Exact horizon maximum: seven at 17, six at every other split prime. An order-three Mobius map gives sharp full-domain examples through `p=65537`. Three-error incidences need not partition into blocks. The prize is not proved.
 
 - **Moving locators and the length of the window (round note §247; `o026ze`) `[T]`+`[D]`:** a primitive locator of order `t` that is linear in the challenge kills every affine syndrome once the convolution runs for `2t` steps, and not before. That length is `t ≤ (N−d)/3`. In the open interval above it the solution space still has dimension `3t−(N−d)`. The prize is not proved.
 

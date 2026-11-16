@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Projection-fiber clique theorem for two-error RS pencils (round note §248).
+"""Projection-fiber clique theorem for two-error RS pencils (round note §249).
 
 [P] With four parity checks and any N>=4 distinct evaluation points, a
 syndrome pencil either lies in a common two-support span or has at most
