@@ -647,3 +647,51 @@ actual challenges; what is measured is that `μ_16` has the generic rank at gene
 lemmas. The smooth domain enters only in whether the rank formula holds at the points `μ_N`
 (measured: yes at general challenges, structured families included). The prime enters only in
 whether it holds modulo `𝔭` (measured: three accidents in 400 at `p = 97`).
+
+## 15. Euclid and Pythagoras, for the problem and at 2
+
+Harness `experiments/o026zh_tight_triples.py` (PASS, about 2 seconds).
+
+`[D]` **Euclid for the problem.** A pencil is `N` lines in the plane: for each domain point `x`,
+the line `y = u(x) + z·v(x)`. A bad challenge `z_i` with codeword `P_i` is a vertical line on
+which `a` of the `N` lines pass through the points `(z_i, P_i(x))`. Two points determine a line.
+
+`[P]` **Tight triples** (any evaluation set, any field, any challenges). If three distinct bad
+challenges have `|A_1 ∩ A_2 ∩ A_3| ≥ k`, then
+`(z_2 − z_3)P_1 + (z_3 − z_1)P_2 + (z_1 − z_2)P_3 = 0`: it has degree below `k` and vanishes on
+the triple intersection, because `Σ (z_2 − z_3)(u + z_1 v) = 0` identically. So the third
+codeword lies on the line through the first two. `[T]` by brute force on two domains.
+
+`[P]` **What this alone proves.** With `M` bad challenges at agreement `a = αN` and `k = ρN`:
+the triple intersections sum to `Σ_x C(d(x), 3) ≥ N·C(αM, 3)`, each is at most `αN`, so a share
+`θ ≥ (α³ − ρ)/(α − ρ) − O(1/M)` of the triples are tight; some pair lies in `θ(M − 2)` tight
+triples, all those challenges are collinear with it, and by the agreement lemma (§12) the pencil
+has correlated agreement on at least `a − t/(θM − 1)` points. This is a proximity gap for every
+evaluation set, valid when `α³ > ρ`, i.e. up to radius `1 − ρ^{1/3}`. That radius is known and
+is *below* the Johnson radius `1 − ρ^{1/2}`; the argument is recorded because it is complete and
+uses nothing but the axiom.
+
+`[D]` **Where the known barrier sits, and what goes past it.** The triple argument is local: one
+polynomial, `k` roots. Pairs give the Johnson radius only with algebra. The rank formula of §14
+is the global version of the same axiom, all rows at once, and it needs only
+`Σ_x (d(x) − 2)^+ ≥ (M − 2)k` in total, not `k` common points for any triple: that is how the
+count reaches capacity. So the barrier is passed for challenges in general position, on `μ_N` as
+on generic points (measured), and what remains is the same statement at the challenges of an
+actual pencil (§14).
+
+`[D]` **Pythagoras for the problem.** The pencil is a word of a product: exact lines in the
+challenge direction, near-codewords in the domain direction. The two directions are the right
+angle, and the fold is a quarter turn of it: the folded word at challenge `z` is the value at `z`
+of the line through the values at `±√y`.
+
+`[D]` **At 2.** Euclid's algorithm over a discrete valuation ring is division by the entry of
+least valuation; it never fails and it is the elimination of §9. Pythagoras is the absence of
+ties: in the basis `(1, π_n)` of one level over the next, `v(a + bπ_n) = min(2v(a), 2v(b) + 1)`,
+and the two terms have different parity, so they never cancel (the corpus's one-tick law). The
+ties that defeated the first-order criterion of §8 come from using a basis in which the points
+coincide modulo `π`, not from the tower.
+
+`[D]` **On bypassing an established obstruction.** Nothing in this section goes beyond a known
+radius. The elementary route stops at `1 − ρ^{1/3}`, as it does on every code; the global rank
+route reaches capacity for general challenges on the smooth domain, and its extension to
+adversarial challenges is not proved.
