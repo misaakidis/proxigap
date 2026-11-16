@@ -394,3 +394,48 @@ finite, and it is carried by the Schur complement of the layers of degree below 
 
 Limits: `N = 16` only, seven to eight families per row, one gauge (`P_1 = P_2 = 0`); the
 universal-layer statement fails in a minority of cases and is not proved.
+
+## 10. The fold as a Hadamard step, and as a transfer operator
+
+Harness `experiments/o026zm_hadamard_law.py` (PASS, about 2 seconds).
+
+`[P]` **Hadamard law.** Let every `A_i` be antipodally symmetric and the system `S` of §6 be
+square, and let `E` be the same system one level down (points `x²`, the squared sets, polynomials
+of degree below `k/2`). Then
+
+    v_π(det S)  =  (M − 2)k · v_π(√2)  +  2 · v_π(det E),        v_π(√2) = N/4.
+
+*Proof.* The rows at `x` and `−x` have the same incidence. Replace them by their sum and
+difference: the sum is twice the row of the even parts `P_i^e(x²)`, the difference is `2x` times
+the row of the odd parts `P_i^o(x²)`. This row operation has determinant `±2` per pair, there are
+`(M − 2)k/2` pairs, and the result is block diagonal with both blocks equal to `E` up to units.
+So `2^{(M−2)k/2} · det S = ± 2^{(M−2)k} · unit · (det E)²`. ∎ `[T]`: 9 of 9 families.
+
+`[D]` So a symmetric family pays exactly one factor `√2` per row for each level it descends, the
+price of the fold being a Hadamard matrix that is unitary only after division by `√2`. With the
+content of §9 this gives, at `N = 16`, `M = 6`, `k = 4`: defect `= 48 + 2·(defect of E)`, and a
+defect one level down is even, which is the observed "multiple of 4, at least 48".
+Structure is therefore measured by an integer: the number of rows times the depth of descent.
+
+`[P]` **Transfer operator.** Folding with challenge `z` is
+`(ℒ_z f)(y) = Σ_{x² = y} ½(1 + z/x) f(x)`, the transfer operator of the squaring map with weight
+`½(1 + z/x)`. It sends `x^j` to `z^{j mod 2} y^{⌊j/2⌋}`, so `n` folds send `x^j` to
+`∏_i z_i^{b_i(j)}` (`b_i` the binary digits of `j`): the multilinear monomial of the digits.
+Equivalently the full fold pairs `f` with the Riesz product `∏_i (1 + z_i x^{−2^{i−1}})`.
+
+`[P]` **The tensor of a word.** Put `F[j] = Σ_x f(x) x^{−j}` and read `j` as an `n`-bit string, so
+`F ∈ (F_p²)^{⊗n}`. The point `x` contributes the rank-one tensor
+`(1, x^{−1}) ⊗ (1, x^{−2}) ⊗ (1, x^{−4}) ⊗ ⋯`. A codeword of degree below `k = 2^m` is supported on
+strings whose top `n − m` digits are 0. The challenge of a pencil contracts the first factor
+with `(1, z)`. The last `n − r` factors of the tensor of `x` depend only on `x^{2^r}`, hence:
+for a word supported on `T`, the flattening (first `r` digits | the rest) has rank at most
+`min(|T^{2^r}|, 2^r)`, with equality for general values. `[T]`: 30 of 30 cases at `N = 64`.
+
+`[D]` **Reading.** The rank profile of an error across the fold cuts is the profile of its
+support in the coset tree: a union of cosets has small ranks at deep cuts, a spread set
+saturates them. In this language the three cases of §4–§5 are: low rank across the cuts (coset
+structure, handled by descent, with the `√2` law as its 2-adic count), low rank after reversing
+the order of the digits (arcs, handled by the rotation), and full rank both ways, which is the
+open case and is the meaning to give to "normal". A proximity gap says that contracting one
+factor with a general `(1, z)` does not lower the distance to the code; for the transfer operator
+that is an inequality of Lasota–Yorke type, and nothing here proves it.
