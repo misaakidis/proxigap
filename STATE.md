@@ -1,3 +1,27 @@
+## 2026-11-17 — `t+2` challenges inside the unique radius need not be one line (round note §252, `o026zf`)
+
+**Result:** on `μ_8 ⊂ F_17`, degree `3`, radius `2` (`d+2t+1 = N`), the line in `o026zf` has distance exactly `2` at `β ∈ {2,7,10,15}` and nowhere else in `F_17` `[T]`. The codewords are `1+x+2x^2`, `9+5x+x^2`, `9+12x+x^2`, `1+16x+2x^2`, which are not collinear. The supports are the four pairs of product `9`, locator `X^2 − β X + 9`. The syndrome window has length `5 = 3t−1`.
+
+**Do not repeat:** treating `t+2` as a theorem inside `d+2t+1 ≤ N`; trying to promote `ρ^N=1` at `t+2` challenges to an identity. The `(7,2,2)` census is not this configuration (four disjoint pairs do not fit in `μ_7`).
+
+**Next:** the third-of-the-domain theorem is the one the second variation proves, and §252 shows the next integer fails. A stronger threshold, if one exists, has to live strictly between `⌊(N−d)/3⌋` and the Polishchuk–Spielman count. The prize is not proved.
+
+## 2026-11-17 — A moving node produces a `k^2` moment (round note §251, `o026ze`)
+
+**Result:** the coefficient of `β^2` in `(α+βγ)(ρ+βμ)^k` is `ρ^{k-2} μ k (α μ (k-1)/2 + γ ρ)`, with leading term `(α μ/2) k^2` `[P]`. For two distinct nonzero nodes the `6×6` confluent Vandermonde has determinant `-4 ρ^3 σ^3 (ρ-σ)^9`. Three jets per node, hence `3t` moments, force every velocity to vanish. On `μ_N` that is `t ≤ (N-d)/3`. If a node satisfied `ρ^N=1` identically, `N ρ^{N-1} ρ'=0` and the split prime makes `N` invertible, so the velocity vanishes with no moment count.
+
+**Do not repeat:** expecting fewer than `3t` moments to kill a free node; differentiating `ρ^N=1` at finitely many challenges as if it were an identity.
+
+**Next:** show that `ρ(β)^N=1` at `t+2` challenges, for a node of a catalecticant pencil, is an equation of degree at most `t+1`. The prize is not proved.
+
+## 2026-11-16 — Lines of locators through `μ_7`-pairs keep a fixed node past three pairs (round note §250, `o026ze`)
+
+**Result:** the `21` pairs from `μ_7 ⊂ F_29`, plotted as `(r+s, rs)`, have `126` lines through at least three of them. Any line through four or more pairs has one element of `μ_7` in every pair. The longest has six pairs, all through that fixed node. A line with no common node meets at most three `[T]`.
+
+**Do not repeat:** reading a degree-`2` coefficient family as this linear picture (the Cramer degree is `2`).
+
+**Next:** the same count for locator curves of degree `2`, which is the degree of a Berlekamp–Welch cofactor. The prize is not proved.
+
 ## 2026-11-16 — A moving locator survives until the window has length `2t` (round note §247, `o026ze`)
 
 **Result:** for a primitive locator `μ + β ν` of exact order `t`, the affine syndromes on `m` convolution windows have dimension `max(2t − m, 0)` `[T]`, for `t ≤ 4`. The dimension hits zero at `m = 2t`. On `μ_N` the Berlekamp–Welch window has length `N − d − t`, which is at least `2t` exactly when `t ≤ (N − d)/3`. Above that radius the dimension `3t − (N − d)` is positive: `3` at `(16, 4, 5)`, `1` at `(7, 2, 2)` `[D]`.

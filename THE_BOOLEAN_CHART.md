@@ -469,6 +469,12 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **`t+2` fails inside the unique radius (round note §252; `o026zf`) `[T]`:** on `μ_8 ⊂ F_17` with `(d,t)=(3,2)`, so `d+2t+1=N`, the only distance-`2` challenges are `{2,7,10,15}` and the codewords `1+x+2x^2`, `9+5x+x^2`, `9+12x+x^2`, `1+16x+2x^2` are not collinear. The locator is `X^2-βX+9` and the window has length `5=3t-1`. The third of the domain is sharp. The prize is not proved.
+
+- **Second variation of a node (round note §251; `o026ze`) `[P]`:** the `β^2` term of `(α+βγ)(ρ+βμ)^k` has leading coefficient `(α μ/2) k^2`. The jets `ρ^k`, `k ρ^k`, `k^2 ρ^k` of two distinct nodes are independent, with determinant `-4 ρ^3 σ^3 (ρ-σ)^9`. So `3t` moments freeze every node. The prize is not proved.
+
+- **Lines of pair-locators on `μ_7` (round note §250; `o026ze`) `[T]`:** in the plane of monic quadratics, a straight line meets four or more pair-points `(r+s, rs)` from `μ_7 ⊂ F_29` only by keeping one node fixed. Without a fixed node the maximum is three. The prize is not proved.
+
 - **Projection-fiber clique packing (round note §249; `o026zzb`) `[P]`+`[T]`:** four-check/two-error pencils project the rational normal cubic to `P^1`; close supports form fiber cliques of size at most three, giving `N−1` hits on dyadic domains. Exact horizon maximum: seven at 17, six at every other split prime. An order-three Mobius map gives sharp full-domain examples through `p=65537`. Three-error incidences need not partition into blocks. The prize is not proved.
 
 - **Moving locators and the length of the window (round note §247; `o026ze`) `[T]`+`[D]`:** a primitive locator of order `t` that is linear in the challenge kills every affine syndrome once the convolution runs for `2t` steps, and not before. That length is `t ≤ (N−d)/3`. In the open interval above it the solution space still has dimension `3t−(N−d)`. The prize is not proved.
