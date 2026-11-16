@@ -103,3 +103,67 @@ and is a class-group condition at `N ≥ 64`. No generator was computed for such
 meet in the middle). (2) Prove or refute the reflection conjecture; a refutation is a single
 unfixed minimal vector. (3) Compute `ρ_W` for a non-dyadic interval window at `N = 16` or `32`
 and repeat §4.
+
+## 6. The reflection conjecture tested at scale: false, and by how much
+
+Harness `experiments/o026zv_reflection_minimum.py` (PASS, about 90 seconds, needs `fpylll`).
+Exact minima: LLL, BKZ-30, then full enumeration.
+
+`[X]` **The reflection conjecture of §4 is false**, in both forms ("every minimal vector is fixed",
+"some minimal vector is fixed"). `[T]`, first 150 split primes at each level:
+
+| `N` | rank | every minimal vector fixed | exceptions |
+|---|---|---|---|
+| 16 | 8 | 150 of 150 | none |
+| 32 | 16 | 149 of 150 | `p = 16673`: no minimal vector fixed |
+| 64 | 32 | 148 of 150 | `p = 641`: 32 of 96 fixed; `p = 3137`: none fixed |
+
+`[T]`/`[M]` `N = 128` (rank 64), eleven primes: the exact minimum over `Fix_0 ∪ Fix_1` against
+BKZ-40 on the full lattice (a search, not a certificate). At nine primes the reduction lands on a
+fixed vector of exactly the fixed minimum; at `p = 769` it stops at 136 with the fixed minimum 133;
+at `p = 2689` it finds an unfixed vector of norm 216 below the fixed minimum 224. An exhaustive
+enumeration below 60 at `p = 257` was started and stopped unfinished, so no `N = 128` minimum is
+certified.
+
+`[D]` Why `N = 16` showed nothing: there `N(α)/p^{|W|}` is below 17 for a minimal vector, every
+ideal of norm below 17 is a power of `(1 − ζ)`, which is its own conjugate, so a minimal vector is
+fixed for size reasons alone. From `N = 32` on this no longer applies, and the exceptions appear.
+
+## 7. What survives: a factor-two reduction to rank `d/2` `[P]`
+
+For any `v` in the window lattice `Λ` and any `c`, the vectors `v + ι_c v` and `v − ι_c v` lie in
+`Fix_c` and `Fix_{c+d}`, and `‖v + ι_c v‖² + ‖v − ι_c v‖² = 4‖v‖²`. If one of them is zero, `v`
+itself is fixed by `ι_{c+d}` or `ι_c`. Multiplication by `ζ` maps `Fix_c` isometrically onto
+`Fix_{c+2}`, and `d` is even. Hence, for each `c ∈ {0, 1}`,
+
+    λ_1(Λ)²  ≥  ½ · λ_1(Fix_c)².
+
+`[T]` on every instance of the harness (e.g. `N = 128`, `p = 2689`: `216 ≥ 117`).
+
+So a lower bound on the minimum of the two rank-`d/2` lattices `Fix_0`, `Fix_1` gives one on the
+window lattice at the cost of a factor two, and a factor two is small against the factor of
+order `d` that separates the squeeze from the truth.
+
+`[T]` **Covolume.** `covol(Fix_c)² = 2^{d/2 − 1 + c} · p^{d/4}` at six `(N, p)`, `N = 16 … 128`.
+The Gaussian heuristic of `Fix_c` is then within 4–8% of that of `Λ`: the fixed lattices are as
+dense as the ambient one, which is why the minimum usually, but not always, sits in them.
+
+`[D]` **What `Fix_c` is.** A fixed vector is `g·r` with `g` one fixed vector and `r ∈ K^+`, so
+`Fix_c` is a rank-one module over `O_{K^+} = Z[ζ + ζ^{-1}]` with the form `r ↦ Tr_{K^+/Q}(γ r²)`,
+`γ = g ḡ` totally positive. When the class number of `K^+` is one, `γ` is a totally positive
+generator of the ideal of `K^+` below `𝔞_W 𝔞̄_W` (times a power of the prime above 2), determined
+up to squares of units. Neither the identification nor the class-number hypothesis was checked
+by computation here.
+
+## 8. Verdict on the mechanism
+
+`[D]` Tested as a route to the proof, the reflection gives a reduction, not a bound. It halves
+the rank and moves the problem to a totally real trace form at the cost of a factor two; it does
+not by itself separate one prime from another, and the norm floor on `Fix_c` is the same squeeze
+(§2c, §5). The measured minimum does track the Gaussian value rather than the squeeze: the ratio
+minimum / squeeze floor averages 1.36, 1.76, 2.50 at `N = 16, 32, 64` (ranges 1.04–1.68,
+1.15–2.13, 1.83–3.01 over 150 primes each), so the missing factor is present in the truth at every
+prime tested, and what is missing is still a proof of it.
+
+**Do not repeat.** Assuming minimal window vectors are reflection-fixed (§6 `[X]`).
+**Open.** A lower bound for `min Tr(γ r²)` on `Z[ζ + ζ^{-1}]` that sees more of `γ` than its norm.
