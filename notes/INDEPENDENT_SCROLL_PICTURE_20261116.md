@@ -172,3 +172,52 @@ the structured part by symmetry, with no case analysis. What is left is a pencil
 stabiliser: each of its bad sets is isolated in its rotation class, and the number of classes it
 meets is the pseudo-random count of §2. No projective argument found here bounds that number
 for every such pencil.
+
+## 6. The bipartite system: every order of transversality in one linear system
+
+Harness `experiments/o026zs_bipartite_rank.py` (PASS, about 2 seconds).
+
+`[P]` **The system.** Take challenges `z_1, …, z_M` with agreement sets `A_1, …, A_M` of size `a`,
+and the bipartite graph joining `i` to `x` when `x ∈ A_i`; write `S_x` for the neighbours of `x`.
+A pencil `u + zv` for which every `z_i` is bad with agreement set `A_i` exists iff there are
+polynomials `P_i` of degree below `k` such that, for every point `x`, the points
+`(z_i, P_i(x))`, `i ∈ S_x`, are collinear (the line is `y = u(x) + z·v(x)`). This is linear in
+`(P_i)`: `|S_x| − 2` rows at each `x` of degree at least 3, `Mk` unknowns, and a `2k`-dimensional
+space of trivial solutions `P_i = P_0 + z_i V`, which are correlated agreement.
+
+`[D]` **Orders.** A point of degree 2 imposes nothing; this is why pairs give only the Johnson
+bound (two agreement sets share at most `k` points, a `K_{2,k+1}`-free bipartite graph, and the
+Kővári–Sós–Turán count is the Johnson radius). Everything past Johnson is carried by the points of
+degree at least 3. The expected dimension of the non-trivial solutions is
+`max(0, (M − 2)k − Σ_x (|S_x| − 2)^+)`, subject to the same count on every sub-family (a
+Hall-type condition, as for generic zero patterns). With all degrees equal this gives
+`M ≤ 2(w − 2)/(c − 1)` after allowing the challenges to move, the Schubert count of §1.
+
+`[D]` **A definition.** Call the secant arrangement of an evaluation set a *strong antichain of
+order `m` at a prime* if every such system with at most `m` challenges has, at that prime, the
+rank it has for generic points. Order 2 holds for `μ_N` at every odd prime, because the only
+determinants involved are products of differences of roots of unity. The prize is a statement
+about all orders at one prime.
+
+`[P]` **Folding.** If every `A_i` is a union of cosets of `μ_m` and `m` divides `k`, write
+`P_i = Σ_{j<m} X^j P_{i,j}(X^m)`; the row at `x` splits by the characters of `μ_m` into `m` copies
+of the system at level `N/m` with parameters `(k/m, a/m)`. The counts above are unchanged by this
+except for their additive constants, so a symmetric family is no more over-determined than its
+image one level down, and at the depth where `a/m = k/m + 1` no challenge imposes any condition.
+`[D]` That depth is where the structured census of the corpus lives.
+
+`[M]` **Test** (`N = 16`, `k = 4`, `a = 8`, prime `2 147 483 489` as a stand-in for characteristic
+0, challenges drawn at random). For 200 random families and 200 families of antipodally symmetric
+sets, `M ∈ {5, 6, 7}`, the non-trivial dimension on `μ_16` equals the dimension for the same
+family and challenges on a random 16-point set, in all 400 cases. For `M = 7, 8` it is 0 in all
+200 cases. Scratch runs `bip.py`, `bip2.py`: the cases where the dimension exceeds the simple
+count (about 10% at `M = 5, 6` for antipodal families) are the same on both domains, so they are
+failures of the sub-family condition, not of the domain; the same holds at `p = 97`.
+
+`[D]` **Reading.** With challenges in general position, `μ_16` is a strong antichain of every
+order tested, for structured and unstructured families alike. Whatever the smooth domain loses
+against generic points it loses only on special challenge values: the determinant of the system
+is a polynomial in the `z_i` with coefficients in `Z[ζ]`, it is not identically zero in the cases
+tested, and a pencil with too many bad challenges is a zero of it. The statement to prove next is
+that this polynomial is non-zero for every family that passes the sub-family count; the
+statement at the prime is that it stays non-zero modulo `𝔭`.
