@@ -288,3 +288,50 @@ over-determined families; that is where a named prime enters and where this note
 
 Limits: one size, one radius, five imposed challenges chosen at random (an adversary may choose
 them better), and "one error out" is 6% of the length at `N = 16`.
+
+## 8. The 2-adic fibre on the bipartite determinant: a parity criterion, and what it measures
+
+Harness `experiments/o026zo_tropical_determinant.py` (PASS, about 10 seconds).
+
+`[D]` **Where the prime 2 may be used.** The characteristic-0 half of §7 concerns the determinant
+of a bipartite system (§6) with entries in `O = Z[ζ]`. There the place above 2 is legitimate, and
+it has one feature no other place has: `O/π = F_2`, so every unit of `O` is `1` modulo `π`.
+
+`[P]` **Parity criterion.** Let `S` be a square matrix over `O` with entry valuations `w_{ij}`,
+and `trop(S)` the minimum weight of a perfect matching of the bipartite graph of its non-zero
+entries. Then `v_π(det S) ≥ trop(S)`, with equality iff the number of minimum-weight perfect
+matchings is odd. *Proof.* Each term of the Leibniz expansion of minimal valuation is
+`π^{trop}` times a unit, units are `1` modulo `π`, and signs are invisible modulo 2. ∎
+So over this ring the leading 2-adic term of a determinant is a permanent modulo 2, and an odd
+count certifies `det S ≠ 0`.
+
+`[T]`/`[M]` **Test.** `N = 16`, `k = 4`, `a = 8`, six challenges at distinct 16th roots of unity,
+the `16 × 16` system with `P_1 = P_2 = 0` in the Newton basis `∏_{l<e}(X − ζ^l)`, whose values
+`∏_{l<e}(ζ^a − ζ^l)` have the digital valuations `Σ_{l<e} 2^{v_2(a−l)}`. In every non-singular
+case the criterion holds exactly as stated. Over 25 seeded families of each kind:
+
+| families | non-singular | gap `v(det) − trop`: min, mean, max | gap 0 |
+|---|---|---|---|
+| random sets | 22 | 1, 13.5, 40 | 0 |
+| antipodally symmetric sets | 19 | 20, 49.0, 79 | 0 |
+
+Scratch run `trop.py` (40 families, three choices of challenge values) gives the same picture:
+gap 0 in 1 or 2 of 40 random families, means near 13 against near 48.
+
+`[D]` **Reading.**
+1. The first-order criterion is true and almost never applies: the digital weights tie, the
+   minimum-weight matchings come in even numbers, and the determinant is deeper than its
+   tropical bound. Certifying non-vanishing this way needs the next orders, which is the carry
+   calculus the corpus already has for single symmetric functions.
+2. One cause of the ties is structural and removable: `F_2` has three points on its projective
+   line, so four or more challenges cannot be distinct modulo `π`. Over an unramified extension
+   with residue field `F_{2^m}`, `2^m ≥ M`, the challenges can be taken distinct in the residue
+   field; the leading term is then an honest determinant over `F_{2^m}` of the tight entries,
+   not a permanent modulo 2. That is the form in which the criterion should be tested next.
+3. The depth is a signal. The 2-adic valuation of the family determinant beyond its tropical
+   bound is about 13 for random families and about 49 for antipodally symmetric ones, with
+   overlapping ranges. Structure shows up as extra 2-adic depth of one determinant, which is the
+   quantitative form of "the structured part lives at 2".
+
+Limits: one size, six challenges, one basis; the gap depends on the basis and on the challenge
+values, and no formula for it is proposed.
