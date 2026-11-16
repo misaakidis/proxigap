@@ -198,3 +198,38 @@ What it does not give: a count. The cofactor character `χ_𝔠` is free, ideals
 norm cover every class many times at the prize parameters, and the statement then says no more
 than `(α) = 𝔭·𝔠`. It moves information exactly from the named prime to small primes, which no
 other tool in this note does, but it does not bound how many `α` satisfy it.
+
+## 10. Counting accidents by their cofactor
+
+Harness `experiments/o026zx_cofactor_census.py` (PASS, about 1 minute).
+
+`[D]` **What the cofactor is.** If `α ∈ 𝔭` then `(α) = 𝔭·𝔠`, and the primes dividing `𝔠` are the
+accidents of the *same* element at other primes. So controlling the cofactor means controlling
+how one small element distributes its norm over all primes; the only general law is
+`N(𝔠) = N(α)/p`.
+
+`[P]` **The count.** `α ↦ 𝔠 = (α)𝔭^{-1}` is injective on accidents up to units, and `𝔠` is an
+integral ideal of norm at most `N(α)/p`. With `T_k` the number of ternary accidents of weight `k`,
+`I_K(M)` the number of integral ideals of `K` of norm at most `M`, and `U_k` the largest number
+of ternary generators of weight at most `k` of one ideal,
+
+    T_k  ≤  U_k · I_K(k^{N/4} / p).
+
+This bound *decreases* with `p`, which no bound from the 2-adic place or from a symmetry of the
+lattice can do, and it is uniform over split primes. For `k^{N/4} < p` it is the squeeze
+(`I_K = 0`); above that it grades it. At `N = 256`, `p ≈ 2^{255}`: the ideal count is at most
+about `2`, `2^{22}`, `2^{38}`, `2^{65}` (up to a logarithm) at weights 16, 20, 24, 32, against
+`C(128, k)·2^k ≈ 2^{96}` at weight 20. `U_k` is not bounded here; it is the number of units
+carrying one ternary vector to another, and needs its own lemma.
+
+`[T]` **`N = 32`, complete.** Descending to `Z[i]`, where the cofactor is a number
+`c = N_{K/Q(i)}(α)/ϖ` with `p = ϖϖ̄`: at `p = 786433` there are exactly 96 ternary accidents, in
+three rotation orbits, with three distinct cofactors of norms 2, 32 and 97, one orbit each; at
+`p = 65537` there are none (`ω` is a power of 2 there). Every accident satisfies `|c|² ≤ k^8/p`.
+
+`[D]` **Where it stops.** The count is useful only while the room `k^{N/4}/p` is small against
+the number of candidates. For ternary vectors at `N = 256` that is weight below about 47 (room
+below `3^{64}`, the bound that injectivity at level 128 gives for free). For the window minors of
+126-subsets the elements have about 90 bits per embedding, the room exceeds the number of
+configurations by thousands of bits, and the count says nothing. Heavy elements have room for
+any cofactor; nothing found here restricts which one occurs.
