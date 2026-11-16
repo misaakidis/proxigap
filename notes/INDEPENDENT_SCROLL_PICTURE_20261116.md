@@ -134,3 +134,41 @@ therefore cannot be additively clustered, and by descent they are constrained wh
 invariant under a rotation of small order; the case that carries the prize is the set with
 neither structure, which §2 found to behave like a random point set and for which this note
 has no argument.
+
+## 5. Torus orbits: the structured pencils are the ones with rotational symmetry
+
+Harness `experiments/o026zr_torus_orbits.py` (PASS, about 1 minute).
+
+`[P]` **Orbit curves.** The torus `X ↦ X/y` acts on `P^t`; the orbit of a split locator `Λ_A` is
+`y ↦ (λ_i(A) y^{t−i})_i`, a rational normal curve of degree `t` when no `λ_i(A)` vanishes, and
+its points with `y ∈ μ_N` are the `N` rotations of `A`. So `𝔏` is the union, over rotation
+classes of `t`-sets, of the `μ_N`-points of these curves.
+
+`[P]` **Bad rotations are coincidence points.** For a pencil `(a, b)` put
+`a'_j(y) = Σ_i λ_i(A) a_{j+i} y^{t−i}` and `b'_j` likewise, `j < c`: polynomials of degree at most
+`t` in `y`. The set `yA` is bad iff the `c` points `(a'_j(y) : b'_j(y))` of the projective line
+coincide (and then `z` is their common value up to sign). `[T]` on 3840 triples. Hence, for one
+rotation class, the bad `y` are the common coincidence points of `c` rational functions of degree
+at most `t`: at most `2t` of them, over the whole field and not only in `μ_N`, unless every minor
+vanishes identically in `y`.
+
+`[P]` **The degenerate case is symmetry.** The rotation acts on syndromes by `a_j ↦ y^j a_j`,
+with distinct characters on the `w` coordinates. A pencil is carried to itself by every rotation
+iff it is spanned by two coordinate vectors, i.e. it is a pencil of two monomial syndromes; then
+the minors are monomials in `y` and a class is bad at all rotations or at none. More generally a
+pencil carried to itself by the rotations of order `m` is spanned by syndromes supported on two
+residue classes of frequencies modulo `m`, which is a pair of words of the form `x^α U(x^m)`,
+`x^β V(x^m)`: it lives at level `N/m` of the tower, and each of its bad sets comes with its
+`m` rotations.
+
+`[T]` `N = 16`, `p = 97`, `k = 8`, `t = 5`: for the 28 pencils of two unit syndromes, every
+rotation class with a bad member has all 16 rotations bad (12 such classes, none partial); for
+60 random pencils, every class with a bad member has exactly one (23 classes).
+
+`[D]` **What this settles and what it leaves.** The amplification of a single bad set into many
+bad challenges is exactly the order of the stabiliser of the pencil in the rotation group, and
+the pencils with a stabiliser are the ones that descend the 2-power tower. That accounts for
+the structured part by symmetry, with no case analysis. What is left is a pencil with trivial
+stabiliser: each of its bad sets is isolated in its rotation class, and the number of classes it
+meets is the pseudo-random count of §2. No projective argument found here bounds that number
+for every such pencil.
