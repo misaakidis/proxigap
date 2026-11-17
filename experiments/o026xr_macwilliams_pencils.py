@@ -7,6 +7,7 @@ Claims asserted:
   [P] the M-tuples are the combinations alpha_i c + beta_i c' of M - 2 free dual codewords; for M = 4 the weight of the
       i-th is N minus the size of the fibre of the rational function c/c' over one point of P^1 (plus common zeros).
   [T] both sides agree exactly on mu_8 and on 8 random points, for w = 2, 3 and M = 3, 4 (values printed).
+  [P] the dual tuples form the tensor code RS-dual(X) (x) GRS_{M-2}(z) (scroll note, section 26; last block).
 Runtime: about 2.5 minutes.
 """
 import itertools, math, random
@@ -44,4 +45,12 @@ if __name__ == "__main__":
         for w, M in ((2, 3), (2, 4), (3, 3), (3, 4)):
             zs = random.sample(range(p), M); l, r = run(X, w, zs)
             print(f"{name:<7} w={w} M={M}: pencils with all M challenges bad = {l}, dual Krawtchouk sum = {r}"); assert l == r
+    # section 26: the challenge factor {lambda : sum lambda_i = 0, sum z_i lambda_i = 0} is the generalised RS code
+    # {(v_i g(z_i)) : deg g < M - 2}, v_i = 1/prod_{j != i}(z_i - z_j); so the dual tuples are a tensor code.
+    for M in (4, 5, 7):
+        zs = random.sample(range(p), M)
+        v = [pow(math.prod((zs[i] - zs[j]) % p for j in range(M) if j != i) % p, -1, p) for i in range(M)]
+        for e in range(M - 2):
+            lam = [v[i] * pow(zs[i], e, p) % p for i in range(M)]
+            assert sum(lam) % p == 0 and sum(z * l for z, l in zip(zs, lam)) % p == 0
     print("PASS")

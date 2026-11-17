@@ -1063,3 +1063,45 @@ bounded by a constant to the power `N/4`. The same bound at degree `d` is a cons
 `dN/4`, far above any prime of interest, so this is the squeeze again and not a proof. What is
 new is the shape of the structured part: quotients by subgroups of a dihedral group, with the
 reflection family alongside the cosets. The prize is not proved.
+
+## 26. The technique: one tensor code on the grid domain × challenges
+
+`[P]` **Identification.** The dual tuples of section 24, `{(c_i) : Σ c_i = 0, Σ z_i c_i = 0}`, are
+the tensor product `𝒜_z = RS^⊥(X) ⊗ GRS_{M−2}(z)`: evaluations on the grid `X × {z_1, …, z_M}` of
+polynomials `A(x, z)` of degree at most `w` in `x` (divisible by `x`) and below `M − 2` in `z`, with
+column multipliers `1/∏_{j≠i}(z_i − z_j)`. So
+
+    #{pencils bad at z_1, …, z_M} = p^{−(M−2)w} · Σ_{A ∈ 𝒜_z} ∏_{rows i} K̂(wt A(·, z_i)) :
+
+the row-weight enumerator of a product of two Reed–Solomon codes, one on the domain and one on
+the challenges. A row of `A` vanishes on a fibre; a zero pattern is the trace on the grid of a
+curve of bidegree `(w, M − 3)` in `P^1 × P^1`
+(`experiments/o026xr_macwilliams_pencils.py`).
+
+`[D]` **What the technique does in each setting.**
+- *Three challenges:* the second factor has dimension 1, rows are proportional, the count is the
+  MDS weight enumerator: exact on every domain (section 19).
+- *Low moments:* any statement that involves the values of `(c, c')` on at most `w` points of the
+  domain is domain-independent, because evaluation of the dual code at `w` points is onto. This is
+  the `w`-wise independence behind sections 19 and 24, and it is where the product structure is
+  fully tractable.
+- *Challenges in general position:* the second factor is a generic MDS code and the count is the
+  partition formula (section 14).
+- *Challenges in a subgroup `μ_{M}`:* both factors are cyclic, `𝒜_z` is an abelian code on the
+  torus `μ_N × μ_M` with a rectangle of frequencies, and the two-dimensional transform
+  diagonalises it. Then an error pattern `E(x, z)` with all rows bad has its `z`-frequencies
+  `m ∉ {0, 1}` equal to codewords supported on the union `T` of the supports, that is
+  `Ê_m = Λ_{T^c}·G_m` with `deg G_m < |T| − w`. For `|T| ≤ w` this forces `E` affine in `z` and
+  gives correlated agreement at once; for `|T| > w` the parameter count is `2w − Mc`, independent
+  of `|T|`, the Schubert count again.
+- *Structured part:* zero patterns invariant under a subgroup of the dihedral stabiliser of `μ_N`
+  (section 25) are curves pulled back from the quotient.
+
+`[D]` **Attempt, and where it stops.** Averaging the identity over the challenges turns the product
+of Krawtchouk sums into collision counts of `c/c'` on the domain, `#{x_1, …, x_j : f(x_1) = … =
+f(x_j)}`. For `j ≤ w` these are fixed by the MDS property. The Krawtchouk sums have degree `t` in
+the fibre size, so `M` challenges need collisions among up to `Mt` points, and `Mt > 2w` in the
+regime of interest: the count leaves the range where the product code is tractable exactly where
+the dimension count turns negative. No step proved here controls that range. The technique
+organises every earlier result of this note as a statement about one code on one grid; it does
+not bound the worst pencil. The prize is not proved.
