@@ -1605,3 +1605,34 @@ of two and the invariant-support form to within the spread.
 (section 35, E). It has not been tested at any quotient with `|G| > 2`. The smooth domain enters
 through the tower of quotients, the split prime through their rationality, and the code only
 through `(w, t, c)`. The prize is not proved.
+
+## 42. Sector pencils: the lower bound is a theorem
+
+`[P]` **Theorem.** Let `m` divide `N`, let `a, b` be syndromes supported on the indices
+`j ≡ r mod m` of the window `1..w`, `w_r` of them, and let `T = π^{−1}(T')` be a union of `t'`
+cosets of `μ_m`, `t = m·t'`. Then `Λ_T(x) = Λ_{T'}(x^m)`, and of the `c` conditions
+`Λ_T ⋆ (a + zb) = 0` only those at positions `≡ r mod m` are non-trivial: they are the
+`c_r = w_r − t'` conditions `Λ_{T'} ⋆ (a' + z b') = 0` of the quotient. If `c_r = 1` this is one
+equation, and `T` is bad at the single challenge
+
+    z_{T'} = − ⟨Λ_{T'}, a'⟩ / ⟨Λ_{T'}, b'⟩ ,
+
+a ratio of two linear forms in the elementary symmetric functions of `T'`. Hence the pencil has at
+least as many bad challenges as this function takes values on the `C(N/m, t')` invariant supports.
+For `t' = 1` it is a Möbius function of the coset, so the values are distinct: at least `N/m`.
+When `m` divides `w` and `t`, `c_r = 1` means `c = m`.
+
+`[T]` **Test at order 4** (`experiments/o026zzi_rotation_sector_pencils.py`; `w = 8`, `t = 4`,
+`c = 4`, `p = 65537`, classes 0 and 1, five random pencils each): at `N = 16, 32, 64` every
+pencil has no correlated agreement at `t` errors and exactly `4, 8, 16` bad challenges, all
+singletons, 30 of 30. The count equals the number of invariant supports exactly; no other support
+contributes.
+
+`[D]` **What is proved and what is not.** Proved: the lower bound, for every `m`, class and `t'`
+with `c_r = 1`, as a count of values of an explicit rational function; it uses the smooth domain
+(cosets), the split prime (the cosets are rational) and the window structure of the code. Not
+proved: that these pencils have no correlated agreement (measured), that no further supports
+contribute (measured, `t' = 1`), and how many distinct values `z_{T'}` takes for `t' ≥ 2`
+(the formula of section 41 assumes about `min(p, C(N/m, t'))`). The upper bound, that no pencil
+does worse, is the open half. Whether this family is in the literature has not been checked. The
+prize is not proved.
