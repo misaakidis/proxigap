@@ -1605,3 +1605,235 @@ of two and the invariant-support form to within the spread.
 (section 35, E). It has not been tested at any quotient with `|G| > 2`. The smooth domain enters
 through the tower of quotients, the split prime through their rationality, and the code only
 through `(w, t, c)`. The prize is not proved.
+
+## 42. Sector pencils: the lower bound is a theorem
+
+`[P]` **Theorem.** Let `m` divide `N`, let `a, b` be syndromes supported on the indices
+`j ≡ r mod m` of the window `1..w`, `w_r` of them, and let `T = π^{−1}(T')` be a union of `t'`
+cosets of `μ_m`, `t = m·t'`. Then `Λ_T(x) = Λ_{T'}(x^m)`, and of the `c` conditions
+`Λ_T ⋆ (a + zb) = 0` only those at positions `≡ r mod m` are non-trivial: they are the
+`c_r = w_r − t'` conditions `Λ_{T'} ⋆ (a' + z b') = 0` of the quotient. If `c_r = 1` this is one
+equation, and `T` is bad at the single challenge
+
+    z_{T'} = − ⟨Λ_{T'}, a'⟩ / ⟨Λ_{T'}, b'⟩ ,
+
+a ratio of two linear forms in the elementary symmetric functions of `T'`. Hence the pencil has at
+least as many bad challenges as this function takes values on the `C(N/m, t')` invariant supports.
+For `t' = 1` it is a Möbius function of the coset, so the values are distinct: at least `N/m`.
+When `m` divides `w` and `t`, `c_r = 1` means `c = m`.
+
+`[T]` **Test at order 4** (`experiments/o026zzi_rotation_sector_pencils.py`; `w = 8`, `t = 4`,
+`c = 4`, `p = 65537`, classes 0 and 1, five random pencils each): at `N = 16, 32, 64` every
+pencil has no correlated agreement at `t` errors and exactly `4, 8, 16` bad challenges, all
+singletons, 30 of 30. The count equals the number of invariant supports exactly; no other support
+contributes.
+
+`[D]` **What is proved and what is not.** Proved: the lower bound, for every `m`, class and `t'`
+with `c_r = 1`, as a count of values of an explicit rational function; it uses the smooth domain
+(cosets), the split prime (the cosets are rational) and the window structure of the code. Not
+proved: that these pencils have no correlated agreement (measured), that no further supports
+contribute (measured, `t' = 1`), and how many distinct values `z_{T'}` takes for `t' ≥ 2`
+(the formula of section 41 assumes about `min(p, C(N/m, t'))`). The upper bound, that no pencil
+does worse, is the open half. Whether this family is in the literature has not been checked. The
+prize is not proved.
+
+## 43. The conditional theorem, with every hypothesis named
+
+For a subgroup `G` of the dihedral stabiliser and a sector, write `w_G` for the dimension of the
+sector's syndromes, `c_G` for its excess, `C_G` for the number of `G`-invariant supports and
+`h_G = log_p C_G`. `G` trivial gives `(w, c, C(N, t), h)`.
+
+`[D]` **Hypotheses.**
+- **H1 (equidistribution, uniform).** For every `G`, sector and family of `M` invariant supports
+  not singular in characteristic 0, the pencils of the sector that are bad at `M` given challenges
+  with those supports number at most `K·p^{2w_G − M c_G}`, with `K` independent of the family.
+- **H2 (classification in characteristic 0).** Every configuration singular in characteristic 0
+  is a sector configuration for some `G`, apart from configurations of excess at most a constant
+  `e_0`.
+- **H3 (values).** For a sector with `c_G = 1` the function `z_{T'}` of section 42 takes at least
+  `κ·min(p, C_G)` values.
+
+`[D]` **Statement.** Under H1 and H2, a pencil on `μ_N` without correlated agreement has at most
+
+    max over G of  min( (t + 1)·(w_G − 2)/(c_G − 1 − h_G) ,  (t + 1)·C_G )  + O(e_0)
+
+bad challenges, the first term read as infinite when `c_G − 1 ≤ h_G`. Under H3 the sector pencils
+of section 42 attain `κ·min(p, C_G)` when `c_G = 1`. Hence, under H1 to H3, the gap holds with
+error `ε` when `max_G C_G^{(c_G = 1)} ≤ εp/(t + 1)` and fails when it exceeds `εp/κ`; with
+`C_G ≈ C(N/c, t/c)` this is the threshold `c/N ≈ H_2(t/N)/log_2 p` of section 41.
+
+`[D]` **Proof under the hypotheses.** Lines carry at most `t + 1` challenges and count twice
+(section 18, proved). For a fixed `G` and sector, the number of triples (pencil, `M` challenges,
+`M` invariant supports) is at most `K·p^{2w_G + M − M c_G}·C_G^M` by H1; a pencil with `M` such
+challenges exists only if this is at least 1, which gives the first term. When `c_G = 1` each
+invariant support fixes at most one challenge (section 42, proved), which gives the second. H2
+says every other characteristic-0 configuration costs at most `e_0`, and H1 with `G` trivial
+covers the rest.
+
+`[X]` **What the request asked for and what this is.** Equidistribution for the prime part (H1 with
+`G` trivial) does not by itself give the upper bound. The smooth domain and the split prime supply
+the quotient theorem, the sector lower bound and the tower of parameters `(w_G, c_G, C_G)`, all
+proved. They do not supply H2: the note has no proof that the characteristic-0 exceptions are
+exhausted by sectors, and section 28 records unsymmetric ones at degree 2. H1 is needed in every
+sector, not only for `G` trivial, and uniformly. H3 is tested only for `t' = 1`. The first-moment
+step bounds existence by an expected count and is valid only with the uniform constant `K`. The
+theorem is conditional on H1, H2 and H3; none is proved. The prize is not proved.
+
+## 44. H2 is false as stated: characteristic-0 exceptions are mostly unsymmetric, and rare
+
+`[X]` **H2 (section 43) is retracted in the form "singular in characteristic 0 implies sector, up
+to bounded excess".** `experiments/o026zzj_char0_excess_symmetry.py`, the higher-order MDS setting
+of section 29 (`k = 4`, five pairwise disjoint 3-subsets of `μ_N`, 3000000 samples), with
+"symmetric" taken in the weak sense that some non-trivial dihedral element permutes the supports:
+
+| N | excess 1 | of which symmetric | excess 2 | of which symmetric |
+|---|---|---|---|---|
+| 16 | 1664 | 27 | 121 | 24 |
+| 32 | 115 | 0 | 2 | 0 |
+
+Unsymmetric configurations of excess 2 exist in characteristic 0 (97 at `N = 16`, 2 at `N = 32`).
+
+`[D]` **What the numbers do show.** Symmetry is enriched among the exceptions (0.07% of all
+five-support configurations at `N = 16`, 1.6% at excess 1, 20% at excess 2), but most exceptions
+are sporadic coincidences among roots of unity. Their density falls quickly with `N`: excess 1
+from `5.5·10^{−4}` to `3.8·10^{−5}`, a factor 14; excess 2 from `4.0·10^{−5}` to `6.7·10^{−7}`, a
+factor 60, when `N` doubles. Two sizes do not fix a law, but the factors are close to `2^4` and
+`2^6`: each further unit of excess costs about a further factor `N^{−2}`.
+
+`[C]` **Replacement for H2.** In characteristic 0 the unsymmetric singular configurations of
+excess `e` have density at most a constant times `N^{−2e}` among placements: the cyclotomic
+integers behave, for these coincidences, like a residue field of size about `N²`. If so, the
+characteristic-0 part is not a classification problem but a second equidistribution statement,
+with `N²` in the role of `p`, and the sectors are where it fails. This is read off two sizes at
+one small parameter set and is not tested in the pencil setting. The prize is not proved.
+
+## 45. The group-ring lift
+
+`[P]` **Lift.** Replace every root of unity `ζ^a` by a formal `X^a` and compute in
+`Z[C_N] = Z[X]/(X^N − 1)`. A determinant `D` becomes `D̃ = Σ_a d_a X^a` with integer `d_a`, and
+`D̃(ζ^j)` is the same determinant for the configuration with all exponents multiplied by `j`: the
+evaluations at characters of order `N, N/2, …` are the configuration at every level of the fold
+tower. Because `N` is a power of 2, the only relation is `ζ^{N/2} = −1`, so
+
+    D = 0 in characteristic 0   ⟺   d_a = d_{a+N/2} for all a   ⟺   (1 + X^{N/2}) divides D̃ .
+
+Singularity in characteristic 0 is a statement about integers: the signed multiset of exponents is
+antipodally balanced. Modulo 2 the group ring is `F_2[Y]/Y^N` with `Y = X − 1`, a local ring, and
+`1 + X^{N/2} = Y^{N/2}`; so a singular configuration has `ν(D̃) ≥ N/2`, where `ν` is the `Y`-adic
+valuation of `D̃ mod 2`, computed from the parities `d_a` by Lucas' rule.
+
+`[T]` **Test** (`experiments/o026zzk_group_ring_lift.py`; `k = 4`, four disjoint 3-subsets,
+400000 samples). The balance criterion finds 217 singular configurations at `N = 16` and 16 at
+`N = 32`, the rates of section 44, with no prime involved. Every one has `ν ≥ N/2`; in fact 211
+of 217 and 14 of 16 have `D̃ ≡ 0 mod 2` outright. Among non-singular configurations `ν` ranges
+from 6 to `N`, and `D̃ ≡ 0 mod 2` occurs in 5.8% at `N = 16` and 0.045% at `N = 32`. A singular
+`D̃` has few non-zero coefficients (mean 7.0 and 3.1, against 14.4 and 27.3): the determinant
+collapses in the group ring to a small multiple of `1 + X^{N/2}`.
+
+`[D]` **Reading.** The characteristic-0 exceptions of section 44 are not coincidences of
+cross-ratios in any deep sense: they are configurations whose exponent multiset cancels down to
+an antipodal pair, and almost all of them are already visible modulo 2. The technique gives an
+exact integer test, a binary necessary condition, and one object carrying all levels of the
+tower. It does not yet give a count of balanced configurations in terms of `N`, which is what the
+`N^{−2e}` conjecture of section 44 needs, and it has not been applied to the pencil system. The
+prize is not proved.
+
+## 46. Handoff: how to think about the problem, what is established, where to push
+
+**Picture.** A pencil `(u, v)` on `μ_N` and its bad challenges are one object on a grid
+domain × challenges. Each bad challenge is a codeword on an agreement set; the question is when
+these local pieces glue into one line `P_0 + zV`. Everything in this note is a way of counting the
+obstruction to gluing.
+
+**Established** (`[P]` unless marked).
+- Lines: collinear codewords are the fibres of one function `z(x)`; at most `t + 1` per line; a
+  line counts as two points (section 18).
+- Count: `slack ≤ 2w − 4 − (σ + 2r)(c − 1)`; three challenges are exact by the MDS property;
+  first and second moments exact on any domain (sections 16, 19).
+- Identity: the number of pencils bad at given challenges is a Krawtchouk-weighted sum over the
+  tensor code `RS^⊥(X) ⊗ GRS_{M−2}(z)`; the obstruction `h¹` is that code shortened to the
+  agreement pattern (sections 24, 26, 40).
+- Symmetry: a `μ_m`-invariant configuration is a configuration of the quotient code; every support
+  is a spin-labelled interleaved support one level down (sections 27, 37).
+- Lower bound: sector pencils with quotient excess 1 have one bad challenge per invariant support
+  (section 42); measured exactly `N/4` at order 4 `[T]`.
+- Group ring: a determinant lifted to `Z[X]/(X^N − 1)` vanishes in characteristic 0 iff
+  `d_a = d_{a+N/2}`; then it is divisible by `Y^{N/2}` modulo 2 (section 45).
+
+**Refuted** (`[X]`, with the section that did it): the reflection conjecture; the box-to-curve
+transfer (21); "slack ≥ 0 at the named prime" (19); the small-core certificate lemma for the
+majority (31, 32); statement S and "symmetry adds no challenges" (38); H2, "characteristic-0
+exceptions are sectors" (44).
+
+**Conjectured law** `[C]` (sections 41, 43). With `h_G` the entropy of `G`-invariant supports and
+`c_G` the quotient excess, `log_p #bad ≈ max_G [h_G − (c_G − 1)]`. The threshold is
+`c/N ≈ H_2(t/N)/log_2 p`, the `p`-ary list-decoding capacity. Random pencils reach it by counting,
+sector pencils reach it in characteristic 0.
+
+**What a proof needs, in order of how much the smooth domain helps.**
+1. *Characteristic 0* (no prime): the density of unsymmetric balanced configurations. Section 44
+   suggests about `N^{−2}` per unit of excess. The group-ring lift makes this a count of
+   antipodally balanced exponent multisets, with an inductive shape: `Z[C_N]` is the pair
+   (`Z[C_{N/2}]`, `Z[ζ_N]`) glued modulo 2, so singular at level `N` forces the fold to be even.
+   Partial measurement `[M]` (scratch, `k = 4`, four disjoint 3-subsets): the fold is even in 74%
+   of configurations at `N = 16` and 8.3% at `N = 32`; balanced given an even fold is `8·10^{−4}`
+   and `5·10^{−4}`. The run at `N = 64` was not completed. This is the most promising open avenue
+   and the only one where 2, the sign relation and the tower all do work.
+2. *Sectors*: an upper bound matching the lower bound of section 42, and the number of values of
+   `z_{T'}` for more than one coset (H3).
+3. *The prime* (H1): equidistribution of accidents, uniformly and in every sector. Every
+   measurement (sections 22, 29, 32) shows `μ_N` behaving like random points once `N` grows at
+   fixed `p`; no technique here touches it, and it should be carried as a stated conjecture.
+
+**Working assumptions about the mechanism.**
+- The elegant part is the structured part, and it is self-similar: quotient, spin, sector, group
+  ring are four descriptions of one recursion down the 2-power tower.
+- The number 2 enters as the single relation `ζ^{N/2} = −1` and as the local ring `F_2[Y]/Y^N`;
+  the split prime enters only by making every quotient and every lift rational.
+- There is no smooth-domain shortcut for the accidental part; the norm bound helps only where
+  `p` exceeds a constant to the power `dN/4`.
+- Reformulations are cheap and bounds are not: of some thirty directions in this note, each exact
+  statement was a change of description, and each bound was either an average over pencils or the
+  dimension count.
+
+**Do not repeat.** Classification of sub-cases; norm squeezes at large `N`; Schwartz–Zippel on the
+determinant; small-core certificates; the cross-ratio spectrum beyond degree 1; any argument that
+needs the domain large against the degree.
+
+**Next actions.** Finish the two-factor measurement at `N = 64`; lift the pencil's stacked system
+to the group ring and check that sector pencils are the configurations balanced at every level;
+check the sector lower bound against the literature; write H1 to H3 with explicit constants.
+The prize is not proved.
+
+## 47. The quadratic step: discriminant, trace, norm, and an induction on excess
+
+Symbolic only; nothing in this section has been run.
+
+`[D]` **Each level is one quadratic equation.** A fibre `{x, −x}` is the pair of roots of
+`T² − y`, `y = x²`. Its discriminant is `4y`: the fibre is rational exactly when `y` is a square.
+A split prime is one for which every discriminant in the tower is a square; the factor 4 is why
+each step is ramified only at 2.
+
+`[P]` **Trace, norm, Pythagoras.** Write a quantity at level `N` as `D = A(y) + x·B(y)`. Then
+`D(x) + D(−x) = 2A` and `D(x)·D(−x) = A² − y·B²`, so `A² = y·B² + D(x)D(−x)`. For an error on a
+fibre with sector parts `(e_0, e_1)` the norm `e_0² − y·e_1²` is `e(x)·e(−x)`, which vanishes
+exactly when one point of the fibre is uncorrupted: the pinned spins of section 37 are the points
+of the conic `e_0² = y·e_1²`, the free spins are the points off it.
+
+`[D]` **Even/odd criterion** (believed exact, not checked against the harness). The roots `±ζ` are
+Galois conjugate, so `D(ζ) = 0` if and only if `D(−ζ) = 0`, hence `A + ζB = 0` and `A − ζB = 0`:
+*a determinant is singular at level `N` exactly when its even part and its odd part are both
+singular at level `N/2`.* One condition at level `N` is two at level `N/2` and `N/2` integer
+conditions at the bottom, the balance equations of section 45 obtained one quadratic step at a
+time.
+
+`[D]` **Consequences for an induction.** The hypothesis at level `N/2` is about two quantities
+vanishing together, so the induction runs on excess and doubles it at each step down. The norm
+`A² − y·B²` lives one level down and is multiplicative, a candidate for the quantity an induction
+carries. If one condition at level `N/2` has density about `(N/2)^{−2}`, two give about `16/N⁴`,
+against the measured factor 14 per doubling for excess 1 (section 44); for excess 2 the same
+reasoning predicts a steeper fall than the measured factor 60, so the heuristic is not right as it
+stands.
+
+`[D]` **First check for a later session.** Verify the even/odd criterion on the singular
+configurations found by `experiments/o026zzk_group_ring_lift.py`. The prize is not proved.
