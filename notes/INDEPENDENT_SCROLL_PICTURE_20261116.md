@@ -1706,3 +1706,34 @@ integers behave, for these coincidences, like a residue field of size about `N²
 characteristic-0 part is not a classification problem but a second equidistribution statement,
 with `N²` in the role of `p`, and the sectors are where it fails. This is read off two sizes at
 one small parameter set and is not tested in the pencil setting. The prize is not proved.
+
+## 45. The group-ring lift
+
+`[P]` **Lift.** Replace every root of unity `ζ^a` by a formal `X^a` and compute in
+`Z[C_N] = Z[X]/(X^N − 1)`. A determinant `D` becomes `D̃ = Σ_a d_a X^a` with integer `d_a`, and
+`D̃(ζ^j)` is the same determinant for the configuration with all exponents multiplied by `j`: the
+evaluations at characters of order `N, N/2, …` are the configuration at every level of the fold
+tower. Because `N` is a power of 2, the only relation is `ζ^{N/2} = −1`, so
+
+    D = 0 in characteristic 0   ⟺   d_a = d_{a+N/2} for all a   ⟺   (1 + X^{N/2}) divides D̃ .
+
+Singularity in characteristic 0 is a statement about integers: the signed multiset of exponents is
+antipodally balanced. Modulo 2 the group ring is `F_2[Y]/Y^N` with `Y = X − 1`, a local ring, and
+`1 + X^{N/2} = Y^{N/2}`; so a singular configuration has `ν(D̃) ≥ N/2`, where `ν` is the `Y`-adic
+valuation of `D̃ mod 2`, computed from the parities `d_a` by Lucas' rule.
+
+`[T]` **Test** (`experiments/o026zzk_group_ring_lift.py`; `k = 4`, four disjoint 3-subsets,
+400000 samples). The balance criterion finds 217 singular configurations at `N = 16` and 16 at
+`N = 32`, the rates of section 44, with no prime involved. Every one has `ν ≥ N/2`; in fact 211
+of 217 and 14 of 16 have `D̃ ≡ 0 mod 2` outright. Among non-singular configurations `ν` ranges
+from 6 to `N`, and `D̃ ≡ 0 mod 2` occurs in 5.8% at `N = 16` and 0.045% at `N = 32`. A singular
+`D̃` has few non-zero coefficients (mean 7.0 and 3.1, against 14.4 and 27.3): the determinant
+collapses in the group ring to a small multiple of `1 + X^{N/2}`.
+
+`[D]` **Reading.** The characteristic-0 exceptions of section 44 are not coincidences of
+cross-ratios in any deep sense: they are configurations whose exponent multiset cancels down to
+an antipodal pair, and almost all of them are already visible modulo 2. The technique gives an
+exact integer test, a binary necessary condition, and one object carrying all levels of the
+tower. It does not yet give a count of balanced configurations in terms of `N`, which is what the
+`N^{−2e}` conjecture of section 44 needs, and it has not been applied to the pencil system. The
+prize is not proved.
