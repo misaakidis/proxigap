@@ -1312,3 +1312,25 @@ section 31, now measured, so its status there moves from `[D]` to `[T]` for this
 A minority (16 of 90, 5 of 15) do have a core of four or five challenges: the first order at which
 the domain enters (sections 19, 24) is also the first at which accidents occur. The prize is not
 proved.
+
+## 33. The cross-ratio spectrum: sparse only when `p` is far above `N³`
+
+`[D]` **The idea.** A four-challenge core whose ratio `c/c'` is a Möbius map carries four points of
+the domain to the four fibre values, so the cross-ratio of those values must be a cross-ratio of
+four points of `μ_N`. Call the set of such values the spectrum `Ξ`. If `Ξ` is a small part of
+`F_p`, few challenge quadruples can host such a core.
+
+`[T]` **Size of the spectrum** (`experiments/o026zzd_cross_ratio_spectrum.py`). In characteristic 0,
+`|Ξ| = 267, 2859, 27243` at `N = 16, 32, 64`, about `N³/10`. Mod `p` it is all of `F_p∖{0, 1}` at
+`p = 97` for `N = 16, 32` and at `p = 193, 257` for `N = 32, 64`; it is 267 of 3999 values at
+`N = 16`, `p = 4001`, 2847 of 65535 at `N = 32`, `p = 65537`, and 22203 of 65535 at `N = 64`,
+`p = 65537`.
+
+`[D]` **Reading.** The constraint is real only when `p` is well above `N³/10`. At the primes of
+section 32 (`p = 97, 193` with `N = 16`) the spectrum is everything and the test is vacuous, so
+the four-cores found there are not explained or excluded by it. For a ratio of degree `d` the
+corresponding spectrum is the set of quadruples of fibre values with excess, whose size grows
+like a power of `N` that increases with `d`, so it fills `F_p` unless `d` is below a small
+multiple of `log p / log N`. The technique bounds cores of bounded degree at large primes: a
+fraction of order `N³/p` of challenge quadruples for degree 1. It does not reach the degrees
+`d ≈ w` of the problem. The prize is not proved.
