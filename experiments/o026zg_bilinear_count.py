@@ -10,6 +10,10 @@ Claims asserted:
   [T] smooth domain: negative slack in 90 of 811 pencils at p = 97, 15 of 810 at p = 193, 0 of 811 at p = 1009 and at p = 4001;
   [T] 16 random points: 81, 8, 0 and 1 (one pencil with a block, slack -2, at p = 4001): the count is not a theorem;
   [T] at p = 1009 and 4001 on the smooth domain every block-free pencil has M <= 6, and M >= 7 occurs only with a block.
+  [P] a block (collinear codewords P_0 + z_i V) is a function z(x) = -(u - P_0)(x)/(v - V)(x): its agreement sets are
+      disjoint outside the common set Z, so with s = a - |Z| >= 1 it has at most t/s + 1 members, and
+      slack <= 2w - 4 - sigma(c - 1) - sum_B [2(c - 1) + (m_B - 2)(s_B - 1)]    (asserted on every pencil);
+  [T] at p = 1009 and 4001 on the smooth domain sigma + 2r <= 2(w - 2)/(c - 1) = 6 on every pencil: a line counts as two points.
 Runtime: about 40 seconds.
 """
 import importlib.util, itertools, math, os, sys
@@ -71,9 +75,17 @@ def analyse(X, At, Ts, a, b, p):
     for x in range(N):
         d = sum(1 for l in left if x in chal[zs[l]][1]) + sum(min(2, sum(1 for l in B if x in chal[zs[l]][1])) for B in blocks)
         cross += max(0, d - 2)
-    return M, sigma, r, (sigma + 2 * r - 2) * k + M - 4 - cross, max((len(B) for B in blocks), default=0)
+    # a block is a function z(x): outside the common set Z the agreement sets of its members are disjoint
+    info = []
+    for B in blocks:
+        sets = [chal[zs[l]][1] for l in B]; Z = frozenset.intersection(*sets)
+        assert all(not ((sets[i] & sets[j]) - Z) for i in range(len(sets)) for j in range(i)), "block members overlap outside Z"
+        info.append((len(B), (N - t) - len(Z)))
+    return M, sigma, r, (sigma + 2 * r - 2) * k + M - 4 - cross, info
 if __name__ == "__main__":
     samples = 1500; Ts = list(itertools.combinations(range(N), t)); neg = {}; ok = True
+    from collections import defaultdict
+    lines = defaultdict(Counter); shapes = defaultdict(Counter)
     for p in (97, 193, 1009, 4001):
         g = next(r for r in range(2, p) if pow(pow(r, (p - 1) // N, p), N // 2, p) == p - 1); om = pow(g, (p - 1) // N, p)
         for name in ("smooth", "random"):
@@ -89,10 +101,18 @@ if __name__ == "__main__":
                 M, sigma, r, slack, big = analyse(X, At, Ts, a, b, p)
                 hist[slack] += 1; byM[(M, r, slack)] += 1
                 if r == 0: assert slack <= 2 * w - 4 - M * (c - 1)
+                for m, sB in big: assert sB <= 0 or m <= t // sB + 1               # block size at most t/s + 1
+                if all(sB >= 1 for _, sB in big):                                  # the line law
+                    assert slack <= 2 * w - 4 - sigma * (c - 1) - sum(2 * (c - 1) + (m - 2) * (sB - 1) for m, sB in big)
+                    lines[(p, name)][sigma + 2 * r] += 1; shapes[(p, name)][(sigma, tuple(sorted(big)))] += 1
             tot = sum(hist.values()); neg[(p, name)] = (sum(v for s_, v in hist.items() if s_ < 0), tot)
             print(f"p={p:<5} {name:<7}: {tot} pencils; slack histogram {dict(sorted(hist.items()))}; negative in {neg[(p, name)][0]}", flush=True)
             if name == "smooth" and p >= 1009: ok &= all(M <= 6 for (M, r, _) in byM if r == 0)
     assert ok
+    for key in ((1009, "smooth"), (4001, "smooth")):
+        print(f"p={key[0]} smooth: sigma + 2r histogram {dict(sorted(lines[key].items()))}; largest M shapes "
+              f"{sorted(shapes[key], key=lambda q: -(q[0] + sum(m for m, _ in q[1])))[:3]}")
+        assert max(lines[key]) <= 2 * (w - 2) // (c - 1)                           # sigma + 2r <= 6
     assert neg == {(97, "smooth"): (90, 811), (97, "random"): (81, 810), (193, "smooth"): (15, 810), (193, "random"): (8, 811),
                    (1009, "smooth"): (0, 811), (1009, "random"): (0, 811), (4001, "smooth"): (0, 811), (4001, "random"): (1, 811)}, neg
     print("PASS")

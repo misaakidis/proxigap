@@ -798,3 +798,42 @@ factor two in the exponent and does not close the squeeze, which is short by mor
 What the transform does settle is the right category: the problem is a problem about `N` points on
 a conic with a dihedral symmetry and a pencil on a second projective line, and only cross-ratios
 of the two can enter a proof. The prize is not proved.
+
+## 18. A line of codewords counts as two points
+
+Section 16 left blocks of size at least `2c` unbounded. They are bounded, and the count absorbs them.
+
+`[P]` **A block is a function.** Let the codewords `P_i = P_0 + z_i V`, `i ∈ B`, be collinear, and
+put `u' = u − P_0`, `v' = v − V`. Agreement of `u + z_i v` with `P_i` at `x` reads
+`u'(x) + z_i v'(x) = 0`. On the common zero set `Z = {u' = v' = 0}` this holds for every `z`; off
+`Z` it holds for the single value `z(x) = −u'(x)/v'(x)`. So the agreement sets of a block are
+disjoint outside `Z`, the fibres of one function `z : X∖Z → P^1`. With `s = a − |Z| ≥ 1`
+(correlated agreement on `a − s` points and no more) a block has `m ≤ t/s + 1` members: this is
+the agreement lemma of section 12 with its reason.
+
+`[P]` **The count with blocks.** A block contributes `Σ_x min(d_B(x), 2) = 2|Z| + Σ_i |A_i∖Z| ≥
+2a + (m − 2)s`, so
+
+    slack ≤ 2w − 4 − σ(c − 1) − Σ_B [ 2(c − 1) + (m_B − 2)(s_B − 1) ] .
+
+A block with `s = 1` costs `2(c − 1)` whatever its size: exactly two singletons. Non-negative
+slack therefore reads
+
+    σ + 2r ≤ 2(w − 2)/(c − 1)      (blocks with s = 1),
+
+a bound on the number of *lines* through the configuration, with at most `t + 1` challenges on
+each. Blocks with `s ≥ 2` are dearer by `(m − 2)(s − 1)` and smaller, `m ≤ t/s + 1`. The largest
+`M` the count allows is `(w − 2)(t + 1)/(c − 1)`, from `(w − 2)/(c − 1)` blocks with `s = 1`.
+
+`[T]` **Measured** (`experiments/o026zg_bilinear_count.py`, same pencils as section 16). The
+disjointness, `m ≤ t/s + 1` and the displayed inequality hold on every pencil at every prime. At
+`p = 1009` and `4001` on the smooth domain `σ + 2r ≤ 6 = 2(w − 2)/(c − 1)` on every pencil
+(histogram at 4001: 3, 25, 766 pencils at `σ + 2r = 3, 4, 5`); the largest configuration is one
+singleton and two blocks of six, `M = 13`, where the count allows 18.
+
+`[D]` **Reading.** The structure of a bad pencil is a set of points and lines in the space of
+codewords, each line a rational function on the domain with at most `t + 1` fibres, and the
+dimension count bounds points plus twice lines by the Schubert number. The large blocks are the
+known `(t + 1)/p` soundness loss of correlated agreement at one error more, not a new obstruction.
+What is still unproved is the single statement `slack ≥ 0` at the named prime. The prize is not
+proved.
