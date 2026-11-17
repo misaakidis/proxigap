@@ -880,3 +880,29 @@ determinant of section 10 gives one factor `1/p` where the count needs `p^{−|s
 worst pencil beyond three challenges. The smooth domain and the split prime do not enter any
 proved step of this section, and the measured counts are the same on random points. The prize is
 not proved.
+
+## 20. Direction: the fold puts the challenge line on the domain line
+
+`[P]` **Fold = interleaving = pencil.** Write `U(x) = u(x²) + x·v(x²)`. A word on `μ_N` for `RS[k]`
+is a pencil `(u, v)` on `μ_{N/2}` for `RS[k/2]`, and `Fold_z U = u + z v` is the value at `z` of the
+line through the two points `(±x, U(±x))` of a fibre. On the diagonal `z = x` it returns `U(x)`. So
+the two projective lines of section 17 are one line: the domain `μ_N` sits inside the challenge
+line, and the pencil is the word (`experiments/o026yg_fold_diagonal.py`).
+
+`[P]` **Multilinear dictionary.** With the binary digits of the exponent, `U(x) = Û(x, x², x⁴, …)`
+for a unique multilinear `Û(z_1, …, z_n)`. `RS[2^m]` is the set of `Û` free of `z_{m+1}, …, z_n`,
+the syndromes are the coefficients that contain a high variable, and a fold is the evaluation of the
+lowest variable. The smooth domain is the curve `Γ = {(x, x², x⁴, …)}` in the box
+`μ_N × μ_{N/2} × … × μ_2`.
+
+`[P]` **Rows differ by one function.** `Fold_z U − Fold_{z'} U = (z − z')·v`. If `Q_z, Q_{z'}` are
+the codewords at two bad challenges, `(Q_z − Q_{z'})/(z − z')` agrees with `v` on `A_z ∩ A_{z'}`,
+and for a block-free configuration these divided differences are distinct for fixed `z`.
+
+`[C]` **The lemma that would close.** Proofs that proceed one variable at a time (degree 1 in each
+variable, two points per fibre) have no Johnson barrier on a product set. The missing statement is
+their transfer from the box to the curve `Γ`: *a multilinear function on the box that is degree 1
+on every fibre line and close to low degree on many rows `z_1 = const` is close to low degree on
+`Γ`, with the loss counted in fibres.* The smooth domain enters as `Γ`, the number 2 as degree 1
+per variable, the split prime as the rationality of the whole box. This is a direction, not a
+result. The prize is not proved.
