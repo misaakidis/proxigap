@@ -1569,3 +1569,39 @@ the sector pencils of section 38 are patterns whose rows and columns are both in
 row code restricted to the pattern is far from generic. The rank statement, the structured law and
 the accidents are one question about one code: the dimension of `RS^⊥(μ_N) ⊗ GRS_{M−2}(z)`
 shortened to a pattern. The prize is not proved.
+
+## 41. One formula for both parts: the `p`-ary entropy
+
+`[C]` **Formula.** Write `h_G = log_p #{G-invariant supports}` and `c_G` for the excess of the
+quotient by a subgroup `G` of the dihedral stabiliser (`G` trivial: `h = log_p C(N, t)`, `c`).
+Sections 19 and 39 say the same thing at every level of the tower:
+
+    log_p (number of bad challenges) ≈ max over G of [ h_G − (c_G − 1) ] .
+
+With `h_G ≈ h/|G|` and `c_G ≈ c/|G|` the bracket is `(h − c)/|G| + 1`. In the regime `h < c` it
+increases with `|G|` and is largest at the deepest non-degenerate quotient, `|G| ≈ c`, where it is
+`h/c`. So the worst pencil without correlated agreement has about
+
+    M ≈ C(N, t)^{1/c} ≈ C(N/c, t/c)
+
+bad challenges, independently of `p`, and the gap holds with error `ε` exactly when this is below
+`εp`:
+
+    c/N  ≳  H_2(t/N) / log_2 p .
+
+`[D]` **What the formula is.** `1 − t/N − H_2(t/N)/log_2 p` is, to first order, `1 − H_p(t/N)`,
+the list-decoding capacity over an alphabet of size `p`. The statement is that mutual correlated
+agreement on the smooth domain holds up to the `p`-ary capacity and not beyond: unstructured
+pencils reach the bound by counting (section 19), sector pencils reach it in characteristic 0
+(sections 38, 39), and the two thresholds are the same number.
+
+`[T]` **Consistency with the two measurements** (section 39; `w = 8`, `t = 5`, `c = 3`). The
+formula's `C(N, t)^{1/c}` is 16 at `N = 16` and 59 at `N = 32`; measured 16 to 23 and 90 to 106;
+the exact invariant-support count is 21 and 105. The cube-root form is right to within a factor
+of two and the invariant-support form to within the spread.
+
+`[D]` **Scope.** The formula is an extrapolation from one symmetry (the reflection) at one excess
+(`c = 3`) and two sizes, combined with the unstructured count, which is itself a conjecture
+(section 35, E). It has not been tested at any quotient with `|G| > 2`. The smooth domain enters
+through the tower of quotients, the split prime through their rationality, and the code only
+through `(w, t, c)`. The prize is not proved.
