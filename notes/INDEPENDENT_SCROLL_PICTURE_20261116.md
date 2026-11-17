@@ -1678,3 +1678,31 @@ exhausted by sectors, and section 28 records unsymmetric ones at degree 2. H1 is
 sector, not only for `G` trivial, and uniformly. H3 is tested only for `t' = 1`. The first-moment
 step bounds existence by an expected count and is valid only with the uniform constant `K`. The
 theorem is conditional on H1, H2 and H3; none is proved. The prize is not proved.
+
+## 44. H2 is false as stated: characteristic-0 exceptions are mostly unsymmetric, and rare
+
+`[X]` **H2 (section 43) is retracted in the form "singular in characteristic 0 implies sector, up
+to bounded excess".** `experiments/o026zzj_char0_excess_symmetry.py`, the higher-order MDS setting
+of section 29 (`k = 4`, five pairwise disjoint 3-subsets of `μ_N`, 3000000 samples), with
+"symmetric" taken in the weak sense that some non-trivial dihedral element permutes the supports:
+
+| N | excess 1 | of which symmetric | excess 2 | of which symmetric |
+|---|---|---|---|---|
+| 16 | 1664 | 27 | 121 | 24 |
+| 32 | 115 | 0 | 2 | 0 |
+
+Unsymmetric configurations of excess 2 exist in characteristic 0 (97 at `N = 16`, 2 at `N = 32`).
+
+`[D]` **What the numbers do show.** Symmetry is enriched among the exceptions (0.07% of all
+five-support configurations at `N = 16`, 1.6% at excess 1, 20% at excess 2), but most exceptions
+are sporadic coincidences among roots of unity. Their density falls quickly with `N`: excess 1
+from `5.5·10^{−4}` to `3.8·10^{−5}`, a factor 14; excess 2 from `4.0·10^{−5}` to `6.7·10^{−7}`, a
+factor 60, when `N` doubles. Two sizes do not fix a law, but the factors are close to `2^4` and
+`2^6`: each further unit of excess costs about a further factor `N^{−2}`.
+
+`[C]` **Replacement for H2.** In characteristic 0 the unsymmetric singular configurations of
+excess `e` have density at most a constant times `N^{−2e}` among placements: the cyclotomic
+integers behave, for these coincidences, like a residue field of size about `N²`. If so, the
+characteristic-0 part is not a classification problem but a second equidistribution statement,
+with `N²` in the role of `p`, and the sectors are where it fails. This is read off two sizes at
+one small parameter set and is not tested in the pencil setting. The prize is not proved.
