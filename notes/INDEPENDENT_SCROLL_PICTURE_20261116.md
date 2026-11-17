@@ -1378,3 +1378,52 @@ determinants of the stacked system, not only for the degree-2 case of section 25
 makes every quotient map rational and puts the bottom of the tower inside the squeeze; the code
 gives sectors that are again Reed–Solomon; FRI gives the dichotomy preserved/doubled. The prize is
 not proved: it is reduced, conditionally and without explicit constants, to conjecture E.
+
+## 35. Assembly: the statement, and the two inputs it needs
+
+Notation: `RS[k]` on `μ_N`, `w = N − k`, `t` errors, `c = w − t`, `a = N − t`,
+`h = log_p C(N, t)`. A pencil has *no correlated agreement* if no pair of codewords agrees with
+`(u, v)` jointly on `a` points.
+
+`[P]` **Step 1, lines.** The bad challenges of a pencil split into `σ` singletons and `r` lines
+(maximal classes of at least three collinear codewords). On a line the agreement sets are disjoint
+outside the common set `Z`, and without correlated agreement `|Z| ≤ a − 1`, so a line has at most
+`t + 1` challenges (section 18). Hence `M ≤ σ + r(t + 1)`.
+
+`[P]` **Step 2, count.** `slack ≤ 2w − 4 − (σ + 2r)(c − 1)` (sections 16, 18).
+
+`[P]` **Step 3, symmetry.** If every support of the configuration is invariant under `μ_m`, the
+configuration is an interleaved one at level `N/m` with the same challenges, `m` sectors, a common
+support of `t/m` points, and the same total number `c` of conditions per challenge (section 27).
+Its supports are drawn from `C(N/m, t/m)` sets, so its entropy is `h/m` up to lower order.
+
+`[D]` **Conditional statement.** Assume
+- **S** (characteristic 0): over `Q(ζ_N)`, every pencil on `μ_N` without correlated agreement has
+  `slack ≥ 0`, that is `σ + 2r ≤ 2(w − 2)/(c − 1)`;
+- **E** (equidistribution): a configuration that is not singular in characteristic 0 is singular
+  mod `p` with slack `−j` for at most a `p^{−j}` proportion of its placements, uniformly over the
+  levels `N/2^i`.
+Then by a first-moment count over configurations (section 19) every pencil without correlated
+agreement has `(σ + 2r)(c − 1 − h) ≤ 2w − 4`, and so
+
+    M ≤ (t + 1)·(w − 2)/(c − 1 − h)       whenever  h < c − 1 .
+
+`[X]` **Section 34 said one unproved input; the assembly needs two.** Writing the steps out shows
+what section 34 passed over.
+1. *S is not proved.* The quotient theorem moves configurations whose supports share a rotation
+   stabiliser. The characteristic-0 exceptional configurations are not only those: section 28
+   records unsymmetric coincidences of bounded excess at degree 2, and nothing here bounds the
+   excess of unsymmetric characteristic-0 exceptions at higher degree. The evidence for S is the
+   sampled forced-5 pencils at `N = 16` at large primes (section 16: no negative slack in 811 at
+   `p = 1009` and `4001`); torus-fixed pencils (section 5) were not in that sample.
+2. *The bottom of the tower is not explicit.* The level below which `p` exceeds the norm bound is
+   known only for the degree-2 determinant of section 25.
+3. *E is a conjecture*, with the evidence of sections 19, 22, 29, 32, all at `N ≤ 32`, `k = 4` or
+   `8`.
+4. *The passage from E to a bound for every pencil* is a first-moment count: it bounds the number
+   of singular configurations by its expectation being below 1. That is valid as stated only if E
+   holds with a constant uniform over all configurations, which is a stronger form than what was
+   measured.
+
+`[D]` **Status.** The proved parts are Steps 1 to 3. The bound follows from S and the uniform form
+of E; neither is proved. The proof is not closed. The prize is not proved.
