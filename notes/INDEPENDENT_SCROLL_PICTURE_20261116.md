@@ -1282,3 +1282,11 @@ mod-`p` form is not known at this ratio of `N` to `p`.
 `[D]` **Assessment.** The hidden structure is fully described for the structured part. For the
 unstructured part there is no small certificate: the accidents are independent, which is why they
 are rare and also why no local argument sees them. The prize is not proved.
+
+`[X]` **Correction to section 31.** The sentence "at `p = 97` the block-free pencils with `M = 7`
+and `8` have every 6-subset at slack `≥ 0`" was not computed and is withdrawn. Section 16 records
+block-free configurations with `M = 6` at slack `−1` and `−2` at `p = 97`, so a 6-subset of a
+larger configuration can have negative slack. The retraction of the small-core lemma therefore
+rests on the argument only (a core of `M_0` pairs determines the pencil, and further challenges
+arrive at the Poisson rate of sections 7 and 19); it has status `[D]`, not `[T]`, and no test of
+sub-configurations has been run.
