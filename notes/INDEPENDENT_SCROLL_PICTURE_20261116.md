@@ -1180,3 +1180,29 @@ the regime of interest has `Mt > 2w`.
 MDS at density `1/p` outside a described exceptional set. No argument in this note proves it for
 any order above three, and the measurements give no sign of a mechanism special to `μ_N` that
 would. The prize is not proved.
+
+## 29. Higher-order MDS on `μ_32`: one and two conditions occur at the chance rate
+
+`[D]` **Context.** The base of section 28 for an explicit code is the explicit form of a known
+theorem for generic and for random evaluation points (generic Reed–Solomon codes are higher-order
+MDS; random ones reach list-decoding capacity over fields of size linear in the length). For an
+explicit point set it is open, and for some structured domains it is false. The assumption every
+count in this note rests on is that accidents are independent: `e` conditions cost `p^{−e}`.
+
+`[T]` **Test at two conditions** (`experiments/o026zzb_mds_two_conditions.py`; `k = 4`, five
+pairwise disjoint 3-subsets of `μ_32`, 3000000 samples). One condition holds at 0.99 to 1.02 of
+`1/p`. Both hold in 629, 161, 88 samples at `p = 97, 193, 257`, that is 1.97, 2.00, 1.94 of
+`1/p²`, where chance is exactly `2/p²` (two independent conditions, plus the rank drop of the
+first three rows). Random points give 629, 148, 60.
+
+`[T]` **With overlapping supports** (scratch run, same sizes, supports not disjoint) the double
+rate is 2.6 to 6.0 of `1/p²` on `μ_32` and 2.8 to 7.6 on random points, growing linearly in `p`:
+a fraction of about 1.5% of overlap patterns makes the two conditions dependent for every point
+set. This is the partition formula, not an accident, and the smooth domain shows less of it than
+random points.
+
+`[D]` **Reading.** At the first order where independence could fail, it holds on `μ_32` to the
+precision of the sample, and the smooth domain is indistinguishable from random points. This
+supports the entropy-corrected count of section 19 as the true law and gives no handle for a
+proof: the techniques that prove the random case use the randomness of the points, and nothing
+measured here distinguishes `μ_N` from them in either direction. The prize is not proved.
