@@ -1427,3 +1427,17 @@ what section 34 passed over.
 
 `[D]` **Status.** The proved parts are Steps 1 to 3. The bound follows from S and the uniform form
 of E; neither is proved. The proof is not closed. The prize is not proved.
+
+## 36. Statement S on the torus-fixed pencils
+
+`[T]` `experiments/o026zze_torus_fixed_slack.py`, `N = 16`, `k = 8`, `t = 5`, `p = 4001` and
+`65537` as a stand-in for characteristic 0. The 28 pencils of two monomial syndromes, the family
+missing from the sample of section 16: none has correlated agreement at `t` errors; 24 have no bad
+finite challenge; 4 have exactly four, all singletons, slack 0. The two primes agree. So
+`σ + 2r ≤ 4`, below the Schubert number 6, on the family where symmetry is largest. (The value
+`−20` printed for the 24 empty configurations is the formula at `M = 0` and carries no meaning.)
+
+`[D]` **Status of S.** Supported on uniform forced pencils (section 16) and on the torus-fixed
+pencils (here), at one parameter set. Not proved: no argument in this note bounds the slack of an
+arbitrary pencil over `Q(ζ_N)`, and pencils with a smaller stabiliser (fixed by `μ_m` only, or by
+a reflection) have not been sampled. The structured part is not closed. The prize is not proved.
