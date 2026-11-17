@@ -1334,3 +1334,47 @@ like a power of `N` that increases with `d`, so it fills `F_p` unless `d` is bel
 multiple of `log p / log N`. The technique bounds cores of bounded degree at large primes: a
 fraction of order `N³/p` of challenge quadruples for degree 1. It does not reach the degrees
 `d ≈ w` of the problem. The prize is not proved.
+
+## 34. The shortcut for the structured part: self-similarity down to a level where the prime is large
+
+`[D]` **The property.** FRI already contains the mechanism. A fold sends a fibre `{x, −x}` to the
+point `x²`, and an error set `T` to its image `T'`:
+- a fibre with both points corrupted (a free spin, section 23) gives one error at the next level
+  unless the challenge hits its spin: the relative density of errors is *preserved*;
+- a fibre with one point corrupted gives one error at the next level for every challenge off the
+  domain: the relative density *doubles*.
+So the only error sets that are not made worse for the prover by a fold are the symmetric ones,
+and for those the quotient theorem of section 27 says the configuration at level `N` *is* an
+interleaved configuration at level `N/2`, with the same rate, the same relative density and the
+same challenge. A configuration with stabiliser `μ_m` is the same problem at level `N/m`.
+
+`[D]` **Why this is a shortcut.** Follow a structured configuration down the tower until its
+stabiliser is exhausted. Two things can happen.
+1. It reaches a level `N_0` so small that `p` exceeds the norm bound there. Then there are no
+   accidents at all: every singular configuration at level `N_0` is one in characteristic 0, the
+   characteristic-0 ones are described by the dihedral quotients (sections 25, 27) and the lines
+   (section 18), and the bad challenges can be computed exactly. This is the regime measured in
+   sections 7, 16 and 25: at `N = 16` no negative slack at `p = 1009, 4001`, no extra pairs from
+   `p = 257`. For a field of 64 bits or more the squeeze covers these bottom levels with a wide
+   margin; the exact value of `N_0` for a given `p` has not been computed.
+2. It becomes unsymmetric at a level `N/m` still above `N_0`. Then it is an unsymmetric
+   configuration there, interleaved, and its bad set is the intersection over the sectors.
+
+`[C]` **Conjecture E (equidistribution), the only unproved input.** At every level `N' = N/2^j`
+above `N_0`, configurations with trivial dihedral stabiliser are singular mod `p` with excess `e`
+no more often than a constant times `p^{−e}`, outside the sporadic characteristic-0 coincidences
+of bounded excess (section 28). Evidence: sections 19, 22, 29, 32.
+
+`[D]` **Conditional statement.** Assume E at the levels above `N_0`. Then for a pencil on `μ_N`
+without correlated agreement the bad challenges are: at most `t/s + 1` on each line (section 18,
+proved), with `σ + 2r` bounded by the entropy-corrected Schubert count of section 19 at the level
+where the configuration becomes unsymmetric (from E), and nothing beyond the characteristic-0
+count at the levels below `N_0` (squeeze). Symmetry never adds challenges (section 27, proved).
+The pieces are proved or measured separately; their assembly into one inequality with explicit
+constants has not been written out, and step 1 needs the norm bound made explicit for the
+determinants of the stacked system, not only for the degree-2 case of section 25.
+
+`[D]` **What uses what.** The smooth domain gives the tower and the stabiliser; the split prime
+makes every quotient map rational and puts the bottom of the tower inside the squeeze; the code
+gives sectors that are again Reed–Solomon; FRI gives the dichotomy preserved/doubled. The prize is
+not proved: it is reduced, conditionally and without explicit constants, to conjecture E.
