@@ -1536,3 +1536,36 @@ entropy-corrected count of section 19 for unstructured pencils. If the extrapola
 structured pencils attain in characteristic 0 the threshold that the random ones attain by
 accident, and the two parts of the problem have one answer. The extrapolation beyond the
 reflection at `c = 3` is not tested. The prize is not proved.
+
+## 40. Gluing: the obstruction to the count is a shortened tensor code
+
+`[P]` **Gluing system.** Take the agreement sets `A_i` as charts with the codeword `P_i` on each,
+and a line `(α_x, β_x)` at every point, with one equation `P_i(x) = α_x + z_i β_x` per incidence
+`x ∈ A_i`. Let `h⁰` be the dimension of its solutions and `h¹` that of its cokernel. Then
+`h⁰ − h¹ = Mk + 2N − #incidences`, and removing the trivial solutions and the free lines at points
+covered at most once,
+
+    non-trivial dimension = (M − 2)k − cross + h¹ .
+
+The first two terms are the all-singletons count of section 14; everything the partition formula
+adds is `h¹`.
+
+`[P]` **The obstruction.** By transposition, `h¹` is the dimension of the space of arrays `λ` on
+the incidences whose rows are dual codewords of `RS[k]` and whose columns lie in `GRS_{M−2}(z)`:
+the tensor code of section 26 *shortened to the agreement pattern*. Equivalently, the error cells
+`{(i, x) : x ∉ A_i}` form an erasure pattern for the sum code `RS[k] ⊗ F^M + F^N ⊗ RS_2(z)`
+(codeword rows plus pencil columns), and `h¹` measures its failure to be correctable
+(`experiments/o026zzh_obstruction_tensor_code.py`: the identities hold on 300 of 300 random
+configurations on `μ_16`).
+
+`[D]` **The technique this names.** Mutual correlated agreement is an erasure-correction question
+for a product of two Reed–Solomon codes, the second of codimension 2: *which erasure patterns
+with at most `t` cells per row are correctable.* For generic row codes this is the theory of
+maximally recoverable tensor codes, where correctability is governed by a combinatorial
+regularity condition on sub-rectangles and the case of one column parity is the higher-order MDS
+theorem (stated from memory; to be checked against the sources). The pencil is the case of two
+column parities. The partition formula of section 14 is the regularity condition for that case;
+the sector pencils of section 38 are patterns whose rows and columns are both invariant, where the
+row code restricted to the pattern is far from generic. The rank statement, the structured law and
+the accidents are one question about one code: the dimension of `RS^⊥(μ_N) ⊗ GRS_{M−2}(z)`
+shortened to a pattern. The prize is not proved.
