@@ -906,3 +906,28 @@ on every fibre line and close to low degree on many rows `z_1 = const` is close 
 `Γ`, with the loss counted in fibres.* The smooth domain enters as `Γ`, the number 2 as degree 1
 per variable, the split prime as the rationality of the whole box. This is a direction, not a
 result. The prize is not proved.
+
+## 21. The transfer lemma of section 20 does not exist in the form stated
+
+`[X]` **The conjecture of section 20 is retracted.** Made precise, it is one of two things, and
+neither is a lemma.
+
+`[P]` **(a) Measured on the box it is empty.** Let `Û` be the multilinear extension of a word `U`
+and `P̂` that of a codeword. `Û − P̂` is a multilinear polynomial; if it is not zero it is non-zero
+on at least a fraction `∏_j (1 − 2^{j−1}/N)` of the box, a bound independent of `U`, by
+Schwartz–Zippel on a product of sets of size at least 2 (the last factor, `μ_2`, contributes `1/2`). So every
+non-codeword is far from the code on the box, including `U = P +` one error, which is at distance
+`1/N` on `Γ`. Box distance carries no information about distance on the curve, and no inequality
+can transfer closeness from the box to `Γ`: the product-set arguments are strong because the box
+has no words that are close and not equal, which is the whole content of the problem on `Γ`.
+
+`[P]` **(b) Measured on the curve it is the problem.** The rows `z_1 = const` of `Û` restricted to
+the next curve `Γ' = {(y, y², …)}` are the folds `u + z v`. "Close to low degree on many rows, hence
+close on `Γ` with the loss counted in fibres" is mutual correlated agreement for the pencil
+`(u, v)`, word for word. The multilinear dictionary renames the statement and adds no hypothesis.
+
+`[D]` **What survives from section 20.** The three identities (fold = pencil, the diagonal `z = x`,
+rows differing by the single function `v`) are true and are a change of coordinates. They do not
+shorten the proof. The obstruction is unchanged from section 19: a rank statement for four or more
+supports at arbitrary challenge values, which no step proved in this note supplies, and where the
+measurements show the smooth domain behaving like random points. The prize is not proved.
