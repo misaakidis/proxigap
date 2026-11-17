@@ -996,3 +996,39 @@ at most half the errors per level, all of it concentrated on coset-shaped error 
 would bound the bad challenges by the free spins (structured part, proved in sections 5 and 18 for
 one line) plus a density-`1/p` term for spins that align by accident (not proved). The prize is not
 proved.
+
+## 24. A MacWilliams identity for pencils: the problem is the fibres of `c/c'` on the domain
+
+`[P]` **Identity.** The Fourier transform of the set of syndromes of words of weight at most `t`,
+at a character `ψ`, is the Krawtchouk sum `K̂(wt c_ψ) = Σ_{l ≤ t} K_l(wt c_ψ)` of the weight of
+the dual codeword `c_ψ(x) = Σ_j ψ_j x^j`. Poisson summation over the `2w`-dimensional space of
+pencils gives, for any challenges `z_1, …, z_M` (multiplicities counted beyond the unique radius),
+
+    #{(a, b) : a + z_i b bad for all i} = p^{−(M−2)w} · Σ ∏_i K̂(wt c_i) ,
+
+the sum over `M`-tuples of dual codewords with `Σ c_i = 0` and `Σ z_i c_i = 0`. The term with all
+`c_i = 0` is the independent prediction `p^{2w}(B/p^w)^M`; everything else is the deviation.
+
+`[P]` **What the deviation is.** The tuples are the combinations `c_i = α_i c^{(1)} + … ` of `M − 2`
+free dual codewords with coefficients fixed by the `z_i`. For `M = 3` all `c_i` are multiples of
+one codeword, so only the weight enumerator of an MDS code enters: the count is the same on every
+domain (section 19). For `M = 4` the `c_i` are four fixed combinations of a pair `(c, c')`, and
+`wt(c_i) = N − #{x ∈ X : (c/c')(x) = ζ_i}` up to common zeros. So the fourth moment is a
+Krawtchouk-weighted census of **the fibres over four points of rational functions `c/c'` of degree
+below `w` restricted to the domain**, and the `M`-th moment of the fibres of maps to `P^{M−3}`.
+
+`[T]` `experiments/o026xr_macwilliams_pencils.py`, `N = 8`, `p = 17`, `t = 1`: both sides agree
+exactly for `w = 2, 3` and `M = 3, 4`, on `μ_8` and on 8 random points. The values at `M = 3` are
+equal on the two domains (7681 and 2305); at `M = 4`, `w = 2` they differ (3841 on `μ_8`, 4097 on
+random points): the domain enters at four.
+
+`[D]` **Reading.** This is the dual of the spin picture of section 23: there an error has a spin
+`z ∈ P^1`, here a pair of parity checks has a ratio `c/c'`, and a large deviation needs a ratio
+with large fibres inside the domain. On `μ_N` the functions with large fibres are known in
+characteristic 0: the monomials `x^m`, whose fibres are cosets, and their Möbius images (the
+torsion-coset theorem). That is the structured part, now as a statement about one rational
+function. The accidental part is the statement that mod `p` no other `c/c'` of degree below `w` has
+fibres on `μ_N` larger than chance allows, a value-distribution statement for rational functions on
+a subgroup. Each ingredient has one place: RS duality gives the identity, the pencil gives `P^1`,
+the smooth domain makes the fibres cosets, the split prime makes the domain rational. The prize is
+not proved.
