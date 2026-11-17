@@ -1206,3 +1206,44 @@ precision of the sample, and the smooth domain is indistinguishable from random 
 supports the entropy-corrected count of section 19 as the true law and gives no handle for a
 proof: the techniques that prove the random case use the randomness of the points, and nothing
 measured here distinguishes `μ_N` from them in either direction. The prize is not proved.
+
+## 30. The generic-matrix and reduced-intersection-matrix arguments on `μ_N`: where each stops
+
+Symbolic attempt only; no new computation. Statements about the published arguments are from
+memory and should be checked against the sources before being relied on.
+
+`[D]` **Generic-matrix argument.** It proves that a determinant `D(x_1, …, x_N)` attached to a
+pattern of supports is a non-zero polynomial in the evaluation points. On `μ_N` this gives exactly
+two things: (i) `D(ζ^{i_1}, …)` is an element of `Z[ζ]` that is either zero (a characteristic-0
+exception, section 28) or of bounded norm (the squeeze); (ii) by Schwartz–Zippel on the grid
+`μ_N^m`, a pattern is singular for at most a fraction `(Σ_i deg_{x_i} D)/N` of its placements on
+the domain. The individual degrees are of order `Lk`, and `k = ρN`, so the fraction bound exceeds
+1. The argument needs a domain much larger than the degree; an explicit domain of size `N` with a
+code of constant rate is outside it.
+
+`[D]` **Reduced-intersection-matrix argument.** It shows full column rank with high probability
+over random points by exposing the points one at a time: at a faulty index the determinant is a
+non-zero univariate polynomial in the new point, which is uniform and independent of the earlier
+ones, so the index costs `Lk/q`; a short certificate of faulty indices keeps the union bound small.
+On `μ_N` there is no fresh point: the only random variable of the protocol is the challenge. The
+transposed argument exposes challenges one at a time: for fixed supports and fixed earlier
+challenges the system is singular for at most `deg_{z_M} D ≤ c` values of the new challenge,
+*provided the determinant is not identically zero in `z_M`*. That proviso is the rank statement at
+the earlier challenges, and the union bound over supports is `C(N, t)` per challenge with no
+certificate to shrink it: the supports are chosen by the adversary after the points are fixed, the
+opposite order from the random-points proof. What would transfer is a certificate lemma: *a
+singular configuration contains a sub-configuration of bounded size that is already singular*.
+Sections 12 and 18 (percolation, lines) are certificates of this kind for the structured part;
+none is known here for the unstructured part.
+
+`[D]` **Quantum.** Two separate things. (a) As an attack model: a prover with quantum access to
+the random oracle finds a bad challenge with `Q` queries with probability of order `Q²ε` where the
+classical bound is `Qε`; this changes the target for `ε`, not the mathematics of bounding it.
+(b) As a proof tool: the symmetric part is a hidden-subgroup structure in the dihedral group
+(section 27), for which the cyclic subgroups are found by Fourier sampling and the reflections are
+the hard dihedral case; this identifies the stabiliser of a configuration and does nothing for a
+configuration with trivial stabiliser. No quantum argument here bounds the base.
+
+`[D]` **Assessment.** Both classical arguments use an order of quantifiers (points random, supports
+adversarial afterwards, domain large against the degree) that the smooth domain at constant rate
+reverses. The one transferable idea is the certificate lemma above. The prize is not proved.
