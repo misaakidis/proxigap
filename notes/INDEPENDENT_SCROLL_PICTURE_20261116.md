@@ -1049,7 +1049,7 @@ count is, in the cases that occur, a quotient of `P^1` by a subgroup of the stab
 cosets) and the Chebyshev-type maps `x^m + ζ x^{−m}` (dihedral subgroups, fibres are cosets
 together with their reflections). The second family is structured and is not a coset family.
 
-`[T]` **Degree 2** (`experiments/_dual_pencil_involutions.py`): an involution through two pairs of `μ_N`. In characteristic 0 the
+`[T]` **Degree 2** (`experiments/o026ue_dual_pencil_involutions.py`): an involution through two pairs of `μ_N`. In characteristic 0 the
 dihedral involutions pair `N/2` or `N/2 − 1` pairs; every other involution pairs 2 (generic) or 3
 and never 4 (3408 and 1632 at `N = 16`, 84000 and 20160 at `N = 32`). Mod `p`, extra pairs on
 non-dihedral involutions: at `N = 16`, 1008 at `p = 97`, 96 at `p = 193`, none at `p = 257` and
