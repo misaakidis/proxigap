@@ -859,7 +859,7 @@ is `p^{3t − min(|U|, w)}`, `U = T_1 ∪ T_2 ∪ T_3`, because an MDS code has 
 codewords supported in `U`. Up to three challenges the dimension count is a theorem on every
 domain; the domain first enters at four.
 
-`[T]` `experiments/o026yz_pairwise_moments.py`, `N = 16`, `k = 8`, `t = 5`, 6000 uniform pencils
+`[T]` `experiments/o026yf_pairwise_moments.py`, `N = 16`, `k = 8`, `t = 5`, 6000 uniform pencils
 per row: `E M = 0.457` and `0.448` at `p = 97` (smooth, random; `λ = 0.464`), `0.105` and `0.112`
 at `p = 193` (`λ = 0.117`); `Var M/E M` between 0.990 and 1.004 against `1 − E M/p ≥ 0.995`. A
 uniform pencil at `p = 97` on the smooth domain reaches `M = 6` with no planted challenge.
