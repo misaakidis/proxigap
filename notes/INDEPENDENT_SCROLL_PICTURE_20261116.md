@@ -1804,3 +1804,36 @@ needs the domain large against the degree.
 to the group ring and check that sector pencils are the configurations balanced at every level;
 check the sector lower bound against the literature; write H1 to H3 with explicit constants.
 The prize is not proved.
+
+## 47. The quadratic step: discriminant, trace, norm, and an induction on excess
+
+Symbolic only; nothing in this section has been run.
+
+`[D]` **Each level is one quadratic equation.** A fibre `{x, −x}` is the pair of roots of
+`T² − y`, `y = x²`. Its discriminant is `4y`: the fibre is rational exactly when `y` is a square.
+A split prime is one for which every discriminant in the tower is a square; the factor 4 is why
+each step is ramified only at 2.
+
+`[P]` **Trace, norm, Pythagoras.** Write a quantity at level `N` as `D = A(y) + x·B(y)`. Then
+`D(x) + D(−x) = 2A` and `D(x)·D(−x) = A² − y·B²`, so `A² = y·B² + D(x)D(−x)`. For an error on a
+fibre with sector parts `(e_0, e_1)` the norm `e_0² − y·e_1²` is `e(x)·e(−x)`, which vanishes
+exactly when one point of the fibre is uncorrupted: the pinned spins of section 37 are the points
+of the conic `e_0² = y·e_1²`, the free spins are the points off it.
+
+`[D]` **Even/odd criterion** (believed exact, not checked against the harness). The roots `±ζ` are
+Galois conjugate, so `D(ζ) = 0` if and only if `D(−ζ) = 0`, hence `A + ζB = 0` and `A − ζB = 0`:
+*a determinant is singular at level `N` exactly when its even part and its odd part are both
+singular at level `N/2`.* One condition at level `N` is two at level `N/2` and `N/2` integer
+conditions at the bottom, the balance equations of section 45 obtained one quadratic step at a
+time.
+
+`[D]` **Consequences for an induction.** The hypothesis at level `N/2` is about two quantities
+vanishing together, so the induction runs on excess and doubles it at each step down. The norm
+`A² − y·B²` lives one level down and is multiplicative, a candidate for the quantity an induction
+carries. If one condition at level `N/2` has density about `(N/2)^{−2}`, two give about `16/N⁴`,
+against the measured factor 14 per doubling for excess 1 (section 44); for excess 2 the same
+reasoning predicts a steeper fall than the measured factor 60, so the heuristic is not right as it
+stands.
+
+`[D]` **First check for a later session.** Verify the even/odd criterion on the singular
+configurations found by `experiments/o026zzk_group_ring_lift.py`. The prize is not proved.
