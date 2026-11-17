@@ -1247,3 +1247,38 @@ configuration with trivial stabiliser. No quantum argument here bounds the base.
 `[D]` **Assessment.** Both classical arguments use an order of quantifiers (points random, supports
 adversarial afterwards, domain large against the degree) that the smooth domain at constant rate
 reverses. The one transferable idea is the certificate lemma above. The prize is not proved.
+
+## 31. Hidden variables, and the certificate lemma
+
+Symbolic; the only data used are those of sections 7, 16 and 19.
+
+`[D]` **The hidden variables of a bad pencil.** Three, each already in this note: the *stabiliser*
+of its supports in the dihedral group (section 27; found sector by sector, the rotation part by a
+transform over `μ_m`); the *spin field* `z(x)` on doubly corrupted fibres (sections 18, 23), whose
+level sets are the lines; and the *core*, the challenges that determine the pencil. In FRI terms
+the stabiliser is the depth to which the configuration survives folding intact, and the spin field
+is what a fold erases.
+
+`[X]` **The certificate lemma of section 30 is false in its small-core form.** A pencil has
+`2w − 4` parameters and each (challenge, support) pair imposes `c` conditions, so
+`M_0 = ⌈(2w − 4)/c⌉` pairs determine it; the forced-5 pencils of section 16 are built this way
+(`w = 8`, `c = 3`, rank 15 of 16). Every further bad challenge is one more accident for a pencil
+already fixed, and sections 7 and 19 show these arriving independently, Poisson with mean `λ`. A
+configuration of slack `−j` is `j` independent events on top of its core and contains no singular
+sub-configuration smaller than itself: at `p = 97` the block-free pencils with `M = 7` and `8`
+have every 6-subset at slack `≥ 0`.
+
+`[D]` **The form that is true, and what it reduces the problem to.** *Every bad pencil is determined
+by a core of at most `M_0 + 1` of its pairs.* For fixed supports the configurations form a variety
+`V_T` in the unknowns (pencil, challenges), cut out by `Mc` equations in `2w − 4 + M` unknowns
+over `F_p`, with expected dimension equal to the slack. Negative slack means `V_T` is expected
+empty over the algebraic closure, and it is non-empty exactly on a locus of supports of
+codimension `|slack|`. So the open statement is: *the supports drawn from `μ_N` meet that locus no
+more often than `p^{−|slack|}`*. This is the same count as section 19 stated on the parameter
+space of supports, where the points of `μ_N^t` are torsion points of a torus and the locus is a
+subvariety; the characteristic-0 form of that statement is the torsion-coset theorem and the
+mod-`p` form is not known at this ratio of `N` to `p`.
+
+`[D]` **Assessment.** The hidden structure is fully described for the structured part. For the
+unstructured part there is no small certificate: the accidents are independent, which is why they
+are rare and also why no local argument sees them. The prize is not proved.
