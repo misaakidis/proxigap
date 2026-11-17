@@ -959,3 +959,40 @@ set up to a vanishing structured part, and its only advantage, the norm bound, i
 `1/p` for an explicit point set, with the smooth domain supplying the explicit structured
 exceptions; it is not a proof that exploits a suppression special to `μ_N`. The prize is not
 proved.
+
+## 23. The quantum reading: the spin of an error, and the fold tree as a holographic code
+
+`[P]` **The spin is the sign.** An error `(e, e')` on the fibre `{x, −x}` folds to
+`(e + e')/2 + z(e − e')/(2x)`, which vanishes at exactly one challenge, its *spin*
+`z = −x(e + e')/(e − e') ∈ P^1`. A fibre is a two-level system, the challenge is the axis along
+which it is measured, and an error is invisible exactly along its spin. A single error at `x` has
+spin `−x`, a single error at `−x` has spin `+x`: single errors have their spin on the domain
+(the diagonal of section 20) and are seen by every challenge off `μ_N`. Only fibres with both
+points corrupted carry a free spin. This is the adversary's degree of freedom, one point of `P^1`
+per doubly corrupted fibre, and it is the function `z(x)` of section 18: a block is a set of
+fibres with aligned spins (`experiments/o026yg_fold_diagonal.py`).
+
+`[D]` **Carry.** At the next fold the surviving errors are again paired, and a spin at level `j`
+is free only if both of its parents survived: the freedom halves at every level, as a carry does.
+An error set of weight `T` on `μ_N` has at most `T/2^j` free spins at level `j`, and exactly that
+many only if it is a union of cosets of `μ_{2^j}`. This is the torus-stabiliser amplification of
+section 5 counted in spins.
+
+`[D]` **Holographic dictionary.** The fold tower is a binary tree with boundary `μ_N` (the
+Bruhat–Tits tree at 2), and an MDS code at each node is a perfect tensor. In that language:
+- the rank across a cut of the tree, `min(|T^{2^r}|, 2^r)` in section 10, is a Ryu–Takayanagi
+  formula: entropy equals the minimal cut;
+- the percolation lemma of section 12 is the greedy reconstruction of the bulk from a boundary
+  region;
+- the partition rank formula of section 14 is the min-cut value of the network, and "rank equals
+  min-cut" is what is known for generic tensors.
+So the holographic statement of the open problem is: *the fold network of `μ_N` at a split prime
+attains its min-cut ranks outside the aligned-spin configurations.* For generic tensors this is a
+theorem; for this explicit network it is the higher-order MDS statement of section 22, and the
+physics supplies the formula and the picture, not the proof.
+
+`[D]` **What the spin picture adds.** A count of adversarial freedom that is intrinsic: free spins,
+at most half the errors per level, all of it concentrated on coset-shaped error sets. A proof
+would bound the bad challenges by the free spins (structured part, proved in sections 5 and 18 for
+one line) plus a density-`1/p` term for spins that align by accident (not proved). The prize is not
+proved.

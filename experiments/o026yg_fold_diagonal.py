@@ -7,6 +7,7 @@ Claims asserted:
       (binary digits e_j); folding with z is evaluating the lowest variable at z; U lies in RS[2^m] iff Uhat does not
       involve z_{m+1}, ..., z_n.
   [P] rows of the fold differ by one function: Fold_z U - Fold_z' U = (z - z') v with v = (U(x) - U(-x))/(2x).
+  [P] spin of an error: see the last block (scroll note, section 23).
 Runtime: under a second.
 """
 import random
@@ -29,4 +30,14 @@ for _ in range(200):
         assert hat([x, x * x % p, pow(x, 4, p), pow(x, 8, p)]) == U(x)
         assert hat([z, x * x % p, pow(x, 4, p), pow(x, 8, p)]) == fold(z, x)
         assert (fold(z, x) - fold(z2, x)) % p == (z - z2) * (U(x) - U(-x)) * inv(2 * x) % p
+# section 23: the spin of an error.  An error (e, e') on the fibre {x, -x} folds to zero exactly at the challenge
+# z = -x (e + e')/(e - e'); a single error at x has spin -x, a single error at -x has spin +x, both on the domain.
+for _ in range(200):
+    x = random.choice(X); e, e2 = random.randrange(1, p), random.randrange(p)
+    if e == e2: continue
+    foldE = lambda z: ((e + e2) * inv(2) + z * (e - e2) * inv(2 * x)) % p
+    spin = -x * (e + e2) * inv(e - e2) % p
+    assert [z for z in range(p) if foldE(z) == 0] == [spin]
+    assert (e2 != 0) or spin == -x % p
+    assert (spin in X) == (e2 == 0 or (e + e2) * inv(e - e2) % p in X)
 print("PASS")
