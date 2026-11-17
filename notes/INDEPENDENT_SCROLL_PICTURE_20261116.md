@@ -1105,3 +1105,43 @@ regime of interest: the count leaves the range where the product code is tractab
 the dimension count turns negative. No step proved here controls that range. The technique
 organises every earlier result of this note as a statement about one code on one grid; it does
 not bound the worst pencil. The prize is not proved.
+
+## 27. The structured part: symmetric configurations live on the quotient line
+
+`[P]` **Sectors.** Let `G` be a subgroup of the dihedral stabiliser of `μ_N` in `PGL_2`
+(section 17). `G` acts on the words and, through the twist `P ↦ (γx + δ)^{k−1}·P(φx)`, on `RS[k]`.
+The quotient `P^1/G` is again a projective line (Lüroth), and the code is the direct sum of its
+sectors, each a (generalised) Reed–Solomon code on the quotient domain `μ_N/G`. For rotations
+`G = μ_m` this is the fold: `RS[k] = ⊕_{j<m} x^j·RS[k_j](x^m)` on `μ_{N/m}`. For a reflection
+`x → ζ/x` the sectors are the palindromic and antipalindromic polynomials, which are polynomials
+in the Chebyshev variable `x + ζ/x`, on the points `x + ζ/x`.
+
+`[P]` **Quotient theorem (rotations).** An error support invariant under `G = μ_m` is the pull-back
+`π^{−1}(T')` of a set on the quotient, and its locator is a polynomial in `x^m`. So the conditions
+`Λ_T ⋆ (a + zb) = 0` decouple by sector: *`z` is bad for the pencil with the invariant support
+`π^{−1}(T')` if and only if `z` is bad for every sector pencil on the quotient domain with the
+common support `T'`.* A symmetric configuration at level `N` is an interleaved configuration at
+level `N/m`: the sectors are the rows, and the same challenge and the same support act on all.
+`[D]` The same statement for subgroups containing a reflection follows from the sector
+decomposition above; it is not checked here.
+
+`[T]` `experiments/o026zza_quotient_sectors.py`: `N = 16`, `k = 8`, `p = 97`, `G = {±1}`; 40
+pencils, every `z` and every invariant support of two fibres: the two sides agree in every case.
+
+`[P]` **Consequences.**
+- *No amplification in challenges.* The bad set of a symmetric configuration is the intersection
+  of the bad sets of its sectors, so it is no larger than that of one sector: a pencil for a
+  Reed–Solomon code of the same rate on `N/m` points with `t/m` errors. What symmetry multiplies is
+  the number of supports serving one challenge (section 5), not the number of challenges.
+- *Induction.* The structured part at level `N` is contained in the full problem at the levels
+  `N/m`, interleaved. A bound proved for all levels below `N` holds for every symmetric
+  configuration at level `N`, with the same constants.
+- *Spins.* For `G = {±1}` the two sectors are the two components of the spin of section 23; a
+  free spin is a fibre where both sectors carry an error, and aligned spins are a common support.
+
+`[D]` **Reading.** This closes the structured part as a *reduction*: exactly symmetric
+configurations are never worse than unsymmetric ones one level down, by an identity that uses the
+smooth domain (the stabiliser), the split prime (the quotient map is rational) and the code
+(sectors are again Reed–Solomon). It does not bound the base of the induction, which is the
+unsymmetric part, and supports that are invariant only up to a few points are not treated. The
+prize is not proved.
