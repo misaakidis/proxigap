@@ -1032,3 +1032,34 @@ fibres on `μ_N` larger than chance allows, a value-distribution statement for r
 a subgroup. Each ingredient has one place: RS duality gives the identity, the pencil gives `P^1`,
 the smooth domain makes the fibres cosets, the split prime makes the domain rational. The prize is
 not proved.
+
+## 25. The dual pencil: coprime members, and the dihedral quotients
+
+`[P]` **Dual pencil.** A ratio `c/c'` of parity checks (section 24) is the pencil of polynomials
+`F_ζ = c − ζc'`, and its fibre over `ζ` is the root set of `F_ζ` in `μ_N`, so
+`F_ζ = Λ_{S_ζ}·G_ζ` exactly (degree below `N`). For `ζ ≠ ζ'` the members are coprime once
+`gcd(c, c')` is removed, so the fibres are disjoint. Four members satisfy two linear relations, a
+bipartite system of the same shape as section 6 on the dual side, and its dimension count allows
+`Σ_{i ≤ 4} n_i ≤ 2d + 1` for degree `d`: each point of excess is one condition on the cross-ratio
+of the four challenges.
+
+`[D]` **Where excess comes from.** A map `f` of degree `d` whose fibres lie in `μ_N` beyond the
+count is, in the cases that occur, a quotient of `P^1` by a subgroup of the stabiliser of `μ_N` in
+`PGL_2`, which is dihedral (section 17): the monomials `x^m` (cyclic subgroups, fibres are
+cosets) and the Chebyshev-type maps `x^m + ζ x^{−m}` (dihedral subgroups, fibres are cosets
+together with their reflections). The second family is structured and is not a coset family.
+
+`[T]` **Degree 2** (`experiments/_dual_pencil_involutions.py`): an involution through two pairs of `μ_N`. In characteristic 0 the
+dihedral involutions pair `N/2` or `N/2 − 1` pairs; every other involution pairs 2 (generic) or 3
+and never 4 (3408 and 1632 at `N = 16`, 84000 and 20160 at `N = 32`). Mod `p`, extra pairs on
+non-dihedral involutions: at `N = 16`, 1008 at `p = 97`, 96 at `p = 193`, none at `p = 257` and
+`4001`; at `N = 32`, present at `p = 97, 193, 257` at about the chance rate and none at
+`p = 4001`, where chance predicts several thousand.
+
+`[D]` **Reading.** At degree 2 the dichotomy is exact in characteristic 0 (dihedral or at most one
+point of excess), and mod `p` the accidents stop at a threshold that grows with `N`: the
+condition is a 3 × 3 determinant of sums of two roots of unity, real up to a unit, so its norm is
+bounded by a constant to the power `N/4`. The same bound at degree `d` is a constant to the power
+`dN/4`, far above any prime of interest, so this is the squeeze again and not a proof. What is
+new is the shape of the structured part: quotients by subgroups of a dihedral group, with the
+reflection family alongside the cosets. The prize is not proved.
