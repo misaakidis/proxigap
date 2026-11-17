@@ -1737,3 +1737,70 @@ exact integer test, a binary necessary condition, and one object carrying all le
 tower. It does not yet give a count of balanced configurations in terms of `N`, which is what the
 `N^{−2e}` conjecture of section 44 needs, and it has not been applied to the pencil system. The
 prize is not proved.
+
+## 46. Handoff: how to think about the problem, what is established, where to push
+
+**Picture.** A pencil `(u, v)` on `μ_N` and its bad challenges are one object on a grid
+domain × challenges. Each bad challenge is a codeword on an agreement set; the question is when
+these local pieces glue into one line `P_0 + zV`. Everything in this note is a way of counting the
+obstruction to gluing.
+
+**Established** (`[P]` unless marked).
+- Lines: collinear codewords are the fibres of one function `z(x)`; at most `t + 1` per line; a
+  line counts as two points (section 18).
+- Count: `slack ≤ 2w − 4 − (σ + 2r)(c − 1)`; three challenges are exact by the MDS property;
+  first and second moments exact on any domain (sections 16, 19).
+- Identity: the number of pencils bad at given challenges is a Krawtchouk-weighted sum over the
+  tensor code `RS^⊥(X) ⊗ GRS_{M−2}(z)`; the obstruction `h¹` is that code shortened to the
+  agreement pattern (sections 24, 26, 40).
+- Symmetry: a `μ_m`-invariant configuration is a configuration of the quotient code; every support
+  is a spin-labelled interleaved support one level down (sections 27, 37).
+- Lower bound: sector pencils with quotient excess 1 have one bad challenge per invariant support
+  (section 42); measured exactly `N/4` at order 4 `[T]`.
+- Group ring: a determinant lifted to `Z[X]/(X^N − 1)` vanishes in characteristic 0 iff
+  `d_a = d_{a+N/2}`; then it is divisible by `Y^{N/2}` modulo 2 (section 45).
+
+**Refuted** (`[X]`, with the section that did it): the reflection conjecture; the box-to-curve
+transfer (21); "slack ≥ 0 at the named prime" (19); the small-core certificate lemma for the
+majority (31, 32); statement S and "symmetry adds no challenges" (38); H2, "characteristic-0
+exceptions are sectors" (44).
+
+**Conjectured law** `[C]` (sections 41, 43). With `h_G` the entropy of `G`-invariant supports and
+`c_G` the quotient excess, `log_p #bad ≈ max_G [h_G − (c_G − 1)]`. The threshold is
+`c/N ≈ H_2(t/N)/log_2 p`, the `p`-ary list-decoding capacity. Random pencils reach it by counting,
+sector pencils reach it in characteristic 0.
+
+**What a proof needs, in order of how much the smooth domain helps.**
+1. *Characteristic 0* (no prime): the density of unsymmetric balanced configurations. Section 44
+   suggests about `N^{−2}` per unit of excess. The group-ring lift makes this a count of
+   antipodally balanced exponent multisets, with an inductive shape: `Z[C_N]` is the pair
+   (`Z[C_{N/2}]`, `Z[ζ_N]`) glued modulo 2, so singular at level `N` forces the fold to be even.
+   Partial measurement `[M]` (scratch, `k = 4`, four disjoint 3-subsets): the fold is even in 74%
+   of configurations at `N = 16` and 8.3% at `N = 32`; balanced given an even fold is `8·10^{−4}`
+   and `5·10^{−4}`. The run at `N = 64` was not completed. This is the most promising open avenue
+   and the only one where 2, the sign relation and the tower all do work.
+2. *Sectors*: an upper bound matching the lower bound of section 42, and the number of values of
+   `z_{T'}` for more than one coset (H3).
+3. *The prime* (H1): equidistribution of accidents, uniformly and in every sector. Every
+   measurement (sections 22, 29, 32) shows `μ_N` behaving like random points once `N` grows at
+   fixed `p`; no technique here touches it, and it should be carried as a stated conjecture.
+
+**Working assumptions about the mechanism.**
+- The elegant part is the structured part, and it is self-similar: quotient, spin, sector, group
+  ring are four descriptions of one recursion down the 2-power tower.
+- The number 2 enters as the single relation `ζ^{N/2} = −1` and as the local ring `F_2[Y]/Y^N`;
+  the split prime enters only by making every quotient and every lift rational.
+- There is no smooth-domain shortcut for the accidental part; the norm bound helps only where
+  `p` exceeds a constant to the power `dN/4`.
+- Reformulations are cheap and bounds are not: of some thirty directions in this note, each exact
+  statement was a change of description, and each bound was either an average over pencils or the
+  dimension count.
+
+**Do not repeat.** Classification of sub-cases; norm squeezes at large `N`; Schwartz–Zippel on the
+determinant; small-core certificates; the cross-ratio spectrum beyond degree 1; any argument that
+needs the domain large against the degree.
+
+**Next actions.** Finish the two-factor measurement at `N = 64`; lift the pencil's stacked system
+to the group ring and check that sector pencils are the configurations balanced at every level;
+check the sector lower bound against the literature; write H1 to H3 with explicit constants.
+The prize is not proved.
