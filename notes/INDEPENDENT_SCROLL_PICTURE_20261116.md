@@ -1636,3 +1636,45 @@ contribute (measured, `t' = 1`), and how many distinct values `z_{T'}` takes for
 (the formula of section 41 assumes about `min(p, C(N/m, t'))`). The upper bound, that no pencil
 does worse, is the open half. Whether this family is in the literature has not been checked. The
 prize is not proved.
+
+## 43. The conditional theorem, with every hypothesis named
+
+For a subgroup `G` of the dihedral stabiliser and a sector, write `w_G` for the dimension of the
+sector's syndromes, `c_G` for its excess, `C_G` for the number of `G`-invariant supports and
+`h_G = log_p C_G`. `G` trivial gives `(w, c, C(N, t), h)`.
+
+`[D]` **Hypotheses.**
+- **H1 (equidistribution, uniform).** For every `G`, sector and family of `M` invariant supports
+  not singular in characteristic 0, the pencils of the sector that are bad at `M` given challenges
+  with those supports number at most `K·p^{2w_G − M c_G}`, with `K` independent of the family.
+- **H2 (classification in characteristic 0).** Every configuration singular in characteristic 0
+  is a sector configuration for some `G`, apart from configurations of excess at most a constant
+  `e_0`.
+- **H3 (values).** For a sector with `c_G = 1` the function `z_{T'}` of section 42 takes at least
+  `κ·min(p, C_G)` values.
+
+`[D]` **Statement.** Under H1 and H2, a pencil on `μ_N` without correlated agreement has at most
+
+    max over G of  min( (t + 1)·(w_G − 2)/(c_G − 1 − h_G) ,  (t + 1)·C_G )  + O(e_0)
+
+bad challenges, the first term read as infinite when `c_G − 1 ≤ h_G`. Under H3 the sector pencils
+of section 42 attain `κ·min(p, C_G)` when `c_G = 1`. Hence, under H1 to H3, the gap holds with
+error `ε` when `max_G C_G^{(c_G = 1)} ≤ εp/(t + 1)` and fails when it exceeds `εp/κ`; with
+`C_G ≈ C(N/c, t/c)` this is the threshold `c/N ≈ H_2(t/N)/log_2 p` of section 41.
+
+`[D]` **Proof under the hypotheses.** Lines carry at most `t + 1` challenges and count twice
+(section 18, proved). For a fixed `G` and sector, the number of triples (pencil, `M` challenges,
+`M` invariant supports) is at most `K·p^{2w_G + M − M c_G}·C_G^M` by H1; a pencil with `M` such
+challenges exists only if this is at least 1, which gives the first term. When `c_G = 1` each
+invariant support fixes at most one challenge (section 42, proved), which gives the second. H2
+says every other characteristic-0 configuration costs at most `e_0`, and H1 with `G` trivial
+covers the rest.
+
+`[X]` **What the request asked for and what this is.** Equidistribution for the prime part (H1 with
+`G` trivial) does not by itself give the upper bound. The smooth domain and the split prime supply
+the quotient theorem, the sector lower bound and the tower of parameters `(w_G, c_G, C_G)`, all
+proved. They do not supply H2: the note has no proof that the characteristic-0 exceptions are
+exhausted by sectors, and section 28 records unsymmetric ones at degree 2. H1 is needed in every
+sector, not only for `G` trivial, and uniformly. H3 is tested only for `t' = 1`. The first-moment
+step bounds existence by an expected count and is valid only with the uniform constant `K`. The
+theorem is conditional on H1, H2 and H3; none is proved. The prize is not proved.
