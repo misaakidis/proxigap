@@ -837,3 +837,46 @@ dimension count bounds points plus twice lines by the Schubert number. The large
 known `(t + 1)/p` soundness loss of correlated agreement at one error more, not a new obstruction.
 What is still unproved is the single statement `slack ≥ 0` at the named prime. The prize is not
 proved.
+
+## 19. What can and cannot be proved about the slack
+
+`[X]` **"Slack ≥ 0 at the named prime" is not a true statement as it stands** (closing line of
+section 18). Section 16 already has counterexamples on the smooth domain at split primes: 90 of
+811 pencils at `p = 97` and 15 of 810 at `p = 193`, both `≡ 1 mod 16`. Splitness does not protect
+the count. What decides it is `λ = C(N, t)/p^{c−1}`, the expected number of bad challenges of a
+random pencil: negative slack is the Poisson tail of section 7, and it is present whenever `λ` is
+not small.
+
+`[P]` **Exact first and second moments, any domain.** For `z ≠ z'` the map
+`(a, b) → (a + zb, a + z'b)` is a bijection of `F^{2w}`. So for a uniformly random pencil the
+events "`a + zb` is the syndrome of a word of weight at most `t`" are pairwise independent, each
+of probability `β = B/p^w ≤ λ/p`, and the number `M` of bad finite challenges has
+
+    E M = pβ ≤ λ ,      Var M = pβ(1 − β) ,      P(M ≥ m) ≤ λ/(m − λ)² .
+
+`[P]` **Third moment.** For three challenges the count of error triples on supports `T_1, T_2, T_3`
+is `p^{3t − min(|U|, w)}`, `U = T_1 ∪ T_2 ∪ T_3`, because an MDS code has exactly `p^{max(0,|U|−w)}`
+codewords supported in `U`. Up to three challenges the dimension count is a theorem on every
+domain; the domain first enters at four.
+
+`[T]` `experiments/o026yz_pairwise_moments.py`, `N = 16`, `k = 8`, `t = 5`, 6000 uniform pencils
+per row: `E M = 0.457` and `0.448` at `p = 97` (smooth, random; `λ = 0.464`), `0.105` and `0.112`
+at `p = 193` (`λ = 0.117`); `Var M/E M` between 0.990 and 1.004 against `1 − E M/p ≥ 0.995`. A
+uniform pencil at `p = 97` on the smooth domain reaches `M = 6` with no planted challenge.
+
+`[C]` **The statement that can be true.** Counting pairs (pencil, block-free configuration of `M`
+challenges) by dimension gives `p^{2w−4}·λ^M` up to constants, so configurations should exist
+exactly while this is at least 1. With `h = log_p C(N, t)`:
+
+    M·(c − 1 − h) ≤ 2w − 4 ,     equivalently     slack ≥ −M·h .
+
+This is the Schubert bound with the excess `c − 1` reduced by the entropy `h` of the supports. It
+is empty when `h ≥ c − 1` (`λ ≥ 1`), where proximity gaps do fail, and tends to section 16 as
+`p → ∞`. A proof needs the rank of the stacked system `[Λ_{T_i} | z_i Λ_{T_i}]` for four or more
+supports at every choice of challenge values, not only general ones; Schwartz–Zippel on the
+determinant of section 10 gives one factor `1/p` where the count needs `p^{−|slack|}`.
+
+`[D]` **Reading.** Proved: the first three moments, on any MDS code. Not proved: anything about a
+worst pencil beyond three challenges. The smooth domain and the split prime do not enter any
+proved step of this section, and the measured counts are the same on random points. The prize is
+not proved.
