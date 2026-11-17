@@ -1465,3 +1465,44 @@ depth `j` is at most `t/2^j`.
 `[D]` **What it does not give.** A bound on the slack. The recursion is an exact change of
 description, like section 20; statement S (section 35) is unchanged by it. No technique found in
 this note closes the structured part. The prize is not proved.
+
+## 38. Statement S is false: sector pencils
+
+`[X]` **S (section 35) is retracted.** `experiments/o026zzf_sector_pencils.py`, `N = 16`, `k = 8`,
+`t = 5`, Schubert number 6, pencils without correlated agreement at `t` errors, identical results
+at `p = 4001` and `p = 65537` (so the configurations are characteristic-0 ones):
+
+| family | pencils | min slack | max `M` | max `σ + 2r` |
+|---|---|---|---|---|
+| fixed by `μ_2`, classes (0, 1) | 101 | 2 | 12 | 4 |
+| fixed by `μ_4`, classes (0, 1) | 90 | −8 | 16 | 10 |
+| reflection, both palindromic | 47 | −30 | 23 | 18 |
+| reflection, palindromic and antipalindromic | 92 | 2 | 8 | 4 |
+
+In the scratch run over all classes the violations are in `μ_4` classes (0, 1) and (1, 0), in both
+reflection families with equal signs (up to `M = 24`, slack `−31`), and once in `μ_2` classes
+(1, 1).
+
+`[D]` **Why.** When `a` and `b` lie in the same sector of a symmetry (both palindromic), or in
+sectors whose errors share supports, the pencil is a pencil for the *quotient* code alone. There
+the parameters are those of the quotient: for the reflection the palindromic syndromes have
+dimension `w' = 4` and a symmetric error of weight 5 is two pairs and a fixed point, `t' = 3`, so
+the excess is `c' = 1`. With `c' − 1 = 0` a support imposes no condition beyond fixing its
+challenge: every symmetric support gives a bad challenge for every pencil of the sector. The
+count is governed by the quotient parameters `(w', t', c')`, not by `(w, t, c)`.
+
+`[X]` **Correction to section 27, "no amplification in challenges".** The bad set of a symmetric
+configuration is the intersection over sectors, but a sector in which the pencil vanishes imposes
+nothing, and the remaining sector has excess about `c/|G|`. The statement "no larger than a pencil
+of the same rate with `t/m` errors" is true and is not reassuring: that pencil has a smaller
+excess, and its Schubert number `2(w' − 2)/(c' − 1)` is larger and unbounded when `c' ≤ 1`.
+Symmetry does add challenges, through the loss of excess under the quotient.
+
+`[D]` **What replaces S.** The characteristic-0 statement must be taken over all quotients:
+`σ + 2r` is bounded by the largest Schubert number `2(w_G − 2)/(c_G − 1)` over the subgroups `G` of
+the dihedral stabiliser and their sectors, and is unbounded in terms of `(w, c)` alone when some
+quotient has `c_G ≤ 1`. In that case the number of bad challenges is of the order of the number of
+`G`-invariant supports. This is a measured phenomenon at one parameter set with a derived
+explanation; whether it yields many bad challenges relative to `p` at parameters of interest
+depends on the number of invariant supports against `p`, and has not been computed. The prize is
+not proved.
