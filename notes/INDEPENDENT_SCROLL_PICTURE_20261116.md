@@ -1506,3 +1506,33 @@ quotient has `c_G ≤ 1`. In that case the number of bad challenges is of the or
 explanation; whether it yields many bad challenges relative to `p` at parameters of interest
 depends on the number of invariant supports against `p`, and has not been computed. The prize is
 not proved.
+
+## 39. The structured law: count the invariant supports of the quotient
+
+`[C]` **Mechanism.** A pencil lying in one sector of a subgroup `G` of the dihedral stabiliser is a
+pencil for the quotient code, with parameters `(w_G, t_G, c_G)`. Its bad challenges obey the count
+of sections 16 and 19 *at the quotient parameters and with the invariant supports*: about
+`#{G-invariant supports} / p^{c_G − 1}` of them. When `c_G = 1` every invariant support gives a bad
+challenge for every pencil of the sector.
+
+`[T]` **Test of the prediction** (`experiments/o026zzg_invariant_support_count.py`, palindromic
+pencils, `w = 8`, `t = 5`, `p = 4001`; quotient `t' = 3`, `c' = 1`; invariant supports are two
+pairs `{x, 1/x}` and the fixed point, `C(N/2 − 1, 2)` of them):
+
+| N | predicted | bad challenges measured |
+|---|---|---|
+| 16 | 21 | 16 to 23 |
+| 32 | 105 | 90 to 106 |
+
+With `t = 3` (quotient excess 2) no pencil with three or more points and lines appears at either
+size, as the factor `1/p` predicts.
+
+`[D]` **Reading.** The number of bad challenges of the worst structured pencil is a count of
+invariant supports, independent of `p` when the quotient excess is 1, and it grows with `N` as the
+binomial predicts. For a dihedral subgroup of order `2m` the quotient excess is about `c/(2m)` and
+the invariant supports number about `C(N/2m, t/2m)`; at `2m ≈ c` this is `C(N/c, t/c)`, which
+reaches `p` when `c` is about `N·H(t/N)/log_2 p`. That is the same threshold as the
+entropy-corrected count of section 19 for unstructured pencils. If the extrapolation holds, the
+structured pencils attain in characteristic 0 the threshold that the random ones attain by
+accident, and the two parts of the problem have one answer. The extrapolation beyond the
+reflection at `c = 3` is not tested. The prize is not proved.
