@@ -747,3 +747,54 @@ smooth domain shows no advantage over random points here. What remains open is t
 statements as before, now in one inequality: that the slack is non-negative for block-free
 configurations at the named prime, and a bound for configurations with blocks of size at least
 `2c`. The prize is not proved.
+
+## 17. The bilinear transform: two projective lines and one reflection
+
+`[P]` **Domain side.** For `y = φ(x) = (αx + β)/(γx + δ)` and `deg P < k`, the function
+`(γx + δ)^{k−1}·P(φ(x))` is a polynomial of degree below `k`. So `RS[k]` on `X` is
+`diag((γx + δ)^{k−1})·RS[k]` on `φ(X)`, and since agreement sets are unchanged by column scalings,
+every statement about bad challenges depends only on the class of `X` under `PGL_2`. Distances,
+progressions and cosets are not invariants; cross-ratios are.
+
+`[P]` **Challenge side.** Replacing `(u, v)` by `(αu + βv, γu + δv)` moves the bad challenges by a
+Möbius map of `P^1_z`, the point at infinity (the word `v`) included. This is the `GL_2` whose
+dimension 4 is subtracted in the count of section 16.
+
+`[T]` Both checked at `N = 8`, `k = 3`, `t = 2`, `p = 17` and `97`: the bad set of 200 of 200
+pencils is carried to itself by a random Möbius map of the domain and by one of the challenge line
+(`experiments/o026zf_bilinear_transform.py`).
+
+`[D]` **What the smooth domain is, projectively.** `μ_N` is an orbit of a cyclic subgroup of order
+`N` of `PGL_2(F_p)`, and its stabiliser is dihedral of order `2N`: the rotations `x → ζx` and the
+reflection `x → 1/x`. The Cayley transform `s = (x − 1)/(x + 1)` carries it to the tangent points
+`i·tan(πj/N)`; there `x → −x` is `s → 1/s`, `x → 1/x` is `s → −s`, and the fold `x → x²` is the
+duplication `s → 2s/(1 + s²)`. Cyclic orbits of order `N` exist in `P^1(F_p)` for `p ≡ 1` and for
+`p ≡ −1 mod N`; the split prime is the case where the two fixed points of the rotation are
+rational, which is what makes the code a polynomial code with monomial syndromes. All cross-ratios
+of points of `μ_N` are real cyclotomic units (ratios of products of sines).
+
+`[P]` **The reflection is complex conjugation.** On the unit circle `x̄ = 1/x`. A row of the
+gauge-fixed bipartite matrix of section 10 at the point `x` is a multiple of `(1, x, …, x^{k−1})`
+in each block, and its conjugate is `x^{−(k−1)}` times the same row with the columns of each block
+reversed. Hence, for real challenge values,
+
+    conj(D) = ε · ∏_{rows} x^{−(k−1)} · D ,   ε = ±1 .
+
+On `μ_N` the product is an `N`-th root of unity, so `D` is a real number times a `4N`-th root of
+unity, and `D` and `conj(D)` generate the same ideal of `Z[ζ]`. A prime `𝔭` above `p` divides `D`
+exactly when `𝔭̄` does: **accidents come in conjugate pairs**, and `p | D` at one prime forces
+`p² | N(D)`. The same holds for every quantity whose vanishing is a `PGL_2`-invariant condition on
+the configuration, because the reflected configuration is projectively the same one.
+
+`[T]` At `N = 16`, `k = 4`, `M = 4`, the phase of `D` is a multiple of `2π/4N` in 200 of 200
+configurations on `μ_16` and in 0 of 200 on 16 random points of the unit circle (there the
+identity holds but the product is not a root of unity). Over `F_p`, `p = 97, 193, 257`, the
+determinant of a configuration vanishes exactly when that of the inverted configuration does, 3000
+of 3000 per prime.
+
+`[D]` **Reading.** The conjugate-pair law doubles the price of an accident in the norm budget, from
+`p` to `p²` per condition: the accident lives in the real subfield, of degree `N/4`. This is a
+factor two in the exponent and does not close the squeeze, which is short by more than a constant.
+What the transform does settle is the right category: the problem is a problem about `N` points on
+a conic with a dihedral symmetry and a pencil on a second projective line, and only cross-ratios
+of the two can enter a proof. The prize is not proved.
