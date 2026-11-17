@@ -1145,3 +1145,38 @@ smooth domain (the stabiliser), the split prime (the quotient map is rational) a
 (sectors are again Reed–Solomon). It does not bound the base of the induction, which is the
 unsymmetric part, and supports that are invariant only up to a few points are not treated. The
 prize is not proved.
+
+## 28. The base of the induction: what it is, and why nothing here closes it
+
+`[D]` **Statement of the base.** After section 27 what remains is: for configurations with trivial
+stabiliser in the dihedral group, the stacked system of section 19 has the rank given by the
+partition formula, up to an excess whose cost is a factor `1/p` per unit. Three facts already in
+this note constrain how it can be stated.
+
+`[T]` **"Unsymmetric implies generic" is false already in characteristic 0.** Section 25: of the
+involutions through two pairs of `μ_N` that are not dihedral, 32% at `N = 16` and 19% at `N = 32`
+carry a third pair. These are coincidences of cross-ratios of roots of unity, not symmetries. So
+the base must allow a bounded excess for unsymmetric configurations, and the torsion-coset theorem
+describes the exceptional set only up to such sporadic points.
+
+`[T]` **The domain is generic for the rank statement once `N` grows.** Section 22: accident ratios
+0.84 to 0.97 at `N = 32` against 0.89 to 1.04 on random points.
+
+`[P]` **The exactly tractable range ends before the base begins.** Sections 19, 24, 26: the count
+is determined by the MDS property for three challenges and for statements on at most `w` points;
+the regime of interest has `Mt > 2w`.
+
+`[D]` **Why each tool of this note stops.**
+- Norm and conjugate-pair bounds (sections 17, 25): a constant to the power `dN/4` against `p`.
+- Schwartz–Zippel on the determinant (section 19): one factor `1/p` where `p^{−|slack|}` is needed,
+  and it needs the determinant non-zero mod `p`, which is the statement itself.
+- Moments (section 19): average over pencils, no worst case beyond three challenges.
+- The quotient theorem (section 27): moves symmetric configurations down a level and does nothing
+  to a configuration with trivial stabiliser.
+- The tensor identity (sections 24, 26): exact, with alternating Krawtchouk signs and no positivity
+  argument.
+
+`[D]` **Assessment.** The base is the statement that an explicit Reed–Solomon code is higher-order
+MDS at density `1/p` outside a described exceptional set. No argument in this note proves it for
+any order above three, and the measurements give no sign of a mechanism special to `μ_N` that
+would. The prize is not proved.
