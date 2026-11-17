@@ -1441,3 +1441,27 @@ finite challenge; 4 have exactly four, all singletons, slack 0. The two primes a
 pencils (here), at one parameter set. Not proved: no argument in this note bounds the slack of an
 arbitrary pencil over `Q(ζ_N)`, and pencils with a smaller stabiliser (fixed by `μ_m` only, or by
 a reflection) have not been sampled. The structured part is not closed. The prize is not proved.
+
+## 37. The quotient theorem for every support: spin-labelled recursion
+
+`[P]` **Statement.** Let `T ⊂ μ_N` be any error support, with `d` fibres `{x, −x}` contained in `T`
+(double) and `t − 2d` fibres meeting `T` in one point (single). Split the word into its two
+sectors on `μ_{N/2}` (section 27). Then an error supported on `T` is the same thing as a pair of
+sector errors with common support `T' = π(T)`, `|T'| = t − d`, in which
+- on a double fibre the pair `(e_0, e_1)` is free (a free spin, section 23), and
+- on a single fibre it is pinned to the line `e_0 = ±x·e_1`, the sign being the point of the
+  fibre that is corrupted.
+The count is exact: each sector has excess `c' = w/2 − (t − d)`, the two sectors give
+`2c' = c − (t − 2d)` conditions, and the `t − 2d` pinned spins give the rest, total `c`.
+Sections 23 and 27 are the two extreme cases (`d = 0` and `d = t/2`).
+
+`[D]` **What it gives.** Every configuration at level `N`, symmetric or not, is an interleaved
+configuration at level `N/2` with a label in `{free, +, −}` on each error point, and the recursion
+continues down the tower; nothing is lost and nothing is assumed. "Structured" has an intrinsic
+meaning: the free labels. For a challenge off the domain a pinned point always remains an error
+after the fold, so only free spins can align with the challenge, and the number of free spins at
+depth `j` is at most `t/2^j`.
+
+`[D]` **What it does not give.** A bound on the slack. The recursion is an exact change of
+description, like section 20; statement S (section 35) is unchanged by it. No technique found in
+this note closes the structured part. The prize is not proved.
