@@ -931,3 +931,31 @@ rows differing by the single function `v`) are true and are a change of coordina
 shorten the proof. The obstruction is unchanged from section 19: a rank statement for four or more
 supports at arbitrary challenge values, which no step proved in this note supplies, and where the
 measurements show the smooth domain behaving like random points. The prize is not proved.
+
+## 22. The rank statement is the higher-order MDS property, and `μ_N` is generic for it
+
+`[D]` **Identification.** The rank of the stacked system for four or more supports (sections 14,
+19) is the statement that the column spans of the code meet in the generic dimension: the
+higher-order MDS property, whose generic value is the partition formula of section 14 and which is
+what gives list-decoding capacity for generic Reed–Solomon codes. The question for the smooth
+domain is how far `μ_N` at a split prime is from it.
+
+`[T]` **Order 4, `k = 4`** (`experiments/o026yf_mds4_census.py`, 400000 sampled quadruples of
+3-subsets). In characteristic 0 every generic singularity occurs on `μ_N`, and `μ_N` has a few
+more: 1306 at `N = 16` (0.33%), 83 at `N = 32` (0.02%). Accidents mod `p`, as a ratio to density
+`1/p`:
+
+| N | p = 97 | 193 | 257 | 1009 / 1153 | 4001 | random points |
+|---|---|---|---|---|---|---|
+| 16 | 0.575 | 0.448 | 0.351 | 0.188 | 0.052 | 0.71 – 0.86 |
+| 32 | 0.971 | 0.937 | 0.932 | 0.880 | 0.844 | 0.89 – 1.04 |
+
+`[D]` **Reading.** At `N = 16` the smooth domain has fewer accidents than random points and the
+deficit grows with `p`: the determinants have bounded norm, so large primes cannot divide them
+(the squeeze of the census note). At `N = 32` the deficit is gone at the same primes, and the
+structural excess has shrunk by a factor of 16. So for the rank statement `μ_N` is a generic point
+set up to a vanishing structured part, and its only advantage, the norm bound, is exhausted once
+`N` grows at fixed `p`. A closing proof along this line is a proof of higher-order MDS at density
+`1/p` for an explicit point set, with the smooth domain supplying the explicit structured
+exceptions; it is not a proof that exploits a suppression special to `μ_N`. The prize is not
+proved.
