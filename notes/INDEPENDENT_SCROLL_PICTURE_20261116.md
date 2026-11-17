@@ -1290,3 +1290,25 @@ larger configuration can have negative slack. The retraction of the small-core l
 rests on the argument only (a core of `M_0` pairs determines the pencil, and further challenges
 arrive at the Poisson rate of sections 7 and 19); it has status `[D]`, not `[T]`, and no test of
 sub-configurations has been run.
+
+## 32. The owed test: cores of the negative-slack pencils
+
+`[T]` `experiments/o026zzc_subconfiguration_cores.py`, the negative-slack pencils of section 16 on
+the smooth domain (`N = 16`, `k = 8`, `t = 5`). For each, the smallest sub-configuration of at
+least three challenges with negative slack (single lines excluded, where the gauge count does not
+apply):
+
+| p | pencils | core = whole configuration | proper core | core size 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| 97 | 90 | 48 | 42 | 5 | 11 | 51 | 23 |
+| 193 | 15 | 9 | 6 | 2 | 3 | 7 | 3 |
+
+No core has size 3, as the MDS argument of section 19 requires.
+
+`[D]` **Reading.** The small-core lemma fails for the majority: in 48 of 90 and 9 of 15 pencils
+no proper sub-configuration is singular, and most cores have six or seven challenges, the number
+that determines the pencil plus one or two. This is the independent-accident picture of
+section 31, now measured, so its status there moves from `[D]` to `[T]` for this parameter set.
+A minority (16 of 90, 5 of 15) do have a core of four or five challenges: the first order at which
+the domain enters (sections 19, 24) is also the first at which accidents occur. The prize is not
+proved.
