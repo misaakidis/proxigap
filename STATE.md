@@ -1,3 +1,152 @@
+## 2026-11-18 — Split-bialgebra tomography, co-syndrome gap calculus, and correction of `d_0 = k + 3` (`notes/SPLIT_BIALGEBRA_COSYNDROME_CALCULUS_20261118.md`, sparse-syndrome note §13, scroll note §71, `o026zzab`)
+
+**Result:**
+- `[X]`/`[P]` Single-locator linearity of `(Λ ⋆ (a + z b))_r = 0` bounds roots *per fixed `Λ`* by `1`, giving only the union bound `C(N, e)`; for excess `a = D − e ≥ 2`, `a − 1` collinearity conditions across the window govern all bounds past `C(N, e)`.
+- `[P]`/`[T]` **Dyadic fiber-rank tomography (Theorem 1):** along `1 → μ_M → μ_N → μ_s → 1` (`M = 2^r, s = N/M`), `F_p^{μ_N} ≅ ∏_{y ∈ μ_s} F_p[T]/(T^M − y)` makes `RS[μ_N, k] = RS[μ_s, k/M]^M` (`M | k`) and `wt(w) = Σ_{y ∈ μ_s} rank_{F_p} C_{M, y}(w(y))` iff `N | p − 1` (at non-split `p = 41`, `C_{2, y}` takes only ranks `{0, 2}`). At `M = k = N/2`, `dist(w, RS[μ_N, N/2]) = min_{a − b = 2 s(w)} (rank C_+(a) + rank C_−(b))` (exhaustive on `5^4` words).
+- `[P]`/`[T]` **Universal co-syndrome gap identity & pair extractor (Theorem 2):** in `Z[μ_N][X]/(X^N − 1)`, `Λ̃(X) S_W(X)^r ≡ (−1)^r Λ̃(X) S_G(X)^r (mod X^N − 1)` for every frequency split `W ⊔ G` and `r ≥ 1`, giving clean-zone rows `[r(k − 1) + 1, N − 1 − e]` and integral invariants in `I_e(Z)` past unique decoding (`deg = 8, 14, 17` at `(16, 4, 6)` and `(32, 8, 12..13)`). The sign-twist `S(X) S(−X) mod (X^N − 1)` kills all singletons (`0` on pair-free sets) and extracts only antipodal pairs on `μ_{N/2}` with non-increasing relative density `d_2/(N/2) ≤ e/N`.
+- `[X]`/`[P]`/`[T]` **Correction to `SPARSE_SYNDROME_IDEAL` §7:** unrestricted `d_0 = k + 3` at `D = 2e` fails when `e ≥ k + 2`: at `(16, 12, 6, 4)`, `(I_6)_d = 0` across all `16` weights for `d ≤ 7 = k + 3`, and `d_0 = 8 = e + 2` with `3e − N + 1 = 3` quadratic co-syndrome forms `Φ_J^{(2)}(s) = [X^J](Λ̃(s; X) S_W(X)^2 mod (X^N − 1))` (`2, 3, 6, 5` forms at `(8,6,3), (16,12,6), (16,14,7), (32,24,12)`; at `(8,6,3)`, `Φ_3^{(2)}` is identically the `28`-term primitive integer quintic). Conjectured complete law `[C]`: `d_0 = max(k + 3, e + 2)` with `max(2, 3e − N + 1)` forms.
+- `[P]`/`[T]` **Graeffe–Bezout descent (Theorem 3):** in `Z[μ_N][X]`, `Λ_rev(X) S_W(X) = X^k P_L(X) − X^N P_R(X)`, and multiplying `A_L(Z) ≡ Z^{2k'} A_R(Z) (mod Λ_0(Z))` by `Λ_0(−Z)` halves `k ↦ k/2` uniformly across singletons and antipodal pairs without case splits, terminating at `c_e^{2^n} (U − 1)^e`.
+
+**Do not repeat:** treating single-shift linearity `(A_e + A_o) + z(B_e + B_o) = 0` as a bound past `C(N, e)` or a proof of H1; quoting `d_0 = k + 3` at `D = 2e` for `e ≥ k + 2` (`ρ ≤ 1/4`).
+
+**Next:** lift the 1-slot co-syndrome identity `Λ̃ S_W^r ≡ (−1)^r Λ̃ S_G^r` to the `d`-slot symmetric tensor torus `Z[X_1, …, X_d]^{S_d} / (X_i^N − 1)` using `𝒯^±` across slots to build integral forms of degree `≲ C(N, e)^{1/a}` cutting out lines outside `V_e ∪ Sec_a(C)`, and prove the `k + 3` half (`e ≤ k + 1`) in polarized form. The prize is not proved.
+
+## 2026-11-18 — The trace theorem, and where it stops (scroll note §70)
+
+**Result:** a vertex-free pencil has at most one bad challenge per split locator, in characteristic 0 and in every field, because the key equation is linear in `z` `[P]`. On a sector quotient, pullback locators contribute at most one challenge per image locator, and the distinct challenges from those locators number at most the number of image locators; for quotient excess 1 this matches the section 42 lower bound `[P]`. The structured half would follow if every challenging locator were a pullback of a quotient of positive excess, or if that same count held for locators that are not pullbacks. That repetition is open. The `N = 2` cancellation shows a root can come from a sum of two classes that each give none. Equidistribution is not a separate step: the equation is linear in every field, and the prime part is the same linearity after reduction. The repetition for non-pullback locators, and the bound on their number, are still open. The prize is not proved.
+
+**Do not repeat:** reopening the one-locator trace; treating equidistribution as a missing step of this argument.
+
+**Next:** whether the one challenge repeats across locators that are not pullbacks, and a bound on the number of such locators. The prize is not proved.
+
+## 2026-11-18 — Common vanishing is one locator (scroll note §68)
+
+**Result:** `A_e + A_o = B_e + B_o = 0` means `⟨Λ, S(u)⟩ = ⟨Λ, S(v)⟩ = 0` for the one locator `Λ = Λ_e(X^2) + X Λ_o(X^2)`, so `Λ ⋆ a = 0` and `Λ ⋆ b = 0` `[P]`. The common vanishing is a vertex. On a vertex-free pencil a locator with `B_e + B_o ≠ 0` contributes one challenge, and a locator with `B_e + B_o = 0` contributes none. The sector saving is the repetition of that one challenge across many locators, which section 65 gives for pullbacks. Equidistribution was not used. The prize is not proved.
+
+**Do not repeat:** reading a cancellation between the two sector pairings as the absence of a locator.
+
+**Next:** the repetition of that one challenge across locators that are not pullbacks. Equidistribution was not reached. The prize is not proved.
+
+## 2026-11-18 — The split key equation stays linear (scroll note §67, `o026zzy`)
+
+**Result:** the key equation is `(A_e + A_o) + z (B_e + B_o) = 0` `[P]`. The sector pairings do not depend on `z`, so the left side is affine. Two roots force both `A_e + A_o` and `B_e + B_o` to vanish, which is a vertex or a dependency between the sectors, not an extra challenge. At the section 66 integers, `48 + 28z = 0` has the one root `−12/7` `[T]`. The prize is not proved.
+
+**Do not repeat:** looking for a new splitting; reading a cancellation of sectors as a second root.
+
+**Next:** when both sector sums vanish for a pencil with no vertex. Equidistribution was not reached. The prize is not proved.
+
+## 2026-11-18 — The moment splits into two sectors (scroll note §66, `o026zzy`)
+
+**Result:** for `N` even, `⟨Λ, S(u)⟩ = ⟨Λ_e, S(u_e)⟩ + ⟨Λ_o, S(u_o)⟩`, where the even pairing is `Σ a_r · 2 S_r(u_e)` and the odd pairing is `Σ b_r · 2 S_{r+1}(u_o)` `[P]`. The crossed sums vanish. The pullback case is the absent odd pairing and recovers the factor `2` of section 65. A bad challenge is a root of the sum of the two sector forms, which may cancel, and that cancellation is the remaining structured gap. Checked at `N = 4`: pairings `20 + 28 = 48` `[T]`. The prize is not proved.
+
+**Do not repeat:** reproving the pullback theorem; treating the odd sector as unshifted.
+
+**Next:** whether the two sector forms can cancel for a pencil with no vertex. Equidistribution was not reached. The prize is not proved.
+
+## 2026-11-18 — A pulled-back locator is the quotient ratio (scroll note §65, `o026zzy`)
+
+**Result:** if `u` and `v` are pullbacks along `x ↦ x^m` and `Λ(X) = Λ'(X^m)`, then `⟨Λ, S(u)⟩ + z ⟨Λ, S(v)⟩ = m (⟨Λ', S(ũ)⟩ + z ⟨Λ', S(ṽ)⟩)` `[P]`. The root is the section 42 ratio of the image locator, so these challenges number at most the number of image locators. Checked at `N = 4`, `m = 2`, `Λ(X) = X^2 − 3`, both ratios `−2/5` `[T]`. Pencils that are not pullbacks remain open. The prize is not proved.
+
+**Do not repeat:** reproving the weight-1 sector saving.
+
+**Next:** bad challenges of a pencil that is not a pullback, at error weight greater than 1. Equidistribution was not reached. The prize is not proved.
+
+## 2026-11-18 — A pullback ratio is constant on cosets (scroll note §64, `o026zzy`)
+
+**Result:** if `u` and `v` are pullbacks along `x ↦ x^m` for `m > 1`, then `S_1` vanishes and the section 63 ratio is the constant `−S_2(u)/S_2(v)`, or the zero form when `m` does not divide `2` `[P]`. So `z(α) = z(βα)` whenever `β^m = 1`, and the image has size at most `1`, hence at most `N/m`. On the quotient for `m = 2` this is `−S_1(ũ)/S_1(ṽ)`. This is the weight-1 case of the sector saving. Weight `t > 1` is still open. The prize is not proved.
+
+**Do not repeat:** reproving the weight-1 bound; adding branches for the proportional or vanishing cases.
+
+**Next:** the characteristic-0 upper bound for error weight greater than 1. Equidistribution was not reached. The prize is not proved.
+
+## 2026-11-18 — Bad challenges lie under one Möbius map (scroll note §63, `o026zzy`)
+
+**Result:** for `RS[k]`, `1 ≤ k < N`, `v ≠ 0` and no vertex, the bad challenges at `t = 1` are contained in the image of one Möbius transformation, so there are at most `N` of them `[P]`. When `ν(α) = α S_1(u) − S_2(u)` and `δ(α) = S_2(v) − α S_1(v)` are not proportional, `z(α) = ν(α)/δ(α)`. This is `(iα − 1)/2` for the section 58 pencil and `(α + 1)/(α − 1)` for the section 62 pencil, whose bad set `{0, i, −i}` is the finite image. When the two forms are proportional the image is a constant, or an affine map through that constant and one further root. The prize is not proved.
+
+**Do not repeat:** demanding a value at every point of `μ_N`; restricting the domain to `{v ≠ 0}`.
+
+**Next:** the characteristic-0 upper bound for error weight greater than 1. Equidistribution was not reached. The prize is not proved.
+
+## 2026-11-18 — Three bad challenges are not a Möbius image (scroll note §62, `o026zzy`)
+
+**Result:** the t=1 statement for `RS[k]` on the whole domain is false `[X]`. At `N = 4`, `k = 2`, `u = (0, 1, 0, 0)`, `v = (1, 0, 0, 0)` on `{1, −1, i, −i}`, there is no vertex and the bad challenges are exactly `{0, i, −i}`. A Möbius image of four points has four values or one. At `N = 2` every constant pencil has a vertex, so `N = 4` is the smallest. This does not settle the structured claim at `t = 1`. The prize is not proved.
+
+**Do not repeat:** restricting the domain of `z`; repairing this by another bound on `k` or on the words.
+
+**Next:** the characteristic-0 upper bound for a pencil with no vertex, the open half of section 42. Equidistribution was not reached. The prize is not proved.
+
+## 2026-11-18 — The support of v is not the t=1 domain (scroll note §61, `o026zzy`)
+
+**Result:** the t=1 statement for `RS[k]`, `1 ≤ k < N`, is false `[X]`. At `N = 4`, `k = 2`, `u = (0, 0, 0, 1)`, `v = (0, 0, 1, 1)` on `{1, −1, i, −i}`, there is no vertex and the four bad challenges are the values of `z(α) = (iα − 1)/2`. `v` is nonzero only at `{i, −i}`, where that function takes only `−1` and `0`. At `N = 2` every constant pencil has a vertex, so `N = 4` is the smallest. This does not settle the structured claim at `t = 1`. The prize is not proved.
+
+**Do not repeat:** restricting the domain of the Möbius function to `{v ≠ 0}`; repairing this by a bound on `k`.
+
+**Next:** the characteristic-0 upper bound for a pencil with no vertex, the open half of section 42. Equidistribution was not reached. The prize is not proved.
+
+## 2026-11-18 — A nonzero v is not a t=1 Möbius list (scroll note §60, `o026zzy`)
+
+**Result:** the t=1 statement with `v ≠ 0` and no vertex is false `[X]`. At `N = 2`, with only the zero polynomial, `u = (1, 1)` and `v = (1, 0)` on `{1, −1}`, there is no vertex and the only bad challenge is `z = −1`. This does not settle the structured claim at `t = 1`. The prize is not proved.
+
+**Do not repeat:** repairing this by restricting `k` or excluding the word; treating `v = 0` as a pencil.
+
+**Next:** the characteristic-0 upper bound for a pencil with no vertex, the open half of section 42. Equidistribution was not reached. The prize is not proved.
+
+## 2026-11-18 — The t=1 Möbius list fails at N=2 (scroll note §59, `o026zzy`)
+
+**Result:** the statement that a vertex-free pencil of error weight 1 has exactly the N values of one Möbius function is false for unrestricted degree `[X]`. At `N = 2`, `k = 1`, `u(1) = 0`, `u(−1) = 1`, `v = 0`, every challenge is bad: the constants `0` and `1` each agree off one point. Both points are error points for every challenge. The bad set is the whole line. This does not settle the structured claim at `t = 1`. The prize is not proved.
+
+**Do not repeat:** repairing the statement by restricting `k`; returning to pullbacks under `z ↦ z^2`.
+
+**Next:** the characteristic-0 upper bound for a pencil with no vertex, the open half of section 42. Equidistribution was not reached. The prize is not proved.
+
+## 2026-11-18 — The four roots are excess-1 values (scroll note §58, `o026zzu`)
+
+**Result:** all four roots `0`, `−1`, `(−1 ± i)/2` are bad challenges of the section 57 pencil, and they are the values of `z(α) = (iα − 1)/2` on `μ_4` `[T]`. That is the section 42 count `N/m = 4` for the excess-1 quotient by the trivial subgroup. The quadratic pair is not one challenge of the degree-2 quotient: that equation is `z = −1/2`, which is not bad. The pencil does not refute the structured claim `[D]`. The pullback formulation was too crude. The prize is not proved.
+
+**Do not repeat:** reading this divisor as a counterexample to the structured claim; repairing it by requiring stability under `z ↦ −z`.
+
+**Next:** the characteristic-0 upper bound for a pencil with no vertex, the open half of section 42. Equidistribution was not reached. The prize is not proved.
+
+## 2026-11-18 — The bad divisor is not a pullback (scroll note §57, `o026zzs`)
+
+**Result:** the smallest pencil is `N = 4`, `t = 1`, words `u = (0, 0, 0, 1)` and `v = (0, 0, 1, 1)` on `μ_4 = {1, −1, i, −i}`, code of degree less than 2. The bad divisor is the simple roots of `2Z^4 + 4Z^3 + 3Z^2 + Z`, namely `0`, `−1`, `(−1 ± i)/2`. Degree 4 exceeds `t + 1 = 2`, and the support is not stable under `z ↦ −z`, so it is not a pullback under an iterate of `z ↦ z^2` `[X]`. The structured claim does not follow. The prize is not proved.
+
+**Do not repeat:** repairing the ideal inclusion; returning to minors, norms, cross terms, or column types; splitting this pencil into a sector and a line.
+
+**Next:** the characteristic-0 upper bound for a pencil with no vertex, the open half of section 42. Equidistribution was not reached. The prize is not proved.
+
+## 2026-11-18 — The minor ideal does not descend (scroll note §56, `o026zzr`)
+
+**Result:** `I_N · (1 + X^{N/2}) ⊂ ι(I_{N/2})` is false `[X]`. At `N = 4`, `t = 1`, `w = 2`, supports `{0}` and `{1}`, the locator-column minor is `X − 1`, and `(X − 1)(1 + X^2) = −1 + X − X^2 + X^3` is not in the image of `ι`. The minor one level down is `Y − 1`, with image `X^2 − 1`. The structured claim does not follow. The prize is not proved.
+
+**Do not repeat:** the norm identity; the cross-term descent of one minor; repairing this inclusion by splitting the ideal into summands.
+
+**Next:** the characteristic-0 upper bound for a pencil with no vertex, the open half of section 42. Equidistribution was not reached. The prize is not proved.
+
+## 2026-11-18 — The cross term is not a lower minor (scroll note §§54–55, `o026zzn`)
+
+**Result:** the product rule is `(A + XB)(A' + XB') = (AA' + Y BB') + X(AB' + A'B)` `[P]`. For a `2×2` determinant the cross term is `Y det(B)` `[P]`. With the challenge in place of the fold, `(Λ_e + z Λ_o)(u + z v) = (Λ_e u + Y Λ_o v) + z(Λ_e v + Λ_o u) + (z^2 − Y)Λ_o v`, and `z^2 − Y = (z − X)(z + X)` has degree 2 `[P]`. From size 3, `Y σ_2` is a sum of mixed-column minors and not one minor one level down `[X]`. Smallest: `N = 4`, supports `{0,1}`, `{0,3}`, `{1,2}`, cross term `2(X^2 − 1)`. The term that is not an integer times any lower minor is `1 − 3X^4 + 2X^6` at `N = 8` on `{0,1}`, `{2,3}`, `{4,7}`. Degree 2 is a fibre, not a line of section 18. The structured claim does not follow. The prize is not proved.
+
+**Do not repeat:** the norm identity; repairing `σ_2` by a split into pure and mixed columns, or by allowing an integer content; reading degree `≤ t+1` as a section 18 line; reading divisibility by `1 + X^{N/2}` as the vanishing of a half-minor.
+
+**Next:** the characteristic-0 upper bound for a pencil with no vertex, the open half of section 42. The cross term `1 − 3X^4 + 2X^6` is not a lower minor, not a fibre equation of the bad set, and not a line. Equidistribution was not reached. The prize is not proved.
+
+## 2026-11-18 — The norm identity fails at two points (scroll note §§52–53, `o026zzm`)
+
+**Result:** one locator factors as `P_{E'}(Z) · P_{O'}(XZ)` `[P]`. For two points, `D_N({a},{b}) = ι(D_{N/2}(T_0)) + X ι(D_{N/2}(T_1))`, and the field norm equals `D_0^2 − Y D_1^2` with no extra monomial `[P]`. The identity `D_N = u · Norm(D_{N/2}(T_0), D_{N/2}(T_1))` fails at `N = 4` on `{0}`, `{1}`: `D = X − 1`, norm `2` `[X]`. The additive reading fails at `N = 8` on `{0,1}`, `{2,6}`, `{3,4}`: the group-ring minor is `2X(1 − X^2)(1 + X^4)`, zero in `Z[ζ_8]`, while the even-half determinant is `2` `[X]`. Supports in one coset still descend, by `ι` or by `X^{m(m−1)/2} ι` `[P]`. The structured claim does not follow. The prize is not proved.
+
+**Do not repeat:** reading the field norm of a minor as a minor of the interleaved supports; repairing the failure by a split into pure and mixed columns; treating the zero polynomial as both half-determinants vanishing.
+
+**Next:** name the mixed-column cancellation in `2X(1 − X^2)(1 + X^4)` and bound it for the pencil minor. Equidistribution was not reached. The prize is not proved.
+
+## 2026-11-17 — Even fold at `N = 64`, and the sector challenge polynomial (scroll note §§48–51, `o026zzl`)
+
+**Result:** for the group-ring determinant of four disjoint 3-subsets, an even fold is exactly `ν_{X+1}(D̃ mod 2) ≥ N/2`, and characteristic-0 singularity is that event times exact balance `[P]`. On `400000`, `400000` and `4000000` samples the even-fold rate is `0.7412`, `0.08359`, `0.001246` and the conditional balance is `7.32·10^{−4}`, `4.79·10^{−4}`, `4.01·10^{−3}` `[T]`. Of the `20` singularities at `N = 64`, `19` are the zero polynomial and none is dihedral. The `t' = 1` challenges of a sector pencil are the subgroup, their monic polynomial reduces to `Z^{N/m} − 1`, and the full set is the unique nonempty `0`-`1` set balanced at every level `[P]`. H3 at `t' = 1` has `κ = 1`. KKH 2026/782 §2.1 is this pencil for the sum, with Lemma 1 the distinct-value bound when `p > s^{s/2}`.
+
+**Do not repeat:** an independent or symmetric even/odd split (joint over product is `4.93`, `109`, `1650`, and the odd part dominates); section 45's mean sparsity as a property of the non-zero singular determinants; a constant factor per doubling for either piece of the mod-2 factorisation; rotation orbits of 3-subsets as the balanced configurations (depth `0` on all `64` and `896` orbits).
+
+**Next:** why the locator determinant is the zero element of the group ring, at rate about `N^{−3}` (`N^3` times the rate is `1.10`, `1.15`, `1.25`). The mod-2 factor has no formula. The prize is not proved.
+
 ## 2026-11-17 — `t+2` challenges inside the unique radius need not be one line (round note §252, `o026zf`)
 
 **Result:** on `μ_8 ⊂ F_17`, degree `3`, radius `2` (`d+2t+1 = N`), the line in `o026zf` has distance exactly `2` at `β ∈ {2,7,10,15}` and nowhere else in `F_17` `[T]`. The codewords are `1+x+2x^2`, `9+5x+x^2`, `9+12x+x^2`, `1+16x+2x^2`, which are not collinear. The supports are the four pairs of product `9`, locator `X^2 − β X + 9`. The syndrome window has length `5 = 3t−1`.

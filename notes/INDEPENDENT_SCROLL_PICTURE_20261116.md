@@ -1837,3 +1837,677 @@ stands.
 
 `[D]` **First check for a later session.** Verify the even/odd criterion on the singular
 configurations found by `experiments/o026zzk_group_ring_lift.py`. The prize is not proved.
+
+## 48. The even/odd criterion is exact, and the two-factor count at `N = 64`
+
+`[P]` **Even and odd parts.** Let `N = 2^n` and `D̃ = Σ_a d_a X^a` in `Z[X]/(X^N − 1)`. Write
+`D̃ = A(X^2) + X B(X^2)`, so the coefficient of `Y^j` in `A` is `d_{2j}` and in `B` is `d_{2j+1}`.
+Over `Q(ζ_{N/2})` the extension `Q(ζ_N)` has basis `1, ζ_N`, and
+`Φ_N(X) = X^{N/2} + 1 = Φ_{N/2}(X^2)`. So `D̃` is zero in `Z[ζ_N]` if and only if `A` and `B` are
+both zero in `Z[ζ_{N/2}]`. On coefficients, `d_a = d_{a+N/2}` for every `a` if and only if the
+even coefficients and the odd coefficients each satisfy the balance relation one level down.
+This is the criterion of section 47.
+
+`[P]` **An even fold is the valuation.** In characteristic 2, `X^{N/2} + 1 = (X + 1)^{N/2}`. So
+`d_a ≡ d_{a+N/2} (mod 2)` for every `a` if and only if the `(X+1)`-adic valuation of `D̃ mod 2`
+is at least `N/2`. Characteristic-0 singularity implies an even fold, and the even fold is exactly
+`ν ≥ N/2`. The density factors as an identity of events,
+
+    P(D̃ = 0 in Z[ζ_N]) = P(ν ≥ N/2) · P(balanced | ν ≥ N/2).
+
+`[T]` `experiments/o026zzl_two_factor_sector.py`, exact integer arithmetic, the determinant of
+section 45. Both equalities hold with no mismatch on every sample. `N = 16` and `32` are the
+seed and the `400000` samples of section 45; `N = 64` is `4000000` samples from the same seed.
+
+| N | even fold `ν ≥ N/2` | balanced | balanced given an even fold |
+|---|---|---|---|
+| 16 | 296493 / 400000 = 0.7412 | 217 | 217/296493 = 7.32·10^{−4} |
+| 32 | 33435 / 400000 = 0.08359 | 16 | 16/33435 = 4.79·10^{−4} |
+| 64 | 4982 / 4000000 = 0.001246 | 20 | 20/4982 = 4.01·10^{−3} |
+
+The scratch quoted in section 46 (74%, 8.3%, `8·10^{−4}`, `5·10^{−4}`) is this count, and the
+`N = 64` run is the one that note left unfinished. A constant factor per doubling is already
+false. The even-fold rate falls by 8.87 and then by 67. The conditional rate falls by 1.53 and
+then rises by 8.39. The product falls by 13.6 and then by exactly 8:
+`5.425·10^{−4}`, `4·10^{−5}`, `5·10^{−6}`.
+
+`[T]` **The two parts are not exchangeable.** Samples in which only the even part is singular,
+and only the odd part: 3649 and 4333 at `N = 16`, 155 and 328 at `N = 32`, 20 and 1191 at
+`N = 64`. The joint divided by the product of the two rates is 4.93, 109, 1650. Section 47's
+`16/N^4` lies below the measured density by 2.2, then 2.6, then 5.2. The independent-product
+heuristic falls faster than the determinant, and the dependence of the two parts strengthens at
+each doubling.
+
+`[D]` **Reading.** The factor the prime 2 contributes is `P(ν ≥ N/2)`, and it is not geometric in
+`N`. The conditional factor is not monotone, so an induction that multiplies two falling
+densities of shape `N^{−2}` does not fit the third point. The prize is not proved.
+
+## 49. Full balance is the zero polynomial, and the configuration is unsymmetric
+
+`[T]` Depth of the singular determinants of section 48. Depth `log_2 N` means every coefficient
+is equal. All coefficients equal to the same non-zero constant would still be zero in `Z[ζ_N]`;
+no such determinant occurs. Every full-depth determinant in the census is the zero element.
+
+| N | zero polynomial | depth 1 | depth 2 | symmetry |
+|---|---|---|---|---|
+| 16 | 107 | 107, of nnz 16, 8, 12, 4 in counts 77, 21, 4, 5 | 3, all of nnz 16 | 216 with none, one reflection, no rotation |
+| 32 | 14 | 2, of nnz 22 and 28 | 0 | none of the 16 |
+| 64 | 19 | 1, of nnz 52 | 0 | none of the 20 |
+
+`[X]` **The sparsity sentence of section 45, as a reading.** The means 7.0 and 3.1 were measured
+on these samples and are right. They are means against the zero polynomial. The 110 non-zero
+singular determinants at `N = 16` have mean 13.8 non-zero coefficients, against 14.4 for a
+non-singular one. At `N = 32` the two non-zero singular determinants have 22 and 28 coefficients.
+A singular determinant is the zero element, or it is as dense as a generic element.
+
+`[D]` **The rate that is still visible.** The zero polynomial occurs at
+`2.68·10^{−4}`, `3.5·10^{−5}`, `4.75·10^{−6}`, and the product with `N^3` is 1.10, 1.15, 1.25.
+The proper balance is 110, 2 and 1 samples. At `N = 64`, 19 of the 20 characteristic-0
+singularities are the determinant vanishing at every character. None of the 20, and none of the
+16 at `N = 32`, is moved to itself by a non-trivial rotation or reflection. The rotation orbits
+are a different set, counted in section 50. The prize is not proved.
+
+## 50. The sector challenge polynomial is balanced at every level, and it is the only one
+
+`[P]` **Lift of the labels.** Let `H = ⟨X^m⟩` in `C_N`, `M = N/m`, `Y = X^m`. For `t' = 1` each
+invariant support is one coset, and the label of the coset is an element of `H`. The monic
+polynomial on the labels, `Q(Z) = Π_{j < M} (Z − Y^j)` in `Z[C_N][Z]`, satisfies `Q(YZ) = Q(Z)`,
+because `YZ − Y^j = Y (Z − Y^{j−1})` and `Y^M = 1`. Each coefficient therefore obeys
+`c_k (Y^k − 1) = 0`. The linear coefficient is `−Σ_{h ∈ H} h`, the norm of `H`, which `Y − 1`
+annihilates, so it is invariant under every translation in `H`. The image of `H` in `Z[ζ_N]` is
+`μ_M`, each element once, so `Q ≡ Z^M − 1` modulo `1 + X^{N/2}`. A sector pencil evaluates a
+Möbius function of the label (section 42). A non-constant Möbius map is injective, so the pencil
+whose challenge equals the label — and every non-degenerate sector pencil — has exactly
+`M = N/m` distinct challenges in characteristic 0. That is `κ = 1` for H3 at `t' = 1`. For the
+pencil with challenge equal to the label, the challenge polynomial is `Q` itself.
+
+`[P]` **Uniqueness.** An element of `Z[H]` with coefficients in `{0, 1}`, annihilated by `Y − 1`,
+has all coefficients equal, so it is `0` or the norm of `H`. Among sets of distinct labels, the full
+set of cosets is the unique nonempty set whose linear coefficient is balanced at every level. The sum over the index-2 subgroup is annihilated by `Y^2 − 1` and
+not by `Y − 1`.
+
+`[T]` Both statements, for `m ∈ {2, 4, 8}` and `N ∈ {16, 32, 64}`: `Q − (Z^M − 1)` is divisible
+by `1 + X^{N/2}`, the linear coefficient is the norm, and the index-2 sum is not fixed by
+translation by `Y`. Every `μ_4`-orbit of a 3-subset has balance depth 0, 64 orbits at `N = 16`
+and 896 at `N = 32`, and the symmetry test sees the rotation. The locator determinant of a
+rotation orbit is not a balanced configuration. The balanced object is the challenge polynomial
+of the full set of cosets.
+
+`[D]` **Literature, read in KKH 2026/782 §2.1.** The vanishing polynomial of a quotient set `S`
+is `X^{r m} + c_1 X^{(r−1)m} + ⋯` with `c_1 = −Σ_{x ∈ S} x`. The two words are the leading
+monomials `u_0 = x^{r m}` and `u_1 = x^{(r−1)m}`, and the bad challenge is `c_1`. That is
+section 42's ratio, specialised to the two leading locator coefficients. For `|S| = 1` the
+challenge is one value per coset, the count `N/m` above, and it needs no hypothesis on `p`. For
+`1 ≤ r ≤ s/2` and `p > s^{s/2}`, KKH's Lemma 1 is the distinct-value lower bound for this one
+pencil: at least `2^r · C(s/2, r)` distinct sums. KKH attributes the shape of the construction
+to BCH⁺25 §7. KKH's Appendix A counts values of a list at one point after quotienting, which is
+a different count from the number of values of one rational function on the invariant supports.
+Section 42's bound for an arbitrary pencil of quotient excess 1 is the excess-1 case of the same
+construction, and the `t' = 1` distinctness is the part that does not need a large prime. H3 at
+`t' ≥ 2`, for a general sector pencil, is the distinct-sum question, and the explicit bound on
+the page is Lemma 1's, for the sum, under `p > s^{s/2}`. The prize is not proved.
+
+## 51. H1, H2, H3 with the constants the measurements support
+
+`[D]` **H1, for the family that was measured.** The constant `K` of section 43 is not known
+uniformly in the pattern. For four disjoint 3-subsets and one condition, the accident ratios of
+section 22 at `N = 32` are at most 0.971, so on those five primes the accidental singularities
+number at most `n/p`. For two conditions, section 29, the count is at most `2n/p^2`: the ratios
+against the model `2/p^2` are 1.94 to 2.00. Write `K_1 = 1` and `K_2 = 2` for these two
+patterns at these sizes. No measurement here sets `K` for a general family, a general sector, or
+a general number of challenges.
+
+`[D]` **H2, density, three sizes.** The classification form is retracted (section 44). The
+density of a characteristic-0 singularity of the 4-triple determinant is the product in section
+48. Multiplied by `N^2` it is 0.139, 0.041, 0.020, so `C = 0.14` remains an upper bound on this
+range while the ratio leaves it. The zero-polynomial part, multiplied by `N^3`, is 1.10, 1.15,
+1.25. The form the third size supports is a zero polynomial at about `N^{−3}`, together with a
+proper balance that is one sample in four million at `N = 64`. A constant in front of `N^{−4}`
+does not fit: `16/N^4` is the heuristic of section 47, and section 48 records how far below the
+measurement it sits.
+
+`[P]` **H3 at `t' = 1`.** `κ = 1`. Exactly `N/m` distinct values (section 42), and the lift of
+section 50 reduces the monic polynomial to `Z^{N/m} − 1`.
+
+`[D]` **H3 at `t' ≥ 2`.** For the two-monomial pencil, KKH's Lemma 1 gives at least
+`2^{t'} C(s/2, t')` distinct values when `p > s^{s/2}` and `t' ≤ s/2`. A single `κ` for every
+sector pencil and every `t'` is not available.
+
+`[D]` **Where to push.** The characteristic-0 count has separated. The object still visible at
+`N = 64` is the zero element of the group ring: four locator vectors dependent at every
+character, the configuration unsymmetric, the rate tracking `N^{−3}` on three sizes. A
+description of those configurations, or a proof of the rate, is the characteristic-0 half of
+section 46. The mod-2 factor `P(ν ≥ N/2)` is the other half. It fell by 67 on the last
+doubling, past any `N^{−2}`, and it has no formula yet. The prize is not proved.
+
+## 52. The norm identity fails at the first product
+
+Harness `experiments/o026zzm_norm_descent.py` (PASS, a few seconds). The four-triple
+matrix is `det_coeffs` from `experiments/o026zzl_two_factor_sector.py`.
+
+The identity proposed for the induction was
+
+    D_N(T) = u · Norm(D_{N/2}(T_0), D_{N/2}(T_1)),
+
+with `u` a monomial built from the spins and `(T_0, T_1)` the parity halves: even
+exponents halved, odd exponents shifted by one and halved. `Norm` is the field norm of
+section 48, the form `A^2 − X^2 B^2` on that pair of lower minors. The same sentence was
+checked with `Norm(D_0, D_1)` read instead as the element `D_0 + X D_1`. The determinant
+is the one of sections 45–51: one row for each support, columns the elementary symmetric
+sums `e_j` in `Z[ζ_N] = Z[X]/(X^{N/2} + 1)`.
+
+`[P]` **One support factors.** Let `E` be the even part of a support `T` and `O` the odd
+part, `E' = E/2`, `O' = (O − 1)/2`, and `Y = X^2`. In `Z[X, Z]/(X^N − 1)`,
+
+    ∏_{a ∈ T} (1 + Z X^a) = P_{E'}(Z) · P_{O'}(X Z),
+
+because an even point contributes `1 + Z Y^b` and an odd point contributes `1 + Z X Y^c`.
+This is the interleaved-image identity, for one locator, before any minor is formed.
+`[T]` every subset of `Z/8Z`, and every subset of size at most 6 in `Z/16Z`.
+
+`[P]` **Two points.** For the singletons `{a}` and `{b}`,
+
+    D_N({a},{b}) = X^b − X^a.
+
+Write `X^{2α} = Y^α` and `X^{2α+1} = X Y^α`. Let `u_0(x)` be `Y^{x/2}` when `x` is even and
+`0` when `x` is odd, and let `u_1` carry the other coset, so `X^x = u_0(x) + X u_1(x)`. The
+determinant is linear in that column, hence
+
+    D_N({a},{b}) = (u_0(b) − u_0(a)) + X (u_1(b) − u_1(a))
+                 = ι(D_{N/2}(T_0)) + X ι(D_{N/2}(T_1)).
+
+A missing half contributes the column entry `0`, so the two differences are the
+half-determinants. The field norm has no extra monomial:
+
+    N(D_N({a},{b})) = D_{N/2}(T_0)^2 − Y D_{N/2}(T_1)^2.
+
+`[T]` every pair at `N = 4, 8, 16, 32`, no mismatch.
+
+`[X]` **The stated identity, at `N = 4`.** Supports `{0}` and `{1}`. Then `D = X − 1`, even
+part `−1`, odd part `1`. The half-determinants are `D_0 = −1` and `D_1 = 1` in
+`Z[ζ_2] = Z`, and the field norm is `2`. A monomial times an element of `Z` is a single term
+`± n X^k`. The element `X − 1` is not of that form:
+
+    D_4({0},{1}) ≠ u · (D_2(T_0)^2 − Y D_2(T_1)^2)
+
+for every monomial `u`. This is the smallest power of `2` at which the quadratic step
+exists. The additive reading holds for these two points, with `u = 1`, by the theorem above.
+
+`[X]` **The additive reading fails at the next order.** `N = 8`, supports `{0,1}`, `{2,6}`,
+`{3,4}`, pairwise disjoint. The group-ring determinant is
+
+    D̃ = 2X − 2X^3 + 2X^5 − 2X^7 = 2X(1 − X^2)(1 + X^4).
+
+So `D̃` is balanced, `D = 0` in `Z[ζ_8]`, and `D̃` is not the zero polynomial. The even halves
+are `{0}`, `{1,3}`, `{2}` and the odd halves are `{0}`, `∅`, `{1}`. Their determinants in
+`Z[ζ_4]` are `D_0 = 2` and `D_1 = 0`. In particular `ι(D_0) + X ι(D_1) = 2`, and the norm
+form is `4`. A characteristic-0 vanishing of the minor is not the vanishing of the two
+half-minors.
+
+`[X]` **On a minor that does not vanish, the norm is not a monomial times the lower norm
+form.** `N = 8`, supports `{0,1}`, `{2,3}`, `{4,6}`. The cyclotomic determinant is
+`−4X − 2X^2 − 4X^3`, its field norm is `28`, and `D_0^2 − Y D_1^2 = 2Y`. The ratio is
+`−14 Y`.
+
+`[P]` **Supports in one coset still descend.** If every point of every support is even and
+`T'_i = T_i/2`, every subset sum stays even, so `e_j(T_i) = ι(e_j(T'_i))` and
+`D_N(T) = ι(D_{N/2}(T'))`. If every point is odd and `T'_i = (T_i − 1)/2`, each of the `j`
+factors in `e_j` contributes one `X`, so column `j` is `X^j` times the embedded lower column
+and
+
+    D_N(T) = X^{m(m−1)/2} ι(D_{N/2}(T')).
+
+The field norm is then a monomial times the square of the lower determinant. `[T]` every
+unordered triple of disjoint pairs in the even coset of `Z/16Z`, and every such triple in
+the odd coset, 420 each: the identities hold, and the odd exponent is `3`. This is the
+descent for a support that meets only one coset of the index-2 subgroup of squares. It is
+the situation of section 42 when the quotient is taken by that subgroup. A product of an
+even entry with an odd entry is outside it.
+
+`[T]` **The same obstruction in the matrix of sections 45–51.** `N = 16`, four disjoint
+triples `{0,1,2}`, `{3,4,5}`, `{6,7,8}`, `{9,10,11}`. The cyclotomic image has even part
+`(−14, −14, −12, 12)` and odd part `(−14, −18, 0, 18)`. Both are nonzero, so the determinant
+is not a monomial times an element of `Z[ζ_8]`.
+
+`[D]` **Where the product breaks.** The two-point identity uses linearity in a single
+column. For `m ≥ 3` the determinant is a sum of products of several entries. The even part
+of `(A + X B)(A' + X B')` contains `Y BB'`, the product of the odd parts, which lies in
+neither half-determinant. Already inside one support of size 2, the product of two odd
+points is an even elementary symmetric sum, so the even part of the row is not the row of
+the even half. Both failures are present in the examples at `N = 8`. Multilinearity still
+writes the minor as a sum of `2^m` determinants with columns chosen from the two parts. That
+sum rewrites the same minor. It is not a descent to one minor one level down.
+
+The prize is not proved.
+
+## 53. The structured claim does not follow, and the 2-adic picture is the same split
+
+`[X]` **The structured claim, by this route.** In characteristic 0, the bad challenges of a
+pencil with no vertex were to be the preimages, along `x ↦ x^{2^j}`, of the values of one
+rational function on the invariant supports of a sector quotient: at most the maximum, over
+levels of the tower, of the number of invariant supports of quotient excess 1, and at most
+the Schubert count when every quotient has excess greater than 1. The induction carrying
+that claim was the norm identity of section 52, applied to the ideal of minors. The identity
+is false at `N = 4` for two points, and the additive form that survives two points is false
+at `N = 8` for three pairs. Sector pencils of quotient excess 1 remain the pencils of
+section 42 and section 50: one rational value per invariant support, and for one coset
+exactly `N/m` values. Lines remain the lines of section 18: at most `t + 1` challenges,
+counted twice. A minor that uses both parities is not bounded by either statement.
+
+`[D]` **The zero element.** The zero polynomial of section 49 is the case in which every
+coefficient vanishes, so both the even part and the odd part of the element vanish. Section
+48 says that this is both parts zero at every level. Those parts are the even and odd
+coefficients of the element. They are not the half-determinants `D_{N/2}(T_0)` and
+`D_{N/2}(T_1)`. The balanced element `2X(1 − X^2)(1 + X^4)` at `N = 8` is already zero in
+`Z[ζ_8]` while its even-half determinant is `2`. Full vanishing of every coefficient is a
+cancellation among the cross terms of section 52. It does not come out of the failed
+identity as a line of degree at most `t + 1`. Section 18 bounds lines that have been shown
+to be lines. This cancellation has not been shown to be one of them, and the identity does
+not supply a different bound with no split into subcases.
+
+`[D]` **The 2-adic picture is this descent, one prime down.** The group ring modulo 2 is
+`F_2[Y]/Y^N` with `Y = X + 1`, and `1 + X^{N/2} = Y^{N/2}`. An even fold is the valuation
+statement of section 48. A count of antichains, or a Hilbert-function bound, in that local
+ring estimates `P(ν ≥ N/2)`. Section 48 already factors that event out of characteristic-0
+vanishing, and the table there shows it is not a geometric sequence in `N`. The estimate
+does not bound the characteristic-0 bad set of a pencil. Over `C`, the degree of a minor
+counts zeros only after the minor is known to be a nonzero polynomial, and the identity that
+would have supplied that polynomial one level down is the identity section 52 retracts.
+
+`[D]` **What remains open.** Equidistribution of accidents modulo `p` was not used. The
+counterexamples are equalities in `Z[ζ_N]`. The characteristic-0 upper bound for a pencil
+with no vertex is still the open half of section 42. The next step is the cross term at the
+example already in hand: the minor `2X(1 − X^2)(1 + X^4)` on the supports `{0,1}`, `{2,6}`,
+`{3,4}` vanishes in characteristic 0, while both pure half-minors do not, so the
+cancellation sits in the mixed columns. A proof of the structured claim has to name that
+cancellation and bound it for the pencil minor. The prize is not proved.
+
+## 54. The cross term is `Y` times a sum of mixed columns
+
+Harness `experiments/o026zzn_cross_term.py` (PASS, about fifteen seconds). The four-triple
+matrix is `det_coeffs` from `experiments/o026zzl_two_factor_sector.py`.
+
+`[P]` **The multiplication rule.** In `Z[C_N] = Z[X]/(X^N − 1)`, put `Y = X^2`. Even and odd
+powers are a basis, so every element is uniquely `A(Y) + X B(Y)`. Then
+
+    (A + X B)(A' + X B') = (AA' + Y BB') + X (AB' + A'B).
+
+The summand `Y BB'` is the cross term: the product of the two odd parts, and an even element.
+`[T]` every pair of basis elements at `N = 8`.
+
+`[P]` **Size 2.** For a `2 × 2` matrix with entries `A_{ij} + X B_{ij}`,
+
+    det(A + X B) = det(A) + Y det(B) + X π(A, B),
+
+where `π(A, B)` is the sum of the two determinants that take one column from `A` and the other
+from `B`. The cross term is `Y det(B)`, the determinant of the odd-part matrix, one minor.
+`[T]` every pair of supports of size at most 2 in `Z/8Z`, 1369 pairs.
+
+`[P]` **The same rule, with the challenge in place of the fold.** Let `Λ = Λ_e + z Λ_o` and let
+the word be `u + z v`, with `z` an indeterminate commuting with the group ring. Then
+
+    (Λ_e + z Λ_o)(u + z v)
+        = (Λ_e u + Y Λ_o v) + z (Λ_e v + Λ_o u) + (z^2 − Y) Λ_o v.
+
+The first two groups are the block key equation: the matrix `|Λ_e , Y Λ_o ; Λ_o , Λ_e|` applied
+to `(u, v)`, then read as an even part plus `z` times an odd part. The last summand is the cross
+term. It has degree 2 in `z`, and
+
+    z^2 − Y = (z − X)(z + X),
+
+the locator of the single fibre `{X, −X}`. `[T]` every choice of basis elements for the four
+factors at `N = 8`.
+
+`[P]` **From size 3 on, the cross term is a sum of minors, not one minor.** Multilinearity gives
+
+    det(A + X B) = Σ_k X^k σ_k ,
+
+where `σ_k` is the sum of the determinants with `k` columns taken from `B` and the rest from `A`.
+The cross term is `X^2 σ_2 = Y σ_2`. For three rows there are three masks. The identity rewrites
+the one determinant. It does not replace `σ_2` by a single minor one level down. `[T]` the eight
+masks rebuild the group-ring determinant on all 420 unordered triples of disjoint pairs in
+`Z/8Z`, and on the four triples of sections 45–51.
+
+`[T]` **The cancellation named in section 53.** Supports `{0,1}`, `{2,6}`, `{3,4}` at `N = 8`.
+The even-column determinant is `1 − X^4` and the weight-2 mask sum is `X^4 − 1`. They cancel.
+The determinant that remains is the odd element `2X(1 − X^2)(1 + X^4)`, divisible by `1 + X^4`.
+The cross term `X^4 − 1` is not divisible by `1 + X^4`. In this one matrix the cross term happens
+to be minus the even-column determinant. That is not the general identity.
+
+`[X]` **The cross term is not a minor one level down.** The smallest counterexample is `N = 4`,
+supports `{0,1}`, `{0,3}`, `{1,2}`. The weight-2 mask sum is
+
+    2(X^2 − 1).
+
+The minor of the singletons `{0}` and `{1}` at level 2 is `X^2 − 1`. The coefficient `2` is not
+a monomial of `Z[C_4]`. Each of the three supports meets both cosets, so each half is three
+singletons, column `e_2` is identically zero, and both half-determinants are `0`. The cross term
+is not divisible by `1 + X^2`: the coefficients of `1` and of `X^2` are opposite, while
+`(1 + X^2) Q` makes them equal. Of the 20 triples of pairs in `Z/4Z`, the four whose cross term
+is not a unit times a lower minor are exactly the elements `±2(X^2 − 1)`, and each of those four
+is twice a two-point minor. An integer coefficient still matches at `N = 4`.
+
+The integer fails at the next power of 2. At `N = 8` the first triple of disjoint pairs, in
+lexicographic order, whose weight-2 sum is not an integer times a monomial times any
+elementary-symmetric minor of at most four supports in `Z[C_4]` is `{0,1}`, `{2,3}`, `{4,7}`:
+
+    1 − 3X^4 + 2X^6.
+
+There are 69904 such minors. The content is 1, so the failure is not a missing constant. The
+same element is not divisible by `1 + X^4`.
+
+`[X]` **Divisibility by `1 + X^{N/2}` is not the vanishing of a half-minor.** The `N = 4`
+example has both half-determinants zero and a cross term not divisible by `1 + X^2`. In the
+other direction, the supports `{0,2}`, `{0,4}`, `{2,4}` at `N = 8` lie in the even coset, so
+every odd part is zero and the weight-2 sum is `0`, which is divisible by `1 + X^4`. The
+half-determinant is `−2 + 2Y^2`, which is not zero, and the full determinant is the image of
+that half-determinant under `Y ↦ X^2`, as section 52 requires for one coset. Both directions of
+the biconditional fail. These are two equalities. They are not a division of the argument into
+pure columns and mixed columns.
+
+`[T]` **The same sum in the matrix of sections 45–51.** The weight-2 mask sum of the four
+triples `{0,1,2}`, `{3,4,5}`, `{6,7,8}`, `{9,10,11}` is
+
+    −2 − X^2 − 8X^4 − X^6 + 8X^8 + 11X^{10} + 2X^{12} − 9X^{14}.
+
+The content is 1, eight coefficients are nonzero, the element is not a monomial times the
+even-column determinant, and it is not divisible by `1 + X^8`.
+
+## 55. Degree 2 is a fibre, and the structured claim does not follow
+
+`[X]` **The cross term is not a line of section 18.** The polynomial `(z^2 − Y) Λ_o v` has
+degree 2 in the challenge. A line of section 18 is a block of collinear codewords
+`P_0 + z V`, at most `t + 1` fibres of one function `z(x) = −u'(x)/v'(x)`. The factor
+`z^2 − Y` does not depend on the word. Its roots are the fibre `{X, −X}` of section 54. The
+sector pencils of section 42, with `w = 8`, `t = 4`, `c = 4`, are bad at exactly 4, 8 and 16
+challenges and have no correlated agreement. Sixteen exceeds 2, and it exceeds `t + 1 = 5`. A
+nonzero polynomial of degree at most `t + 1` cannot cut those challenges out, so the minor that
+vanishes on them is the zero polynomial. Section 53 already separated that polynomial from the
+two half-determinants. The degree does not put the cross term under section 18, and it does not
+put the bad set under the Schubert count.
+
+`[D]` **One object, already named.** The summand `Y Λ_o v` is the product of the odd part of
+the locator with the odd part of the word. Section 40 writes the obstruction to the count as
+the tensor code `RS^⊥ ⊗ GRS_{M−2}` shortened to the agreement pattern; this product is a column
+of that code, and it is not given a second name. The spin recursion of section 37 labels the
+two cosets and produces the parts `A` and `B`. It does not cancel `σ_2`. A word at level `N` is
+a pencil at level `N/2`, and the column of the key equation is the column already written in
+section 54. The error in reading that column as the block key equation is `(z^2 − Y) Λ_o v`.
+
+`[D]` **Over `C`, and at the prime 2, the degree is the same term.** The archimedean degree of
+the cross term is 2, so on the scroll over `C` it cuts out one fibre. The pencils of section 42
+are larger than one fibre. The 2-adic extension is the valuation `ν_{X+1}` on `F_2[Y]/Y^N` with
+`Y = X + 1`, and `1 + X^{N/2} = Y^{N/2}`. That is the even-fold statement of section 48. A count
+of antichains, or a Hilbert bound, in this local ring estimates the same valuation. It does not
+bound the characteristic-0 bad set of every pencil. Nothing further is built on it.
+
+`[X]` **The structured claim, by the cross term.** In characteristic 0 the bad challenges of a
+pencil with no vertex were to be the preimages, along `x ↦ x^{2^j}`, of one rational function
+on the invariant supports of a sector quotient: at most the maximum, over levels, of the number
+of invariant supports of quotient excess 1, and at most the Schubert count when every quotient
+has excess greater than 1. Carrying that bound down the tower required the cross term `Y σ_2`
+to be a minor one level down, or to be divisible by `1 + X^{N/2}` exactly when a sector minor
+vanishes, or to have its roots in `z` among the sector values, or, if its degree in `z` were at
+most `t + 1`, to be a line of section 18. Section 54 gives the degree, which is 2, and gives a
+counterexample to each of the other three readings. The smallest is `2(X^2 − 1)` at `N = 4` on
+`{0,1}`, `{0,3}`, `{1,2}`; the term that is not an integer times any lower minor is
+`1 − 3X^4 + 2X^6` at `N = 8` on `{0,1}`, `{2,3}`, `{4,7}`. Sector pencils of quotient excess 1
+remain section 42 and section 50, and lines remain section 18. A minor that uses both parities
+is not bounded by either statement.
+
+`[D]` **What remains open.** Equidistribution of accidents modulo `p` was not used. The
+counterexamples are equalities in the group ring. The characteristic-0 upper bound for a pencil
+with no vertex is still the open half of section 42. The prize is not proved.
+
+## 56. The ideal of minors does not descend
+
+Harness `experiments/o026zzr_minor_ideal.py` (PASS, under a second). `det_coeffs` supplies the
+four-support check.
+
+Let `I_N` be the ideal in `Z[C_N][z]` generated by the maximal minors of every stack
+`[K_{T_i} | z_i K_{T_i}]`, the `T_i` running through the `t`-subsets of `μ_N` and `K_T` the
+key-equation matrix of the monic locator. `ι` embeds `Z[C_{N/2}][z]` by `Y ↦ X^2`.
+
+`[X]` **`I_N · (1 + X^{N/2}) ⊂ ι(I_{N/2})` is false.** The smallest parameters are `N = 4`,
+`t = 1`, `w = 2`, `c = 1`, supports `{0}` and `{1}`. Each key-equation row is `1 × 2`, and the
+stack is `2 × 4`. The maximal minor on the two locator columns is `X − 1`. The same two supports
+one level down give `Y − 1`, and `ι(Y − 1) = X^2 − 1`. The upstairs minor multiplied by the
+kernel element is
+
+    (X − 1)(1 + X^2) = −1 + X − X^2 + X^3.
+
+The coefficients of `X` and of `X^3` are nonzero, so the product is not in the image of `ι`. It
+lies in `I_4 · (1 + X^2)` and outside `ι(I_2)`.
+
+`[T]` At `N = 16`, `t = 3`, `w = 4`, `c = 1`, the maximal minor on the locator columns of
+`{0,1,2}`, `{3,4,5}`, `{6,7,8}`, `{9,10,11}` equals the `det_coeffs` determinant up to sign, and
+its product with `1 + X^8` likewise has a nonzero odd part.
+
+`[X]` **The structured claim does not follow.** The induction on the fold needed the inclusion.
+Equidistribution modulo `p` was not used. The prize is not proved.
+
+## 57. The bad divisor is not a pullback
+
+Harness `experiments/o026zzs_bad_divisor.py` (PASS, under a second).
+
+`[X]` **Smallest pencil.** `N = 4`, `t = 1`, domain `μ_4 = {1, −1, i, −i}` in that order, code the
+polynomials of degree less than 2. The words are `u = (0, 0, 0, 1)` and `v = (0, 0, 1, 1)`. No
+error point works for every challenge. The bad challenges are
+
+    0, −1, (−1 + i)/2, (−1 − i)/2,
+
+the simple roots of
+
+    Z(Z + 1)(2Z^2 + 2Z + 1) = 2Z^4 + 4Z^3 + 3Z^2 + Z.
+
+The degree is 4, and `t + 1 = 2`. The support is not stable under `z ↦ −z`: the negative of `−1`
+is `1`, which is not a root. A pullback under an iterate of `z ↦ z^2` is stable under that
+involution. This divisor is not such a pullback, and it is not a divisor of degree at most
+`t + 1`.
+
+`[X]` **The structured claim does not follow.** The induction on the tower needed the pullback.
+Equidistribution modulo `p` was not used. The prize is not proved.
+
+## 58. The four roots are the excess-1 values
+
+Harness `experiments/o026zzu_four_root.py` (PASS, under a second).
+
+`[D]` **Not a counterexample.** Over `Q(i)`, each of `0`, `−1`, `(−1 + i)/2`, `(−1 − i)/2` is at
+distance 1 from a polynomial of degree less than 2, and no error point works for every challenge.
+These four numbers are the values of the one function `z(α) = (iα − 1)/2` on `μ_4`. For the
+quotient by the trivial subgroup that is the section 42 ratio on the singletons: the excess is
+`c_r = 1`, each support contributes one challenge, and the count is `N/m = 4`. Both pairs are
+among those values. The quadratic pair is a conjugate pair, and it is not the orbit of one
+challenge of the degree-2 quotient: no singleton is invariant under `{±1}`, and the only
+monochrome syndrome equation is `z = −1/2`, which is not a bad root. The pullback formulation of
+section 57 asked for stability under `z ↦ −z`, which this image does not have. The structured
+claim is not refuted. The prize is not proved.
+
+## 59. At error weight one the Möbius list is not every pencil
+
+Harness `experiments/o026zzy_mobius_t1.py` (PASS, under a second).
+
+`[X]` **The statement, at `N = 2`.** Codewords of degree less than `k`, with `k` unrestricted.
+Take `N = 2`, points `{1, −1}`, `k = 1`, so the codewords are the constants, and take `u(1) = 0`,
+`u(−1) = 1`, `v = 0`. Then `u + zv` equals `u` at every challenge. The constant `0` agrees at `1`
+and not at `−1`; the constant `1` agrees at `−1` and not at `1`. Every challenge is bad, and both
+points are error points for every challenge. The bad set is the whole challenge line. It is not a
+set of `N = 2` values of one Möbius function, constant or not. Two polynomials of degree less
+than `1` that agree at one point are equal, and a constant matching the remaining point always
+exists, so the same pencil arises for any values with `v = 0` and `u` not constant. The prize is
+not proved.
+
+## 60. A nonzero v is not enough
+
+Harness `experiments/o026zzy_mobius_t1.py` (PASS, under a second), extended.
+
+`[X]` **The statement, at `N = 2`, with `v` not zero.** The only polynomial of degree less than `0`
+is `0`. On `{1, −1}` take `u = (1, 1)` and `v = (1, 0)`. Then `u + zv` has values `(1 + z, 1)`.
+This is `0` at `1` exactly when `z = −1`, and the value at `−1` is then `1`, so `z = −1` agrees
+with the zero polynomial off `−1`. The value at `−1` is `1` for every challenge, so no challenge
+agrees with `0` off `1`. Neither point is a vertex: the value off that point is not the zero
+function of `z`. The bad set is `{−1}`. It is not a set of two values of one Möbius function, and
+the constant function with that value is not a vertex. The prize is not proved.
+
+## 61. The support of v is not the domain
+
+Harness `experiments/o026zzy_mobius_t1.py` (PASS, under a second), extended.
+
+`[X]` **The statement, at `N = 4`, `k = 2`.** This is `RS[2]`, and `v` is not zero. On
+`μ_4 = {1, −1, i, −i}` take `u = (0, 0, 0, 1)` and `v = (0, 0, 1, 1)`. The challenges
+`z(α) = (iα − 1)/2` are `0`, `−1`, `(−1 + i)/2`, `(−1 − i)/2`. Each agrees with a polynomial of
+degree less than 2 off the corresponding point, and `z = 1` agrees off no point, so there is no
+vertex. These four challenges are distinct. `v` is nonzero only at `{i, −i}`, and the two values
+of the same function there are `−1` and `0`. The bad set is not the set of values of one function
+on `{α : v(α) ≠ 0}`. At `N = 2`, for the constants, the remaining point agrees with the constant
+equal to its value for every challenge, so every pencil has a vertex. The prize is not proved.
+
+## 62. Three bad challenges are not a Möbius image
+
+Harness `experiments/o026zzy_mobius_t1.py` (PASS, under a second), extended.
+
+`[X]` **The statement, at `N = 4`, `k = 2`.** This is `RS[2]`, and `v` is not zero. On
+`μ_4 = {1, −1, i, −i}` take `u = (0, 1, 0, 0)` and `v = (1, 0, 0, 0)`. For each omitted point the
+three values lie on a polynomial of degree less than 2 for at most one challenge. No omitted point
+satisfies the condition for every challenge, so there is no vertex. The bad challenges are exactly
+`0` (error at `−1`), `−i` (error at `i`), and `i` (error at `−i`). Omitting `1` contributes none.
+A Möbius transformation is injective, so on four points its image has four values, or one value if
+it is constant. The bad set has three values. At `N = 2`, for the constants, every pencil has a
+vertex, so this is the smallest. The prize is not proved.
+
+## 63. The bad challenges lie under one Möbius transformation
+
+Harness `experiments/o026zzy_mobius_t1.py` (PASS, under a second), extended.
+
+`[P]` **Containment.** Let `1 ≤ k < N`, let `v` be not identically zero, and let no point of `μ_N` be a vertex. Write `S_m(f) = Σ_{x ∈ μ_N} f(x) x^m`,
+`ν(α) = α S_1(u) − S_2(u)` and `δ(α) = S_2(v) − α S_1(v)`. For `k = N − 1` every function on `N − 1` points is a polynomial of degree less than `N − 1`, so every point is a vertex and the hypothesis is empty. For `k ≤ N − 2`, agreement with a polynomial of degree less than `k` off `α` implies agreement with a polynomial of degree at most `N − 3` off `α`. The values of `y = u + zv` on `μ_N \ {α}` lie on a unique polynomial of degree at most `N − 2`, whose leading coefficient is `(1/N) Σ_{β ≠ α} y(β) β(β − α) = (1/N)(S_2(y) − α S_1(y))`. The identity `S_2(y) = α S_1(y)` is therefore necessary, and it is the linear equation `z δ(α) = ν(α)`.
+
+If `ν` and `δ` are not proportional, `z(α) = ν(α)/δ(α)` is a Möbius transformation. A bad challenge meets the equation, so it equals `z(α)` at every witness with `δ(α) ≠ 0`. A root of `δ` on `μ_N` would force the same root of `ν`, and two linear forms with a common root are proportional. The bad set is contained in the image, and there are at most `N` bad challenges.
+
+If `ν = λ δ` with `δ` not identically zero, the ratio equals the constant `λ` wherever `δ ≠ 0`. For `k = N − 2` the moment identity is also sufficient, so a root of `δ` on `μ_N` would be a vertex. The hypothesis leaves `δ` without a root on `μ_N`, and the bad set is contained in `{λ}`. For `k ≤ N − 3`, a root `α_0 ∈ μ_N` makes the moment identity true for every challenge. Each remaining condition `S_{N−j}(y) = α_0^{N−1−j} S_1(y)`, `k ≤ j ≤ N − 3`, is linear in the challenge. If every one of them is the zero form, `α_0` is a vertex. Otherwise let `L` be one non-zero form. If `L` has no root, no challenge survives at `α_0` and the bad set is contained in `{λ}`. If `L(z_*) = 0`, every other witness still contributes only `λ`, so the bad set is contained in `{λ, z_*}`. The constant `λ`, or, when `z_* ≠ λ`, the affine map
+`z(α) = z_* (α − β)/(α_0 − β) + λ (α − α_0)/(β − α_0)`
+for any `β ∈ μ_N \ {α_0}`, is a Möbius transformation whose image contains that set.
+
+If `ν` and `δ` are both zero, then `S_1` and `S_2` vanish on the whole pencil, so a challenge at distance 1 would have a non-zero coefficient of `x^{N−1}`. Every bad challenge is therefore a codeword. Two distinct codeword challenges would make every challenge a codeword and every point a vertex. The hypothesis leaves at most one, the common root of the non-trivial forms `S_m(u) + z S_m(v) = 0` for `1 ≤ m ≤ N − k`, and the constant function with that value contains the bad set. If those forms have no common root the bad set is empty.
+
+`[T]` **The two model pencils, and the constant ratio.** For the section 58 pencil the ratio is `(iα − 1)/2` at every point of `μ_4`. For the section 62 pencil it is `(α + 1)/(α − 1)`, with a pole at `1` and finite values `{0, i, −i}`. For `u = (0, (1 − i)/2, 0, 1)` and `v = (0, (1 + i)/2, 1, 0)`, the code of constants, and no vertex, the ratio is indeterminate at `1` and equals `−i` elsewhere, while the only bad challenge is `1`. The affine map through `1` at `α = 1` and `−i` at `α = −1` contains that challenge. The prize is not proved.
+
+## 64. A pullback depends only on the quotient
+
+Harness `experiments/o026zzy_mobius_t1.py` (PASS, under a second), extended.
+
+`[P]` **Quotient.** Let `m > 1` divide `N`, and let `u(x) = ũ(x^m)`, `v(x) = ṽ(x^m)`. The inner sum over a coset is `Σ_{ζ^m = 1} ζ^j`, which equals `m` when `m` divides `j` and equals `0` otherwise. Hence `S_j(u) = S_j(v) = 0` unless `m` divides `j`, and in that case `S_j(u) = m S_{j/m}(ũ)`. Since `m > 1`, the sums `S_1` vanish, and the section 63 ratio collapses to the constant
+
+    z = −S_2(u)/S_2(v) = −S_{2/m}(ũ)/S_{2/m}(ṽ)
+
+when `m` divides `2`. When `m` does not divide `2`, `S_2` vanishes as well and both forms are zero, which section 63 bounds by one bad challenge. Either way `z(α) = z(βα)` for every `β` with `β^m = 1`, and the image has size at most `1`, hence at most `N/m`. This is the weight-1 case of the sector saving, and weight `t > 1` is still open.
+
+`[T]` **At `N = 4`, `m = 2`.** On `{1, −1, i, −i}` the words `u = (0, 0, 1, 1)` and `v = (1, 1, 0, 0)` are constant on the cosets of `{±1}`. Both first power sums vanish, and the ratio equals `1` at every point. The quotient words are `ũ = (0, 1)` and `ṽ = (1, 0)` on `{1, −1}`, and `−S_1(ũ)/S_1(ṽ) = 1`. Equidistribution was not used. The prize is not proved.
+
+## 65. A pulled-back locator is the quotient ratio
+
+Harness `experiments/o026zzy_mobius_t1.py` (PASS, under a second), extended.
+
+`[P]` **The quotient equation.** Write `⟨Λ, S(f)⟩ = Σ_i λ_i S_i(f)` for `Λ = Σ_i λ_i X^i`. Let `Λ(X) = Λ'(X^m) = Σ_r λ'_r X^{mr}` and let `u(x) = ũ(x^m)`, `v(x) = ṽ(x^m)`. Section 64 gives `S_{mr}(u) = m S_r(ũ)` and the same for `v`, so
+
+    ⟨Λ, S(u)⟩ + z ⟨Λ, S(v)⟩ = m (⟨Λ', S(ũ)⟩ + z ⟨Λ', S(ṽ)⟩).
+
+The two linear equations have the same root. When the quotient denominator is not zero,
+
+    z = − ⟨Λ', S(ũ)⟩ / ⟨Λ', S(ṽ)⟩,
+
+which is the section 42 ratio of the image locator. Each image locator contributes at most one challenge, so these challenges number at most the number of image locators. The same factor `m` carries every convolution shift: `(Λ ⋆ S(u + zv))_j` vanishes unless `m` divides `j`, and then equals `m` times the quotient convolution at `j/m`. Pencils that are not pullbacks remain open. Equidistribution was not used. The prize is not proved.
+
+`[T]` **At `N = 4`, `m = 2`, `t = 2`.** `Λ(X) = X^2 − 3`, the pullback of `Y − 3`. The words `u = (0, 0, 1, 1)` and `v = (1, 1, 2, 2)` are constant on the cosets of `{±1}`. Both pairings upstairs are twice the quotient pairings, and both ratios equal `−2/5`.
+
+## 66. The moment splits into two sectors
+
+Harness `experiments/o026zzy_mobius_t1.py` (PASS, under a second), extended.
+
+`[P]` **Moment splitting.** On `μ_N` with `N` even, section 20 writes `u(x) = u_e(x^2) + x u_o(x^2)`, and likewise `Λ(X) = Λ_e(X^2) + X Λ_o(X^2)`, with `Λ_e = Σ_r a_r Y^r` and `Λ_o = Σ_r b_r Y^r`. The two square roots of a point of `μ_{N/2}` contribute the same even power and opposite odd powers, so the crossed sums vanish and
+
+    S_{2r}(u) = 2 S_r(u_e),    S_{2r+1}(u) = 2 S_{r+1}(u_o).
+
+Define the sector pairings by those evaluations: `⟨Λ_e, S(u_e)⟩ = Σ_r a_r · 2 S_r(u_e)` and `⟨Λ_o, S(u_o)⟩ = Σ_r b_r · 2 S_{r+1}(u_o)`. Then
+
+    ⟨Λ, S(u)⟩ = ⟨Λ_e, S(u_e)⟩ + ⟨Λ_o, S(u_o)⟩.
+
+There is no cross term. If `Λ_o = 0` and `u_o = 0`, the odd pairing is absent and the even pairing is the factor `m = 2` of section 65. The key equation of a general pencil is the sum of the two sector pairings. A bad challenge is a root of that sum, which may cancel, and that cancellation is the remaining structured gap.
+
+`[T]` **At `N = 4`.** For `u(x) = x^2 + x` and `Λ = 2 + 3X + 5X^2 + 7X^3`, the even pairing is `20`, the odd pairing is `28`, and the upstairs pairing is `48`. Equidistribution was not used. The prize is not proved.
+
+## 67. The split key equation stays linear
+
+Harness `experiments/o026zzy_mobius_t1.py` (PASS, under a second), extended.
+
+`[P]` **One root, unless both coefficients vanish.** The sector pairings of section 66 do not depend on the challenge. For a locator and a pencil they are four scalars `A_e`, `A_o`, `B_e`, `B_o`, and the key equation is
+
+    (A_e + A_o) + z (B_e + B_o) = 0.
+
+The left side is affine in `z`. If `B_e + B_o` is not zero there is one root, `z = −(A_e + A_o)/(B_e + B_o)`. Cancellation between `A_e` and `A_o`, or between `B_e` and `B_o`, changes that ratio; it does not raise the degree. Two roots force the coefficient of `z` and the constant term to vanish, hence `A_e + A_o = B_e + B_o = 0`, in which case every challenge is a root. That common vanishing is a vertex or a dependency between the sectors, not an extra challenge.
+
+`[T]` **The section 66 integers.** For `u(x) = x^2 + x` the two sector pairings are the integers `20` and `28`, and their sum is `48`. Against `v(x) = x` and the same locator the coefficient of `z` is `28`. The equation `48 + 28z = 0` has the one root `−12/7`, and the second difference of the left side is zero. Equidistribution was not used. The prize is not proved.
+
+## 68. Common vanishing is one locator
+
+Harness `experiments/o026zzy_mobius_t1.py` (PASS, under a second), extended.
+
+`[P]` **The combined locator.** The four scalars of section 67 belong to one locator, `Λ = Λ_e(X^2) + X Λ_o(X^2)`. Section 66 identifies the sums of its sector pairings with its own pairings,
+
+    A_e + A_o = ⟨Λ, S(u)⟩,    B_e + B_o = ⟨Λ, S(v)⟩.
+
+Both sums zero means `⟨Λ, S(u)⟩ = ⟨Λ, S(v)⟩ = 0`, that is `Λ ⋆ a = 0` and `Λ ⋆ b = 0`. Every challenge is a root for this locator, so the common vanishing is a vertex. A cancellation `A_e = −A_o`, with both pairings nonzero, is still the pairing of this same locator.
+
+`[P]` **One challenge, or none.** On a pencil with no vertex the two sums are not both zero. A locator with `B_e + B_o ≠ 0` contributes the one challenge `−(A_e + A_o)/(B_e + B_o)`, and a locator with `B_e + B_o = 0` contributes none. The sector saving is the repetition of that one challenge across many locators, which section 65 gives for pullbacks. Equidistribution was not used. The prize is not proved.
+
+## 69. The key equation is the whole window
+
+Harness `experiments/o026zzy_mobius_t1.py` (PASS, under a second), extended.
+
+`[X]` Section 68 reads `⟨Λ, S(u)⟩ = 0` as `Λ ⋆ a = 0`. The pairing `⟨Λ, S(u)⟩ = Σ_i λ_i S_i(u)` is the single row `(Λ ⋆ a)_0`. The same reading is the sentence in section 66 that calls the sum of the two sector pairings the key equation, and the sentence in section 67 that a double root of that one affine equation makes every challenge bad. Section 1 does not.
+
+`[P]` **The window.** A word agrees with a codeword off the error set `T` if and only if `Λ ⋆ s = 0` on every row of the key-equation window, `(Λ ⋆ s)_j = Σ_i λ_i s_{j+i}` for all `j < c`. A challenge `z` is bad for this locator when `(Λ ⋆ (a + zb))_j = 0` for every such row. The one challenge of a locator is a common root of that full window. The sector sums `A_e + A_o` and `B_e + B_o` at one shift are one row. Both sums zero at every shift is `Λ ⋆ a = Λ ⋆ b = 0`, and that is the vertex.
+
+`[T]` At `N = 4`, `Λ = x − 1`, `a = (1, 1, 0, 0)` and `b = (1, 1, 1, 0)`. On each syndrome the zero-shift pairings are `−1` and `1`, so both zero-shifts cancel, while `Λ ⋆ a = (0, −1, 0, 1)` and `Λ ⋆ b = (0, 0, −1, 1)`. The cancellation is only the zero shift. It is not a counterexample to the vertex condition on the full window. Equidistribution was not used. The prize is not proved.
+
+## 70. The trace theorem, and where it stops
+
+The pieces are sections 42, 65, 67, and 68. None of them is reopened here.
+
+`[P]` **One challenge per split locator.** A vertex-free pencil on `μ_N` has at most one bad challenge per split locator. The key equation of section 67 is `(A_e + A_o) + z(B_e + B_o) = 0`, and section 68 says the two sums vanish together only at a vertex. The coefficients do not depend on `z`, so the equation is linear in `z` in characteristic 0 and in every field. A locator with `B_e + B_o ≠ 0` contributes the one root `−(A_e + A_o)/(B_e + B_o)`, and a locator with `B_e + B_o = 0` contributes none.
+
+`[P]` **Pullbacks, one per image locator.** On a sector quotient, a locator that is a pullback along `x ↦ x^m` has the key equation of its image locator, by section 65. Those locators contribute at most one challenge per image locator, and the distinct challenges among them number at most the number of image locators. For quotient excess 1 the section 42 ratio takes that many values, so the count matches the section 42 lower bound.
+
+`[D]` **What would finish the structured half.** The structured half of the prize would follow if every locator that gives a nonzero challenge were a pullback of a quotient of positive excess, or if the repetition of the one challenge across locators obeyed the same count in general. Whether that repetition holds for locators that are not pullbacks is open. The `N = 2` cancellation, `Λ = 1 + X` against `a = (1, 0)` and `b = (0, −1)`, has the one root `z = 1`, at which the two classes contribute `1` and `−1`. A root can come from a sum of two classes that each give none, so the repetition is not automatic.
+
+`[D]` **Equidistribution is not a step of this argument.** The equation is linear in `z` in every field, so equidistribution is not a separate step. The prime part is the same linearity after reduction. This does not settle the prize: the repetition for non-pullback locators, and the bound on the number of such locators, are still open. The prize is not proved.
+
+## 71. From single-locator linearity to the split-bialgebra co-syndrome calculus
+
+Harness `experiments/o026zzab_split_bialgebra_cosyndrome.py` (PASS, about 2 minutes); full
+derivations in `notes/SPLIT_BIALGEBRA_COSYNDROME_CALCULUS_20261118.md`.
+
+`[P]` **Scope of §70.** Linearity of `(Λ ⋆ (a + z b))_r = 0` bounds roots *per fixed split
+locator `Λ`* by `1`, giving only the union bound `C(N, t)` when summed over locators. For
+excess `c = w − t ≥ 2`, a locator carries a bad challenge at all only when the two vectors
+`Λ ⋆ a, Λ ⋆ b ∈ F_p^c` are collinear (`c − 1` conditions across the window).
+
+`[P]` **Split-bialgebra tomography and co-syndrome descent.** Along `1 → μ_M → μ_N → μ_s → 1`
+(`M = 2^r, s = N / M`), `F_p^{μ_N} ≅ ∏_{y ∈ μ_s} F_p[T]/(T^M − y)` expresses Hamming weight as
+`wt(w) = Σ_{y ∈ μ_s} rank_{F_p} C_{M, y}(w(y))` if and only if `N | p − 1`, and at `M = k = N/2`
+rewrites distance to `RS[μ_N, N/2]` as `min_{a − b = 2 s(w)} (rank C_+(a) + rank C_−(b))`. On
+the Fourier dual `Z[μ_N][X]/(X^N − 1)`, orthogonal idempotency of `{e_α}` gives:
+- `Λ̃(X) S_W(X)^r ≡ (−1)^r Λ̃(X) S_G(X)^r (mod X^N − 1)` for every frequency split `W ⊔ G` and
+  `r ≥ 1`, producing clean-zone equations `[X^J](Λ̃ S_W^r mod (X^N − 1)) = 0` on
+  `[r(k − 1) + 1, N − 1 − e]` and integral sparse-syndrome invariants past unique decoding;
+- `S(X) S(−X) mod (X^N − 1)`, which kills every singleton error identically and extracts only
+  antipodal double-error pairs on `μ_{N/2}` without doubling relative distance;
+- in `Z[μ_N][X]`, `Λ_rev(X) S_W(X) = X^k P_L(X) − X^N P_R(X)`, whose forward congruence
+  `A_L(Z) ≡ Z^k A_R(Z) (mod Λ_0(Z))` halves even `k ↦ k / 2` under multiplication by `Λ_0(−Z)`
+  with no case split between singletons and antipodal pairs, terminating at `(U − 1)^e`.
+
+`[D]` Any integral invariant `Φ ∈ I_e(Z)` from this algebra bounds structured and accidental
+bad challenges together by `deg Φ` on every line outside `{Φ = 0}`, without a separate
+equidistribution step. Reaching the capacity scale `~ C(N, e)^{1/c}` requires lifting the
+1-slot quotient `Z[X]/(X^N − 1)` to the `d`-slot symmetric tensor torus. The prize is not
+proved.

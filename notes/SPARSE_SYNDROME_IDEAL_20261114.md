@@ -410,3 +410,37 @@ enters only through `d_U ≤ ε^* p`.
 
 **12.1–12.5 are proved, apart from the tagged computations. Conjecture S, Target 1 and the prize remain open. The prize is
 not proved.**
+
+## 13. Co-syndrome gap separation, and the correction to the `D = 2e` first-degree law
+
+Continuation, 2026-11-18. Full derivations in
+`notes/SPLIT_BIALGEBRA_COSYNDROME_CALCULUS_20261118.md`; harness
+`experiments/o026zzab_split_bialgebra_cosyndrome.py` (PASS, about 2 minutes).
+
+`[P]` **Universal binomial gap identity.** In `Z[μ_N][X]/(X^N − 1)` the Fourier elements
+`e_α(X) = Σ_{j=0}^{N−1} (α X)^j` (`α ∈ μ_N`) satisfy `e_α e_β ≡ N δ_{α, β} e_α (mod X^N − 1)`.
+For any error word `w` supported on `E ⊆ μ_N` (`|E| ≤ e`), any locator
+`Λ(Z) = Σ_{i=0}^e c_i Z^i` vanishing on `E` (`Λ̃(X) = Σ_{i=0}^e c_i X^{−i}`), any frequency
+partition `Z/NZ = W ⊔ G`, and every `r ≥ 1`,
+
+    Λ̃(X) · S_W(X)^r ≡ (−1)^r Λ̃(X) · S_G(X)^r   (mod X^N − 1).
+
+With `W = [k, N − 1]` and `G = [0, k − 1]`, the right-hand side is supported in
+`[−e, r(k − 1)] mod N`, so `[X^J](Λ̃(X) S_W(X)^r mod (X^N − 1)) = 0` for every
+`r(k − 1) + 1 ≤ J ≤ N − 1 − e`. Stacking `r = 1, 2, …` builds an `R × (e + 1)` matrix `M(s)`
+whose `(e + 1) × (e + 1)` minors lie in `I_e(Z)` whenever `R ≥ e + 1` (`[T]` claim 3: explicit
+integral invariants past unique decoding of degrees `8, 14, 17` at `(16, 4, 6)` and
+`(32, 8, 12..13)`).
+
+`[X]` **Section 7's unrestricted `d_0 = k + 3` conjecture at `D = 2e` fails when `e ≥ k + 2`.**
+All six 2-power cases in §7 had `e ≤ k + 1` (`e + 2 ≤ k + 3`). When `3e ≥ N`, substituting the
+`e × e` Hankel minors `c_i(s)` (`deg_s c_i = e`) into the `r = 2` clean zone produces
+`N − 2k − e + 1 = 3e − N + 1` quadratic co-syndrome forms
+`Φ_J^{(2)}(s) = [X^J](Λ̃(s; X) S_W(X)^2 mod (X^N − 1))` of degree `e + 2` (`[P]`). At
+`(N, D, e, k) = (16, 12, 6, 4)` (`k + 3 = 7 < e + 2 = 8`), `(I_6)_d = 0` across all `16`
+weights for `d ≤ 7`, and `d_0 = 8 = e + 2` with `3e − N + 1 = 3` forms in weights `3, 4, 5`
+(`[T]` claim 4). Likewise `(8, 6, 3)`, `(16, 14, 7)`, and `(32, 24, 12)` yield
+`2, 6, 5 = 3e − N + 1` independent forms in degree `e + 2`; at `(8, 6, 3)`, `Φ_3^{(2)}(s)` is
+identically the `28`-term primitive integer quintic of `(I_3)_5`. `[C]` On `2`-power domains
+with `D = 2e`, `e ≥ 2`: `d_0 = max(k + 3, e + 2)` with `max(2, 3e − N + 1)` forms. **The prize
+is not proved.**
