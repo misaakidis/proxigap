@@ -469,6 +469,8 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Two eigenlines and graph alignment (round note §256; `o026zzf`) `[P]`+`[T]`:** compatible SL2 transports choose one of two split eigenlines; pair products detect opposite choices, giving `distance to a common eigenline ≤ failed edges / expansion`. Dyadic root gains alone cannot create odd-prime rank losses. Triangular products encode the FRI carry exactly, but RS witnesses have not been shown to supply the compatible transports or expanding graph. The prize is not proved.
+
 - **Binary rank polarization and mixed correction (round note §255; `o026zze`) `[P]`+`[T]`:** `r_2d=r_d(sum)+r_d(intersection)+rank(delta)` over every odd field. For the seven-challenge beyond-Johnson witness, child ranks are 20 and 12 at four split primes; the 13×8 connecting map has rank 7 at 97 and 8 at 193, 257, 65537. It isolates the modular loss without splitting off a separate prime argument, but its rank-drop budget is still open. The prize is not proved.
 
 - **Exterior locators and hidden-jet transfer (round note §254; `o026zzd`) `[P]`+`[T]`:** the whole support fibre is a commuting exterior-power operator; `P(X(1+T))` folds by `T→2T+T²`, with triangular determinant `2^(r(r+1)/2)`, so odd split primes preserve jet order. At `(N,p,D,t)=(16,97,8,5)`, residue powers do not descend through sparse-syndrome collisions, and determinant multiplicities can be mere padding. The proposed missing input is a quantitatively small hidden-jet cover, not another scalar norm. The prize is not proved.
