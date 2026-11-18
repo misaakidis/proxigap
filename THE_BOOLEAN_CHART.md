@@ -469,6 +469,8 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Nonlinear kernels retain the whole scroll (round note §253; `o026zzc`) `[P]`+`[T]`:** two degree-`N−1` equations cut out the two-error domain chords plus the rational normal cubic, proving the dyadic `N−1` pencil bound with no exceptional split primes. For arbitrary radius, the coefficient gcd of a norm over all support idempotents is the exact bad-challenge polynomial with multiplicities; its degree compression remains open. Boolean AIR applies to support indicators, and its folded carry is retained. The prize is not proved.
+
 - **`t+2` fails inside the unique radius (round note §252; `o026zf`) `[T]`:** on `μ_8 ⊂ F_17` with `(d,t)=(3,2)`, so `d+2t+1=N`, the only distance-`2` challenges are `{2,7,10,15}` and the codewords `1+x+2x^2`, `9+5x+x^2`, `9+12x+x^2`, `1+16x+2x^2` are not collinear. The locator is `X^2-βX+9` and the window has length `5=3t-1`. The third of the domain is sharp. The prize is not proved.
 
 - **Second variation of a node (round note §251; `o026ze`) `[P]`:** the `β^2` term of `(α+βγ)(ρ+βμ)^k` has leading coefficient `(α μ/2) k^2`. The jets `ρ^k`, `k ρ^k`, `k^2 ρ^k` of two distinct nodes are independent, with determinant `-4 ρ^3 σ^3 (ρ-σ)^9`. So `3t` moments freeze every node. The prize is not proved.
