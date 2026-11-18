@@ -469,6 +469,8 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Totient packets and two-moment overlap flows (§258, `o026zzh`) `[P]`+`[T]`**. Each primitive Fourier packet has full rank at both tested primes, but the joint rank drops at 97. The two block moments turn the overlap graph into flows on its 3-core, with explicit cycle gains at trivalent vertices. The cross-packet rank estimate is open. The prize is not proved.
+
 - **RS witness graph (round note §257, `o026zzg`) `[P]`+`[T]`**. Pair slopes differ by multiples of triple-intersection locators. Cycle injectivity can force coherence below the individual root threshold. On the seven-witness example, all 140 anchored triangles fail the test. Full ranks are 39 and 40 at two split primes while anchored rank is 34 at both. The prize is not proved.
 
 - **Two eigenlines and graph alignment (round note §256; `o026zzf`) `[P]`+`[T]`:** compatible SL2 transports choose one of two split eigenlines; pair products detect opposite choices, giving `distance to a common eigenline ≤ failed edges / expansion`. Dyadic root gains alone cannot create odd-prime rank losses. Triangular products encode the FRI carry exactly, but RS witnesses have not been shown to supply the compatible transports or expanding graph. The prize is not proved.
