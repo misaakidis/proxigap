@@ -920,3 +920,1313 @@ the affine branch forces cosets (the fold). The smooth-domain higher-order MDS t
 intersection statement; open: the first (equal-products) branch and the passage from plane intersections to lines
 (Schubert transversals, §28). Next: `ℓ = 3` at larger excess (`D − e ≥ 2`) and `N = 16`; `ℓ = 4` (where the
 transversal-line condition first differs from plane intersections).
+
+## 34. Higher-order MDS for secant planes and lines: the μ-basis equations `[P]`/`[D]`/`[C]`
+
+**Intersections `[P]`.** `Π_E^⊥ = A_E = X Λ_E F[X]_{<a}` (`a = D − e`). Hence
+`dim ⋂_{i≤ℓ} Π_{E_i} = D − ℓa + dim Syz_{<a}(Λ_{E_1}, …, Λ_{E_ℓ})`. With core `C = ⋂ E_i`, `Λ_{E_i} = Λ_C R_i` (binary forms of degree
+`r = e − |C|`, no common root), the syzygy module is free of rank `ℓ − 1` with μ-basis degrees `μ_1 ≤ … ≤ μ_{ℓ−1}`, `Σ μ_j = r`
+(Hilbert–Burch / Grothendieck splitting of `ker(O(−r)^ℓ → O)`), so
+`dim ⋂ Π_{E_i} = D − ℓa + Σ_j (a − μ_j)_+`. Generic = balanced μ-basis; **MDS(ℓ) defect = Σ_j (a − μ_j)_+ − Σ_j (a − μ_j^{bal})_+ ≥ 0**
+(Schur-convex, Karamata). Defect only if some syzygy has degree `< a`. One invariant with R1 (Kronecker indices) and §24
+(left kernel).
+
+**Lines `[P]`.** `L` meets `Π_{E_t}` iff `dim(L^⊥ ∩ A_t) ≥ a − 1`; so `T` supports are bad on one line iff there are hyperplanes
+`B_t ⊂ A_t` with `dim Σ_t B_t ≤ D − 2`. With `B_t = {f ∈ A_t : f(s_v) = 0}`: exact criterion `rank(ev_v) ≤ T − 2 + (D − δ)`,
+`ev_v : Syz_{<a}(Λ_{E_t}) → F^T`, `(g_t) ↦ (ψ_v(X Λ_{E_t} g_t))_t`, `δ = dim Σ_t A_t`. Necessary:
+`Σ_{j≤T−1} (a − μ_j)_+ ≥ T(a − 1) − (D − 2)` (informative only for `T ≲ e`: beyond `e + 1` constant syzygies are automatic; the
+content is then the rank of `ev_v`).
+
+**Smooth domain `[P]`.** `ev_v(g)_t = Σ_{x∉E_t} v(x) x Λ_{E_t}(x) g_t(x)`, weights 2-units (§28); the identity `Σ_t g_t Λ_{E_t} ≡ 0`
+gives the automatic dependency `Σ_t ev_v(g)_t = 0` (rank `≤ T − 1`); badness on one line needs exactly one more (rank
+`≤ T − 2` when `δ = D`): the one-shot absorption of §§23–24 as an equation. Sources: constant syzygies (block rigidity ⇒
+cosets), the direction `v` (carrier/pull-back lines, `ev_v` factors through the fold), low-degree non-constant syzygies
+(moving pencils — open).
+
+**Target `[C]`: moving block rigidity.** Subsets of `μ_{2^n}` whose locators carry low-degree syzygy mass `Σ_j (a − μ_j)_+`
+beyond the balanced value, in proportion to their number, are fold-structured (coset unions up to bounded defect, or the
+equal-products branch); equivalently `ev_v` drops rank by more than one only on fold-structured families. Block rigidity
+(affine branch, proved) is the `μ_j = 0` case; technique to extend: the Galois dilation `σ_a` acts on syzygies preserving
+degrees (μ-basis descent along the fold via polyphase/Graeffe).
+
+## 35. Affine symmetry, co-bad tuples, and the Schubert resultant `[P]`/`[D]`/`[C]`
+
+**Symmetry `[P]`.** Over `Q(ζ)`, `σ_a` (odd `a`) on coefficients with the coordinate permutation `i ↦ ai` preserves RS
+semilinearly (`(f(ζ^i)) ↦ (f^σ(ζ^{ai}))`): the characteristic-0 problem has the affine group `Aff(Z/N)` (rotations linear,
+dilations Galois). Over `F_r` only the linear part survives (no field automorphisms; `x ↦ x^a` is not Möbius,
+`deg f(X^a) = a(k−1) ≥ k`); the semilinear part relates the reductions at `𝔭` and `σ_a(𝔭)`.
+
+**Co-bad tuples `[P]`.** A `T`-tuple of supports is co-bad if some line is bad at all of them, iff
+`⋂_t σ_{a−1}(Π_{E_t}) ≠ ∅` in `G(2, D)`: an integral condition in the Plücker coordinates of the `Π_{E_t}` (products of
+Vandermonde factors, 2-units, §28), defined over `Z[ζ, 1/2]`, `Aff(Z/N)`-stable in characteristic 0 (Galois dilation acts on
+co-badness although lines over `F_r` do not lift). At `T(a−1) = 2(D−2) + 1` it is one Schubert resultant `R_𝒯 ∈ Z[ζ]`
+(Chow form of the incidence): co-bad in characteristic 0 iff `R_𝒯 = 0`; accidental at `𝔭` iff `𝔭 | R_𝒯 ≠ 0`.
+
+**Where block rigidity's mechanism applies `[P]`/`[D]`.** It needs a block function with values in `μ_N` (`ρ_a(x^a) = ρ(x)^a`).
+The challenge function `z(E) = −A_r(E)/B_r(E)` is a block function on fold strata (φ-closure lemma, §29), and
+`z_{σ_a ℓ}(E^a) = σ_a(z_ℓ(E))` in characteristic 0; the loop closes only for lines fixed by `σ_a` (values are arbitrary
+algebraic numbers otherwise). Galois dilation constrains lines with structured coefficients, not general lines over `F_r`
+(the corpus's "the safety half must be field-free", derived).
+
+**Split `[C]`.** (MBR₀) every characteristic-0 co-bad family beyond the generic count (`R_𝒯 = 0`) is fold-structured — a
+statement about support configurations only, `Aff(Z/N)`-invariant; tools: Galois dilation on the μ-basis (§34), Laurent on
+the torsion points of `{R = 0}`; block rigidity is its constant-syzygy case. (MBR_𝔭) the challenges from tuples with
+`𝔭 | R_𝒯 ≠ 0` number at most the budget minus the census; per tuple decided by the product formula (archimedean:
+Hadamard on Vandermonde Plücker coordinates; 2-adic: the tree), but the count over tuples is the generic count, whose
+deterministic form is the polynomial-method step (§9's deficit). Next: degree and Newton polytope of `R_𝒯` in the
+Plücker coordinates of secant planes (explicit for the rational normal curve), for an Ehrhart / mixed-volume generic
+count replacing the heuristic `q^{−(a−1)}`.
+
+## 36. Plücker–Schur form of badness, the clique reformulation, and why point counts cannot see `q` `[P]`/`[D]`/`[C]`
+
+**Plücker–Schur `[P]`.** Bialternant: the `e × e` minors of `[h_x]_{x∈E}` (rows `J ⊂ [1, D]`) are
+`∏_E x · V(E) · s_{λ(J)}(E)`; the first two factors are 2-units common to all `J`, so the Plücker point of `Π_E` is the Schur
+vector `(s_λ(E))_{λ ⊂ e×a}` (dually: `a × a` minors of the `a`-row Toeplitz matrix of `c(E)`, degree `a` in the elementary
+symmetric functions, Jacobi–Trudi). With `ℓ_{ij} = u_i v_j − u_j v_i`: `E` is bad on `ℓ` iff for every `(e+2)`-subset `K ⊂ [D]`,
+`Σ_{J⊂K,|J|=e} ε(J,K) s_{λ(J)}(E) ℓ_{K∖J} = 0` (bilinear: Schur values of the support against Plücker coordinates of the line).
+
+**Schubert resultant `[P]`.** For `T_0 = 2(D−2)/(a−1)`: `R_𝒯 = Φ(s(E_1), …, s(E_{T_0+1}))`, `Φ` a fixed integer polynomial,
+homogeneous of degree `n_{D,a} = ∫_{G(2,D)} σ_{a−1}^{T_0}` in each Schur block; coset-structured supports have plethystic
+Schur vectors (`p_M ∘ ·`, the λ-ring of §15), where `R` vanishes identically.
+
+**Vertex set `[P]`.** `Λ_c | X^N − 1` iff `X^N mod Λ_c = 1`: `e` equations in the `e` free coefficients, `C(N, e)` solutions;
+bad supports add the `a − 1` conditions of the scroll `W_ℓ` (overdetermined).
+
+**No `q` from point counts `[P]`.** In root coordinates every moment minor has degree `≤ 2` per variable; Schwartz–Zippel on
+`μ_N^e` removes at most `2e/N` per condition (≈ 1 at the prize); degree, Bezout or mixed-volume bounds over the grid are
+measured against `N`, not `q`. The factor `q^{−(a−1)}` enters only through the line (a `2(D−2)`-dimensional family, `a − 1`
+per support): its deterministic form is a dimension (excess-intersection) statement, not a point count.
+
+**Clique reformulation `[P]`/`[D]`/`[C]`.** `|Bad(ℓ)| > T_0` ⇒ every `(T_0+1)`-subset of the bad supports is co-bad (common
+line `ℓ`): the bad family is a clique of the `(T_0+1)`-uniform co-badness hypergraph `𝓗` on `C(μ_N, e)` `[P]`; conversely a
+clique beyond `T_0` is the bad family of one of at most `n_{D,a}` lines `[D]`. So `max_ℓ |Bad(ℓ)| ≈ ω(𝓗)`,
+`𝓗 = 𝓗_0 ∪ 𝓗_𝔭` (`R = 0` in characteristic 0; `𝔭 | R ≠ 0`). Safety ⟺ `ω(𝓗) ≤ 2^{126.86}`: (MBR₀) cliques of `𝓗_0` are fold
+strata; clique rigidity mod `𝔭` `[C]`: accidental edges enlarge the maximum clique by at most the margin — every
+`(T_0+1)`-subset of an accidental clique must have `𝔭 | R`. Tools: algebraic regularity / Erdős–Hajnal for definable
+hypergraphs over finite fields (Tao; Fox–Pach–Suk in the semi-algebraic case), whose constants grow with `D, e`; a usable
+version must use that `𝓗` is one polynomial `Φ` at cyclotomic Schur vectors.
+
+## 37. A moment method over lines: the deterministic glass count and the excess requirement `[P]`/`[D]`/`[C]`
+
+**Identity `[P]`.** With `𝓛` the non-CA lines over `F_r` and `S_𝒯 = ⋂_{E∈𝒯} σ_{a−1}(Π_E)`: for every `k ≥ 1`,
+`max_ℓ |Bad(ℓ)|^k ≤ Σ_ℓ |BadSupp(ℓ)|^k = Σ_{𝒯 ∈ C(μ_N,e)^k} #(S_𝒯 ∩ 𝓛)(F_r)` (one challenge per support).
+
+**Where `q` enters `[P]`.** Lachaud–Rolland: `#X(F_q) ≤ deg X · π_{dim X}(q)`. With `dim S_𝒯 = d_0(k) + j(𝒯)`,
+`d_0(k) = 2(D−2) − k(a−1)`, excess `j ≥ 0`, `N_k(j)` = number of `k`-tuples of excess `j`, `deg_k ≤ (deg σ_{a−1})^k`:
+`max_ℓ |Bad(ℓ)| ≤ [Σ_j N_k(j) deg_k π_{d_0(k)+j}(r)]^{1/k}`.
+
+**Generic part `[P]`.** `j = 0` tuples give at most `C(N,e)^k deg_k r^{d_0(k)}` (nothing for `k > T_0`):
+`max_gen ≤ C(N, e) r^{−(a−1)} (deg_k r^{2(D−2)})^{1/k}` — the glass count as a theorem for general-position tuples; the
+`1/q` per condition comes from `F_r`-points of Schubert intersections (§36).
+
+**Excess requirement `[D]`.** Safety at `B = 2^{126.86}` follows if `Σ_{j≥1} N_k(j) r^j ≲ B^k r^{−d_0(k)}/deg_k` for some `k`.
+Structured excess (`R ≡ 0`, fold strata) reproduces the census through the same inequality (a family of size `C_1` gives
+`k`-th root `C_1`); accidental excess (`𝔭 | R ≠ 0`) needs excess equidistribution over tuples (each unit `r` times rarer,
+up to `K^k`) — an averaged statement about `V_{N,e}` at `𝔭` (the corpus's B/O3 type), not a max over lines. Slack: at the
+answer point the glass is `2^{−1.04·10^6}`, so up to `j/k ≈ 4100` the equidistribution may lose `≈ 2^{10^6}` per element;
+near full excess (`j/k → a − 1`) the requirement becomes "few large co-bad families" (§36's clique question).
+
+**Reduction `[C]`.** Safety ⟸ (MBR₀: structured excess = fold census) + (accidental excess equidistribution over tuples,
+lenient except near cliques) + (clique rigidity mod `𝔭` at the top). Next: the middle piece from the integer polynomial
+`Φ` of §36 (excess at `𝔭` rare, one factor `r` per unit, with the `2^{10^6}` slack).
+
+## 38. The moment hierarchy: §37's generic count retracted, pairs are prime-free, and Galois averaging is only logarithmic `[X]`/`[P]`/`[D]`
+
+**(a) `[X]` on §37's "generic part".** For `k ≤ T_0 = 2(D−2)/(a−1)` (so `d_0(k) ≥ 0`),
+`(C^k r^{d_0(k)})^{1/k} = C·r^{2(D−2)/k − (a−1)} ≥ C(N, e)`: the factor `(r^{2(D−2)})^{1/k}` is at least `r^{a−1}` exactly
+where the generic term is nonzero, so it cancels the glass factor. The generic part gives only the trivial bound.
+For `k > T_0` it is **zero**: general-position tuples of that size share no line. The correct content of §37 is
+therefore: for `k > T_0`, `Σ_ℓ |BadSupp(ℓ)|^k = Σ_{𝒯 : S_𝒯(F_r) ≠ ∅} #S_𝒯(F_r)`, and **every** contributing tuple has
+excess `j ≥ −d_0(k) > 0` over `F̄_r`. The requirement is that k-tuples with a common rational line number at most `B^k`
+out of `C(N,e)^k`, i.e. density `2^{−(log₂C(N,e) − A)} ≈ 2^{−1.05·10^6}` per element, against the heuristic
+`r^{−(a−1)} ≈ 2^{−2.09·10^6}` (§37's slack, unchanged). Nothing in it is unconditional.
+
+**(b) `[P]` Orders 1 and 2 are prime-free.** Badness of `ℓ` for `E` means that `ℓ` meets `P(Π_E)`, and
+`S_{E,E'} = σ_{a−1}(Π_E) ∩ σ_{a−1}(Π_{E'})` depends only on the pair of subspaces up to `GL_D`. Pairs of subspaces are
+classified by `(dim Π_E, dim Π_{E'}, dim Π_E ∩ Π_{E'})`. Over `F_r` with `N | r − 1`, the points `h_x` (`x ∈ μ_N(F_r)`,
+distinct) are Vandermonde-independent for any `≤ D` of them, so `dim(Π_E ∩ Π_{E'}) = |E ∩ E'|` if `|E ∪ E'| ≤ D`, and
+`Π_E + Π_{E'} = F^D` otherwise, **at every prime**. So the first two moments `Σ_ℓ |BadSupp(ℓ)|^{1,2}` are fixed by the
+intersection numbers `|E ∩ E'|` and the Schubert calculus of two subspaces. They are identical over `Q(ζ_N)` and at every
+`𝔭 | r`, and they do not depend on the smooth domain beyond the MDS property. The prime and the domain first enter at
+**order 3**, through the triple-intersection rank `dim Π_1 ∩ (Π_2 + Π_3)`, i.e. the higher-order MDS defects (§§33–34).
+Consequently, every excess tuple of §38(a) contains a sub-tuple of size `≥ 3` whose secant planes are in special
+position. Order 3 is the lowest order at which this can happen. A tuple can also be defective at order 4 or higher
+while all its triples are general (§34's μ-basis formula counts each order separately), so "generated by order-3
+defects" is a conjecture, not a consequence `[C]`.
+
+**(c) `[P]` Galois averaging lemma.** Let `𝔉_𝒯 ⊂ Z[ζ_N]` be any ideal attached to an index tuple `𝒯` (exponents in
+`Z/N`) that is multiplier-equivariant, `σ_t(𝔉_𝒯) = 𝔉_{t𝒯}` for `t ∈ (Z/N)^*`, and nonzero (no excess in characteristic 0).
+Because `r ≡ 1 mod N` splits completely, the `φ(N)` primes `𝔭_t = σ_t(𝔭)` above `r` are Galois-conjugate, and
+`t: 𝒯 ↦ t𝒯` permutes the tuples, so `#{𝒯 : 𝔉_𝒯 ⊂ 𝔭}` is the same for every `𝔭_t`. Averaging, and using that the distinct
+`𝔭_t ⊇ 𝔉_𝒯` have product norm `r^{#} ≤ N(𝔉_𝒯)`:
+`#{𝒯 : 𝔉_𝒯 ⊂ 𝔭} ≤ Σ_𝒯 h(𝒯)/log r`, with `h(𝒯) = log N(𝔉_𝒯)/φ(N)` the mean log-size of a conjugate.
+Applied to the Fitting ideals of the order-3 rank conditions, this bounds the **density of accidental triples by
+`h̄/log r`**. Here `h̄ ≤ log(Hadamard bound)` of a `2D`-sized cyclotomic determinant, and it is fixed-prime-uniform.
+
+**(d) `[D]` What this rules out.** The lemma is linear in `1/log r`. Arithmetic of a fixed split prime (Galois
+transitivity, norms, heights) can make accidents *rare by a factor `log r`*, never by `r` per unit of excess. A rank
+drop by `j` at `𝔭` needs only one prime containing the size-`(ρ−j+1)` minors, and minor ideals give no decay in `j`.
+The factor `r^{−1}` per condition that §37's requirement needs can therefore only come from **Lang–Weil over a
+positive-dimensional parameter**. The supports form a zero-dimensional set, so that parameter must be the line (or the
+received word). This is why every route so far has come back to one statement about lines with large k-th moments.
+The moment hierarchy reads: orders 1–2 exact and prime-free (b); order 3 is the first place where the domain and the
+prime appear, with accidental density `≤ h̄/log r` (c); orders `> T_0` must be controlled by order-3 defect geometry
+amplified to `k` elements. That is the clique question of §36, now with a defined generator: **the order-3 defect
+hypergraph `𝓗_3 = {(E_1, E_2, E_3) : rank defect}`** and its higher cliques.
+
+**Next derivation.** Bound the size of a family of supports in which every triple is defective, using the classification
+shape from §33 (common involution / concurrency): a family whose triples are all concurrent-type has a common fixed
+structure (a Helly-type step from triples to the whole family), which would put it inside a fold stratum (MBR₀).
+
+## 39. Template from established proofs: the Guth–Katz pipeline on the secant arrangement `[D]`/`[C]`
+
+The wall of §38(d) is a worst-case bound for one line at one fixed prime, with no averaging. Established proofs that get
+worst-case bounds without averaging share one pipeline (Stepanov → Dvir → Guth–Katz):
+(1) an auxiliary polynomial vanishing to high order on the configuration; (2) rich objects lie in its zero set;
+(3) a structure theorem for what can lie in that zero set (Cayley–Salmon–Monge: a degree-`d` surface with more than
+`d(11d−24)` lines is ruled); (4) a combinatorial count inside the structure (reguli → Elekes–Sharir).
+
+Transplanted (steps 1–2 exist in `notes/POLYNOMIAL_METHOD_SECANT_BASE_LOCUS_20261118.md` §1; multiplicity form here):
+1. **Multiplicity base-locus lemma `[P]`.** If `F ∈ I_U^{(m)}` has degree `d < p` and `F|_ℓ ≢ 0`, then
+   `m·|Bad(ℓ)| ≤ d`. So lines outside `Bs(I^{(m)}_d)` have at most `d/m` bad challenges, giving `α̂(I_U)` as the bound off the
+   base locus. At `μ_8` (§261): `α̂ ≤ 48/7 ≈ 6.86` against the true maximum `6`. The method is nearly tight there, and the
+   drop below `d_0 = 7` is exactly what step 1 needs. At the prize `d < p` costs nothing (`p ≈ 2^255`).
+2. **Rich ⇒ base locus.** A line with more than `d/m` bad challenges lies in `V(F)` for every such `F`.
+3. **Base-locus structure theorem (the missing step) `[C]`.** *Every `F_p`-line in `Bs(I_U^{(m)})_d` at the Waldschmidt
+   degree is a fold line: its syndromes are constant on the fibres of some `x ↦ x^M`, with a bounded defect filter `K_R`.*
+   This is the analogue of Cayley–Salmon. It is a statement about one variety in characteristic `p > d`, with no
+   averaging and no adversary, and it is §38's rigidity/Helly step restated in polynomial language.
+4. **Count in the structure `[P]`** (§260): polyphase reduction and the census law.
+
+This pipeline handles the 1/r-per-condition problem by turning it into a degree count; no point counting is involved.
+The real question is whether `α̂(I_U) ≈ C(N,e)^{1/a}`, the size predicted in the 11-18 note §2 (first safe `a ≈ 8265`
+without multiplicities). §261's drop says multiplicities help on the smooth domain. Two complementary established
+templates:
+- **EKR / Hilton–Milner stability** for the combinatorial side of step 3: a large co-bad family is close to a star
+  (here: a fold stratum), and the second-largest non-star family is much smaller.
+- **Guruswami–Rudra / subspace designs** for step 4's shape: list in a low-dimensional structure, then pruning.
+
+GM-MDS / higher-order MDS genericity (Brakensiek–Gopi–Makam) is **not** a template: it needs generic domains (ledger).
+
+## 40. Step 1 of the pipeline: the auxiliary forms, a proved off-base-locus bound, and where rate ½ falls short `[P]`/`[D]`
+
+Notation: `H: F^N → F^D`, `w ↦ y = (Σ_x x^j w_x)_{j=1..D}`, `ker H = RS[k]`, `U = ∪_E P(Π_E)`,
+`L_{d,m} = (I_U^{(m)})_d`, `B = 2^{126.857}`, and `d < p` throughout.
+
+**(a) Pullback characterization `[P]`.** `H^{-1}(Π_E) = (coordinate plane on E) + ker H`. `F∘H` is constant along `ker H`,
+so its order along the coordinate plane equals its order along `Π_E`. Hence
+`I_U^{(m)} = F[y_1, …, y_D] ∩ I_Δ^{(m)}`, where `I_Δ^{(m)} = ∩_{|E|=e} (w_x : x ∉ E)^m` is the (monomial) symbolic power of the
+Stanley–Reisner ideal of the `(e−1)`-skeleton on `μ_N`. Explicitly: **`F ∈ I_U^{(m)}` iff every monomial `w^β` of `F∘H`
+has the sum of its `N − e` smallest exponents `≥ m`**. Membership in `F[y]` is `∂_c(F∘H) = 0` for all `c ∈ RS[k]`. So the
+symbolic powers of the secant arrangement are the code-invariant part of a monomial ideal. The smooth domain enters only
+through which invariant forms are balanced.
+
+**(b) Off-base-locus theorem `[P]`.** In coordinates adapted to `Π_E` (`e` tangent, `a` normal), order `m` along
+`Π_E` imposes `c_m = Σ_{i<m} C(a+i−1, i) C(e+d−i−1, d−i)` conditions. If `C(N, e)·c_m < C(D+d−1, d)`, then `L_{d,m} ≠ 0`. If
+`ℓ ⊄ Bs(L_{d,m})`, some `F` restricts to a nonzero binary form of degree `d` vanishing to order `m` at each bad point, so
+**`|Bad(ℓ)| ≤ d/m`**. With `d = δm`, `m → ∞`: `c_m/C(D+d−1,d) → P(Beta(a, e) < 1/δ) ≤ C(D−1, a) δ^{−a}` (the `a`-th order
+statistic of `D − 1` uniforms). Taking `δ = B`: **every line outside the base locus is safe once**
+`log₂C(N, e) + log₂C(D−1, a) < a·log₂B` (`notes/o026_scripts/foldkernel_20261123/adc.py`):
+
+| rate | `a_dc` | `a*` | `a_dc / a*` |
+|---|---|---|---|
+| ½ | 8771 | 8193 | 1.071 |
+| ¼ | 7265 | 8193 | 0.887 |
+| ⅛ | 4952 | 8193 | 0.604 |
+| 1/16 | 3123 | 4097 | 0.762 |
+
+(Without the normal-direction factor `C(D−1,a)`: 8265 / 6790 / 4594 / 2876, which is the 11-18 note's row 1.)
+
+**(c) Reading `[D]`.** At rates ¼, ⅛, 1/16, step 1 is already strong enough below the answer point. The attack lines at
+`a ∈ [a_dc, a*)` (fold lines with `> B` bad challenges) **must** lie in `Bs(L_{d,m})`, and at those rates the prize is
+exactly equivalent to:
+
+> **Base-locus structure (BLS) `[C]`.** For some admissible `(d, m)` with `d/m ≤ B`, every non-CA `F_r`-line in
+> `Bs(L_{d,m})` at `a ≥ a*` has at most `B` bad challenges.
+
+At rate ½ the dimension count falls short. At `a = a*` the union bound exceeds the space by
+`log₂C(N,e) + log₂C(D−1,a) − a log₂B = 69 918` bits. So `U^{(m)}` would have to impose `2^{69918}` times fewer independent
+conditions than `C(N,e)` independent planes would. Overlaps between planes (pairs: prime-free, §38b; triples and higher:
+the MDS(ℓ) defects of §§33–34; §261's drop) are the only source of such dependence. **The smooth domain therefore has to act
+twice, in opposite directions.** Its defects make conditions dependent, which creates more forms and helps step 1. Its
+fold lines enter the base locus, and step 3 must control them. Both are the same higher-order MDS structure.
+
+**(d) Rich-line absorption `[P]`.** Let `ℓ` have `b` bad challenges and `F ∈ L_{d,m}`. Each order-`i` directional derivative
+of `F` lies in `I_U^{(m−i)}` and has degree `d − i`. Restricted to `ℓ` it vanishes to order `m − i` at `b` points, so it is zero
+on `ℓ` whenever `b(m−i) > d − i`. Hence
+**`mult_ℓ F ≥ ⌈(bm − d)/(b − 1)⌉`**, and in particular `≥ m/2` once `b ≥ 2d/m`.
+So `L_{d,m} ⊂ I^{(m/2)}_{U ∪ R}`, where `R` is the set of lines with at least `2d/m` bad challenges. Rich lines are
+half-multiplicity members of the arrangement, and the base locus contains the iterated closure of `U` under "meets the
+current set in more than `δ'` points, counted with the current multiplicities". BLS is a statement about this closure.
+It is the Sylvester–Gallai/Cayley–Salmon-type step, and it no longer mentions polynomials.
+
+**(e) The tool that bounds the closure `[D]`.** In Guth–Katz, the rich lines are bounded because they would impose more
+conditions than the degree allows. Here that needs a lower bound on the conditions a family of lines imposes at order
+`m/2`. For generic lines that bound is Hartshorne–Hirschowitz (generic lines impose independent conditions). Rich lines
+are not generic, so the needed input is a Hartshorne–Hirschowitz-type bound for lines that meet `U` in many points.
+Rate ½ additionally needs an upper bound on the conditions `U^{(m)}` imposes (c). The two are dual Hilbert-function
+estimates for the same arrangement.
+
+## 41. Which frameworks can work: the pairwise barrier `[D]`
+
+By §38(b), every pairwise quantity (`dim Π_E ∩ Π_{E'}`, the second moment over lines, pair correlations of
+supports) is fixed by `|E ∩ E'|` and the MDS property. It is the same for every MDS code of the same parameters, every
+evaluation set and every prime. A framework that uses only pairwise data therefore sees only the minimum distance:
+Johnson/second moment, Delsarte LP, `L²`-Fourier, spectral graph bounds, and EKR-type pairwise intersection bounds.
+Distance-only list bounds stop at the Johnson radius `1 − √ρ`, and Johnson is tight for general codes of a given
+distance. The prize radius is `≈ 1 − ρ − 2^{−7}`, far beyond Johnson at every rate (½: `0.29` vs `≈ 0.49`). **So no
+pairwise framework can prove the prize, and none can see the smooth domain.** A proof must use order `≥ 3` data, which
+means the algebra of `μ_N`: interpolation/polynomial method (§§39–40), folding/subspace structure (Guruswami–Rudra,
+Guruswami–Wang), or the higher-order MDS rank conditions. Order-3 SDP hierarchies (Schrijver) see triples but only
+numerically and per instance. Known state of the art: plain RS beyond Johnson is proved only for random evaluation points
+(genericity) or after folding. The prize asks for plain RS on an explicit smooth domain close to capacity, which is beyond
+both.
+
+## 42. What would prove Goldbach and GRH, and what transfers: the prize is a Brun–Titchmarsh problem, not a Goldbach problem `[P]`/`[D]`/`[C]`
+
+Badness as a subspace count: `E` is bad at `z` iff `λ_E ∈ K_z = ker H(s_0 + z s_1)` (Hankel `a × (e+1)`, codim `a` in
+`F^{e+1}`). Fourier: `#{E : λ_E ∈ K} = q^{−a} Σ_{t ∈ K^⊥} S(t)`, `S(t) = Σ_E ψ(⟨t, λ_E⟩)`, `S(0) = C(N, e)`.
+
+**(a) Why the circle method cannot do it (the binary barrier) `[P]`/`[D]`.** Binary Goldbach is open because the minor-arc
+`L²` norm (Parseval) is as large as the main term. Ternary Goldbach closes because `∫|S|³ ≤ sup|S| · ∫|S|²` gives one extra
+saving. Here: Parseval over all `t ∈ F^{e+1}` gives `Σ_t |S(t)|² = q^{e+1} C(N, e)` (locators are distinct), so the rms
+size of `S` is `√C(N,e) = 2^{524190}`. Bounding the count by `B` through pointwise frequency bounds needs `|S(t)| ≤ B = 2^{127}`.
+That is far below square-root size. The expected count per challenge is `C(N,e) q^{−a} = 2^{−1.04·10^6} ≪ 1`, so the
+problem is an upper bound for a rare event, the regime where the circle method says nothing (it proves existence when the
+main term dominates). This is §21's `√q` wall, stated sharply.
+
+**(b) Vinogradov's Type II structure exists `[P]`, but it saves too little `[D]`.** Locators are multiplicative,
+`Λ_{E_1 ⊔ E_2} = Λ_{E_1} Λ_{E_2}`, so `⟨t, λ_E⟩ = λ_{E_1}^T Hank(t) λ_{E_2}`: a Hankel bilinear form. This is the analogue of
+the bilinear decomposition from Vaughan's identity. Cauchy–Schwarz over `E_1` and completion give
+`|S_II(t)|² ≤ |X| · q^{e_1+1} · #{(E_2, E_2') : λ_{E_2} − λ_{E_2'} ∈ ker Hank(t)}`. That is a collision count of
+locator differences, which is again a count of the same kind, one level down. If those collisions are equidistributed, the
+saving is `√C(N, e_1)` with `e_1 + 1 < log C(N,e)/log q ≈ 4111`, so at most `2^{19389}` per frequency against the needed
+`2^{5·10^5}`. Type II recursion does not cross the barrier.
+
+**(c) What is provable in analytic number theory is upper bounds with a constant loss `[D]`.** Asymptotics for binary
+problems (Goldbach, twin primes) are open. **Upper bounds of the right order are theorems.** Selberg's `Λ²` sieve gives
+Brun–Titchmarsh, `π(x+y) − π(x) ≤ (2 + o(1)) y / log y`, and the factor `2` is exactly the parity barrier. The prize is a
+safety statement, i.e. an **upper bound**. Its tolerance is a multiplicative constant: at rate ½ the true margin is
+`2^{1.77} ≈ 3.41` (§261b), at the others `2^{23}`–`2^{55}`. So **the prize needs Brun–Titchmarsh quality, not Goldbach
+quality**:
+
+> **(BT) `[C]`.** `max_{ℓ non-CA} |Bad(ℓ)| ≤ c_ρ · (fold census)` with `c_{1/2} < 3.41`.
+
+A parity-limited constant `2` would fit at rate ½ with about 0.77 bits to spare.
+
+**(d) The auxiliary-function methods are one family `[D]`.** Selberg's sieve majorizes an indicator by a square of a
+short linear combination. Bombieri–Stepanov proves RH for curves over `F_q` (the GRH that **is** a theorem, at a fixed
+`q`, worst-case, no averaging) with an auxiliary polynomial vanishing to high order at the rational points, and the
+constant `2g√q` comes from optimizing degree against multiplicity. §40's forms are exactly this: degree `d`, order `m`,
+bound `d/m` off the base locus. The number-field GRH proofs go through positivity (Weil explicit formula, Guinand–Weil).
+That positivity is archimedean and averaged over primes, so it does not transfer to a fixed prime (§1, §21). **The
+transferable proof of "GRH" is Bombieri–Stepanov, and its analogue is §§39–40.**
+
+**(e) The resulting target.** Combine (c) and (d): an auxiliary-form inequality whose loss is a constant factor, applied
+**on** the fold lines rather than off the base locus. Bombieri–Stepanov handles all rational points at once because
+the Frobenius graph is a curve. The analogue is to take the forms from the quotient arrangement `U' ⊂ P^{D/M−1}` (where
+fold lines are generic) and pull them back through the polyphase map. Then fold lines are counted by §40(b) **on the
+quotient**, and a constant-loss count there gives (BT) with `c` equal to the quotient's `d/m` divided by the quotient
+census. Next derivation: the off-base-locus bound for the quotient arrangement at the binding scale `M = 8192`
+(`N' = 128`, `D' = 64`, `e' = 62`, census `C(128, 62)`), where the quotient count is small enough to compute exactly.
+
+## 43. Linear sections of the vertex set: the section matroid, a tight recursion, and Ritt rigidity `[P]`/`[D]`/`[C]`
+
+Correction to §42(c): by `notes/CLOSING_PROOF_ASSEMBLY_20261018.md` §3 the clique layer is counted for every line (`[P]`,
+`C(128,63) = 2^{124.15}`). The open part (RB) allows `2^{126.62}` non-clique parameters, against a known extremal of
+`2^{124.1}` (twisted layer of the π-pencil). So the constant (BT) must reach on the non-clique layer is `≈ 5.7`; the whole
+answer point has `2^{1.77} ≈ 3.41`.
+
+Setting (§2 items 1–4 of this note): `V = V_{N,e} ⊂ P^e` is the set of split locators. It is the set of vertices of the
+arrangement of the `N` hyperplanes `H_α = {Λ : Λ(α) = 0}`, `α ∈ μ_N`. Bad challenges come from `V ∩ W_ℓ`.
+
+**(a) Section matroid `[P]`.** For a linear subspace `S ⊂ P^e` of dimension `s`, let `M_S` be the matroid on `μ_N` of the
+evaluation functionals `ev_α|_S` (rank `≤ s + 1`). A member `Λ ∈ S` vanishes exactly on a hyperplane (rank-`s` flat) of
+`M_S`. Every member has at most `e` roots, so every hyperplane has at most `e` elements, and
+**`V ∩ S` = the hyperplanes of `M_S` with exactly `e` elements.** Base points of `S` are the loops of `M_S`. The forcing
+closure "`Λ ∈ S`, `Λ(x) = 0` ⇒ `Λ(y) = 0`" is the matroid closure.
+
+**(b) Section recursion `[P]` (any field).** Double-count pairs (vertex, root): `e·|V ∩ S| = Σ_x |V ∩ S ∩ H_x|`, and
+`S ∩ H_x` is an `(s−1)`-section of the arrangement with `t_x ≥ 1` more base points. Hence
+`|V ∩ S| ≤ max over base-point sequences ∏_{i<s} (N − T_i)/(e − T_i)`, with `T_i` the cumulative base degree.
+Without forced base points (`T_i = i`) this is `C(N, s)/C(e, s)`, a Steiner-system bound. Tightness:
+- flats `Λ_T · P^{e−t}` (`s = e − t`): `C(N − t, e − t)`, **equal**;
+- fold sections `Fix(μ_M) = span{x^{jM}}` (`s = e/M`, each cut forces a full coset, `T_i = iM`):
+  `∏ (N/M − i)/(e/M − i) = C(N/M, e/M)`, **equal**.
+
+So the recursion is exact on both kinds of known rich section. **Richness of a section is the size of its forcing
+closures**: one root forcing `M` roots is precisely the fold.
+
+**(c) Pencil lemma `[P]` (any field).** For a line `S = ⟨f, g⟩` with `gcd = h`, `deg h = t`, the vertices of `S` are
+`h·(fibres of φ = f/g)`. Distinct fibres are disjoint subsets of `μ_N ∖ Z(h)` of size `e − t`, so
+**`|V ∩ S| ≤ (N − t)/(e − t)`, with equality iff `μ_N ∖ Z(h)` is a union of full fibres of a rational map of degree
+`e − t`.**
+
+**(d) The equality cases are a Ritt-theory question `[D]`/`[C]`.** In characteristic 0, the rational maps `φ` with
+`φ^{−1}(Z) = μ_N` for a finite set `Z` include `x^M`, Möbius conjugates by the stabilizer of `μ_N`, and the dihedral
+invariants `x^M + ζ x^{−M}`. Degree 2 gives exactly the involutions of `D_N` (rotation by `−1`, reflections
+`x ↦ ζ/x`), which matches the order-3 defect classification ("common involution", §33) and the transport conjecture
+(rich bad sets are Möbius images of domain points, §32). `[C]` **Ritt rigidity:** every such `φ` factors through a
+finite subgroup of `PGL_2` stabilizing `μ_N` (cyclic or dihedral), composed with `x^M`. This is the classification of
+rational maps with a prescribed full preimage. The relevant tools are Ritt's decomposition theory and its modern
+versions on shared preimages; over `F_r`, additional maps are the accidental part. The bound in (c) itself is
+field-independent; the prime only decides which pencils attain it.
+
+**(e) The same recursion on challenges `[P]`, and its loss `[D]`.** For `x ∈ μ_N`, the supports through `x` give the
+shortened problem `(N−1, D−1, e−1, a)` on the line `ℓ_x` (`s'_j = s_{j+1} − x s_j`). Every bad challenge has a support with
+`e` points, so `Σ_x |Bad(ℓ_x)| ≥ e·|Bad(ℓ)|`, and
+**`|Bad(ℓ)| ≤ (N/e) · max_x |Bad(ℓ_x)|`**, iterated: `|Bad(ℓ)| ≤ [C(N, j)/C(e, j)] · max |Bad(ℓ_{x_1…x_j})|`.
+On a fold line, shortening at `x` forces the whole coset, so the factors are `(N/M − i)/(e/M − i)` and the recursion is
+exact (it reproduces the census, as in (b)). On a generic line nothing is forced, and each step loses
+`N/e ≈ 2` at rate ½. **So the recursion is tight exactly when forcing closures are large. Proving (BT) means showing that
+lines without large forcing closures lose at most a constant factor overall.** That is a stability statement: lines
+whose recursion is nearly tight are nearly fold lines. It is the Hilton–Milner-type step of §39, now with an explicit
+potential function.
+
+**Next.** Define the forcing profile of a line, `(t_1, t_2, …)` = the base points created by successive shortenings
+along a bad support. Derive the exact identity `|Bad(ℓ)| = Σ_{supports} 1/(fibre)`, weighted along the recursion tree,
+then bound the contribution of low-forcing branches.
+
+## 44. Graphs, posets, Delaunay, uncrossing, metric geometries, entropy: what each contributes `[P]`/`[D]`/`[C]`
+
+**(a) Bipartite incidence and strong antichains `[P]`: the pairwise lemma, and why it is Johnson.** The support–challenge
+incidence graph of a line is a disjoint union of stars (one challenge per support). Take supports `E, E'` with
+distinct challenges `z ≠ z'`. If `|E ∪ E'| ≤ D`, then `ℓ = ⟨s(z), s(z')⟩ ⊂ Π_E + Π_{E'} = Π_{E∪E'}` (MDS), so the line is
+`F`-local (`F = E ∪ E'`, words supported on `F`, syndromes injective). Each coordinate of `u_F + z v_F` vanishes for at most
+one `z`, so `|Bad| ≤ ⌊f/(f−e)⌋ ≤ e + 1` (the local window lemma; `f > e` since otherwise CA). Hence, **on any line
+with more than `e + 1` bad challenges (`e + 1 ≈ 2^{19} ≪ B`), supports of distinct challenges satisfy
+`|E ∩ E'| ≤ e − a − 1`**: one support per challenge is a constant-weight code
+of distance `2(a+1)`. Its Johnson/packing bound is `C(N, e−a)/C(e, a)`, the same as the recursion of §43(e) and trivial
+at the prize (`≈ 2^{10^6}`). This is §41's pairwise barrier again. Antichain, Sperner/LYM, König and intersecting-family
+methods see only this layer.
+
+**(b) Delaunay `[D]`: μ_N is the maximally degenerate configuration, and the Delaunay lemma is the local-to-global
+template.**
+- Delaunay is unique iff no 4 points are cocircular. `μ_N` lies on one circle, so every triangulation of the `N`-gon is
+  Delaunay (Catalan many) and the Delaunay subdivision is the single `N`-gon cell. A random domain has a unique
+  triangulation. This is the same dichotomy as smooth versus random domain for MDS(ℓ) defects. The InCircle test is a
+  determinant on 4 points that vanishes identically on `μ_N`; the order-3 defect test (§33, concurrent diagonals) is a
+  determinant on 6 points that vanishes on special triples.
+- The transferable theorem is the **Delaunay lemma**: a triangulation that is locally Delaunay on every edge (a 4-point
+  condition) is globally Delaunay. The proof lifts to the paraboloid and uses local convexity ⇒ global convexity, and
+  Lawson's flips converge to it by a monotone potential. This is exactly the shape of the missing step: *a family whose
+  triples are all fold-defective is globally fold-structured* (§38 next, §43 stability). The tool there is convexity,
+  which exists only at the archimedean place. So the Delaunay route can prove the characteristic-0 structure (MBR₀, μ_N
+  on the unit circle of `C`). It cannot by itself handle `𝔭`.
+- The combinatorial version of flips is **shifting/compression** (EKR, Kruskal–Katona): moves that never decrease the
+  objective and terminate at a canonical, here fold, family. `[C]` A compression on lines that does not decrease `|Bad|`
+  and ends at a fold line would prove (BT) with constant `1`. No candidate compression is known; the natural averaging
+  over `μ_M` does not obviously preserve badness.
+
+**(c) Dijoins, uncrossing, laminar families `[C]`.** Lucchesi–Younger (min dijoin = max disjoint dicuts) and
+Edmonds–Giles are proved by **uncrossing**: tight sets closed under `∩, ∪` can be replaced by a laminar family. The fold
+has exactly this shape. The cosets `x·μ_{2^j}` form a laminar family (the dyadic tree), and the rich flats of §43's
+section matroids on fold sections are unions of its blocks. `[C]` **Laminarity conjecture:** the forcing closures of rich
+sections of `V_{N,e}` are closed under uncrossing. Matroid rank is submodular, which is the input uncrossing needs, so
+they then form a laminar family. Every laminar family of `μ_N` invariant under rotation by a subgroup is a coset tree.
+That would be the rigidity step in polyhedral-combinatorics form, and it does not depend on the field. Woodall's
+conjecture (the dual min-max) is open, so this is a template, not a black box.
+
+**(d) Euclidean / Hilbert / Riemannian / Crofton `[D]`.** These are archimedean. Crofton's formula (average intersections
+of a random line with a variety = degree) is the average-case statement; over `F_r` its analogue is Lang–Weil, which
+§38(d) showed is the only source of the `1/r` per condition. Hilbert-metric contraction (Birkhoff, Perron–Frobenius) and
+Fubini–Study geometry need positivity, and positivity at `𝔭` is lost (`r ≡ 1 mod 4`, §R2). All of them can serve MBR₀;
+none sees the fixed prime.
+
+**(e) Self-duality `[D]`.** Rate ½ is the isodual point (`RS^⊥` is a twist of `RS`, the corpus's isoduality notes). It is
+also the rate with the thinnest margin (`1.77` bits) and the only rate where the dimension count of §40 fails. Projective
+duality sends secant planes `Π_E` to flats `Λ_E·P^{a−1}` of the dual hyperplane arrangement (Gale duality, the dual
+matroid of the earlier sections). At rate ½ the primal and dual pictures have the same dimensions, so neither side has
+spare room. A coincidence of numbers, recorded `[D]`.
+
+**(f) Information theory: Shearer's lemma `[C]`.** Entropy inequalities over coverings (Shearer) are **not** pairwise. They
+use all orders through projections, and they are tight on product families, which is the shape of the fold census
+(`C(N/M, e/M)` = entropy of coset choices). Candidate: with `Z` uniform on `Bad(ℓ)` and `E(Z)` a chosen support,
+`log|Bad| = H(Z) ≤ Σ_c` (projections of `E` to the polyphase components), with equality on fold lines. This would be an
+order-unrestricted inequality that is tight at the census. Shearer and projection inequalities are the information-theory
+tools that cross the pairwise barrier.
+
+**Summary of the map.** Pairwise frameworks (antichains, König, Johnson, LP, `L²`) stop at Johnson. Archimedean
+geometries (Euclidean, Delaunay, Hilbert, Riemannian) can prove the characteristic-0 structure. The tools with a
+field-free chance at the rigidity step are uncrossing/laminarity (c), compression (b), Shearer (f) and Ritt rigidity
+(§43d), together with the polynomial method (§§39–40) for the counting.
+
+## 45. Direct test of the unlocking assumption at its smallest instance: pencil rigidity, structured and prime parts `[T]`/`[D]`/`[C]`
+
+Banked as round note §262, harness `experiments/o026zzzf_pencil_rigidity.py` (8 s). Scratch:
+`notes/o026_scripts/foldkernel_20261123/pencil/` (`pencils.py`, `glass.py`, `involutions.py`, `glass16.log`, `involutions.log`).
+
+**Assumption tested.** (i) Structured part: sections of `V_{N,e}` with many vertices come only from cyclic/dihedral
+structure. (ii) Prime part: accidents at a split prime are rare. The smallest instance is pencils (§43c), tested
+exhaustively.
+
+**Findings `[T]`.**
+- *Structured.* At the characteristic-0 references (two primes near `2^{30}`, identical profiles), the extremal pencils
+  are the dihedral involutions. For `N = 16`, `e = 2`: 9 pencils with `V = 8` (`x ↦ −x` and 8 fixed-point-free reflections)
+  and 8 with `V = 7`. The next level is Frégier-concurrent chord triples (`V = 3`: 544), i.e. §33's order-3 defects. For
+  `N = 32, 64, 128`, the largest non-dihedral involution meets `μ_N` in 6 points: no four diagonals of the regular
+  `2^k`-gon are concurrent away from the centre (Poonen–Rubinstein). The pencil lemma bound is attained (`e = 4`: `V = 4`
+  at `t = 0`, `V = 7` at `t = 2`). The involutions stabilizing `μ_N` are exactly the dihedral ones at every tested prime.
+- *Prime part, by fibre size `L`.* For `L = 2`, accidents occur only at `p = 97, 193`. At all 12 split primes from 257 to
+  65537 there are none, while glass predicts about `10^4` incidences (56–112 orbit events). Accidents are far rarer than
+  `1/p` per condition. For `L = 3`, accidents occur at exactly 353 and 449 (one orbit each), against about 3.6 predicted
+  orbit events: consistent with glass. Involutions at small primes (`p = 7681`): the accidental maximum is 6/10/18 for
+  `N = 32/64/128`, below `N^{2/3}` (10.1/16/25.4) and far below the structured `N`.
+
+**Reading `[D]`.** Accidents at `p` are governed by `p` dividing the norm of the defining cyclotomic integer.
+Low-height conditions (`L = 2`: short sums of roots of unity) have few bad primes. Higher-height conditions (`L = 3`)
+look glass-like. Neither regime produces accidental structure near the structured maximum. The mechanism that handles
+both parts at once is the **fibre-incidence curve** `C_φ = {φ(x) = φ(y)} ⊂ P^1 × P^1`:
+- its torsion-coset components (`y = ζx`, `xy = ζ`) are exactly the rotations/reflections fixing `φ` (structured part,
+  `N` points each);
+- every other component has at most `c(deg)·N^{2/3}` points on `μ_N × μ_N`, by Stepanov's method (Garcia–Voloch,
+  Heath-Brown–Konyagin, Corvaja–Zannier JEMS 2013, Konyagin–Shparlinski–Vyugin), at **any fixed prime** with
+  `N < p^{3/4}` (prize: `2^{20} < 2^{191}`).
+This is a characteristic-`p` Manin–Mumford dichotomy made effective by Stepanov for small subgroups: torsion cosets give
+structure, everything else is bounded polynomially. For pencils of bounded degree it gives
+`V − 2 ≤ [N(|Γ_φ| − 1) + c_L N^{2/3}]/(L(L−1))`, `Γ_φ` = the symmetry group of `φ` in the torus-coset sense. Equality
+(`V − 2 ≈ N/L`) forces `|Γ_φ| = L`, i.e. `φ` is a quotient map by a cyclic or dihedral group (Lüroth): **Ritt rigidity
+(§43d) up to an `N^{2/3}` error**, with the constant of the cited bound (hypotheses not re-verified here).
+
+**Limit `[D]`.** The Stepanov/Corvaja–Zannier constants grow at least like `deg²`. The prize's rich sections have degree
+`e ≈ N/2` and dimension `s ≈ 62`. For an `s`-section `S` the analogue is the forcing correspondence
+`Z_S = {(x, y) : ev_x ∥ ev_y on S}` (§43a; parallel classes of `M_S`). Its torsion-coset components are exactly the fold
+symmetries of `S` (`S ⊂ x^c · span{x^{jM}}`), the structured part again. **The unlocking assumption is a degree-uniform
+version** `[C]`: the non-coset part of `Z_S` has `o(N)` points per `x` uniformly in the degree. Then the section
+recursion of §43(b) is tight only through fold/dihedral forcing, and the shortening recursion (§43e) has a stability
+theorem.
+
+## 46. Measure theory: the census as an outer measure, and the dyadic covering lemma `[P]`/`[D]`/`[C]`
+
+**(a) Carathéodory `[D]`.** The fold strata (supports `π_M^{−1}(I) ∖ R` at every dyadic scale `M`, with the defect filter)
+form a semiring-like generating family with premeasure "census of the stratum on a line". The induced outer measure is
+`μ*(Bad(ℓ)) = inf { Σ census(S_i) : Bad(ℓ) ⊂ ∪ z(S_i) }`. The census law is the value of this outer measure on the
+generators. (BT) says the counting measure of `Bad(ℓ)` is at most a constant times its fold outer measure. Carathéodory
+measurability (`μ*(T) = μ*(T ∩ A) + μ*(T ∖ A)`) fails exactly for bad sets that cut strata in non-fold ways, which are the
+accidental and twisted parts.
+
+**(b) Dyadic covering lemma `[P]`.** The cosets `x·μ_{2^j}` are nested or disjoint (laminar), like dyadic cubes. Hence
+any family of fold strata indexed by cosets has a disjoint maximal subfamily with the same union (Calderón–Zygmund
+selection), and covering costs **no constant**: the coset-indexed part of `μ*` is additive. For balls in `R^n`, Vitali
+loses `5^n` and Besicovitch a dimensional constant. Here the **reflections** `x ↦ ζ/x` (the dihedral, non-laminar
+part) are the only generators that cross the coset tree.
+`[C]` **Reading:** the constant in (BT) is the Besicovitch-type overlap constant of the reflection strata against the
+coset tree. That matches where the corpus places the open part: the twisted layer of the π-pencil (`1.94·C_1`, a
+reflection twist), with allowance `≈ 5.7`. A Besicovitch-type lemma for dihedral strata on `μ_N` with constant `< 5.7`
+would turn (BT)'s structural content into a covering statement.
+
+**(c) Geometric measure theory `[D]`.** The finite-field analogue of GMT is the polynomial method (Dvir's Kakeya), which
+is §§39–40. The coarea/slicing formula `Σ_z |fibre(z)| = #incidences` is the moment identity of §37 at `k = 1`.
+Rectifiability (structure of sets with large density) is the analogue of rigidity: rich sets are "rectifiable", i.e. lie
+on fold strata. Lebesgue covering dimension (order of covers) becomes the overlap order of strata, which is 1 on the
+laminar part.
+
+**(d) Wiener process information rate `[D]`.** Rate-distortion (`R(D)` of Brownian motion) is a covering-number
+statement. The coding-theory dual is list decoding: `log|Bad|` is the entropy budget of the bad set (`126.86` bits), and
+the census is a product entropy (Shearer, §44f). No direct transfer from the Wiener rate beyond this dictionary.
+
+## 47. Ruling compression: the fold kernels as an exact, lossless recursion on bad challenges `[P]`/`[D]`/`[C]`
+
+**(a) Two fold kernels, one decomposition `[P]`.**
+- *Rotation fold* `π(x) = x²`: `w_e(y) = (w(x) + w(−x))/2`, `w_o(y) = (w(x) − w(−x))/(2x)`, `y = x²`. Then
+  `RS_k(μ_N) ≅ RS_{k/2}(μ_{N/2})²` (`k` even), and an error supported on `E` has both components supported on `π(E)`.
+- *Reflection fold* `t = x + ζ/x`: the centred code `x^{−(k−1)/2}·RS_k` (a coordinate scaling, so the same Hamming
+  geometry and the same MCA) is invariant under `x ↦ ζ/x`. It splits into symmetric `g(t)` (degree `≤ (k−1)/2`) and
+  antisymmetric `(x − ζ/x)h(t)` parts on the Dickson domain `T_ζ = {x + ζ/x}`. Further folds are Chebyshev doublings
+  `t ↦ t² − 2ζ` (the Circle-STARK tower). Errors again project to supports `π(E)`.
+Both kernels are "a code that is a direct sum of two half-length codes on the quotient, with errors projecting to the
+image support". Everything below uses only that, so it holds verbatim for both.
+
+**(b) Single and double fibres.** For a support `E` at level `N`, `n_2` = fibres `{x, σx}` inside `E`, `n_1` = fibres
+meeting `E` once. `e = n_1 + 2n_2`, `e' := |π(E)| = n_1 + n_2 = (e + n_1)/2`, and the folded excess
+`a' = D/2 − e' = (a − n_1)/2`. **Each single fibre costs half a unit of folded excess.**
+
+**(c) Ruling compression lemma `[P]`.** Let `ℓ = {u + zv}` be non-CA, `z` bad with support `E(z)`, `F(z) = π(E(z))`, and
+let `m_z = span{syn w_e(z), syn w_o(z)}` (level-`N/2` syndromes). Then `m_z ⊂ Π'_{F(z)}`. If two bad `z ≠ z'` have the
+same `F`, then `syn u_e, syn v_e, syn u_o, syn v_o ∈ Π'_F`, so `u, v` have errors on `T = π^{−1}(F)` with
+`|T| = e + n_1 ≤ D`. All supports `E(z) ⊂ T`, and by uniqueness of `T`-supported representations each bad `z` needs `n_1`
+zeros of `ε_u + zε_v` on `T`. Hence such a "full" `F` carries at most `⌊(e+n_1)/n_1⌋` challenges, and `n_1 = 0` would be
+CA. So **`z ↦ F(z)` is injective on `Bad_{n_1}(ℓ)` except on full `F`, each of which carries at most `(e+n_1)/n_1`.**
+In particular, the `M·66` removed-point choices of the binding family share one challenge (closing assembly F6): this is
+injectivity, not a coincidence.
+
+**(d) Rank dichotomy at one level `[P]`.** Either
+- **rank 1** (carrier or twisted carrier): `syn w_o(z) = c·syn w_e(z)` for all `z`, with `c` constant (a pencil identity
+  forces `c` constant). Then `e_o − c e_e ∈ RS_{k/2}` has support `≤ e' ≤ D/2 <` distance, so `e_o = c e_e` on every fibre.
+  A single error at `x` has `e_o/e_e = ±1/x`, so **all singles lie in the one fibre `y = c^{−2}`: `n_1 ≤ 1`**
+  (`n_1 = 0` if `c ∈ {0, ∞}`); or
+- **rank 2** for all but at most 2 challenges (the `2×2` minors are quadratic in `z`). Then each bad `z` needs **two**
+  syndrome vectors in `Π'_{F(z)}`: the level-`N/2` problem for the 2-interleaved line `(ℓ_e, ℓ_o)`, at excess
+  `(a − n_1)/2`.
+
+**(e) The recursion and its fixed point `[P]`/`[D]`.** Iterating (c)–(d) along rotation folds gives a profile
+`(n_1^{(1)}, n_1^{(2)}, …)` with `a_{j+1} = (a_j − n_1^{(j)})/2`, `e_{j+1} = (e_j + n_1^{(j)})/2`. On rank-1 levels
+`n_1 ≤ 1`, and singles cost nothing beyond the excess they consume. At `a* = 8193` the profile `(1, 0, 0, …)` gives
+`8193 → 4096 → … → 1` after 13 folds: level `N/8192 = 128`, `D' = 64`, `e' = 63`, excess 1, so zero conditions per support
+and the count is `C(128, 63) = 2^{124.15}`. **This is the proved clique layer (closing assembly 3.2), produced by the
+recursion with no `q` and no union-bound loss.** Any profile with `n_1 ≥ 2` at some level must be rank 2 there (d), which
+costs a second full syndrome condition at that level.
+
+**(f) What this technique proves and what is left.**
+- Proved: the census structure (rotation strata, the defect point, challenge sharing) is forced level by level: rank-1
+  levels admit at most one single, located at `c^{−2}`, and supports compress injectively.
+- Left `[C]`: **interleaved richness**. At a rank-2 level, bound the number of `F` with
+  `span{syn w_e(z), syn w_o(z)} ⊂ Π'_F` for a 2-interleaved line. That is the same problem with two simultaneous
+  conditions per support, and correlated-agreement results for interleaved RS suggest it is no richer than one
+  condition at the same excess. If interleaved richness `≤` rank-1 richness at excess `(a − n_1)/2 + (a − n_1)/2`, the
+  recursion closes. The reflection kernel gives a second family of paths. Its crossing with the rotation tree is the
+  non-laminar overlap of §46, which is where the (BT) constant (the twisted layer, `1.94·C_1`) should come from.
+
+**(g) Test and correction `[T]`/`[X]`** (`notes/o026_scripts/foldkernel_20261123/ruling/dichotomy.py`; singles counted on
+the true error support, since supersets of a small support also pass the rank-one test).
+- Twisted carriers, `N = 16`, `(k, e, p) = (8, 5, 17), (8, 6, 17), (6, 7, 97), (8, 5, 97)`: every bad support with
+  `n_1 ≤ a` has `n_1 ∈ {0, 1}`, with the single in the fibre `y = c^{−2}`, in 1 168 bad pairs with zero exceptions.
+  Generic lines show `n_1 = 2, 3, …` freely.
+- `[X]` (c)–(d) as written assumed `n_1 ≤ a`. They hold **exactly for foldable supports**, `n_1 ≤ a`
+  (equivalently `e' ≤ D/2`, so `e' <` the distance `D/2 + 1` of the folded code, and `|T| = e + n_1 ≤ D`). Every exception
+  in the test has `n_1 > a`: supports made mostly of single fibres, whose folded radius `e' > D/2` is beyond the folded
+  code's distance. There `a' = (a − n_1)/2 < 0`, and the fold carries no information.
+- **So the technique splits the bad set cleanly**: foldable supports (`n_1 ≤ a`), handled by ruling compression and the
+  rank dichotomy, which reproduce the census; and **spread supports** (`n_1 > a` at the first fold: at most one error in
+  all but `(e − n_1)/2 < (e − a)/2` fibres), on which the fold is blind. The spread part is where a second tool must act.
+  Spread errors are the regime where `x ↦ −x` gives no help, and §40's off-base-locus count or the glass count would
+  apply if spread supports cannot be rich. `[C]` *Spread supports contribute at most `poly(N)` bad challenges on any
+  line*: the natural statement to test next, at the horizon, by counting bad pairs with `n_1 > a` on the richest lines.
+
+## 48. Geometric analysis (Monge–Ampère, Calabi–Yau): what transfers is the proof architecture `[D]`/`[C]`
+
+**(a) Yau's architecture.** The continuity method proves existence at `t = 1` by connecting it to a known solution at
+`t = 0`. *Openness* (the linearized operator is invertible, so solutions persist under perturbation) plus *closedness*
+(a priori `C^0, C^2, C^{2,α}` estimates uniform in `t`) gives existence. The hard step is the `C^0` estimate.
+Transfer to §47, where the fold recursion is a discrete continuity method in the scale `N → N/2 → … → N/M`:
+- *start*: the bottom level `N/M = 128`, excess 1, where the count is the exact binomial `C(128, 63)`;
+- *openness* `[P]`: the rank dichotomy (§47d) and ruling compression (§47c) carry foldable bad sets injectively from one
+  level to the next, with no loss;
+- *closedness* `[C]`: **the a priori estimate is the uniform bound on spread supports** (`n_1 > a`, §47g), at every level
+  and uniform in `N`. This is the analogue of Yau's `C^0` estimate, and it is the step that is open.
+
+**(b) Stability ↔ canonical objects (Hitchin–Kobayashi, Donaldson–Uhlenbeck–Yau, Kempf–Ness).** The algebraic side here
+is the Kronecker splitting of the kernel bundle `K_ℓ` of the Hankel pencil (§R1). The analogy fails in its naive form.
+§18 tested it: unbalanced (Harder–Narasimhan-unstable) lines are **capped** (never above 8 at the horizon), so rich lines
+are **balanced** (semistable). Richness is not instability. It lives on the semistable locus, where it is decided by the
+discrete structure (fold forcing), not the slope filtration. A Kempf–Ness/Hilbert–Mumford criterion would need a reductive
+group preserving `U`. Only the finite group `μ_N ⋊ (Z/N)^*` (with the dihedral reflections) does, and for finite groups
+the criterion reduces to fixed points (fold lines are `μ_M`-fixed in `G(2, D)`), which is the census already.
+
+**(c) Monge–Ampère / optimal transport.** Discrete Monge–Ampère measures are mixed volumes (Bernstein–Kushnirenko), and
+Bernstein's bound on isolated roots holds for every coefficient choice, so it is a worst-case tool. The square
+subsystem of the bad condition (`e+1` power-sum equations, `e` equations `x_i^N = 1`, unknowns `c_i, x_i, z`) has mixed
+volume `≳ N^e·e!`, which is the trivial count. The `a − 1` surplus equations, where all the content is, are invisible to
+mixed volume. Kantorovich duality is LP duality: pairwise, and so behind the barrier of §41 unless multi-marginal
+(`k`-tuples), which is the moment hierarchy of §§37–38.
+
+**(d) Maximum principle.** `|BadSupp(ℓ)|` is the Radon transform of `1_U` over lines. Mean-value and spectral arguments
+on the Grassmann graph control it only in `L²` (Parseval): pairwise again.
+
+**Net.** No analytic estimate transfers to a fixed prime. The **architecture** transfers and sharpens the target: §47's
+recursion is the continuity method with openness proved, and the missing a priori estimate is one explicit statement
+about spread supports.
+
+## 49. Eliminate the adversary: the prize as torsion points on a universal variety (Manin–Mumford / Tate–Voloch) `[P]`/`[D]`/`[C]`
+
+**The guiding idea.** Every difficulty so far comes from one source: the line is adversarial and lives over `F_r`, where
+no positivity, averaging or lifting is available (§§1, 21, 38). The classical remedy for "∃ an object" is to eliminate
+it. The domain points are then left as the only variables, and they are **torsion points**. Their arithmetic is what
+Manin–Mumford theory is about.
+
+**(a) Elimination `[P]`.** For supports `𝓕 = (E_1, …, E_B)`, let `Z_B ⊂ G_m^{eB}` be the set of configurations of points
+`(x_{i,j})` for which the planes `Π_{E_i} = span{h_x : x ∈ E_i}` have a common transversal line. It is the image of the
+incidence correspondence under a proper map (`G(2, D)` is projective), so it is closed, and it is **defined over `Z`**:
+the `h_x` are monomial vectors, independent of the line, the code and the prime. Then
+`max_ℓ |Bad(ℓ)| ≥ B` (with distinct challenges and no CA, open conditions)
+`⟹ ∃ 𝓕 ⊂ C(μ_N, e)^B` with `config(𝓕) ∈ Z_B(F_r)` and an `F_r`-rational transversal.
+The adversary is gone. What remains is **`μ_N`-points (torsion points) of one universal integral variety, reduced mod 𝔭**,
+plus a rationality condition (the transversal locus `S_𝓕` is an `F_r`-scheme; Frobenius can only remove points).
+
+**(b) Characteristic 0 is Manin–Mumford for tori `[P]`/`[C]`.** Laurent's theorem: the torsion points of a subvariety of
+`G_m^n` lie in finitely many torsion cosets contained in it. A torsion coset is a system of multiplicative relations
+`∏ x^{m} = ζ`, and on `μ_N` the relations that matter are `x' = ζx` (rotation), `x'x = ζ` (reflection) and
+`x^M = x'^M` (fold). **So in characteristic 0, every rich family lies on a torsion coset of `Z_B`, i.e. it is
+multiplicatively structured.** This is the conceptual proof route for MBR₀: the census counts `μ_N`-points on the maximal
+torsion cosets of `Z_B`. `[C]`: those maximal cosets are the fold/dihedral families of §§23, 43, 47. Laurent's finiteness
+is ineffective in `n = eB`; MBR₀ needs the coset list, not just finiteness.
+
+**(c) The prime part is 𝔭-adic proximity of torsion points `[D]`.** `μ_N(F_r)` lifts uniquely (Teichmüller) to
+`μ_N ⊂ Z_r`. An accidental configuration is a torsion point `P ∉ Z_B(C)` whose defining integers `Φ(P) ∈ Z[ζ_N]` lie
+in `𝔭`, i.e. `P` is `𝔭`-adically within `r^{−1}` of `Z_B`. This is the setting of the **Tate–Voloch conjecture**
+(torsion points off `X` stay `p`-adically bounded away from `X`), proved by Tate–Voloch for **tori** with fixed linear
+forms (*Linear forms in p-adic roots of unity*, 1996) and by Scanlon for ordinary abelian varieties. At a fixed prime and
+growing `N`, the right quantitative invariant is the **sparsity of the ideal 𝔭**:
+`s(𝔭) = min{#terms of α ∈ 𝔭 ⊂ Z[ζ_N] : α ≠ 0, small coefficients}`.
+A relation with fewer than `s(𝔭)` terms vanishes mod `𝔭` only if it vanishes in characteristic 0. Gaussian heuristic
+(`C(φ(N), s)·(2A+1)^s ≈ r`): **`s(𝔭) ≈ 14–15` at the prize** (`φ(N) = 2^{19}`, `r = 2^{254.86}`, `A ≤ 4`); about 3 at
+`p = 257, 7681` for `φ(N) = 8, 32`; all 8 terms at `p = 65537`, `φ(N) = 8`.
+
+**(d) This explains the pencil census `[D]`.** Fibre-size-2 coincidences (one Möbius involution meeting `μ_N` in three
+pairs) are short relations; above the tiny primes they never vanish accidentally, far below glass (§45). Fibre-size-3
+coincidences are longer relations and look glass-like. The (★′) certificate run (closing assembly 2.4) was exactly a
+proof that a specific lattice of relations (rank 84) has no short vectors in `𝔭`. **The prime part is the geometry of
+numbers of `𝔭` restricted to the relations the structure produces.**
+
+**(e) The proof this points to (Pila–Zannier shape) `[C]`.**
+1. *Structure* (char 0, (b)): rich families lie on torsion cosets of `Z_B`. Count `μ_N`-points on them; this gives the census.
+2. *Arithmetic* ((c)): a rich family off the torsion cosets needs its defining relation `Φ(P)` in `𝔭`. Reduce `Φ` along
+   the forcing/section structure of §43 to its **shortest form**, the relation in the fewest roots of unity. Relations
+   shorter than `s(𝔭) ≈ 14` cannot be accidental. Longer ones are rare by Galois averaging (§38c), because their
+   conjugates `σ_t(P)` give accidents at every `𝔭_t` with the same count.
+3. *Counting*: the number of configurations whose shortest relation has length `≥ s(𝔭)`, weighted by the Galois bound.
+The single quantitative question is then: **how short are the relations that a non-coset rich family forces?**
+Pairs force none (MDS, §38b). Concurrent triples force a few-term relation. The Helly/forcing step (§43) should show
+that large non-coset families force many independent short relations, and these are excluded below `s(𝔭)`. This is the
+precise sense in which "structured part" and "prime part" are one problem: both are about the multiplicative relations
+among roots of unity that a configuration forces. In characteristic 0 these are classified (Lam–Leung / Conway–Jones
+vanishing sums, Laurent). At `𝔭`, the only new relations are long (`≥ s(𝔭)` terms).
+
+## 50. The "normal" proof: shape, the dihedral-index conjecture, and the one estimate `[P]`/`[T]`/`[C]`
+
+**What a normal proof must look like `[D]`.** The constraints established in §§38–49 are:
+(i) it must use order `≥ 3` data, since pairwise frameworks stop at Johnson (§41);
+(ii) it must be sharp to within a factor `2^{1.77}` at rate ½, so it has to produce the census, not bound it loosely;
+(iii) it must use the fold, since every extremal family is a fold family;
+(iv) the prime may enter only through "`q` is huge", since accidents are long relations (§49).
+The proof template in coding theory that meets (i)–(iv) is the **fold induction of FRI soundness, made exact**. Each fold
+step is an identity on foldable supports (ruling compression, §47, proved), the base case is a binomial, and one estimate
+controls what the fold cannot see.
+
+**The extremal constant is the dihedral index `[T]`.** At rate ½, `a* = 8193`:
+`C(128, 63) = 2.0317·C_1 = 2^{124.149}` (the clique layer, proved for every line), and
+`2·C(128, 63) = 2^{125.149}`. The π-pencil (the known extremal line) has `3.97·C_1 = 2^{125.115}`, which is
+**`0.977 × 2·C(128,63)`**. Its structure (free base layer `≈ 2.03 C_1` plus a twisted layer `≈ 1.94 C_1` from one
+reflection) is one rotation-coset layer plus one reflection-twisted copy. The factor 2 is `[D_N : μ_N]`.
+
+> **Dihedral-index conjecture (DI) `[C]`.** For every non-CA line over `F_r` at the answer point,
+> `|Bad(ℓ)| ≤ [D_N : μ_N] · C(N/M*, D/M* − 1)·(1 + o(1)) = 2·C(128, 63)`.
+> Margin against `ε* q = 2^{126.857}`: **1.71 bits**.
+
+**Why DI is the natural theorem `[D]`.** Under ruling compression (§47c), a foldable bad challenge injects into one
+support of the bottom quotient (`μ_128`, `e' = 63`, excess 1, so cost 0). The fold kernels come in exactly two kinds
+(§47a): rotation folds (cosets of `μ_M`) and reflection folds (Dickson `x + ζ/x`). A challenge reaches the bottom along a
+rotation path or along a path with a reflection twist. Each kind injects into `C(128, 63)` quotient supports, so the
+union has at most two copies: a Burnside count over `D_N/μ_N`. The π-pencil saturates both up to `2.3%` (overlaps and
+fixed points of the reflection).
+
+**The proof skeleton.**
+1. `[P]` Ruling compression and the rank dichotomy on foldable supports (§47c–d), for both kernels.
+2. `[P]` Base case: at excess 1 every quotient support is bad at most once: `≤ C(128, 63)` per kernel type.
+3. `[C]` *Twist injectivity*: the rotation path and the reflection path cannot both be used more than once per quotient
+   support (two copies, not more). This is a statement about two kernels at one level, where §46's laminar/non-laminar
+   picture predicts exactly one crossing.
+4. `[C]` *The a priori estimate*: spread supports (`n_1 > a` at the first fold, for every fold kernel) contribute
+   `o(C(128, 63))` on any line. By §49 this is where the prime enters, through relations of length `≥ s(𝔭) ≈ 14`.
+Steps 1–2 are proved. Steps 3–4 are open, each a single statement, and both are testable at the horizon. Step 3 is finite
+geometry on `μ_N`. Step 4 is the analytic heart.
+
+## 51. The projective census: the extremal count is `C(N/M + 1, D/M − 1)`, the extended RS code on the fold quotient `[T]`/`[D]`/`[C]`
+
+**(a) Pascal's rule identifies the π-pencil `[T]`.** The closing assembly's extremal line (π-pencil) has census
+`C_0(1 + λ_2 + …) = 3.97·C_1` with free base layer `C_0 = 2.03·C_1` and twisted layer `1.94·C_1` (`C_1 = C(127, 62)`).
+Exactly:
+`C(128, 63) = 2.0317·C_1` (clique layer: 63 full cosets of `μ_8192` with the hole inside),
+`C(128, 62) = 1.9394·C_1` (twisted layer: 62 full cosets plus one coset minus a point, the hole outside; the `66·M`
+choices of the hole share one challenge),
+and **`C(128, 63) + C(128, 62) = C(129, 63) = 3.9711·C_1 = 2^{125.116}`**: the π-pencil's census to the printed
+precision, and `126.857 − 125.116 = 1.741` bits is the corpus's "≈ 1.74-bit margin". (This supersedes §50's
+dihedral-index form `2·C(128,63) = 2^{125.149}`, which is `0.03` bits too large; `[X]` on DI as the exact constant.)
+
+**(b) Reading: the bottom code is the extended RS code on the projective quotient line `[D]`.** The fold
+`x ↦ x^M` on `P^1` is totally ramified at `0` and `∞`. Its quotient is not just `μ_{N/M}` but `μ_{N/M} ∪ {ramified point}`:
+129 points at the prize. A support at the bottom (excess 1, cost 0) is a `(D/M − 1)`-subset of these 129 points.
+- Subsets avoiding `∞`: `C(128, 63)`, the clique layer.
+- Subsets containing `∞`: `C(128, 62)`, the twisted layer. The hole (one missing point in a coset outside the 62) is the
+  ramified point: all `66·M` positions of the hole give the same challenge, which is exactly what one extra coordinate
+  does.
+So the extremal count is **the number of excess-1 supports of the extended RS code `RS[μ_{N/M} ∪ {∞}]`**. This matches
+the GRH dictionary of §21: the extra term is the ramified place (the "trivial zero"). It also matches Lemma B, whose
+exceptional points are domain points and the curve points `0, ∞`.
+
+**(c) Parametric form at every rate `[T]`/`[C]`.** With `M = a* − 1`:
+
+| rate | `a*` | `N/M` | `D/M` | clique `C(N/M, D/M−1)` | twisted `C(N/M, D/M−2)` | projective `C(N/M+1, D/M−1)` | margin |
+|---|---|---|---|---|---|---|---|
+| ½ | 8193 | 128 | 64 | `2^{124.15}` | `2^{124.08}` | `2^{125.12}` | 1.74 bits |
+| ¼ | 8193 | 128 | 96 | `2^{101.76}` | `2^{103.24}` | `2^{103.69}` | 23.17 |
+| ⅛ | 8193 | 128 | 112 | `2^{69.06}` | `2^{71.68}` | `2^{71.90}` | 54.96 |
+| 1/16 | 4097 | 256 | 240 | `2^{86.88}` | `2^{90.61}` | `2^{90.71}` | 36.14 |
+
+(§260's census-law margins `2.78 / 23.61 / 55.17 / 36.25` used the twisted layer only. The projective census is their
+sum, which is why rate ½ loses a full bit: there the two layers are almost equal.)
+
+> **Projective census conjecture (PC) `[C]`.** For `a = M + 1`, `M` a power of 2, and every non-CA line over a field
+> with `N | q − 1` and `q > C(N/M + 1, D/M − 1)·poly(N)`:
+> `|Bad(ℓ)| ≤ C(N/M + 1, D/M − 1)·(1 + o(1))`,
+> with equality approached by the π-pencil. Then `a*` is the least `M + 1` whose projective census is `≤ ε* q`.
+
+**(d) The mechanism this points to.** Ruling compression (§47) sends foldable challenges injectively to bottom supports.
+The bottom is the extended code at excess 1, where the count is a pure binomial. The ramified point absorbs the single
+defect, so "one hole anywhere" counts once. The parametric mechanism is therefore:
+**fold tower (unramified fibres: rotation cosets) + one ramified point (the hole) = the extended RS code on `P^1/μ_M`.**
+Remaining to prove: (i) at the defect level the hole's `66·M` choices map to one coordinate (`∞`) of the bottom code,
+an identity in the defect filter `K_R` (§23), checkable symbolically; (ii) spread supports contribute `o(·)` (§47g).
+
+## 52. The hole identity and the single-hole criterion; §51(b)'s mechanism retracted `[P]`/`[T]`/`[X]`
+
+**(a) Hole identity `[P]`/`[T]`.** Let `E = π^{−1}(I) ∖ {x_0}` (`π(x) = x^M`, `|I| = D/M − 1`, `y_1 = x_0^M ∈ I`,
+`I' = I ∖ {y_1}`), so `|E| = e` at `a = M + 1`. On fibres `y ≠ y_1`,
+`Λ_E(x) = Λ'_I(y)(y − y_1)/(x − x_0) = Λ'_{I'}(y)·K_{x_0}(x)` with `K_{x_0}(x) = Σ_t x^{M−1−t} x_0^t`. Since `K_{x_0}`
+vanishes on the coset of `x_0` except at `x_0`, summing gives
+**`c_r(w) = Σ_{t=0}^{M−1} x_0^t · Φ_{I'}(W_{r+M−1−t}(w))`, `r = 1, …, M + 1`**,
+with `W_c(y) = Σ_{x^M=y} w(x) x^c` and `Φ_{I'}(f) = Σ_{y∉I'} Λ'_{I'}(y) f(y)`. The coset `y_1` enters only through
+`x_0^M`. Checked exactly at `(N, M) = (32, 4), (64, 8), (64, 4)`, `p = 2013265921`
+(`notes/o026_scripts/foldkernel_20261123/ruling/hole.py`).
+
+**(b) Single-hole criterion `[P]`.** Put `φ_s = Φ_{I'}(W_s)`, `S_r = x_0^{−(r+M−1)} c_r = Σ_{s=r}^{r+M−1} x_0^{−s} φ_s`.
+Using `W_{s+M} = y W_s` and `Λ'_I = Λ'_{I'}·(y − y_1)`:
+`S_{r+1} − S_r = x_0^{−r} y_1^{−1} Φ_I(W_r)`.
+Hence, with `w = u + zv`,
+**`E` is bad at `z` ⟺ (i) `Φ_I(W_j(w)) = 0` for `j = 1..M`, and (ii) `Σ_{s=1}^{M} x_0^{−s} Φ_{I'}(W_s(w)) = 0`.**
+Condition (i) is the excess-1 quotient condition for the full union `π^{−1}(I)` and depends only on `I`. Condition (ii)
+is one scalar equation in the hole.
+
+**(c) Consequences `[P]`.**
+- If `I` is non-degenerate (the `M`-vectors `Φ_I(W(u)), Φ_I(W(v))` are not both zero), (i) has at most one root
+  `z_I`. **Every single-hole support with hole in `I` has challenge `z_I` or none.** So single-hole supports over
+  non-degenerate `I` contribute at most `C(N/M, D/M − 1) = C(128, 63)` distinct challenges, which is the clique layer,
+  and the "twisted" event (the `2M`-vector `Φ_{I'}(W_s(w))` vanishes, so every hole outside `I'` works) only makes
+  66 different `I ⊃ I'` share one challenge.
+- New challenges beyond `C(128, 63)` on single-hole supports need **degenerate** `I` (`Φ_I(W_j(u)) = Φ_I(W_j(v)) = 0`
+  for all `j`: the union `π^{−1}(I)` is a common quotient support of the whole line, "pierced"). There (i) holds for all
+  `z`, and (ii) gives one challenge per hole, `z(x_0) = −S^u_1(x_0)/S^v_1(x_0)`: up to `|I|·M` per degenerate `I`.
+
+**(d) `[X]` on §51(b).** The supports "62 full cosets plus one coset minus a point" are the same sets as "63 cosets
+with the hole inside" (both are `π^{−1}(I) ∖ {x_0}`). The ramified-point reading of the twisted layer as a hole outside
+`I'` is therefore wrong: by (c), single-hole supports over non-degenerate `I` never exceed `C(128, 63)`. **The Pascal
+identity `π-pencil = C(128,63) + C(128,62) = C(129,63)` stands as a numerical fact `[T]`, and (PC) stands as a numerical
+conjecture.** But the extra `C(128, 62)` must come from degenerate (pierced) `I` or from support shapes that are not single
+holes. That matches the closing assembly's description of the twisted layer: "a pair part pierced at layer 1 with rank
+two, plus a reflection twist" (reflection, so not a rotation coset structure).
+
+**(e) What (b) gives for the proof.** The single-hole family is now fully parametrized:
+`|Bad_{single hole}(ℓ)| ≤ #{non-degenerate I with a root z_I} + Σ_{I degenerate} #{distinct z(x_0)}`. The first term is
+`≤ C(N/M, D/M − 1)`, proved. The second term is controlled by the number of degenerate `I`: each is a 63-coset union that
+is a common support of both quotient components, i.e. a correlated-agreement event at the quotient. Correlated
+agreement at the quotient line is rare unless the quotient line is itself structured. Next: count degenerate `I`. The
+conditions `Φ_I(W_j(u)) = Φ_I(W_j(v)) = 0` (`j = 1..M`) are **linear in the coefficients of `Λ'_I`**. So the degenerate `I`
+are exactly the split locators of `μ_{N/M}` lying in one linear subspace `L_ℓ ⊂ P^{D/M − 1}`: a linear section of the
+quotient vertex set. §43's section recursion and pencil rigidity then bound them: many split locators in one linear
+section require large forcing closures (cosets or, per §45, dihedral pairs). The reflection twist is the expected way
+to have many.
+
+## 53. The general mechanism in one sentence: hyperplanes of the uniform matroid on the projective fold quotient `[P]`/`[C]`
+
+**(a) Excess 1 is pure matroid counting `[P]`.** On a quotient line at excess 1 (`|F| = D' − 1`, `Π_F` a hyperplane of
+`F^{D'}`), every independent `F` meets the line in exactly one point unless the line lies in `Π_F`. Let `f_0(P)` be the
+minimal support size of a point `P ∈ ℓ ∩ U`. Then `#supports = Σ_{P} C(N' − f_0(P), D' − 1 − f_0(P))`, so **the number of
+distinct challenges is at most the number of `(D'−1)`-element hyperplanes of the column matroid**, with equality iff
+every bad point has full minimal support. For the RS (uniform) matroid `U_{D', N'}` this is `C(N', D' − 1)`, the clique
+layer.
+
+**(b) Single-element extensions `[P]`.** If the column matroid is a single-element extension `U_{D',N'} + p`, its
+`(D'−1)`-element independent hyperplanes are those avoiding `p` (`≤ C(N', D'−1)`) and those containing `p`
+(`≤ C(N', D'−2)`). The total is `≤ C(N'+1, D'−1)`, **with equality iff the extension is free**: the uniform matroid
+`U_{D', N'+1}`, i.e. the extended RS code on `μ_{N'} ∪ {∞}`. At the prize this is `C(129, 63)`, the π-pencil (§51(a)).
+Pascal's rule is the deletion–contraction of the extra element.
+
+**(c) The mechanism `[C]`.** For `a = M + Σ_j b_j 2^j` (`M` the leading power of 2), ruling compression (§47) carries
+the foldable bad challenges injectively to the bottom scale `M`, where the quotient is at excess 1. Each binary digit
+`b_j = 1` is one defect (a single fibre at level `j`: §47(d), §52). **Conjecture: each defect contributes at most one
+element to the quotient column matroid.** The degenerate (pierced) unions of §52(c) are where the element appears. So the
+line's effective bottom matroid is an extension of `U_{D/M, N/M}` by at most `f = popcount(a − M)` elements, and
+`|Bad_{foldable}(ℓ)| ≤ #{(D/M − 1)-hyperplanes of an f-element extension} ≤ C(N/M + f, D/M − 1)`, with equality for
+free extensions. At the prize, `a* = 8193 = 2^{13} + 1`, `f = 1`: `C(129, 63)`.
+
+**(d) What is proved and what is not.** Proved: (a), (b), ruling compression and the rank dichotomy on foldable
+supports (§47), and the single-hole criterion (§52). Not proved: (1) *one defect ⇒ at most one new matroid element* (§52(c)
+reduces it to the degenerate unions, which are split locators in one linear section `L_ℓ`); (2) the a priori estimate on
+spread supports (§47g). (1) is a finite-geometry statement about one level of the fold, where the extra element should be
+identified with the reflection twist. (2) is where the prime enters (§49).
+
+## 54. Dyadic absorption: absorb the cosets, and what remains is unique decoding `[P]`/`[D]`/`[C]`
+
+**(a) Absorption lemma `[P]` (any field).** For `K ⊂ E` with `|K| ≤ D`, the Hankel action of the locator,
+`s ↦ Λ_K ⋆ s = (Σ_i λ_i s_{r+i})_{r = 1..D−|K|}`, has kernel exactly `Π_K` and sends `h_x ↦ Λ_K(x)·(x, …, x^{D−|K|})`. So
+`s(z) ∈ Π_E ⟺ Λ_K ⋆ s(z) ∈ span{Λ_K(x)·ν_{D−|K|}(x) : x ∈ E ∖ K}`. **The residual is a GRS syndrome problem on
+`μ_N ∖ K` with column multipliers `Λ_K(x)`, `D − |K|` checks, `|E ∖ K|` errors, and the same excess `a`.** (§52 is the
+case `K = π^{−1}(I')`, `M` rows per residue class.)
+
+**(b) Calderón–Zygmund decomposition of a support `[P]`.** Dyadic cosets `x·μ_{2^j}` are laminar, so every `E` has a
+unique decomposition into maximal dyadic cosets contained in it. Its singletons are exactly the single fibres of the
+first fold (`x ∈ E`, `−x ∉ E`): `n_1` of them. Let `K(E)` be the union of the non-singleton blocks, `|K(E)| = e − n_1`.
+
+**(c) Foldable ⟺ the residual is within unique decoding `[P]`.** After absorbing `K(E)`, the residual has `D'' = n_1 + a`
+checks and `n_1` errors. It is within the unique-decoding radius iff `n_1 ≤ (D'' − 1)/2`, i.e. **`n_1 ≤ a − 1`**.
+This is §47's foldable/spread boundary (`n_1 ≤ a`) up to the boundary case, now with a meaning: **foldable supports are
+those whose dyadic residual is uniquely decodable; spread supports are those whose residual is not.** At `a = M + 1`
+the near-coset supports (62 full cosets of `μ_M` plus `M − 1` further points) sit exactly at the unique-decoding radius:
+`e'' = M − 1 = D''/2 − 1`, `D'' = 2M`.
+
+**(d) Consequences `[P]`/`[D]`.**
+- A non-CA line stays non-CA after absorption: a common residual support `X*` for all `z` would make `K ∪ X*` a common
+  support of `ℓ`. So each residual line `ℓ_K` is non-CA at the unique-decoding radius, where proximity gaps are theorems
+  (BCIKS unique-decoding gap; repository §§244–246 for the exact challenge counts on one line). Each fixed `K` therefore
+  contributes at most `b_K ≤ poly(N)` challenges, proved.
+- `|Bad_{foldable}(ℓ)| ≤ Σ_{K} b_K(ℓ)`, summed over dyadic-block unions `K`. The sum is over a family of size up to
+  `C(N/2, e/2 − ·)`, so the theorem is in the **count of `K` with `b_K ≥ 1`**. For a generic `K` that needs `a − 1`
+  residual conditions (glass). It is free only when the residual conditions collapse: polyphase rank 1 (carriers, §47d),
+  which forces the blocks of `K` to be cosets of one large `μ_M`, so `#K ≤ C(N/M, ·)`. That is the census.
+
+**(e) The mechanism, stated smoothly `[C]`.** *MCA on the smooth domain beyond Johnson is unique-decoding MCA after
+dyadic absorption.* The fold supplies a canonical, laminar (Calderón–Zygmund) decomposition of every support. The
+absorbed part is counted combinatorially, and it is a free choice only for large cosets of a single subgroup (census
+`C(N/M + f, D/M − 1)`, §53). The residual is controlled by the proved unique-decoding proximity gap. What remains:
+(1) *collapse ⇒ coset* (residual conditions are free only for single-scale coset blocks: a rank statement about the
+polyphase pencil restricted to block unions, which the rank dichotomy proves at one level); (2) spread supports, whose
+residual exceeds unique decoding. By (c) these need `n_1 ≥ a` single fibres, i.e. supports that are far from every
+coset union. They are the true glass, and §49's arithmetic is where they must be bounded.
+
+## 55. Rigidity matroids, Laman counts and gain graphs: the structured part as symmetric rigidity `[D]`/`[C]`
+
+**(a) The dictionary.** Each support `E` imposes a Schubert condition (codimension `a − 1`) on lines `ℓ ∈ G(2, D)`, just as
+each bar of a framework imposes one condition on the configuration. Put the **Schubert matroid** on supports: a family
+`𝓕` is independent iff its conditions are independent at the common lines, i.e. `codim S_𝓕 = (a − 1)|𝓕|`. Excess
+(`§37`) is exactly rank deficiency in this matroid. A rich line is a large circuit-dense family with a common rational
+point, the analogue of an over-braced framework.
+
+**(b) A Laman-type count `[D]`/`[C]`.** Special position arises first from containment. If all `E ∈ 𝓖` lie in `U` with
+`u = |U| ≤ D`, lines inside `Π_U` form `G(2, u)` (dimension `2(u − 2)`), and each `E ∈ 𝓖` costs only `u − e − 1` there.
+So `dim S_𝓕 ≥ max_U [2(u − 2) − Σ_{E ⊂ U}(u − e − 1) − (conditions from E ⊄ U)]`, the analogue of Laman's
+`|E(G')| ≤ 2|V(G')| − 3` on every subgraph. `[C]` **Schubert–Laman:** for a generic evaluation set this max is exact
+(no excess beyond containment). Lines inside a small `Π_U` are the local lines, with at most `u/(u − e)` bad challenges
+(local window lemma). So on a generic domain a non-local line has no excess at all: **generic-domain safety in
+characteristic 0 is a Laman theorem.**
+
+**(c) The smooth domain is a symmetric framework, and the census is the gain-graph correction `[D]`.** `μ_N` is a single
+orbit of the cyclic group, which is exactly the generic `C_N`-symmetric configuration with one vertex orbit. In symmetric
+rigidity (Fowler–Guest, Schulze; Ross; Malestein–Theran; Kaszanitzky–Schulze–Tanigawa for phase-symmetric frameworks),
+the rigidity matrix block-diagonalizes over the irreducible characters of the symmetry group, and each block is an
+**orbit rigidity matrix** on the quotient gain graph with its own Laman-type count. For `μ_M ⊂ μ_N` the character
+blocks are exactly **the polyphase components** (residues `c mod M`). The quotient gain graph lives on `μ_{N/M}`, and
+balanced/unbalanced subfamilies are coset-aligned versus non-aligned supports. Symmetry-forced dependencies (over-counts
+in one character block) are precisely the **collapse** of §§47, 54: the carrier/twisted-carrier lines are those whose
+conditions live in one block. The census is the dimension count of the dominant block on the quotient
+(`C(N/M + f, D/M − 1)`).
+
+**(d) Matroid union / partitioning `[D]`.** Laman graphs are characterized through matroid union (doubling an edge gives
+two spanning trees, Nash-Williams/Tutte; Lovász–Yemini), with a min-max rank formula
+`r(M_1 ∨ … ∨ M_k)(S) = min_{A ⊆ S}(|S ∖ A| + Σ r_i(A))`. The block decomposition (c) writes the Schubert matroid on
+coset-aligned families as a union over character blocks. Its min-max formula would compute the maximal excess exactly
+as `min` over block-aligned subfamilies: **the census law as a matroid-union rank formula**. `[C]` This is the clean form
+of "collapse ⇒ coset": by matroid union, deficiency is attained on a single block-aligned subfamily, i.e. a family of
+cosets of one subgroup.
+
+**(e) What it buys.** Characteristic 0, generic domain: a Laman-type theorem (excess only from containment). Smooth
+domain: symmetric (gain-graph) Laman counts, with the census as the single-block correction; that is MBR₀ in rigidity
+language. The prime enters as non-generic position of the one orbit. That is the accidental part of §49, now as
+"special positions of a symmetric framework", and in rigidity theory these are exactly the zero set of the pure
+condition (the bracket polynomial of White–Whiteley), an integral polynomial, which is §36's `Φ`.
+
+**§51 PC at a horizon `[T]`** (`notes/o026_scripts/foldkernel_20261123/pc/pc_search.py`). `N = 16`, `D = 8`, `a = 3`
+(`M = 2`), `p = 2013265921`. 7 080 structured lines: monomial pencils times a point factor `(1 + c x^m)` for
+`m ∈ {1, 2, 4}`, `c ∈ {0} ∪ μ_8`, all exponent pairs, plus 600 random 1–3-term sparse pencils. Maximum distinct bad
+challenges: **19** (`u = x^8(1+x)`, `v = x^{10}(1+x)`), against PC's `C(9, 3) = 84` and the clique layer `C(8, 3) = 56`.
+No violation, but these families do not realize the census either: reaching the clique layer at a horizon needs the
+corpus's specific construction (the free-row / π-pencil branch), so this run does **not** test tightness. Next run:
+build the horizon analogue of the π-pencil from `notes/FOLD_CLOCK_FRAMING_20261018.md` §10.2 and FRAMEWORK §356, then
+measure whether its census equals `C(N/M + 1, D/M − 1)`.
+
+## 56. The extra element is the adversary's fixed defect, and a word's syndrome has room to tune only one `[P]`/`[D]`/`[C]`
+
+**(a) The twisted layer as read from the corpus (framework §351.1, O026 §123(b)).** Supports `T = P ⊎ D`: `P` a
+`μ_M`-periodic set (62 full cosets, base set `Y ⊂ μ_{128}`) and `D` **one fixed defect** of `d = M − 1` points, the same
+for every `T`. The word `C` is tuned so that `G = C·Λ_D` (cyclic product) vanishes at every window-relevant position
+`m ∈ R = [t − Mr, t + a − 1]` with `m ≢ r_0 (mod M)`. Then the window of `C·Λ_T = G·W(x^M)` is a single tooth, whose
+value is an arbitrary linear functional of the base locator `W`. So every `Y` gives one challenge
+`γ_Y = −ℓ_1(W)/ℓ_2(W)`, and all `C(128, 62)` are distinct for all but a `2^{−4}` fraction of the pencils (framework §351).
+
+**(b) Matroid reading `[D]`.** Absorb `D` first (§54a): it is one block common to every support of the layer. In the
+quotient this is **one extra element `p`**, and the layer is the set of hyperplanes `{p} ∪ Y`, `|Y| = D/M − 2`:
+`C(128, 62)`. The clique layer (63 cosets with a moving hole, §52) is the set of hyperplanes avoiding `p`: `C(128, 63)`.
+The π-pencil realizes both: `C(129, 63)` (§51). So §51(b)'s intuition (the defect is the extra point) was right. What §52
+corrected is that the extra point is a **fixed** defect chosen with the line, not a moving hole.
+
+**(c) Why only one extra element: the tuning budget `[P]` (count) / `[C]` (rank).** A word enters the window only
+through its `D` syndromes, `D = 64M` degrees of freedom at rate ½. Tuning one defect imposes
+`|R| − #(positions ≡ r_0 in R) = (Mr + a) − ⌈(Mr + a)/M⌉ = (63M + 1) − 64 = 63M − 63` linear conditions on `G|_R`.
+`G|_R` ranges over all of `F^R`, since `|R| ≤ N − d` and a `d`-sparse exponential sum cannot vanish on `N − |R| ≥ d`
+consecutive points (Vandermonde). The slack is `64M − (63M − 63) = M + 63 = d + 64`: the corpus's "slack ≈ d + (t+a−d)/M".
+A second defect `D_2` imposes another `63M − 63` conditions on the same word. **Unless its system has rank `≤ M + 63` on the
+slack space of the first, it cannot be tuned: for `M > 2` a generic second defect is infeasible.** So a word can carry
+one tuned defect, the quotient matroid gains one element, and the census is `C(N/M + 1, D/M − 1)` instead of
+`C(N/M, D/M − 1) + f·C(N/M, D/M − 2)`.
+
+**(d) Why this matters numerically.** With `f` simultaneously tuned defects the count would be
+`C(128,63) + f·C(128,62) = (2.03 + 1.94 f)·C_1` against the budget `13.28·C_1`. **Safety at `8193` within this family is
+exactly `f ≤ 5`.** The tuning budget gives `f ≤ 1` generically. Rank-deficient pairs `(D_1, D_2)` are the only way to
+more, and they are a finite linear-algebra question: the rank of the stacked tuning system `[T_{D_1}; T_{D_2}]` restricted
+to window-relevant coordinates. `[C]` Rank deficiency forces `D_2` to be a rotation/reflection image of `D_1` compatible
+with the residue `r_0`, i.e. the dihedral structure once more. That is testable exactly at a horizon (`N = 32`, `M = 4`):
+enumerate defect pairs, compute the stacked rank, and find the maximum number of simultaneously tunable defects.
+
+**(e) The mechanism, now complete in outline.** Fold tower (absorb cosets, §54), with residual unique decoding; the bottom
+is the uniform matroid on the quotient; the adversary's word can buy **one** extra element (a tuned defect) because a
+syndrome of length `D` has slack `≈ M` after one tuning, and a second costs `≈ 63M`. The census is
+`C(N/M + 1, D/M − 1)`. The counting is parametric. The open points are now finite rank statements (the second-defect
+rank, collapse ⇒ coset) plus the spread estimate.
+
+## 57. One word tunes one defect: an exact proof, and the only escape (twisted shifts) `[P]`/`[C]`
+
+Setting of §56(a): a word `C`, defects `D_i ⊂ μ_N` (`|D_i| = M − 1`, locators `Λ_i = Σ_{ρ<M} λ^{(i)}_ρ x^ρ`, monic),
+window `R` (length `Mr + a`), `G_i = C·Λ_i` (cyclic). `C` is **tuned** to `D_i` at residue `r_i` if `G_i|_R` is
+supported on positions `≡ r_i (mod M)`: `G_i|_R = comb(h^{(i)})`, tooth `h^{(i)}_j` at position `r_i + Mj`.
+
+**(a) Same residue ⇒ same defect `[P]`.** `Λ_2 G_1 = C Λ_1 Λ_2 = Λ_1 G_2` exactly. On the inner window
+`R° = {m : m − [0, M−1] ⊂ R}` (length `|R| − M + 1 = 62M + 2` at the prize) both sides use only `G_i|_R`. Since each
+`Λ_i` has degree `M − 1`, the position `m = r_0 + Mj + ρ` (`0 ≤ ρ < M`) meets exactly one tooth:
+`(Λ_2 * comb h^{(1)})_m = λ^{(2)}_ρ h^{(1)}_j` and `(Λ_1 * comb h^{(2)})_m = λ^{(1)}_ρ h^{(2)}_j`. So for every block `j`
+inside `R°` (about 62 of them) and every `ρ`: `λ^{(2)}_ρ h^{(1)}_j = λ^{(1)}_ρ h^{(2)}_j`. At `ρ = M − 1` (both monic)
+`h^{(1)}_j = h^{(2)}_j`. If some inner tooth is nonzero, then `λ^{(2)} = λ^{(1)}` and **`D_2 = D_1`**. If all inner teeth
+vanish, the window functional `ℓ(W)` sees at most the two boundary coefficients of the base locator
+(`w_r = 1`, `w_0 = ±ζ^{ΣP}`), and the layer has at most `N` distinct challenges (degenerate). ∎
+So with a common silencing residue, a word carries **exactly one** nondegenerate tuned defect. This is the `+1` of
+`C(N/M + 1, D/M − 1)`, now a theorem in this family (not only a dimension count).
+
+**(b) Different residues ⇒ geometric teeth and twisted shifts `[P]`.** If `D_1, D_2` are tuned at residues
+`r_1 ≠ r_2` (`s = r_2 − r_1`), the same comparison gives `λ^{(2)}_ρ h^{(1)}_j = λ^{(1)}_{ρ−s} h^{(2)}_{j'}`, where `j' = j`
+or `j − 1` according as `ρ ≥ s` or `ρ < s`. Over the ~62 inner blocks this forces
+`h^{(2)}_{j}/h^{(1)}_j = κ` and `h^{(1)}_{j}/h^{(1)}_{j−1} = β` (constant): **the teeth are geometric** (the window
+functional becomes an evaluation, `ℓ(W) ∝ W(β)`), and
+`Λ_2 ∝ x^s Λ_1 mod (x^M − β)`: **`D_2` is a twisted cyclic shift of `D_1`.** A word tuned to several defects at several
+residues has one common `β`, and all its defects are among the split members of
+`{P_s = x^s Λ_1 mod (x^M − β) : s = 0, …, M − 1}`.
+
+**(c) The remaining count `[C]`.** With `f` tuned defects the line's census in this family is
+`C(128,63) + f·C(128,62)`, which is safe iff `f ≤ 5` (§56d). By (a)–(b), `f − 1` is at most the number of
+`s ∈ [1, M−1]` for which `P_s = x^sΛ_1 mod (x^M − β)` splits into distinct points of `μ_N`, for some `β`. In the algebra
+`F[x]/(x^M − β)`, multiplication by `x` acts on `P_s` (`P_{s+1} = x P_s`), so this is the orbit of `Λ_1` under the
+companion operator of `x^M − β`, asking how many orbit points are split locators. `[C]` *Split twisted shifts:* for
+`Λ_1` the locator of an `(M−1)`-subset of `μ_N`, at most a bounded number of `x^sΛ_1 mod (x^M − β)` (`1 ≤ s < M`) split
+in `μ_N` (expected: only `D_1` inside a single coset, where `xΛ_1 ≡ x_0Λ_1` and the orbit is trivial). This is a
+finite question at each `M`: exhaustive at `M = 4, 8` over `(M−1)`-subsets of `μ_N` and `β ∈ F`. It is also the
+geometric-teeth subcase of §350's subset-sum maps.
+
+**(d) Where this leaves the mechanism.** In the free-row family (the one that realizes the twisted layer) the extra
+element is unique by (a), apart from the twisted-shift escape (b), which is a single explicit algebraic condition.
+Together with ruling compression, the single-hole criterion and dyadic absorption, the structured census
+`C(N/M + 1, D/M − 1)` is reduced to: (i) the split-twisted-shift count (c); (ii) *family completeness* (the tooth
+mechanism and the moving hole are the only zero-cost ways to use a defect); (iii) the spread estimate.
+
+**(e) Test of (c), and the line-level count `[T]`/`[P]`** (`notes/o026_scripts/foldkernel_20261123/pc/twisted_shift.py`,
+`p = 998244353`, every `(M−1)`-subset `D_1` of `μ_N` up to rotation, every shift `s` and every `β`).
+- *One word* (`f_1`): up to `3` tunable defects at `M = 4` (`N = 16, 32, 64`: the defects `{1, ω, −1}`, `β = 1`, odd
+  shifts) and up to `5` at `M = 8` (`N = 16`). That is `M/2 + 1`, which would be fatal at `M = 8192` if it were the line
+  count.
+- *But a line needs both words.* With geometric teeth each word's window functional is an evaluation `W(β_u)`, `W(β_v)`.
+  If `β_u = β_v`, every base set gets the same ratio and the layer collapses to one challenge. So every extra defect must
+  be a twisted shift of `D_1` for **two distinct** `β`. Line-level count `f_line`: **`1` for every `D_1`** at
+  `(N, M) = (16,4), (32,4), (64,4), (16,8)`; the `(32, 8)` run is in progress.
+- `[P]` *Same shift, two `β`'s is impossible:* `x^sΛ_1 = A_s + x^M B_s` with `A_s` supported on degrees `[s, M−1]` and
+  `B_s` on `[0, s−1]`. From `c(A_s + βB_s) = c'(A_s + β'B_s)` and the disjoint supports, `c = c'` and `β = β'` (`A_s`, `B_s`
+  are nonzero because `λ_0 ≠ 0` and `λ_{M−1} = 1`). For different shifts `s < s'` the same coefficient comparison makes
+  `Λ_1` an eigenvector of a twisted shift by `δ = s' − s` on three ranges, with factors `κ` and `κβ'/β`. `[C]`
+  Consistency at the wrap forces `β = β'`, which would make `f_line = 1` a theorem. The data agree.
+
+**(f) Matroid literature (MathWorld *Matroid* and its links, read via a fetch).** Relevant here:
+- a Helly-type theorem for flats (Jafari–Kaveh, arXiv 2026, the authors report AI assistance): a family of flats has a
+  common adapted basis iff every `r + 1` of them do, sharp for `r ≥ 2`. It is a genuine local-to-global statement, but
+  its Helly number is the rank `r + 1`, huge here, so it does not give the triple-to-family step of §38/§43 by itself;
+- the Kajitani–Ueno–Miyano conjecture on cyclic orderings whose consecutive windows are bases. RS on `μ_N` in cyclic
+  order is the extreme case (every window of `D` points is a basis);
+- uniform matroids `U(r, n)` with `C(n, r)` bases, matching §53's count of hyperplanes;
+- Merino–Welsh and Tutte evaluations: no direct use.
+Nothing on hyperplane counts beyond the uniform case. The extension bound of §53(b) stays our own (elementary) lemma.
+
+## 58. Polyphase rank one: the census is the count of "kernel × fold-invariant" factorizations of the key equation `[P]`/`[D]`/`[C]`
+
+**(a) Residue decomposition of the key equation `[P]`.** `E` is bad at `z` iff the window (length `a`) of
+`C(z)·Λ_E` vanishes, with `C(z) = C_u + zC_v` the word polynomials (Berlekamp–Welch / §2). Take `E = D ⊔ π^{−1}(Y)`
+with `D` fixed: `Λ_E = Λ_D(x)·W(x^M)`, `W` the base locator (`r + 1` coefficients `w`). With `G(z) = C(z)·Λ_D`,
+`(G·W(x^M))_m = Σ_j w_j G_{m − Mj}` involves only positions `≡ m (mod M)`. So the window conditions are `M + 1` linear
+functionals `g^{(m)}(z) = (G_{m−Mj}(z))_{j=0..r}` of `w`, each linear in `z`. Stack them as `A(z) = A_u + zA_v`
+(`(M+1) × (r+1)`). **`Y` is bad at `z` ⟺ `A(z)·w_Y = 0`.**
+
+**(b) Free layers are exactly rank one over `F(z)` with a constant weight `[P]`.** A layer costs nothing per `Y` iff
+`rank_{F(z)} A(z) ≤ 1`. A rank-one matrix with entries of degree `≤ 1` in `z` factors as `a(z)φ(z)^T` with
+`deg a + deg φ ≤ 1`.
+- `a` linear, `φ` constant: `Y` is bad iff `φ(w_Y) = 0` (every `z`: CA) or `a(z) = 0` (one `z` for the whole layer).
+- **`a` constant, `φ = φ_1 + zφ_2`: `Y` is bad at the single `z = −φ_1(w_Y)/φ_2(w_Y)`: one challenge per `Y`, all
+  `C(N/M, r)` of them.** ∎
+Framework §351's free-row tuning is the case `a = e_{r_0}` (one residue). The general free layer allows any constant
+weight vector `a ∈ F^{M+1}`.
+
+**(c) What rank one means: the product is "kernel × fold-invariant" `[P]`.** `A(z) = a·φ(z)^T` says that on the window
+the **polyphase matrix** of `G(z) = C(z)Λ_D` (rows = residues mod `M`, columns = blocks) has rank one:
+`G(z)|_R = K_a(x)·Φ_z(x^M)` with a short kernel `K_a(x) = Σ_ρ a_ρ x^ρ` (degree `< M`) and a fold-invariant factor. This
+is a rank-one decomposition in `F[x]/(x^N − 1) ≅ F[x]_{<M} ⊗ F[y]/(y^{N/M} − 1)`, `y = x^M`: the polyphase transform.
+
+**(d) Both layers are the same phenomenon `[D]`.**
+- *Clique layer* (§52): `E = π^{−1}(I) ∖ {x_0}` has `Λ_E = K_{x_0}(x)·Λ'_{I'}(x^M)` with the **Dirichlet kernel**
+  `K_{x_0}(x) = Σ_t x^{M−1−t} x_0^t`. The kernel comes from the support (the hole), and the hole identity says that all
+  its positions act as one element.
+- *Twisted layer* (§§56–57): `C·Λ_D|_R = K_a(x)·Φ(x^M)`. The kernel comes from the word and the defect (tuning).
+In both cases the key-equation product is locally "kernel × fold-invariant". The fold-invariant factor carries the base
+locator (census over `μ_{N/M}`), and **the kernel is the single extra element of the quotient matroid** (§53). At
+`a = M + 1` the support supplies at most one kernel (one hole: `C(N/M, D/M − 1)`), and the word supplies at most one
+(the slack of §56(c), exact for single residues by §57(a)). Pascal adds them: `C(N/M + 1, D/M − 1)`.
+
+**(e) The parametric statement this suggests `[C]`.** For any line and scale `M`, the bad challenges from supports
+whose key-equation product has polyphase rank `ρ` on the window cost `ρ − 1` field conditions each. Only `ρ = 1` is
+free, and polyphase rank one means one kernel. Therefore
+`|Bad(ℓ)| ≤ Σ_{M} #{rank-one polyphase factorizations at scale M} + (cost ≥ 1 terms)`,
+and the rank-one count is `C(N/M + k, D/M − ⌈a/M⌉ + 1)` with `k` the number of independent kernels available (one from
+the support, one from each word-defect tuning; the slack allows one per line). The census law, the projective census
+and the binary-digit picture are all readings of this one statement.
+
+**(f) Progress on `f_line = 1` `[P]` (partial).** For different shifts `s < s'` (`δ = s' − s`), the coefficient
+relations of §57(e) say that stepping `i ↦ i + δ (mod M)` multiplies `λ_i` by `κ`, by `κβ'/β` on a range of length
+`s`, and by `κβ'` across the wrap. Every step factor is nonzero, so `λ` vanishes on a whole `δ`-orbit or nowhere on
+it. The orbits through `0` and `M − 1` are nonzero, and around each orbit the product of the factors is 1. When
+`gcd(δ, M) = 1` this is one equation in `κ`, which is always solvable. **So `f_line = 1` is not forced by the
+coefficient relations alone; it needs the split condition** (`Λ_1` with `M − 1` distinct roots in `μ_N` cannot be a
+twisted-geometric polynomial for two `β`). The exhaustive data say it never is.
+
+## 59. Correction of §51's "exact" Pascal identity, and the kernel picture of the corpus's Step B `[X]`/`[P]`/`[D]`/`[C]`
+
+**(a) `[X]` on exactness.** The corpus's census formula (orthocentre note §225.10) is `census(P) = C_0(1 + Σ_j λ_j(P))`
+with **base layer `C_0 = C(n', k'+1) = C(128, 63)` free for every line** (a rank-one family present on every line, one
+linear condition on `γ`). For the π-pencil `λ_2(π) = 0.953`, so `census(π) = 1.953·C_0 = 3.968·C_1`. Pascal would need
+`λ_2 = C(128,62)/C(128,63) = 63/66 = 0.9545`. **So `C(129, 63)` exceeds the π-pencil by `0.08%` (`0.001` bits): §51(a)
+holds to the printed `3.97`, not exactly.** The corpus's §229.5 reconciliation uses the same `63/66` as a unit
+conversion. (PC) stands as an upper-bound conjecture with the known extremal `0.08%` below it, and every margin
+(`1.74` bits) is unchanged.
+
+**(b) Kernel reading of the corpus's census.**
+- *Base layer = support-supplied kernels.* The rank-one family free on every line is the Dirichlet-kernel family of §52
+  (holes inside coset unions; the hole identity makes all hole positions one element). That is why it is universal: the
+  kernel comes from the support, not from the word.
+- *Layers `λ_j` = word-supplied kernels.* Each further layer is a tuned defect `D_j` (§§56–58): the word makes `C·Λ_{D_j}`
+  polyphase-rank-one on the window. A layer contributes at most `C(n', k')/C_0 = 63/66 ≈ 0.954` of `C_0`.
+- *The corpus's critical path* (orthocentre §225.10: "Step B is where the conjectured answer can fail, and the question
+  becomes which mechanisms one pencil can carry at once") is therefore exactly **how many tuned kernels one line can
+  carry**. Safety at the answer point needs `Σ_j λ_j ≤ B/C_0 − 1 = 5.54`. With `λ_j ≤ 0.954` that holds if a line carries
+  **at most 5** tuned layers.
+
+**(c) The tuning budget, parametric `[P]` (count) / `[C]` (independence).** At scale `M`, base size `r = D/M − 2`. A line
+has `2D = 2(r+2)M` syndrome coordinates, minus 4 for `GL_2` on `(u, v)`. A tuned layer requires the pair
+`(A_u, A_v)` (entries: `G_{u,v}` on the window block `R`, `|R| = (r+1)M + 1`) to lie on
+`{(a φ_1^T, a φ_2^T)}`. Counting on the `2|R|` free window coordinates, that is
+`2|R| − (M + 1) − 2(r + 1) + 1 + O(1) = 2rM + M − 2r + O(1)` conditions (the two rows of the doubled residue force
+`a_m a_{m+M} = 0` or geometric `φ`, which only adds conditions). The slack after one layer is about `3M`. A second layer
+costs about `2rM`. **So a generic line carries one tuned layer, and `k` layers need the tuning conditions of
+`D_1, …, D_k` to have rank deficiency about `(k − 1)·2rM`.** At the prize (`r = 62`) that is 124 M per extra layer
+against a slack of 3M. Step B then reduces to one finite linear-algebra question: *for distinct defects, are the
+tuning systems independent modulo `O(M)`?* §57(a) proves full independence for a common residue. §57(e) finds line-level
+count 1 at every horizon tested. Only the geometric (evaluation) subcase of §57(b) is not yet a proof.
+
+## 60. The mechanism in its simplest form: the fold is the only arithmetic relation of the smooth domain `[P]`/`[D]`/`[C]`
+
+**(a) The fact (classical; framework note ~l. 1118 states the relation module).** For `N = 2^n` the minimal polynomial
+of `ζ_N` is `x^{N/2} + 1`. So `Σ_i a_i ζ^i = 0` (`a_i ∈ Z`) **iff `a_i = a_{i + N/2}` for all `i`**: every linear relation
+among `2`-power roots of unity is generated by `ζ + (−ζ) = 0`. The **only** cancellation the smooth domain has is
+`x + (−x)`, which is the fold. For `N` with an odd prime factor there are others (`1 + ω + ω² = 0`). This is what makes the
+`2`-power domain special.
+
+**(b) The tower form `[P]`.** `Q(ζ_{2^n}) = Q(ζ_{2^{n−1}})(ζ_{2^n})` is a quadratic extension with basis `{1, ζ}`. Every
+`α ∈ Z[ζ_{2^n}]` is uniquely `α = A(ζ²) + ζ·B(ζ²)`, `A, B ∈ Z[ζ_{2^{n−1}}]`, and
+**`α = 0 ⟺ A = 0 and B = 0`.**
+This is exactly the RS fold `f(x) = f_e(x²) + x f_o(x²)` read on the numbers. The FFT butterfly is the coordinate
+change of the quadratic tower. Iterating: **an integer expression in `2`-power roots of unity vanishes iff it vanishes
+after every fold, all the way down.** In characteristic 0, every coincidence is a fold coincidence.
+
+**(c) What this does to the prize (characteristic 0) `[D]`.** By §49(a) every excess, i.e. every way a line can be bad
+for more supports than its `2(D−2)` degrees of freedom allow, is the vanishing of a universal integer polynomial `Φ` at a
+`μ_N`-configuration. That is an integer expression in `2`-power roots of unity. By (b) it vanishes iff its even and odd
+parts vanish at every level. **So characteristic-0 richness is exactly configurations whose determinants cancel
+fold-by-fold: coset unions, holes (Dirichlet kernels) and tuned defects (kernel × fold-invariant).** The census is the
+count of such configurations at the deepest level where cancellation is free, `C(N/M + 1, D/M − 1)`. This is MBR₀ with
+its reason stated in one line: *nothing in `Z[ζ_{2^n}]` cancels except by folding.*
+
+**(d) The prime: the accident level `[P]`.** Over `F_r` (`r ≡ 1 mod N`, `ζ ↦ ω` mod a prime `𝔭 | r`) the tower collapses
+and (b) can fail: `A(ω²) + ω B(ω²) ≡ 0` with `(A, B) ≢ (0, 0)`. Define the **accident level** of a mod-`𝔭` vanishing as the
+first level of the tower at which the decomposition fails. Above that level the vanishing is fold-structured; at that
+level it is **one ratio equation** `A_j/B_j ≡ −ω_{2^j} (mod 𝔭)` between expressions of the field of degree `2^{j−2}`.
+Since `r` splits completely, `𝔭 ∩ Z[ζ_{2^j}]` has norm `r`, so an accident at level `j` needs `r | N(A_j + ζ_j B_j)`, and
+in particular `|N_{Q(ζ_{2^j})/Q}(A_j + ζ_j B_j)| ≥ r`. If the level-`j` pieces have `L` terms with coefficients at most
+`H`, then `(LH)^{2^{j−1}} ≥ r`. **No accident can occur below level `j_0 = 1 + log_2(log r / log(LH))`.** At the prize
+(`log_2 r = 255`): `j_0 ≈ 5` for `LH ≈ 2^{20}`. So the prime cannot see the bottom of the tower, and every accident is one
+ratio equation at a definite level. (This is the tower form of §49's sparsity `s(𝔭)`, and of §45's finding that short
+relations never become accidental.)
+
+**(e) The proof, in this language `[C]`.** *A line is a point with `2(D−2)` degrees of freedom. Free bad families are the
+configurations that cancel fold-by-fold, counted by the quotient binomial. Any other bad support costs a degree of
+freedom unless some determinant cancels. On `μ_{2^n}` cancellation means folding (char 0), or a ratio accident at a level
+`j ≥ j_0` (mod `𝔭`), which costs a norm `≥ r`.* What has to be proved is the last clause **quantitatively**: the number of
+configurations with an accident at level `j` is at most (number of level-`j` ratio values) `× r^{−1} × (fold census below
+`j`)`. The `r^{−1}` is the norm condition at one level, made counting by Galois transitivity on the `2^{j−1}` primes above
+`r` in `Q(ζ_{2^j})` (§38c, now applied **one level at a time**, where the Galois group is small and the averaging is
+honest, instead of once on the whole field).
+
+## 61. Counting accidents level by level: Galois averaging gives only `log`, and the right tool is a lattice certificate at the level where the expressions live `[P]`/`[D]`
+
+**(a) Galois at level `j` `[P]`.** An accident at level `j` (§60d) is `α_P := A_P + ζ_j B_P ∈ 𝔭_j`, where
+`𝔭_j = 𝔭 ∩ Z[ζ_{2^j}]` is one of `2^{j−1}` conjugate primes and the multipliers `t ∈ (Z/2^j)^*` permute both the primes
+and the configurations `P`. Averaging as in §38(c), but in `Q(ζ_{2^j})`:
+`#{P : α_P ∈ 𝔭_j} ≤ Σ_P log|N(α_P)|/(2^{j−1} log r) ≤ #P · log(LH)/log r`.
+For `j < j_0` the right side is below one per orbit and there are no accidents (§60d). For `j ≥ j_0` it is a **constant
+fraction** (`≈ 20/255` at the prize), never `r^{−1}`. **Galois averaging, at any level, cannot supply the `1/r`.** This is
+§38(d) again, now located precisely: one level at a time does not help.
+
+**(b) What does: the geometry of numbers of `𝔭_j` `[D]`.** Two configurations `P, P'` of one family collide (same ratio,
+or a shared accident) iff a difference vector lies in `𝔭_j`, i.e. iff `𝔭_j` has a nonzero vector in the difference set of
+the family. That is a **short-vector question in a lattice of rank `2^{j−1}`** (covolume `r`). It is exactly the corpus's
+(★′) (rank 84, certified) and framework §350–351 (`𝔭_{128}`, rank 64, `λ_1` computed for named fields).
+- *Fold-structured families* live at the quotient level `N/M = 128`, i.e. `j = 7`, rank 64. Their accident question is
+  **certifiable by one SVP computation per field**, and the corpus has done it for the attack side.
+- *Spread families* have expressions at the top level, `j = 20`, rank `2^{19}`. No certificate is possible there. This is
+  the spread estimate (§47g, §54e) once more, now as the statement that **only the fold makes the prime's lattice small
+  enough to certify**.
+
+**(c) The resulting proof architecture `[D]`.** (i) Characteristic 0: fold-by-fold cancellation (§60b) gives the free
+families, counted by the quotient binomial. (ii) The prime on fold-structured families: no accident below level
+`j_0 ≈ 5` (norm bound), and at the quotient level a rank-64 lattice certificate (the (★′) method, run for the safety
+families: one SVP per field). (iii) Spread families: the remaining open estimate. **Smooth-domain safety is "fold
+arithmetic + one small lattice certificate + the spread estimate"**, and only the last is not a finite computation.
+
+## 62. Convergence with the corpus's open problem, and the inverse theorem in this note's language `[D]`/`[T]`/`[C]`
+
+**(a) Same core `[D]`.** STATE's proof plan (2026-10-15, step 4) names the open problem: *"the worst case needs an inverse
+theorem: a pencil with `≥ 2^{127}` pair-free witnesses has a large spectral component on one frequency class (is nearly
+sparse)"*, with sparse pencils handled by (EQ), Bourgain-type equidistribution on `μ_{2^K}` (step 3). This note's spread
+supports (§47g, §54e: `n_1 > a` at the first fold) are those pair-free witnesses. §§47–61 arrive independently at the same
+single open statement. What this note adds on the way: the structured side as fold-by-fold cancellation (§60), the
+one-kernel bound (§§57–59), and the observation that the prime's lattice is certifiable only on fold-structured families
+(§61).
+
+**(b) The inverse theorem, stated here `[C]`.** *If a non-CA line has more than `B_0` bad challenges carried by spread
+supports, then at some scale `M` the polyphase matrix of its syndrome pair has rank one up to `O(1)` entries (it is a
+carrier or a twisted carrier, §47d, plus a bounded perturbation).* With (EQ) for carriers and the census for structured
+families, this closes safety. Quantitative requirement at rate ½: `B_0 ≤ 2^{126.86} − C(129,63) ≈ 2^{126.0}`.
+
+**(c) A first perturbation test, and why it does not test (b) `[T]`** (`pc/inverse_test.py`, `N = 16`, `D = 8`, `a = 3`,
+15 lines per class). Lines with syndromes on one residue class mod 2 (carriers) with random coefficients, then with
+1, 2, 4 off-class perturbations, and random lines. At `p = 2013265921` every class has **0** bad challenges. At `p = 97`
+all classes have at most 3 bad and at most 2 from pair-free witnesses. Random carriers are not rich: richness needs the
+specific tuned coefficients (free-row tuning, §§56–58), not just single-class support. So sparsity is necessary but far
+from sufficient, and a test of the inverse direction must start from **rich** lines (constructed tuned pencils, or the
+richest lines of an exhaustive census) and perturb those. That is the next experiment: exhaustive census at
+`(N, D, e) = (16, 6, 3)` over a small split prime, then the polyphase rank of the richest lines' syndrome pairs.
+
+## 63. The abstract form: an uncertainty principle for pencils, and Chebotarev's minor theorem for `C_{2^n}` modulo `𝔭` `[P]`/`[D]`/`[C]`
+
+**(a) Every condition is a DFT minor `[P]`.** Let `F_N = (ω^{ij})` be the DFT matrix of `C_N` (rows: frequencies/syndrome
+indices, columns: domain points). `s ∈ Π_E` iff `rank[F_{W,E} | s] ≤ e`. For a line, "bad for `E`" is the vanishing of
+`2 × 2` minors of `[H_u Λ_E, H_v Λ_E]`. Excess of a family (§37) is rank deficiency of stacked blocks
+`[F_{W,E_1}, −F_{W,E_2}, 0; …]`. By Laplace expansion, **every condition in the prize is a polynomial in minors of `F_N`
+with row sets built from windows (consecutive frequencies) and their shifts.** Minors with a single consecutive row
+window and distinct columns never vanish in any field containing `μ_N` (Vandermonde: the MDS property). Everything
+interesting is a minor whose row set is **not** an interval.
+
+**(b) Chebotarev, Tao, Meshulam `[D]` (classical).** For `N = p` prime, **every** minor of `F_p` is nonzero in
+characteristic 0 (Chebotarev, 1926). Tao's one-page consequence is the sharp uncertainty principle
+`|supp f| + |supp f̂| ≥ p + 1`. For general cyclic `N`, minors vanish, and the extremal functions in the uncertainty
+principle are **subgroup-periodic** (Meshulam's inequality for finite abelian groups: a staircase over the divisors of
+`N`). For `N = 2^n` the divisors form a chain, and the vanishing in characteristic 0 is exactly antipodal cancellation
+(§60a). **The census law is the Meshulam staircase read on pencils**: the extremal bad families are subgroup-periodic,
+counted at the deepest periodic level where they are free.
+
+**(c) The prize as an uncertainty principle for pencils `[D]`.** In the group algebra `F[C_N]` the code is the ideal of
+functions whose spectrum lies in the interval `[0, k)`. A bad challenge is a member of the pencil `u + zv + C` with support
+`≤ e` (time-sparse) while its spectrum is pinned on the complementary interval. **Bad(ℓ) is the set of time-sparse members
+of a pencil of spectrally constrained functions.** For a single function this is BCH (sharp for every `N`, no subgroup
+effect). For a pencil the subgroups appear, exactly as in Meshulam's passage from `Z/p` to general cyclic groups.
+
+**(d) The proof template this suggests (Tao's argument, lifted) `[C]`.** Tao proves uncertainty for `Z/p` in one step: a
+violating `f` would produce a vanishing minor, which Chebotarev forbids. Lifted to pencils:
+1. *Witness minor.* If `|Bad(ℓ)| > T_0 + (census)`, the bad configuration produces a vanishing minor of `F_N` (with
+   non-interval row set) that does **not** vanish by fold structure. This is the excess of §37: more than `T_0` supports
+   on one line force a rank drop, and the census accounts for all fold-forced drops.
+2. *Chebotarev for `2`-groups, characteristic 0:* minors of `F_{2^n}` vanish only by antipodal cancellation (§60; the
+   relation module). So no such witness exists over `Q(ζ_N)`: **characteristic-0 safety (MBR₀) is "Tao's argument +
+   cyclotomic rigidity".**
+3. *Modulo `𝔭`:* Chebotarev can fail (minors divisible by `𝔭`). The prize needs a **quantitative Chebotarev for `C_{2^n}`
+   modulo `𝔭`**: among the witness minors that a single line can produce, at most `B − census` vanish mod `𝔭` beyond the
+   fold-forced ones. By §60(d) no accident sits below level `j_0 ≈ 5`. By §61 the fold-structured part is a rank-64
+   lattice certificate. The rest is the spread estimate, now stated as **non-vanishing of long DFT minors modulo one
+   prime**.
+
+**(e) Why this is the right abstraction `[D]`.** One object (the Fourier matrix of the cyclic `2`-group) and one property
+(which of its minors vanish, in characteristic 0 and mod `𝔭`). The census, the fold, the defect kernels, the extended code
+and the prime's accidents are then all readings of the vanishing pattern of `F_{2^n}`'s minors. Prime-order domains
+would have no structured part (Chebotarev). Smooth domains have exactly the subgroup chain. The literature on
+uncertainty principles and Chebotarev's lemma in positive characteristic (to be checked: Goldstein–Guralnick–Isaacs and
+successors) is the place to look for the mod-`𝔭` step.
+
+## 64. Chebotarev in positive characteristic: the literature, and a 2-adic Chebotarev lemma for `F_{2^m}` `[P]`/`[T]`/`[D]`
+
+**(a) Literature, as read (2026-11-23; agent reports, abstracts and partial HTML, not every proof checked).**
+- *Evans–Isaacs (Proc. AMS 58, 1976), Frenkel (arXiv math/0312398), Tao (Math. Res. Lett. 12, 2005):* every minor of
+  `F_p` is nonzero; Tao's uncertainty `|supp f| + |supp f̂| ≥ p + 1`. Proof: minor `= Vandermonde × s_λ(ω^{b})`; if it
+  vanished then `Φ_p | s_λ(X^{b_1}, …, X^{b_k})`, and at `X = 1`, `p = Φ_p(1) | s_λ(1, …, 1) = ∏(a_j − a_i)/∏(j − i)`,
+  which is impossible since all differences are `< p`.
+- *Finite fields:* Zhang (Finite Fields Appl. 56, 2019) and Emmrich–Kunis (arXiv 2506.02947): all minors of `F_p` stay
+  nonzero over `F_q` when `ord_p(q) = p − 1` (`q` **inert**) and `q > Γ` (a Schur/Weyl-dimension bound; sharper:
+  Corollary 17). They use divisibility of an integer built from Galois conjugates (trace), which needs all conjugates.
+  The split case `q ≡ 1 (mod p)` (ours: `r ≡ 1 (mod N)`) is attributed to Caragea–Lee–Malikiosis–Pfander as personal
+  communication, unpublished.
+- *Composite order:* `F_n` has all minors nonzero iff `n` is prime. Principal minors are conjecturally nonzero iff `n` is
+  square-free (Caragea–Lee; arXiv 2505.24326 proves `N = 2p, 3p, 5p, 6p, 7p`; 2608.17746 does orders 70, 143). For
+  `p² | n` principal minors vanish. Criterion: `D_{K,L} = 0 ⟺ Φ_N | det(X^{ij})_{K×L}`, Galois-invariant under `j ↦ sj`.
+- *Symmetry:* Garcia–Karaali–Katz (J. Algebra 586, 2021; arXiv 1807.07648): for `χ`-symmetric `f`
+  (`f(hx) = χ(h)f(x)`, `H ≤ F_p^×`), `|supp f| + |supp f̂| ≥ p + |H| − 1` (nontrivial `χ`; sharper for trivial `χ`). The
+  compressed Fourier matrix on orbit representatives has nonvanishing minors over prime fields. Problem 5.13 (open): a
+  criterion for nonvanishing minors in general. This is the **quotient (fold) picture in Chebotarev form**: symmetry
+  raises the uncertainty bound by the orbit size, exactly as fold structure changes the census.
+- Nothing found on prime-power order `2^m`, nor on split primes with proofs, nor on Lam–Leung in this context.
+
+**(b) 2-adic Chebotarev lemma `[P]`.** *Let `N = 2^m`, `A, B ⊂ Z/N` with `|A| = |B| = k`. If the Weyl dimension
+`d_A = ∏_{i<j}(a_j − a_i)/∏_{i<j}(j − i)` (`a_1 < … < a_k`) is **odd**, then `det(ζ^{a_i b_j}) ≠ 0` in `Q(ζ_N)` for every
+`B`.* Proof: the Evans–Isaacs argument with `Φ_N(X) = X^{N/2} + 1` and `Φ_N(1) = 2`. If the minor vanished, then
+`Φ_N | P(X) := s_λ(X^{b_1}, …, X^{b_k})` (the Vandermonde factor is nonzero since the `ζ^{b_j}` are distinct), so
+`2 | P(1) = s_λ(1^k) = d_A`. ∎ Also `P(ζ) ≡ d_A (mod 1 − ζ)` (the prime above 2 is totally ramified), so **the Schur
+factor `P(ζ)` is a `2`-adic unit iff `d_A` is odd**. The Vandermonde factor is never a 2-adic unit for `k ≥ 2`.
+**Test `[T]`** (`notes/o026_scripts/foldkernel_20261123/cheb/parity.py`, exact in `Z[x]/(x^{N/2} + 1)`): `N = 8`,
+`k ≤ 4`, and `N = 16`, `k ≤ 4`: **0 of 34 812** odd-Weyl minors vanish. Among even-Weyl row sets, 10–16% of minors
+vanish (5/21, 45/189, 149/945; 17/105, 945/5985, 18977/177905). Mod split primes: accidental zeros of **both** parities
+at `p = 17, 97, 193` (e.g. `(odd, even) = (1216, 3264)` at `p = 17`, `k = 4`) and none at `p = 257`. The parity shield
+is characteristic 0 only, as the proof says.
+
+**(c) Why this is the fold, in representation-theoretic form `[D]`.** `d_A = s_λ(1^k)` is the dimension of the
+`GL_k`-irreducible with highest weight `λ = (a_k − k + 1, …, a_1)`. Its `2`-adic valuation should be computable on the **2-runner
+abacus** of `A` (even and odd beads: the first fold of the row set), recursively (2-cores and 2-quotients, i.e. the fold
+tower), as for symmetric-group degrees (Macdonald). Not checked for `s_λ(1^k)` here `[C]`. Windows (consecutive `A`) have `d_A = 1`: MDS. Row sets that split evenly between the two runners, and recursively
+down the tower, are the ones with even `d_A`. **So the characteristic-0 vanishing pattern of `F_{2^m}` is controlled by
+the 2-abacus (fold tower) of the row set**: §60's "only the fold cancels" with an explicit invariant attached.
+
+**(d) What it gives and what it does not.** In characteristic 0, a determinant can vanish only if its row set has
+nontrivial fold structure (even `d_A`), with an explicit parity test. Mod a **split** prime, the `X = 1` argument has no
+analogue (one conjugate vanishing says nothing about `P(1)`), and the literature's finite-field results all need `q`
+inert. The prize's prime is split (`r ≡ 1 mod 2^{20}`, chosen for the FFT), the case nobody has proved. The data show
+accidents for small split primes and none above `p ≈ N²` at these sizes. A split-prime Chebotarev with an explicit
+threshold for the structured row sets of §§56–58 is the precise external result to look for, or to prove: the unpublished
+Caragea–Lee–Malikiosis–Pfander statement is the first thing to obtain.
+
+## 65. The intuition in one line: every coincidence is visible at 2 or paid for at `r` `[D]`
+
+The prize involves two primes of `Q(ζ_{2^n})`, and they play opposite roles.
+- **The ramified place `2`** (`(1 − ζ)` totally ramified, residue field `F_2`, all of `μ_N` collapses to the point `1`).
+  Reducing there turns every Fourier minor into a representation dimension (Evans–Isaacs, §64b). The fold lives here: an
+  exact characteristic-0 coincidence is an antipodal cancellation (§60), and it shows up at `2` as an even dimension.
+  Structured families are the ones whose determinants are **visible at 2**, and they are counted by binomials (the
+  census), which are themselves dimensions of exterior powers of the quotient spaces.
+- **The split place `r`** (`r ≡ 1 mod 2^{20}`, `μ_N ⊂ F_r`, residue degree 1). It sees nothing of the fold except that the
+  domain exists there. An extra coincidence mod `r` is a nonzero algebraic integer in `𝔭`, so its norm is at least `r`:
+  it is **paid for at `r`**. A short or low-level expression cannot pay (`j_0`, §60d), a fold-structured family pays in a
+  rank-64 lattice that can be certified (§61), and a spread family pays in a lattice of rank `2^{19}`.
+
+**The mechanism.** A line can afford `2(D−2)` free conditions. Every bad challenge beyond those needs a coincidence. A
+coincidence is either visible at `2` (a fold: counted exactly by the quotient binomial `C(N/M + 1, D/M − 1)`) or paid for
+at `r` (an accident, which costs a norm `≥ r`). Safety is the statement that accidents cannot be bought in bulk: one line
+cannot make exponentially many unstructured determinants divisible by the same split prime. That is a
+**transport/independence-of-places** statement between `2` and `r`. Its rigorous forms are the norm floor (proved), the
+small-lattice certificate (finite) and, for spread families, an equidistribution theorem for multiplicative subgroups of
+size `r^{0.078}` (the open estimate). Chebotarev's own proof is the archetype of the first half: reduce at the ramified
+place, read a dimension. The prize needs its second half, which no paper has: what a split prime can and cannot do to
+the determinants of the smooth domain.

@@ -1,3 +1,18 @@
+## 2026-11-23 (later) — Pencil rigidity, the dimension-count split by rate, the pairwise barrier (working note §§34–45; round note §262, `o026zzzf`)
+
+**Result:**
+- `[P]` Off-base-locus theorem (working note §40): forms of degree `d` vanishing to order `m` on all secant planes exist once `C(N,e)·c_m < C(D+d−1,d)`; lines outside their base locus have `≤ d/m` bad challenges. Safe excess from this count: 8771 / 7265 / 4952 / 3123 at rates ½ / ¼ / ⅛ / 1/16 against `a* = 8193 / 8193 / 8193 / 4097`. At ¼, ⅛, 1/16 the prize is equivalent to a base-locus structure statement (BLS); rate ½ falls short by 69 918 bits of condition dependence.
+- `[P]` Orders 1–2 of the moment hierarchy are prime-free (MDS); the domain and the prime first enter at order 3 (§38). `[P]` Galois averaging over the primes above `r` gains only `1/log r` (§38). `[X]` §37's "deterministic glass count" (the generic part is trivial or zero).
+- `[D]` Pairwise barrier (§41): every pairwise framework (Johnson, Delsarte LP, `L²`, antichains, König) sees only the distance and stops at Johnson.
+- `[P]` Section matroid and recursion (§43): split locators in a linear section = `e`-element hyperplanes of its evaluation matroid; the double-counting recursion is exact on flats and fold sections; pencil lemma `V ≤ (N−t)/(e−t)`.
+- `[T]` Round note §262: characteristic-0 extremal pencils are dihedral or Frégier-concurrent; no fibre-size-2 accident at split primes 257–65537 (glass predicts `~10^4`); fibre-size-3 accidents glass-consistent; small-prime involution accidents below `N^{2/3}`. `[D]` One mechanism for both parts: the fibre-incidence curve = torsion cosets (structure) + Stepanov/Corvaja–Zannier-bounded components (prime part), at bounded degree.
+
+- `[P]`/`[D]` Later in the same session (working note §§46–60): ruling compression and the rank dichotomy for foldable supports (§47, tested); dyadic absorption, under which foldable means the residual is uniquely decodable (§54); the single-hole identity and criterion (§52, exact); free layers are polyphase rank one, "kernel × fold-invariant" (§58); one word tunes one defect at a common residue (§57, proof), with line-level count 1 at every tested horizon (`twisted_shift.py`). `[T]`/`[X]` The π-pencil census `≈ C(129,63)` to `0.08%` (`λ_2 = 0.953` against `63/66`), so the projective census conjecture is an upper bound, not an identity (§§51, 59). `[D]` Organizing principle (§60): the only relation among `2`-power roots of unity is `ζ + (−ζ) = 0`, so characteristic-0 coincidences are fold-by-fold cancellations; mod `𝔭` a coincidence has an accident level `j ≥ 1 + log_2(log r / log(LH))`, about 5 at the prize.
+
+**Do not repeat:** pointwise Fourier / circle-method bounds for the per-challenge count (rare event below square root, §42); the glass model for low-height (`L = 2`) accidents; §37's generic part as a bound.
+
+**Next:** a degree-uniform bound on the non-coset part of the forcing correspondence of a section (§45), and the Hartshorne–Hirschowitz-type lower bound for rich lines (§40e). The prize is not proved.
+
 ## 2026-11-23 — Fold kernel at the horizon, ring theorem, pole–polar form of the missing statement (`notes/FOLD_KERNEL_HORIZON_20261123.md`, working note, not banked)
 
 **Result:**
