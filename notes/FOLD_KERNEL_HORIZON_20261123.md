@@ -1922,7 +1922,7 @@ mechanism and the moving hole are the only zero-cost ways to use a defect); (iii
 - *But a line needs both words.* With geometric teeth each word's window functional is an evaluation `W(β_u)`, `W(β_v)`.
   If `β_u = β_v`, every base set gets the same ratio and the layer collapses to one challenge. So every extra defect must
   be a twisted shift of `D_1` for **two distinct** `β`. Line-level count `f_line`: **`1` for every `D_1`** at
-  `(N, M) = (16,4), (32,4), (64,4), (16,8)`; the `(32, 8)` run is in progress.
+  `(N, M) = (16,4), (32,4), (64,4), (16,8)`; the `(32, 8)` run hit its 3000 s timeout without output (not run).
 - `[P]` *Same shift, two `β`'s is impossible:* `x^sΛ_1 = A_s + x^M B_s` with `A_s` supported on degrees `[s, M−1]` and
   `B_s` on `[0, s−1]`. From `c(A_s + βB_s) = c'(A_s + β'B_s)` and the disjoint supports, `c = c'` and `β = β'` (`A_s`, `B_s`
   are nonzero because `λ_0 ≠ 0` and `λ_{M−1} = 1`). For different shifts `s < s'` the same coefficient comparison makes
@@ -2230,3 +2230,584 @@ small-lattice certificate (finite) and, for spread families, an equidistribution
 size `r^{0.078}` (the open estimate). Chebotarev's own proof is the archetype of the first half: reduce at the ramified
 place, read a dimension. The prize needs its second half, which no paper has: what a split prime can and cannot do to
 the determinants of the smooth domain.
+
+## 66. A split-place Chebotarev lemma at level `j`: "visible at 2 or paid for at `r`" as a theorem for periodic row sets `[P]`/`[T]`/`[D]`
+
+**Lemma `[P]`.** Let `N = 2^n`, `r ≡ 1 (mod N)` prime, `ω ∈ F_r` of order `N`, `𝔭 = ker(ζ ↦ ω)`. Let the row set be periodic
+at level `j`: `A = (N/2^j)·A'` with `A' ⊂ Z/2^j`, `|A'| = k`, and let `B` be any column set of `k` distinct points. Then the
+minor `det(ω^{a b})` is the reduction of `V(ζ^{B})·P(ζ_{2^j})`, with `P(ζ_{2^j}) = s_λ(ζ_{2^j}^{b_1}, …) ∈ Z[ζ_{2^j}]`
+(degree `2^{j−1}`). Every conjugate of `P` has absolute value at most `d_{A'}` (a sum of `d_{A'}` roots of unity). The
+Vandermonde factor is nonzero mod `r` when the `b`'s are distinct mod `2^j` (and the minor is zero in every field when two
+coincide mod `2^j`: the fold). So **if `d_{A'}^{2^{j−1}} < r`, the minor vanishes mod `𝔭` iff it vanishes in
+characteristic 0.** If moreover `d_{A'}` is odd, it never vanishes (§64b). ∎ (The prime `𝔭 ∩ Z[ζ_{2^j}]` has norm `r`
+because `r` splits completely, so a nonzero `P ∈ 𝔭` has `r ≤ |N(P)| ≤ d_{A'}^{2^{j−1}}`.)
+
+**Test `[T]`** (`notes/o026_scripts/foldkernel_20261123/cheb/split_level.py`, exact): `N = 16, 32`, levels `j = 3, 4`,
+`k ≤ 4`, all `A'`, all `B`, at `p = 17, 97, 193, 257, 65537`. **Zero accidents wherever the bound holds** (more than
+600 000 minors). Accidents occur only where it fails (`j = 4`, `k = 4`: 640 at `p = 97`, 512 at `p = 193`; none at 257
+or 65537).
+
+**What it covers at the prize, honestly `[D]`.** The lemma is the first theorem of the shape "visible at 2 or paid for
+at r": the ramified place decides characteristic-0 vanishing (parity, fold), and the split place cannot add zeros below
+the norm threshold. Its reach: at the binding quotient level (`N/M = 128`, `j = 7`, degree 64) it protects row sets with
+`d_{A'} ≤ 15`; at level `j = 4` (degree 8), `d_{A'} < 2^{31.9}`. The determinants of the prize's free families involve
+row sets of size about 63 at level 7 with huge Weyl dimension, so they are **outside** its reach. That matches §61: a
+fold-structured family is protected not by a norm bound but by a lattice certificate at the quotient level. The lemma does
+certify that all **low-complexity** minors (small row sets, any level up to the threshold) behave as in characteristic 0
+at the prize prime. This is the regime in which §45 saw fibre-size-2 coincidences never become accidental.
+
+## 67. The global framework: torsion Waring geometry of the rational normal curve, and localization of richness at fixed points `[P]`/`[D]`/`[C]`
+
+No subfamilies. One variety, one group, one question.
+
+**(a) The object `[P]`.** Let `C_D ⊂ P^{D−1}` be the moment curve `x ↦ (x, x², …, x^D)`, let `T = μ_N ⊂ G_m` be the
+`2`-power torsion, and let
+`U = U_e(T) = ⋃_{E ⊂ T, |E| = e} ⟨C_D(E)⟩`, the **torsion secant arrangement**: all `e`-secant planes of the rational
+normal curve through torsion points. The prize is one invariant of `U`:
+**`λ(U) = max { #(ℓ ∩ U) : ℓ ⊂ P^{D−1} a line, ℓ ⊄ any ⟨C_D(E)⟩ }` must be `≤ ε* q` at `a = a*`.**
+A rational line meets a rational linear space in a rational point, and every component of `U` is rational
+(`μ_N ⊂ F_r`). So every intersection point is automatically rational: **the prize is a statement in pure projective
+geometry over the field `F_r`.** The prime enters only as the coefficient field in which the torsion points sit, i.e.
+through their special position mod `r`.
+
+**(b) Apolarity: the prize as Waring decompositions with torsion nodes `[P]`.** A point `s` of `P^{D−1}` is a binary form
+`F_s` in divided powers. `s ∈ ⟨C_D(E)⟩` iff `F_s` has a Waring decomposition with nodes `E`, iff (Sylvester) the locator
+`Λ_E ∈ Ann(F_s)_e`. Sylvester's theorem: `Ann(F_s) = (g_1, g_2)` is a complete intersection with
+`deg g_1 + deg g_2 = D + 1` (the μ-basis, §34). For a line, `F_z = F_u + zF_v`, and the generators become a **moving apolar
+module** over `F[z]`, i.e. the Kronecker structure of §R1. Globally: **`Bad(ℓ)` is the set of `z` at which the moving apolar
+linear system `Ann(F_z)_e` contains a subdivisor of the torsion divisor `div(x^N − 1)`.** A line has one global invariant
+(the splitting type of its apolar module), and the torsion divisor is one global object.
+
+**(c) The symmetry and its fixed loci `[P]`.** `Γ = μ_N ⋊ ⟨x ↦ 1/x⟩` (dihedral, inside `PGL_2`) acts on `P^1`, on
+`C_D`, on `U` and on the Grassmannian `G(2, D)`, preserving `λ`. On syndromes `μ_M` acts by the characters
+`s_j ↦ ζ_M^j s_j`. Its fixed points in `G(2, D)` are the lines inside one isotypic block (residue class mod `M`):
+**the carriers.** The polyphase reduction (§§23, 47, 54) is restriction to these fixed loci: on `Fix(μ_M)`, `U` restricts to
+the torsion secant arrangement of the quotient curve `C_{D/M}` at `μ_{N/M}` (descent). The census
+`C(N/M + 1, D/M − 1)` is `λ` of the quotient arrangement at excess 1, including the ramified point.
+
+**(d) The global principle `[C]`: richness localizes at fixed points.** In the topological setting, equivariant
+localization (Atiyah–Bott, Bott residues, symmetric criticality) puts the extremal values of an invariant functional on
+the fixed loci of subgroups. The corresponding statement here:
+> `λ(U_e(μ_{2^n})) ≤ max_{M} λ(U_{e_M}(μ_{N/M}) on Fix(μ_M)) + (free count `2(D−2)/(a−1)`) + (accidents at `r`)`,
+that is, **every rich line is near a fixed point of a subgroup of the torsion, and its richness is that of the descended
+arrangement.** All the proved pieces of this note are pieces of this one statement:
+- descent to fixed loci is exact (polyphase reduction, ruling compression, dyadic absorption);
+- near fixed points the defect is one kernel (the hole or the tuned defect = the ramified point, §§52–59);
+- away from fixed loci, cancellation is impossible in characteristic 0 (the only relation is the fold, §60; 2-adic
+  Chebotarev, §64), and costs a norm `≥ r` at the prime (§§61, 66).
+What a global proof needs is a **finite-field localization theorem**: a lower bound on the "distance" from `[ℓ]` to the
+fixed loci (polyphase rank, §58) that forces `#(ℓ ∩ U)` down. The prototype is the inequality
+`#(ℓ ∩ U) ≤ (number of components of U through the nearest fixed configuration) + (rank-deficit penalty)`. For the
+classical torus action on the Grassmannian, localization is exact (Białynicki-Birula cells); here `Γ` is finite and the
+statement must be combinatorial-geometric. That is the abstract heart of the prize.
+
+## 68. Toward the localization theorem: the Segre picture, a proved localization inequality, and the exact residue `[P]`/`[T]`/`[C]`
+
+**(a) The moment curve is the graph of the fold inside a Segre product `[P]`.** For `M | D`, the polyphase transform
+`F^D ≅ F^M ⊗ F^{D/M}` (`s_{c + Mj'} ↦ S[c, j']`, `c = 1..M`, `j' = 0..D/M−1`) sends
+`h_x ↦ v_M(x) ⊗ ν(x^M)`, `v_M(x) = (x, …, x^M)`, `ν(y) = (1, y, …, y^{D/M−1})`.
+So `C_D` lies on the Segre variety `P^{M−1} × P^{D/M−1}` as the graph of `x ↦ x^M` (a moment curve of degree `M` in the
+first factor over the quotient moment curve in the second). A point of `U` with support `E` is
+`S = Σ_{y∈π(E)} w_y ν(y)^T`, `w_y = Σ_{x∈E, x^M=y} c_x v_M(x)`. Hence **`rank S ≤ min(M, |π_M(E)|)` and the row space of `S`
+lies in the quotient secant plane `Π'_{π_M(E)}`** (checked exactly: 0 violations in 200 random points, `N = 32`,
+`M = 4`, `D = 16`, `e = 7`). The fixed loci of `μ_M` are the tensors of rank one along `F^M`, i.e. the carriers. The
+**distance to the fixed locus is the tensor rank in the polyphase factorization**.
+
+**(b) Localization inequality `[P]`.** For a line, `S(z) = S_u + zS_v` is an `M × (D/M)` matrix pencil. Let
+`ρ_M(ℓ) = rank_{F(z)} S(z)` (generic polyphase rank). The rank drops below `ρ_M` only at the finite eigenvalues of the
+pencil's regular part, at most `ρ_M` values of `z`. By (a), a bad `z` with support `E` has `ρ_M(z) ≤ |π_M(E)|`. Therefore,
+for every `M`:
+**`|Bad(ℓ)| ≤ ρ_M(ℓ) + #{z : z is bad with a support E such that |π_M(E)| ≥ ρ_M(ℓ)}`.**
+A line far from the fixed loci (large `ρ_M` at every scale) can only use supports that are spread in proportion to its
+rank at every scale. A line that uses concentrated supports must be close to a fixed locus. For concentrated supports
+the bad points then satisfy "row space of `S(z)` in `Π'_{π(E)}`", which costs `ρ_M(z)·(D/M − |π_M(E)|)` conditions, so
+they are counted by ruling compression on the quotient (§47), and only rank one is free (§58). **This is the
+finite-field localization inequality for concentrated supports, proved.**
+
+**(c) The exact residue.** What (b) does not touch are supports that are spread at the scale where they would be
+counted, `|π_M(E)| ≥ D/M`, so that the quotient condition is vacuous. At `M = 2` this is `n_1 ≥ a`. These are the pair-free
+witnesses of STATE step 4 and the spread supports of §47g. The missing theorem is exactly:
+> **(S) Spread bound.** For every non-CA line over `F_r`, the number of bad challenges carried by supports with
+> `|π_M(E)| ≥ D/M` at every scale `M ≥ 2` is at most `B − C(N/M*+1, D/M*−1)` (`≈ 2^{126.0}` at rate ½).
+
+Its characteristic-0 form **(S₀)**: over `Q(ζ_N)` a line has at most `2(D−2)/(a−1) + O(1)` such challenges, i.e. spread
+supports have no excess. By §60(b) excess means fold-by-fold cancellation of the defining determinants. For spread
+supports the cancellation cannot come from the supports themselves, only from family-level symmetry (pairs `E, −E` or
+dihedral images). By (b), a line of polyphase rank `ρ` can place at most `ρ` challenges at rank drops. So `(S₀)` reduces
+to: **family-level dihedral symmetry among spread supports forces low polyphase rank.** That is a finite statement about
+the dihedral group acting on supports and on the pencil. `(S) = (S₀) +` accidents at `r` for spread configurations,
+whose defining integers live at the top level (rank `2^{19}`): the one place where no certificate and no norm floor
+applies. This is the irreducible core.
+
+## 69. The most fundamental view: RS on `μ_{2^n}` is a polar code, FRI is successive cancellation, proximity is polarization `[P]`/`[D]`/`[C]`
+
+**(a) The structure `[P]`.** The DFT on `Z/2^n` factors into `n` layers of `2 × 2` butterflies
+`(a, b) ↦ (a + b, (a − b)·ω^t)` (Cooley–Tukey, with twiddles). RS on `μ_{2^n}` of rate `k/N` is the set of words whose
+transform vanishes on the frequency window `[k, N)`. In bit-reversed order that is a **frozen set of a polar-type code with
+the `2 × 2` Fourier kernel `[[1, 1], [1, −1]]` and twiddles** (a Kronecker power up to the diagonal twiddles). The
+coordinates are leaves of the binary tree, and the fold `x ↦ x²` is one layer. **FRI is the successive-cancellation
+decoder of this code:** fold, decide, recurse. Polar codes over `F_q` with Fourier/RS kernels are classical (Mori–Tanaka,
+source and channel polarization over finite fields; to be checked against our twiddled form). Only the smooth domain
+has this structure: it is the only evaluation set on which the transform is a product of binary kernels.
+
+**(b) Conservation and monotonicity at one layer `[P]`.** For an error `ε` with `n_1` single and `n_2` double fibres, the
+two children have weight `n_1 + n_2` each. So
+`δ_child = 2(n_1 + n_2)/N = δ + n_1/N ≥ δ` (relative distance never decreases: the corpus's "fold polarization"), with
+equality iff `n_1 = 0` (coset-aligned). The excess transforms as `a ↦ (a − n_1)/2` (§47b). **Single fibres are exactly the
+non-conserved quantity**, the analogue of the mutual-information gap `I(W^+) − I(W^−)` in Arıkan's transform.
+
+**(c) Polarization statement `[D]`/`[C]`.** Along the fold tree, relative distance is a bounded submartingale (for any
+choice of branches), so it converges, and its increments `n_1^{(j)}/N_j` are summable. **Paths polarize: either the error
+becomes far (`δ → 1`, beyond any decoding, so not bad) or it reaches a fixed point, where the errors are coset-aligned at
+every remaining layer** (the census structure). For one line and its bad challenges, ruling compression (§47c) says the
+challenge is determined by the image support. So **the entropy `log|Bad(ℓ)|` is transported down the tree without loss
+on the paths that do not polarize to far, and the census `log C(N/M + 1, D/M − 1)` is the entropy that survives to the
+boundary.** The answer point `a*` is where the surviving entropy crosses `log(ε* q)`.
+
+**(d) Why this is the right frame for a proof `[C]`.** Arıkan's proof needs only (i) a conservation law at one layer and
+(ii) the fact that the only fixed points of the layer map are extremal. Both have analogues here:
+(i) the chain rule `H(Z) ≤ H(π(E)) + H(local states | π(E)) − H(E | Z)` with the local states (single `x`, single `−x`,
+double) per fibre, plus ruling compression (`H(Z | π(E)) = 0` on foldable paths); (ii) §60, the only exact cancellation is
+the fold. Polar-code theory has quantitative rates of polarization (Arıkan–Telatar: `2^{−N^{β}}` for `β < 1/2`). The prize
+needs a worst-case-over-lines version: the line is adversarial, but the fold challenges `α` are the prover's (verifier's)
+choice, and `Bad_N(ℓ) ⊂ Bad_{N/2}(Fold_α ℓ)` holds for **every** `α` on foldable supports. So the relevant process is
+"worst line, best path". The spread supports (§68c) are the paths that polarize to far in distance but might still be
+bad: errors that are far after folding yet close before. That is the non-polarizing residue, and (S) is exactly the
+statement that it carries little entropy.
+
+## 70. The polarization proof: what it proves, a no-go on spread supports, and the quadratic object that replaces the fold there `[P]`/`[D]`/`[C]`
+
+**(a) What polarization proves (entropy transport) `[P]`, given §47.** Along one fold layer, a bad challenge with a
+foldable support (`n_1 ≤ a − 1`) is determined by its image support (ruling compression), and the image support is a bad
+support of the 2-interleaved folded line at excess `(a − n_1)/2`. With `Z` uniform on these challenges,
+`H(Z) = H(π(E(Z)))`. The entropy is transported down the tree without loss, and the single fibres consume excess,
+exactly as information is conserved through Arıkan's layer while the mutual-information gap is spent. Iterated, it
+gives §47(e)'s fixed point: the entropy that reaches the bottom at zero cost is `log C(N/M + 1, D/M − 1)` (with one kernel,
+§§57–59). This is the polarization proof of the census for foldable supports. Its only external input is interleaved
+richness at rank-2 layers (§47d, f), where the transported entropy can only go down.
+
+**(b) No-go: polarization is blind to spread supports `[P]`.** Let `n_1 ≥ a`. The folded error has weight
+`e' = n_1 + n_2 = (e + n_1)/2 ≥ (e + a)/2 = D/2`. The folded code `RS[N/2, k/2]` is MDS with covering radius
+`N/2 − k/2 = D/2`. So **every word of the folded level is within `e'` of the folded code**, and the folded condition is
+satisfied by every line at every challenge. The same holds for every later layer (excess only decreases) and for every
+fold kernel (rotation or reflection). **No argument that only folds can bound the bad challenges carried by spread
+supports.** In Arıkan's language these are the paths that polarize to "far" in relative distance while the word was close
+before the layer. The fold forgets them. Polar-code theory has no residue here because its channels are averaged, not
+adversarial.
+
+**(c) What the fold does see of a spread error: the fibre product `[P]`.** On a fibre `{x, −x}` with `y = x²`:
+`e_e(y)² − y·e_o(y)² = ε(x)·ε(−x)` (checked exactly at 1000 random points). So **`ε ⊙ (ε ∘ σ)` (Schur product of the error with
+its reflection) has weight `2n_2`**: spread errors are those nearly disjoint from their own reflection, and the fold sees
+them only through this **quadratic** quantity. For a line, `ε_z ⊙ ε_z^σ = (w_z − c)(w_z^σ − c^σ)`, which lies in
+`w_z w_z^σ + (w_z·RS_k^σ + w_z^σ·RS_k + RS_{2k−1})`, an affine space of dimension `≤ 4k − 1`, and `z ↦ w_z w_z^σ` is a
+**conic** in the word space. So spread badness becomes a weight condition on a degree-2 curve in a product (Schur-square)
+code.
+
+**(d) Why rate ½ is where this fails, and what it explains `[D]`.** The Schur-square of `RS_k` is `RS_{2k−1}`. It is a
+proper code only when `2k − 1 < N`, and the affine space of (c) is proper only when `4k − 1 < N` (rate `< ¼`). At rate ½ the
+quadratic object fills the space, so neither the fold nor its square constrains spread errors. At rates `⅛`, `1/16` the
+square has room, but the weight `2n_2` of the fibre product can still be as large as `e − a`, above that code's distance.
+So the quadratic layer alone does not close either. **The structure of the difficulty matches the margins:** rate ½ has
+`1.74` bits, and it is exactly the rate at which both the linear (fold) and the quadratic (Schur-square) views of a spread
+error are vacuous. `[C]` The natural next object is the full tower of fibre products: `ε ⊙ (ε∘g)` for every `g` in the dihedral
+group, i.e. the correlation profile of the error with all its symmetries. Spread at every scale means this profile is
+small for every `g`. An inverse theorem in that language (small autocorrelation under every symmetry ⇒ the line cannot
+make many such errors close) is the precise form the missing theorem (S) takes.
+
+## 71. The framework, stated once (general `N = 2^n`, any rate, any field with `μ_N ⊂ F`) `[P]`/`[C]`
+
+**Setting.** `X = Z/N` (time, the domain `μ_N` by exponents), `X̂ = Z/N` (frequency), the window `W = [k, N)`, `D = |W|`.
+The code `C = {f : f̂|_W = 0}` (RS on `μ_N`). A line `ℓ = (u, v)`, with
+`Bad(ℓ) = {z : ∃ ε, |supp ε| ≤ e, (u + zv − ε)^|_W = 0}`, `a = D − e`.
+**Bad challenges are the sparse time-realizations of a pencil of window spectra.**
+
+**Pillar I: descent (the binary Fourier tower) `[P]`.** `F_N` factors into `n` layers of `2 × 2` butterflies. One layer
+is the fold `x ↦ x²`, with `C ≅ C_{N/2}^{⊕2}`, supports projecting to images, and excess `a ↦ (a − n_1)/2`. Along the tower:
+- ruling compression: a foldable bad challenge is determined by its image support (§47c);
+- dyadic absorption: foldable means the residual after absorbing cosets is uniquely decodable (§54);
+- entropy transport: the challenge entropy passes down the tree without loss on foldable paths (§70a).
+
+**Pillar II: rigidity (the arithmetic of `Z[ζ_{2^n}]`) `[P]`.** The only relation is `ζ + (−ζ) = 0` (§60). Fourier
+minors with odd Weyl dimension never vanish (2-adic Chebotarev, §64). Free bad families are exactly the polyphase
+rank-one ones, "kernel × fold-invariant" (§58). A support contributes one kernel (the hole, Dirichlet), and a line one
+more (a tuned defect) at a common residue (§57). The fixed loci of the torsion are the carriers, and descent is
+restriction to them (§§67–68).
+
+**Pillar III: the prime (a split place) `[P]` + certificates.** An extra coincidence mod `𝔭 | r` costs a norm `≥ r`. None
+occur below level `j_0 = 1 + log_2(log r / log(LH))` (§60d). Minors that are periodic at level `j` with
+`d^{2^{j−1}} < r` behave as in characteristic 0 (§66). Quotient-level families reduce to a lattice of rank
+`N/(2M)` (§61), certifiable by SVP, as in (★′).
+
+**Census theorem (conditional) `[C]`.** For `a = M + 1` with `M` the largest power of two below `a`:
+`|Bad(ℓ)| ≤ C(N/M + 1, D/M − 1)·(1 + o(1)) + |Bad_{spread}(ℓ)|`.
+The binomial counts excess-1 hyperplanes of the uniform matroid on the extended quotient line `μ_{N/M} ∪ {∞}` (§53);
+the known extremal line reaches it to 0.08% (§59a). Proved inputs: Pillars I–III. Conditional inputs: interleaved
+richness at rank-2 layers, and one tuned kernel per line in the geometric subcase (§57c).
+
+**The one open theorem `[C]`.** *(S) Spread inverse theorem: if a non-CA line has many bad challenges whose supports are
+spread at every scale (`|π_M(E)| ≥ D/M` for all `M`, equivalently small fibre product `ε ⊙ (ε∘g)` for every symmetry `g`),
+then the line is close to a fixed locus of the torsion (low polyphase rank).* By §70(b) no descent argument can prove it,
+and by §68(b) its conclusion forces the localization inequality. It is the additive-combinatorial inverse theorem on
+`Z/2^n` (whose only approximate subgroups are near the subgroup chain), applied to sparse realizations of a pencil.
+Proving it, with constant `≤ 2^{126.0}` at rate ½, proves the prize. Everything else in the framework is proved or is a
+finite certificate.
+
+**One sentence.** *RS on `μ_{2^n}` is the polar code of the binary Fourier tower; bad challenges are sparse
+time-realizations of a pencil of frozen spectra; the tower transports their entropy to the quotient, where it is a
+binomial, except for realizations spread at every scale, which the tower cannot see and an inverse theorem on `Z/2^n`
+must control.*
+
+## 72. The most fundamental view: codes on fibres of a 2-isogeny tower of a one-dimensional algebraic group `[P]`/`[D]`/`[C]`
+
+**(a) The object.** `μ_N = ker(G_m → G_m, x ↦ x^N)` is a fibre of the cyclic Galois cover `P^1 → P^1`, `x ↦ x^N`.
+That cover factors as a tower of `n` double covers `x ↦ x²`, each an isogeny of `G_m` with kernel `μ_2`, extended to `P^1`
+with total ramification at the two cusps `0, ∞`. RS on `μ_N` is the AG code `H^0(P^1, O(k−1))` evaluated on this fibre.
+
+**(b) Every structure found so far is the geometry of the tower `[P]`/`[D]`.**
+- *Fold / polyphase.* For `π_M : x ↦ x^M`, `π_{M*} O(k−1) = ⊕_{c mod M} O(⌊(k−1−c)/M⌋)` splits into eigensheaves for the
+  characters of `ker π_M = μ_M`. The polyphase components (§23), the character blocks (§55), the fixed loci (§67) and the
+  Segre factorization (§68a) are this splitting.
+- *Laminarity.* Fibres of the tower are cosets of the subgroup chain `μ_2 ⊂ μ_4 ⊂ …` (Calderón–Zygmund, §54).
+- *The only relation.* Torsion points of `G_m` satisfy only the relations of the group (`ζ + (−ζ) = 0`, §60;
+  Laurent/Manin–Mumford for `G_m`, §49).
+- *The `+1` of the census.* The quotient line is `μ_{N/M} ∪ {cusp}`, and the extra element of the extended code (§§51–53)
+  is a **ramification point of the cover**, a cusp of `G_m`. The hole and kernel structure (§§52–58) is the local
+  monodromy there.
+- *The prime.* `r ≡ 1 (mod N)` says that the fibre is split over `F_r`. The 2-adic place is where the cover is wildly
+  ramified (§65).
+
+**(c) The general class `[D]`.** FFT-friendly domains are exactly fibres of 2-power isogeny towers of one-dimensional
+algebraic groups:
+- `G_m`: the multiplicative subgroups (this prize);
+- the norm-one torus / circle `x² + y² = 1` with doubling `(x, y) ↦ (x² − y², 2xy)` (Circle STARKs);
+- elliptic curves with 2-isogeny chains (ecFFT).
+The proximity question has the same shape for all of them: descent along the tower plus the torsion arithmetic of the
+group. Only the boundary differs. `G_m` and the circle have cusps (ramified points of the compactified tower). An
+elliptic curve is complete, and its isogenies are étale.
+
+**(d) A prediction `[C]`.** If the `+1` in `C(N/M + 1, D/M − 1)` is the cusp, then on an **elliptic** 2-isogeny tower (no
+ramification) the extremal census at the same parameters should be the clique layer `C(N/M, D/M − 1)` with **no twisted
+layer from a ramified point**. The answer point on such domains would move by roughly the 1-bit Pascal gain. For the circle: over a field where `−1`
+is a square the circle group is a split torus, isomorphic to `G_m`, with the same two rational cusps. Over a field where
+the torus is non-split (Circle STARKs over Mersenne-type primes `≡ 3 mod 4`) the two cusps are conjugate and not rational,
+so there is no rational ramified point to supply the extra coordinate, and the prediction is as for elliptic curves. This
+is a clean test of whether the mechanism really is the geometry of the cover: a small census on an ecFFT domain or a
+non-split circle domain against the multiplicative domain at equal `(N, k, a)`.
+
+**(e) What a proof looks like in this language `[C]`.** Isogeny descent (the fold) transports bad challenges to the
+quotient, where the count is the number of excess-1 divisors on the quotient curve including cusps. Torsion rigidity of the
+group says nothing else cancels in characteristic 0. The split prime pays a norm `≥ r` for each extra coincidence. The
+spread theorem (S) is then a statement about sections of `O(k−1)` on the total space of the cover that do not descend
+along any isogeny: a **non-descent inverse theorem** for the tower. In this form it is a question about one algebraic
+group and its torsion, which is where Manin–Mumford, Tate–Voloch and their effective versions live.
+
+## 73. The Laplacian and the maximum principle: codewords are the low-energy eigenfunctions, and the census is a boundary value on the fold tree `[P]`/`[D]`/`[C]`
+
+**(a) RS codewords are the low modes of the cycle Laplacian `[P]` (characteristic 0).** On the cycle graph `Z/N`, the
+Laplacian `(Δf)(i) = 2f(i) − f(i+1) − f(i−1)` is diagonalized by the characters `χ_j`, with eigenvalue `2 − 2cos(2πj/N)`.
+The centred code `x^{−(k−1)/2}·RS_k` (Hamming-equivalent to RS, §47a) is spanned by `χ_j` with
+`|j| ≤ (k−1)/2`: **exactly the `k` lowest-energy eigenfunctions.** So codewords are the smoothest functions on the
+domain, errors are sparse, and proximity asks how close a two-parameter family of words can come to the smooth subspace
+under a sparsity budget. The real analogue of the MDS distance is the zero count of trigonometric polynomials (a real
+trigonometric polynomial of degree `m` has at most `2m` zeros, a Sturm/Courant-type nodal bound). Over `F_r` there is no
+order, so energy and nodal arguments are replaced by degree counts. The low-mode picture survives as the spectral window.
+
+**(b) The maximum principle on the fold tree `[P]` where it holds.** Put a function on the nodes of the binary fold tree:
+at a node of depth `j` (folded line `ℓ_j`, excess `a_j`), `β_j = |Bad(ℓ_j)|` restricted to foldable supports. Ruling
+compression (§47c) gives `β_j ≤ β_{j+1}` on the foldable part, for **every** choice of fold challenge. So `β` is
+**subharmonic toward the boundary**: its maximum is attained at the bottom of the tree, where the count is the quotient
+binomial `C(N/M + 1, D/M − 1)`. Equality holds along paths where the errors stay coset-aligned (the fixed points). This
+is the discrete maximum principle, and it is precisely the census bound for foldable supports, now in one line: **the
+interior value is bounded by the boundary value.**
+
+**(c) Where the maximum principle fails, and why `[P]`.** Subharmonicity fails exactly on spread supports: §70(b) shows that
+their folded conditions are vacuous (covering radius `D/2`), so they leave the tree without a boundary value. In PDE
+terms they are mass that escapes through the side of the domain rather than reaching the boundary where the maximum
+principle is evaluated. A maximum principle for the whole of `Bad(ℓ)` needs a **barrier** for spread supports: a function
+on the tree (or on the Grassmann graph of lines) that dominates their contribution and is itself subharmonic. In
+characteristic 0, positivity supplies barriers (§R2, the Lagrange identity: badness is a Cauchy–Schwarz equality). At the
+split prime there is no positivity. `[C]` The spread theorem (S) is equivalent to the existence of such a barrier.
+
+**(d) The Laplacian on lines `[D]`.** On the Grassmann graph of lines (adjacent when meeting), `|BadSupp(ℓ)|` is the Radon
+transform of `1_U`, and its spectral decomposition gives only `L²` control (§48d): the mean-value property bounds averages,
+not maxima. The productive Laplacian is the tree's (b), not the Grassmannian's.
+
+## 74. Spherical harmonics: the circle case is exactly this problem, and what does and does not transfer `[P]`/`[D]`
+
+**(a) `[P]`.** On `S^1` the spherical harmonics of degree `ℓ` are `e^{±iℓθ}`. In characteristic 0, `μ_N` is the regular
+`N`-gon on `S^1`, and the centred RS code (§73a) is the space of harmonics of degree `≤ (k−1)/2`, the low modes of the
+Laplace–Beltrami operator. The regular `N`-gon is a **tight spherical design**: `Σ_{x∈μ_N} f(x) = N·∫f` for every
+trigonometric polynomial of degree `< N`. That cubature identity is exactly RS duality: the parity checks
+`Σ_x c(x)x^j = 0` (`j ∈ W`) say that codewords integrate the window harmonics to zero on the design. The zonal functions
+on `S^1`, projected to the `x`-axis, are the Chebyshev polynomials. Their doubling `T_2(x) = 2x² − 1` is the circle (Circle
+STARK) fold, and `x ↦ x²` on `μ_N` is the angle doubling `θ ↦ 2θ`. **So the fold tower is the tower of angle doublings, and
+the polar/Fourier tower of §69 is the harmonic analysis of the regular polygon.**
+
+**(b) What transfers `[D]`.**
+- *Designs and cubature.* Exact moment identities on `μ_N` are the design property; every syndrome identity in this note
+  is one.
+- *Delsarte–Goethals–Seidel LP bounds.* Spherical codes and designs are bounded by linear programming on zonal
+  (Gegenbauer/Chebyshev) polynomials. These are pairwise (distance-distribution) bounds, so they stop at Johnson (§41).
+- *Funk–Hecke and the addition theorem.* These give exact averages over the rotation group (here: over `μ_N`), i.e. the
+  mean-value side, not maxima (§73d).
+- *Higher spheres.* `S^2` has no tower of covering maps of the circle's kind, so there is no fold. The smooth domain's
+  special feature is precisely that `S^1 = U(1)` is a group with the doubling isogeny (§72). The higher-sphere theory
+  does not have it.
+
+**(c) The one useful refinement `[C]`.** Tight designs are extremal for the LP. The regular polygon is the unique tight
+design on `S^1`, and its LP extremality is the characteristic-0 shadow of the census. A **second-order** (three-point,
+Schrijver-type) LP on `S^1` sees triples, the order at which §38 says the domain first matters. A three-point SDP bound for
+pencils (pairs of words), evaluated on the `N`-gon, is the spherical-harmonics form of the moment hierarchy. It could
+certify the characteristic-0 census (MBR₀) numerically for small `N`. It cannot see the split prime.
+
+## 75. The smooth-domain property that takes an established proof past Johnson: Frobenius is a rotation `[P]`/`[D]`/`[C]`
+
+**(a) The established proof.** Folded RS codes have proximity gaps, and mutual correlated agreement, up to list-decoding
+capacity: Goyal–Guruswami (ePrint 2025/2054, ECCC 2025/166; listed as STOC 2026) and Jeronimo–Liu–Rajpal (arXiv
+2601.10047), via subspace designs. The engine is Guruswami–Rudra's identity: for an irreducible `E(X) = X^{q−1} − γ`,
+`f(γX) ≡ f(X)^q (mod E)`, so the folded symbols `(f(x), f(γx), …, f(γ^{m−1}x))` satisfy an algebraic relation that a
+Parvaresh–Vardy / Guruswami–Wang interpolation exploits. For plain RS the problem stays open (Crites–Stewart, ePrint
+2025/2046, and STATE).
+
+**(b) The smooth-domain lemma `[P]`.** Let `v = v_2(r − 1)` (`v = 32` for BLS12-381) and `ζ` a generator of the 2-Sylow
+subgroup of `F_r^×`, so `ζ` is a non-square. For every `j ≤ v`, `X^{2^j} − ζ` is irreducible over `F_r` (Capelli; `r ≡ 1 mod 4`),
+and in `F_r[X]/(X^{2^j} − ζ)` one has `X^r = X·ζ^{(r−1)/2^j} = ω_j X` with `ω_j` of order exactly `2^j`. Hence
+**`f(X)^r ≡ f(ω_j X) (mod X^{2^j} − ζ)`: on the 2-power tower, Frobenius is multiplication of the variable by a 2-power
+root of unity, a rotation of the smooth domain.** (Checked for all `j ≤ v` at `p = 257, 7681, 12289, 40961, 65537`.) Taking
+`2^j ≥ k`, this is exactly the Guruswami–Rudra relation with `γ = ω_j ∈ μ_{2^v}`. A plain RS codeword on `μ_N` is therefore
+a folded RS codeword for every grouping of the domain into **arcs** `{x, γx, …, γ^{m−1}x}` with `γ` a rotation of order
+`≥ k`. That means steps `t` with `N/gcd(t, N) ≥ k` in the exponent: odd `t`, or `t = 2·odd` at rate ½.
+
+**(c) What it gives `[P]`, given (a).** A plain bad challenge with support `E` is folded-bad with folded support "arcs hit
+by `E`", at relative folded radius `m·|arcs(E)|/N ≥ e/N`. Equality holds iff the agreement set is a union of arcs. So
+**every plain bad challenge whose agreement set is (nearly) a union of `γ`-arcs, for some admissible `γ` and `m`, is
+controlled by the capacity theorem for folded RS** (union over the polynomially many `(γ, m)`). This holds at the true
+radius `1 − ρ − η` with `η ≈ a/N`, with no structure assumed about `r` beyond `v_2(r − 1) ≥ log_2 k`.
+
+**(d) How it fits the rest `[D]`.** The arcs of (b) are arithmetic progressions in the exponent with **odd** (or `2·odd`)
+step. The census structures (§§51–58) are cosets of `μ_M`: progressions with step `N/M`, a large power of 2, whose rotation
+has order `N/M < k`. These are exactly the foldings the Guruswami–Rudra relation does not allow. **Consistency check:** if
+(c) covered coset unions it would contradict the attack side, and it does not. So the bad set of any line splits three
+ways:
+1. arc-aligned agreement sets (odd-step folding): **bounded by the folded-RS capacity theorem**;
+2. coset-aligned (even-step, the fold tower): the census `C(N/M + 1, D/M − 1)` (§§47–59), which is the attack;
+3. agreement sets aligned with neither: the spread residue (S).
+`[C]` Residue (3) is the common obstruction of every known capacity argument: folding (Guruswami–Rudra or the fold tower)
+cannot see plain errors whose agreement set is far from every union of blocks. The smooth domain offers, at once,
+**every** odd-step folding (via Frobenius = rotation) **and** every even-step folding (via the subgroup tower). Case 3 asks
+for an agreement set of size `≈ ρN` that is far from a union of blocks for every arithmetic-progression folding of `Z/N`,
+and that still makes a line bad at many challenges. A proof that such sets cannot carry many challenges, for instance by
+choosing the folding adaptively per challenge and applying the folded-RS theorem in a "multi-folding" union, would
+finish the prize. This is the sharpest form of (S) so far: **(S) is the statement that capacity-level proximity transfers
+from the family of all AP-foldings of `μ_{2^n}` to plain errors.**
+
+## 76. Audit against the corpus: what §§64, 75 rediscovered, and the one new reading (subspace-design defect = census) `[X]`/`[D]`
+
+**(a) Rediscoveries, recorded `[X]` as "not new".**
+- §64(b)'s 2-adic Chebotarev lemma is in the corpus in a sharper form: NS1003 §§77–79 / round note §195(a)
+  (`M = ±V(ζ^T)·s_{λ(R)}(ζ^T)`, `s_λ ≡ dim λ_R (mod π)`, `v_π(M) ≥ max(ν(R), ν(T))` with equality criteria via balance at
+  every 2-adic scale, Alexeev–Cahill–Mixon). Round note §195 already concludes that **the 2-adic leading-term filter is
+  a dead end for the sporadic count**, so §64(d)'s hope for it should be read in that light. §66's split-place lemma (norm
+  bound for periodic minors) stands as a small addition.
+- §75(b)'s identity `f(X)^r ≡ f(ω_j X) (mod X^{2^j} − ζ)` is Guruswami–Rudra's lemma (`X^{q−1} − γ` irreducible,
+  Frobenius `= X ↦ γX`) specialized to the 2-Sylow subgroup. It is standard. The corpus had already assessed Goyal–Guruswami
+  (`notes/audit_refs_recent.md`: "COVERED … not smooth plain RS above Johnson", with Def. 3.1 and Thm 3.5 verified in
+  `cluster_count_Nt.md` §91) and Goyal–Guruswami–Sun–Wootters (arXiv 2607.08516). §75(c)–(d)'s "arc-aligned errors are
+  covered" is the folded-versus-plain metric gap restated, not a transfer.
+- Jeronimo's arXiv 2609.05870 (plain RS, arbitrary evaluation sets, curve MCA `|Bad| ≤ n^{C(γ)}` for **fixed** slack `γ`,
+  via hidden-derivative interpolation after Brakensiek–Chen–Putterman–Zhang–Zheng) is read in the round note (§§53, 205;
+  e.g. "The hidden-derivative mechanism … must improve the agreement threshold"). The corpus notes that its asymptotic
+  claims and constants are not a certificate for the finite prize parameters. Its own §8.4 says it does not address
+  `n`-dependent slack and that `γ` cannot be replaced by `γ(n)`.
+
+**(b) The new reading: the census is the subspace-design defect of the coset folding `[D]`.** Goyal–Guruswami's engine is
+the τ-subspace-design property (their Def. 2.17): for every subspace `A` of the code of dimension `≤ r`,
+`(1/n)Σ_i dim A_i ≤ τ(r)·dim A`, `A_i = {a ∈ A : a_i = 0}`, with `τ ≈ R`. Plain RS (scalar coordinates) has
+`dim A_i ≥ dim A − 1` at every point, so `τ(r) ≥ 1 − 1/r`: no subspace design, and that is why folding is needed. Fold
+plain RS on `μ_N` by **cosets of `μ_s`** (the polyphase view: symbols `(f(x))_{x^s = y}`). For the fold-invariant subspace
+`A = {g(x^s)}` (dimension `k/s`), `A_i` = those `g` vanishing at `y_i`, so `dim A_i = dim A − 1` for every `i`. The average
+is about `dim A`, so `τ` is about 1 on exactly these subspaces. **The subspace-design property of the coset-folded code
+fails precisely on fold-invariant (polyphase rank-one) subspaces, the free families of §58 whose count is the census.**
+So the census is the "defect" that keeps the Goyal–Guruswami theorem from applying to the coset folding. (Made exact,
+with a three-dimensional example, in §77.)
+`[C]` A defect-aware version of their argument (`τ ≈ R` except on a small, explicit family of structured subspaces,
+whose contribution is counted separately) would give `|Bad| ≤ (census of the defect family) + (GG bound)`, but only in the
+**folded** metric. The plain-metric gap (§70b, spread errors) remains. The fixed-slack plain-RS result of Jeronimo, if
+correct, says the plain-metric gap closes asymptotically for fixed `γ`. The prize asks for it at `γ = a/N ≈ 2^{−7}` with an
+`n`-independent constant: the census predicts `max|Bad| ≈ C(1/γ + 1, (1 − ρ)/γ − 1)`, i.e. `2^{Θ(1/γ)}`, independent of `n`,
+where general methods give `n^{C(γ)}`.
+
+## 77. Coset-folded RS is not a subspace-design code: a correction to `fri_folded_subspace_design.md` (route #3) `[P]`/`[T]`/`[X]`
+
+**Claim in the corpus.** `notes/fri_folded_subspace_design.md` §§1–2 (2026-07-20): "`FRS_b = RS[μ_{s/b}, k/b]` over `F^b` …
+is exactly Guruswami–Rudra folding with folding group `μ_b` … **FRS_b is subspace-design** [GK16; GG25 §2.2]", and hence
+route #3 conditions FRI soundness at capacity on GG25/GGSW covering the multilinear tensor family.
+
+**Counterexample `[P]`.** GK16's theorem (folded RS of order `s` is `τ`-subspace-design with `τ(r) = sR/(s − r + 1)`) is for
+Guruswami–Rudra folding, where the folding element has multiplicative order `≥ k` and `X^{q−1} − γ` is irreducible. Coset
+folding by `μ_b` uses `γ = ζ_b` of order `b < k`. Take `A = span{1, x^b, x^{2b}} ⊂ RS[μ_N, k]` (`2b < k`). Each member
+`g(x^b)` is constant on every `μ_b`-coset, so `A_i = {a ∈ A : a vanishes on coset i}` has dimension 2 for every `i`. The
+average is `2 = (2/3)·dim A`, while subspace design needs `≤ 3τ(3) = 3bR/(b − 2)`, i.e. `b ≤ 8` at `R = ½`. **For `b ≥ 9` and
+`k > 2b` the coset-folded RS code violates the GK16 bound.** Checked exactly at `N = 512`, `k = 256`: average `2.000`
+against `3τ(3) = 1.714` (`b = 16`) and `1.548` (`b = 64`). Violated; `b = 4, 8` are not.
+
+**Consistency with the attack `[D]`.** If the coset-folded code had the τ ≈ R design property needed by GG25 (`s ≳ 1/η²`,
+i.e. `b ≈ 2^{14}` at `η = 2^{−7}`), its capacity-level proximity gap would apply to coset-aligned errors at the plain radius
+(for those errors the folded and plain weights agree). That contradicts the attack side at rung 8192 (`3^{82}` bad
+parameters, closing assembly 2.3). The failure of the design property on fold-invariant subspaces is exactly what the
+attack exploits, as §76(b) says.
+
+**Consequence for route #3 `[X]`.** Its premise "FRS_b is subspace-design" is false in the regime it needs, so the
+conditional "IF GG25/GGSW covers the multilinear tensor family THEN FRI achieves `1 − R − η`" cannot be fed by GK16 for
+coset folding. The FRI fold is a coset folding, not a Guruswami–Rudra folding. What remains true: FRI's `m` rounds are a
+multilinear fold of the `μ_b`-coset components (their §1, verified), and the obstruction to capacity is precisely the
+fold-invariant subspaces, which are the census of this note.
+
+## 78. The elementary framing: one ring `Z/2^n`, two binary trees, intervals versus balls `[P]`/`[D]`/`[C]`
+
+**(a) The exponent ring is a chain ring `[P]`.** Index the domain by exponents, `x = ζ^i`, `i ∈ Z/2^n`. Then:
+- the ideals of `Z/2^n` are `2^v Z/2^n`, **totally ordered** (a chain ring). The subgroups `μ_M` are the ideals, and their
+  cosets are the sets `{i ≡ c mod 2^{n−m}}`: strings with a fixed **suffix** (low bits). They are the balls of the 2-adic
+  ultrametric `d(i, j) = 2^{−v_2(i − j)}`, i.e. subtrees of the **suffix tree** (leaves read from the least significant bit);
+- the fold `x ↦ x²` is `i ↦ 2i`: multiplication by the non-unit `2`, which forgets the top bit (moves up the suffix tree);
+- the units `(Z/2^n)^×` (odd multipliers, the relative primes) act by `i ↦ ti`. They preserve `v_2`, so they are **isometries
+  of the suffix tree**, and they are the Galois group of `Q(ζ_{2^n})`: Galois averaging (§38c) is averaging over tree
+  isometries;
+- every element is `2^v·unit`: the multiplicative monoid of `Z/2^n` is the units stratified by depth in the tree.
+
+**(b) The code is an interval in the other tree `[P]`.** The window `W = [k, N)` is an **interval** of integers. For
+`k = N/2` it is the set of frequencies with top bit 1, a subtree of the **prefix tree** (most significant bit first). For
+`k = N/4` it is a union of two prefix subtrees, and so on. The FFT's bit reversal swaps the two trees. RS distance (MDS,
+BCH) comes from the window being an **interval** (archimedean order). If the window were a 2-adic ball instead (say the
+odd frequencies), the code would be the `N/2`-periodic functions, with distance 2. **So the distance lives in the
+archimedean order, and the fold lives in the 2-adic order.** The smooth domain is exactly where both orders exist on
+one set and the DFT couples them.
+
+**(c) The whole prize in this language `[D]`.**
+- A bad challenge is a set `E` of `e` leaves (time) such that the line's frequency data on the interval `W` is supported
+  on `E`.
+- Cheap (zero-cost) bad families are **unions of suffix balls**: the census `C(N/M + 1, D/M − 1)` counts unions of
+  depth-`m` balls with one defect. The `+1` is the **root/cusp**, the point where the suffix tree is totally ramified
+  (§72).
+- The defect kernel (Dirichlet kernel `K_{x_0}`) is one ball minus one leaf.
+- Spread supports are sets containing **no pair of siblings** at the first level (pair-free), and far from every union of
+  balls at every level.
+- The 2-adic valuation of a Vandermonde on `E` is the tree energy `ν(E) = Σ_{pairs} 2^{v_2(i − j)}` (corpus NS1003 §77),
+  and its Schur factor's parity is decided by balance at every 2-adic scale. **Ball unions are the extremal configurations
+  of the ultrametric energy, which is why they are the extremal bad families.**
+
+**(d) The elementary question that is the prize `[C]`.** *Interval–ball incidence.* For a family of time-sets `E ⊂ Z/2^n`
+of size `e`, consider the `|E| × |W|` matrices `(ζ^{ij})_{i∈E, j∈W}` (each of full rank, since an interval gives MDS).
+A line is rich when many of the column spaces `Π_E` meet one 2-plane. Excess (the rank deficiency of stacked blocks) is
+forced by **ball structure** of the `E`'s in the suffix tree, because the interval `W` is a ball in the prefix tree and
+bit reversal maps suffix balls of size `2^m` to arithmetic progressions with step `2^{n−m}`, which interact with an
+interval in a controlled way (every interval of length `D` meets each such progression in about `D/2^{n−m}`
+consecutive terms). The conjecture in elementary form: **the only way a frequency interval and a family of time-sets can
+be in excess is through suffix balls (unions of cosets), counted by the binomial over balls, plus one ramified point.**
+The smooth domain makes this an incidence problem between **two trees on one set of `2^n` leaves**, coupled only by the
+bilinear pairing `(i, j) ↦ ij mod 2^n`, whose carries are the sole source of non-tree behaviour. The "2" is the branching
+of both trees, and "smooth" is that both trees are complete.
+
+## 79. Dynamics, physics, derivatives, volume: one line each, with the corpus's verdicts `[D]`
+
+- **Dynamics (doubling map).** `μ_{2^n} = T^{−n}(1)` for `T(z) = z²`: the smooth domain is the `n`-th preimage tree of a fixed
+  point of the doubling map. The fold is the **transfer operator** `(Lf)(y) = ½Σ_{z²=y} f(z)` (the even part), the Koopman
+  operator is `f ↦ f∘T`, and RS is `L`-invariant (degree halves). The fixed sets of the folding dynamics on the finite tree
+  are the preimage-closed sets, i.e. **unions of fibres = coset unions = the census structures**. Spread supports are the
+  ones that mix (their image fills the quotient), which is §70b's covering-radius no-go in ergodic language (mixing errors
+  stop being visible). Corpus: "Shape III" (Ruelle transfer operator of the doubling map, 2026-08-14), 37 notes on the
+  doubling map. Verdict there: correlations, i.e. averages, not worst case.
+- **Statistical physics.** `log|Bad|` is a zero-temperature entropy, and the census is the entropy of the condensed
+  (structured) phase. The answer point is the condensation transition where `log C(N/M + 1, D/M − 1)` crosses
+  `log(ε* q)`, a random-energy-model picture (glass = paramagnetic phase, `C(N,e)q^{−(a−1)}`). Corpus:
+  `RSB_SIMPLE_GLASSES_STARK_20261026.md` and the REM notes. Verdict: they explain the threshold, not the worst-case bound.
+- **Derivatives.** The Euler operator `θ = x·d/dx` is diagonal on monomials (`θx^j = jx^j`), so it is the frequency operator.
+  RS and the window are `θ`-invariant. Hasse derivatives give multiplicity codes, which are subspace designs
+  (Goyal–Guruswami), but a plain received word carries no derivative data. Jeronimo's "hidden derivatives" interpolate
+  them symbolically (fixed slack, non-explicit constants; §76a).
+- **Volume.** Mixed volumes (Bernstein–Kushnirenko) give only the trivial count (§48c). The additive-combinatorial volume
+  inequalities with **exact** subgroup corrections are Kneser's theorem and its restricted-sumset relatives
+  (Dias da Silva–Hamidoune). On the smooth domain the elementary symmetric functions `e_j(E) = Σ_{|S|=j} ζ^{ΣS}` live on the
+  **restricted sumsets `j^∧I`** of the exponent set `I ⊂ Z/2^n`. So cancellations are statements about restricted sumsets
+  of `I`, whose only periods are the subgroups (`2^v Z/2^n`). Corpus (`DYADIC_QUADRATURE_RIGIDITY_20261113.md` §23):
+  the **linear** fold is a change of coordinates and cannot compress (no stabiliser can appear on the codeword side,
+  since an interval beats any subgroup). **Stabilisers must live on the error side.** A Kneser/Dyson-type compression of
+  the supports was "identified but not constructed".
+
+**The combination worth constructing `[C]`.** Kneser's theorem is the one classical inequality in this list with
+**exact** constants and a subgroup correction, and the prize needs exact constants (1.74 bits). Its proof is a
+compression (Dyson's e-transform), i.e. a dynamical step that never increases the quantity and terminates at a periodic
+(subgroup) configuration. That is the "compression on lines" asked for in §44(b), and the corpus's missing construction.
+The elementary form to aim at: a **Dyson transform on pencils of window spectra**, acting on the restricted sumsets of
+the error supports' exponents, that does not decrease `|Bad|` and terminates at coset-union supports. Its fixed points
+would be the census configurations, and its existence would prove (S).
+
+## 80. The same code in the Euclidean and in the binary world: what changes, and why the cyclic 2-group is optimal `[P]`/`[T]`/`[D]`
+
+**(a) Binary (carry-free) world `[T]`.** Replace `Z/2^n` by `(Z/2)^n`: domains that are additive subgroups of a binary field
+(additive FFT, FRI-Binius), and characters `(−1)^{⟨i,j⟩}` (no carries). The fold structure is then a **lattice** of
+subgroups (every `F_2`-subspace), not a chain. The number of subgroups of order `2^m` is the Gaussian binomial
+`[n, m]_2` (`2^{92.8}` for `n = 20`, `m = 13`), against exactly **1** in the cyclic group. Every structured family of the
+census comes with that multiplicity. Census law (§260) with the multiplicity, `N = 2^{20}`, budget `2^{126.857}`:
+
+| rate | `a*` cyclic `μ_{2^{20}}` | `a*` binary `(Z/2)^{20}` |
+|---|---|---|
+| ½ | 8193 | 32769 |
+| ¼ | 8193 | 32769 |
+| ⅛ | 8193 | 16385 |
+| 1/16 | 4097 | 16385 |
+
+(The cyclic column reproduces the repository's answer points.) In the binary world the structured attacks alone push the
+answer point 2 to 3 rungs further from capacity. This matches the known failure of RS on additive subspaces beyond Johnson
+(Ben-Sasson–Kopparty–Radhakrishnan, subspace polynomials, i.e. linearized polynomials vanishing on `F_2`-subspaces).
+**Among abelian groups of order `2^n`, the cyclic one has the fewest subgroups (one per order). The multiplicative smooth
+domain is therefore the least symmetric 2-power FFT domain, and that is why its answer point is closest to capacity.**
+This is the sense in which "2" and "smooth" shine: the carries of `Z/2^n` (§78) are exactly what kills the extra
+subgroups of `(Z/2)^n`.
+
+**(b) Euclidean world `[D]`.** Over `C` the domain is the regular `N`-gon on the unit circle and the code is the
+band-limited trigonometric polynomials (§§73–74). Two things become available:
+- *Positivity:* badness of a support is a Cauchy–Schwarz equality (Lagrange identity, §R2): `‖A‖²‖B‖² − |⟨A, B̄⟩|² = 0` for
+  the moment vectors. This turns exact coincidences into vanishing of a **sum of squares**, which is rigid (each term
+  vanishes);
+- *Exact characteristic-0 structure:* the only relation among `2`-power roots of unity is antipodal (§60), and Laurent's
+  theorem holds.
+So the Euclidean version of the prize (count bad `z ∈ C`) is the characteristic-0 structured statement MBR₀. It should be
+provable with real and positive tools (sums of squares, convexity, compressed-sensing-type uniqueness for Fourier on the
+`N`-gon), and its answer is the census. What the Euclidean world cannot see is the split prime: positivity has no
+analogue at `𝔭`, since `r ≡ 1 mod 4` makes `−1` a square, so isotropic vectors exist (§R2).
+
+**(c) Reading.** The three worlds isolate the three ingredients: binary shows the role of the **subgroup lattice** (chain is
+optimal), Euclidean shows the **structured count** (positivity plus cyclotomic rigidity give the census in characteristic
+0), and `F_r` adds only the **accidents at a split prime**. The prize is the cyclic-chain census (Euclidean) plus the
+statement that the split prime adds nothing exponential (the spread/accident theorem).
+
+## 81. Mass and frequency: the discrete uncertainty principle, its quanta, and the census as Dirac combs `[P]`/`[T]`/`[D]`
+
+**(a) The equivalence `[P]` (classical).** On `Z/N`, `|supp f|·|supp f̂| ≥ N` (Donoho–Stark), with equality exactly for
+modulated translates of subgroup indicators, the Dirac combs. Mass (time support) `M` corresponds to frequency
+`N/M`, and `N` plays the role of Planck's constant. On `Z/2^n` the subgroups form a chain, so the allowed equality
+"states" are quantized at the dyadic scales `M = 2^m`. Check: all indicator sets of sizes 1, 2, 4, 8 in `Z/16`
+(14 826 sets): no violation, 30 equality cases, **all 30 cosets of subgroups**.
+
+**(b) The window is quantized into channels `[P]`.** A polyphase component `x^c g(x^M)` has spectrum on the frequency coset
+`c + M·Z/N`. The window `W` (an interval of length `D`) meets each such frequency coset in `D/M` consecutive points. So at
+scale `M` the frequency budget `D` splits into `M` **channels** of `D/M` quanta each, and the time mass splits into `N/M`
+fibres. A bad configuration that lives in **one channel** (polyphase rank one, §58) is an RS problem on the quotient with
+`D/M` quanta and `N/M` cells. Its count is a binomial: choose which `D/M − 1` cells carry mass. That is the census
+`C(N/M (+1), D/M − 1)`. The `+1` is the ramified cell (§72).
+
+**(c) The answer point as a quantum condition `[D]`.** The excess `a` is the frequency slack. A zero-cost configuration at
+scale `M` needs the slack per channel `⌈a/M⌉ ≤ 2` (§260), i.e. `a ≤ 2M`. So only the dyadic levels matter, and the answer
+point sits one quantum above a level: `a* − 1 = 2M*` with `M*` the largest scale whose channel entropy
+`log C(N/M*, D/M* − 2)` exceeds the budget. Below that point the adversary places the error's mass as a Dirac comb at a
+coarse scale (few cells, cheap in frequency). Above it, every comb is too fine to carry enough entropy. **The census law
+is the statement that the adversary's best strategy saturates the uncertainty principle at one dyadic scale.**
+
+**(d) What the analogy predicts for the open part `[C]`.** Spread errors are far from every Dirac comb at every scale: their
+mass-times-frequency product is far above `N`, like "thermal" states as opposed to quantized eigenstates. The spread
+theorem (S) becomes: **states far from saturating the uncertainty principle at every scale cannot be bad on many
+challenges of one line.** That is the stability version of the discrete uncertainty principle on `Z/2^n` (near-equality
+implies near-coset), applied to pencils. Stability results for the discrete uncertainty principle on cyclic groups
+(near-extremizers are near Dirac combs) are the precise literature to bring in. On `Z/2^n` the chain of subgroups makes
+the near-extremizers unique up to scale and translation, which is the setting where such stability should be strongest.
