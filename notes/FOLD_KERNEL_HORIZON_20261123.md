@@ -2811,3 +2811,48 @@ challenges of one line.** That is the stability version of the discrete uncertai
 implies near-coset), applied to pencils. Stability results for the discrete uncertainty principle on cyclic groups
 (near-extremizers are near Dirac combs) are the precise literature to bring in. On `Z/2^n` the chain of subgroups makes
 the near-extremizers unique up to scale and translation, which is the setting where such stability should be strongest.
+
+## 82. One object for the whole prize: the integral incidence scheme, its generic fibre and its bad primes `[P]`/`[D]`/`[C]`
+
+**(a) The object `[P]`.** Over `Z[ζ_N]` let `U ⊂ P^{D−1}` be the torsion secant arrangement. The Galois group permutes the
+points of `μ_N`, and hence the planes `Π_E`, so `U` is Galois-stable and descends to `Q`. Let `𝒰` be its closure over
+`Spec Z`. Let
+`𝒵 = {(ℓ, z) ∈ G(2, D) × P^1 : ℓ(z) ∈ 𝒰} → G(2, D)`,
+over `Spec Z`, and let `𝒢 ⊂ G(2, D)` be the open complement of the closed CA locus (lines lying in a component of `𝒰`). For a
+line `ℓ` over any field `K`, `|Bad(ℓ)| = #(𝒵_ℓ)(K)`, the number of `K`-points of a finite fibre. **The whole prize is one
+statement about one integral scheme:**
+`max_{ℓ ∈ 𝒢(F_r)} #𝒵_ℓ(F_r) ≤ ε* r`.
+
+**(b) Generic flatness ties every prime to characteristic 0 `[P]`.** The number of geometric points in the fibres of a
+quasi-finite morphism of finite type is a constructible function on the base. Stratify `𝒢` into locally closed pieces over
+which `𝒵 → 𝒢` is finite flat. By generic flatness over `Spec Z` (noetherian base) there is a nonzero integer `Δ_N` such
+that over `Spec Z[1/Δ_N]` the stratification and the fibre degrees commute with base change. Hence, for every prime
+`p ∤ Δ_N` with `N | p − 1`,
+**`max_{ℓ ∈ 𝒢(F̄_p)} #𝒵_ℓ(F̄_p) = max_{ℓ ∈ 𝒢(Q̄)} #𝒵_ℓ(Q̄) =: λ_0(N, k, e)`,**
+the characteristic-0 maximum. Rational lines give at most this.
+
+**(c) The prize as two properties of one scheme `[D]`.**
+> **Prize ⟸ (i) `λ_0(N, k, e) ≤ ε* r` and (ii) `r ∤ Δ_N`.**
+(i) is the generic fibre: the characteristic-0 maximum. By §§47–60 it is the census `C(N/M + 1, D/M − 1)` (MBR₀: the only
+relation is the fold, ramification gives the `+1`). (ii) is the reduction: `r` is a prime of good reduction for the
+flattening stratification. These are not a split into "symmetry" and "prime" with different tools. They are the generic
+and special fibres of the same `𝒵`. Every accident found in this note (the small-prime accidents of §§45, 64, 66) is a
+prime divisor of `Δ_N` (or of its analogue at smaller `N`). Every structured family is a stratum of the generic fibre.
+
+**(d) What makes (ii) checkable in principle, and the role of the fold `[C]`.** `Δ_N` is ineffective as given. Arithmetic
+Bézout (Philippon; Bost–Gillet–Soulé) bounds the height of elimination ideals, hence `log|Δ_N|`, by degree times height of
+the defining equations. For `𝒰` this is astronomically large (degrees `~ C(N, e)`), so "every prime above `exp(h)` is
+good" is useless directly. The fold changes this: polyphase descent (§§23, 47, 67) decomposes `𝒵` along the tower, and the
+flattening of the structured strata happens at the **quotient** levels, where the relevant integers live in
+`Z[ζ_{N/M}]` of degree `N/(2M) = 64` at the binding scale (§61). So `Δ_N` should factor as a product over the tower of
+discriminants of much smaller schemes: **`Δ_N = Π_{levels} Δ^{(j)}`**, with the binding factor certifiable by a lattice
+(SVP) computation of the (★′) kind. The non-descending (spread) part of `𝒵` has no such factorization; its discriminant is
+the one top-level integer the prize must show `r` does not divide.
+
+**(e) Why this is the right unification.** It needs no assumption about which configurations are "symmetric". Generic
+flatness is a theorem for any scheme. The census is the generic degree, and the prime enters only as "good reduction". The
+prize is then: **the BLS12-381 prime is a prime of good reduction for the incidence scheme of the torsion secant
+arrangement, whose generic fibre degree is the census.** The question is no longer how to bound coincidences at a split
+prime by hand. It is to bound the bad-reduction locus of one explicit integral scheme, using its fold-tower decomposition.
+That is the standard shape of arithmetic-geometry arguments (effective good reduction via heights and decomposition),
+and the smooth domain is what makes the decomposition exist.
