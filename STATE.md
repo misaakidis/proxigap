@@ -1,3 +1,19 @@
+## 2026-11-23 — Fold kernel at the horizon, ring theorem, pole–polar form of the missing statement (`notes/FOLD_KERNEL_HORIZON_20261123.md`, working note, not banked)
+
+**Result:**
+- `[D]` The 2026-11-20 Lean RH/GRH (Dirichlet) proof moves no open item; it would make `ORCH_the_three_critical_lines` Theorem 142 and Miller's GRH-conditional `h(Q(ζ_512)^+) = 1` unconditional if accepted (the latter not checked).
+- `[T]` At `D = 4`, `e = 2`: first forms in degree `k + 3` at `(8,4)` and `(16,12)`, identical Hilbert functions at small and large primes; base locus `= U ∪ C` (no prime-dependent part, no extra lines). `I^{(2)}_{14} = (I_7)^2` at `(8,4,2)`. Smooth domain worst line `6` vs random `7` at excess `2` (`p = 41, 73, 89`).
+- `[X]` on the bound: round note §249 already proves `N − 1` for every domain (clique packing); the ring theorem's `2N − 1` is dominated, its structural content stays. `[P]`/`[T]` **Ring theorem** (§7): for `RS[F, μ_N, N−4]`, `e = 2`, each rotation ring carries `≤ 4` bad challenges and the antipodal ring `≤ 2`, unless the line lies in a torus-invariant surface; the antipodal chords sweep the **fold quadric** `X_0X_3 = X_1X_2`, whose transverse lines carry exactly `N/2`. Total `≤ 2N − 1`. Exhaustive at `p = 41`, `N = 8` (654 342 lines).
+- `[P]` **Orbit lemma** (§8.5): `≤ 2e` vertices per rotation orbit on `W_ℓ` unless the orbit closure lies in it; vacuous at rate ½ (`2e ≈ N`), so only the fold tower can carry a proof.
+- `[D]` **Multiplicity Siegel law** (§9): `(d/m)^a > C(N,e) C(D−1,a)`; rungs at rate ½: `9718` (no multiplicity), `8772` (multiplicity), `8264` (perfect), answer `8193`; deficit `G ≈ 8.5` bits; `c = ½ log₂ 3` is the profile entropy (sign layer removed).
+- `[P]`/`[C]` **Pole–polar form** (§10–§11): Brocard = apolarity; locator = pole of a secant hyperplane; fold = half-turn about `O` with polar fixed spaces `E_±`, `E₊ ∩ V_{N,e} = π*V_{N/2,e/2}`; syndrome-side Segre `Σ_N` with rulings `L_τ ⊇ ι_τ(U_{N/2,e/2})`. Missing statement (B): all excess intersection of `W_ℓ` with `V` is carried by the polar fixed spaces of dihedral involutions and fold iterates. Matroid/graph duality are domain-blind (uniform `U_{k,N}`; graphic only at `k ∈ {1, N−1}`).
+
+**Banked:** round note §260 (`o026zzze`): polyphase reduction at every scale, the defect filter `Λ_E = Λ'_{I'}(x^M)·K_R`, absorbed conditions = left-kernel recurrences, Lemma B (constant or list-regime row-index-1 left kernel ⇒ CA or ≤ 1 bad challenge), census law with margins 2.78/23.61/55.17/36.25 bits. Lemma C of the working note §24 corrected in §26.
+
+**Do not repeat:** the lattice-slope/height diagnostic for integral forms (heights do not enter vanishing on `V_e`); the unconditional antipodal-ring bound `2`; fold-equivariant (bigraded) Siegel counts as a source of the missing bits; testing multiplicity gains at `m ≤ a`; the full `μ_N` orbit count at rate ½.
+
+**Next:** (A) Theorem 2's co-syndrome forms lifted to symbolic powers `I^{(m)}`, `m ≫ a`, measured against the generic multiplicity count; (B) the pole–polar excess-intersection statement, first at `D = 2e`, `e = 3, 4` (Sylvester regime). The prize is not proved.
+
 ## 2026-11-18 — Split-bialgebra tomography, co-syndrome gap calculus, and correction of `d_0 = k + 3` (`notes/SPLIT_BIALGEBRA_COSYNDROME_CALCULUS_20261118.md`, sparse-syndrome note §13, scroll note §71, `o026zzab`)
 
 **Result:**
