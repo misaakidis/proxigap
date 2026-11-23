@@ -2895,3 +2895,13 @@ over `Q`, and the primes dividing leading coefficients or the denominators of th
 primes of the censuses are exactly its prime divisors, and (2) they factor through the subfields of the tower, i.e. each
 accident integer lives in `Q(ζ_{2^j})` for the level `j` at which the fold sees it. Confirming (2) at small `N` is the
 evidence that `Δ_N` factors along the fold, which is what makes the coprimality statement checkable at the prize.
+
+## 84. Test of §83(d): bad primes are norm divisors, and a prediction confirmed `[T]` (round note §263, `o026zzzg`)
+
+For fibre-size-2 pencils on `μ_16` the defining integers are the Frégier concurrency determinants `α ∈ Z[ζ_16]`. The split
+primes dividing some `N(α)` are exactly `{17, 97, 113, 193}`. The census has accidents exactly at `97, 113, 193` among 15
+split primes up to 65537, and `113`, absent from §45's list, was **predicted and then confirmed**. So at this stratum the
+`Δ` of §82 is, up to small primes, the product of these norms. That shows directly the mechanism of §§82–83: the prime
+enters only through good reduction of explicit cyclotomic integers attached to the structure. The next step of the same
+kind is `L = 3` (accidents at 353, 449): the defining integers are `2 × 2` minors of the fibre-incidence curve, whose norms
+should have exactly those split divisors, plus the small primes.
