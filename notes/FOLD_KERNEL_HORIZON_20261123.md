@@ -741,3 +741,182 @@ condition. The prize is not proved.
   (`C(128, 62)` certificates). Multiplicative losses above `2^{2.78}` break rate ½.
 - **Already banked.** Round note §253 proves the base locus of §3 (two degree-`(N−1)` equations cut out exactly the
   domain chords plus the cubic) for even `N`, `3 ∤ N`.
+
+## 27. The Goldbach / circle-method dictionary `[D]`
+
+Partly in the corpus already (STATE_wozniak: sieve parity problem ↔ the mod-2 fold layer's blindness to signs).
+- Major arcs (small-denominator rationals, coherent sums, main term) ↔ fold-aligned frequencies of §21's explicit
+  formula (2-power denominators, constant on cosets): the exact symmetric census.
+- Minor arcs (cancellation needed) ↔ non-aligned frequencies: the spread bound.
+- Singular series with its factor at 2 ↔ the census law as a product of local fold factors; the ramified place 2 sets the
+  staircase.
+- Binary Goldbach's local condition at 2 (n even) ↔ parity at the answer point (`a* = 2^s + 1` forces `e` odd: no exactly
+  symmetric support; binding configurations are one point short of a coset union).
+- Parity problem ↔ the sign layer, invisible to the fold, absorbed only by the challenge.
+- Ternary Goldbach proved with explicit constants (Vinogradov; Helfgott), binary open ↔ rates `⅛` (55.17-bit margin)
+  and `1/16` (36.25) have room; rate `½` (2.78) is binary-tight. Methodological transfer only (binary Goldbach is open):
+  exact major-arc main terms (coset strata), explicit minor-arc constants (spread bound), parity handled by the local
+  factor at 2; close the roomy rates first with a Helfgott-style explicit budget table.
+
+## 28. The mechanism of 2: unique involution, 2-rigidity, halving; the Schubert frame `[P]`/`[C]`
+
+**Facts `[P]`.** (1) Unique involution: every nontrivial subgroup of `μ_{2^n}` contains `−1`; the lattice is a chain, so
+the fold tree / HN filtration is canonical (class-equation form already in THE_BEAUTIFUL_CHAIN item 2). (2) 2-rigidity:
+`ζ^i − ζ^j` is a unit times a power of `(1 − ζ)`, so every per-support quantity — `Λ_E(x)` (`x ∉ E`, any `E`),
+`Λ'_{I'}(y)`, the defect filter `K_R(x)` (a ratio of cyclotomic differences, `M x_0^{M−1}` at `x_0`, `0` on fibre-mates) —
+is `0` or a 2-unit, invertible at every odd prime: each support's condition and its rank are the same at every odd
+prime (extends GEOMETRIC_PRIZE §3.6 from Vandermonde minors to all per-support data). The prime enters only through
+cross-support minors/resultants (Schur-type sums). (3) Halving: one bit per fibre at the critical scale;
+`N/M* ≈ log₂(ε* q)`.
+
+**Schubert frame `[P]`.** A line is a point of `G(2, D)`; "ℓ meets `Π_E`" is the special Schubert condition
+`σ_{a−1}(Π_E)` (codimension `a − 1`). `|Bad(ℓ)|` = number of the `C(N, e)` varieties `σ_{a−1}(Π_E)` through `ℓ` (CA
+excluded). Generic bound: supports in general position give `T ≤ 2(D − 2)/(a − 1)` (`≈ 128` at the prize); everything
+beyond is excess intersection. At `D = 4` (`(8,4,2)`, `(16,12,2)`) the bound is `4` and the maxima `7`, `10` are excess
+from the cubic's 3-fibres (§22), not from 2.
+
+**(E2) `[C]`.** In characteristic 0, every excess component of `⋂ σ_{a−1}(Π_E)` beyond the dimension count comes from
+fold (coset) nesting and contributes at most its binomial census; at an odd prime, further components need a
+cross-support resultant divisible by `𝔭`, bounded by height over `log r`. Only the configuration of planes (defined
+over `Z[ζ, 1/2]`) must lift to characteristic 0, not the line (answers F5). Tools: excess intersection
+(Fulton–MacPherson) on `G(2, D)`, Laurent / torsion cosets for the characteristic-0 half, the product formula for the
+prime half.
+
+## 29. Correction to the margin; fold quotients, the φ-closure lemma, and fold multiplicity `[X]`/`[P]`/`[C]`
+
+**Correction `[X]`.** `notes/CLOSING_PROOF_ASSEMBLY_20261018.md` §3: the extremal known line at 8193 is the π-pencil,
+census `3.97·C_1 = 2^{125.09}` (clique `2.03·C_1` + twisted `1.94·C_1`), margin ≈ 1.74 bits. The census law of §23 /
+round note §260 counts only the clique (rotation) layer; its "margin 2.78 bits" is the value of the formula, not the
+margin at the answer point. Open statement there: (RB), split into L1 (rich ⇒ carrier; proved for clique
+certificates, missing for twisted), L2 (Step B, characteristic 0), L3 (field lemma at `r`).
+
+**Fold quotients `[P]`.** A fold of `L` is a degree-`M` rational map whose fibres partition `L`. For `μ_N`: cyclic folds
+`x ↦ x^M` (quotient by `μ_M`) and dihedral folds `x ↦ x^{M/2} + η x^{−M/2}` (quotient by a dihedral subgroup of order
+`M`; `2N/M` per scale). Over `F̄` every involution of `PGL_2` is conjugate to `x ↦ −x` (Möbius `g` sending the fixed pair
+`{±√η}` to `{0, ∞}`); MCA is Möbius-invariant (round note §227), so the twisted layer of `μ_N` is the clique layer of
+`g(μ_N)` (negation-closed, not a subgroup).
+
+**φ-closure lemma `[P]`.** For a fold `φ` and support `E`, `cl_φ(E) = φ^{−1}(φ(E))`; `Π_E ⊂ Π_{cl_φ(E)}`, so all bad
+supports with the same closure `K` of positive excess share one challenge unless `ℓ ⊂ Π_K` (then at most `|K|`): the
+φ-certificates of a line number at most the number of φ-closures (G1.2 for any fold); the sign layer is absorbed
+because every support inside one closure collapses to one `z`.
+
+**Fold Multiplicity `[C]`.** A non-CA line is a carrier for at most two folds at a given scale (the rotation and at most
+one reflection; commuting involutions of `P^1` form at most a Klein four-group). With L1 for every fold:
+`|Bad_{8193}(ℓ)| ≤ 2·C(128, 63) + rest = 2^{125.15} + rest` against `2^{126.86}`; the π-pencil (clique + twisted ≈ two
+folds) is the equality case. (RB) then needs: L1 on the non-subgroup domains `g(μ_N)`, (FM), and the spread rest.
+Direct test: the 48 reflection-symmetric rich lines of §22 against the rotation and reflection quadrics.
+
+**(FM) horizon check `[T]`** (`fm_test.py`; `N = 16`, `k = 12`, `e = 2`, `p = 97`, lines converted to window
+coordinates; chord-surface membership by a gcd test, validated on `X_0 = X_2 = 0 ⊂ S_rot` and a random line): none of
+the `272` rich lines lies on any of the `17` fold surfaces (rotation, `16` reflections); `1` of `522` sampled lines lies on
+one reflection surface. At `D = 4` richness does not come from folds (§22), and fold lines carry at most `N/2 = 8 < 10`:
+the test is vacuous here; (FM) must be tested in the fold-active regime (`D ≥ 6`).
+
+## 30. Enumerative geometry: Schubert counts, the secant conjecture, and A¹-counts `[P]`/`[D]`/`[C]`
+
+**Enumerative form `[P]`.** `|Bad(ℓ)|` = number of the `C(N, e)` special Schubert varieties `σ_{a−1}(Π_E)` through `ℓ ∈ G(2, D)`.
+For `T` planes in general position with `T(a−1) = 2(D−2)` the number of common lines is the Schubert number
+`∫_{G(2,D)} σ_{a−1}^T` (`D = 4`, `a = 2`: 2 lines meet 4 general lines); beyond that no line meets them all. Rich lines are
+excess intersection (Fulton–MacPherson), with the fold strata as distinguished components (§25).
+
+**Secant flags `[D]`/`[C]`.** LANE_G §4 reduced (Loc)/(MC-sharp) to osculating-flag Schubert calculus (literature request:
+Eremenko–Gabrielov, Mukhin–Tarasov–Varchenko, unverified). Our `Π_E` are secant planes of the rational normal curve; the
+relevant literature is the Secant Conjecture of real Schubert calculus (Sottile et al.; García-Puente, Hein, Hillar, Martín
+del Campo, Ruffo, Teitler — from memory, to verify at source): flags secant along pairwise disjoint intervals of `RP^1` give
+real, transversal solutions. `μ_N` is a real configuration (Cayley transform; MCA is Möbius-invariant). Cosets of `μ_M`
+interlace maximally. (E3): `⋂ σ_{a−1}(Π_{E_t})` has excess only if the supports interlace in a fold-structured way;
+arc-separated families are transversal. Characteristic-0, configuration over `Z[ζ, 1/2]`; transfers to odd primes by
+2-rigidity (§28) except at cross-support resultants.
+
+**A¹-enumerative geometry `[C]`.** Counts over arbitrary fields lie in `GW(k)` (Kass–Wickelgren); `GW(F_q) ≅ Z ⊕ F_q^*/(F_q^*)²`
+(rank plus a `Z/2` discriminant); over `R` a signature: a canonical mod-2 invariant of the bad count, a second K-theory home
+for the role of 2 (cf. §15).
+
+**Next.** Verify the secant-conjecture literature at source; test (E3) at `D = 4` (lines meeting 4 chords of `μ_16`:
+arc-separated vs interlaced choices, generic count 2) — meaningful at the horizon, unlike the fold tests.
+
+**(E3) at `D = 4` is classical `[P]`.** Four pairwise skew lines of `P^3` have 2 or infinitely many common transversals,
+infinitely many iff they lie in one ruling of a smooth quadric. A quadric through the twisted cubic `C` has one ruling of
+chords of `C`, the pairs `{α, ι(α)}` of one involution `ι` of `P^1` (the `g^1_2` cut by the ruling). Hence four disjoint chords
+have excess intersection iff they are orbit-pairs of one involution; for `μ_N` the relevant involutions are the dihedral
+ones (rotation: the fold quadric, §7; reflections: `Q_η`, §29), and the excess lines (other ruling) meet `N/2` chords each.
+Arc-separated chords cannot all be orbits of one `μ_N`-preserving involution: transversal (the secant-conjecture picture).
+At `D = 4` rich lines have two sources: involution reguli (fold-type, `N/2` bad points) and degree-3 projection fibres
+(round note §249's triangles; the maximum `10` at `N = 16`). Target: the higher-`D` analogue (excess transversals of `T`
+secant `(e−1)`-planes of the rational normal curve).
+
+## 31. The number 2: one group acting in six places `[D]`/`[C]`
+
+`Z/2 = {±1}` acts (1) on the domain: the unique involution `x ↦ −x`, chain lattice, fold tree (binary trees, dyadic
+intervals, Haar/Walsh, 2-adics); (2) on vector spaces: ±1 eigenspaces = polyphase sectors, sign layer = −1 part, the
+challenge mixes the tines (super/bigraded objects); (3) on the field: square roots, Legendre symbol, split/inert, char-2
+collapse where the fold is Frobenius (double covers, Kummer theory); (4) via pairings: code duality, apolarity,
+pole–polar, deletion/contraction, kernel/cokernel (Lemma B is a cokernel statement), quadrics, Cauchy–Schwarz/Johnson
+(co-themes: cohomology, co-syndromes; positivity only archimedean); (5) on counts: `|X| ≡ |X^{Z/2}|` mod 2 (class
+equation), odd `a*`, Lucas/Kummer carries, binomials ≈ `2^{Nh}` (one bit per fibre), the `GW(F_q)` discriminant, the
+parity problem, non-binary matroids (`U_{2,4}`); (6) on the pencil: `G(2, D)`, PGL_2 and cross-ratios on the challenge
+line, the bilinear term `z s_v` (one challenge per support). The prize is their competition: symmetry (1–2) makes rich
+lines, parity (5) forbids exact symmetry at the answer point, the field (3) decides rationality, the pairing (4) moves
+between syndromes and locators, dimension 2 (6) makes it a count.
+
+Unused tools `[C]`: Smith theory (`dim H^*(X^σ; F_2) ≤ dim H^*(X; F_2)`) bounding fold strata (fixed loci of dihedral
+involutions, §10) by their ambient level by level; cross-ratio rigidity on the challenge line (bad challenges of fold
+lines are Möbius images of domain points, so their cross-ratios are 2-rigid cyclotomic numbers; generic cross-ratios on
+a rich line would certify a non-fold line) — testable on the §22 dump.
+
+**Smith theory `[D]`/`[X]`.** Smith's inequality bounds the fixed locus by the whole (`Σ dim H^*(X^σ;F_2) ≤ Σ dim H^*(X;F_2)`);
+safety needs the reverse. For σ-stable lines the class equation gives the exact split
+`|Bad(ℓ)| = |Bad^σ(ℓ)| + 2|Bad_free(ℓ)/σ|` (free orbits map 2-to-1 to the folded problem) — an attack/census tool;
+non-symmetric lines carry no σ-action; symmetrizing `ℓ + σℓ` doubles the support (`E ∪ σE`, size up to `2e > D` in the list
+regime) and is vacuous. Do not use Smith-type Z/2 tools for the safety half. (The `D_8`-stability of the degree-48 symbolic
+forms of Stage 0 is automatic: `U` is dihedral-invariant and reflections send weight `w` to `5d − w ≡ 0 mod 8`.)
+
+## 32. Challenge-side transport: the safety statement in "whole ≤ stratum × degree" form `[P]`/`[T]`/`[C]`
+
+**Cross-ratio / transport test `[T]`** (`xratio_test.py`; `N = 16`, `k = 12`, `e = 2`, `p = 97`; `m(Z) = max_g |g(Z) ∩ (μ_16 ∪ {0,∞})|`
+over Möbius `g`). Control fold line `X_0 = X_2 = 0`: `Z = μ_8`, `m = 8/8`. Rich lines: 9-point bad sets `m = 9` for `96/192`
+(else 7), 10-point sets `m = 9` for `64/80` (else 8). Random sets of the same sizes: `m = 9` for `1/73` 9-sets, none for
+10-sets (typically 7). Rich bad sets are (nearly) Möbius images of domain points — although these lines are not fold
+lines (§29). Generalizes round note §63 (Möbius bad sets at error weight 1).
+
+**Local lemma (corrected) `[P]`/`[X]`.** For `|K| ≤ D` and `K' ⊆ K` where the line's `K`-coefficients are not identically
+zero, the bad challenges with support inside `K` number at most `⌊|K'|/(|K'| − e)⌋` (up to `e + 1`); the first version
+(`|K|/(|K| − e)`) failed on the dump (3 inside a 4-window, from a coordinate vanishing identically). Double counting it
+gives only the packing bound.
+
+**Reformulation `[P]`.** Bad challenges = projective directions of `W/C`, `W = C + ⟨u, v⟩`; bad supports = dependent
+`e`-sets of `M(W^⊥)` (codimension-2 subcode of the MDS dual); `z(E) = −A_r(E)/B_r(E)`, moment forms linear in the line and
+polynomial in `E`'s elementary symmetric functions.
+
+**(T1) `[C]`.** For every non-CA line and the binding scale `M` there is a rational map `ψ_ℓ` of degree `≤ d` (independent of
+`N`) with `Bad(ℓ) ⊆ ψ_ℓ(certificate set at scale M) ∪ (≤ P(N) exceptions)`; then
+`|Bad(ℓ)| ≤ d·C(N/M, D/M − 2) + P(N)` — the safety direction ("whole ≤ stratum × degree"). `d = 2` is §29's
+`2·C(128, 63)` (clique + twisted); (FM) ⟺ `d ≤ 2`. Route: show the moment ratio factors through the fold quotient up to a
+bounded-degree map (polyphase §260), exceptions by Lemma B. Next: recover `ψ_ℓ` on the 96 fully aligned lines (which
+domain point maps to each bad challenge); repeat in the fold-active regime (`D ≥ 6`).
+
+## 33. Smooth-domain higher-order MDS, first case: MDS(3) defects are concurrent diagonals `[T]`/`[P]`/`[C]`
+
+Template: Brakensiek–Gopi–Makam (generic RS reach list-decoding capacity: bad events force intersection/zero-pattern
+determinants that are nonzero polynomials in generic evaluation points). Our column spans are the secant planes `Π_E`.
+RS is MDS, so pairwise intersections are generic for every domain; the first possible defect is `ℓ = 3`.
+
+**Census `[T]`** (`hmds/hmds3.py`, exhaustive, `N = 8`, `p = 2013265921`, generic value from random domains index-wise):
+`(D, e) = (4, 3)`: 80 defect triples of 27 720 (all defect 1); `(5, 4)`: 40 of 54 740; `(6, 4)`, `(6, 5)`: none.
+**Classification `[T]`** (`hmds/classify3.py`): every defect triple has a common core of size `e − 2` and residual pairs in
+one involution of `P^1` (the three residual quadratic locators are linearly dependent); 120/120, no exceptions.
+**Why `[P]`:** projecting the rational normal curve from the `e − 2` core points gives a conic; the planes become three
+secants, and excess intersection means they are concurrent; by Frégier, secants of a conic are concurrent iff their pairs
+lie in one involution (centre = the concurrency point; rotation `x ↦ −x`: centre `O`, diameters; reflections: centre at
+infinity, parallel chords). So the MDS(3) defects at this level are the triples of concurrent (extended) diagonals of the
+regular `N`-gon — the Poonen–Rubinstein problem (already cited in the corpus), here including exterior concurrencies.
+Most defects use involutions outside `D_N` ("sporadic" for `D_N`).
+
+**Dictionary to block rigidity `[D]`.** An MDS(ℓ) defect = a common core plus residual locators spanning less than generic:
+the data of `THE_BLOCK_RIGIDITY_THEOREM.md` (disjoint blocks with locators in a pencil). With `r = 3` blocks of size 2,
+below block rigidity's hypotheses (`r ≥ 26`), non-coset pencils exist (the sporadic concurrencies); with many blocks
+the affine branch forces cosets (the fold). The smooth-domain higher-order MDS theorem is block rigidity read as an
+intersection statement; open: the first (equal-products) branch and the passage from plane intersections to lines
+(Schubert transversals, §28). Next: `ℓ = 3` at larger excess (`D − e ≥ 2`) and `N = 16`; `ℓ = 4` (where the
+transversal-line condition first differs from plane intersections).
