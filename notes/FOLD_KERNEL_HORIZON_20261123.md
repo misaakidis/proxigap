@@ -3791,3 +3791,13 @@ incidence condition should factor as (quotient-multiset condition) × (character
 sums of length `M = 8192`, which are Hecke Grössencharacter values at `𝔭` (Weil). That is where a GRH input would act: on
 sums of length `M` attached to the quotient, not on a degree-`2^7` lattice. Next: derive this factorisation and test it. The
 prize is not proved.
+
+**(z) The zero test `[T]`+`[X]`** (`adv/zerotest.py`; `N = 16`, `D = 8`, `a = 3`). Zeros of `P_{C'}` in units `t = T√q`, the pole pair
+(nearest `T = 1/q` and `T = 1`, universal on bad lines: the bad words cancelling the trivial poles of `Z(T)`) removed; fraction of
+the remaining zeros within a factor 2 of the circle `|t| = 1`: law lines 100% at `p = 998 244 353, 97, 193, 257` (`|t| ≈ 1.24–1.26`);
+capture cells 100% (`|t| = 1.02`); glass (random lines at the hot primes 97, 193, 257) 75%, 100%, 100% (`|t| ≈ 0.56–2.2`); clean
+lines at the large prime `P = 1`; forced spread lines 3–9% (`|t|` from 1.8 to about 12 at small `p`, `≈ 4·10^3–2·10^4` at the large
+prime); near-CA lines 0% (`0` and `≈ 4.5·10^3`). Coherent and random lines both sit on the critical circle; off-circle zeros mark
+lines forced through chosen targets or lying in an `(e + 1)`-plane, even when their bad count is tiny (5 at the large prime).
+`[X]` So "all zeros of `P_{C'}` on the circle" is false for safe lines and is not the safety criterion: the Duursma zeros classify
+a line's geometry (coherent / random / forced / degenerate); the count is the constant term. The prize is not proved.
