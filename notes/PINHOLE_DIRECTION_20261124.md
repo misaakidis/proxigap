@@ -86,7 +86,7 @@ If this holds, the safety half reduces to:
 |---|---|---|
 | 1 | classify every line by `P_{C'}` / law subspaces | largely done: per-family converse, one family per line, normal-bundle rigidity, Schubert values `[P]`+`[T]` |
 | 2 | coherent count = census `C(129, 63) = 2^{125.12}` at the Planck scale `M_P = 8192` | structure `[P]`; twisted-layer weight reconciliation open |
-| 3a | **descent lemma**: every bad support pays its full field cost or descends to an incidence on the Planck quotient (129 points with the hole, over `Z[ζ_256]`) | **open — the key step** |
+| 3a | **descent lemma**: every bad support pays its full field cost or descends to an incidence on the Planck quotient (129 points with the hole, over `Z[ζ_256]`) | structured side descends exactly `[P]`+`[T]`; spread supports have no full fibre (sub-Planck), so they need the refined descent: quotient multiset × character sums over `μ_M` cosets (§96(y)) — **open** |
 | 3b | under GRH for the Hecke L-functions of `Q(ζ_256)`: spread `≤ 2^{126}` for every line, for all split `r` outside an explicit exceptional set `𝓔` | `[C]`, conditional |
 | 4 | `r ∉ 𝓔` for BLS12-381: a finite lattice-membership certificate over `Z[ζ_256]` | feasible after 3a |
 

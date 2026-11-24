@@ -3767,3 +3767,27 @@ signatures (clean `P = 1`; coherent, inner zeros near the circle; near-CA; sprea
 at the Planck scale where the margin is spent, and one analytic step for the spread stratum (needs only `≤ 2^{126}`, so it may
 lose `poly(N)` and GRH constants), which requires a descent lemma to the 129-point quotient over `Z[ζ_256]`, then GRH for its Hecke
 L-functions (all split `r` outside an exceptional set `𝓔`) and a finite certificate `r ∉ 𝓔`. The prize is not proved.
+
+**(y) Descent, first results `[P]`+`[T]`+`[D]`** (`adv/descent.py`; `p = 998 244 353` and the hot prime 193).
+
+`[P]` *Identity.* At scale `M` every support splits uniquely as `E = R ⊔ (full fibres Q)`, `Λ_E = R(X)Q(X^M)`, and with `t = R ⋆ s`
+the bad condition is the quotient test `rank[M_u v(Q), M_v v(Q)] ≤ 1` (rows `j < a` of `t_{j+Mk}`); so
+`Bad(ℓ) = ⊔_R {Q : v(Q) ∈ K_R(ℓ)}`. `[T]` E1: exhaustive check over all supports of every tested line (`N = 16`; `a = 3`,
+`M = 2`; `a = 5`, `M = 4`): zero mismatches.
+
+`[T]` *Where bad supports go* (E2–E4). Law lines: all bad supports in one residual class, one partial fibre (the hole), carrying
+the full family (`21 = C(7, 2)` at `a = 3`; `3 = C(3, 1)` at `a = 5`). Forced, spread-over-2/3-fibre and hot-prime glass lines:
+every bad support has **no full fibre** (`q = 0`, residual = the whole support, over 2–5 partial fibres), and every residual
+class carries exactly one configuration. No amplification at the large prime except near-CA simplices (two lines with 7
+challenges: six of the supports are all 5-subsets of one 6-point set). Families with a residual over several fibres do exist
+(law lines with `ρ = 3` at `M = 2`, §96(l)) but are smaller, `C(n − #cos(R), q)`, maximal for the hole.
+
+`[D]` *Consequence for the architecture (§96(x)).* Clustering of bad supports happens only through one residual's family
+(per-family converse and one family per line, §96(s)); this side descends exactly to the quotient. The spread side does
+**not**: its supports have no full fibre at the Planck scale, so it has no quotient structure and does not drop to degree `2^7`.
+Refined descent target `[C]`: a sub-Planck support folds to a multiset on the quotient line (fibre occupancies `m_y`) plus an
+intra-fibre pattern (which `m_y` of the `M` points of each fibre), i.e. the gauge/phase data of §96(e), characters of `μ_M`. The
+incidence condition should factor as (quotient-multiset condition) × (character sums over `μ_M` cosets), the latter Gauss-type
+sums of length `M = 8192`, which are Hecke Grössencharacter values at `𝔭` (Weil). That is where a GRH input would act: on
+sums of length `M` attached to the quotient, not on a degree-`2^7` lattice. Next: derive this factorisation and test it. The
+prize is not proved.
