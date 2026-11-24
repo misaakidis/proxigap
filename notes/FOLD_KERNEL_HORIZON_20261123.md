@@ -3855,3 +3855,34 @@ fibre-varying terms, with the fibre-invariant terms giving the quotient (structu
 step is a Sato–Tate/Katz statement for Jacobi sums of order `M` attached to `𝔭`, not GRH, and it would be unconditional if the
 needed uniformity holds. Next: test (I3) numerically (it is an identity) and measure, at small `N` and `q`, the fibre-invariant
 versus fibre-varying parts of the character expansion on structured, glass and forced lines. The prize is not proved.
+
+**(cc) One forced target at a time `[T]`+`[X]`** (`adv/zero1.py`; `N = 16`, `D = 8`, `a = 3`, `p = 998 244 353`). Forced targets
+(rotation-charged supports at random challenges, imposed linearly) added to a clean line or to a law line kept inside `W`.
+Clean: 0 forced `P = 1`; 1, 2, 3 forced (profile `{5: 1}`, `{5: 2}`, `{5: 3}`): `deg P = 3`, exactly one inner zero off the circle at
+`|t| = 5265.837, 5265.836, 5265.835`; with weight-6 extras (`{5: 3, 6: 3}`, `{5: 4, 6: 6}`): a conjugate pair at `|t| = 2.80`, `2.29`;
+5 forced: the line falls into a tiny plane (degenerate), zeros far off. Law line: `{5: 21, 6: 35}`, pair at `|t| = 1.254`; plus one
+forced target inside `W`: the family collapses (`{2: 1, 5: 15, 6: 20}` or `{1: 1, 6: 35}`) with low-weight degenerate words and
+zeros far off (`|t| ≈ 600–1700`). `[X]` Off-circle zeros do not count forced incidences: the first forced target moves one zero
+off the circle and further ones leave it in place (the count sits in the constant term). Forcing and coherence do not coexist:
+one forced target destroys a family. The zeros classify (coherent/random on the circle; forced/degenerate off it); they do
+not count. The prize is not proved.
+
+**(dd) Jacobi phases and coset sums `[T]`; completeness as good reduction `[D]`** (`adv/jacobi.py`; primes `p ≡ 1 (mod M)` near
+`2·10^4`, `M = 16, 32, 64`). *T1.* Jacobi sums `J(χ^a, χ^b)` of order `M` have `|J| = √p` to `10^{−14}`; their phases at a fixed prime
+are **not** equidistributed: `|E e^{ikθ}|` for `k = 1..4` is `0.022, 0.21, 0.049, 0.25` at `M = 16` (random size 0.035) and `0.039` at
+`k = 3`, `M = 64` (random 0.008). At one prime all `J(χ^a, χ^b)` come from one prime ideal of `Q(ζ_M)` (Stickelberger), so their phases
+are Galois conjugates of one number; equidistribution in the Katz sense needs the prime or family to vary. *T2.* The objects of
+the refined descent, coset sums `S = Σ_{t ∈ μ_M} χ(x − ct)` for a high-order `χ`, match independent phases: `E|S|²/M = 1.00–1.03`,
+`E|S|⁴/M² = 1.92–2.16` (prediction `1`, `2 − 1/M`), uniform argument, indistinguishable from a random-`M`-set control (on average
+over `(c, x)`; at `M ≈ p^{0.3–0.4}`, whereas the prize has `M = r^{0.05}`).
+
+*Completeness `[D]`.* In characteristic 0 the torsion points of an incidence hypersurface lie on torsion cosets (Laurent;
+effective bounds of Aliev–Smyth type): the structured zeros are complete there. At `r` an accident is a nonzero minor
+`𝓡 ∈ Z[ζ_N]` with `𝔭 | (𝓡)`, i.e. `r | N(𝓡)` (`r` split): a divisibility condition, confirmed by §§263–264 (bad primes = norm
+divisors). The only ramified prime is 2 (`Q_2(ζ_{2^n})` totally ramified), and every structured object — fold tower, cosets, the
+hole at the ramified points `0, ∞` of `x ↦ x^M` — is 2-adic; accidents live at split primes dividing norms. On the moduli of lines
+the components of the universal incidence scheme over `Z` are the law subspaces and their Schubert cells, and completeness at
+`r` is good reduction: `gcd(r, Δ_N) = 1`, `Δ_N` the product of the norms of the reachable nonvanishing minors. `Δ_N` is out of reach
+(degree `2^{19}`); a proof needs either a factorisation of the norms down the fold tower into certifiable pieces (works for the
+structured side, which descends; the spread side does not) or a uniform `1/r` distribution of `r | N(𝓡)` (§95). The prize is
+not proved.
