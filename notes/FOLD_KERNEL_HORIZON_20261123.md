@@ -3811,3 +3811,47 @@ enumerator, i.e. on the size of lifted entries, and bad words have random-sized 
 function of the Hamming enumerator only when all nonzero symbols lift to units of one norm, i.e. `q ∈ {2, 3, 4}` (Gleason,
 Broué–Enguehard); for the prize field no archimedean lattice carries the Hamming weights. The modular (π, e, i) bridge therefore
 does not reach the count; the object that carries it is the non-modular Duursma polynomial (§96(w)). The prize is not proved.
+
+**(bb) The refined descent: derivation `[P]`+`[D]`+`[C]`.** Scale `M`, quotient points `y = x^M` (`n = N/M`), fibres
+`F_y = {x : x^M = y} = x_y μ_M`. A line's word at challenge `λ` is `U_λ = u + λv` (values on `μ_N`); syndromes `s_j = Σ_x U_λ(x) x^j`.
+
+*(I1) Polyphase `[P]`.* `s_{ρ+Mk} = Σ_y y^k Ŵ_y(ρ)`, `Ŵ_y(ρ) = Σ_{x ∈ F_y} U_λ(x) x^ρ`: each residue channel `ρ` is the syndrome,
+on the quotient line, of the quotient word `y ↦ Ŵ_y(ρ)`, and `Ŵ_y(·)` is the intra-fibre Fourier transform of `U_λ|_{F_y}`
+(`x = x_y ζ^t`: `Ŵ_y(ρ) = x_y^ρ Σ_t U_λ(x_y ζ^t) ζ^{ρt}`).
+
+*(I2) Supports as occupied fibres minus holes `[P]`.* For a support `E` let `Y` be its occupied fibres and `H = (∪_{y∈Y} F_y) ∖ E` its
+holes (`|H| = |Y| M − e`). Since `∏_{x ∈ F_y}(X − x) = X^M − y`, `Λ_E(X) · Λ_H(X) = Q_Y(X^M)`, `Q_Y(Y') = ∏_{y ∈ Y}(Y' − y)`. A support is
+"near-structured" when `H` is small (few holes: the pinhole/clique picture) and "sparse in fibres" when `H` is large.
+
+*(I3) Badness in dual form, split by the quotient `[P]`.* `E` is bad at `λ` iff `Σ_x U_λ(x) x^{r+1} Λ_E(x) = 0` for `r = 0, …, a − 1`
+(the Hankel rows written through the word). With (I2): `Λ_E(x) = 0` on `E`, `= Q_Y(x^M)/Λ_H(x)` off the occupied fibres, and
+`= M x^{M−1} Q_Y'(x^M)/Λ_H'(x)` on the holes, so
+
+  `Σ_{y ∉ Y} Q_Y(y) · Σ_{x ∈ F_y} U_λ(x) x^{r+1} / Λ_H(x)  +  M Σ_{h ∈ H} U_λ(h) h^{r+M} Q_Y'(h^M) / Λ_H'(h)  =  0.`
+
+The first term is a quotient-weighted sum (weights `Q_Y(y)`, a quotient-line object) of fibre Cauchy transforms of the word
+against the hole kernel `1/Λ_H`; the second is a sum of hole residues. With no holes (`H = ∅`, full fibres) it reduces to
+`Σ_{y ∉ Y} Q_Y(y) Ŵ_y(r + 1) = 0`, the law-subspace (quotient) condition of §96(q). The holes are exactly the sub-Planck data.
+
+*(I4) Multiplicative factorisation `[P]`.* For `x ∉ E ∪ H` and any multiplicative character `χ` of `F_r^×`:
+`χ(Λ_E(x)) = χ(Q_Y(x^M)) · χ̄(Λ_H(x))` — a quotient factor times a hole factor. Counting bad supports by additive characters,
+`#{(λ, E) bad} = Σ_λ q^{−a} Σ_{φ ∈ F^a} Σ_E ∏_x ψ(c_x Λ_E(x))`, `c_x = U_λ(x) Σ_r φ_r x^{r+1}`, and expanding each `ψ` through Gauss
+sums, `ψ(z) = (q − 1)^{−1} Σ_χ G(χ̄) χ(z)` (`z ≠ 0`), turns the count into a sum over character assignments `{χ_x}` of
+Gauss-sum weights `∏ G(χ̄_x)χ_x(c_x)/(q−1)` times sums over supports of `∏_x χ_x(Λ_E(x))`. **Fibre-invariant assignments**
+(`χ_x = χ_y` on `F_y`) descend exactly: `∏_{x ∈ F_y} χ_y(x − e) = χ_y(±(e^M − y))` depends only on the quotient point of `e`, so these
+terms are Jacobi-type sums on the quotient line. **Fibre-varying assignments** carry the intra-fibre phases; they produce sums
+over `μ_M`-cosets of products `∏ χ_x(x − h)` over hole points, i.e. cyclotomic (Jacobi) sums of order `M` at the prime `r`.
+
+*What this shows `[D]`.* The factorisation "quotient × intra-fibre character sums" is exact: (I1) on the word side, (I2)–(I3) on
+the support side, (I4) at the level of characters. Two limits are visible. (i) The word `U_λ` is adversarial and enters every
+point's coefficient `c_x`, so cancellation cannot come from the word; it must come from summing over hole patterns inside
+cosets and over character assignments. (ii) The cosets have size `M = 8192 ≪ √r`, where Weil's bound on a single coset sum is
+trivial, and the needed saving is exponential in the number of occupied fibres.
+
+*Where the analytic input would act `[C]`.* Jacobi sums of order `M` at `𝔭` have absolute value exactly `√r` (Grössencharacter
+values, Weil): they cancel only through their **phases**. The natural source of cancellation is equidistribution of those
+phases as the characters vary — Deligne–Katz monodromy (unconditional, as for Gauss and Kloosterman angles) — applied to the
+fibre-varying terms, with the fibre-invariant terms giving the quotient (structured) contribution. In that form the closing
+step is a Sato–Tate/Katz statement for Jacobi sums of order `M` attached to `𝔭`, not GRH, and it would be unconditional if the
+needed uniformity holds. Next: test (I3) numerically (it is an identity) and measure, at small `N` and `q`, the fibre-invariant
+versus fibre-varying parts of the character expansion on structured, glass and forced lines. The prize is not proved.
