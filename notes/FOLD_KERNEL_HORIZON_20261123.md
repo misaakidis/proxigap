@@ -3713,3 +3713,18 @@ the massless modes one line can carry number at most the Planck-scale census `2^
 massless modes (no partially coherent, quasicrystalline states). Proved for the second clause: the massless modes that exist
 are the law subspaces `W_α` and their Schubert cells, a line rich in one family lies in one, and one line carries one family;
 open: many single-support families aligned on one line without symmetry (the spread side). The prize is not proved.
+
+**(u) How the smooth domain samples additively `[P]`+`[T]`+`[D]`** (`adv/sidon.py`, the BLS12-381 scalar field `r`, generator 7).
+*Multiplicatively* `μ_N` samples perfectly in every field: `Σ_{x ∈ μ_N} x^j = N·[N | j]` is character orthogonality, so it holds in
+`F_r`; it gives the exact Fourier syndromes, the lossless fold and the sharp aliasing (the structured side). *Additively*, in
+characteristic 0 the `ω^j` (`j < N/2`) are a basis of `Q(ζ_N)`, so the only `Z`-relations are antipodal `[P]`: `μ_N` is Sidon up to `±`
+and its points are independent phases (the torus model, §95). Over `F_r`, reduction adds the relations `Σ h_j ω^j ∈ 𝔭`, the short
+vectors of `𝔭`; the Gaussian count places the first at length `L ≈ 14–15` (`C(N/2, L)·2^L ≈ r`, §49c). `[T]` On the actual prime:
+nontrivial solutions of `x + y = z + w` in `μ_N ⊂ F_r`: 0 at `N = 2^9, 2^{11}, 2^{12}` (distinct sums `N²/2` = 131 072,
+2 097 152, 8 388 608, the maximum); of `x + y + z = u + v + w`: 0 at `N = 2^7, 2^8` (349 568, 2 796 288 distinct sums). `μ_N` is
+`B_2` and `B_3` up to `±` there, with minimal additive energy. This is consistent with both freeness and randomness (random
+predicts `≈ N^4/r` collisions), and it is not provable by norms (`L^{N/2} ≥ r` excludes nothing once `N/2` is large). `[D]` So:
+short relations are absent (characteristic-0 freeness persists), long relations (`≥ 15` terms) must exist and should be random;
+the incidence conditions sum over `e ≈ N/2` points, deep in the long regime, so the prize needs the long relations not to align
+with any line. All structure an attacker can use is multiplicative (cosets, folds); additive coincidences are absent at short
+range and random by every test at long range. The prize is not proved.
