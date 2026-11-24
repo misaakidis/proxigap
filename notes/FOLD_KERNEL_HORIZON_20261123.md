@@ -3291,3 +3291,48 @@ Both live routes use the smooth domain decisively: (1) through the split quadrat
 every level), and (2) through the uniqueness of the subgroup chain. Both have the same missing input, an
 equidistribution/inverse statement **on a small multiplicative subgroup at a fixed split prime**. That statement is where
 the prize now sits.
+
+## 95. What connects the smooth domain and the split prime: cyclotomic reciprocity, Gauss's period tower, and the torus model `[P]`/`[D]`/`[C]`
+
+**(a) Two cyclotomic fields, one condition `[P]`.** `N = 2^n | r − 1` means three equivalent things:
+- `r` **splits completely** in `Q(ζ_N)`: the domain `μ_N` reduces injectively into `F_r` (Teichmüller lift `μ_N ⊂ Z_r`);
+- `μ_N` is a subgroup of `F_r^× ≅ Gal(Q(ζ_r)/Q)`, i.e. a **Galois group**;
+- `Q(ζ_r)` contains the cyclic subfield `K_N` of degree `N`, in which `r` is **totally ramified**.
+So the domain on the code side is a Galois group on the `r`-side, and the projection that connects them is the **trace**
+from `Q(ζ_r)` to the fixed field of `μ_N`. Every additive-character sum over a coset of `μ_M ⊂ μ_N` is a **Gauss period**
+`η_M(a) = Σ_{x∈μ_M} ψ(ax)`, an algebraic integer of `Q(ζ_r)^{μ_M}` (supercharacters of the action of `μ_M` on `F_r`).
+
+**(b) Smooth means Gauss's quadratic period tower `[P]`.** Because the index steps are 2, the periods satisfy, at every level,
+`η_M(a) = η_{M/2}(a) + η_{M/2}(aζ_M)`, and `η_{M/2}(a)·η_{M/2}(aζ_M)` lies in the lower field. Each step is a **quadratic**
+equation over the previous level. That is exactly Gauss's construction of the 17-gon (`17 − 1 = 2^4`), and it is the
+fold read on the `r`-side: the fold of the domain is one quadratic step of Gauss's period tower. The coefficients of these
+quadratics are **cyclotomic numbers** (counts of `x + 1 = y` within cosets), given by Jacobi sums, which are Frobenius
+eigenvalues of Fermat curves (`|J| = √r`, Weil). For an odd prime-power index the steps are of degree `ℓ`, with no closed
+form. Only the 2-power tower is quadratic throughout.
+
+**(c) The torus model: what "independence of the points" means precisely `[P]` (Myerson; Duke–Garcia–Lutz; corpus T3).**
+Map `a ∈ F_r` to `θ(a) = (a·ω^j / r mod 1)_{j < N/2} ∈ T^{N/2}` (one coordinate per antipodal pair, since `ω^{j+N/2} = −ω^j`).
+For **2-power** `N` the only integer relations among the `ω^j` in characteristic 0 are the antipodal ones (§60), so the
+natural model is the **full torus `T^{φ(N)} = T^{N/2}` with independent uniform coordinates**. For fixed `N` and `r → ∞` the
+points `θ(a)` equidistribute there (Weyl criterion). The obstruction to equidistribution at a fixed `r` is precisely an
+integer vector `h ≠ 0` with `Σ h_j ω^j ≡ 0 (mod 𝔭)`, i.e. **a short vector of the prime ideal `𝔭 ⊂ Z[ζ_N]`**, the same lattice
+as in (★′) and §49c. Sums over the smooth domain are then sums of the torus model plus an error controlled by the short
+vectors of `𝔭` in the frequency range the test function uses (Erdős–Turán–Koksma).
+
+**(d) Why this is exactly the missing statement, and where it stops `[D]`/`[C]`.** In the torus model the points of `μ_N`
+**are** independent uniform phases, and every per-variable cancellation of §§86–87 holds: products factor, Sato–Tate-type
+laws are exact for the model. The missing statement is that the prize's test functions (indicators of bad supports:
+products over `e ≈ N/2` points, frequency vectors with up to `e` nonzero entries) see the torus model faithfully at the
+fixed prime `r`. That requires `𝔭` to have **no nonzero vector in the frequency set of the test function**. Short
+vectors with small coefficients exist from length about `s(𝔭) ≈ 15` (§49c), while the test functions use frequencies of
+length up to `e`. So the condition is not "no relations" but **"relations of length `L` are as rare as the Gaussian
+heuristic says (about `C(N/2, L)·2^L / r`), and they do not concentrate on the frequency sets that one line's bad supports
+produce."** That is a quantitative short-vector statement about one explicit ideal lattice of rank `2^{19}`. It is
+plausible, and consistent with every computation in this note (§§263–264: accidents exactly at norm divisors, glass-rate on
+average), but it is not a theorem.
+
+**(e) In one sentence.** The smooth domain at a split prime is a Galois subgroup of `Q(ζ_r)` whose periods form Gauss's
+quadratic tower. Its points behave as independent phases on the torus `T^{N/2}`, the antipodal relations being the only
+characteristic-0 ones, up to the short vectors of the prime ideal `𝔭`. **The prize is the statement that `𝔭` has no short
+vectors on the frequency sets an adversarial line can produce**, a lattice statement that couples the fold tower to the
+geometry of numbers of one ideal.
