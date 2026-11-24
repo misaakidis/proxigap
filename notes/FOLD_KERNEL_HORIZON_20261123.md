@@ -3801,3 +3801,13 @@ prime); near-CA lines 0% (`0` and `≈ 4.5·10^3`). Coherent and random lines bo
 lines forced through chosen targets or lying in an `(e + 1)`-plane, even when their bad count is tiny (5 at the large prime).
 `[X]` So "all zeros of `P_{C'}` on the circle" is false for safe lines and is not the safety criterion: the Duursma zeros classify
 a line's geometry (coherent / random / forced / degenerate); the count is the constant term. The prize is not proved.
+
+**(aa) Construction A theta series `[T]`+`[X]`** (`adv/theta.py`; `p = 17`, `n = 8`, `D = 4`, all `17^6` codewords of `C'`). For
+`L = {x ∈ Z^n : x mod p ∈ C'}` and norms `m < 81`, `a(m)` counts codewords by the squared norm of their centred lift; the
+Eisenstein (Siegel–Weil) average is `#{x ∈ Z^n : |x|² = m, x ≢ 0, |x_i| < p/2}·p^{(k+2)−n}`. The cusp part `a(m) − E a(m)` has
+relative `L²` size 0.0080–0.0113 on every line, with no difference between bad lines (weight-2 words) and clean ones. `[X]` The
+Construction-A theta series does not see the bad profile: over `F_p`, `p` odd, it depends on the symmetrised (Lee-type)
+enumerator, i.e. on the size of lifted entries, and bad words have random-sized entries (norm `≈ e p²/12`). A theta series is a
+function of the Hamming enumerator only when all nonzero symbols lift to units of one norm, i.e. `q ∈ {2, 3, 4}` (Gleason,
+Broué–Enguehard); for the prize field no archimedean lattice carries the Hamming weights. The modular (π, e, i) bridge therefore
+does not reach the count; the object that carries it is the non-modular Duursma polynomial (§96(w)). The prize is not proved.
