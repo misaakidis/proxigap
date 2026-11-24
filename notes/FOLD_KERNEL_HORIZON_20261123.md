@@ -3084,3 +3084,50 @@ The one missing ingredient is the step "no cancellation ⇒ correlation with a c
 Balog–Szemerédi–Gowers / Bourgain–Katz–Tao inverse theorem for sums of products over subsets of `μ_{2^n}`, with the
 2-power chain as its only possible structure. Everything else in the increment loop (descent, base case, counting) is
 already proved in this note.
+
+## 90. The missing ingredient, and what the smooth domain supplies: the fold turns spread supports into a sign cube, and the moment curve is Halász's non-degenerate configuration `[P]`/`[D]`/`[C]`
+
+**(a) The fold produces a Boolean cube `[P]`.** Fold once (`y = x²`). A support `E` is its image `π(E)` (the doubles and the
+fibres of the singles) together with a **sign** per single fibre (which of `x, −x` carries the error):
+`E = E_ε`, `ε ∈ {±1}^{n_1}`. With `h_x = h^+_x + h^−_x` split into even and odd syndrome coordinates, `h_{−x} = h^+_x − h^−_x`,
+so the syndrome contributed by a single is `h^+_x + ε·h^−_x`, **linear in the sign**. The fold sees `π(E)` (§§47, 54). What it
+cannot see (§70b) is exactly the sign vector. **Spread supports are the ones whose information is almost entirely in
+the sign cube `{±1}^{n_1}`, `n_1 ≥ a`.** The missing ingredient is an anti-concentration theorem on this cube.
+
+**(b) Halász over `F_p` is the shape of the tool `[D]`** (corpus `lit_sweep10_Littlewood_Offord_signlayer.md`:
+Ferber–Jain–Luh–Samotij, J. LMS 103 (2021), Thm 1.4). For `Σ_i ε_i v_i` with `v_i ∈ F_p^d`, the concentration is bounded by
+`p^{−d}` plus an error controlled by `R_k`, the number of signed relations `±v_{i_1} ± … ± v_{i_{2k}} = 0`. Non-degeneracy (no
+hyperplane contains many `v_i`, and few nontrivial short relations) is what makes the error small. In dimension 1 with
+roots of unity as coefficients (the corpus's case), nontrivial short relations exist from length about `s(𝔭) ≈ 15`
+(§49c), so the error stops near `1/p`.
+
+**(c) What the smooth domain supplies `[P]`.** In our cube the coefficient vectors are **moment-curve vectors** (the odd parts
+`h^−_x ∈ F^{⌈D/2⌉}`, together with the even parts). Two facts:
+- *Halász's hyperplane condition holds as strongly as possible.* Any hyperplane contains at most `d − 1` moment-curve
+  points (MDS). The moment curve is the extremally non-degenerate configuration for Halász's theorem.
+- *Short relations are excluded over every field, not only in characteristic 0.* A signed relation `Σ ±h_{x_i} = 0` with at
+  most `d` terms is impossible because any `d` moment-curve points are independent. So `R_k` is trivial for `2k ≤ d`,
+  **exactly and at every prime**, with no accident and no sparsity assumption. For scalar coefficients this length was
+  `s(𝔭) ≈ 15`. For vector coefficients it is `d ≈ a`, about 8192 at the prize.
+`[C]` Assuming a `d`-dimensional `F_p` version of Halász's bound (Ferber–Jain–Luh–Samotij prove the scalar case), the smooth
+domain plus RS would then give, for linear sign forms, concentration at most `p^{−d} + O((k/n_1)^{k})` with `k ≈ d/2`, i.e.
+about `2^{−7·4096}` at the prize scale (`n_1 ≈ 2^{19}`), uniformly in the prime.
+
+**(d) Why this is not yet the theorem `[C]`.**
+- The bad condition is not a linear form in the signs. It is a rank condition (`s(z) ∈ span{h_{ε_i x_i}}` with free error
+  values), i.e. **singularity of a matrix whose columns are sign-perturbed moment-curve vectors**. The right tool is a
+  Littlewood–Offord theory for determinants: singularity probabilities of random-sign structured matrices over `F_p`.
+  Over `F_p` that literature (Maples; Nguyen–Wood on cokernels of random integral matrices) is for independent entries,
+  not for the structured "random signs on a Vandermonde" ensemble. It is closest to random partial Fourier matrices in
+  compressed sensing, but over a finite field.
+- Quantitatively, the requirement is concentration about `2^{−(log₂C(N,e) − 127)} ≈ 2^{−1.05·10^6}` per sign fibre. The
+  Halász error with relation-freeness up to length `d` gives about `2^{−2.9·10^4}`. Beyond length `d`, signed relations
+  among moment-curve points are not excluded by MDS. They are excluded only heuristically, up to a length of about `32d`,
+  where the count of `±1` combinations reaches `p^d`. That gives about `2^{−2.6·10^5}`, still short of the requirement by a
+  factor of 4 in the exponent.
+
+**(e) The precise form of the missing ingredient.** *A Halász-type bound for the singularity of sign-perturbed moment-curve
+matrices over `F_p`, whose error is governed by signed relations among moment-curve points, which MDS excludes up to
+length `d` at every prime.* The smooth domain supplies three of its four inputs: the sign cube (from the fold), the extremal
+non-degeneracy (the moment curve), and the exact absence of short relations at every prime (MDS). What remains is the
+determinantal Halász theorem itself, at a strength reaching `2^{−10^6}`.
