@@ -1,3 +1,14 @@
+## 2026-11-24 — Meaning of the core statement, forcing adversary, gauge charge, Lee–Yang (working note §96; round note §265, `o026zzzi`)
+
+**Result:**
+- `[D]` The core statement means: on `μ_N` at the split prime, lines are close to the code many times only through the involutions of `D_N` (fold, reflections); otherwise `μ_N` is a pseudorandom domain. The missing trick has three equivalent forms (gauge: charged supports never amplify; compression: dependencies are relations of length `f(D, a)` independent of `N`; identity: census + charged terms `≤ r^{−1/2}`).
+- `[T]` Forcing adversary: spread targets never amplified at `N = 16, 32`; anchored orbits amplify by 16 / 100. Gauge charge of every amplified support `≤ a − 1`.
+- `[X]` Lee–Yang / Kurasov–Sarnak for incidence polynomials. `[T]` Rigid strata of the `μ_8` line census are constant in `p`.
+
+**Next action:** collect the Waldschmidt runs (scratch `wald/`; predictions W1–W3 written before the runs); test the dihedral half of the gauge conjecture at `N = 64` (needs supports with `q_dih ≥ a`); a mod-`p` Beukers–Smyth-type count of torsion points off cosets on the incidence hypersurface.
+
+**Do not repeat:** the Lee–Yang test of `F_ℓ` (fails generically; fold-anchored stability is `F ≡ 0` on the pair coset); random forcing at large `p` (zero amplification, as dimension count says).
+
 ## 2026-11-23 (later) — Pencil rigidity, the dimension-count split by rate, the pairwise barrier (working note §§34–45; round note §262, `o026zzzf`)
 
 **Result:**

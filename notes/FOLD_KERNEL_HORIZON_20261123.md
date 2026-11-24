@@ -3336,3 +3336,154 @@ quadratic tower. Its points behave as independent phases on the torus `T^{N/2}`,
 characteristic-0 ones, up to the short vectors of the prime ideal `𝔭`. **The prize is the statement that `𝔭` has no short
 vectors on the frequency sets an adversarial line can produce**, a lattice statement that couples the fold tower to the
 geometry of numbers of one ideal.
+
+## 96. What the core statement means; the identity it must be; the Waldschmidt and polynomial-count tests `[D]`/`[T]`
+
+**(a) The core statement in one sentence `[D]`.** On the smooth domain at the split prime, the only way a line of
+received words is close to the code many times is through the fold; apart from that the domain behaves like a random
+domain. Four exact readings of the same statement:
+1. *Coding.* Ben-Sasson–Kopparty–Radhakrishnan: RS codes on an additively structured domain (a subspace) have list sizes
+   that blow up just past Johnson, through subspace polynomials. `μ_N` is the multiplicative analogue (`x^M − c` vanishes on
+   whole cosets), and the census `C(N/M + 1, D/M − 1)` counts exactly that blow-up. The statement: there is no other one.
+2. *Geometry.* A line meets a fixed `e`-secant plane with probability `r^{-(a−1)}` (the glass law). The statement is an
+   incidence bound: the secant planes over `μ_N` are spread, and no line meets more than its share except through the
+   sub-curves `x ↦ x^M` (the fold endomorphism of `G_m`, which preserves `μ_N`).
+3. *Arithmetic.* Beyond-Johnson results for random domains (Brakensiek–Gopi–Makam; GM-MDS) are first-moment arguments
+   over the evaluation points. The statement is a derandomization: `μ_N mod 𝔭` is pseudorandom for that first moment, up to
+   its symmetry (§§263–264 are the local checks: accidents only at norm divisors, at the glass rate).
+4. *Harmonic.* On `Z/2^n` the minimisers of `|supp f|·|supp f̂| ≥ N` are coset indicators; the census counts
+   near-minimisers; the statement is a **stable uncertainty principle at a fixed prime**.
+
+**(b) Why archimedean methods stop at Johnson `[D]`.** Johnson is Gram positivity, blind to the field and the domain;
+since the BKR blow-up sits just past Johnson on a structured domain, no domain-blind argument crosses it. Height/product
+formula arguments see `|N(x)| ≥ r` for `x ∈ 𝔭`, but in degree `2^{19}` this excludes only archimedean size below
+`2^{255/2^{19}} ≈ 1.0003`. An extension of an archimedean method must add `x^N = 1` and its fold tower. The natural
+candidate is Guruswami–Sudan (multiplicities, reaches Johnson) combined with Stepanov's method (multiplicities plus
+`x^N = 1`, beats trivial bounds on small subgroups at a fixed prime). The symbolic-power drop of round note §261 is a
+smooth-domain gain of exactly this kind; the question is whether it scales with `N` (test in (e)).
+
+**(c) The proof must be an identity `[D]`.** The rate-½ margin is 1.74 bits; every small-subgroup bound
+(Bourgain–Glibichuk–Konyagin, Heath-Brown–Konyagin, Corvaja–Zannier) loses polynomial factors. So the proof must have an
+exact main term equal to the census and a remainder that cancels. Round note 432 §2 already asked for a
+"Burnside-complete identity". Three frameworks in which such an identity is a theorem:
+1. **Twisted Grothendieck–Lefschetz.** `#X(F_q) = Σ_i (−1)^i Tr(Frob | H^i_c)`, refined by characters of a group acting by
+   `F_q`-automorphisms: `Σ (−1)^i Tr(g·Frob | H^i_c)`. **The split prime is exactly the condition that `μ_N` acts
+   rationally**, so it commutes with Frobenius (the cohomological form of §95). Atiyah–Bott: `g ≠ 1` terms live on
+   `g`-fixed loci, and the fixed loci of `μ_M` are the coset-union supports the census counts. The sign operator is the
+   antipodal involution acting as a `Z/2`-grading (supertraces). Obstruction: Betti numbers `≈ C(N, e) ≈ 2^N ≫ √r`, so the
+   fold must block-diagonalize cohomology into small blocks that still have weight cancellation.
+2. **Polynomial count (Katz, appendix to Hausel–Rodriguez-Villegas).** Counts over `F_q` with `q ≡ 1 mod n` (the split
+   condition) that are polynomials in `q` are E-polynomials, valid at every good prime; finitely many bad primes are
+   allowed. Here: if the moments of the rich-line counts have polynomial count over split `q`, the value at `q = r` is
+   exact, with leading coefficient the characteristic-0 census, and the max follows by Markov with no analytic loss. The
+   accidents at 97, 113, … are then bad-reduction primes (they are norm divisors, §263). The prize splits into
+   (i) polynomial count of the moments, (ii) `r` is good — and (ii) is §95's short-vector statement.
+3. **Free fermions.** Supports ↔ occupation states, locators ↔ Slater determinants of plane waves on `μ_N`,
+   syndromes ↔ power sums, meeting `Π_E` ↔ Plücker conditions, sign cube ↔ one Clifford generator per antipodal pair.
+   Cauchy–Binet is the determinantal Halász reduction of §91. Its role is to supply the grading in (1).
+
+**(d) The forcing adversary `[T]`** (`notes/o026_scripts/foldkernel_20261123/adv/adv.py`). Fixing challenges `λ_j` and
+targets `E_j`, the condition `s_u + λ_j s_v ∈ Π_{E_j}` is linear in `(s_u, s_v)`: `a·k` equations in `2D` unknowns, so
+`k = ⌊(2D − 1)/a⌋` targets are met for free. Measured: amplification (bad challenges not forced) and the line's own
+radius `f` (least `|F|` with the line inside `Π_F`). `D = 8`, `a = 3`, `e = 5`, `k = 5`, `p = 998 244 353` (glass per
+line `≈ 10^{-15}`):
+
+| targets | `N = 16` amplification (radius) | `N = 32` |
+|---|---|---|
+| random spread | 0 (f = 7, 8); 4 only at f = 6 | 0 (27 of 27 lines) |
+| fold orbits, no common residual | 0 (f = 7, 8); 1–4 only at f ≤ 7 rarely | 0 (29 of 29) |
+| fold orbits + common residual | **16** (94 of 94 lines, f = 7) | **100** (29 of 29) |
+| reflection orbits + common residual | **10 or 16** | **86 or 100** |
+| the same with one point moved | 16 | 100 |
+| split pencil (challenges = pencil parameter) | 0–1 | 8–9 (`(N − t)/L` pencil bound) |
+| hill-climb on the line's own hits | best total 9 (f = 6) | best total 5 |
+
+At `p = 257` (glass `0.066` per line) accidents add 1–2, at the glass rate. **Amplification occurs only with a common
+anchor (orbit structure + shared residual) or within one point of correlated agreement (`f = e + 1`)**; spread targets
+are never amplified at either `N`. One moved point rides along (four structured targets fix the line).
+
+**(e) Gauge charge `[T]`** (`adv/charge.py`). Lead 1: `[2]_* O = O ⊕ L_{χ_2}` on `G_m` (even fold = trivial part, odd
+fold = Kummer part); on a singleton fibre the odd value is `±√y` times the even value, so the signs are a `Z/2` gauge
+field with charge `q_rot(E) = #{x ∈ E : −x ∉ E}`; for a reflection `x ↦ c/x` the charge is `q_dih`. At `N = 16`
+(`D = 10, 12`) and `N = 32` (`D = 8`): on fold-anchored lines every bad support, forced or amplified (3 734 extras at
+`N = 32`), has `q_rot = 1`; on reflection-anchored lines every extra has `q_dih ≤ 1`; random lines have no extras at
+`N = 32`. **Every amplified support is neutral (charge `≤ a − 1`) for some involution of `D_N`** `[C]` — the gauge form of
+the spread theorem. Its dihedral half is weakly tested (most small supports have `q_dih ≤ 2` at these `N`).
+
+**(f) Polynomial count `[T]`** (`lines.c`, `N = 8`, `e = 2`, all lines of `P^3(F_p)`). Lines with 6 and 5 bad points:
+`280` and `600` at each of `p = 41, 73, 89, 97` (degree 0, the characteristic-0 count; at the bad prime 17 there are 24
+lines with 7). Lines with 4, 3, 2 bad points fit degree 1, 2, 2 in `p` up to residuals of size `≤ 612` (`−56, +4`;
+`−408`; `+612`), not explained by one Legendre symbol `(3|p)` or `(5|p)`. The rigid strata are exactly polynomial; the
+strata with moduli are polynomial up to bounded corrections (quasi-polynomial or Frobenius twists, undecided).
+
+**(g) Kurasov–Sarnak / Lee–Yang `[T]`+`[X]`** (`adv/kslee.py`, over `C`, `N = 16`, `D = 6`, `a = 2`, `e = 4`). At
+`a = 2` support `z` is bad iff `F_ℓ(z) = A_0B_1 − A_1B_0 = 0`, a symmetric polynomial of degree `≤ 2` in each `z_j`. Lee–Yang
+fails generically: for random, self-inversive, forced-random and forced-fold lines, 60–80% of sampled `(z_2, …, z_e)` in
+the polydisc (and in its exterior) give a root `z_1` on the same side. The apparent stability of fold-anchored lines is
+degeneracy: **`F_ℓ` vanishes identically on the whole antipodal-pair coset** (all `C(8, 2) = 28` pair supports bad; two
+lines with all 1 820 supports bad). On the pair coset, 16 of 150 self-inversive lines (0 of 150 random) pass the sampled
+Lee–Yang test, all with no bad supports. **So the conjecture of §96(c) that bad-support hypersurfaces are Lee–Yang after
+the fold is false `[X]`.** What the test shows instead is the Manin–Mumford/Laurent picture: amplification ⟺ the
+incidence hypersurface contains a torsion coset (the fold or a reflection sector), and the census counts the torsion
+points of that coset. In characteristic 0 the isolated torsion points of a hypersurface are bounded by its degree
+(Beukers–Smyth, Aliev–Smyth), independently of `N`; at `r` this is the mod-`p` Manin–Mumford problem for a small subgroup
+(Corvaja–Zannier), which is open in the needed uniformity.
+
+**(h) The missing trick, restated `[D]`.** Every available tool is either sharp on cosets but blind to the field
+(positivity, Johnson, multiplicities) or sees the field but loses `poly(N)` (Weil, BGK, Stepanov). The proof needs one
+statement with both properties: in gauge form, *charged supports are never amplified*; in compression form, *every
+dependency among incidence conditions is a vanishing sum of roots of unity mod `𝔭` of length depending on `(D, a)` and
+not on `N`*; in identity form, *count = Σ over involution-fixed cosets (the census) + charged terms each `≤ r^{−1/2}`*.
+Literal transfers: Ideal-SVP for split primes of `Z[ζ_{2^{20}}]` (the NTT setting of lattice cryptography), mod-`p`
+Manin–Mumford for small subgroups, vanishing of DFT minors mod `p`, higher-order MDS for structured points, Kakeya with
+multiplicities on `μ_N`. Lead 2 (coboundary expansion): a pair of bad challenges determines a global pair only when
+`|A_{λ1} ∩ A_{λ2}| ≥ k`, which holds in the worst case only for `e ≤ D/2`; gluing handles the anchored sector, and
+spread lines have to be counted. arXiv 2609.28028 (cubical sheaf qLTCs) uses norm-one sets in characteristic 2, where
+Frobenius is inversion `z^q = z^{−1}`; at a split prime Frobenius is trivial on `μ_N`, so its mechanism does not transfer.
+
+**Status.** Pending: the Waldschmidt runs (`α(I^{(7)})` at `d = 47`, `α(I^{(8)})`, `N = 16` at `m = 4, 5`; blind predictions
+in the scratch log) and `p = 113` of (f). No O1–O6 status changes. The prize is not proved.
+
+**(i) Calderón–Zygmund stopping on the fold tree `[T]`** (`adv/cz.py`; `N = 16`, `D = 12`, `a = 3`, `e = 9`, `p = 998 244 353`,
+thresholds `θ = 0.75, 0.9`; close = far part `≤ a − 1` after removing the maximal dyadic cells of density `> θ`, rotation or
+reflection tree). On lines of radius `f ≥ e + 2` every amplified support is CZ-close (498 of 498 on anchored lines; random
+and unanchored lines have no extras at that radius); every CZ-far extra lies on a line of radius `f = e + 1` (one point
+from correlated agreement). At `e > N/2`, `θ = ½` is below the global density and stops everything at the top scale.
+
+**(j) Rays between the antipodes `[T]`** (`adv/ray.py`). Targets made of twisted pairs `{x, ζ_{2^{t+1}} x}` plus a common
+residual are charged at level 0 and become antipodal pairs after `t` folds (x² and (ix)² = −x²), with a `χ_{2^{t+1}}` phase in
+the odd-fold coupling. `D = 8`, `a = 3`, `e = 5`, `p = 998 244 353`:
+
+| targets | forced `k = 5` | `k = 4` | `k = 3` | `N = 32`, `k = 5` |
+|---|---|---|---|---|
+| antipodal pairs (`t = 0`) | amplification 16 (all lines) | 17 or 3 | 0–3 | 100 (all lines) |
+| `{x, ix}` (`t = 1`) | **every line CA** | 0 (2 extras on 31 lines) | 0 | **every line CA** |
+| `{x, ζ_8 x}` (`t = 2`) | **every line CA** | 0 (2 extras on 26 lines) | 0 | **every line CA** |
+| `t = 1, 2` without common residual | 0 at `f ≥ e + 2` | | | 0 at `f ≥ e + 2` |
+
+Light that becomes neutral only after a reflection does not activate challenges: forced through enough twisted targets
+the line collapses into one secant plane (correlated agreement), and with fewer targets it gains nothing. **Twisted rays are
+either fully reflected (close: CA) or absorbed (far: no amplification)** — the proximity gap in miniature. Only
+phase-coherent light (neutral at level 0: antipodal pairs, hence full cosets) resonates. (This does not test the census's
+twisted layer, which comes from a different construction.)
+
+**(k) The pinhole law `[T]`** (`adv/pinhole.py`; `p = 998 244 353`, 15 lines per cell). Targets: a common residual `R`
+(the pinhole, `|R| = ρ`, no antipodal pair inside) plus `(e − ρ)/2` antipodal pairs avoiding `R`; the line is forced through
+`⌊(2D − 1)/a⌋` of them at random challenges. At `a = 3`:
+
+| `N`, `D`, `e` | `ρ ≤ a − 1 = 2` (open) | `ρ ≥ a` (closed) |
+|---|---|---|
+| 16, 8, 5 | `ρ = 1`: 13 lines with exactly `C(7,2) = 21`, 2 CA | `ρ = 3`: 15 of 15 CA |
+| 16, 9, 6 | `ρ = 0`: `C(8,3) = 56` (9 lines) or 22; `ρ = 2`: `C(6,2) = 15` (14 lines) | `ρ = 4`: too few configurations |
+| 32, 8, 5 | `ρ = 1`: `C(15,2) = 105` (15 of 15) | `ρ = 3`: 15 of 15 CA |
+| 32, 9, 6 | `ρ = 0`: `C(16,3) = 560` (14 lines) or 106; `ρ = 2`: `C(14,2) = 91` (14 lines) | `ρ = 4`: 15 of 15 CA |
+| 16, 10, 7 | `ρ = 1`: `C(7,3) = 35` (8 lines) or 16 | `ρ = 3`: 15 of 15 CA |
+
+Every bad support on every non-CA line is a pinhole configuration (`R` plus antipodal pairs); the full line carries **exactly
+`C(N/2 − ρ, (e − ρ)/2)`** bad challenges (the partial values 22, 106, 16 are sub-families). **At `ρ ≥ a` the line collapses to
+correlated agreement.** So the pinhole radius `a − 1` (the dyadic-absorption threshold `n_1 ≤ a − 1`) separates the two
+regimes: open pinhole ⟹ the MCA count is the binomial of the cosets visible through the hole; closed pinhole ⟹ CA. The CA
+and MCA regimes are one unit of pinhole radius apart. At `a = 4` (`D = 10`, `e = 6`) random challenges give CA for
+`ρ = 2, 4` and only 4–5 bad challenges at `ρ = 0`: for `a ≥ 4` the challenges of pinhole configurations are fixed by a
+rational map (§260(e), Lemma C), so forcing at random challenges does not focus the image; the `a ≥ 4` law needs
+challenge-aligned forcing (open).
