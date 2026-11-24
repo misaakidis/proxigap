@@ -3886,3 +3886,17 @@ the components of the universal incidence scheme over `Z` are the law subspaces 
 (degree `2^{19}`); a proof needs either a factorisation of the norms down the fold tower into certifiable pieces (works for the
 structured side, which descends; the spread side does not) or a uniform `1/r` distribution of `r | N(𝓡)` (§95). The prize is
 not proved.
+
+**(ee) A Basel-like route `[P]`+`[T]`+`[C]`** (`adv/basel.py`). The dyadic Basel proof: the double-angle identity
+`csc²x + sec²x = 4 csc²(2x)` (the fold) gives exact finite sums over the `2^n`-th roots of unity,
+`Σ_{ζ ∈ μ_N, ζ ≠ 1} 1/((1 − ζ)(1 − ζ^{−1})) = (N² − 1)/12`, and a Euclidean squeeze (`sin x < x < tan x`) passes to `π²/6`. `[P]`/`[T]` The
+finite identities are polynomial identities with denominator 12, so they hold in every field containing `μ_N` with 12
+invertible: verified in the BLS12-381 scalar field for `N = 2^4, 2^8, 2^{12}, 2^{16}, 2^{20}` (also `Σ 1/(1 − ζ)² = −(N − 1)(N − 5)/12`).
+`[C]` A Basel-like proof of the prize would write the line's bad count (or a generating function for it) as a symmetric rational
+expression summed over `μ_N` with denominators independent of `N`: its value in `F_r` would equal the characteristic-0 value (the
+structured count) for every prime not dividing those small denominators, so accidents could occur only at tiny primes and
+the good-reduction condition `gcd(r, Δ_N) = 1` (§96(dd)) would hold automatically. The obstruction is that the bad count is an
+existence count, not a free sum; the exact identities so far (MacWilliams, Duursma, the census) convert existence into sums
+only on the structured side. Candidate tools for the conversion: the Fermat delta `δ(z) = 1 − z^{r−1}` with orthogonality over
+`μ_N` (Chevalley–Warning / Ax–Katz type identities on subgroup grids), and the Combinatorial Nullstellensatz. The prize is not
+proved.
