@@ -3728,3 +3728,11 @@ short relations are absent (characteristic-0 freeness persists), long relations 
 the incidence conditions sum over `e ≈ N/2` points, deep in the long regime, so the prize needs the long relations not to align
 with any line. All structure an attacker can use is multiplicative (cosets, folds); additive coincidences are absent at short
 range and random by every test at long range. The prize is not proved.
+
+**(v) Normal bundle at `M = 4`: the moduli of `W_α` confirmed `[T]`.** Prediction of (s): surviving first-order deformations
+`= 2·dim W + #(single-row channels ≠ j_0)`; aliased channels contribute none. Measured (`p = 998 244 353`): `(N, M, a, q, ρ)` =
+(16,4,4,1,1): nullity 9 = 6 + 3 (family of 3, exhausted); (32,4,4,1,2): 11 = 8 + 3, stable over configurations 3–6;
+(32,4,5,1,0): 6 = 4 + 2 (channel 0 aliased), stable over 3–8; (32,4,4,2,0): 9 = 6 + 3, stable over 5–28. Together with the
+`M = 2`, `a = 3` cases (only other channel aliased: exactly `W × W`), every case matches: the surviving directions are the tangent
+space of `Gr(2, W)` plus the moduli `α` of single-row channel ratios. (This run used the script before the `λ = ∞` fix; two
+controls are off by one, the family nullities are unaffected.) The prize is not proved.
