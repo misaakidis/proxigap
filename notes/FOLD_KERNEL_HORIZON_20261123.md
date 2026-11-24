@@ -3487,3 +3487,30 @@ and MCA regimes are one unit of pinhole radius apart. At `a = 4` (`D = 10`, `e =
 `ρ = 2, 4` and only 4–5 bad challenges at `ρ = 0`: for `a ≥ 4` the challenges of pinhole configurations are fixed by a
 rational map (§260(e), Lemma C), so forcing at random challenges does not focus the image; the `a ≥ 4` law needs
 challenge-aligned forcing (open).
+
+**(l) The challenge law, the direct construction, and the aliasing cutoff `[P]`+`[T]`+`[X]`** (`adv/aligned.py`,
+`adv/construct.py`). Write a pinhole locator at scale `M` as `R(X)·Q_P(X^M)` (`deg R = ρ`, `deg Q_P = q`, `e = Mq + ρ`) and
+`t_m = Σ_l R_l s_{m+l}` (`m ≤ D − 1 − ρ`). The `a` Hankel conditions read `M(λ)_{j,k} = t_{j+Mk}(λ)` (`j < a`, `k ≤ q`), applied
+to the coefficient vector of `Q_P`. `[P]` A binomial family with varying challenges needs `M(λ)` of rank 1 with constant row
+direction; the shared-index structure (`t_{j+Mk}` depends only on `j + Mk`) then forces every row but one, `j_0`, to vanish,
+which is possible iff some residue mod `M` occurs exactly once among `0, …, a − 1`, **iff `a ≤ 2M − 1`**. Then
+`λ(P) = −ℓ_u·Q_P / ℓ_v·Q_P` with `ℓ = (t_{j_0 + Mk})_k`. `[T]` On every forced `a = 3` pinhole line (21, 15, 105
+configurations) the challenges obey exactly this law (unique fit).
+
+`[T]` Building the line from the law (`t = 0` off residue `j_0`, random on it, `s` solved back, plus a random point of
+`Π_R`), with `p = 998 244 353`, three lines per case: `(N, M, a, q, ρ)` = (16,2,3,2,1): 21, 21, 21; (16,2,3,1,3): 6, 5, 5;
+(16,2,3,2,3): 15, 10, 15; (16,4,4,1,1): 3, 3, 3; (16,4,4,1,3): 3, 1, 2; (16,4,4,2,0): 6, 6, 6; (16,4,5,1,2): 3, 2, 2;
+(16,4,5,2,1): 3, 3, 3; (16,4,6,1,1): 3; (16,4,7,1,1): 3; (32,4,4,1,2): 6, 6, 7 — each equal to the predicted
+`C(N/M − #cosets(R), q)`, every bad support a pinhole configuration, no line CA. `(16,2,4,·)` and `(16,4,8,·)`: no residue
+occurs once, no family.
+
+`[X]` **Retraction of (k)'s "closed pinhole ⟹ CA".** The CA outcomes at `ρ ≥ a` were a forcing artefact: forcing
+`⌊(2D − 1)/a⌋` targets needs `2q + 1` free law parameters, and every "closed" case of (k) had `2q + 1` below that. Lines built
+from the law at `ρ ≥ a` carry the full predicted family and are not CA. The pinhole does not close in `ρ`.
+
+**The pinhole closes in scale.** At scale `M` the `a` Hankel rows fall into residue classes mod `M`; a coherent family needs
+a class hit once; for `a ≥ 2M` every class is hit at least twice (aliasing; a Nyquist condition). So coherent (Bragg)
+structure exists only at dyadic scales `M ≥ (a + 1)/2`: a minimal resolvable scale set by the excess `a`. At the answer point
+`a* = 8193` this is `M ≥ 4097`, i.e. `M = 8192`, the census's binding scale. Open: at `a = 2M` the census law of round note
+§260(f) assigns cost 0 while this construction gives no family (an off-by-one, possibly the hole at the ramified point);
+and the cutoff is proved only for the rank-1, constant-row families.

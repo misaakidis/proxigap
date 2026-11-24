@@ -22,10 +22,17 @@ Targets: common residual `R` plus `(e − ρ)/2` antipodal pairs avoiding `R`; t
 
 - **Open (`ρ ≤ a − 1`):** every bad support is a pinhole configuration, and a line that captures the family has exactly
   `C(N/2 − ρ, (e − ρ)/2)` bad challenges (21, 15, 56, 105, 91, 560, 35 observed; partial sub-families otherwise).
-- **Closed (`ρ ≥ a`):** the line collapses to correlated agreement (15 of 15 lines in every case).
+- ~~**Closed (`ρ ≥ a`):** the line collapses to correlated agreement~~ `[X]` (working note §96(l)): a forcing artefact.
+  Lines built directly from the challenge law carry the full family at every `ρ`, and none is CA.
 
-So CA and MCA are one unit of pinhole radius apart: the open pinhole gives the MCA count (the binomial of the cosets visible
-through the hole), the closed pinhole gives CA.
+## 2a. The challenge law and the aliasing cutoff `[P]`+`[T]`
+
+With `t_m = Σ_l R_l s_{m+l}`, the Hankel conditions of a pinhole locator `R(X) Q_P(X^M)` are `M(λ)_{j,k} = t_{j+Mk}(λ)`. A
+binomial family needs every row but one (`j_0`) to vanish, possible iff a residue mod `M` occurs once among `0, …, a − 1`,
+iff **`a ≤ 2M − 1`**; then `λ(P) = −ℓ_u·Q_P / ℓ_v·Q_P`. Lines built from this law have exactly `C(N/M − #cosets(R), q)` bad
+challenges (`a = 3, …, 7`, `M = 2, 4`, `N = 16, 32`), all pinhole configurations, never CA. **The pinhole closes in scale,
+not in radius:** for `a ≥ 2M` the rows alias (each residue hit twice) and no family exists. The minimal resolvable scale is
+`M ≥ (a + 1)/2`; at `a* = 8193` that is `M = 8192`, the census's binding scale (the problem's "Planck scale").
 
 Supporting measurements (§96(d)–(j)):
 - spread targets are never amplified (`N = 16, 32`); every amplified support is gauge-neutral for an involution of `D_N`;
@@ -47,7 +54,8 @@ If this holds, the safety half reduces to:
 
 ## 4. Next
 
-- Challenge-aligned forcing for `a ≥ 4` (`notes/o026_scripts/foldkernel_20261123/adv/aligned.py`).
+- Reconcile the edge `a = 2M` with the census law (cost 0 there; no rank-1 family here).
+- Prove the cutoff for all lines, not only rank-1 constant-row families.
 - The pinhole law at scale `M = 4` (targets from `μ_4`-cosets plus residual).
 - A proof of the open count: the polyphase reduction (§260) turns a pinhole line into a line of the folded code with a fixed
   residual; the count is then the number of `D/M`-dimensional coordinate choices, which should follow from the defect
