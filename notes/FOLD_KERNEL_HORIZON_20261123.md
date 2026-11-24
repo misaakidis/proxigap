@@ -3736,3 +3736,28 @@ range and random by every test at long range. The prize is not proved.
 `M = 2`, `a = 3` cases (only other channel aliased: exactly `W × W`), every case matches: the surviving directions are the tangent
 space of `Gr(2, W)` plus the moduli `α` of single-row channel ratios. (This run used the script before the `λ = ∞` fix; two
 controls are off by one, the family nullities are unaffected.) The prize is not proved.
+
+**(w) The Duursma zeta function of the line `[P]`+`[T]`+`[D]`** (`adv/duursma.py`). For a line `(u, v)` let `C' = C ⊕ ⟨u, v⟩`
+(`[n, k + 2]`). A word `c + αu + βv` of weight `w ≤ D` is a projective challenge `λ` and a support `E`, `|E| = w`, with `s(λ) ∈ Π_E` and
+all coefficients nonzero (unique by MDS), so `A_w(C') = (q − 1)·#{exact incidences}`: the low-weight distribution of `C'` is the
+line's bad profile at every excess. Duursma: `W_{C'} = Σ_i p_i M_{n, d'+i}` (MDS enumerators), `P(T) = Σ p_i T^i`, `P(1) = 1`,
+`deg P = n − d' − d'^⊥ + 2`, `Z(T) = P(T)/((1 − T)(1 − qT))`. `[T]` Validated by brute force at `n = 8`, `q = 17` (all `17^6` words of
+`C'`): the incidence counts equal `A_w/(q − 1)` at every `w ≤ D`, the decomposition has zero residual at every weight. `[P]` Dual
+distance: `d'^⊥ = k + 3` for a bad-free line, `k + 2` as soon as a bad support of size `≤ D − 2` exists (dual words vanishing on it
+are orthogonal to `u + λ_E v` automatically), `k + 1` if the line lies in some `Π_E` with `|E| = D − 1` (law lines at `a = 3`). So
+**a line is bad-free iff `C'` is MDS iff `P = 1`**, and the bad count is the constant term: `#{(λ, E) at weight d'} = p_0 C(n, d')`.
+
+`[T]` Zeros (`N = 16`, `p = 998 244 353`, `D = 6, 7, 8, 9`, `a = 3`), in units `t = T√q`: every bad line has an **exceptional pair**
+at `T ≈ 1/q` and `T ≈ 1` (`|t| ≈ 3.2·10^{−5}`, `3.2·10^4`), the `C' ↔ C'^⊥` partners, so Duursma's Riemann hypothesis fails for
+these extended codes; the pair is the same for 5 forced challenges and 21 family challenges. Inner zeros separate the classes:
+law lines (pinhole families: 21/35, 7/21, 28, 56 low-weight incidences) have one conjugate pair at `|t| = 1.13–1.61`, near the
+critical circle; forced lines inside a near-CA plane a pair at `2.8–4.8`; forced spread lines a single real zero at `≈ 6·10^3`.
+(The small brute-force case with two weight-2 incidences had both zeros exactly on `|t| = 1`.)
+
+`[D]` Reading: the Duursma zeta packages the bad profile exactly (trivial on clean lines, count = constant term), and its
+functional equation is the MacWilliams duality with the codimension-2 subcode of the dual GRS code (§93). RH for codes does not
+bound the prize's counts (the exceptional pair is universal on bad lines), but zero positions classify lines: coherent families
+sit near the critical circle, spread lines far from it. The budget `εq = 2^{126.86}` is essentially `√q = 2^{127.4}`: the prize's
+bound sits at the square-root scale. (Sources: Duursma's definitions via W. Joyner's blog, which also attaches the cycle code
+of a graph; local class field theory is Duursma's stated motivation; neither page gives `Q_2`-tower specifics.) The prize is
+not proved.
