@@ -2905,3 +2905,139 @@ split primes up to 65537, and `113`, absent from §45's list, was **predicted an
 enters only through good reduction of explicit cyclotomic integers attached to the structure. The next step of the same
 kind is `L = 3` (accidents at 353, 449): the defining integers are `2 × 2` minors of the fibre-incidence curve, whose norms
 should have exactly those split divisors, plus the small primes.
+
+## 85. Spread configurations: where they live in the tower, the glass law for their accidents, and the limit of additive genericity `[P]`/`[T]`/`[D]`
+
+**(a) Accident integers live at the top of the tower `[T]`** (`badprimes/involution_levels.py`). For fibre-size-2 pencils on
+`μ_16`, the Frégier integers `α` whose norms carry the split primes 97, 113, 193 all lie in `Q(ζ_16)` itself (not in
+`ζ^s·Q(ζ_8)`): 576, 384 and 48 configurations respectively. Their configurations have no antipodal pair, except 48 at
+`p = 97` with one. Only the tiny prime 17 picks up level-3 integers (24 of 10 872). **Accidents are carried by spread
+configurations whose defining integers live at the top level. They do not factor down the fold.** This corrects the hope in
+§82(d) and agrees with §61: fold-structured integers sit at the quotient level, accidents do not.
+
+**(b) The glass law for higher-order-MDS accidents `[P]` + `[T]`.** For a triple of `e`-supports with `D < 3e ≤ 2D`, an MDS(3)
+defect is `rank M < 3e` for the `2D × 3e` matrix `M = [[B_1, −B_2, 0], [B_1, 0, −B_3]]`. The locus of `2D × 3e` matrices of rank
+`≤ 3e − 1` has codimension `2D − 3e + 1`. So a configuration with no characteristic-0 defect becomes defective mod `p`
+with "probability" `≈ c·p^{−(2D − 3e + 1)}`, and at `D = 5`, `e = 3` that is **`p^{−2}`**. Exhaustive at `N = 16` (all 1.8M
+rotation-representative triples; every triple contains an antipodal pair, so all are "fold"): 36 characteristic-0 defects,
+and 54, 90, 36 accidental defects at `p = 97, 113, 193`. Sampled at `N = 32` (400 000 triples, 241 708 pair-free and
+reflection-free, i.e. "other"): **no characteristic-0 defect in either class**, and accidental defects
+`35, 11, 6` at `p = 97, 193, 257` (fold/other: `10/25, 5/6, 4/2`). With `c = 35·97²/4·10^5 = 0.82`, the `p^{−2}` law predicts
+`8.8` and `5.0` at 193 and 257 (observed 11 and 6). **Accidents fall on both classes at the glass rate with exponent
+equal to the codimension. The split prime acts on additively generic configurations exactly as on random ones.** Later
+primes at `N = 32`: `p = 353: 2`, `449: 3`, `577: 1`, `641: 1`, `769: 0` (predicted `2.6, 1.6, 1.0, 0.8, 0.55`).
+
+**Exhaustive `N = 16`, all primes:** accidental defects `54, 90, 36, 0, 18, 18` at `p = 97, 113, 193, 257, 353, 449`. This is
+**not monotone in `p`**: zero at 257, then 18 at 353 and 449. These are exactly the accidental primes of the pencil
+censuses (§263: 97, 113, 193; §45 L = 3: 353, 449). With a finite, exhaustive set of configurations the accidental primes
+are the divisors of a finite set of norms (the §263 mechanism): lumpy, prime-specific, and absent at primes that divide
+none of them. The `p^{−2}` law at `N = 32` is the same mechanism averaged over a much larger, sampled family. **Both
+readings agree: accidents occur exactly at divisors of the defining norms. On average over primes those divisors occur at
+the glass rate `p^{−codim}`.**
+
+**(c) The limit of "additive genericity" at the prize scale `[P]`.** For a support `E` with `|E| = e ≈ N/2`, the twofold sumset
+`E + E` is all of `Z/N` when `e > N/2` (pigeonhole: `E` and `g − E` meet for every `g`). For `e` slightly below `N/2`, Kneser's
+theorem gives `|E + E| ≥ 2|E| − |H|` with `H` the stabiliser of `E + E`, so `E + E` is nearly everything unless `E` is close to a
+union of cosets of a subgroup, which is the structured case. So every determinant built from prize-sized supports has an enormously coincident multiset of
+exponent sums. **No prize-sized support is additively generic in the naive sense.** Additive genericity is meaningful only
+for bounded-size subconfigurations (as in (b)), where it predicts glass behaviour exactly. For the prize, the right notion
+cannot be "no coincidences". It must be "**no cancelling pattern**", i.e. the determinant itself is nonzero, which is
+circular as a definition. So the higher-order-MDS bridge (§84 reply: "spread ⟹ generic ⟹ BGM-type capacity") works
+**locally** (bounded `ℓ`, bounded configurations) and gives the glass law, but it does not by itself reach prize-sized
+supports.
+
+**(d) What the derivations together say `[D]`.** At every testable level the prime behaves in one of two ways:
+- *low-height structure* (short relations, fibre size 2, small periodic minors): no accidents above a small threshold (norms
+  are small; §§45, 66, 263);
+- *higher-height or spread structure* (fibre size 3, MDS(3) on generic triples): glass accidents at rate
+  `p^{−codim}` (§45 L = 3, (b) here).
+Neither produces anything exponential. The prize at its true scale needs the line-level version: the number of supports
+that one adversarial line can make simultaneously accidental is controlled by the same codimension count, uniformly. That
+is the (S)/(BLS) statement once more, now with its local behaviour (glass at rate `p^{−codim}`) confirmed.
+
+## 86. The norm-divisor framework at the line level: the exact counting identity, and the saving it needs `[P]`/`[D]`/`[C]`
+
+The framework that fits every computation so far (§§45, 64, 66, 84, 85): **an accident at `𝔭` is `α_c ∈ 𝔭` for an explicit
+integer `α_c ∈ Z[ζ_N]` attached to a configuration `c`. Over a fixed finite family the bad primes are the divisors of
+`Π N(α_c)` (lumpy). Over large families, at a fixed prime, the accident count is `≈ |family|·r^{−codim}` (glass).** Here
+is that framework at the line level.
+
+**(a) Counting identity `[P]`.** By elimination (§49), a non-CA line `ℓ` over `F_r` with `|Bad(ℓ)| = B` yields a family
+`𝓕 = (E_1, …, E_B)` of supports with a common rational line, and `𝓕` has Schubert excess `j(𝓕) ≥ B(a − 1) − 2(D − 2)`.
+Excess in characteristic 0 is structure (the census strata). The rest is excess at `𝔭` only, i.e. every maximal minor of
+the stacked excess matrix lies in `𝔭`: `α_{𝓕, i} ∈ 𝔭` for all `i`. Writing `Acc_B(r)` for the number of families of size `B`
+whose excess is accidental at `𝔭`, the moment identity (§37) gives, for `k > T_0`,
+`Σ_ℓ |BadSupp(ℓ)|^k ≤ (structured families) + Acc_k(r)·r^{O(1)}`.
+So the prize at the line level is exactly **`Acc_k(r) ≲ B^k` for some `k > T_0`**: few accidental excess families.
+
+**(b) Acc as an exponential sum `[P]`.** For one condition, `#{c : α_c ≡ 0 (𝔭)} = (1/r) Σ_c Σ_{λ ∈ F_r} ψ(λ·α_c(ω))`
+`= |𝓒|/r + (1/r) Σ_{λ ≠ 0} S(λ)`, with `S(λ) = Σ_{c ∈ 𝓒} ψ(λ α_c(ω))`. With `j` independent conditions (codimension `j`):
+`Acc = |𝓒|·r^{−j} + (error from sums over λ ∈ F_r^j ∖ 0)`. The configurations `c` range over tuples of points of the subgroup
+`μ_N`, and `α_c(ω)` is a polynomial in those points. So the error terms are **multivariable exponential sums over a
+multiplicative subgroup of size `N = r^{δ}`** (`δ = 20/255 ≈ 0.078` at the prize).
+
+**(c) The saving required, and what is known `[D]`.** For the main term to dominate one needs, for every `λ ≠ 0`,
+`|S(λ)| ≤ |𝓒|·r^{−j}·(budget slack)`, i.e. a saving of about `r^{j}` in a sum of `|𝓒|` terms. Known bounds over small
+subgroups (Bourgain–Glibichuk–Konyagin; Bourgain's multilinear sum-product estimates; the corpus's (EQ) for sparse odd
+polynomials on `μ_{2^K}`) give a saving `r^{−ε(δ)}` with **a fixed small `ε`**, not growing with the number of variables. At
+the line level `|𝓒| ≈ C(N, e)^k` and `j ≈ k(a − 1)`, so the needed saving `r^{k(a−1)}` exceeds any `r^{−ε}`. This is the
+`√q` wall (§21) seen in the norm-divisor language. **The framework explains all local data, and it shows precisely why
+the line level is out of reach of current exponential-sum technology: the saving must be per condition, while known
+saving is per sum.**
+
+**(d) What would suffice, stated in this framework `[C]`.** *Independence of accidents:* for families built from the bad
+supports of one line, the `j` conditions `α_{𝓕,i} ∈ 𝔭` behave as independent (each saves `r`) except on structured
+subfamilies. The local evidence for this is §85(b) (codim-2 conditions saving `p^2` on generic triples at the exact
+rate). The prize needs it for `j ≈ k(a−1)` conditions at once. In exponential-sum language that is **square-root-type
+cancellation per variable in multivariable sums over a `2`-power subgroup**, an "independence of the points of `μ_N` at a
+split prime" statement. It is plausible and consistent with every test, but it is beyond current theorems for subgroups of
+size `r^{0.078}`.
+
+## 87. Do the session's frameworks supply per-variable cancellation over `μ_{2^n}`? A survey, one exact mechanism, and the inverse form `[P]`/`[D]`/`[C]`
+
+The analytic statement needed (§86d): for families built from one line's bad supports, the `j` accident conditions save `r`
+each, except on structured subfamilies. That is square-root-type cancellation **per variable** in multivariable sums over
+the subgroup `G = μ_N` (`N = r^{0.078}`) at a split prime.
+
+**(a) What each framework gives `[D]`.**
+- *Weil–Deligne.* Square-root cancellation per variable, but for variables ranging over **all of** `F_r` (or a variety).
+  Restricting to `G` through the power map `y ↦ y^{(r−1)/N}` raises the degree to `(r − 1)/N ≫ √r`, so the bound is void.
+  This is why small subgroups need sum-product methods.
+- *Bourgain–Glibichuk–Konyagin / multilinear sum-product.* Saving `r^{−ε(δ)}` per sum for `|G| ≥ r^δ`, with `ε` not growing
+  with the number of variables.
+- *Stepanov / Corvaja–Zannier (§45).* Point counts on curves in `G × G`: `≤ c·N^{2/3}`, a saving of `N^{1/3}`, not `r`, per
+  equation, and only at bounded degree.
+- *Lang–Weil over lines (§38d).* Exactly `r^{−1}` per condition, but for the average over lines, not the worst line.
+- *Lattices / norms (§§61, 263).* Exact for finite families, by certificate. Not uniform.
+- *2-adic Chebotarev, Galois averaging (§§64, 38c).* Characteristic 0 only, or `log r`.
+
+**(b) One exact mechanism for per-variable saving `[P]`.** Per-variable saving holds whenever the phase **separates**:
+`Σ_{x_1, …, x_m ∈ G} ψ(Σ_i f_i(x_i)) = Π_i Σ_{x ∈ G} ψ(f_i(x))`, so each factor's `r^{−ε}` multiplies, giving `r^{−εm}`. The
+locator gives a multiplicative separation: `Λ_E(β) = Π_{x∈E}(β − x)`, so **multiplicative** characters of locator values
+factor over the points of `E`:
+`Σ_{E ⊂ G, |E| = e} χ(Λ_E(β_1)/Λ_E(β_2)) = e_e(t_x : x ∈ G)`, with `t_x = χ((β_1 − x)/(β_2 − x))`,
+an elementary symmetric function of **per-point** character values. In the geometric-teeth case (§57b: window
+functionals are evaluations `W ↦ W(β)`) the challenge of a base set is a ratio of two locator values, so its collision
+statistics are exactly such multiplicative sums, and they inherit per-point cancellation from the single-variable sums
+`Σ_{x∈G} χ((β_1 − x)/(β_2 − x))`.
+
+**(c) Why the general case does not separate, and the inverse form `[C]`.** A general window functional is a linear
+combination of evaluations (Lagrange): `L(Λ_E) = Σ_i c_i Λ_E(β_i) = Σ_i c_i Π_{x∈E}(β_i − x)`, a **sum of products**. Its
+additive character is neither separable additively nor multiplicatively. That is the sum-product situation, where per-variable
+cancellation is not a theorem. It also cannot hold uniformly: the fold families (the census) are exactly where it fails.
+So the needed statement is an **inverse theorem**:
+> *For `Φ(E) = Σ_i c_i Π_{x∈E}(β_i − x)` over subsets `E` of `μ_{2^n}`: either the multivariable sum `Σ_E ψ(λΦ(E))`
+> cancels per variable, or the family of `E` carrying the mass is near a union of cosets of a subgroup (a fold).*
+This is the Bourgain–Katz–Tao inverse sum-product principle (additive coincidences among products force multiplicative
+structure), specialised to the 2-power chain, where "multiplicative structure" can only mean the subgroups `μ_{2^m}`. It is
+(S) in analytic form. None of the session's frameworks proves it. (a) shows which part each supplies: Weil gives the
+per-variable shape without the subgroup, Bourgain gives the subgroup without per-variable growth, and (b) gives both only
+when the phase separates.
+
+## 88. Fibre size 3: the second confirmed prediction (round note §264, `o026zzzh`) `[T]`
+
+Norm side (all 1.8M triples): confirmed bad split primes `{17, 97, 113, 193, 337, 353, 449}`, accident integers at the top
+level for `p ≥ 97`. Census side: accidents exactly at `97, 113, 193, 337, 353, 449`, none at 241, 401, 433 and the larger
+tested primes. **113 and 337 predicted, then confirmed.** Together with §84 (fibre size 2, prime 113 predicted) the
+norm-divisor framework has now made three correct out-of-sample predictions. Its structural content is that accidents
+sit at the top of the tower in spread configurations (§85a), which is exactly the place (S) concerns.
