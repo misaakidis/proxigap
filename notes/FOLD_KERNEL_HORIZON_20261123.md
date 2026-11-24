@@ -3590,3 +3590,60 @@ for free (captures, and a fixed-product class). `[X]` §96(n)'s "the census is P
 line" is not what this mechanism produces: it gives captures plus a `1/n`-density product layer, far below `C(n + 1, q)`.
 The framework's twisted-layer weight (§397: product cosets of density `1/128`, weight `3.871·C_1`) has not been reconciled
 with a single line's single product class. The prize is not proved.
+
+**(p) Torsion points on the incidence hypersurface `[T]`** (`adv/torsion.py`, log `adv/torsion.log`; `a = 2`, `D = 6`, `e = 4`,
+three lines per class). For a fixed line, support `z` is bad iff `F_ℓ(z) = A_0B_1 − A_1B_0 = 0` (degree `≤ 2` in each
+variable): the bad supports are the `μ_N`-torsion points of the hypersurface. Each is classified as lying on a contained
+1-dimensional torsion coset (fold `{x, −x} → {y, −y}`, reflection `{x, c/x} → {y, c/y}`, coordinate `x → y`; contained when it
+carries more torsion points than the restricted degree, 4 or 2), on a near-CA simplex (sharing `e − 1` points with another bad
+support: the line lies in one `(e + 1)`-plane, all `e`-subsets of it bad), or isolated.
+
+| line | char 0 (`N = 16`; `N = 32`) | `p ≈ 10^9` (`16`; `32`) | `p = 7681` (glass 0.24; 4.68) | `p = 97, 193` |
+|---|---|---|---|---|
+| random | 0; 0 | 0; 0 | 0–1; 2–10 isolated | ≈ glass isolated (12–19, 6–11 at `N = 16`; 157–272 at `N = 32`) |
+| forced (5 targets) | 5 isolated (or a 5-point simplex when two targets share 3 points); 5 | same as char 0 | forced + glass | forced + glass |
+| fold-anchored, law | **28 = C(8,2); 120 = C(16,2), all on the fold coset, 0 isolated** | same | the coset + glass | the coset + glass, and at `p = 97, 193` some lines gain whole reflection/coordinate cosets (91 points at `N = 16`, 435 at `N = 32`) |
+
+In characteristic 0 and at the large prime the torsion points of the incidence hypersurface are exactly: the torsion cosets
+it contains (the census family), the forced points, and the near-CA simplex. No isolated torsion point beyond the forced
+ones occurs on any line class at `N = 16, 32`. At small primes the isolated points follow the glass rate `C(N, e)/p`, and
+whole extra cosets appear at `p = 97, 193`, which are bad primes of `μ_16` (§263: `{17, 97, 113, 193}`); none at the good prime
+7681. This is the Manin–Mumford picture measured: structure = contained torsion cosets; the prime adds isolated points at
+the glass rate and whole cosets only at norm-divisor primes. The prize is not proved.
+
+**(q) The law subspace is the quotient code's syndrome space; sub-families are Schubert cells `[P]`+`[T]`** (`adv/subspace.py`,
+`p = 998 244 353`). Let `W(R, M, j_0) = {s : t_m(s) = 0 for m ≢ j_0 (mod M)}`, `t = R ∗ s`, with `j_0` a residue occurring once
+among `0, …, a − 1`.
+
+`[P]` *Claim 1.* For `ρ = 0`, the twisted coset vectors `ψ_c = Σ_{u ∈ μ_M} u^{−(j_0+1)} m(x_c u)` (one per coset) have syndrome
+entries only at indices `j_0 + Mk`, equal to `M x_c^{j_0+1} y_c^k` (`y_c = x_c^M`): so `W = span{ψ_c}` is the rational normal curve
+of the quotient `μ_{N/M}` in `F^{q+1}`, `dim W = q + 1`; with a residual, `dim W = ρ + q + 1` (`Π_R` plus an `R`-twisted copy).
+*Claim 2.* For `s_u, s_v ∈ W` the conditions of a configuration `P` (`q` cosets avoiding `R`'s) reduce to `ℓ(λ)·v(P) = 0` with
+`ℓ(λ) = ℓ_u + λℓ_v ∈ F^{q+1}` (the residue-`j_0` entries) and `v(P)` the coefficients of `Q_P`: a line of the quotient's
+`(q + 1)`-dimensional syndrome space meets every quotient hyperplane (excess 1, cost 0), so every one of the `C(n, q)`
+configurations is bad, at `λ(P) = −ℓ_u·v(P)/ℓ_v·v(P)`. This is why coherence is all-or-nothing: on `W` the line is a line of
+the quotient code at excess 1. *Claim 3.* If `s_u ∈ W` and `s_v` also carries one more residue `r` with geometric pattern
+`t_{r+Mk} = c·g^k` (an evaluation functional), row `r` reads `λ·c·Q_P(g) = 0`: for `g = y_{c_0}` a quotient point exactly the
+configurations through `c_0` survive (`C(n − 1, q − 1)`); otherwise none. Each extra evaluation functional is one more
+point the configuration must pass through: the families form a Schubert-type lattice of subspaces.
+
+`[T]` Measured exactly: `(N, M, a, q, ρ)` = (16,2,3,2,0): `dim W = 3`, the 8 twisted coset vectors span it, line in `W`: 28,
+through-`c_0`: 7, non-quotient `g` or random: 0; (32,2,3,2,1): 4, 105, 14, 0; (32,2,3,3,0): 4 (16 vectors span), 560, 105, 0;
+(16,4,4,1,1): 3, 3, 1, 0; (32,4,4,1,2): 4, 6, 1, 0; (32,4,5,1,0): 2 (8 vectors span), 8, 1, 0.
+
+*Open (the converse) `[C]`.* A line carrying more than a threshold of `R`-pinhole configurations lies in some `W(R, M, j_0)` or in
+one of its Schubert refinements. Proof route: each nonvanishing row `r` gives `v(P) ∈ H_r(λ(P))`, a pencil of hyperplanes;
+two non-proportional pencils put every family `v(P)` on a hypersurface of degree `≤ 2` in the coefficients, i.e. a symmetric
+polynomial of degree `≤ 2` in each root vanishing on many `q`-subsets of the `n` quotient points, which the Combinatorial
+Nullstellensatz forbids beyond a count of order `C(n − 1, q − 1)`; proportional pencils force geometric rows (§96(l)), i.e.
+evaluation functionals. The prize is not proved.
+
+**(r) Readings of the law subspace `[P]`/`[D]`.** Rotation by `ω` multiplies `s_j` by `ω^j` (`s_j = Σ w(x) x^j`), so for `ζ` a
+generator of `μ_M`, `W(∅, M, j_0) = {s : R_ζ s = ζ^{j_0 + 1} s}` is the isotypic component of rotation by `μ_M` `[P]` (by inspection:
+residue-`j_0` syndromes are that eigenspace), and `W(R) = Π_R ⊕ {s : R ∗ s` in that eigenspace`}`. The coherent families are the
+symmetry sectors (definite crystal angular momentum mod `M`). In the Grassmannian of lines `Gr(2, D)` (dimension `2(D − 2)`),
+the family lines form the finitely many sub-Grassmannians `Gr(2, W)` (dimension `2(ρ + q − 1)`), indexed by `(M, j_0, R)`, with
+the capture sub-families as Schubert-type cells inside them. The prize becomes a stratification statement `[C]`: the strata of
+`Gr(2, D)` by bad count above the free count plus glass lie in these symmetry-eigenspace sub-Grassmannians, the largest being
+`C(129, 63)` at `M = 8192`. The all-or-nothing jump of (n) is the first-order statement that every normal direction to
+`Gr(2, W)` kills the family; the converse of (q) can be attacked through the normal bundle (next item). The prize is not proved.
