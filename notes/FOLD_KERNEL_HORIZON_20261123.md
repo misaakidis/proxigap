@@ -3177,3 +3177,40 @@ Halász's linear theorem closes the layers where the condition is **linear** in 
 subset-sum law, with the `F_p` bound of Ferber–Jain–Luh–Samotij. For the general multilinear (rank) condition, the needed
 cancellation in `Σ_{η≠0}` is the original difficulty. The honest status: **the missing ingredient is now stated in
 its most concrete form (the `η`-sum of (c)), and no known theorem supplies its cancellation.**
+
+## 92. Smooth is the key: the tower is quadratic, quadratic sums are exactly evaluable, and the split prime makes every step a Kloosterman sum `[P]`/`[T]`/`[C]`
+
+**(a) Where the smooth structure sits in the dual sum `[P]`.** In §91(c) the fibre weight `p·ν_y(η) − 1` depends on the dual
+polynomial `η` only through the pair `(η(x_y), η(−x_y))`, i.e. through the fold coordinates `(η_e(y), η_o(y))`, and in
+particular through the **norm (Graeffe) image**
+`η̃(y) = η(x)·η(−x) = η_e(y)² − y·η_o(y)²`
+(the norm from `F[t]` to `F[t²]`; checked at 100 random points). So the dual sum can be pushed through the norm map:
+`Σ_η ψ(−⟨η, s⟩)·W(η) = Σ_{ν} W(ν)·K(ν, s)`, `K(ν, s) = Σ_{η : N(η) = ν} ψ(−⟨η, s⟩)`,
+where `W` depends only on the norm image `ν = η̃` and `K` is the Fourier transform of a **norm fibre**.
+
+**(b) Why "smooth" makes `K` exactly evaluable `[P]`/`[T]`.** Each fold step is a **quadratic** extension, so `N` is a
+quadratic form in the coefficients of `η`. Exponential sums of linear characters over the level sets of quadratic forms
+are evaluated exactly by Gauss sums (Weil representation / oscillator representation of the dual pair
+`(O(N), SL_2)`). At a split prime, `y = x²` is a square at every fibre, so every quadratic step is **split**: the norm fibre
+over `ν ≠ 0` is a hyperbola (split torus), and its linear-character sums are **Kloosterman sums** with Weil's bound
+`|K| ≤ 2√p`. (Checked: 30 random split hyperbolas over `F_10007`, `max |S|/√p = 1.54 ≤ 2`.) This is square-root cancellation
+**per coordinate, exactly**, not a power-saving bound. For an odd prime power tower (cubic steps) the norm forms are cubic,
+no exact evaluation exists, and only Weil/Deligne bounds remain, which die on small subgroups (§87a). **Only the 2-power
+tower offers exact square-root cancellation at every step.**
+
+**(c) What this could give `[C]`.** In dimension `m`, the Fourier transform of a nondegenerate quadric's level set has size
+`p^{m/2}` (product of `m` Gauss sums). The norm map `η ↦ η(t)η(−t)` is quadratic in all `D'` coefficients of `η`, so its fibres
+are intersections of quadrics in `D'` variables. If the system is nondegenerate on the relevant fibres, `K(ν, s)` has size
+about `p^{(dim fibre)/2}`, i.e. **square-root cancellation in every one of the `D'` dual variables at once**. That is the
+per-variable saving that §§86–87 identified as missing. Degeneracy (where `K` does not cancel) occurs exactly on the
+singular loci of the norm system: dual polynomials vanishing at fibre points (`ν = 0` components, the ramified/cusp part)
+and on **sub-towers** (`η` that are themselves fold-invariant, `η ∈ F[t^{2^j}]`). Those should be exactly the structured
+(census) families.
+So the proposed mechanism for (S): **Fourier transform the sign cube through the tower of split quadratic norms; at each
+level the nondegenerate part cancels like a Kloosterman sum (exactly, by Weil), and the degenerate part is the fold
+structure, which descends and is counted by the census.**
+
+**(d) The concrete next computation.** At `N = 16, 32`, for the dual sum of §91(c) with real line data, evaluate
+`K(ν, s)` per norm fibre and check two predictions: (i) `|K| ≈ p^{(dim)/2}` on fibres whose `ν` has no zeros at the single
+points and is not fold-invariant; (ii) all non-cancelling fibres are fold-structured (`ν ∈ F[y^{2^j}]` or vanishing at
+fibre points). If both hold, the cancellation needed in §91 comes from the split quadratic tower.
