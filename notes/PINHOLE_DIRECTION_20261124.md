@@ -46,9 +46,11 @@ Supporting measurements (§96(d)–(j)):
 
 ## 2b. The hole and all-or-nothing (working note §96(n))
 
-- **The hole.** An aliased pair of rows survives when it carries an evaluation functional on the quotient line; at the
-  fold's ramified point (`0`, `∞`) it lets a configuration drop a degree, and Pascal's rule turns `C(n, q)` into the census
-  `C(n + 1, q)`. The π-pencil's `φ_1 = [Y^0] + a[Y^{m+1}]` is exactly this. With the hole the edge `a = 2M` is allowed.
+- **The hole `[T]` (§96(o)).** An aliased pair of rows carrying a pencil of functionals makes each configuration pay one
+  determinant condition (the framework's piercing test, verified exactly against full lines). What passes for free: captures
+  (configurations through the pencil's evaluation points) and a fixed-product class (density `≈ 1/n`). So the edge `a = 2M`
+  has families, but not the full binomial. ~~Pascal's rule on the projective quotient line~~ `[X]`: not what this produces;
+  the reconciliation with the census's twisted-layer weight is open.
 - **All-or-nothing `[T]`.** A law line with 105 bad challenges keeps 105 along the law and drops to 0 after any one-coordinate
   perturbation off it. Families are exact subspaces of line-space; in `a` the count is a staircase with steps at `a = 2M + 1`,
   and `a* = 8193` is the step where the `M = 4096` family vanishes.
@@ -69,7 +71,7 @@ If this holds, the safety half reduces to:
 
 ## 4. Next
 
-- Build the hole in the t-law (`ℓ_u = e_0 + α e_q`, `ℓ_v = ev_{y3} + b ev_{y4}`, geometric residue-0 rows) and check `C(n + 1, q)` exactly, at `a = M + 1` and `a = 2M`.
+- Reconcile the census's twisted layer (`C(128, 62)`, weight `3.871·C_1`) with the determinant mechanism: which lines realise it, and with what count per line.
 - Prove the cutoff for all lines, not only rank-1 constant-row families.
 - The pinhole law at scale `M = 4` (targets from `μ_4`-cosets plus residual).
 - A proof of the open count: the polyphase reduction (§260) turns a pinhole line into a line of the folded code with a fixed

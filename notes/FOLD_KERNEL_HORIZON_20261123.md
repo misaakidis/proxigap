@@ -3574,3 +3574,19 @@ families are particle-in-a-box modes (Dirichlet/Neumann at the mirror's fixed po
 with the locator as Slater determinant, and the census is a Fermi filling count. The open spread side reads as a
 no-quasicrystal statement: no partially coherent (singular-continuous) family of bad challenges. Interactive figures:
 https://claude.ai/artifact/2atqQqFstidsTrQxc1cJCs (private). The prize is not proved.
+
+**(o) The hole built in the t-law: the aliased channel is the piercing determinant `[T]`+`[X]`** (`adv/hole.py`,
+`p = 998 244 353`). Active residue `r_0` hit by two rows (`r_0`, `r_0 + M`), carrying `φ(λ) = φ_1 + λφ_2` on `F[Y]_{≤ q+1}`
+(`t_{r_0 + Mk} = φ(Y^k)`, all other residues zero). A configuration `V` is bad iff `φ(λ)(V) = φ(λ)(YV) = 0` for some `λ`, iff
+`det[φ_1(V) φ_2(V); φ_1(YV) φ_2(YV)] = 0` (framework §397's piercing test). For the π-pencil
+`φ_1 = [Y^0] + α[Y^{q+1}]`, `φ_2 = ev_{y3} + b ev_{y4}`: `det = V(0)(y_3V(y_3) + b y_4V(y_4)) − α(V(y_3) + bV(y_4))`, so the
+captures (`y_3, y_4 ∈ V`, all at `λ = ∞`) always pass, and with `α = y_4(−1)^q π_0` the configurations through one of
+`y_3, y_4` with product of quotient points `π_0` pass (the product layer, density `≈ 1/n`). Measured, the full line's bad
+challenges equal the quotient prediction exactly in every case: `(N, M, a, q, ρ) = (16,2,3,2,1)`: random 0, π 1, π-tied 3;
+`(16,2,4,2,0)`: 0, 1, 1; `(32,2,3,2,1)`: 0, 1, 3; `(32,2,4,2,0)`: 0, 1, 1; `(32,2,4,3,0)`: 0, 1 (14 captures), 11 (14 + 5 + 5
+configurations); `M = 4` at `N = 16`: 0 (too few quotient points). So the edge `a = 2M` carries families, but only through
+the determinant: aliasing costs one condition per configuration, and the hole is the configurations that satisfy it
+for free (captures, and a fixed-product class). `[X]` §96(n)'s "the census is Pascal's rule on the projective quotient
+line" is not what this mechanism produces: it gives captures plus a `1/n`-density product layer, far below `C(n + 1, q)`.
+The framework's twisted-layer weight (§397: product cosets of density `1/128`, weight `3.871·C_1`) has not been reconciled
+with a single line's single product class. The prize is not proved.
