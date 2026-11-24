@@ -3041,3 +3041,46 @@ level for `p ≥ 97`. Census side: accidents exactly at `97, 113, 193, 337, 353,
 tested primes. **113 and 337 predicted, then confirmed.** Together with §84 (fibre size 2, prime 113 predicted) the
 norm-divisor framework has now made three correct out-of-sample predictions. Its structural content is that accidents
 sit at the top of the tower in spread configurations (§85a), which is exactly the place (S) concerns.
+
+## 89. The missing statement in four languages, and the intuition for the technique `[D]`/`[C]`
+
+The missing statement (S), in its sharpest form (§§68, 86–87): *one line over `F_r` cannot carry exponentially many bad
+supports beyond the free dimension count, except through fold (coset) structure.*
+
+**(a) Algebraic: effective Manin–Mumford mod `p` for 2-power torsion, with counting.** Let `X_𝓕 ⊂ G_m^{eB}` be the excess
+locus of a family (all excess minors vanish, §49). Its `μ_N`-points over `C` lie on torsion cosets (Laurent): the census.
+Over `F_r` the statement is
+`#(X ∩ μ_N^{eB})(F_r) ≤ #(torsion-coset part) + (small)`:
+torsion points of a fixed integral variety, reduced at a split prime, gain few new points off the torsion cosets. This is
+Corvaja–Zannier's theorem (§45), needed in high dimension and degree, with a count instead of finiteness.
+
+**(b) Geometric: localization.** In `P^{D−1}`, a line meeting the torsion secant arrangement in more than
+`T_0 + C(N/M + 1, D/M − 1)` points lies close to a fixed locus of a subgroup `μ_M`. Equivalently, its polyphase tensor has
+low rank (§68). Richness can only be inherited from the descended arrangement.
+
+**(c) Graph / rigidity: stresses come from gains.** View a family of supports sharing a line as a framework whose bars are
+the Schubert conditions. Excess is a **self-stress** (§55). Over `C`, every self-stress on `μ_{2^n}` is induced by a
+balanced cycle of the quotient **gain graph** (gains in `Z/2^n`, balanced meaning trivial net gain: a coset relation). The
+missing statement: **over `F_r` the self-stress space of any one line's framework is spanned by gain-balanced cycles plus
+at most a small number of extra (accidental) stresses.**
+
+**(d) Matroid: reduction is nearly an isomorphism.** Let `M_0` be the Schubert matroid of the supports over `Q(ζ_N)` and
+`M_r` its reduction mod `𝔭`. Reduction is a **weak map** (`M_r` has every dependency of `M_0`, and possibly more). The
+missing statement: **restricted to the supports of any one line, `M_0 → M_r` creates few new circuits**, polynomially many
+against `C(N, e)` candidates. The norm-divisor data (§§84–88) say each new circuit costs a prime divisor of an explicit
+norm. The question is whether one line can buy many at the same prime.
+
+**(e) The intuition for the technique: density increment along the subgroup chain.** The standard way to prove "either
+pseudorandom or structured" with sharp constants is an **increment argument** (Roth / Meshulam / Green–Tao):
+1. *Pseudorandom case:* if the bad supports of the line do not correlate with any coset structure, the per-variable
+   cancellation of §87 holds and the count is glass (below `T_0` plus `poly`).
+2. *Structured case:* otherwise they correlate with cosets of some `μ_M`. Pass to the quotient (fold, polyphase descent,
+   which is lossless on foldable supports, §47) and repeat.
+3. *Termination:* `Z/2^n` has a **chain** of subgroups, so there is exactly one candidate structure per scale, and the
+   iteration stops after at most `n = 20` steps. The losses are additive over at most 20 steps, not multiplicative over
+   an unbounded number of choices. That is why the smooth domain is where such an argument can have sharp constants: in
+   `(Z/2)^n` every step would choose among `[n, m]_2` subgroups (§80).
+The one missing ingredient is the step "no cancellation ⇒ correlation with a coset" at a fixed split prime: a
+Balog–Szemerédi–Gowers / Bourgain–Katz–Tao inverse theorem for sums of products over subsets of `μ_{2^n}`, with the
+2-power chain as its only possible structure. Everything else in the increment loop (descent, base case, counting) is
+already proved in this note.
