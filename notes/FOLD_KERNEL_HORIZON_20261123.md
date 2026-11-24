@@ -3255,3 +3255,39 @@ product law (a) then gives the exponential per-fibre decay `e^{−1/2}` (about `
 bits per fibre that the spread budget needs at `n_1 ≈ 2^{19}`) is the concrete question this framework poses. It requires
 equidistribution of the relevant angles over the small subgroup `μ_{N/M}`, not over all of `F_p^×`, which is Katz's
 theorem restricted to a subgroup and is not known in that form.
+
+## 94. Map of transfers: which have been ruled out, and the two still alive `[D]`
+
+The question "is there a structure, symmetry, rotation, combination or transfer in which the smooth domain unlocks the
+prize" has now been asked of essentially every standard framework. Combining this note with the corpus's own no-go list
+(`notes/HANDOFF_20260812_the_accident_program.md` §§70–80):
+
+**Ruled out, each with a reason.**
+- *Pairwise / spectral / LP / design* (Johnson, Delsarte = MacWilliams, Fisher, Frankl–Wilson / Ray-Chaudhuri–Wilson,
+  second moment, Laplacian on lines): they see only the distance (§41). The corpus: "Frankl–Wilson inapplicable",
+  "Gram/rank short by a provably tight factor 5.7" (the same `5.7` as the non-clique allowance of §56).
+- *Averaging transfers* (Galois averaging, Lang–Weil over lines, polarization martingales, ergodic/transfer operators,
+  two-place equidistribution): they control means, not the worst line (§§38, 61, 69, 79; corpus P2: "averages cannot
+  cross a ∀").
+- *Folding alone* (polyphase descent, Guruswami–Rudra folding, subspace designs, Chebotarev at the ramified place): blind to
+  spread supports by covering radius (§70b), and coset folding is not a subspace design (§77).
+- *Positivity / archimedean* (Lagrange identity, sums of squares, Hilbert metric, convexity): lost at a split prime with
+  `r ≡ 1 (mod 4)` (§§48, 80b).
+- *Fourier linearization of the sign cube*: exact, but a MacWilliams involution of the same problem (§§91c, 93c).
+
+**Still alive.**
+1. *Multiplicative characters on challenge ratios over the split quadratic tower* (§§87b, 93d). Counting distinct challenges
+   (ratios `A/B`) uses multiplicative characters, which factor over the points of a support (`Λ_E(β) = Π(β − x)`). On the
+   free-row layer this gives products of per-point character sums over cosets of `μ_{N/M}`. With Sato–Tate-type
+   equidistribution of the angles, the product decays by `e^{−1/2}` per point beyond square-root cancellation. Missing:
+   equidistribution over a **subgroup** of size `r^{0.078}` (a subgroup version of Katz's theorem), and extending the
+   factorization beyond evaluation (geometric-teeth) functionals.
+2. *An increment argument along the subgroup chain with a sign-cube inverse theorem* (§§89e, 90–91). It terminates in at
+   most `n = 20` steps because the chain is unique. Its missing step is the inverse theorem (no cancellation ⇒ correlation
+   with a coset) for sums of products over subsets of `μ_{2^n}`. §91 shows that step is equivalent to 2-list recovery for
+   the folded code.
+
+Both live routes use the smooth domain decisively: (1) through the split quadratic tower (exact quadratic structure at
+every level), and (2) through the uniqueness of the subgroup chain. Both have the same missing input, an
+equidistribution/inverse statement **on a small multiplicative subgroup at a fixed split prime**. That statement is where
+the prize now sits.
