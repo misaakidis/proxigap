@@ -44,6 +44,17 @@ Supporting measurements (§96(d)–(j)):
   extras occur only on lines one point from correlated agreement;
 - twisted rays (neutral only after a fold) are either fully reflected (CA) or absorbed (no amplification).
 
+## 2b. The hole and all-or-nothing (working note §96(n))
+
+- **The hole.** An aliased pair of rows survives when it carries an evaluation functional on the quotient line; at the
+  fold's ramified point (`0`, `∞`) it lets a configuration drop a degree, and Pascal's rule turns `C(n, q)` into the census
+  `C(n + 1, q)`. The π-pencil's `φ_1 = [Y^0] + a[Y^{m+1}]` is exactly this. With the hole the edge `a = 2M` is allowed.
+- **All-or-nothing `[T]`.** A law line with 105 bad challenges keeps 105 along the law and drops to 0 after any one-coordinate
+  perturbation off it. Families are exact subspaces of line-space; in `a` the count is a staircase with steps at `a = 2M + 1`,
+  and `a* = 8193` is the step where the `M = 4096` family vanishes.
+- **Local search is blind `[T]`.** Parallel tempering finds the family at `N = 16` but not at `N = 32, 64`; with no
+  gradient towards coherence, its zero spread excess is weak evidence.
+
 ## 3. The conjecture `[C]`
 
 **Pinhole law at every scale.** For a line `ℓ` and a dyadic scale `M`, a support is visible only through a pinhole: `E` =
@@ -58,7 +69,7 @@ If this holds, the safety half reduces to:
 
 ## 4. Next
 
-- Reconcile the edge `a = 2M` with the census law (cost 0 there; no rank-1 family here).
+- Build the hole in the t-law (`ℓ_u = e_0 + α e_q`, `ℓ_v = ev_{y3} + b ev_{y4}`, geometric residue-0 rows) and check `C(n + 1, q)` exactly, at `a = M + 1` and `a = 2M`.
 - Prove the cutoff for all lines, not only rank-1 constant-row families.
 - The pinhole law at scale `M = 4` (targets from `μ_4`-cosets plus residual).
 - A proof of the open count: the polyphase reduction (§260) turns a pinhole line into a line of the folded code with a fixed

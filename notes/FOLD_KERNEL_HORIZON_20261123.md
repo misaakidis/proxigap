@@ -3533,3 +3533,44 @@ genuine line carries two pinhole families.** *Aliasing adversary* (`a = 5`, `D =
 Pair structure, which amplified by 16 and 100 at `a = 3`, is dead at `a = 5` (aliased), and coset structure above the
 cutoff resonates with exactly the binomial count — the aliasing cutoff confirmed as an adversarial prediction at
 `N = 32, 64`. The prize is not proved.
+
+**(n) Lemma 3 (the hole), all-or-nothing coherence, and a parallel-tempering adversary `[D]`+`[T]`.**
+
+*The hole `[D]`.* The census `C(N/M + 1, D/M − 1)` at `a = M + 1` has two layers (§51): the clique layer, `D/M − 1` full cosets
+with the hole inside (residual radius `ρ = −1`, a missing point), and the twisted layer, `D/M − 2` cosets plus one coset
+minus a point (our `ρ = M − 1` construction with the hole free to move; with the hole frozen it gives `C(N/M − 1, D/M − 2)
+= C_1`). The π-pencil's functional `φ_1 = [Y^0] + a[Y^{m+1}]` is evaluation at the fold's two ramified points `0, ∞`. In the
+row picture, rows `0` and `M` are an aliased pair (residue 0 hit twice); §96(l) required aliased rows to vanish, but an
+aliased pair may survive when its entries are geometric, `t_{Mk} = c·g^k`, i.e. an evaluation functional `ev_g` on the
+quotient line: `g` a quotient point gives a capture (every member contains that coset; `φ_2 = ev_{y3} + b ev_{y4}`), `g` a
+ramified point lets a configuration drop a degree (`q − 1` cosets plus the point at infinity). Counting with and without `∞`
+is Pascal's rule `C(n, q) + C(n, q − 1) = C(n + 1, q)`: **the census is the pinhole count on the projective quotient line,
+with the hole at the ramified point.** So the cutoff `a ≤ 2M − 1` is for families without a hole; one aliased pair carried by
+the ramified point allows `a ≤ 2M`, the census's cost-0 condition `⌈a/M⌉ ≤ 2`. Not yet built in the t-law (test:
+`ℓ_u = e_0 + α e_q`, `ℓ_v = ev_{y3} + b ev_{y4}`, geometric residue-0 rows; prediction `C(n + 1, q)` plus captures).
+
+*All-or-nothing `[T]`* (`N = 32`, `M = 2`, `a = 3`, `q = 2`, `ρ = 1`, `p = 998 244 353`). A law line carries exactly
+`105 = C(15, 2)` bad challenges. Perturbing one coordinate of `s_v` off the law (16 perturbations, every coordinate) leaves
+**0** bad challenges; moving along the law (new `ℓ_u, ℓ_v`, or a linear mix of two law lines with the same residual) keeps
+exactly 105. A family is an exact linear subspace of line-space: on it the full binomial count, off it nothing. In `a`, the
+count at scale `M` is flat for `a ∈ (M, 2M]` and the whole family vanishes at `a = 2M + 1`; at the prize the `M = 4096`
+family (`≈ 2^{252}`) vanishes at `a* = 8193`, leaving `M = 8192` (`2^{125.12}`): the answer point is a first-order step.
+
+*Parallel tempering `[T]`* (`adv/pt.py`; 6 replicas; moves: take a hit support, random charged target, copy another target
+and redraw 1–2 points, point swaps; score = bad challenges with rotation-charged supports, near-CA challenges dropped;
+`p = 16 776 961`, glass over a run `< 2·10^{−6}`). `D = 6`, `a = 3`, `e = 3`: `N = 16`: best 6 charged (excess 3), a
+reflection family (all charged supports have `q_dih ≤ 1`); `N = 32` and `N = 64`: best 3 = forced (≈ 12 000 lines each).
+**Control:** scoring all supports, the optimizer recovers the pinhole family `C(7,1) = 7` at `N = 16` but not `C(15,1)` at
+`N = 32` or `C(31,1)` at `N = 64`. Coherence is all-or-nothing, so partial alignment carries no signal (no extra challenges,
+no rank deficiency at random challenges) and local search has no gradient towards structure. The zero spread excess at
+`N ≥ 32` is therefore weak evidence; the strong adversaries remain the algebraic constructions. (`N = 128` and `D = 7`
+pending.)
+
+*Readings `[D]`.* Syndromes are D Fourier samples (the structure factor of a ring crystal), the Hankel conditions are
+Prony's annihilating filter, the fold is the FFT butterfly and a quadrature-mirror filter bank (perfect reconstruction:
+lossless), the residue/aliasing condition is Nyquist and Brillouin-zone folding, coset unions are Dirac combs
+(Donoho–Stark), the odd fold is antiperiodic boundary conditions (Aharonov–Bohm flux ½, the Kummer twist), reflection
+families are particle-in-a-box modes (Dirichlet/Neumann at the mirror's fixed points), supports are fermion configurations
+with the locator as Slater determinant, and the census is a Fermi filling count. The open spread side reads as a
+no-quasicrystal statement: no partially coherent (singular-continuous) family of bad challenges. Interactive figures:
+https://claude.ai/artifact/2atqQqFstidsTrQxc1cJCs (private). The prize is not proved.
