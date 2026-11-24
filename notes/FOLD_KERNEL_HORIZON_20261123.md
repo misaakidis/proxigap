@@ -3131,3 +3131,49 @@ matrices over `F_p`, whose error is governed by signed relations among moment-cu
 length `d` at every prime.* The smooth domain supplies three of its four inputs: the sign cube (from the fold), the extremal
 non-degeneracy (the moment curve), and the exact absence of short relations at every prime (MDS). What remains is the
 determinantal Halász theorem itself, at a strength reaching `2^{−10^6}`.
+
+## 91. Toward the determinantal Halász theorem: three exact reductions, and the conclusion that it *is* the spread problem `[P]`/`[D]`
+
+Notation of §90: image data fixed (doubles `D_2`, single fibres `S`, `|S| = n_1`), signs `ε ∈ {±1}^{S}`,
+`E_ε = (doubles) ∪ {ε_y x_y}`.
+
+**(a) Walsh–Hankel reduction `[P]`.** With `m_t = Σ_x w(x) Λ_{D_2}(x) x^t` (moments of the word against the doubles' locator),
+`c_r(ε) = Σ_{j=0}^{n_1} (−1)^j m_{r + n_1 − j}·e_j(ε ⊙ x_S)`, `r = 1, …, a`,
+where `e_j(ε ⊙ x_S)` are the elementary symmetric functions of the **signed points**, i.e. the coefficients of
+`P_ε(t) = Π_{y∈S}(t − ε_y x_y)`. (Checked exactly at `N = 32`, 5 random cases, `r = 1..3`.) So **`E_ε` is bad iff the signed
+locator `P_ε` lies in the kernel of the line's Hankel pencil built from the moments `m(z)`.** The problem reproduces itself
+on the sign cube: points `P_ε` (`2^{n_1}` of them, the images of `{±x_y}^S` under the multiplication map `(P^1)^{n_1} → P^{n_1}`)
+against a scroll of codimension `a − 1`. Each `e_j` is a homogeneous multilinear form of degree `j` in `ε`, so the conditions
+are multilinear of degree up to `n_1`, not linear. That is why linear Littlewood–Offord/Halász does not apply directly.
+
+**(b) Grid bound, and its limit `[P]`.** Pull the scroll back along the finite multiplication map. The sign cube is the grid
+`Π_y {x_y, −x_y} ⊂ (P^1)^{n_1}`, two points per factor. The Schwartz–Zippel bound for grids on a subvariety of codimension
+`c` gives `#bad ε ≤ (degree factor)·2^{n_1 − c}`. **Each condition saves the grid size, 2, not `p`.** More generally, folding
+at scale `M` makes the per-fibre grid the choices inside a coset, at most `M` (or `C(M, ·)`) options, so **any argument that
+uses only the product (grid) structure of support choices saves at most the fibre size per condition (at most `N`), never
+the field size.** Saving `p` per condition must use the field arithmetic, i.e. Fourier/anti-concentration over `F_p`.
+
+**(c) The Fourier (Halász) linearization, and what it returns `[P]`.** Make the error values free: `E_ε` is bad at `s` iff some
+`c = (c^+, c^−) ∈ F^{2n_1}` with `c^−_y = ε_y c^+_y` solves `Hc = s` (`H` = even/odd syndrome columns). The union over `ε` of
+these coordinate subspaces is the **sign quadric** `Q = ∩_y {(c^−_y)² = (c^+_y)²}`. Its Fourier transform factorizes exactly.
+For the dual variable `η ∈ F^{D'}`, read as a polynomial `η(t)`,
+`#{c ∈ Q : Hc = s} = p^{−D'} Σ_η ψ(−⟨η, s⟩) Π_{y∈S}(p·ν_y(η) − 1)`, where `ν_y(η) = #{zeros of η among x_y, −x_y}`.
+So "Halász relations" are **dual polynomials vanishing at one point of many single fibres**, and MDS caps their number at
+`deg η ≤ D'` (any `D'` moment points independent). Expanding the product, the identity becomes the inclusion–exclusion
+`#{c ∈ Q : Hc = s} = Σ_{A} (−1)^{n_1 − |A|}·[s ∈ span{h_x : x ∈ A}]`
+over partial choices `A` (at most one point per single fibre, `|A| ≤ n_1 < D' = n_1 + a`). That is the Möbius function of
+the face lattice of the cube, applied to the **same** incidence question for smaller supports. The trivial bound on the
+`η ≠ 0` part is `5^{n_1}` against a main term of `2^{n_1}p^{−a}`, which is too weak by exactly the cancellation that would
+have to be proved.
+
+**(d) Conclusion `[D]`.** The determinantal Halász theorem for this ensemble is not a separate ingredient. Through (a)–(c) it
+is **equivalent to the spread problem itself, transported to the sign cube one level down**. Equivalently, it is
+2-list-recovery badness for the folded (2-interleaved) code: each fibre offers two candidate agreements, and the codeword
+must use one per single fibre. What the smooth domain contributes is genuine but partial:
+- the cube structure (fold);
+- non-degeneracy (moment curve);
+- the exact cap on relations (MDS caps the number of fibres any dual polynomial can hit).
+Halász's linear theorem closes the layers where the condition is **linear** in the signs: one-tooth windows, the corpus's
+subset-sum law, with the `F_p` bound of Ferber–Jain–Luh–Samotij. For the general multilinear (rank) condition, the needed
+cancellation in `Σ_{η≠0}` is the original difficulty. The honest status: **the missing ingredient is now stated in
+its most concrete form (the `η`-sum of (c)), and no known theorem supplies its cancellation.**
