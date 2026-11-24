@@ -3214,3 +3214,44 @@ structure, which descends and is counted by the census.**
 `K(ν, s)` per norm fibre and check two predictions: (i) `|K| ≈ p^{(dim)/2}` on fibres whose `ν` has no zeros at the single
 points and is not fold-invariant; (ii) all non-cancelling fibres are fold-structured (`ν ∈ F[y^{2^j}]` or vanishing at
 fibre points). If both hold, the cancellation needed in §91 comes from the split quadratic tower.
+
+## 93. Kloosterman, Hasse, Sato–Tate: an exact product law, a correction to §92, and an exact Poisson duality for the spread count `[P]`/`[X]`/`[C]`
+
+**(a) The arithmetic facts `[P]` (classical).** Weil's bound `|K(a, b; p)| ≤ 2√p` for Kloosterman sums and Hasse's
+`|#E(F_p) − p − 1| ≤ 2√p` are both the Riemann hypothesis for curves over `F_p`: a Frobenius trace is `2√p·cos θ`. Katz's
+vertical Sato–Tate theorem: for fixed `p → ∞`, the Kloosterman angles `θ_{a}` (`a ∈ F_p^×`) equidistribute with density
+`(2/π) sin²θ`. For products of normalized traces the relevant constant is
+`E_{ST}[log|2 cos θ|] = −1/2` **exactly** (numerically `−0.499999` nats `= −0.721` bits; variance `1.072`), against `0` for
+uniform angles (Jensen). So a product of `n` independent Sato–Tate traces is about `p^{n/2}·e^{−n/2}`: square-root
+cancellation per factor, plus an extra exponential decay of `e^{−1/2}` per factor.
+
+**(b) `[X]` on §92(b).** §92 claimed that the per-fibre sums in the dual of §91(c) are Kloosterman sums. They are not. The
+spread count tests **zeros** (`ν_y(η)` counts zeros of `η` at `±x_y`). Those are degenerate level sets (the `ν = 0` fibre of
+the norm, a pair of lines), and their Fourier transforms are δ-type, supported on the coordinate axes, with no
+cancellation. Kloosterman sums arise only for **nondegenerate** constraints (`ν ≠ 0`). The norm identity
+`η(x)η(−x) = η_e² − yη_o²` and the Weil bound check stand, but the mechanism of §92(c) does not apply to the support count
+as it stands.
+
+**(c) What the dual sum actually is: an exact Poisson duality `[P]`.** For `deg η < D' = n_1 + a`, the values
+`(η(x_y), η(−x_y))_{y∈S}` range over the RS code `C' ⊂ F^{2n_1}` of dimension `D'` on the `2n_1` signed points. The weight
+`Π_y (p·[η(x_y) = 0] + p·[η(−x_y) = 0] − 1)` is a product of per-fibre functions whose 2-dimensional Fourier transforms are
+supported on `{α = 0} ∪ {β = 0}`. Poisson summation over `C'` therefore gives, exactly,
+**`#{spread solutions at s} = c·#±{ w ∈ C'^⊥ + σ_s : w has at most one nonzero coordinate in each fibre }`**,
+with `C'^⊥` the dual GRS code of **dimension `2n_1 − D' = n_1 − a`** and minimum distance `D' + 1 = n_1 + a + 1`, and `σ_s` a
+coset shift determined by the syndrome. So:
+- the spread problem (`n_1` singles, excess `a`) is dual to counting **pair-free words in a coset of a GRS code of dimension
+  `n_1 − a`** on the same signed points;
+- the dual code is nontrivial exactly when `n_1 > a`, so **the foldable/spread boundary `n_1 = a` (§54c) is where the dual
+  code appears**. For foldable supports it is zero and the count is the main term alone;
+- the expected count in the dual picture is again `2^{n_1}p^{−a}`, so the transform is an involution of the problem (a
+  MacWilliams identity), not a reduction.
+
+**(d) Where Kloosterman and Hasse can genuinely enter `[C]`.** The prize counts distinct **challenges**, not supports. A
+challenge is a ratio `z = −A(E)/B(E)`. Counting distinct ratios, or coincidences `A/B = A'/B'`, uses multiplicative
+characters, and sums of multiplicative characters of polynomial values over the sign cube are Jacobi/Kloosterman-type sums
+with Hasse–Weil bounds. On the free-row layer the ratio is a quotient of base-locator values (§§57b, 87b), so per-point
+multiplicative characters factor, and each factor is a character sum over a coset of `μ_{N/M}`. Whether the Sato–Tate
+product law (a) then gives the exponential per-fibre decay `e^{−1/2}` (about `0.72` bits per fibre, against the roughly 2
+bits per fibre that the spread budget needs at `n_1 ≈ 2^{19}`) is the concrete question this framework poses. It requires
+equidistribution of the relevant angles over the small subgroup `μ_{N/M}`, not over all of `F_p^×`, which is Katz's
+theorem restricted to a subgroup and is not known in that form.
