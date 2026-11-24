@@ -3647,3 +3647,45 @@ the capture sub-families as Schubert-type cells inside them. The prize becomes a
 `Gr(2, D)` by bad count above the free count plus glass lie in these symmetry-eigenspace sub-Grassmannians, the largest being
 `C(129, 63)` at `M = 8192`. The all-or-nothing jump of (n) is the first-order statement that every normal direction to
 `Gr(2, W)` kills the family; the converse of (q) can be attacked through the normal bundle (next item). The prize is not proved.
+
+**(s) The equations, the normal bundle, and the global converse for one family `[P]`+`[T]`+`[X]`** (`adv/normal.py`,
+`adv/converse.py`).
+
+*Factorisation `[P]`.* For a pinhole locator `R(X)Q(X^M)` (coefficients `v` of `Q`), `Σ_i c_i s_{r+i} = Σ_k v_k t_{r+Mk}`, `t = R ⋆ s`.
+Split `t` into channels `τ^{(ρ')}_k = t_{ρ'+Mk}`; row `r` reads channel `r mod M` shifted by `⌊r/M⌋`.
+
+*Correction to §96(l) `[X]`.* A family needs `M(λ)` of rank `≤ 1` with constant row space for all `λ`. Rows of **different**
+channels share no entries and may be proportional with constant ratios; rows of the **same** channel (aliasing) are
+proportional only if the channel is geometric (an evaluation functional), else they vanish. So the family subspaces are
+`W_α(R, M) = {s : τ^{(r)} = α_r τ^{(j_0)}` on single-row channels, `τ^{(r)} = 0` on aliased channels`}`, a family of subspaces of
+dimension `ρ + q + 1`, all carrying the same configurations at the same challenges `λ(P) = −⟨ℓ_u, v⟩/⟨ℓ_v, v⟩`. The cutoff
+`a ≤ 2M − 1` is unchanged.
+
+*Normal bundle `[P]`+`[T]`.* Linearising `A_P(s_u + λ s_v) = 0`: a deformation keeps `P` bad to first order iff
+`A_P(du + λ_P dv) ∈ span{A_P s_v}` (`a − 1` conditions). In channel coordinates the condition for row `r` is the quadratic form
+`Q_r(v) = ⟨δ_u^{(r)}, v⟩⟨ℓ_v, v⟩ − ⟨ℓ_u, v⟩⟨δ_v^{(r)}, v⟩` vanishing at `v(P)`; it vanishes identically iff
+`δ^{(r)} = α_r ℓ`. Surviving deformations: `W × W` plus one direction per single-row channel `≠ j_0`; aliased channels none.
+Measured (`p = 998 244 353`): `(N, M, a, q, ρ)` = (16,2,3,2,1): nullity `14, 12, 10, 9, 8, 8, …` (`k_0 = 5`); (32,2,3,2,1):
+`14, 12, 10, 8, …` (`k_0 = 4`); (32,2,3,3,0): `16, 14, 12, 10, 8, …` (`k_0 = 5`); in each case the surviving space is exactly
+`W × W` (`M = 2`, `a = 3`: the only other channel is aliased, as predicted), the threshold `k_0 ≈ (2D − 2 dim W)/(a − 1)` does not
+grow with `N`, and a forced spread line gives the generic nullity `2D − (a − 1)K`. (`M = 4` cases, where the prediction is
+`2 dim W + 3` at `a = 4` and `+2` at `a = 5`, pending.)
+
+*Global converse for one family `[P]`.* For any line, configuration `P` is bad iff all `2 × 2` minors
+`G_{ij}(v) = (M_u v)_i (M_v v)_j − (M_u v)_j (M_v v)_i` vanish at `v(P)`. Each `G_{ij}` has degree `≤ 2` in each quotient root, so if it
+is nonzero it vanishes on at most `2q n^{q−1}` ordered tuples (Schwartz–Zippel with per-variable degree); if the line carries more
+than `B = 2q n^{q−1}/q! ≈ (2q/n) C(n, q)` family configurations, every `G_{ij}` vanishes on `Y^q`, hence identically (degree `2 < n`;
+Vieta is onto over the closure), so `span{M_u, M_v}` is locally linearly dependent: `M_u ∝ M_v` (one challenge or CA) or a
+rank-one pencil with fixed column, i.e. `s_u, s_v ∈ W_α(R, M)` or a Schubert refinement. The bound is tight: `ev_g · ev_{g'}` vanishes
+on the configurations through `g` or `g'`, a fraction `≈ 2q/n` (the capture cells).
+
+*Measured `[T]`* (quotient level, 400 lines per case from random channel types: zero, proportional, evaluation at a quotient
+point, evaluation elsewhere, random): `(n, q, M, a)` = (8,2,2,3): counts `{0, 1, 7, 28}`; (16,2,2,3): `{0, 1, 15, 120}`;
+(16,3,2,3): `{0, 14, 105, 560}`; (16,2,4,4): `{0, 1, 15, 120}`; (16,3,4,5): `{0, 1, 14, 105, 560}`; (12,3,4,4):
+`{0, 1, 10, 55, 220}`. **Every count is a Schubert value** `C(n − i, q − i)` (full family, captures through `i` points) or 0; the
+full value occurs only for lines in `W_α`; the richest line not in any `W_α` is a single capture `C(n − 1, q − 1)`; no line outside
+`W` exceeds `B`.
+
+*Where it stops `[D]`.* At the prize `2q/n ≈ 0.97`, so the converse adds structure, not count. A support `E` is itself a family
+with `R = E`, `q = 0`, so a line collecting many supports each from its own family is outside every per-family converse: that is
+the spread side, now isolated as "many `q = 0` families on one line". The prize is not proved.
