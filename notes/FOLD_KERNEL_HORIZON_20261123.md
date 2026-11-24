@@ -3689,3 +3689,27 @@ full value occurs only for lines in `W_α`; the richest line not in any `W_α` i
 *Where it stops `[D]`.* At the prize `2q/n ≈ 0.97`, so the converse adds structure, not count. A support `E` is itself a family
 with `R = E`, `q = 0`, so a line collecting many supports each from its own family is outside every per-family converse: that is
 the spread side, now isolated as "many `q = 0` families on one line". The prize is not proved.
+
+**(t) The census as thermodynamics, and the prize vacuum `[D]`.** For each dyadic scale `M` the census law of round note §260
+reads as exact bit bookkeeping: entropy `S(M) = log₂ C(N/M + 1, D/M − ⌈a/M⌉ + 1)` (coherent configurations), energy
+`E(M) = (⌈a/M⌉ − 2)₊ · log₂ r` (unabsorbed conditions, `log₂ r ≈ 254.86` bits each), free energy `F(M) = E(M) − S(M)`, count
+`2^{−F(M)}`. Safety is `min_M F(M) ≥ −126.857` together with "no other states"; at `a* = 8193`, `F(8192) = −125.12` (1.74 bits above
+the floor) and `M = 4096` is frozen out (`E ≈ 255`, `S ≈ 252`). The prime is an inverse temperature: each coincidence costs
+`log₂ r` bits; at small `p` glass accidents are frequent (the temperature scan of (p)). As a function of scale the energy is a
+staircase potential: zero for `M ≥ (a + 1)/2`, one step of `log₂ r` per halving below. Fold orbits (`x ↦ x²`) form the binary
+tree of depth 20; cosets of `μ_M` are its shells; law subspaces are the eigenspaces of rotation by `μ_M` (crystal angular
+momentum); `N | r − 1` is the closure (Bohr) condition and `v_2(r − 1) = 32` the ionisation depth.
+
+*The Planck unit at `a* = 8193`:* length `M_P = 8192` (smallest coherent coset; `(a + 1)/2 = 4097` rounded up to a power of 2);
+time 13 folds (to the 128-point quotient line); energy `log₂ r` per condition below it; entropy `log₂ C(129, 63) = 125.12` bits;
+the `+1` is the hole at the ramified point. The excess `a` plays the role of `ħ`: lowering `a` to 8192 admits the `M = 4096`
+layer at zero energy (the cliff).
+
+*The prize vacuum:* the generic line (no bad challenges beyond the free count; glass fluctuations `≈ C(N, e)/r^{a−1} ≈ 0`).
+Massless modes are the coherent families above the Planck scale (zero energy, appearing all at once on a law line);
+massive modes are sub-Planck structure (`log₂ r` each, frozen out); correlated agreement is the trivial ordered phase; bad
+primes (norm divisors) are vacuum instabilities where whole extra torsion cosets switch on. **The prize as vacuum stability:**
+the massless modes one line can carry number at most the Planck-scale census `2^{125.12} < 2^{126.86}`, and there are no other
+massless modes (no partially coherent, quasicrystalline states). Proved for the second clause: the massless modes that exist
+are the law subspaces `W_α` and their Schubert cells, a line rich in one family lies in one, and one line carries one family;
+open: many single-support families aligned on one line without symmetry (the spread side). The prize is not proved.
