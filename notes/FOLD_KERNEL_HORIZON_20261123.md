@@ -3900,3 +3900,14 @@ existence count, not a free sum; the exact identities so far (MacWilliams, Duurs
 only on the structured side. Candidate tools for the conversion: the Fermat delta `δ(z) = 1 − z^{r−1}` with orthogonality over
 `μ_N` (Chevalley–Warning / Ax–Katz type identities on subgroup grids), and the Combinatorial Nullstellensatz. The prize is not
 proved.
+
+**(ff) The Fermat delta with orthogonality `[P]`+`[T]`+`[X]`** (`adv/fermat.py`). With `δ(z) = 1 − z^{r−1}` and
+`Σ_{λ ∈ F_r} λ^m = −[(r − 1) | m, m > 0]`, the challenge is eliminated exactly: `I(ℓ) = Σ_E Σ_λ ∏_j δ(A_j + λB_j) = Σ_E ∏_{i<j} δ(G_{ij}(E))`
+(`G_{ij} = A_iB_j − A_jB_i`; at `a = 1` the inner sum is `B^{r−1}`), up to CA corrections. The support sum then uses `μ_N`:
+`Σ_{|E|=e} ∏_k Λ_E(X_k) = [t^e] ∏_{x ∈ μ_N}(1 + t ∏_k (X_k − x))`, a resultant with `X^N − 1`, evaluated exactly by iterating the Graeffe
+fold `∏_{x ∈ μ_N} g(x) = ∏_{y ∈ μ_{N/2}} g(√y) g(−√y)` (e.g. `Σ_E Λ_E(X) = [t^e]((1 + tX)^N − t^N)`): the Basel mechanism. `[T]` Exact at
+`N = 16`, `D = 6`, `a = 2`: at `p = 97` the formula returns the true counts 15, 22, 21, 14; at `p = 17` it returns 4, 0, 0 for true
+counts 106, 136, 136. `[X]` as a bound: the identity has degree `≈ 2(r − 1)` in the locator coefficients (evaluation as hard as the
+count), and it determines the count only mod `r` (Chevalley–Warning / Ax–Katz give congruences, not sizes). It would fix the
+count if `I(ℓ) < r` were known, which is the statement to be proved; Chevalley–Warning's vanishing needs more variables than
+the total degree, which fails here (`e` points, degree up to `2e`). The prize is not proved.
