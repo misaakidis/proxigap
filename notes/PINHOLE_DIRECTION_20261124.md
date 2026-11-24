@@ -34,6 +34,10 @@ challenges (`a = 3, …, 7`, `M = 2, 4`, `N = 16, 32`), all pinhole configuratio
 not in radius:** for `a ≥ 2M` the rows alias (each residue hit twice) and no family exists. The minimal resolvable scale is
 `M ≥ (a + 1)/2`; at `a* = 8193` that is `M = 8192`, the census's binding scale (the problem's "Planck scale").
 
+One family per line and the cutoff under attack (§96(m)): two pinhole families with different residuals cannot share a
+line (nullspace 0; otherwise only a degenerate point); at `a = 5` antipodal-pair targets (sub-Planck) are never amplified at
+`N = 32, 64` while `μ_4`-coset targets carry exactly `C(N/4, 1)` (8 and 16).
+
 Supporting measurements (§96(d)–(j)):
 - spread targets are never amplified (`N = 16, 32`); every amplified support is gauge-neutral for an involution of `D_N`;
 - Calderón–Zygmund stopping on the fold tree: on lines of radius `≥ e + 2` every amplified support is CZ-close; CZ-far

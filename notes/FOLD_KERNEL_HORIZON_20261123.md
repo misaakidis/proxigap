@@ -3514,3 +3514,22 @@ structure exists only at dyadic scales `M ≥ (a + 1)/2`: a minimal resolvable s
 `a* = 8193` this is `M ≥ 4097`, i.e. `M = 8192`, the census's binding scale. Open: at `a = 2M` the census law of round note
 §260(f) assigns cost 0 while this construction gives no family (an off-by-one, possibly the hole at the ramified point);
 and the cutoff is proved only for the rank-1, constant-row families.
+
+**(m) One family per line, and the aliasing adversary to `N = 64` `[T]`** (`adv/twofam.py`, `adv/spread64.py`;
+`p = 998 244 353`). *Lemma 2 test:* imposing the vanishing patterns of two pinhole families on one syndrome space: two
+families at the same scale with different residuals leave **nullspace 0** (`N = 16`, `a = 3`); families with different
+`(q, ρ)` or two `μ_4` families leave a 1-dimensional space, i.e. `s_u ∝ s_v`, a single point carrying every support at one
+challenge (4 342 at `N = 16`, 906 180 at `N = 32`), not a line. With the same residual the two families coincide. **No
+genuine line carries two pinhole families.** *Aliasing adversary* (`a = 5`, `D = 9`, `e = 4`, cutoff `M ≥ 3`, forced
+`k = 3`):
+
+| targets | `N = 32` (40 lines) | `N = 64` (30 lines) |
+|---|---|---|
+| random spread | 0 (37), 3 CA | 0 (30) |
+| antipodal pairs (sub-Planck, `M = 2`) | **0** (35), 5 CA | **0** (29), 1 CA |
+| `μ_4` cosets (super-Planck) | **+5 on all**, total `8 = C(8,1)` | **+13 on all**, total `16 = C(16,1)` |
+| hill climb | best total 3 (forced) | |
+
+Pair structure, which amplified by 16 and 100 at `a = 3`, is dead at `a = 5` (aliased), and coset structure above the
+cutoff resonates with exactly the binomial count — the aliasing cutoff confirmed as an adversarial prediction at
+`N = 32, 64`. The prize is not proved.
