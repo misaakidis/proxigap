@@ -69,6 +69,37 @@ If this holds, the safety half reduces to:
    by a rational map, round note §260(e), Lemma C);
 2. nothing passes outside a pinhole (the spread side): every adversary built so far supports it at `N ≤ 32`.
 
+## 5. Architecture: Duursma classification + one analytic step (GRH) `[C]`
+
+**Strata of lines** (each with its Duursma signature for `C' = RS ⊕ ⟨u, v⟩`, working note §96(w)):
+
+| stratum | definition | Duursma `P_{C'}` | count | status |
+|---|---|---|---|---|
+| clean | no bad challenges below excess 2 | `P = 1` (`C'` MDS) | 0 | `[P]` |
+| coherent | line in a law subspace `W_α(R, M)` or a Schubert cell | inner zeros near the critical circle | exact binomials `C(n − i, q − i)` | per family `[P]` (§96(q)–(s)) |
+| near-CA | line inside an `(e + 1)`-plane | inner pair at `|t| ≈ 2.8–4.8` | simplex, `≤ C(e + 1, e)` per plane | `[P]` |
+| spread | everything else | inner zero far from the circle | forced + glass in every test | **open** |
+
+**Steps.**
+
+| step | statement | status |
+|---|---|---|
+| 1 | classify every line by `P_{C'}` / law subspaces | largely done: per-family converse, one family per line, normal-bundle rigidity, Schubert values `[P]`+`[T]` |
+| 2 | coherent count = census `C(129, 63) = 2^{125.12}` at the Planck scale `M_P = 8192` | structure `[P]`; twisted-layer weight reconciliation open |
+| 3a | **descent lemma**: every bad support pays its full field cost or descends to an incidence on the Planck quotient (129 points with the hole, over `Z[ζ_256]`) | **open — the key step** |
+| 3b | under GRH for the Hecke L-functions of `Q(ζ_256)`: spread `≤ 2^{126}` for every line, for all split `r` outside an explicit exceptional set `𝓔` | `[C]`, conditional |
+| 4 | `r ∉ 𝓔` for BLS12-381: a finite lattice-membership certificate over `Z[ζ_256]` | feasible after 3a |
+
+**Accounting.** The 1.74-bit margin constrains only step 2, which must be exact. Step 3 needs only `≤ 2^{126}` against a heuristic
+size `≈ C(N, e) r^{−(a−1)} ≈ 0`, so it can absorb `poly(N)`, log and GRH-constant losses.
+
+**Why GRH, and why a fixed prime is delicate.** Duursma's own Riemann hypothesis fails for `C'` (the exceptional pair at `T ≈ 1/q`,
+`T ≈ 1` on every bad line), and Deligne is already a theorem whose obstacle is Betti numbers `≈ 2^N`. The analytic input is GRH
+for Hecke L-functions of `Q(ζ_{2^k})`, which control character sums over `μ_N` cosets (Gauss and Jacobi sums are Grössencharacter
+values at `𝔭`) and the distribution of the transversal resultants mod `𝔭`. GRH speaks about averages over primes, so the theorem
+shape is "for all split `r` outside `𝓔`", with `r ∉ 𝓔` checked separately. In the full field (`n_K = 2^{19}`, `log d_K ≈ 7·10^6`) GRH
+error terms are useless at `x ≈ r`; after descent the degree is `2^7`. The result would be conditional on GRH.
+
 ## 4. Next
 
 - Reconcile the census's twisted layer (`C(128, 62)`, weight `3.871·C_1`) with the determinant mechanism: which lines realise it, and with what count per line.

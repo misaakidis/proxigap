@@ -3761,3 +3761,9 @@ sit near the critical circle, spread lines far from it. The budget `εq = 2^{126
 bound sits at the square-root scale. (Sources: Duursma's definitions via W. Joyner's blog, which also attaches the cycle code
 of a graph; local class field theory is Duursma's stated motivation; neither page gives `Q_2`-tower specifics.) The prize is
 not proved.
+
+**(x) Architecture `[C]`.** The plan is written in `notes/PINHOLE_DIRECTION_20261124.md` §5: four strata of lines with their Duursma
+signatures (clean `P = 1`; coherent, inner zeros near the circle; near-CA; spread, inner zero far off), the exact coherent count
+at the Planck scale where the margin is spent, and one analytic step for the spread stratum (needs only `≤ 2^{126}`, so it may
+lose `poly(N)` and GRH constants), which requires a descent lemma to the 129-point quotient over `Z[ζ_256]`, then GRH for its Hecke
+L-functions (all split `r` outside an exceptional set `𝓔`) and a finite certificate `r ∉ 𝓔`. The prize is not proved.
