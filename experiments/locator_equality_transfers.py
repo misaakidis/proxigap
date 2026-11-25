@@ -1,7 +1,8 @@
 """Equality case and transfers for the degree-d locator theorem.
 
 Companion to notes/LOCATOR_EQUALITY_AND_TRANSFERS_20261125.md.
-Runtime about 2 minutes.
+Runtime about 6 minutes. The new cost is the mirror-line census through
+C(29, 14) and C(61, 6).
 
 Claims checked here:
 [P]/[T] Every nonzero polynomial of total degree <= 2 in (e1, e2) whose zero set on the
@@ -36,6 +37,11 @@ Claims checked here:
     The unread quotient spaces have dimensions 126 and 127. The budget admits 2^126 and excludes 2^127.
 [T] The odd geometric sum is h, -h, or 0. The Planck gate r^{1/32} lies between 249 and 250, and the
     sub-Planck gate r^{1/64} lies between 15 and 16.
+[P] A two-moment condition on mu_n has no solution with exterior support of size 1 or 2, and a secant
+    contributes exactly its two feet. Unions of orbits of z |-> ab/z lie on one line; a third moment
+    rejects those functions. The four weights at zeta^3, zeta^4, zeta^{n/2-1}, zeta^{-1} multiply to zeta^2.
+[T] Mirror-line tables in F_65537, the F_17 three-pole maxima (4, 4, 5, 1), the F_65537 collinear
+    maxima (3, 4, 5, 1), orbit-union collisions, and C(126, 63) * 2^132 < r < C(126, 63) * 2^133.
 The prize is not proved.
 """
 import itertools
@@ -626,6 +632,344 @@ def prime_unbalance():
     return 126, 127
 
 
+def _orbit_data(n, p, pole_idx=(0, 1, 2)):
+    Y = mu(n, p)
+    a, b, c = (Y[i] for i in pole_idx)
+    rho = b * pow(a, p - 2, p) % p
+    kappa = a * b % p
+    index = {Y[i]: i for i in range(n)}
+    poles = set(pole_idx)
+    comp = [i for i in range(n) if i not in poles]
+    seen = set()
+    free = []
+    single = []
+    for i in comp:
+        if i in seen:
+            continue
+        partner = index[kappa * pow(Y[i], p - 2, p) % p]
+        if partner == i or partner in poles:
+            single.append(i)
+            seen.add(i)
+        else:
+            free.append(tuple(sorted((i, partner))))
+            seen.add(i)
+            seen.add(partner)
+    weights = {}
+    for i in comp:
+        s = Y[i]
+        weights[i] = (b - s) % p * pow((a - s) % p, p - 2, p) % p
+    return Y, a, b, c, rho, free, single, weights, comp
+
+
+def _norm_point(xs, p):
+    for value in xs:
+        if value % p:
+            inv = pow(int(value), p - 2, p)
+            return tuple((int(x) * inv) % p for x in xs)
+    return None
+
+
+def smooth_quotient_line():
+    """Two-moment challenges of a smooth quotient: feet, mirror line, budget."""
+    p = 65537
+    # Every free orbit multiplies to b/a, and the four-weight defect is zeta^2.
+    for n in (16, 32, 64, 256):
+        _Y, a, b, _c, rho, free, single, weights, _comp = _orbit_data(n, p)
+        assert a == 1 and b == rho
+        assert len(free) == n // 2 - 2
+        assert single == [n - 1]
+        for orbit in free:
+            assert weights[orbit[0]] * weights[orbit[1]] % p == rho
+        acc = 1
+        for i in (3, 4, n // 2 - 1, n - 1):
+            acc = acc * weights[i] % p
+        assert acc == rho * rho % p
+        reps = [orbit[0] for orbit in free]
+        hits = []
+        target = rho * rho % p
+        for trip in itertools.combinations(range(len(free)), 3):
+            prod = weights[single[0]]
+            for t in trip:
+                prod = prod * weights[reps[t]] % p
+            if prod == target:
+                hits.append(tuple(reps[t] for t in trip))
+        if n < 256:
+            assert hits == [(3, 4, n // 2 - 1)], (n, hits)
+        else:
+            assert hits == [
+                (3, 4, 127),
+                (4, 40, 76),
+                (15, 74, 102),
+                (32, 73, 122),
+                (44, 95, 110),
+                (75, 103, 112),
+            ]
+
+    # Moments 0 and 1 of the Vieta weights vanish; moment 2 does not.
+    Y, a, b, c, _rho, free, _single, _w, _comp = _orbit_data(16, p)
+    omega = ((b - c) % p, (c - a) % p, (a - b) % p)
+    sm = sm1 = sm2 = 0
+    for y, om in zip((a, b, c), omega):
+        sm = (sm + om) % p
+        sm1 = (sm1 + om * y) % p
+        sm2 = (sm2 + om * y * y) % p
+    assert sm == 0 and sm1 == 0 and sm2 != 0
+    assert sm2 == (a - b) * (a - c) * (b - c) % p
+    # On one orbit union, f = omega / Q satisfies f Q = omega, so the moments are the same sums.
+    union = free[0] + free[1]
+
+    def q_at(y):
+        acc = 1
+        for i in union:
+            acc = acc * (y - Y[i]) % p
+        return acc
+
+    built = [0, 0, 0]
+    for y, om in zip((a, b, c), omega):
+        value = om * pow(q_at(y), p - 2, p) % p
+        for k in range(3):
+            built[k] = (built[k] + value * q_at(y) * pow(y, k, p)) % p
+    assert built == [0, 0, sm2]
+
+    # Secant: image size 2, no exterior point, correlated agreement is C(n-2, q-2).
+    for n, q, field in ((8, 3, 17), (8, 3, p), (16, 6, p)):
+        Y = mu(n, field)
+        g, h = Y[0], Y[1]
+        keys = set()
+        ca = exterior = 0
+        for S in itertools.combinations(range(n), q):
+            def locator(i, S=S):
+                y = Y[i]
+                acc = 1
+                for s in S:
+                    acc = acc * (y - Y[s]) % field
+                return acc
+
+            qg, qh = locator(0), locator(1)
+            if qg == 0 and qh == 0:
+                ca += 1
+                continue
+            if (h - g) * qg * qh % field != 0:
+                continue
+            if qg == 0:
+                keys.add((1, 0))
+            elif qh == 0:
+                keys.add((0, 1))
+            else:
+                exterior += 1
+        assert keys == {(1, 0), (0, 1)} and exterior == 0
+        assert ca == C(n - 2, q - 2), (n, q, field, ca)
+
+    # Mirror line: (orbit supports, supports on the line, distinct points).
+    expected = {
+        (16, 2): (6, 6, 6),
+        (16, 4): (15, 18, 18),
+        (16, 6): (20, 27, 27),
+        (16, 8): (15, 20, 20),
+        (16, 10): (6, 7, 7),
+        (32, 2): (14, 14, 14),
+        (32, 4): (91, 102, 102),
+        (32, 6): (364, 490, 482),
+        (32, 8): (1001, 1667, 1584),
+        (32, 10): (2002, 4081, 3695),
+        (32, 12): (3003, 7140, 6175),
+        (32, 14): (3432, 8827, 7473),
+        (64, 2): (30, 30, 30),
+        (64, 4): (435, 477, 474),
+        (64, 6): (4060, 5864, 5515),
+    }
+    for (n, q), want in expected.items():
+        Y, a, b, c, rho, free, _single, weights, comp = _orbit_data(n, p)
+        target = pow(rho, q // 2, p)
+        on_line = 0
+        ratios = set()
+        for S in itertools.combinations(comp, q):
+            prod = 1
+            for i in S:
+                prod = prod * weights[i] % p
+            if prod != target:
+                continue
+            on_line += 1
+            qa = qc = 1
+            for i in S:
+                s = Y[i]
+                qa = qa * (a - s) % p
+                qc = qc * (c - s) % p
+            ratios.add(qa * pow(qc, p - 2, p) % p)
+        got = (C(len(free), q // 2), on_line, len(ratios))
+        assert got == want, ((n, q), got, want)
+
+    # Collisions among the orbit unions themselves.
+    pure_want = {
+        (32, 4): (1001, 999),
+        (32, 5): (2002, 1986),
+        (32, 7): (3432, 3364),
+        (64, 2): (435, 433),
+        (64, 3): (4060, 3907),
+        (64, 4): (27405, 21934),
+    }
+    for (n, r), (pure, distinct) in pure_want.items():
+        Y, a, _b, c, _rho, free, _single, _w, _comp = _orbit_data(n, p)
+        ratios = set()
+        for choice in itertools.combinations(range(len(free)), r):
+            qa = qc = 1
+            for t in choice:
+                for i in free[t]:
+                    s = Y[i]
+                    qa = qa * (a - s) % p
+                    qc = qc * (c - s) % p
+            ratios.add(qa * pow(qc, p - 2, p) % p)
+        assert (C(len(free), r), len(ratios)) == (pure, distinct), (n, r, len(ratios))
+
+    # Every 3-pole pencil on mu_8 over F_17. Sizes 1 and 2 stay empty.
+    f17 = {}
+    for q in (2, 3, 4, 5):
+        f17[q] = _three_pole_max(8, q, 17)
+    assert f17 == {2: (2, 3, 4, 0), 3: (2, 3, 4, 0), 4: (2, 3, 5, 0), 5: (2, 3, 1, 0)}, f17
+
+    # Same triples over F_65537, counted by collinearity of the Vieta points.
+    collinear = {q: _max_collinear_vieta(8, q, p) for q in (2, 3, 4, 5)}
+    assert collinear == {2: 3, 3: 4, 4: 5, 5: 1}, collinear
+
+    # Orbit supports sit between 4 and 5 bits under the budget; the degree-1 bound does not.
+    r = 0x73EDA753299D7D483339D80809A1D80553BDA402FFFE5BFEFFFFFFFF00000001
+    orbits = C(126, 63)
+    assert orbits << 132 < r < orbits << 133
+    assert C(252, 125) << 128 > r
+    return f17[4], collinear[2], expected[(32, 14)][2]
+
+
+def _three_pole_max(n, q, p):
+    """Max (geometric, capture, exterior, forbidden) challenges over 3-pole pencils."""
+    Y = mu(n, p)
+    prepared = []
+    for S in itertools.combinations(range(n), q):
+        inside = set(S)
+        roots = [Y[i] for i in S]
+        outside = []
+        vals = []
+        for j in range(n):
+            if j in inside:
+                continue
+            outside.append(j)
+            y = Y[j]
+            acc = 1
+            for root in roots:
+                acc = acc * (y - root) % p
+            vals.append(acc)
+        prepared.append((vals, outside))
+    forms = [(a, b, 1) for a in range(p) for b in range(p)]
+    forms += [(a, 1, 0) for a in range(p)]
+    forms.append((1, 0, 0))
+    best = [0, 0, 0, 0]
+    pencils = 0
+    for poles in itertools.combinations(range(n), 3):
+        for form in forms:
+            a, b, c = form
+            if c:
+                inv = pow(c, p - 2, p)
+                basis = ((1, 0, (-a * inv) % p), (0, 1, (-b * inv) % p))
+            elif b:
+                inv = pow(b, p - 2, p)
+                basis = ((1, (-a * inv) % p, 0), (0, 0, 1))
+            else:
+                basis = ((0, 1, 0), (0, 0, 1))
+            A = [0] * n
+            B = [0] * n
+            for src, coef in ((A, basis[0]), (B, basis[1])):
+                for t, pole in enumerate(poles):
+                    src[pole] = coef[t]
+            pencils += 1
+            labels = {}
+            for vals, outside in prepared:
+                sA = sAy = sB = sBy = 0
+                for value, j in zip(vals, outside):
+                    y = Y[j]
+                    sA = (sA + A[j] * value) % p
+                    sAy = (sAy + A[j] * y * value) % p
+                    sB = (sB + B[j] * value) % p
+                    sBy = (sBy + B[j] * y * value) % p
+                if (sA, sAy, sB, sBy) == (0, 0, 0, 0):
+                    continue
+                if (sA * sBy - sAy * sB) % p:
+                    continue
+                if (sB, sBy) == (0, 0):
+                    key = (0, 1)
+                elif (sA, sAy) == (0, 0):
+                    key = (1, 0)
+                elif sA:
+                    key = (((-sB) * pow(sA, p - 2, p)) % p, 1)
+                else:
+                    key = (((-sBy) * pow(sAy, p - 2, p)) % p, 1)
+                l0, l1 = key
+                support = []
+                exterior_support = []
+                outside_set = set(outside)
+                direct = direct_y = 0
+                for j in range(n):
+                    coefficient = (l0 * A[j] + l1 * B[j]) % p
+                    if coefficient:
+                        support.append(j)
+                        if j in outside_set:
+                            exterior_support.append(j)
+                for value, j in zip(vals, outside):
+                    coefficient = (l0 * A[j] + l1 * B[j]) % p
+                    direct = (direct + coefficient * value) % p
+                    direct_y = (direct_y + coefficient * Y[j] * value) % p
+                assert direct == 0 and direct_y == 0, (poles, key, direct, direct_y)
+                size = len(exterior_support)
+                if size in (1, 2):
+                    severity = 3
+                elif len(support) <= 1:
+                    severity = 0
+                elif size == 0:
+                    severity = 1
+                else:
+                    severity = 2
+                labels[key] = max(labels.get(key, -1), severity)
+            counts = [0, 0, 0, 0]
+            for severity in labels.values():
+                counts[severity] += 1
+            for i in range(4):
+                if counts[i] > best[i]:
+                    best[i] = counts[i]
+    assert pencils == C(n, 3) * (p * p + p + 1)
+    return tuple(best)
+
+
+def _max_collinear_vieta(n, q, p):
+    Y = mu(n, p)
+    best = 1
+    for poles in itertools.combinations(range(n), 3):
+        a, b, c = (Y[i] for i in poles)
+        comp = [Y[i] for i in range(n) if i not in poles]
+        points = []
+        for S in itertools.combinations(comp, q):
+            def locator(y, S=S):
+                acc = 1
+                for s in S:
+                    acc = acc * (y - s) % p
+                return acc
+
+            point = _norm_point(
+                (pow(locator(a), p - 2, p), pow(locator(b), p - 2, p), pow(locator(c), p - 2, p)),
+                p,
+            )
+            points.append(point)
+        uniq = list(set(points))
+        if len(uniq) <= 1:
+            best = max(best, len(uniq))
+            continue
+        for i, left in enumerate(uniq[:-1]):
+            buckets = {}
+            for right in uniq[i + 1 :]:
+                direction = _norm_point(tuple((right[k] - left[k]) % p for k in range(3)), p)
+                buckets[direction] = buckets.get(direction, 0) + 1
+            if buckets:
+                best = max(best, 1 + max(buckets.values()))
+    return best
+
+
 def main():
     a5, m5, b5 = scan_prime(5, 11)
     a6, m6, b6 = scan_prime(6, 7)
@@ -657,6 +1001,7 @@ def main():
     print("chord images", symmetry_and_coincidence()[0])
     print("smooth fibre", smooth_fibre())
     print("prime unbalance", prime_unbalance())
+    print("mirror line", smooth_quotient_line())
     print("the prize is not proved")
 
 

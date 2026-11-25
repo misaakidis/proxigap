@@ -305,7 +305,73 @@ The domain stays smooth at `r`. A relation the prime adds is a relation among th
 
 The prize is not proved.
 
-## 13. Status
+## 13. A two-moment line meets Γ at its feet, and meets another line off Γ
+
+The assumption that would close the image is that a moment sequence coming from a smooth fibre meets the two-moment condition only on the rulings through the rational normal curve. The assumption is false. Sizes `1` and `2` do not occur, a secant contributes exactly its two feet, and an explicit involution produces a whole line of exterior points.
+
+**The model.** Let `μ_n ⊂ F^×` with `n` invertible, and let `C` run through a `2`-dimensional space of functions on `μ_n`. For a `q`-subset `P` write `Q_P(T) = ∏_{s ∈ P}(T − s)`. The two rows of one packet are
+
+`Σ_y C(y) Q_P(y) = 0`, `Σ_y C(y) y Q_P(y) = 0`.
+
+`Q_P` vanishes on `P`, so both sums run over the complement. Write `U = {y ∉ P : C(y) ≠ 0}`. A point of `Γ` is a function supported at one point of `μ_n`. A secant of `Γ` is the span of two point masses. This is the window of a packet that is hit twice: the Planck axis, and every non-axis packet at the sub-Planck scale. The sub-Planck axis is hit three times, and the third row is a different equation, treated below.
+
+**Sizes 1 and 2 do not occur `[P]`.** If `|U| = 1`, at a point `g`, the first equation is `C(g) Q_P(g) = 0`. Smoothness gives `Q_P(g) ≠ 0`, so `C(g) = 0`. If `|U| = 2`, at `g` and `h`, the coefficient matrix has determinant `(h − g) C(g) C(h) Q_P(g) Q_P(h)`. Each factor is nonzero. The only solution is zero.
+
+**A secant contributes its two feet `[P]`.** For `C = λ_0 δ_g + λ_1 δ_h` the same determinant is `(h − g) Q_P(g) Q_P(h)`. Both factors nonzero excludes a solution. Both zero means `{g, h} ⊂ P`, and every `(λ_0 : λ_1)` works: the line lies in the plane. Exactly one zero forces the opposite coefficient to vanish, and the surviving point of the line is the foot that lies in `P`. The image has size `2`. The supports through one foot share that one point of the line.
+
+**The mirror line `[P]`.** Let `a ≠ b` and let `σ(z) = ab/z`. For `s ≠ a, b`,
+
+`(b − s)/(a − s) · (b − σ(s))/(a − σ(s)) = b/a`.
+
+The two factors on the left are `w(s)` and `w(σ(s))`, and the `s`-dependence cancels. A union `P` of `r` such orbits, disjoint from `{a, b}`, therefore satisfies `Q_P(b)/Q_P(a) = (b/a)^r`. For any third point `c` outside `P ∪ {a, b}`, the points `[1/Q_P(a) : 1/Q_P(b) : 1/Q_P(c)]` lie on the line `a^r X = b^r Y`. The Vieta weights `ω(a) = b − c`, `ω(b) = c − a`, `ω(c) = a − b` are fixed and nonzero. Multiplying coordinates by them is a collineation, so the functions `f(y) = ω(y)/Q_P(y)` on `{a, b, c}`, extended by zero, lie on one line in the space of functions on those three points. Each such `f` has `|U| = 3` and satisfies the two moment equations, because `Σ ω(y) = 0` and `Σ y ω(y) = 0`. The support is three geometric sequences. These points do not lie on `Γ`.
+
+On `μ_n` with `n` even and at least `8`, take `a = 1`, `b = ζ`, `c = ζ^2`. Then `σ(z) = ζ/z`. The orbit of the third pole meets the complement in the single point `ζ^{−1}`, and the remaining complement is `m = n/2 − 2` free orbits. The unions of `r` free orbits are `C(m, r)` subsets of size `q = 2r`, and every one of them lies on this line. At the sub-Planck quotient `n = 256` one has `m = 126`, so a line of two-moment challenges carries the `C(126, 63)` orbit unions of size `126`.
+
+**A third moment rejects the same functions `[P]`.** For the same weights,
+
+`Σ ω(y) y^2 = (a − b)(a − c)(b − c)`,
+
+which is nonzero when `a`, `b`, `c` are distinct. The identity is independent of `P`: the factor `Q_P` cancels out of `Σ f(y) Q_P(y) y^k`, leaving `Σ ω(y) y^k`. The sub-Planck axis asks for moments `0`, `1`, and `2`, so a three-atom function of this form is not a challenge of that packet. A packet hit twice asks only for moments `0` and `1`.
+
+**One defect is an identity `[P]`, and it is the only triple of its shape at the tested orders `[T]`.** With the same poles and `n` even, `n ≥ 16`,
+
+`w(ζ^3) w(ζ^4) w(ζ^{n/2 − 1}) w(ζ^{−1}) = ζ^2`.
+
+Write `w(ζ^k) = ζ (1 − ζ^{k−1})/(1 − ζ^k)`. The product of the four weights contributes `ζ^4`, the factors `(1 − ζ^3)` cancel, and `(1 − ζ^2)/(1 − ζ^4) = 1/(1 + ζ^2)`. The two factors at exponents `n/2` and `n` multiply to `(1 + ζ^2)/ζ^2`, because `ζ^{n/2} = −1`. What remains is `ζ^2`. For the orientation that takes the smaller index on each orbit `{k, 1 − k}`, this is the orbits of `3`, `4`, and `n/2 − 1`, together with the leftover index `n − 1`. At `n = 16, 32, 64` that triple is the only smaller-index triple with product `ζ^2`. At `n = 256` it is one of six: `(3, 4, 127)`, `(4, 40, 76)`, `(15, 74, 102)`, `(32, 73, 122)`, `(44, 95, 110)`, `(75, 103, 112)`.
+
+The line contains more than the orbit unions. An unbalanced selection of orbits can have the same product. The smallest shapes seen are three orbits taken from one side and one from the other, and three taken from one side together with the leftover point. The second shape is the identity above. Adding free orbits to such a seed stays on the same line, because each full orbit multiplies the product by `b/a`.
+
+**Census `[T]`.** In `F_65537`, with poles at powers `0, 1, 2` of the least primitive `n`-th root, the table is `(orbit supports, supports on the line, distinct points)`.
+
+| `n` | `q` | orbits | on the line | distinct |
+|---|---|---|---|---|
+| 16 | 2 | 6 | 6 | 6 |
+| 16 | 4 | 15 | 18 | 18 |
+| 16 | 6 | 20 | 27 | 27 |
+| 16 | 8 | 15 | 20 | 20 |
+| 16 | 10 | 6 | 7 | 7 |
+| 32 | 2 | 14 | 14 | 14 |
+| 32 | 4 | 91 | 102 | 102 |
+| 32 | 6 | 364 | 490 | 482 |
+| 32 | 8 | 1001 | 1667 | 1584 |
+| 32 | 10 | 2002 | 4081 | 3695 |
+| 32 | 12 | 3003 | 7140 | 6175 |
+| 32 | 14 | 3432 | 8827 | 7473 |
+| 64 | 2 | 30 | 30 | 30 |
+| 64 | 4 | 435 | 477 | 474 |
+| 64 | 6 | 4060 | 5864 | 5515 |
+
+At `(32, 14)`, the middle binomial of the `14` orbits, the line has `8827` supports and `7473` distinct points against `C(14, 7) = 3432` orbit unions. Distinctness fails inside the orbit unions themselves: `999` of `1001` at `14` orbits choose `4`, `3364` of `3432` at choose `7`, `433` of `435` at `30` orbits choose `2`, `3907` of `4060` at choose `3`, and `21934` of `27405` at choose `4`.
+
+On `μ_8` the maximum depends on the field at one place. Over `F_17`, every `3`-pole pencil (`17192` lines) has no solution of size `1` or `2`. The maxima `(geometric, capture, exterior, forbidden)` are `(2, 3, 4, 0)`, `(2, 3, 4, 0)`, `(2, 3, 5, 0)` and `(2, 3, 1, 0)` at `q = 2, 3, 4, 5`. Over `F_65537` the maximum number of collinear Vieta points of one triple is `3, 4, 5, 1` at those same `q`. The exterior count at `q = 2` moves, from `4` to `3`. The vanishing of sizes `1` and `2` does not move.
+
+**The degree-1 bound on this line does not fit `[P]`.** The condition `Q_P(b) = (b/a)^{q/2} Q_P(a)` is linear in the elementary symmetric coordinates of `P`. The coefficient of `e_0` is `b^q − (b/a)^{q/2} a^q`, which is nonzero when the order of `b/a` does not divide `q/2`. The degree-`1` locator theorem then bounds the supports on the line by `C(|Ω| − 1, q − 1)`, where `Ω` is the complement of the three poles. For the sub-Planck shape, `|Ω| = 253` and `q = 126`, and `C(252, 125) · 2^{128}` exceeds `r`. The orbit decomposition is a special feature of this linear form. The general degree-`1` bound does not put the line under the budget.
+
+**Where the budget stands `[T]`.** `C(126, 63) · 2^{132} < r < C(126, 63) · 2^{133}`. The orbit supports alone sit strictly between `4` and `5` bits under the budget: `log₂ C(126, 63) = 122.183`, and the margin against `log₂ r − 128` is `4.674` bits. Collisions make the image of those particular supports smaller than the binomial. Defect subsets make the whole line larger, and at every computed `q ≥ 4` the line is strictly larger than the orbit binomial. The binomial is not an upper bound on the image. A proved estimate that would place every two-moment line under the budget is not in this section.
+
+The prize is not proved.
+
+## 14. Status
 
 | claim | tag |
 |---|---|
@@ -335,5 +401,13 @@ The prize is not proved.
 | the unread function spaces have dimensions `126` and `127`; the budget admits `2^{126}` and excludes `2^{127}` | `[T]` |
 | the unread dimension `126` is a count of challenges | `[X]` one is a kernel dimension and the other is a cardinality |
 | the Planck gate `r^{1/32}` lies between `249` and `250`, so a trit vector of mass `≤ 64` that vanishes in `F_r` already vanishes over `Q(ζ_{128})`; the sub-Planck gate lies between `15` and `16` | `[T]` |
+| a two-moment condition on a smooth quotient has no solution with exterior support of size `1` or `2` | `[P]` |
+| a secant of `Γ` contributes exactly its two feet | `[P]` |
+| unions of `r` orbits of `z ↦ ab/z` lie on one line and are exterior two-moment challenges; a third moment rejects them | `[P]` |
+| the weights at `ζ^3`, `ζ^4`, `ζ^{n/2−1}`, `ζ^{−1}` multiply to `ζ^2`; that smaller-index triple is unique at `n = 16, 32, 64`, and one of six at `n = 256` | `[P]`, uniqueness `[T]` |
+| the mirror line is strictly larger than the orbit binomial for every computed `q ≥ 4`; at `(32, 14)` it has `8827` supports and `7473` distinct points against `3432` orbit unions | `[T]` |
+| no exterior point occurs for a smooth-fibre two-moment pencil | `[X]` sizes `1` and `2` are empty, and the mirror line is an explicit family of size-`3` points off `Γ` |
+| `C(126, 63)` lies between `4` and `5` bits under the budget, and the degree-`1` bound `C(252, 125)` on the same line does not | `[T]` |
+| that orbit binomial is the two-moment image | `[X]` collisions shrink the orbit image and defect subsets enlarge the line |
 
 The prize is not proved.
