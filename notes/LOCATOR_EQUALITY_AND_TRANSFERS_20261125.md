@@ -371,7 +371,43 @@ On `μ_8` the maximum depends on the field at one place. Over `F_17`, every `3`-
 
 The prize is not proved.
 
-## 14. Status
+## 14. The Planck cutoff is one quantum on the axis
+
+The window length `a* = 8193` meets the dyadic tower at `M = 8192`. That meeting is the Planck scale. One octave coarser, the window misses packets. One octave finer, every packet is hit at least twice, and the singly-hit residues, which are where a constant-row family can live, are gone.
+
+**The integers, and what kind of number each is `[P]`.** Write `N = 2^{20}` and `a* − 1 = 8192`.
+
+At `M = 2^{14} = 16384`, one has `a* − 1 = 0 · M + 8192`. Residues `0, …, 8192` are hit once and residues `8193, …, 16383` are never hit: `8193` packets seen once, `8191` packets not seen, and no packet hit twice.
+
+At `M = 2^{13} = 8192` the quotient has `2^7 = 128` points and the fibre has `2^{13}` points. Residue `0` is hit twice and every other residue once. The spaces of quotient functions the window does not read have dimensions `128 − 2 = 126` and `128 − 1 = 127`.
+
+At `M = 2^{12} = 4096` the quotient has `256` points. Residue `0` is hit three times and every other residue twice. The free orbits of `z ↦ ζ/z` on that quotient, once two orbits have been used as poles, number `256/2 − 2 = 126`.
+
+Thus `128 − 2 = 256/2 − 2`. The unread dimension on the Planck axis and the number of free image-pairs one octave below are the same integer, because one fold doubles the quotient and halving the double returns `128`. Section 12 records that the shared integer does not identify a kernel with a set of challenges.
+
+**Bits, qubits, and the subspace `[D]`.** The integer `126` is three objects.
+
+As a dimension, it is the dimension of a linear subspace of functions on a `128`-point quotient: the functions orthogonal to moments `0` and `1`. A wavefunction on that quotient is a vector of length `128`. The window is the projection onto two coordinates. The orthogonal complement has dimension `126`.
+
+As a qubit register, the same integer counts free orbits one octave down. Each orbit is one qubit, recording whether the image pair fired. The pure unions of `63` orbits out of `126` are the weight-`63` slice of that register, a set of cardinality `C(126, 63)` with `log₂ = 122.183`.
+
+As accessible information, one system whose state space has dimension `126` carries at most `log₂ 126` bits. Since `2^6 ≤ 126 < 2^7`, that cap lies strictly between `6` and `7` bits. The budget `log₂ r − 128` lies strictly between `126` and `127` bits. The cap on one wavefunction in the unread space and the entropy allowed to the list are different scales. The list allowance is the logarithm of the dimension of the `126`-qubit register.
+
+The domain is a `20`-qubit register for the cyclic group of order `2^{20}`, the bits of a discrete logarithm. The Planck fold splits the register into a `13`-qubit fibre and a `7`-qubit quotient, and `13 + 7 = 20`. The identity `C^* C = M I` is the unitarity of the Fourier transform on the fibre. A constant function on the fibre is the outcome in which all `13` frequency qubits read `0`. A point mass is the flat superposition, nonzero at every frequency.
+
+**Energy is the moment index `[D]`.** Moment `k` of packet `ρ` is the amplitude at frequency `ρ + kM`. At the Planck scale the window keeps the ground state of every packet and one further quantum, of frequency `M`, on the axis alone. The archimedean mirror pairs that quantum with a mode the crop has removed. One octave below the cutoff the axis carries frequencies `0, M, 2M` and every other packet carries `0` and `M`. The third quantum is the first one whose amplitude on the Vieta weights of section 13 is `(a − b)(a − c)(b − c)`, which is nonzero.
+
+**The gate falls by a square root per octave `[P]`.** The archimedean bound of section 12 is `r^{1/32}` at the Planck quotient and `r^{1/64}` one octave below, and the second is the square root of the first. The integer brackets are `(249, 250)` and `(15, 16)`. The square of the coarser bracket is `(225, 256)`, which contains `(249, 250)`. A trit vector of squared mass at most `64` lies under the Planck gate, so a linear relation of that shape over `F_r` is already a relation over `Q(ζ_{128})`. One octave down the gate lies between `15` and `16`, and a trit vector of mass `16` can meet it.
+
+**Entropy, the fold, and the Landau truncation `[D]`.** The budget is an entropy. The field has `log₂ r` bits, the soundness parameter spends `128` of them, and the remainder lies strictly between `126` and `127`. The entropy of the pure orbit register is `122.183` bits, which is `4.674` bits under that remainder.
+
+A fold-symmetric line at octave `j` has counting entropy `log₂ L_j = b − D/2^j`: the deficit `D` below the counting bound halves at every doubling of the fold. On the decoder side the same halving starts at the Johnson radius `1 − √ρ`, the radius of one fold, and each further doubling of the block halves the gap from that radius to capacity. The Landau series of the counting problem is an expansion in a fugacity whose coefficients are the moments of a phase on `μ_N`. The Planck window keeps the constant term of every packet and the first cumulant of the axis. The sub-Planck window keeps the second cumulant of the axis. Johnson's bound is the loss of a gap in the pair cumulant, the `2 × 2` Gram matrix of two supports, once a typical overlap meets the window. That series does not see the divergence of `log L` at capacity. The divergence sits one exponential above a Landau expansion, and the fold is the renormalization step that moves toward it. The entropy remainder pays for on the order of `22` such steps, a few bits each. The domain has `20` dyadic digits, and the window integrates out `13` of them in the Planck fibre. The number of folds the entropy can pay for and the number of folds the window resolves are different numbers.
+
+**Images `[D]`.** The involution `z ↦ ab/z` places an image of each lamp. The connection form of section 8 changes sign under the involution, because the product of the two weights is the constant `b/a`. A pair therefore carries no relative entropy. Its qubit records only whether the pair fired. The image of the challenge map is the other image: the set of meeting points. Where the form cancels, the derivative of the meeting point vanishes and many masks determine one challenge. The entropy lost there is a caustic. At the orders computed in section 13 that loss is smaller than a bit, while the defect masks that are not orbit unions add more than a bit, and neither quantity is evaluated at the `256`-point quotient.
+
+The prize is not proved.
+
+## 15. Status
 
 | claim | tag |
 |---|---|
@@ -409,5 +445,11 @@ The prize is not proved.
 | no exterior point occurs for a smooth-fibre two-moment pencil | `[X]` sizes `1` and `2` are empty, and the mirror line is an explicit family of size-`3` points off `Γ` |
 | `C(126, 63)` lies between `4` and `5` bits under the budget, and the degree-`1` bound `C(252, 125)` on the same line does not | `[T]` |
 | that orbit binomial is the two-moment image | `[X]` collisions shrink the orbit image and defect subsets enlarge the line |
+| at `M = 2^{14}` the window hits `8193` packets once and misses `8191`; at the Planck fold `M = 2^{13}` the unread dimensions are `126` and `127` | `[P]` |
+| `128 − 2 = 256/2 − 2 = 126`: the Planck unread dimension and the number of free image-pairs one octave below | `[P]` |
+| that shared integer identifies the unread kernel with the set of orbit-challenges | `[X]` one is a dimension and the other is a count of pairs |
+| `r^{1/64}` is the square root of `r^{1/32}`; the brackets `(15, 16)` and `(249, 250)` satisfy `15² < 249` and `16² > 250` | `[P]` |
+| a `126`-dimensional wavefunction carries at most `log₂ 126` bits, between `6` and `7`, while the budget lies between `126` and `127` bits | `[D]` |
+| the Planck window is the constant term of every packet plus the first cumulant of the axis; the fold halves the counting deficit per octave | `[D]` |
 
 The prize is not proved.

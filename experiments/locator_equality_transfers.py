@@ -40,8 +40,12 @@ Claims checked here:
 [P] A two-moment condition on mu_n has no solution with exterior support of size 1 or 2, and a secant
     contributes exactly its two feet. Unions of orbits of z |-> ab/z lie on one line; a third moment
     rejects those functions. The four weights at zeta^3, zeta^4, zeta^{n/2-1}, zeta^{-1} multiply to zeta^2.
-[T] Mirror-line tables in F_65537, the F_17 three-pole maxima (4, 4, 5, 1), the F_65537 collinear
-    maxima (3, 4, 5, 1), orbit-union collisions, and C(126, 63) * 2^132 < r < C(126, 63) * 2^133.
+[T] Mirror-line tables in F_65537, the F_17 three-pole maxima (2, 3, 4, 0), (2, 3, 4, 0),
+    (2, 3, 5, 0), (2, 3, 1, 0), the F_65537 collinear maxima (3, 4, 5, 1), orbit-union collisions,
+    and C(126, 63) * 2^132 < r < C(126, 63) * 2^133.
+[P] At M = 2^14 the window hits 8193 packets once and misses 8191. The Planck unread
+    dimensions are 126 and 127, and 128 - 2 = 256/2 - 2. The sub-Planck gate is the square
+    root of the Planck gate: 15^2 < 249 and 16^2 > 250, with 2^6 <= 126 < 2^7.
 The prize is not proved.
 """
 import itertools
@@ -970,6 +974,30 @@ def _max_collinear_vieta(n, q, p):
     return best
 
 
+def planck_scale():
+    """The cutoff integers: one quantum on the axis, and the same 126 one octave down."""
+    r = 0x73EDA753299D7D483339D80809A1D80553BDA402FFFE5BFEFFFFFFFF00000001
+    coarse = hit_vector(8193, 1 << 14)
+    assert coarse.count(1) == 8193 and coarse.count(0) == 8191
+    assert max(coarse) == 1
+    planck = hit_vector(8193, 1 << 13)
+    sub = hit_vector(8193, 1 << 12)
+    assert (128 - planck[0], 128 - planck[1]) == (126, 127)
+    assert (256 - sub[0], 256 - sub[1]) == (253, 254)
+    # One fold doubles the quotient; halving and removing two poles returns 128 - 2.
+    assert 128 - 2 == (256 // 2) - 2 == 126
+    assert (1 << 13) * (1 << 7) == (1 << 20)
+    # Dimension 126 holds between 6 and 7 bits. The budget holds between 126 and 127.
+    assert (1 << 6) <= 126 < (1 << 7)
+    assert (1 << 126) * (1 << 128) <= r < (1 << 127) * (1 << 128)
+    # r^{1/64} is the square root of r^{1/32}. Squaring the integer bracket (15, 16)
+    # produces (225, 256), which contains the tighter bracket (249, 250).
+    assert 15 ** 2 < 249 < 250 < 16 ** 2
+    assert 249 ** 64 < r * r < 250 ** 64
+    assert 15 ** 128 < r * r < 16 ** 128
+    return 126, coarse.count(0)
+
+
 def main():
     a5, m5, b5 = scan_prime(5, 11)
     a6, m6, b6 = scan_prime(6, 7)
@@ -1002,6 +1030,7 @@ def main():
     print("smooth fibre", smooth_fibre())
     print("prime unbalance", prime_unbalance())
     print("mirror line", smooth_quotient_line())
+    print("planck scale", planck_scale())
     print("the prize is not proved")
 
 
