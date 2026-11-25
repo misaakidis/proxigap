@@ -644,7 +644,81 @@ That is `α^M = δ^M`, the case excluded by the singleton lying off the heavy fi
 
 **What the line leaves open `[C]`.** In the scalar field the identity is still the ratio of the two kernels. For `M = 4` the short kernel is `1`, and the ratio is `u + u^{−1} + 1`, open on `μ_{2^{32}}` past conductor `2^{24}`. For `M ≥ 8` the ratio is a longer kernel in the same line. The conductor has dropped out of the shape of the equation, and it remains in the degree of the field the ratio generates, which is where the mass gate decays. The committee floor, the laminar pair energy of a certificate, is a sublinear functional on a different object: `T` is already a closed form, and there is no further point to adjoin. A scalar root of either kernel ratio would be a second quotient value. The prize is not proved.
 
-## 19. Status
+## 19. Every odd shift meets the same fibre
+
+Section 16 left the shifts `s > 1` untouched. For an odd shift the singleton cofactor is again a polynomial in the two parameters `u` and `b`. The discrepancy between its correction term and the invert of that term factors through `b^{M/2} − 1`, and the other factor vanishes on the `2`-power torsion only on the diagonal `b = u^2`. The diagonal contributes no zero, so a zero lies on the excluded fibre.
+
+**The scaled cofactor `[P]`.** Let `M = 2^a` with `a ≥ 2`, and write `m = M/2`, so `m` is even and at least `2`. Let `s = 2p + 1` be odd, `0 ≤ p ≤ m − 1`. Write `q = m − 1 − p`, so `p + q = m − 1` is odd and `p − q` is odd. Let `U(x) = (x^M − α^M)/(x^2 − α^2)` and `Λ(x) = (x − δ) U(x)`, with `α^M ≠ δ^M`. The high piece of `x^s Λ` is
+
+`B_s(x) = Σ_{i=0}^{p} α^{2i} x^{s−1−2i} − δ Σ_{i=0}^{p−1} α^{2i} x^{s−2−2i}`.
+
+The first sum contributes the terms of `(x − δ) x^s U` whose degree is at least `M`, namely the indices `i ≤ (s − 1)/2 = p` in `Σ α^{2i} x^{s+M−1−2i}`. The second sum is the same cut for the `−δ` half, and there the cut is `i ≤ p − 1`. Set `x = δ u` and `b = (α/δ)^2`. The cofactor `C` of `L_{δ^M}`, normalised by `L(x) = (x − δ) C(x)`, satisfies
+
+`C(δ u) = δ^{M+s−2} W(u, b)`,
+
+where `W = H − b^p G + R` and
+
+`H = Σ_{j=0}^{q−1} b^{m−1−j} u^{s+2j}`, `G = Σ_{k=0}^{M−2} u^k`, `R = Σ_{i=0}^{p−1} b^{p−1−i} u^{2i+1}`.
+
+An empty range is the zero polynomial, so `p = 0` recovers `W = −T` and the scalar `δ^{M−1}` of section 17. To see the formula, substitute into `C(δ u) = δ^s u^s U(δ u) − δ^{M−1} (u^M − 1)/(u − 1) B_s(δ u)`. The first term is `δ^{M+s−2}` times `SU = Σ_{i=0}^{m−1} b^i u^{s+M−2−2i}`, and `B_s(δ u) = δ^{s−1} (S_1 − S_2)` with
+
+`S_1 = Σ_{i=0}^{p} b^i u^{2(p−i)}`, `S_2 = Σ_{i=0}^{p−1} b^i u^{2(p−i)−1}`.
+
+The index `i = p` in `S_1` is the constant `b^p`, and the rest is `(u − 1) S_2`, so `S_1 − S_2 = b^p + (u − 1) S_2`. The terms of `SU` with `i ≥ p + 1` are `H`, the term `i = p` is `b^p u^{M−1}`, and the terms `i < p` are `u^M S_2`. Hence
+
+`SU − (u^M − 1)/(u − 1) · (S_1 − S_2) = H + b^p u^{M−1} + S_2 − b^p (G + u^{M−1})`,
+
+which is `H − b^p G + S_2`. The reindex `t = p − 1 − i` sends `S_2` to `R`.
+
+**One fibre for every odd shift `[P]`.** The same geometric summation gives the closed form `(b − u^2)(H + R) = N` in `ℤ[b, u]`, with
+
+`N = (b^m − 1) u^{2p+1} − b^{p+1} u^{M−1} + b^p u`.
+
+For the shift by one place, `p = 0` and `H` is the correction of section 17, so `N_1 = (b^m − 1) u − b u^{M−1} + u`. The difference of numerators collapses:
+
+`N − b^p N_1 = (b^m − 1) u (u^{2p} − b^p)`.
+
+The factor `b − u^2` divides `b^p − u^{2p}`, with quotient `Σ_{i=0}^{p−1} b^{p−1−i} u^{2i}`, and `R` is `u` times that quotient. Therefore
+
+`W = b^p W_1 − (b^m − 1) R`
+
+in `ℤ[b, u]`. On the locus `b^m = 1` one has `W = b^p W_1`. The monomial `b^p` is a unit on the roots of unity, so every odd shift has the same zeros there as the shift by one place.
+
+**The inversion discrepancy `[P]`.** Let `K = u^{−(m−1)} (H + R)`, a Laurent polynomial, and write `K^*(u, b) = K(u^{−1}, b^{−1})`. In the Laurent ring,
+
+`(u^2 − b) b^m u^{m−1} (K − b^{2p} K^*) = b^{p+1} u (b^m − 1) (b^p u^{2q} − b^q u^{2p})`.
+
+The check is the expansion of section 17's shape. With `N` as above and `N^*` its invert,
+
+`K − b^{2p} K^* = − (u^{−(m−1)} N + b^{2p+1} u^{m+1} N^*) / (u^2 − b)`.
+
+Clearing `b^m u^{M−1} N^*` produces the polynomial `u^{2q}(1 − b^m) − b^q + b^{q+1} u^{M−2}`, because `M − 2p − 2 = 2q` and `m − p = q + 1`. Substituting that polynomial, the terms `± b^{m+p} u` and `± b^{m+p+1} u^{M−1}` cancel, and what remains is `b^{p+1} u (b^m − 1) (b^p u^{2q} − b^q u^{2p})`.
+
+**Reflection on the torsion `[P]`.** Let `u` and `b` be `2`-power roots of unity in `ℂ`, and suppose `W(u, b) = 0`. The centered geometric sum `P(u) = u^{−(m−1)} G(u)` is reciprocal, and `u^{−(m−1)} W = K − b^p P`, so the root equation is `K = b^p P`. Inversion is complex conjugation on these roots and the coefficients are integers, so `K^* = b^{−p} P` and `K − b^{2p} K^* = 0`.
+
+If `b ≠ u^2`, the cleared identity forces `(b^m − 1)(b^p u^{2q} − b^q u^{2p}) = 0`. The second factor is `b^q u^{2q} ((b/u^2)^{p−q} − 1)`. Here `p − q` is odd and the group is a `2`-group, so `x^{p−q} = 1` implies `x = 1`. That would be `b = u^2`, which was set aside. Hence `b^m = 1`.
+
+If `b = u^2`, substitute into `W`. The powers of `b` collapse and
+
+`W(u, u^2) = u^{2p−1} (q u^M + p − Σ_{k=1}^{M−1} u^k)`.
+
+Call the parenthesis `f(u)`. At `u = 1` it equals `p + q − (M − 1) = −m`. If `u^M = 1` and `u ≠ 1`, the geometric sum `Σ_{k=1}^{M−1} u^k` equals `−1`, so `f(u) = m`. If `u` has order `2M`, then `u^M = −1` and the basis of `ℤ[u]` is `1, u, …, u^{M−1}`, in which the coefficient of `u` in `f` is `−1`. If the order is at least `4M`, the same powers sit inside the half basis of `ℤ[ζ_{2^v}]` without folding, and the coefficient of `u` is again `−1`. Thus `f(u) ≠ 0` for every `2`-power root, and `b = u^2` contributes no torsion zero.
+
+Every zero of every odd-shift cofactor on `μ_{2^∞} × μ_{2^∞}` therefore lies on `b^{M/2} = 1`, the excluded fibre `α^M = δ^M`. On that fibre the zero set is the zero set of `T`.
+
+**The same integral zeros `[T]`.** Folding `W` into the half basis of `ℤ[ζ_{2^v}]`, every odd shift at the conductors of section 18 has off-fibre count `0`. The on-fibre counts are the counts of `T`: `3` at `M = 4`, `21` at `M = 8`, and `105` at `M = 16`, at conductors `16` and `64`, and the same `3` and `21` at conductor `256` for `M = 4` and `M = 8`. The identity on `b^m = 1` makes the agreement of the counts a theorem; the folding checks the off-fibre vectors.
+
+**The duplication polynomial `[P]`.** The same two parameters, for `M = 4`, are `b = u + u^{−1} + 1`. Set `φ_0(Y) = Y − 1` and `φ_{k+1} = φ_k^2 − 2`, so `φ_k(b) = u^{2^k} + u^{−2^k}`. The recurrence `φ_{k+1} − 2 = (φ_k − 2)(φ_k + 2)` and `φ_{k+1} + 2 = φ_k^2`, with `φ_1 − 2 = (Y − 3)(Y + 1)` and `φ_1 + 2 = (Y − 1)^2`, unfolds to
+
+`φ_v(Y) − 2 = (Y − 3)(Y + 1)(Y − 1)^2 ∏_{j=1}^{v−2} φ_j(Y)^2`
+
+for `v ≥ 2`. The orbit of `b = 1` is `0, −2, 2, 2, …` and the orbit of `b = −1` is `−2, 2, 2, …`, so `φ_j(±1) ≠ 0` for `j ≥ 1`. A root of `φ_j` has the form `1 + α + α^{−1}` with `α^{2^{j+1}} = −1`. By section 18 that value is not a `2`-power root of unity. The only common complex roots of `φ_v(Y) − 2` and `Y^{2^v} − 1` are therefore `±1`, and the gcd in `ℚ[Y]` is `Y^2 − 1`.
+
+For `u` of order exactly `2^t` with `t ≥ 2`, the factor `φ_{t−2}(b)` vanishes identically, because `u^{2^{t−2}}` has order `4`. The product records the doubling law. It does not force `b` into the torsion. In the scalar field the orders `2^{25}` through `2^{32}` are exactly the roots of `φ_{23}, …, φ_{30}` inside `μ_{2^{32}}`, which is the open range of section 17. The prime `65537` already kills the coprimeness in odd characteristic.
+
+**What the parameters leave open `[C]`.** The reflection that kills the off-fibre zeros is conjugation. At the scalar prime it is not a field automorphism, for the same reason as in section 18: Frobenius at a prime above `r` is `σ_1`, and `σ_{−1}` moves that prime. The identity `W = b^p W_1 − (b^m − 1) R` holds in `F_r`, and off the fibre it does not reduce an odd shift to the shift by one place. The scalar vanishing of each of these polynomials, past conductor `2^{24}` and for `M > 4`, remains open. A scalar root would be a second quotient value. The prize is not proved.
+
+## 20. Status
 
 | claim | tag |
 |---|---|
@@ -719,5 +793,12 @@ That is `α^M = δ^M`, the case excluded by the singleton lying off the heavy fi
 | in `ℤ[ζ_{2^v}]` the only zeros at `M = 4, 8, 16` and conductors `16`, `64`, and at `M = 4, 8` and conductor `256`, lie on `b^{M/2} = 1`; the counts are `3`, `21` and `105` | `[T]` |
 | `F_{65537}` has `65533` roots of the degree-four equation off `b^2 = 1`, and `(u, b) = (2, 57656)` is a root at `M = 8` with `b^4 ≠ 1`; the same exponents have square-mass `4` and `10` in `ℤ[ζ_{2^{16}}]` | `[T]` |
 | the kernel ratio has no root on the scalar `2`-Sylow off the excluded fibre | `[C]` |
+| for odd `s = 2p + 1`, the singleton cofactor is `δ^{M+s−2} W` with `W = H − b^p G + R` | `[P]` |
+| `W = b^p W_1 − (b^{M/2} − 1) R`, so on `b^{M/2} = 1` every odd shift has the zeros of `T` | `[P]` |
+| `(u^2 − b) b^{M/2} u^{m−1} (K − b^{2p} K^*) = b^{p+1} u (b^{M/2} − 1)(b^p u^{2q} − b^q u^{2p})` | `[P]` |
+| over `ℂ`, every odd-shift zero on `μ_{2^∞} × μ_{2^∞}` lies on `b^{M/2} = 1`; the diagonal `b = u^2` is empty by the half basis | `[P]` |
+| at the conductors of section 18, every odd shift has the same integral zeros as `T`, and the off-fibre count is `0` | `[T]` |
+| `φ_v(Y) − 2 = (Y − 3)(Y + 1)(Y − 1)^2 ∏_{j=1}^{v−2} φ_j(Y)^2`, and its gcd in `ℚ[Y]` with `Y^{2^v} − 1` is `Y^2 − 1` | `[P]` |
+| `φ_{23}, …, φ_{30}` have no root in the scalar `2`-Sylow | `[C]` |
 
 The prize is not proved.

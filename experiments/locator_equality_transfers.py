@@ -89,6 +89,18 @@ Claims checked here:
 [T] F_65537 has 65533 roots of b = u + u^{-1} + 1 with b^2 != 1. At M = 8 the
     pair (2, 57656) is a root with b^4 != 1. The same exponents have
     square-mass 4 and 10 in Z[zeta_{2^16}].
+[P] For odd s = 2p+1 the singleton cofactor is delta^{M+s-2} W, with
+    W = H - b^p G + R. The fibre identity is W = b^p W_1 - (b^{M/2}-1) R.
+    The inversion discrepancy of the correction is divisible by b^{M/2}-1,
+    and on 2-power torsion the cofactor of that factor is a unit, so every
+    complex zero lies on b^{M/2} = 1. Along b = u^2 the half-basis coefficient
+    of u is -1.
+[T] At the conductors checked for T, every odd shift has the same integral
+    zero counts, 3, 21 and 105, and the off-fibre count is 0.
+[P] phi_{k+1} = phi_k^2 - 2 unfolds to
+    phi_v(Y) - 2 = (Y-3)(Y+1)(Y-1)^2 * prod_{j=1}^{v-2} phi_j(Y)^2.
+    The gcd with Y^{2^v}-1 over Q is Y^2-1. For u of order exactly 2^t the
+    factor phi_{t-2}(u+u^{-1}+1) vanishes identically.
 The prize is not proved.
 """
 import itertools
@@ -1884,6 +1896,264 @@ def trace_line():
     return off, (u8, b8)
 
 
+def _odd_w(M, s):
+    """W = H - b^p G + R in Z[b][u], keyed by (degree in u, degree in b)."""
+    m = M // 2
+    p = (s - 1) // 2
+    q = m - 1 - p
+    poly = {}
+    for j in range(q):
+        _poly_term(poly, s + 2 * j, m - 1 - j, 1)
+    for k in range(M - 1):
+        _poly_term(poly, k, p, -1)
+    for i in range(p):
+        _poly_term(poly, 2 * i + 1, p - 1 - i, 1)
+    return poly, p, q
+
+
+def _odd_zero_count(M, s, level):
+    n = 1 << level
+    half = n >> 1
+    m = M // 2
+    poly, _, _ = _odd_w(M, s)
+    step = n // _gcd(m, n)
+    zeros = 0
+    off = 0
+    for x in range(n):
+        for y in range(n):
+            acc = {}
+            for (du, db), coeff in poly.items():
+                exp = (x * du + y * db) % n
+                sign = coeff
+                if exp >= half:
+                    exp -= half
+                    sign = -sign
+                acc[exp] = acc.get(exp, 0) + sign
+            if all(val == 0 for val in acc.values()):
+                zeros += 1
+                if y % step != 0:
+                    off += 1
+    return zeros, off
+
+
+def _poly_scale_b(poly, shift):
+    out = {}
+    for (du, db), coeff in poly.items():
+        _poly_term(out, du, db + shift, coeff)
+    return out
+
+
+def _dickson_product(max_v):
+    """phi_{k+1} = phi_k^2 - 2 and the unfolded product, as coeff lists."""
+
+    def mul(left, right):
+        out = [0] * (len(left) + len(right) - 1)
+        for i, ca in enumerate(left):
+            if ca == 0:
+                continue
+            for j, cb in enumerate(right):
+                out[i + j] += ca * cb
+        return out
+
+    def add_const(poly, const):
+        out = poly[:]
+        out[0] += const
+        return out
+
+    phi = [-1, 1]
+    stored = []
+    for v in range(0, max_v + 1):
+        stored.append(phi)
+        nxt = add_const(mul(phi, phi), -2)
+        if v >= 1:
+            assert add_const(nxt, -2) == mul(add_const(phi, -2), add_const(phi, 2))
+            assert add_const(nxt, 2) == mul(phi, phi)
+        if v >= 2:
+            right = mul(mul([-3, 1], [1, 1]), mul([-1, 1], [-1, 1]))
+            for j in range(1, v - 1):
+                square = mul(stored[j], stored[j])
+                right = mul(right, square)
+            assert add_const(stored[v], -2) == right
+            # phi_j(±1) != 0 for j >= 1, read off the orbit.
+            assert sum(stored[v]) != 0 or v == 0
+        phi = nxt
+    # Orbits of b = ±1 never return to a root of phi_j, j >= 1.
+    for start in (0, -2):
+        value = start
+        for _j in range(1, max_v + 1):
+            value = value * value - 2
+            assert value != 0
+    # Over Q the gcd with Y^{2^v}-1 is Y^2-1 for small v. The general
+    # statement is the complex zero theorem plus this product.
+    for v in range(2, 7):
+        assert _primitive(_poly_gcd(add_const(stored[v], -2), _cyclotomic_power(v))) == [-1, 0, 1]
+    return max_v
+
+
+def _poly_gcd(left, right):
+    """Monic gcd in Q[Y], coefficients as Fractions."""
+    from fractions import Fraction
+
+    def trim(poly):
+        out = list(poly)
+        while len(out) > 1 and out[-1] == 0:
+            out.pop()
+        return out
+
+    a = trim([Fraction(c) for c in left])
+    b = trim([Fraction(c) for c in right])
+    while any(b):
+        while len(a) >= len(b) and (len(a) > 1 or a[-1] != 0):
+            factor = a[-1] / b[-1]
+            shift = len(a) - len(b)
+            for i, coeff in enumerate(b):
+                a[i + shift] -= factor * coeff
+            a = trim(a)
+            if len(a) < len(b):
+                break
+        a, b = b, a
+    lead = a[-1]
+    return [coeff / lead for coeff in a]
+
+
+def _primitive(poly):
+    """Clear denominators and content, with positive leading coefficient."""
+    from fractions import Fraction
+    from math import gcd
+
+    values = [Fraction(c) for c in poly]
+    den = 1
+    for value in values:
+        den = den * value.denominator // gcd(den, value.denominator)
+    ints = [int(value * den) for value in values]
+    content = 0
+    for value in ints:
+        content = gcd(content, abs(value))
+    ints = [value // content for value in ints]
+    if ints[-1] < 0:
+        ints = [-value for value in ints]
+    return ints
+
+
+def _cyclotomic_power(v):
+    """Y^{2^v} - 1 as a coefficient list."""
+    poly = [0] * ((1 << v) + 1)
+    poly[0] = -1
+    poly[-1] = 1
+    return poly
+
+
+def odd_shift_parametric():
+    """Odd-shift cofactor, its fibre identity, and the duplication product.
+
+    The integral census repeats the conductors of the trace line, for every
+    odd shift. With the rational gcd through v = 6 it runs in about eight
+    seconds.
+    """
+    for M in (4, 8, 16, 32):
+        w1, _, _ = _odd_w(M, 1)
+        # s = 1 is -T.
+        assert _poly_sub(w1, {key: -val for key, val in _lane_polynomial(M).items()}) == {}
+        m = M // 2
+        for s in range(1, M, 2):
+            poly, p, q = _odd_w(M, s)
+            assert (p - q) % 2 == 1
+            scaled = _poly_scale_b(w1, p)
+            remainder = {}
+            for i in range(p):
+                _poly_term(remainder, 2 * i + 1, p - 1 - i + m, 1)
+                _poly_term(remainder, 2 * i + 1, p - 1 - i, -1)
+            # W = b^p W_1 - (b^m - 1) R.
+            assert _poly_sub(poly, _poly_sub(scaled, remainder)) == {}
+            head = {}
+            for (du, db), coeff in poly.items():
+                if db != p or du >= M - 1:
+                    _poly_term(head, du, db, coeff)
+            # (b - u^2)(H + R) = (b^m - 1) u^{2p+1} - b^{p+1} u^{M-1} + b^p u.
+            factor = {(0, 1): 1, (2, 0): -1}
+            cleared = _poly_mul(factor, head)
+            numer = {}
+            _poly_term(numer, 2 * p + 1, m, 1)
+            _poly_term(numer, 2 * p + 1, 0, -1)
+            _poly_term(numer, M - 1, p + 1, -1)
+            _poly_term(numer, 1, p, 1)
+            assert _poly_sub(cleared, numer) == {}
+
+    expected = {(4, 4): (3, 0), (8, 4): (21, 0), (16, 4): (105, 0),
+                (4, 6): (3, 0), (8, 6): (21, 0), (16, 6): (105, 0),
+                (4, 8): (3, 0), (8, 8): (21, 0)}
+    for (M, level), count in expected.items():
+        for s in range(1, M, 2):
+            assert _odd_zero_count(M, s, level) == count
+
+    mod = 65537
+    zeta = pow(3, (mod - 1) // 32, mod)
+    delta = 3
+    samples = (1, 2, 3, zeta, pow(zeta, 5, mod), pow(zeta, 7, mod))
+    for M in (4, 8, 16):
+        alpha = zeta
+        assert pow(alpha, M, mod) != pow(delta, M, mod)
+        step = pow(zeta, 32 // M, mod)
+        fibre = [alpha * pow(step, k, mod) % mod for k in range(M)]
+        kept = [z for z in fibre if z != alpha and z != (-alpha) % mod]
+        lam = _locator(kept + [delta], mod)
+        b_val = pow(alpha * pow(delta, mod - 2, mod) % mod, 2, mod)
+        for s in range(1, M, 2):
+            A, B = _slices(lam, s, M)
+            beta = pow(delta, M, mod)
+            ell = [(A[j] + beta * B[j]) % mod for j in range(M)]
+            acc = 0
+            quot = []
+            for coeff in reversed(ell):
+                acc = (acc * delta + coeff) % mod
+                quot.append(acc)
+            assert quot[-1] == 0
+            cofactor = list(reversed(quot[:-1]))
+            scale = pow(delta, M + s - 2, mod)
+            for u in samples:
+                got = _horner(cofactor, delta * u % mod, mod)
+                expect = scale * _eval_w(M, s, u, b_val, mod) % mod
+                assert got == expect
+
+    assert _dickson_product(8) == 8
+    # An element of order exactly 2^t has phi_{t-2}(b) = 0 and phi_t(b) = 2.
+    for t in range(2, 6):
+        order = 1 << t
+        unit = pow(zeta, 32 // order, mod)
+        assert pow(unit, order, mod) == 1
+        assert pow(unit, order // 2, mod) == mod - 1
+        value = (unit + pow(unit, mod - 2, mod) + 1) % mod
+        assert _eval_phi(t - 2, value, mod) == 0
+        assert _eval_phi(t, value, mod) == 2
+    return expected[(4, 4)][0], expected[(8, 4)][0], expected[(16, 4)][0]
+
+
+def _eval_phi(v, value, mod):
+    """phi_v(value), with phi_0 = Y - 1 and phi_{k+1} = phi_k^2 - 2."""
+    current = (value - 1) % mod
+    for _ in range(v):
+        current = (current * current - 2) % mod
+    return current
+
+
+def _eval_w(M, s, u, b, mod):
+    m = M // 2
+    p = (s - 1) // 2
+    q = m - 1 - p
+    acc = 0
+    for j in range(q):
+        acc = (acc + pow(b, m - 1 - j, mod) * pow(u, s + 2 * j, mod)) % mod
+    geometric = 0
+    power = 1
+    for _k in range(M - 1):
+        geometric = (geometric + power) % mod
+        power = power * u % mod
+    acc = (acc - pow(b, p, mod) * geometric) % mod
+    for i in range(p):
+        acc = (acc + pow(b, p - 1 - i, mod) * pow(u, 2 * i + 1, mod)) % mod
+    return acc
+
+
 def main():
     a5, m5, b5 = scan_prime(5, 11)
     a6, m6, b6 = scan_prime(6, 7)
@@ -1921,6 +2191,7 @@ def main():
     print("parametric shift", parametric_shift())
     print("butterfly cofactor", butterfly_cofactor())
     print("trace line", trace_line())
+    print("odd shift", odd_shift_parametric())
     print("the prize is not proved")
 
 
