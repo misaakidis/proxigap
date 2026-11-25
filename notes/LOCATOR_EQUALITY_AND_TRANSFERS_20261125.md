@@ -102,9 +102,141 @@ The count for one polynomial is closed, including its equality case and the form
 
 The aliased scale is not moved. At `M = 4096` the two-point junta on a `256`-point quotient has `log₂ = 251.200`. Knowing that a maximum family is a junta names the family; it does not shrink it. Shrinking it requires a constraint the degree does not see: the shifts of one channel sequence, applied simultaneously to every minor of the pencil, at `a = 2M + 1`. Section §96(o) measures that constraint at the edge `a = 2M` and finds captures together with a product layer of density `1/n`, not the full junta. The equality case says what a proof of that measurement has to rule out, namely a pair of evaluations, and Prony's condition says how that pair would sit inside a channel, namely as two geometric sequences. The step from a geometric sequence to the vanishing of its shifted minor at `a = 2M + 1` is not in this note.
 
+The count in §7 is a count of supports. A line and a plane meet in a point, and many planes can meet a line at the same point. That is the next derivation.
+
+## 8. How a line meets a plane, and the derivative on the smooth domain
+
+A line and a plane in projective space meet in one point, or else the line lies in the plane. The census is the number of distinct meeting points, not the number of planes.
+
+Let `γ` be the rational normal curve `γ(t) = (1 : t : … : t^q)`, and let `ℓ` be the line through the two curve points `γ(α)` and `γ(β)`, with `α ≠ β`. A point of `ℓ` is `u γ(α) + v γ(β)`. The plane cut out by a linear form `φ` meets `ℓ` where
+
+`u φ(γ(α)) + v φ(γ(β)) = 0`.
+
+For the secant plane of a `q`-subset `S`, the form `φ` is `Q_S(T) = ∏_{y ∈ S}(T − y)`, so `φ(γ(α)) = Q_S(α)`. The meeting point is
+
+`(u : v) = (Q_S(β) : −Q_S(α))`.
+
+The pair `(Q_S(α), Q_S(β))` is one vector in a rank-2 bundle on this line: the fibre is the plane of coefficients `(u, v)`, and the meeting point is the line that vector spans in the fibre. Moving the plane moves the vector. The derivative of that motion is a connection on the bundle. The computation below is that connection, written out.
+
+**Planes through a point of the line.** If `α ∈ S` and `β ∉ S`, then `Q_S(α) = 0` and `Q_S(β) ≠ 0`, because every factor `β − y` has `y ≠ β`. The meeting equation becomes `u Q_S(β) = 0`, so `u = 0`. Every such plane meets `ℓ` at `γ(α)`. Likewise, every plane through `β` and not through `α` meets `ℓ` at `γ(β)`. If both points lie in `S`, both coefficients vanish and the whole line lies in the plane. Those supports do not determine a meeting point; every scalar lies in the plane, which is correlated agreement on that support.
+
+So the star of planes through one point of the line is one challenge, not one challenge per plane. The two-star of supports, which is the equality case of a single minor, meets the line in two points together with the planes that contain the line.
+
+Nothing here used the group law. Distinct points are enough for `Q_S(β) ≠ 0` when `β ∉ S`. Smoothness is the converse, and it is what fails when the domain is not separable. On `μ_n`, with `n` invertible,
+
+`(T^n − 1)' = n T^{n−1} ≠ 0`
+
+at every `n`-th root. The scheme `μ_n` is étale: it has no tangent vector. A plane meets the curve at `α` if and only if `α` is a foot of the plane. No intersection is hidden in a multiple root. In the prize field this holds, because `n` is a power of two and the scalar prime is odd.
+
+**The derivative on the planes that miss both points.** Write `S = U ∪ {s}` with `α, β ∉ S`. Then
+
+`Q_S(α) / Q_S(β) = (Q_U(α) / Q_U(β)) · (α − s)/(β − s)`.
+
+The second factor depends only on the foot that moves. Differentiating in `s`, as a coordinate on the affine line,
+
+`d/ds log(Q_S(α)/Q_S(β)) = 1/(s − α) − 1/(s − β)`.
+
+The right-hand side does not contain `U`. As one foot of the plane rolls, the meeting point moves by a 1-form pulled back from that foot. The rest of the plane does not appear in the tangent. There is no extra infinitesimal freedom in the bulk of the configuration: the connection form is basic.
+
+The form `1/(s − α) − 1/(s − β)` has residue `+1` at `α` and residue `−1` at `β`, and no other pole. Integrating from the empty set,
+
+`Q_S(α)/Q_S(β) = ∏_{s ∈ S} (α − s)/(β − s)`.
+
+The distinct meeting points of the planes that miss both poles are the distinct values of this product.
+
+**The sum of the form, using smoothness.** Let `Q(T) = (T^n − 1)/(T − α)`. Then `Q(α) = n α^{n−1}`. Differentiating the identity `n T^{n−1} = Q(T) + (T − α) Q'(T)` and setting `T = α` gives `2 Q'(α) = n(n − 1) α^{n−2}`. Whenever `2n` is invertible,
+
+`Σ_{s ≠ α} 1/(α − s) = Q'(α)/Q(α) = (n − 1)/(2α)`.
+
+This is the same nonvanishing that makes `μ_n` étale, read as a sum. It is an identity, not a contraction. There is no vector field along the domain to feed a differential inequality: the derivative of `T^n − 1` has already said that the tangent space is zero. The 1-form has been integrated, and what it produces is the product.
+
+**The size of the product set `[T]`.** On a generic ground set the products are all different. In `F_{65537}`, eight generic points give `20` distinct ratios on the `20` triples that miss two marked points. The same count on `μ_8`, for the chord from `1` to the smallest primitive root, is `12`. On `μ_{16}` that chord gives `565` values among the `3003` products of length `6`, with multiplicity at most `47`. On `μ_{32}` it gives `60014` values among `593775` products. At lengths `8` and `10` on that same chord the image is the whole multiplicative group, `65536 = 2^{16}` values, out of `5852925` and `30045015` subsets. Once there are more subsets than field elements, every nonzero value occurs. The collision is real, and the ceiling it hits is the field. Section 10 records the other chords. The largest length-6 image on `μ_{32}` is `62188`.
+
+The savings are about `0.7`, `2.4` and `3.3` bits. They grow much more slowly than the binomial. A product set that loses a few bits by `n = 32` does not bring a quotient of `256` points under a budget of `2^{126.857}`.
+
+The planes through one pole contribute one challenge each. The planes through both poles contain the line. The planes through neither pole contribute the product set, and the smooth domain does not make that set small.
+
 The prize is not proved.
 
-## 8. Status
+## 9. Coincidence, covariance, and what the smooth domain globalizes
+
+A meeting point can be hit more than once. That repetition is a point coincidence. The rest of this section is the structure that organizes those coincidences: the isomorphism type of the symmetry group, the cohomology of the connection, the syzygy module of the cross factors, and the diffeomorphisms that preserve the domain. Because `μ_n` is étale, its module of derivations is zero, locally and globally. There is no infinitesimal symmetry waiting to be extended. The finite symmetries induced by the ambient line are the dihedral group derived below, and the coincidences that group accounts for are a small part of the ones that were measured.
+
+**Coincidence is one bilinear equation.** Two planes, cut out by `Q_S` and `Q_T`, meet the secant through `γ(α)` and `γ(β)` at the same point if and only if their tractors are parallel:
+
+`Q_S(α) Q_T(β) − Q_S(β) Q_T(α) = 0`.
+
+The left-hand side is the wedge of the two vectors `(Q_S(α), Q_S(β))` and `(Q_T(α), Q_T(β))` in the rank-2 fibre. One bilinear equation. In the cross factors `f(y) = (y − α)/(y − β)` it reads
+
+`∏_{y ∈ S} f(y) = ∏_{y ∈ T} f(y)`.
+
+The factor `f` is a Möbius transformation in the foot `y`, so it is injective: `f(y) = f(z)` forces `y = z`. A coincidence therefore exchanges at least two feet on each side. Every colliding pair measured below has symmetric difference at least `4`.
+
+On a generic ground set the resulting map from subsets to meeting points is bijective, an isomorphism onto its image. Eight generic points of `F_{65537}` give `20` distinct ratios on `20` triples. On `μ_n` the same map has fibers of size greater than `1`. The smooth domain is where the isomorphism fails.
+
+**The ambient automorphisms are the dihedral group `[P]`.** Let `n ≥ 2` be invertible, and let `g(z) = (az + b)/(cz + d)` permute `μ_n`. Then `(az + b)^n − (cz + d)^n` vanishes at the `n` distinct points of `μ_n`. It is not the zero polynomial, since that would make `az + b` a scalar multiple of `cz + d`. A nonzero polynomial with `n` distinct roots has degree at least `n`, and this one has degree at most `n`, so
+
+`(az + b)^n − (cz + d)^n = κ (z^n − 1)`.
+
+The coefficient of `z^{n−1}` is `n (a^{n−1} b − c^{n−1} d)`, and it vanishes. The coefficient of `z^{n−2}` is `C(n, 2) (a^{n−2} b^2 − c^{n−2} d^2)`. In any field where `2n(n − 1)` is invertible, `C(n, 2)` is invertible too, and both coefficients vanish:
+
+`a^{n−1} b = c^{n−1} d`, `a^{n−2} b^2 = c^{n−2} d^2`.
+
+If `a` and `c` were both nonzero, the first relation would give `d/b = (a/c)^{n−1}` after ruling out `b = 0` (which would force `d = 0` and a zero determinant). Substituting into the second relation forces `(a/c)^n = 1` and then `ad = bc`. So `c = 0` or `a = 0`. The scalar prime and `F_{65537}` both invert `2n(n − 1)` for every `n` a power of two that occurs here.
+
+If `c = 0`, then `b = 0` and `g(z) = ζ z` with `ζ ∈ μ_n`. If `a = 0`, then `d = 0` and `g(z) = ζ / z` with `ζ ∈ μ_n`. These `2n` maps are distinct, and every Möbius transformation preserving `μ_n` is one of them. The group is the dihedral group of order `2n`. In `F_{65537}` the count of three-point frames that extend to such a map is exactly `2n`, for `n = 4, 8, 16`. A Möbius transformation is determined by three points, so a local projective frame always extends to a global map of the line. It preserves `μ_n` only for these `2n` frames, out of `n(n − 1)(n − 2)`.
+
+The diffeomorphisms of the affine line are the degree-1 maps `z ↦ az + b`. Inside the dihedral group those are precisely the rotations `z ↦ ζ z`, a cyclic group of order `n`. The inversions move `∞` and are not morphisms of the affine line. Covariance under diffeomorphisms of the line is covariance under this cyclic group.
+
+**The stabilizer of a secant `[P]`.** Fix poles `α ≠ β` in `μ_n`. The rotation `ζ z` preserves the set `{α, β}` only in the trivial way, or, when `n` is even and `β = −α`, by the half-turn `z ↦ −z`. The inversion `z ↦ αβ / z` swaps the two poles for every pair. When the poles are antipodal there is one further inversion, `z ↦ α^2 / z`, and it fixes both poles. So the stabilizer has order `2` for a general chord and order `4` for the antipodal chord. Both orders were checked on `μ_8` and `μ_{16}` for every chord.
+
+**How the stabilizer acts on challenges.** For the swap `g(z) = αβ / z`,
+
+`f(g(y)) = (α/β) / f(y)`,
+
+and therefore
+
+`λ(g(S)) = (α/β)^q / λ(S)`.
+
+The set of meeting points is stable under `λ ↦ c^q / λ`. This pairs points of the line. Two paired values are the same point only when `λ^2 = c^q`. On the antipodal chord the extra involution multiplies every cross factor by `−1`, so it preserves the challenge of `S` when `q` is even and `S` is not invariant. That is a real coincidence coming from a symmetry.
+
+It is a small one. On `μ_{16}`, for products of length `6`, the adjacent chord has `6` colliding pairs related by the stabilizer and `17245` colliding pairs that are not. The antipodal chord has stabilizer order `4`, `1556` symmetry pairs, and `39357` other pairs. The largest fiber there has size `71`. An orbit under a group of order `4` has size at most `4`, so a fiber of size `71` is not an orbit. The same gap appears on the adjacent chord: fibers of size `47`, stabilizer of order `2`.
+
+**Cohomology of the connection.** On the affine line with the two poles removed, the connection form is a derivative:
+
+`1/(s − α) − 1/(s − β) = d/ds log((s − α)/(s − β))`.
+
+Its de Rham class is zero. There is no period to obstruct the integral, and the integral is the product already used in §8. Vanishing of this class is the reason the meeting coordinate is a single-valued function.
+
+The two linear forms `T − α` and `T − β` are coprime, so they are a regular sequence. Their Koszul cohomology vanishes in positive degree. Two distinct poles impose independent conditions. A plane through both poles contains the whole secant, and there is no further degeneracy hidden in a higher syzygy of the two pole equations.
+
+**The syzygy module of the cross factors.** Summing discrete logarithms gives a homomorphism of abelian groups
+
+`⊕_{y ≠ α, β} Z · e_y  →  F^×`, `e_y ↦ f(y)`.
+
+A coincidence of two subsets is an element of the kernel whose coefficients lie in `{-1, 0, 1}` and whose positive support has size `q`. The kernel is the syzygy module of the factors. Since the target is finite, this kernel has rank `n − 2` whenever the image of the map is finite, which it is. A large syzygy module is a large supply of relations. The square-free slice of weight `q` is a different, smaller question, and it is the one the census asks.
+
+The cokernel is the obstruction to the factors generating `F^×`. It is a cyclic group of order equal to the gcd of the discrete logarithms of the `f(y)`. On `μ_{16}` that gcd is `1` for every odd chord and `2` for every even chord, so the products lie in `F^×` or in its unique subgroup of index `2`. On `μ_{32}` the gcd is `1` for every one of the `16` chords. At that size the cokernel is trivial: there is no character left that could confine the products to a proper subgroup. The length-6 image is not itself a subgroup either. `565` does not divide `2^{16}`, and `62188` does not divide `2^{16}`.
+
+**The image depends on the chord `[T]`.** Label the chord by `β = ζ^k`, with `ζ` the smallest primitive `n`-th root in the field and `α = 1`. In `F_{65537}` the number of distinct length-6 products on `μ_{16}` is
+
+| `k` | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| image | 565 | 914 | 565 | 654 | 565 | 914 | 565 | 242 |
+
+out of `3003` subsets. The antipodal chord is the small one. On `μ_{32}`, out of `593775` subsets, the sixteen images are
+
+`60014, 62188, 57270, 59134, 58201, 60886, 55292, 55200, 54850, 58066, 55474, 61878, 57662, 61274, 56129, 23300`.
+
+The largest is `62188`, on the chord `k = 2`. The smallest is `23300`, on the antipodal chord. Odd chords are not equal to each other: `60014` and `57662` are both primitive chords. A law that the image depended only on the class of `k` in `(Z/n)^×` holds for these tables at `n ≤ 16` and already fails at `n = 32`.
+
+The saving against the binomial, on the largest chord, is about `3.3` bits. On the antipodal chord it is about `4.7` bits. The stabilizer contributes coincidences counted in the tens or the thousands of pairs, against colliding pairs counted in the tens of thousands, and it never mixes two different values of `λ` into one challenge. The diffeomorphism group preserving the domain has order `n`. The subgroup preserving a secant has order `2` or `4`.
+
+A finite group of that order, acting on a fixed secant, leaves the product set at the size measured above. At `n = 32` that size is still `62188` on the chord an upper bound has to survive.
+
+The prize is not proved.
+
+## 10. Status
 
 | claim | tag |
 |---|---|
@@ -115,5 +247,15 @@ The prize is not proved.
 | degree `1` equality is Prony's condition on the coefficient sequence | `[P]` |
 | a Hankel minor on the `2`-subsets of a `6`-set attains both the two-star and the full set | `[T]` |
 | the aliased two-star is brought under the budget by the junta statement | `[X]` the junta is the two-star |
+| a plane through exactly one of the two points of a secant meets the secant at that point; a plane through both contains the line | `[P]` |
+| moving one foot of the plane changes the meeting coordinate by `1/(s−α) − 1/(s−β)`, independent of the rest of the plane | `[P]` |
+| on `μ_n`, with `2n` invertible, `Σ_{s ≠ α} 1/(α − s) = (n − 1)/(2α)` | `[P]` |
+| the product set of the cross factors is injective on a generic 8-set and strictly smaller on `μ_8`, `μ_16`, `μ_32`; at lengths 8 and 10 on `μ_32` it fills `F_{65537}^×` | `[T]` |
+| those collisions bring the aliased quotient under the budget | `[X]` the saving at `n = 32` is a few bits |
+| the Möbius transformations preserving `μ_n`, for `n` invertible, are `z ↦ ζ z` and `z ↦ ζ/z` | `[P]` |
+| the stabilizer of a chord has order `2`, and order `4` when the poles are antipodal; it acts on challenges by `λ ↦ c^q/λ` | `[P]` |
+| the de Rham class of the connection form vanishes off the two poles, and `(T−α, T−β)` is a regular sequence | `[P]` |
+| on `μ_{32}` every chord has cross factors generating all of `F_{65537}^×`; the length-6 images run from `23300` to `62188` | `[T]` |
+| the dihedral stabilizer accounts for the measured coincidences | `[X]` on `μ_{16}`, length `6`, the non-symmetry pairs are `17245` against `6`, and `39357` against `1556` |
 
 The prize is not proved.

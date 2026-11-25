@@ -1,7 +1,7 @@
 """Equality case and transfers for the degree-d locator theorem.
 
 Companion to notes/LOCATOR_EQUALITY_AND_TRANSFERS_20261125.md.
-Runtime about 20 s.
+Runtime about 2 minutes.
 
 Claims checked here:
 [P]/[T] Every nonzero polynomial of total degree <= 2 in (e1, e2) whose zero set on the
@@ -14,6 +14,19 @@ Claims checked here:
 [T] A Hankel 2 x 2 minor of two shifted sequences, on the 2-subsets of a 6-set in F_7,
     attains the two-star (sequences (1, 2, 5, 5) and (0, 1, 2, 5)) and the full set
     (proportional sequences). No size strictly between the two-star and the full set occurs.
+[P] On mu_n with 2n invertible, the sum over s != alpha of 1/(alpha - s) equals (n - 1)/(2 alpha).
+    Moving one foot multiplies the meeting ratio by (alpha - s)/(beta - s).
+[T] In F_65537 the cross-factor products are injective on a generic 8-set (20 of 20) and
+    smaller on the smooth domain: 12 of 20 on mu_8, 565 of 3003 on mu_16 at length 6,
+    60014 of 593775 on mu_32 at length 6, for the chord from 1 to the smallest primitive
+    root. At lengths 8 and 10 on mu_32 that chord fills F^x, 65536 values.
+[P] The Möbius transformations preserving mu_n are the dihedral group of order 2n.
+    Checked exhaustively for n = 4, 8 and 16. The stabilizer of a chord has order 2,
+    or 4 if the poles are antipodal, and acts by lambda |-> c^q / lambda.
+[T] Length-6 images on mu_16 are (565, 914, 565, 654, 565, 914, 565, 242). On mu_32
+    they run from 23300 to 62188, and every chord has cross factors generating F^x.
+    Symmetry-related colliding pairs are 6 against 17245 on the adjacent chord of mu_16,
+    and 1556 against 39357 on the antipodal chord.
 The prize is not proved.
 """
 import itertools
@@ -196,6 +209,275 @@ def explicit_hankel(n, p, cu, cv):
     return zeros
 
 
+def mu(n, p):
+    zeta = None
+    for a in range(2, p):
+        if pow(a, n, p) == 1 and pow(a, n // 2, p) != 1:
+            zeta = a
+            break
+    assert zeta is not None
+    Y = [pow(zeta, i, p) for i in range(n)]
+    assert len(set(Y)) == n
+    return Y
+
+
+def product_image(Y, q, p, alpha, beta):
+    vals = {}
+    total = 0
+    for S in itertools.combinations(Y, q):
+        if alpha in S or beta in S:
+            continue
+        qa = 1
+        qb = 1
+        for y in S:
+            qa = (qa * (alpha - y)) % p
+            qb = (qb * (beta - y)) % p
+        total += 1
+        r = (qa * pow(qb, p - 2, p)) % p
+        vals[r] = vals.get(r, 0) + 1
+    return len(vals), total, max(vals.values())
+
+
+def meeting_derivative():
+    p = 65537
+    # Residue sum, for several smooth domains. 2n is invertible in this field.
+    for n in (8, 16, 32):
+        Y = mu(n, p)
+        alpha = Y[0]
+        got = sum(pow((alpha - y) % p, p - 2, p) for y in Y if y != alpha) % p
+        expect = ((n - 1) * pow((2 * alpha) % p, p - 2, p)) % p
+        assert got == expect, (n, got, expect)
+    # The factored derivative: extending U by s multiplies the ratio by (alpha - s)/(beta - s),
+    # and that factor equals the exponential of the 1-form 1/(s-alpha) - 1/(s-beta).
+    Y = mu(16, p)
+    alpha, beta = Y[0], Y[3]
+    feet = [y for y in Y if y not in (alpha, beta)]
+    for q in (1, 2, 3):
+        for U in itertools.combinations(feet, q):
+            qa = qb = 1
+            for y in U:
+                qa = (qa * (alpha - y)) % p
+                qb = (qb * (beta - y)) % p
+            for s in feet:
+                if s in U:
+                    continue
+                extended = (qa * (alpha - s) * pow(qb * (beta - s) % p, p - 2, p)) % p
+                factor = ((alpha - s) * pow((beta - s) % p, p - 2, p)) % p
+                base = (qa * pow(qb, p - 2, p)) % p if qb else 0
+                assert extended == (base * factor) % p
+    s = feet[0]
+    form = (pow((s - alpha) % p, p - 2, p) - pow((s - beta) % p, p - 2, p)) % p
+    mobius = ((alpha - beta) * pow(((alpha - s) * (beta - s)) % p, p - 2, p)) % p
+    assert form == mobius
+    # A plane through exactly one pole meets the secant at that pole.
+    for S in itertools.combinations(Y, 4):
+        qa = qb = 1
+        for y in S:
+            qa = (qa * (alpha - y)) % p
+            qb = (qb * (beta - y)) % p
+        if alpha in S and beta not in S:
+            assert qa == 0 and qb != 0
+        elif beta in S and alpha not in S:
+            assert qb == 0 and qa != 0
+        elif alpha in S and beta in S:
+            assert qa == 0 and qb == 0
+    # Generic versus smooth images.
+    generic = list(range(3, 11))
+    g_im, g_tot, _g_mx = product_image(generic, 3, p, generic[0], generic[1])
+    assert (g_im, g_tot) == (20, 20)
+    Y8 = mu(8, p)
+    s_im, s_tot, _s_mx = product_image(Y8, 3, p, Y8[0], Y8[1])
+    assert (s_im, s_tot) == (12, 20)
+    Y16 = mu(16, p)
+    im16, tot16, mx16 = product_image(Y16, 6, p, Y16[0], Y16[1])
+    assert (im16, tot16, mx16) == (565, 3003, 47), (im16, tot16, mx16)
+    Y32 = mu(32, p)
+    im6, tot6, _mx6 = product_image(Y32, 6, p, Y32[0], Y32[1])
+    assert (im6, tot6) == (60014, 593775), (im6, tot6)
+    im8, tot8, _mx8 = product_image(Y32, 8, p, Y32[0], Y32[1])
+    assert (im8, tot8) == (65536, 5852925), (im8, tot8)
+    im10, tot10, _mx10 = product_image(Y32, 10, p, Y32[0], Y32[1])
+    assert (im10, tot10) == (65536, 30045015), (im10, tot10)
+    return im6, im8, im10
+
+
+def _dlog(target, p):
+    base = 3
+    exp = 0
+    for b in range(16):
+        half = (p - 1) // (1 << (b + 1))
+        if pow(target, half, p) != pow(base, (exp * half) % (p - 1), p):
+            exp += 1 << b
+    assert pow(base, exp, p) == target
+    return exp
+
+
+def _gcd(a, b):
+    while b:
+        a, b = b, a % b
+    return a
+
+
+def ambient_automorphisms(n, p):
+    """Möbius transformations preserving mu_n, found from every 3-point frame."""
+    Y = mu(n, p)
+    Yset = set(Y)
+    found = set()
+    for im in itertools.permutations(Y, 3):
+        A = []
+        for s, t in zip(Y[:3], im):
+            A.append([s % p, 1, (-t * s) % p, (-t) % p])
+        rank = 0
+        pivots = []
+        for col in range(4):
+            piv = next((i for i in range(rank, 3) if A[i][col] % p != 0), None)
+            if piv is None:
+                continue
+            A[rank], A[piv] = A[piv], A[rank]
+            inv = pow(A[rank][col], p - 2, p)
+            A[rank] = [(x * inv) % p for x in A[rank]]
+            for i in range(3):
+                if i != rank and A[i][col] % p != 0:
+                    fac = A[i][col]
+                    A[i] = [(A[i][j] - fac * A[rank][j]) % p for j in range(4)]
+            pivots.append(col)
+            rank += 1
+        free = [j for j in range(4) if j not in pivots]
+        if len(free) != 1:
+            continue
+        sol = [0, 0, 0, 0]
+        sol[free[0]] = 1
+        for i, col in enumerate(pivots):
+            sol[col] = (-A[i][free[0]]) % p
+        a, b, c, d = sol
+        if (a * d - b * c) % p == 0:
+            continue
+        perm = []
+        ok = True
+        for y in Y:
+            den = (c * y + d) % p
+            if den == 0:
+                ok = False
+                break
+            perm.append((a * y + b) * pow(den, p - 2, p) % p)
+        if ok and set(perm) == Yset:
+            found.add(tuple(perm))
+    zeta = Y[1]
+    predicted = set()
+    for k in range(n):
+        zk = pow(zeta, k, p)
+        predicted.add(tuple((zk * y) % p for y in Y))
+        predicted.add(tuple((zk * pow(y, p - 2, p)) % p for y in Y))
+    assert found == predicted
+    assert len(found) == 2 * n
+    return Y, zeta
+
+
+def chord_coincidence(n, q, p):
+    Y = mu(n, p)
+    zeta = Y[1]
+    images = []
+    reports = []
+    for k in range(1, n // 2 + 1):
+        alpha, beta = Y[0], Y[k]
+        feet = [y for y in Y if y not in (alpha, beta)]
+        f = {y: ((y - alpha) * pow((y - beta) % p, p - 2, p)) % p for y in feet}
+        assert len(set(f.values())) == n - 2
+        c = (alpha * pow(beta, p - 2, p)) % p
+        for y in feet:
+            gy = (alpha * beta * pow(y, p - 2, p)) % p
+            assert (f[gy] * f[y]) % p == c
+        groups = {}
+        for S in itertools.combinations(feet, q):
+            r = 1
+            for y in S:
+                r = r * f[y] % p
+            groups.setdefault(r, []).append(frozenset(S))
+        image = set(groups)
+        cq = pow(c, q, p)
+        assert image == {(cq * pow(r, p - 2, p)) % p for r in image}
+        syms = []
+        for kk in range(n):
+            zk = pow(zeta, kk, p)
+            for kind in (0, 1):
+                if kind == 0:
+                    perm = tuple((zk * y) % p for y in feet)
+                else:
+                    perm = tuple((zk * pow(y, p - 2, p)) % p for y in feet)
+                images_of_poles = {
+                    (zk * alpha) % p if kind == 0 else (zk * pow(alpha, p - 2, p)) % p,
+                    (zk * beta) % p if kind == 0 else (zk * pow(beta, p - 2, p)) % p,
+                }
+                moved = {
+                    (zk * y) % p if kind == 0 else (zk * pow(y, p - 2, p)) % p for y in feet
+                }
+                if images_of_poles == {alpha, beta} and moved == set(feet):
+                    syms.append(perm)
+        assert len(set(syms)) == (4 if beta == (-alpha) % p else 2)
+        sym_pairs = extra = 0
+        min_diff = None
+        for grp in groups.values():
+            for i in range(len(grp)):
+                for j in range(i + 1, len(grp)):
+                    A, B = grp[i], grp[j]
+                    diff = len(A ^ B)
+                    min_diff = diff if min_diff is None else min(min_diff, diff)
+                    related = False
+                    for perm in syms:
+                        mp = {feet[t]: perm[t] for t in range(len(feet))}
+                        if frozenset(mp[y] for y in A) == B:
+                            related = True
+                            break
+                    if related:
+                        sym_pairs += 1
+                    else:
+                        extra += 1
+        assert min_diff is None or min_diff >= 4
+        g = 0
+        for val in f.values():
+            g = _gcd(g, _dlog(val, p))
+        images.append(len(groups))
+        reports.append((len(groups), max(map(len, groups.values())), sym_pairs, extra, g, len(set(syms))))
+    return images, reports
+
+
+def symmetry_and_coincidence():
+    p = 65537
+    ambient_automorphisms(4, p)
+    ambient_automorphisms(8, p)
+    ambient_automorphisms(16, p)
+    im16, rep16 = chord_coincidence(16, 6, p)
+    assert im16 == [565, 914, 565, 654, 565, 914, 565, 242], im16
+    assert rep16[0] == (565, 47, 6, 17245, 1, 2), rep16[0]
+    assert rep16[7] == (242, 71, 1556, 39357, 2, 4), rep16[7]
+    assert all(row[4] == (1 if k % 2 else 2) for k, row in enumerate(rep16, start=1))
+    im8, rep8 = chord_coincidence(8, 3, p)
+    assert im8 == [12, 18, 12, 10], im8
+    assert rep8[0][2:] == (0, 10, 4, 2), rep8[0]
+    assert rep8[3][2:] == (2, 14, 8, 4), rep8[3]
+    Y = mu(32, p)
+    images32 = []
+    gcds = []
+    for k in range(1, 17):
+        alpha, beta = Y[0], Y[k]
+        feet = [y for y in Y if y not in (alpha, beta)]
+        im, total, _mx = product_image(Y, 6, p, alpha, beta)
+        assert total == 593775
+        images32.append(im)
+        g = 0
+        for y in feet:
+            val = ((y - alpha) * pow((y - beta) % p, p - 2, p)) % p
+            g = _gcd(g, _dlog(val, p))
+        gcds.append(g)
+    assert images32 == [
+        60014, 62188, 57270, 59134, 58201, 60886, 55292, 55200,
+        54850, 58066, 55474, 61878, 57662, 61274, 56129, 23300,
+    ], images32
+    assert gcds == [1] * 16
+    assert max(images32) == 62188 and min(images32) == 23300
+    return im16, images32
+
+
 def main():
     a5, m5, b5 = scan_prime(5, 11)
     a6, m6, b6 = scan_prime(6, 7)
@@ -223,6 +505,8 @@ def main():
     print("equality", (a5, m5, b5), (a6, m6, b6), (a7, m7, b7), "F8 attain", att8)
     print("radical kernels", eval_rank(3, 5), eval_rank(4, 5))
     print("hankel sizes", sorted(sizes), "witness pair", two_star_pair(witness, 6))
+    print("meeting images", meeting_derivative())
+    print("chord images", symmetry_and_coincidence()[0])
     print("the prize is not proved")
 
 
