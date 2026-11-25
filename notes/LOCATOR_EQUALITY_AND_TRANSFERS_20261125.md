@@ -267,7 +267,45 @@ The discriminant `Δ_N` is not a discriminant of the domain. Over `Z[1/M]` the g
 
 The prize is not proved.
 
-## 12. Status
+## 12. The window crops the axis; the prime splits the mirror planes
+
+The linear algebra at infinity and the linear algebra at `r` begin with the same character lines. The window and the prime then act on different parts of that decomposition.
+
+**The lines `[P]`.** Let `N = 2^{20}`. The scalar prime has `v_2(r − 1) = 32`, so `N` divides `r − 1`. The prime is odd, so `N` is invertible in `F_r`. Thus `X^N − 1` splits into distinct linear factors over `F_r`, and the group algebra of `μ_N` is the sum of the character lines `χ_ρ`. Over `C` the same polynomial splits into the same formal factors. Section 11 applies at `r`: the prime does not collapse a character line and does not collapse a smooth fibre.
+
+**The mirror `[P]`.** Complex conjugation sends `χ_ρ` to `χ_{−ρ}`. Off the two real characters `ρ ∈ {0, N/2}`, the two lines form a real plane. The place at infinity acts as the residue `−1`, and its Frobenius is this mirror. The prize prime acts as the residue `+1`: `r ≡ 1 (mod N)`, so the Frobenius of `r` fixes every point of `μ_N` and every character line stays a line over `F_r`. The dihedral mirror `z ↦ 1/z` remains a symmetry of the embedded domain. It is not the Frobenius. Reduction at `r` adds no identification between `χ_ρ` and `χ_{−ρ}`.
+
+Packet `ρ` is the span of `χ_{ρ + Mk}`. The mirror sends packet `ρ` to packet `M − ρ` and reverses the order of moments inside the packet, and it preserves packet `0`. Conjugation determines the value of a real word on packet `M − ρ` from its value on packet `ρ`. Over `F_r` the two packets are independent coordinates of the `M`-tuple in section 11.
+
+**The window is the mirror-equivariant crop `[P]`.** Write `a − 1 = q M + s` with `0 ≤ s < M`. Residue `ρ` is hit `q + 1` times when `ρ ≤ s` and `q` times when `ρ > s`. This hit vector equals its mirror for every residue if and only if `s = 0` or `s = M − 1`. In the first case only the axis is hit `q + 1` times. In the second every residue is hit `q + 1` times. If `0 < s < M − 1`, then residue `1` is hit `q + 1` times and residue `M − 1` is hit `q` times.
+
+At `a* = 8193` one has `s = 0` for both dyadic scales in the staircase: `M = 8192` gives `q = 1`, and `M = 4096` gives `q = 2`. The extra row sits on the unique packet fixed by the archimedean mirror, and every mirror pair of packets receives the same number of rows. A length with `0 < s < M − 1` would give `ρ` and `M − ρ` different numbers of rows. The prize length does not.
+
+On the quotient of `128` points, the moment forms of orders `0, …, h_ρ − 1` are independent: they are rows of a Vandermonde matrix on distinct points, and `h_ρ ≤ 2 ≤ 128`. The window cuts packet `0` to codimension `2` and every other packet to codimension `1`. The spaces of quotient functions the window does not read have dimensions `126` and `127`. At `M = 4096` the quotient has `256` points, and the same count gives dimensions `253` and `254`.
+
+Inside the axis packet the two kept moments are not a mirror pair. Moment `0` is fixed by `k ↦ −k`. Moment `1` is paired with moment `127`, and moment `127` lies outside the window. The extra row is the moment whose mirror partner the crop has removed.
+
+**The budget cuts between the same two integers `[T]`.** A count `σ` is under the budget when `σ · 2^{128} ≤ r`. The prime satisfies `2^{254} < r < 2^{255}`. Hence `σ = 2^{126}` is under the budget and `σ = 2^{127}` is over it. The `126`-count sits `log_2 r − 254` bits under the line and the `127`-count sits `255 − log_2 r` bits over it. Both gaps lie strictly between `0` and `1` and sum to `1`. Every prime of bit length `255` cuts the dyadic lattice in this same integer gap. The particular prime decides only the fraction.
+
+**The two uses of `126` are different readings `[X]`.** One is the dimension of the functions on the axis packet that the window does not see. The other is a cardinality of challenges. The identification of that unseen space with a set of challenges is not proved, and the coupled system of section 11 is not evaluated.
+
+**Where `r` adds linear relations `[P]`, gates `[T]`.** Let `n = 2^v` with `v ≥ 2`, write `h = n/2`, and let `ζ` be a primitive `n`-th root of unity. For `η = ζ^d`,
+
+`Σ_{k=0}^{n−1} η^k = n` if `η = 1` and `0` otherwise, and `Σ_{k=0}^{n−1} (−η)^k = n` if `η = −1` and `0` otherwise.
+
+The sum over odd `k` is half the difference, so `Σ_{g odd} ζ^{g d}` equals `h` when `n` divides `d`, equals `−h` when `d ≡ n/2 (mod n)`, and equals `0` otherwise. For a coefficient vector of length `h`, no two indices differ by `n/2`, and therefore
+
+`(1/h) Σ_{g odd} |Σ_{b < h} c_b ζ^{g b}|^2 = Σ_{b < h} |c_b|^2`.
+
+If a prime above `r` divides `α = Σ_{b < h} c_b ζ^b` and `2^v` divides `r − 1`, the field norm of `α` is at least `r`. The AM–GM inequality on the `h` embeddings yields `Σ |c_b|^2 ≥ r^{2/h}`.
+
+At the Planck quotient, `v = 7` and `h = 64`, and `r^{2/64}` lies strictly between `249` and `250`. Every vector with entries in `{−1, 0, +1}` has square-mass at most `64`, below the gate. A linear relation of that shape over `F_r` is already a linear relation over `Q(ζ_{128})`. At the sub-Planck quotient, `v = 8` and `h = 128`, the gate lies strictly between `15` and `16`. The inequality says nothing about a trit vector of mass `16` or more. Short sums on the Planck quotient keep the linear algebra of infinity. The sub-Planck packets are where a relation over `F_r` can fail to lift.
+
+The domain stays smooth at `r`. A relation the prime adds is a relation among the quotient functions `W_ρ`.
+
+The prize is not proved.
+
+## 13. Status
 
 | claim | tag |
 |---|---|
@@ -292,5 +330,10 @@ The prize is not proved.
 | a constant function on the fibre excites only frequency `0`; a point mass excites every frequency | `[P]` |
 | at `a* = 8193` the Planck window hits residue `0` twice and the others once; the sub-Planck window hits no residue once | `[P]` |
 | that isomorphism evaluates the coupled system | `[X]` aliasing, a second family, and a spread support are conditions on the same `M` functions, and the count is not evaluated |
+| `v_2(r − 1) = 32`, so the character lines of `μ_N` over `F_r` are the lines of `X^N − 1` over `C` | `[P]`, valuation `[T]` |
+| at `a* = 8193` the hit vector is mirror-symmetric, and the extra row lies on the axis packet `ρ = 0` | `[P]` |
+| the unread function spaces have dimensions `126` and `127`; the budget admits `2^{126}` and excludes `2^{127}` | `[T]` |
+| the unread dimension `126` is a count of challenges | `[X]` one is a kernel dimension and the other is a cardinality |
+| the Planck gate `r^{1/32}` lies between `249` and `250`, so a trit vector of mass `≤ 64` that vanishes in `F_r` already vanishes over `Q(ζ_{128})`; the sub-Planck gate lies between `15` and `16` | `[T]` |
 
 The prize is not proved.

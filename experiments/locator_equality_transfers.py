@@ -31,6 +31,11 @@ Claims checked here:
     on the fibre, including a point mass and a full fibre, is its M Fourier coordinates.
     A constant excites only frequency 0; a point mass excites every frequency.
     At a* = 8193 the hit vector is (2,1,...,1) for M = 8192 and (3,2,...,2) for M = 4096.
+[P] The scalar prime has v_2(r - 1) = 32, so X^N - 1 splits into distinct linear factors over F_r.
+    At a* = 8193 the hit vector is mirror-symmetric and the extra row is on residue 0.
+    The unread quotient spaces have dimensions 126 and 127. The budget admits 2^126 and excludes 2^127.
+[T] The odd geometric sum is h, -h, or 0. The Planck gate r^{1/32} lies between 249 and 250, and the
+    sub-Planck gate r^{1/64} lies between 15 and 16.
 The prize is not proved.
 """
 import itertools
@@ -556,6 +561,71 @@ def smooth_fibre():
     return planck[0], sub[0]
 
 
+def prime_unbalance():
+    """The window crop is mirror-symmetric; the prime cuts between 2^126 and 2^127."""
+    r = 0x73EDA753299D7D483339D80809A1D80553BDA402FFFE5BFEFFFFFFFF00000001
+    n_domain = 1 << 20
+    assert r.bit_length() == 255
+    assert ((r - 1) & -(r - 1)).bit_length() - 1 == 32
+    assert (r - 1) % n_domain == 0
+    assert (r - 1) % (1 << 33) != 0
+    assert (1 << 254) < r < (1 << 255)
+    assert 2 * r <= (1 << 256) < 3 * r
+
+    def mirror_symmetric(hits, modulus):
+        return all(hits[rho] == hits[-rho % modulus] for rho in range(modulus))
+
+    for modulus in range(2, 17):
+        for copies in (0, 1, 2):
+            axis = hit_vector(copies * modulus + 1, modulus)
+            full = hit_vector((copies + 1) * modulus, modulus)
+            broken = hit_vector(copies * modulus + 2, modulus)
+            assert mirror_symmetric(axis, modulus)
+            assert mirror_symmetric(full, modulus)
+            assert axis[0] == copies + 1
+            assert full[0] == copies + 1 and len(set(full)) == 1
+            if modulus > 2:
+                assert not mirror_symmetric(broken, modulus)
+
+    planck = hit_vector(8193, 8192)
+    sub = hit_vector(8193, 4096)
+    assert planck[0] == 2 and set(planck[1:]) == {1}
+    assert sub[0] == 3 and set(sub[1:]) == {2}
+    assert all(planck[rho] == planck[-rho % 8192] for rho in range(8192))
+    assert all(sub[rho] == sub[-rho % 4096] for rho in range(4096))
+    assert (128 - planck[0], 128 - planck[1]) == (126, 127)
+    assert (256 - sub[0], 256 - sub[1]) == (253, 254)
+
+    # odd geometric sums, and the squared-mass identity on vectors of length h
+    p = 65537
+    for v in (3, 4, 5):
+        n = 1 << v
+        h = n // 2
+        zeta = mu(n, p)[1]
+        for d in range(n):
+            acc = sum(pow(zeta, g * d, p) for g in range(1, n, 2)) % p
+            if d % n == 0:
+                expect = h % p
+            elif d % n == h:
+                expect = (-h) % p
+            else:
+                expect = 0
+            assert acc == expect, (v, d, acc, expect)
+        coeffs = [(b * b + 3 * b + 1) % p for b in range(h)]
+        mass = sum(c * c for c in coeffs) % p
+        quad = 0
+        for g in range(1, n, 2):
+            left = sum(coeffs[b] * pow(zeta, g * b, p) for b in range(h)) % p
+            right = sum(coeffs[b] * pow(zeta, (-g * b) % n, p) for b in range(h)) % p
+            quad = (quad + left * right) % p
+        assert quad == (h * mass) % p
+
+    assert 64 ** 64 < r * r < 250 ** 64
+    assert 249 ** 64 < r * r
+    assert 15 ** 128 < r * r < 16 ** 128
+    return 126, 127
+
+
 def main():
     a5, m5, b5 = scan_prime(5, 11)
     a6, m6, b6 = scan_prime(6, 7)
@@ -586,6 +656,7 @@ def main():
     print("meeting images", meeting_derivative())
     print("chord images", symmetry_and_coincidence()[0])
     print("smooth fibre", smooth_fibre())
+    print("prime unbalance", prime_unbalance())
     print("the prize is not proved")
 
 
