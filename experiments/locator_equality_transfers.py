@@ -111,6 +111,18 @@ Claims checked here:
     product of u+u^{-1}+1 over pairs of exact order 2^v equals -1 through
     conductor 2^16, and r ≡ 1+2^32 (mod 2^33). The fold-unit checks add a
     few seconds.
+[P] syn(u)^N = (1-u^3)^N / (1-u)^N, (1-u)^N (1+u)^N = (1-u^2)^N, and
+    (1-u^{-1})^N = (1-u)^N. The monic polynomial with roots 1+zeta+zeta^2
+    over primitive 2^k-th roots is Psi(X-1), Psi(Z) = Z^{2M} + U_M(Z) + 1,
+    M = 2^{k-2}. For s >= 2 the gcd of (Y^2+Y+1)^{2^s}-1 and Y^{2^s}-1
+    is (Y+1)(Y^2+1), and a prime q ≡ 1 mod 2^s divides the cofactor
+    resultant exactly when the Sylow has an exotic solution. The product
+    of 1+g over the N-th roots other than -1 equals N.
+[T] The cofactor resultants R_2 through R_5 match the factorisations in
+    section 21, R_6 is negative and has 2295 bits, the even doubling
+    equation on Z/16Z has four free values, F_65537 has the exotic
+    witness u = 3, and the forty Phi_12 primes below 2^50 have no exotic
+    solution. These checks add under a minute.
 The prize is not proved.
 """
 import itertools
@@ -2361,6 +2373,425 @@ def fold_unit():
     return -1
 
 
+def _trim(poly):
+    poly = list(poly)
+    while len(poly) > 1 and poly[-1] == 0:
+        poly.pop()
+    return poly
+
+
+def _poly_pow(base, exponent):
+    acc = [1]
+    step = list(base)
+    while exponent:
+        if exponent & 1:
+            out = [0] * (len(acc) + len(step) - 1)
+            for i, left in enumerate(acc):
+                for j, right in enumerate(step):
+                    out[i + j] += left * right
+            acc = out
+        exponent >>= 1
+        if exponent:
+            out = [0] * (2 * len(step) - 1)
+            for i, left in enumerate(step):
+                for j, right in enumerate(step):
+                    out[i + j] += left * right
+            step = out
+    return acc
+
+
+def _exact_div(poly, divisor):
+    poly = list(poly)
+    degree = len(poly) - len(divisor)
+    quot = [0] * (degree + 1)
+    for k in range(degree, -1, -1):
+        lead = poly[k + len(divisor) - 1] // divisor[-1]
+        quot[k] = lead
+        for i, coeff in enumerate(divisor):
+            poly[k + i] -= lead * coeff
+    assert all(coeff == 0 for coeff in poly)
+    return quot
+
+
+def _resultant(left, right):
+    from fractions import Fraction
+
+    first = _trim([Fraction(c) for c in left])
+    second = _trim([Fraction(c) for c in right])
+    extra = Fraction(1)
+    while True:
+        first = _trim(first)
+        second = _trim(second)
+        deg_a, deg_b = len(first) - 1, len(second) - 1
+        if deg_b > deg_a:
+            first, second = second, first
+            if deg_a * deg_b % 2:
+                extra = -extra
+            continue
+        if deg_b == 0:
+            value = extra * (second[0] ** deg_a)
+            assert value.denominator == 1
+            return int(value)
+        remainder = first[:]
+        while len(remainder) - 1 >= deg_b:
+            shift = len(remainder) - 1 - deg_b
+            lead = remainder[-1] / second[-1]
+            for i, coeff in enumerate(second):
+                remainder[i + shift] -= lead * coeff
+            remainder = _trim(remainder)
+            if len(remainder) == 1 and remainder[0] == 0:
+                return 0
+        deg_r = len(remainder) - 1
+        extra *= second[-1] ** (deg_a - deg_r)
+        if deg_a * deg_b % 2:
+            extra = -extra
+        first, second = second, remainder
+
+
+def _lucas_shifted(conductor_log):
+    half = 1 << (conductor_log - 2)
+    sequence = [1, 2]
+    length = 1
+    while length < half:
+        square = _poly_pow(sequence, 2)
+        monomial = [0] * (2 * length) + [2]
+        width = max(len(square), len(monomial))
+        square += [0] * (width - len(square))
+        monomial += [0] * (width - len(monomial))
+        sequence = [a - b for a, b in zip(square, monomial)]
+        length *= 2
+    psi = [0] * (2 * half + 1)
+    psi[0] = 1
+    psi[2 * half] = 1
+    for i, coeff in enumerate(sequence):
+        psi[i] += coeff
+    shifted = [0] * len(psi)
+    power = [1]
+    for coeff in psi:
+        for j, term in enumerate(power):
+            shifted[j] += coeff * term
+        nxt = [0] * (len(power) + 1)
+        for j, term in enumerate(power):
+            nxt[j] -= term
+            nxt[j + 1] += term
+        power = nxt
+    return _trim(shifted)
+
+
+def _orbit_poly(conductor_log):
+    degree = 1 << (conductor_log - 1)
+    modulus = 2 * degree
+
+    def place(target, exponent, scale=1):
+        exponent %= modulus
+        if exponent < degree:
+            target[exponent] += scale
+        else:
+            target[exponent - degree] -= scale
+
+    def mul(left, right):
+        red = [0] * degree
+        for i, x in enumerate(left):
+            if x == 0:
+                continue
+            for j, y in enumerate(right):
+                if y == 0:
+                    continue
+                index = i + j
+                if index < degree:
+                    red[index] += x * y
+                else:
+                    red[index - degree] -= x * y
+        return red
+
+    zero = [0] * degree
+    one = [1] + [0] * (degree - 1)
+    product = [one]
+    for odd in range(1, modulus, 2):
+        gamma = [0] * degree
+        place(gamma, 0, 1)
+        place(gamma, odd, 1)
+        place(gamma, 2 * odd, 1)
+        nxt = [zero[:] for _ in range(len(product) + 1)]
+        for i, coeff in enumerate(product):
+            nxt[i + 1] = [a + b for a, b in zip(nxt[i + 1], coeff)]
+            mixed = mul(coeff, gamma)
+            nxt[i] = [a - b for a, b in zip(nxt[i], mixed)]
+        product = nxt
+    integers = []
+    for coeff in product:
+        assert all(entry == 0 for entry in coeff[1:])
+        integers.append(coeff[0])
+    return _trim(integers)
+
+
+def _poly_gcd(left, right):
+    from fractions import Fraction
+
+    first = _trim([Fraction(c) for c in left])
+    second = _trim([Fraction(c) for c in right])
+    while not (len(second) == 1 and second[0] == 0):
+        first = _trim(first)
+        second = _trim(second)
+        if len(second) > len(first):
+            first, second = second, first
+            continue
+        deg_b = len(second) - 1
+        while len(first) - 1 >= deg_b and not (len(first) == 1 and first[0] == 0):
+            shift = len(first) - 1 - deg_b
+            lead = first[-1] / second[-1]
+            for i, coeff in enumerate(second):
+                first[i + shift] -= lead * coeff
+            first = _trim(first)
+        first, second = second, first
+    scale = first[-1]
+    return _trim([int(c / scale) for c in first])
+
+
+def _cofactor_resultant(level):
+    order = 1 << level
+    powered = _poly_pow([1, 1, 1], order)
+    powered[0] -= 1
+    quotient = _exact_div(powered, [1, 1, 1, 1])
+    assert _poly_gcd(quotient, [1, 1, 1, 1]) == [1]
+    assert _resultant(quotient, [1, 1, 1, 1]) == 5 * (1 << (3 * level - 4))
+    cyclotomic = [-1] + [0] * (order - 1) + [1]
+    return _resultant(quotient, cyclotomic)
+
+
+def syn_anti_prime():
+    """H-component identities, the Lucas polynomial, and the cofactor resultant.
+
+    The orbit comparison runs through conductor 2^6, the resultant through
+    conductor 2^6, and the Phi_12 census over the forty primes below 2^50.
+    Runs in under a minute.
+    """
+    assert _coeff_mul([1, 1, 1], [1, -1, 1]) == [1, 0, 1, 0, 1]
+    assert _lucas_shifted(2) == [1, 0, 1]
+    assert _lucas_shifted(3) == [1, -4, 8, -4, 1]
+    for conductor_log in range(2, 7):
+        assert _lucas_shifted(conductor_log) == _orbit_poly(conductor_log)
+        poly = _lucas_shifted(conductor_log)
+        derivative = [i * poly[i] for i in range(1, len(poly))]
+        assert _poly_gcd(poly, derivative) == [1]
+
+    # At order 2 the factor Y^2+1 does not divide the numerator.
+    square = _poly_pow([1, 1, 1], 2)
+    square[0] -= 1
+    try:
+        _exact_div(square, [1, 1, 1, 1])
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError("order 2 should keep a larger gcd")
+
+    for level in range(2, 7):
+        order = 1 << level
+        powered = _poly_pow([1, 1, 1], order)
+        powered[0] -= 1
+        quotient = _exact_div(powered, [1, 1, 1, 1])
+        real = 0
+        imag = 0
+        for degree, coeff in enumerate(quotient):
+            slot = degree % 4
+            if slot == 0:
+                real += coeff
+            elif slot == 1:
+                imag += coeff
+            elif slot == 2:
+                real -= coeff
+            else:
+                imag -= coeff
+        assert real == -(1 << (level - 2)) * 3
+        assert imag == -(1 << (level - 2))
+        assert sum((-1) ** k * quotient[k] for k in range(len(quotient))) == -(1 << (level - 1))
+
+    factors = {
+        2: {2: 4, 5: 2},
+        3: {2: 19, 3: 4, 5: 2, 41: 1},
+        4: {2: 52, 3: 4, 5: 2, 17: 13, 41: 1, 113: 2, 193: 1},
+        5: {
+            2: 121, 3: 4, 5: 2, 17: 13, 41: 1, 97: 8, 113: 2, 193: 5,
+            257: 4, 449: 2, 577: 4, 641: 6, 673: 2, 929: 2, 1217: 2,
+            2113: 2, 32993: 2, 21523361: 1,
+        },
+    }
+    previous = None
+    for level, factor in factors.items():
+        value = _cofactor_resultant(level)
+        assert value < 0
+        absolute = -value
+        for prime, exponent in factor.items():
+            absolute //= prime ** exponent
+        assert absolute == 1
+        assert _v2(-value) == 9 * (1 << (level - 1)) - 3 * level - 8
+        if previous is not None:
+            assert (-value) % (-previous) == 0
+            ratio = (-value) // (-previous)
+            odd = ratio
+            while odd % 2 == 0:
+                odd //= 2
+            assert odd > 1
+        previous = value
+    level_six = _cofactor_resultant(6)
+    assert level_six < 0 and (-level_six).bit_length() == 2295
+
+    # Even solutions of f(k)+f(k+8)=f(2k) on Z/16Z, values in Q.
+    from fractions import Fraction
+
+    width = 15
+    rows = []
+    for k in range(1, 8):
+        row = [Fraction(0)] * width
+        row[k - 1] += 1
+        row[(k + 8) % 16 - 1] += 1
+        row[(2 * k) % 16 - 1] -= 1
+        rows.append(row)
+    for k in range(1, 16):
+        row = [Fraction(0)] * width
+        row[k - 1] += 1
+        row[(16 - k) % 16 - 1] -= 1
+        rows.append(row)
+    rank = 0
+    for pivot_col in range(width):
+        source = None
+        for i in range(rank, len(rows)):
+            if rows[i][pivot_col] != 0:
+                source = i
+                break
+        if source is None:
+            continue
+        rows[rank], rows[source] = rows[source], rows[rank]
+        scale = rows[rank][pivot_col]
+        rows[rank] = [entry / scale for entry in rows[rank]]
+        for i, other in enumerate(rows):
+            if i != rank and other[pivot_col] != 0:
+                factor = other[pivot_col]
+                rows[i] = [a - factor * b for a, b in zip(other, rows[rank])]
+        rank += 1
+    assert width - rank == 4
+
+    prime = 241
+    order = 16
+    kappa = (prime - 1) // order
+    generator = pow(7, kappa, prime)
+    assert pow(generator, order // 2, prime) == prime - 1
+    element = generator
+    logs = {}
+    for k in range(1, order):
+        delta = pow((1 - element) % prime, order, prime)
+        logs[k] = delta
+        element = element * generator % prime
+    for k in range(1, 8):
+        assert logs[k] * logs[(k + 8) % order] % prime == logs[(2 * k) % order]
+        assert logs[k] == logs[(-k) % order]
+    element = generator
+    exotic = 0
+    for k in range(1, order):
+        syn = (1 + element + element * element) % prime
+        ratio = pow((1 - pow(element, 3, prime)) % prime, order, prime)
+        ratio = ratio * pow(pow((1 - element) % prime, order, prime), prime - 2, prime) % prime
+        assert pow(syn, order, prime) == ratio
+        if pow(syn, order, prime) == 1 and pow(element, 4, prime) != 1:
+            exotic += 1
+        element = element * generator % prime
+    assert exotic == 0
+    product = 1
+    element = generator
+    for _ in range(order):
+        if element != prime - 1:
+            product = product * ((1 + element) % prime) % prime
+        element = element * generator % prime
+    assert product == order % prime
+
+    field = 65537
+    witness = 3
+    value = (1 + witness + witness * witness) % field
+    assert value == 13
+    sylow = 1 << 16
+    assert pow(witness, sylow, field) == 1
+    assert pow(value, sylow, field) == 1
+    assert pow(witness, 4, field) != 1
+
+    scalar = 0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001
+    assert pow(2, 1 << 37, scalar) != 1
+    root = _sylow_generator(scalar, 32)
+    small = pow(root, 1 << (32 - 8), scalar)
+    product = 1
+    element = small
+    subgroup = 1 << 8
+    for _ in range(subgroup):
+        if element != scalar - 1:
+            product = product * ((1 + element) % scalar) % scalar
+        element = element * small % scalar
+    assert product == subgroup % scalar
+
+    def valuation(number):
+        power = 0
+        while number % 2 == 0:
+            number //= 2
+            power += 1
+        return power
+
+    def prime_p(number):
+        if number < 2:
+            return False
+        if number % 2 == 0:
+            return number == 2
+        d = 3
+        while d * d <= number:
+            if number % d == 0:
+                return False
+            d += 2
+        return True
+
+    expectation = 0.0
+    found = 0
+    for shift in range(2, 10):
+        odd = 1
+        while odd < 80:
+            parameter = -(1 << shift) * odd
+            candidate = parameter ** 4 - parameter * parameter + 1
+            odd += 2
+            if candidate.bit_length() > 50 or not prime_p(candidate):
+                continue
+            level = valuation(candidate - 1)
+            if level > 18:
+                continue
+            order_n = 1 << level
+            found += 1
+            expectation += (order_n * order_n) / candidate
+            base_root = None
+            for base in range(2, 40):
+                zeta = pow(base, (candidate - 1) // order_n, candidate)
+                if pow(zeta, order_n // 2, candidate) == candidate - 1:
+                    base_root = zeta
+                    break
+            assert base_root is not None
+            element = base_root
+            exotic = 0
+            distance = 0
+            for _ in range(order_n):
+                if element != 1:
+                    alpha = (1 + element + element * element) % candidate
+                    if pow(alpha, order_n, candidate) == 1 and pow(element, 4, candidate) != 1:
+                        exotic += 1
+                    if element != candidate - 1 and pow((1 + element) % candidate, order_n, candidate) == 1:
+                        distance += 1
+                element = element * base_root % candidate
+            assert exotic == 0 and distance == 0
+    assert found == 40 and 1.0 < expectation < 1.2
+    return -1
+
+
+def _v2(number):
+    power = 0
+    while number % 2 == 0:
+        number //= 2
+        power += 1
+    return power
+
+
 def main():
     a5, m5, b5 = scan_prime(5, 11)
     a6, m6, b6 = scan_prime(6, 7)
@@ -2400,6 +2831,7 @@ def main():
     print("trace line", trace_line())
     print("odd shift", odd_shift_parametric())
     print("fold unit", fold_unit())
+    print("syn anti", syn_anti_prime())
     print("the prize is not proved")
 
 

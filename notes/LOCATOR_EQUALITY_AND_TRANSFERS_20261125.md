@@ -772,7 +772,55 @@ The characteristic of a ring is the non-negative generator of the kernel of the 
 
 **Where the fold does not induct `[C]`.** Suppose `b = u + u^{−1} + 1` lies in `μ_{2^{32}}` and `u` has order `2^t` with `t ≥ 3`. The identity `b(b − 2) = u^2 + u^{−2} + 1` writes `b − 2` as the ratio at `u^2`, divided by `b`. The ratio at `u^2` is torsion only in the case the inductive hypothesis was meant to forbid, and a single torsion value whose double lies outside the Sylow satisfies the identity without producing a second torsion point. The distance-`2` equation `η − ξ = 2` on the Sylow is the special case in which both the value and its double are torsion. Section 17 settles that equation on `μ_{2^{20}}`: the only solution of `η + ξ = 2` is `1 + 1`, so the only solution of `η − ξ = 2` in that range is the excluded point `b = 1`. Past conductor `2^{20}` the distance remains open, and it does not cover a first torsion value at a higher order. The same holds for the odd shifts, whose complex zeros already lie on `b^{M/2} = 1` and whose scalar reductions are not reduced to `M = 4` off that fibre. The orders `2^{25}` through `2^{32}` remain open. A scalar root would be a second quotient value. The prize is not proved.
 
-## 21. Status
+## 21. The syn-anti norm
+
+The value `1 + u + u^2` and the value `1 - u` are the two binary splittings of the same octave. One is the kernel ratio. The other is the factor `1 + g` in the cyclotomic product. Each has an identity that is proved in every odd characteristic, and each leaves an odd part. The odd part is a resultant. It is not a power of `2`.
+
+**The H-component `[P]`.** Let the characteristic be odd and let `u` be a unit. Write `syn(u) = 1 + u + u^2` and `δ(u) = (1 - u)^N` with `N` a power of `2`, at least `4`, wherever the powers are defined. Then
+
+`syn(u)^N = δ(u^3) / δ(u)`, `δ(u) δ(-u) = δ(u^2)`, `δ(u^{-1}) = δ(u)`.
+
+The first holds for `u ≠ 1`, because `syn(u) = (1 - u^3)/(1 - u)` and a `2`-group has no element of order `3`. The second holds for `u^2 ≠ 1`, because `(1 - u)(1 + u) = 1 - u^2`. The third holds because `1 - u^{-1} = -u^{-1}(1 - u)` and `(-u^{-1})^N = 1`. So `syn(u)` is an `N`-th root of unity if and only if `δ(u^3) = δ(u)`. The doubling identity is the same shape as the product `(u^2 + u + 1)(u^2 - u + 1) = u^4 + u^2 + 1` of section 20, read on the linear factor `1 - u` instead of on `syn`. It constrains `δ`. An even solution of `f(k) + f(k + N/2) = f(2k)` on `ℤ/16ℤ \ {0}` has four free values, so the identity does not force `δ(u^3) = δ(u)`.
+
+**The Lucas polynomial `[P]`.** Let `k ≥ 2`, `M = 2^{k-2}`, and let `U_n(Z)` be the sequence `U_0 = 2`, `U_1 = 2Z + 1`, `U_n = (2Z + 1) U_{n-1} - Z^2 U_{n-2}`. Doubling is `U_{2n} = U_n^2 - 2 Z^{2n}`. Set
+
+`Ψ_k(Z) = Z^{2M} + U_M(Z) + 1`.
+
+Then `Ψ_k(X - 1)` is the monic polynomial `∏ (X - (1 + ζ + ζ^2))` over primitive `2^k`-th roots `ζ`. At `k = 2` it is `X^2 + 1`. At `k = 3` it is `X^4 - 4X^3 + 8X^2 - 4X + 1`.
+
+The proof is a resultant. A primitive `ζ` has square `ω = ζ^2` running over the roots of `T^M + 1 = 0`, which is `Φ_{2^{k-1}}`. The two values `ζ + ζ^2` and `-ζ + ζ^2` are the roots of `(Z - ω)^2 = ω`. Equivalently `ω` is a root of `T^2 - (2Z + 1)T + Z^2`. The resultant of `T^M + 1` and that quadratic equals `(ω_+^M + 1)(ω_-^M + 1)`, the swap of the two resultants has sign `+1`, and the power sums of `ω_±` are the sequence `U`. Each primitive `ζ` appears once. Through conductor `2^6` the polynomial is separable.
+
+**The prime part is the cofactor resultant `[P]`.** Section 20 shows that `1 + 2 cos(2π/2^v)` is not a root of unity for `v ≥ 3`. Since `1 + ζ + ζ^2 = ζ(1 + 2 cos θ)`, the same holds for it. For `N = 2^s` with `s ≥ 2`, the only common complex roots of `(Y^2 + Y + 1)^N - 1` and `Y^N - 1` are `Y = -1` and `Y = ±i`, and they are simple: the derivative `N(Y^2 + Y + 1)^{N-1}(2Y + 1)` is nonzero there. In `ℚ[Y]` the gcd is `(Y + 1)(Y^2 + 1)`. Let `Q_s` be the monic quotient in `ℤ[Y]`, and let `R_s` be the resultant of `Q_s` and `Y^N - 1`.
+
+The quotient is coprime to the excluded factor except at `2` and `5`. At a simple root, `Q_s` is the ratio of derivatives. That gives `Q_s(-1) = -2^{s-1}` and `Q_s(i) = 2^{s-2}(-3 - i)`, so
+
+`Res(Q_s, (Y + 1)(Y^2 + 1)) = 5 · 2^{3s - 4}`.
+
+Let `q` be a prime with `q ≡ 1 (mod 2^s)`, `s ≥ 2`, and `q ≠ 5`. Then `Y^N - 1` splits into distinct linear factors over `F_q`, and `Q_s` does not vanish at `Y = -1` or at `Y = ±i`. A common root of `Q_s` and `Y^N - 1` is therefore an exotic root in `F_q`. Hence `q` divides `R_s` if and only if `μ_{2^s}` in `F_q` contains a solution of `1 + u + u^2 ∈ μ_{2^s}` outside the excluded fibre. The scalar prime is such a prime for every `s ≤ 32`.
+
+**The odd part through conductor `64` `[T]`.** The resultants are negative, and
+
+`R_2 = -2^4 · 5^2`,
+
+`R_3 = -2^{19} · 3^4 · 5^2 · 41`,
+
+`R_4 = -2^{52} · 3^4 · 5^2 · 17^{13} · 41 · 113^2 · 193`,
+
+`R_5 = -2^{121} · 3^4 · 5^2 · 17^{13} · 41 · 97^8 · 113^2 · 193^5 · 257^4 · 449^2 · 577^4 · 641^6 · 673^2 · 929^2 · 1217^2 · 2113^2 · 32993^2 · 21523361`.
+
+Each ratio `R_s / R_{s-1}` for `3 ≤ s ≤ 5` is a positive integer, and the odd part of the ratio is greater than `1`. The `2`-adic valuation on this range is `9 · 2^{s-1} - 3s - 8`. At `s = 6` the resultant is negative and has `2295` bits. Each of the ratios through `s = 5` introduces an odd prime. The prime `65537` is the positive control in the other direction: in `F_{65537}` the residue `3` satisfies `1 + 3 + 3^2 = 13`, and both `3` and `13` lie in `μ_{2^{16}}`, with `3^4 ≠ 1`.
+
+**A product that is a power of `2` `[P]`.** Let a field contain the distinct `N`-th roots of unity, with `N` even and invertible. The quotient `(X^N - 1)/(X + 1)` evaluates at `X = -1` to the derivative `N(-1)^{N-1}`. The same evaluation is `(-1)^{N-1} ∏_{g ≠ -1} (1 + g)`. Therefore
+
+`∏_{g^N = 1, g ≠ -1} (1 + g) = N`.
+
+In the scalar field, `N = 2^{32}` and `2^{2^{37}} ≠ 1`. The integer `2^{32}` does not lie in the Sylow, so the factors `1 + g` do not all lie in the Sylow. The identity fixes their product and leaves each factor free.
+
+**A sample of the shape `Φ_{12}` `[T]`.** Every prime `p = Φ_{12}(-2^a · odd)` with `2 ≤ a ≤ 9`, `odd < 80`, and `p < 2^{50}`, forty primes, has Sylow valuation at most `18`. On each of them the census finds no exotic value of `1 + u + u^2` and no solution of `1 + u ∈ μ_{2^v}`. The sum of `N^2/p` over the forty primes is about `1.10`, and the largest term is about `1.06`, at `p = 241`. The count zero sits at the scale of the random model.
+
+**What remains open `[C]`.** For the scalar prime, an exotic solution of order dividing `2^s` exists if and only if `r` divides `R_s`. The factorisations through `s = 5` show that each ratio introduces an odd prime, and at `s = 6` the resultant has `2295` bits. The factorisations stop before `s = 25`. The doubling identity leaves a space of H-components, and the product of `1 + g` leaves each factor free. The orders `2^{25}` through `2^{32}` remain open. A scalar root would be a second quotient value. The prize is not proved.
+
+## 22. Status
 
 | claim | tag |
 |---|---|
@@ -866,5 +914,14 @@ The characteristic of a ring is the non-negative generator of the kernel of the 
 | `r ≡ 1 + 2^{32} (mod 2^{33})`, so Frobenius has order `2` on the real subfield of conductor `2^{33}` and the next radical does not lie in `F_r` | `[P]` |
 | both scalar images of `1 + √2` satisfy `x^{2^{32}} ≠ 1`, and the product of the kernel ratio over pairs equals `−1` through conductor `2^{16}` | `[T]` |
 | a torsion value of `u + u^{−1} + 1` at orders `2^{25}` through `2^{32}` | `[C]` the fold produces a second torsion point only when the doubled ratio is already torsion |
+| `syn(u)^N = δ(u^3)/δ(u)`, `δ(u) δ(-u) = δ(u^2)`, and `δ(u^{-1}) = δ(u)`, for `δ(u) = (1 - u)^N` | `[P]` |
+| an even solution of the doubling equation on `ℤ/16ℤ \ {0}` has four free values | `[T]` |
+| `Ψ_k(Z) = Z^{2M} + U_M(Z) + 1` equals `∏ (X - (1 + ζ + ζ^2))` over primitive `2^k`-th roots, and it is separable through conductor `2^6` | `[P]`, separable `[T]` |
+| for `s ≥ 2` the gcd of `(Y^2 + Y + 1)^{2^s} - 1` and `Y^{2^s} - 1` in `ℚ[Y]` is `(Y + 1)(Y^2 + 1)`, and `Res(Q_s, (Y + 1)(Y^2 + 1)) = 5 · 2^{3s - 4}`; a prime `q ≡ 1 (mod 2^s)`, `q ≠ 5`, divides the cofactor resultant if and only if `μ_{2^s}` in `F_q` has an exotic solution | `[P]` |
+| `R_2, …, R_5` factor as the prime powers in section 21, each ratio `R_s/R_{s-1}` has odd part greater than `1`, and `R_6` is negative of bit length `2295` | `[T]` |
+| `∏_{g ≠ -1} (1 + g) = N` on the distinct `N`-th roots, and `2^{2^{37}} ≠ 1` in the scalar field | `[P]`, the power `[T]` |
+| in `F_{65537}` the residue `3` gives `1 + 3 + 9 = 13`, with both factors in `μ_{2^{16}}` and `3^4 ≠ 1` | `[T]` |
+| the forty primes `Φ_{12}(-2^a · odd)` below `2^{50}` in the stated range have no exotic solution and no solution of `1 + u ∈ μ_{2^v}`; the sum of `N^2/p` is about `1.10` | `[T]` |
+| the scalar prime divides `R_s` for some `s` from `25` to `32` | `[C]` |
 
 The prize is not proved.
