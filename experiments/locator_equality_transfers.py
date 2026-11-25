@@ -1,8 +1,9 @@
 """Equality case and transfers for the degree-d locator theorem.
 
 Companion to notes/LOCATOR_EQUALITY_AND_TRANSFERS_20261125.md.
-Runtime about 6 minutes. The new cost is the mirror-line census through
-C(29, 14) and C(61, 6).
+Runtime about 9 minutes. The new cost is the scalar census of
+u + u^{-1} + 1 through mu_{2^24}, about three minutes, on top of the
+mirror-line census through C(29, 14) and C(61, 6).
 
 Claims checked here:
 [P]/[T] Every nonzero polynomial of total degree <= 2 in (e1, e2) whose zero set on the
@@ -52,6 +53,33 @@ Claims checked here:
     Vandermonde on a support has full rank.
 [T] 2^124 <= C(128, 64) < 2^125 and C(128, 64) * 2^128 < r. The two-star
     C(256, 126) - C(254, 126) lies strictly between 2^251 and 2^252 and over the budget.
+[P] x^s Lambda = A + x^M B with B monic of degree s - 1, and
+    x^s Lambda - (A + beta B) = (x^M - beta) B. A root of Lambda lies on the output
+    iff B vanishes there or the root's M-th power equals beta.
+[P] A pure kernel reproduces at its own fibre for every shift, and the shift is
+    transverse iff s is odd. An antipodal omission, s odd, splits as the kept fibre
+    plus the mirror alpha^2/delta. An antipodal omission, s even, reproduces and
+    is not transverse.
+[T] On mu_8, mu_16 at folds 4 and 8, every transverse shift has at most one beta
+    whose output splits, and every split output meets the input. The transverse
+    splits are odd pure kernels, odd antipodal mirrors, and one even mirror family.
+    Odd antipodal slots have exactly one split beta. The mirror quadric for a
+    non-antipodal pair is empty on these horizons and nonempty on mu_128.
+[T] In the scalar field every vanishing sum of 4 or of 8 elements of mu_64 is a
+    union of antipodal pairs. In F_65537 the element 2 has order 32, so that model
+    field has the relation 1 + 1 + (-2) = 0.
+[P] For the shift by one place, the singleton cofactor is a scalar times
+    T(u) = sum_{k<M-1} u^k - sum_{j=1}^{M/2-1} b^j u^{M-1-2j}, with
+    S = -(u-1)(u^2-b) T, and T has no root on u^M = 1 when b^{M/2} != 1.
+    The halves satisfy T(u)T(-u) = E(y)^2 - y O(y)^2.
+[P] For M = 4 the folded signatures of u + u^{-1} + 1 - b are the thirteen
+    shapes below. Square-mass 2, the monomials ±2 and 4, and the coefficient-3
+    shapes do not vanish in the scalar field. Square-mass 4 and 6 lie under the
+    sub-Planck gate, so they do not vanish on mu_256.
+[T] In the scalar field, u + u^{-1} + 1 lies in mu_{2^32} for u in mu_{2^24}
+    only at the two elements of order 4 and at u = -1. The loop takes about
+    three minutes. The same count holds for the sum of two roots equal to 2
+    on mu_{2^20}: only 1 + 1.
 The prize is not proved.
 """
 import itertools
@@ -1135,6 +1163,583 @@ def faithful_transport():
     return layer.bit_length() - 1, star.bit_length() - 1
 
 
+def _locator(support, p):
+    coef = [1]
+    for r in support:
+        nxt = [0] * (len(coef) + 1)
+        for k, a in enumerate(coef):
+            nxt[k] = (nxt[k] - r * a) % p
+            nxt[k + 1] = (nxt[k + 1] + a) % p
+        coef = nxt
+    return coef
+
+
+def _horner(poly, x, p):
+    y = 0
+    for c in reversed(poly):
+        y = (y * x + c) % p
+    return y
+
+
+def _slices(lam, s, M):
+    """Low piece A and high piece B of x^s Lambda, both degree < M."""
+    A = [0] * M
+    B = [0] * M
+    for k in range(M - s):
+        A[k + s] = lam[k]
+    for k in range(M - s, M):
+        B[k - (M - s)] = lam[k]
+    return A, B
+
+
+def _roots_on(poly, group, p):
+    return [r for r in group if _horner(poly, r, p) == 0]
+
+
+def parametric_shift():
+    """Division identity, the odd-shift mirror, and the transverse census.
+
+    Runtime a few seconds in F_65537, plus the length-8 pairing check in the
+    scalar field (about two seconds).
+    """
+    p = 65537
+    r_scalar = 0x73EDA753299D7D483339D80809A1D80553BDA402FFFE5BFEFFFFFFFF00000001
+
+    def group(n):
+        zeta = pow(3, (p - 1) // n, p)
+        return [pow(zeta, i, p) for i in range(n)]
+
+    # --- identity and root criterion, every degree-(M-1) locator on mu_16 ---
+    G = group(16)
+    M = 4
+    for comb in itertools.combinations(range(16), M - 1):
+        lam = _locator([G[i] for i in comb], p)
+        assert lam[-1] % p == 1
+        for s in range(1, M):
+            A, B = _slices(lam, s, M)
+            assert B[s - 1] % p == 1 and all(B[j] % p == 0 for j in range(s, M))
+            for beta in (0, 1, G[1]):
+                L = [(A[j] + beta * B[j]) % p for j in range(M)]
+                assert L[-1] % p == lam[M - 1 - s] % p
+                # x^s Lambda - L = (x^M - beta) B, compared through degree M + s - 1
+                left = [0] * (M + s)
+                for k, a in enumerate(lam):
+                    left[k + s] = a % p
+                for j in range(M):
+                    left[j] = (left[j] - L[j]) % p
+                right = [0] * (M + s)
+                for j in range(s):
+                    right[j] = (-beta * B[j]) % p
+                    right[j + M] = B[j] % p
+                assert left == right
+            for rho in (G[i] for i in comb):
+                for beta in (0, 1, pow(rho, M, p), G[3]):
+                    L = [(A[j] + beta * B[j]) % p for j in range(M)]
+                    assert _horner(L, rho, p) == ((beta - pow(rho, M, p)) * _horner(B, rho, p)) % p
+
+    # --- pure kernel: reproduction for every s, transverse iff s is odd ---
+    pure_beta_counts = {}
+    for n, M in ((16, 4), (16, 8), (32, 8)):
+        G = group(n)
+        fibre = [x for x in G if pow(x, M, p) == 1]
+        alpha = fibre[0]
+        lam = _locator([x for x in fibre if x != alpha], p)
+        beta0 = pow(alpha, M, p)
+        images = set(pow(x, M, p) for x in G)
+        for s in range(1, M):
+            A, B = _slices(lam, s, M)
+            L = [(A[j] + beta0 * B[j]) % p for j in range(M)]
+            scale = pow(alpha, s, p)
+            assert L == [(scale * lam[j]) % p for j in range(M)]
+            transverse = all(_horner(B, rho, p) != 0 for rho in fibre if rho != alpha)
+            assert transverse == (s % 2 == 1)
+            goods = []
+            for beta in images:
+                poly = [(A[j] + beta * B[j]) % p for j in range(M)]
+                if poly[-1] % p == 0:
+                    continue
+                if len(_roots_on(poly, G, p)) == M - 1:
+                    goods.append(beta)
+            pure_beta_counts[(n, M, s)] = len(goods)
+            if s % 2 == 1 or (n, M) == (16, 8):
+                assert goods == [beta0]
+
+    # Even escapes with three betas: s = 2 on a 4-point quotient, and s = 4 at (32, 8).
+    assert pure_beta_counts[(16, 4, 2)] == 3
+    assert pure_beta_counts[(32, 8, 4)] == 3
+    assert all(pure_beta_counts[(32, 8, s)] == 1 for s in (1, 2, 3, 5, 6, 7))
+
+    # --- antipodal omission ---
+    def antipodal_check(n, M):
+        G = group(n)
+        odd_one = 0
+        even_repro = 0
+        even_multi = 0
+        for beta0 in set(pow(x, M, p) for x in G):
+            fibre = [x for x in G if pow(x, M, p) == beta0]
+            images = set(pow(x, M, p) for x in G)
+            # one antipodal pair per point: {-alpha} is the partner, so pairs are unordered
+            seen = set()
+            for alpha in fibre:
+                gamma = (-alpha) % p
+                pair = frozenset((alpha, gamma))
+                if pair in seen:
+                    continue
+                seen.add(pair)
+                kept = [x for x in fibre if x not in pair]
+                for delta in G:
+                    if pow(delta, M, p) == beta0:
+                        continue
+                    lam = _locator(kept + [delta], p)
+                    # closed form of the coefficients
+                    for j in range(M):
+                        if j % 2 == 1:
+                            expect = pow(alpha, M - 1 - j, p)
+                        else:
+                            expect = (-delta * pow(alpha, M - 2 - j, p)) % p
+                        assert lam[j] % p == expect
+                    for s in range(1, M):
+                        A, B = _slices(lam, s, M)
+                        poly = [(A[j] + beta0 * B[j]) % p for j in range(M)]
+                        lead = poly[-1] % p
+                        assert lead != 0
+                        rs = _roots_on(poly, G, p)
+                        assert len(rs) == M - 1
+                        if s % 2 == 1:
+                            mirror = (alpha * alpha % p) * pow(delta, p - 2, p) % p
+                            assert set(rs) == set(kept) | {mirror}
+                            assert all(_horner(B, rho, p) != 0 for rho in kept + [delta])
+                            # singleton fibre
+                            b1 = pow(delta, M, p)
+                            poly1 = [(A[j] + b1 * B[j]) % p for j in range(M)]
+                            assert len(_roots_on(poly1, G, p)) == 1
+                            # exactly one split beta among the quotient
+                            goods = 0
+                            for beta in images:
+                                out = [(A[j] + beta * B[j]) % p for j in range(M)]
+                                if out[-1] % p == 0:
+                                    continue
+                                if len(_roots_on(out, G, p)) == M - 1:
+                                    goods += 1
+                            assert goods == 1
+                            odd_one += 1
+                        else:
+                            scale = pow(alpha, s, p)
+                            assert poly == [(scale * lam[j]) % p for j in range(M)]
+                            assert _horner(B, delta, p) == 0
+                            even_repro += 1
+                            goods = 0
+                            for beta in images:
+                                out = [(A[j] + beta * B[j]) % p for j in range(M)]
+                                if out[-1] % p == 0:
+                                    continue
+                                if len(_roots_on(out, G, p)) == M - 1:
+                                    goods += 1
+                            if goods > 1:
+                                even_multi += 1
+        return odd_one, even_repro, even_multi
+
+    # (16, 4): 4 fibres, 2 antipodal pairs each, 12 external singletons.
+    # Odd shifts 1 and 3: 192 slots, each with one beta. Even shift 2: 96 slots.
+    odd4, even4, multi4 = antipodal_check(16, 4)
+    assert odd4 == 192 and even4 == 96 and multi4 == 96
+    odd8, even8, multi8 = antipodal_check(16, 8)
+    # fibres 2, pairs per fibre 4, external 8, odd shifts 4: 2*4*8*4 = 256
+    # even shifts 3: 2*4*8*3 = 192, and every even slot had exactly one beta
+    assert odd8 == 256 and even8 == 192 and multi8 == 0
+
+    # --- transverse census of every degree-(M-1) locator ---
+    expected = {
+        (8, 4): {
+            (1, 2, 2, 2, 2): 16,
+            (1, 3, 3, 1, 1): 8,
+            (2, 2, 2, 2, 2): 16,
+            (3, 2, 2, 2, 2): 16,
+            (3, 3, 3, 1, 1): 8,
+        },
+        (16, 4): {
+            (1, 2, 2, 2, 2): 96,
+            (1, 3, 3, 1, 1): 16,
+            (2, 2, 2, 2, 2): 32,
+            (3, 2, 2, 2, 2): 96,
+            (3, 3, 3, 1, 1): 16,
+        },
+        (16, 8): {
+            (1, 6, 6, 2, 2): 64,
+            (1, 7, 7, 1, 1): 16,
+            (3, 6, 6, 2, 2): 64,
+            (3, 7, 7, 1, 1): 16,
+            (4, 6, 6, 2, 2): 64,
+            (5, 6, 6, 2, 2): 64,
+            (5, 7, 7, 1, 1): 16,
+            (7, 6, 6, 2, 2): 64,
+            (7, 7, 7, 1, 1): 16,
+        },
+    }
+    multi_nontrans = {}
+    for n, M in ((8, 4), (16, 4), (16, 8)):
+        G = group(n)
+        images = list(set(pow(x, M, p) for x in G))
+        kind = {}
+        multi_t = 0
+        multi_n = 0
+        miss = 0
+        odd_not_antipodal = 0
+        for comb in itertools.combinations(range(n), M - 1):
+            S = [G[i] for i in comb]
+            lam = _locator(S, p)
+            Sset = set(S)
+            fib = {}
+            for x in S:
+                y = pow(x, M, p)
+                fib[y] = fib.get(y, 0) + 1
+            for s in range(1, M):
+                A, B = _slices(lam, s, M)
+                transverse = all(_horner(B, rho, p) != 0 for rho in S)
+                goods = []
+                for beta in images:
+                    poly = [(A[j] + beta * B[j]) % p for j in range(M)]
+                    if poly[-1] % p == 0:
+                        continue
+                    rs = _roots_on(poly, G, p)
+                    if len(rs) != M - 1:
+                        continue
+                    goods.append((beta, rs))
+                if transverse and len(goods) > 1:
+                    multi_t += 1
+                if (not transverse) and len(goods) > 1:
+                    multi_n += 1
+                for beta, rs in goods:
+                    shared = [x for x in rs if x in Sset]
+                    if not shared:
+                        miss += 1
+                    if not transverse:
+                        continue
+                    out_fib = len(set(pow(x, M, p) for x in rs))
+                    key = (s, len(shared), fib[beta], len(fib), out_fib)
+                    kind[key] = kind.get(key, 0) + 1
+                    if s % 2 == 1 and fib[beta] == M - 2:
+                        omitted = [x for x in G if pow(x, M, p) == beta and x not in Sset]
+                        assert len(omitted) == 2
+                        assert omitted[0] == (-omitted[1]) % p
+                    if s % 2 == 1 and len(fib) == 2 and fib[beta] != M - 2 and fib[beta] != M - 1:
+                        odd_not_antipodal += 1
+                    if len(shared) == M - 2:
+                        omitted = [x for x in G if pow(x, M, p) == beta and x not in Sset]
+                        single = [x for x in S if pow(x, M, p) != beta]
+                        assert len(omitted) == 2 and len(single) == 1
+                        mirror = (-omitted[0] * omitted[1] % p) * pow(single[0], p - 2, p) % p
+                        extra = [x for x in rs if x not in Sset]
+                        assert extra == [mirror]
+        assert kind == expected[(n, M)]
+        assert multi_t == 0 and miss == 0 and odd_not_antipodal == 0
+        multi_nontrans[(n, M)] = multi_n
+    assert multi_nontrans == {(8, 4): 16, (16, 4): 112, (16, 8): 224}
+
+    # --- the mirror quadric is empty at the census horizons and nonempty at 128 ---
+    def mirror_solutions(n, M):
+        """Odd-shift solutions on the fibre of 1 with a non-antipodal omitted pair
+        and the singleton off the fibre. Returns (solutions, how many fully split)."""
+        G = group(n)
+        square_roots = {}
+        for x in G:
+            square_roots.setdefault(pow(x, 2, p), []).append(x)
+        fibre = [x for x in G if pow(x, M, p) == 1]
+        solutions = 0
+        splits = 0
+        for a, g in itertools.combinations(fibre, 2):
+            if g == (-a) % p:
+                continue
+            for s in range(1, M, 2):
+                den = (pow(a, s - 1, p) - pow(g, s - 1, p)) % p
+                num = (pow(a, s + 1, p) - pow(g, s + 1, p)) % p
+                if den == 0:
+                    continue
+                ratio = num * pow(den, p - 2, p) % p
+                for delta in square_roots.get(ratio, []):
+                    if pow(delta, M, p) == 1:
+                        continue
+                    solutions += 1
+                    kept = [x for x in fibre if x != a and x != g]
+                    lam = _locator(kept + [delta], p)
+                    A, B = _slices(lam, s, M)
+                    beta = 1  # fibre of 1
+                    poly = [(A[j] + beta * B[j]) % p for j in range(M)]
+                    if poly[-1] % p == 0:
+                        continue
+                    if len(_roots_on(poly, G, p)) == M - 1:
+                        mirror = (-a * g % p) * pow(delta, p - 2, p) % p
+                        assert _horner(poly, mirror, p) == 0
+                        splits += 1
+        return solutions, splits
+
+    for n, M in ((16, 4), (16, 8), (32, 8), (32, 16), (64, 16), (64, 32)):
+        assert mirror_solutions(n, M) == (0, 0)
+    # Verifying every solution at conductor 128 is a few million field operations.
+    sol32, split32 = mirror_solutions(128, 32)
+    sol64, split64 = mirror_solutions(128, 64)
+    assert (sol32, split32) == (1024, 1024)
+    assert (sol64, split64) == (5120, 5120)
+
+    # --- reduction of the antipodal relation at the scalar prime, small lengths ---
+    assert pow(2, 32, p) == 1 and pow(2, 16, p) != 1
+    assert pow(2, 1 << 32, r_scalar) != 1
+    zeta = pow(5, (r_scalar - 1) >> 6, r_scalar)  # order 64
+    R = [pow(zeta, i, r_scalar) for i in range(64)]
+    index = {R[i]: i for i in range(64)}
+
+    def paired(mult):
+        cnt = {}
+        for t in mult:
+            cnt[t] = cnt.get(t, 0) + 1
+        seen = set()
+        for t, c in cnt.items():
+            if t in seen:
+                continue
+            ap = (t + 32) % 64
+            if cnt.get(ap, 0) != c:
+                return False
+            seen.add(t)
+            seen.add(ap)
+        return True
+
+    # length 4
+    for i in range(64):
+        for j in range(i, 64):
+            for k in range(j, 64):
+                need = (-(R[i] + R[j] + R[k])) % r_scalar
+                if need not in index:
+                    continue
+                ell = index[need]
+                if ell < k:
+                    continue
+                assert paired((i, j, k, ell))
+    # length 8, as a pair of nondecreasing 4-multisets
+    buckets = {}
+    for i in range(64):
+        for j in range(i, 64):
+            for k in range(j, 64):
+                acc = (R[i] + R[j] + R[k]) % r_scalar
+                for ell in range(k, 64):
+                    buckets.setdefault((acc + R[ell]) % r_scalar, []).append((i, j, k, ell))
+    for s, lst in buckets.items():
+        neg = (-s) % r_scalar
+        if neg not in buckets or neg < s:
+            continue
+        for a in lst:
+            for b in buckets[neg]:
+                if s == neg and b < a:
+                    continue
+                assert paired(a + b)
+
+    return pure_beta_counts[(16, 4, 1)], multi_nontrans[(16, 8)], (sol32, sol64)
+
+
+_FOLD_SIGNATURES = {
+    (),
+    (2,),
+    (-2,),
+    (4,),
+    (-1, 1),
+    (1, 1),
+    (-1, -1),
+    (-1, 3),
+    (1, 3),
+    (-1, -1, 1, 1),
+    (-1, 1, 1, 1),
+    (-2, 1, 1),
+    (-1, 1, 2),
+}
+
+
+def _poly_term(poly, du, db, coeff):
+    key = (du, db)
+    poly[key] = poly.get(key, 0) + coeff
+    if poly[key] == 0:
+        del poly[key]
+
+
+def _poly_mul(left, right):
+    out = {}
+    for (du, db), coeff in left.items():
+        for (eu, eb), other in right.items():
+            _poly_term(out, du + eu, db + eb, coeff * other)
+    return out
+
+
+def _poly_sub(left, right):
+    out = dict(left)
+    for key, coeff in right.items():
+        _poly_term(out, key[0], key[1], -coeff)
+    return out
+
+
+def _lane_polynomial(M):
+    """T as an element of Z[b][u], keyed by (degree in u, degree in b)."""
+    poly = {}
+    for k in range(M - 1):
+        _poly_term(poly, k, 0, 1)
+    for j in range(1, M // 2):
+        _poly_term(poly, M - 1 - 2 * j, j, -1)
+    return poly
+
+
+def _fold_signatures(level):
+    n = 1 << level
+    half = n >> 1
+    found = set()
+    for x in range(n):
+        for y in range(n):
+            acc = {}
+            for exp, sign in (
+                (x & (n - 1), 1),
+                ((-x) & (n - 1), 1),
+                (0, 1),
+                (y & (n - 1), -1),
+            ):
+                if exp >= half:
+                    exp -= half
+                    sign = -sign
+                acc[exp] = acc.get(exp, 0) + sign
+            found.add(tuple(sorted(val for val in acc.values() if val)))
+    return found
+
+
+def butterfly_cofactor():
+    """The s = 1 cofactor, its folded signatures, and the scalar census.
+
+    The identity is exact in Z[b][u]. The census through mu_{2^24} is the
+    three-minute loop; the sum-of-two-roots check stops at mu_{2^20}.
+    """
+    scalar = 0x73EDA753299D7D483339D80809A1D80553BDA402FFFE5BFEFFFFFFFF00000001
+    one = {(0, 0): 1}
+    u_var = {(1, 0): 1}
+    u_minus_1 = {(1, 0): 1, (0, 0): -1}
+    u2_minus_b = {(2, 0): 1, (0, 1): -1}
+
+    for M in (2, 4, 8, 16, 32):
+        tee = _lane_polynomial(M)
+        cleared = _poly_mul(_poly_mul(u_minus_1, u2_minus_b), tee)
+        u_M = {(M, 0): 1}
+        b_power = {(0, M // 2): 1}
+        ess = _poly_sub(
+            _poly_mul(_poly_mul(u_var, u_minus_1), _poly_sub(u_M, b_power)),
+            _poly_mul(_poly_sub(u_M, one), u2_minus_b),
+        )
+        assert _poly_sub(ess, {k: -v for k, v in cleared.items()}) == {}
+
+    # M = 4 is the quadratic u^2 + (1 - b) u + 1.
+    assert _lane_polynomial(4) == {(0, 0): 1, (1, 0): 1, (1, 1): -1, (2, 0): 1}
+
+    # On the fibre u^M = 1 the closed value is nonzero when b^{M/2} != 1.
+    mod = 65537
+    zeta = pow(3, (mod - 1) // 64, mod)
+    for M in (2, 4, 8, 16):
+        for t in range(1, M):
+            u = pow(zeta, (64 // M) * t, mod)
+            assert pow(u, M, mod) == 1 and u != 1
+            for b in (zeta, pow(zeta, 3, mod)):
+                if pow(b, M // 2, mod) == 1:
+                    continue
+                value = 0
+                power = 1
+                for k in range(M - 1):
+                    value = (value + power) % mod
+                    power = power * u % mod
+                for j in range(1, M // 2):
+                    value = (value - pow(b, j, mod) * pow(u, M - 1 - 2 * j, mod)) % mod
+                tee = value
+                closed = u * (pow(b, M // 2, mod) - 1) % mod
+                closed = closed * pow((u * u - b) % mod, mod - 2, mod) % mod
+                assert tee == closed and tee != 0
+
+    # The cofactor of an explicit antipodal locator is the scalar multiple of T.
+    p = 65537
+    root = pow(3, (p - 1) // 32, p)
+    M = 8
+    alpha = root
+    delta = pow(root, 3, p)
+    assert pow(alpha, M, p) != pow(delta, M, p)
+    step = pow(root, 32 // M, p)
+    fibre = [alpha * pow(step, k, p) % p for k in range(M)]
+    assert len(set(pow(z, M, p) for z in fibre)) == 1
+    kept = [z for z in fibre if z != alpha and z != (-alpha) % p]
+    lam = _locator(kept + [delta], p)
+    A, B = _slices(lam, 1, M)
+    assert B[0] % p == 1 and all(B[j] % p == 0 for j in range(1, M))
+    beta = pow(delta, M, p)
+    ell = [(A[j] + beta * B[j]) % p for j in range(M)]
+    # L(delta) = 0, and L(x) = (x - delta) C(x). Compare C(delta u) with -delta^{M-1} T(u).
+    assert _horner(ell, delta, p) == 0
+    scale = pow(delta, M - 1, p)
+    b = pow(alpha * pow(delta, p - 2, p) % p, 2, p)
+    for u in (2, 3, root, pow(root, 5, p)):
+        tee = 0
+        power = 1
+        for k in range(M - 1):
+            tee = (tee + power) % p
+            power = power * u % p
+        for j in range(1, M // 2):
+            tee = (tee - pow(b, j, p) * pow(u, M - 1 - 2 * j, p)) % p
+        expect = (-scale * tee) % p
+        assert _horner(ell, delta * u % p, p) == ((delta * u - delta) % p) * expect % p
+
+    assert _fold_signatures(4) == _FOLD_SIGNATURES
+    assert _fold_signatures(6) == _FOLD_SIGNATURES
+    assert _fold_signatures(8) == _FOLD_SIGNATURES
+
+    assert pow(3, 1 << 32, scalar) != 1
+    assert pow((-3) % scalar, 1 << 32, scalar) != 1
+    assert 10**64 < scalar
+    assert 15**64 < scalar < 16**64
+
+    generator = pow(5, (scalar - 1) >> 32, scalar)
+    inverse = pow(generator, scalar - 2, scalar)
+
+    def membership_counts(bits):
+        step = pow(generator, 1 << (32 - bits), scalar)
+        step_inv = pow(inverse, 1 << (32 - bits), scalar)
+        u = 1
+        inv = 1
+        hits = 0
+        excluded = 0
+        for _ in range(1 << bits):
+            value = (u + inv + 1) % scalar
+            power = value
+            for _square in range(32):
+                power = power * power % scalar
+            if power == 1:
+                if pow(value, 2, scalar) == 1:
+                    excluded += 1
+                else:
+                    hits += 1
+            u = u * step % scalar
+            inv = inv * step_inv % scalar
+        return hits, excluded
+
+    assert membership_counts(8) == (0, 3)
+    assert membership_counts(16) == (0, 3)
+    assert membership_counts(20) == (0, 3)
+    # The level-24 count is the same loop run to the top of the checked range.
+    assert membership_counts(24) == (0, 3)
+
+    # eta + xi = 2 on mu_{2^20}: only the double root 1.
+    step = pow(generator, 1 << (32 - 20), scalar)
+    w = 1
+    sums = []
+    for i in range(1 << 20):
+        value = (2 * w - 1) % scalar
+        power = value
+        for _square in range(32):
+            power = power * power % scalar
+        if power == 1:
+            sums.append(i)
+        w = w * step % scalar
+    assert sums == [0]
+
+    return membership_counts(8)
+
+
 def main():
     a5, m5, b5 = scan_prime(5, 11)
     a6, m6, b6 = scan_prime(6, 7)
@@ -1169,6 +1774,8 @@ def main():
     print("mirror line", smooth_quotient_line())
     print("planck scale", planck_scale())
     print("faithful transport", faithful_transport())
+    print("parametric shift", parametric_shift())
+    print("butterfly cofactor", butterfly_cofactor())
     print("the prize is not proved")
 
 

@@ -473,7 +473,138 @@ The two-star on the previous octave, `σ = C(256, 126) − C(254, 126)`, satisfi
 
 The prize is not proved.
 
-## 16. Status
+## 16. The odd shift and the mirror root
+
+The core mechanism is a division in the polynomial ring. A monic locator of degree `M − 1`, shifted by `s` places, splits into a low piece and a high piece. The output at a quotient value `β` is the low piece plus `β` times the high piece. Every root of the locator that already lies on the fibre `x^M = β` is a root of that output. The output has degree `M − 1`, so a fibre that holds every root, or every root but two, leaves a cofactor of degree `0` or `1`. The degree-one root is a mirror value. It lies on `μ_N` exactly when one quadratic equation in the remaining root holds, and for an odd shift of an antipodal omission that quadratic is an identity.
+
+**The division `[P]`.** Let `Λ = Σ_{k=0}^{M−1} λ_k x^k` be monic of degree `M − 1`, and let `1 ≤ s < M`. Collecting powers gives
+
+`x^s Λ(x) = A_s(x) + x^M B_s(x)`,
+
+with `deg A_s < M`. The coefficient of `x^{s−1}` in `B_s` is `λ_{M−1} = 1`, so `B_s` is monic of degree `s − 1`. Set `L_β = A_s + β B_s`. Then, as polynomials, for every scalar `β`,
+
+`x^s Λ(x) − L_β(x) = (x^M − β) B_s(x)`.
+
+The leading coefficient of `L_β` is `λ_{M−1−s}`, independent of `β`. Since `B_s` is monic it is not the zero polynomial, and `L_β − L_{β'} = (β − β') B_s`, so distinct quotient values give distinct outputs.
+
+**The root criterion `[P]`.** If `Λ(ρ) = 0`, the identity evaluates to `L_β(ρ) = (β − ρ^M) B_s(ρ)`. Thus `ρ` is a root of the output if and only if `B_s(ρ) = 0` or `ρ^M = β`. Every root of `Λ` on the fibre `x^M = β` is a root of `L_β`.
+
+Call the shift transverse when `B_s(ρ) ≠ 0` at every root of `Λ`. The roots common to `L_β` and `Λ` are then exactly the roots of `Λ` on that one fibre, and a value of `β` that meets `Λ` is the `M`-th power of one of those roots. Distinct fibres determine distinct values. A transverse shift meets `Λ` at most once per occupied fibre.
+
+**The degree ledger `[P]`.** Suppose the shift is transverse, `λ_{M−1−s} ≠ 0`, and the fibre `x^M = β` contains `k` roots of `Λ`. Then `L_β` is divisible by the separable polynomial of degree `k` on those roots, and the cofactor has degree `M − 1 − k`. The output splits into `M − 1` distinct points of `μ_N` if and only if the cofactor does.
+
+**Deficit zero `[P]`.** Let `M` be a power of `2`, let `α^M = β`, and let `Λ = (x^M − β)/(x − α)`, the product over the rest of the fibre. The coefficients are `λ_j = α^{M−1−j}`. For the high piece, the coefficient of `x^t` is `α^{s−1−t}`, so `B_s(x) = (x^s − α^s)/(x − α)`. Comparing coefficients with `α^s Λ` in degrees `≥ s` and in degrees `< s` gives
+
+`L_β = α^s Λ`
+
+for every shift `1 ≤ s < M`. The cofactor is the constant `α^s`. The output is the input.
+
+The same `B_s` vanishes at a root `αζ`, `ζ^M = 1` and `ζ ≠ 1`, if and only if `ζ^s = 1`. Such a `ζ` exists if and only if `gcd(s, M) > 1`. For `M` a power of `2` this is the condition that `s` is even. At the remaining root, `B_s(α) = s α^{s−1}`, and `s ≠ 0` in the field whenever `1 ≤ s < M` and the characteristic exceeds `M`. Therefore the pure kernel is transverse if and only if `s` is odd.
+
+**Deficit two `[P]`.** Let `α` and `γ` be distinct points of one fibre `x^M = β`, let `K` be the rest of that fibre, and let `δ^M ≠ β`. Set
+
+`Λ(x) = (x − δ) (x^M − β) / ((x − α)(x − γ))`.
+
+The roots on the fibre are exactly `K`, a set of size `M − 2`, and they are roots of `L_β`. If the leading coefficient is nonzero, the cofactor is linear. Its root is
+
+`e = αγ D_s / D_{s+1}`, `D_t = (α^t − γ^t) − δ (α^{t−1} − γ^{t−1})`,
+
+whenever `D_{s+1} ≠ 0`. This equals the mirror value `−αγ/δ` if and only if
+
+`α^{s+1} − γ^{s+1} = δ^2 (α^{s−1} − γ^{s−1})`.
+
+The cross terms `δ(α^s − γ^s)` cancel in `δ D_s + D_{s+1}`, and what remains is that difference. When the equality holds, the leading coefficient is nonzero, and `−αγ/δ` is distinct from `K` and from `δ`, the output splits: its roots are `K` together with the mirror value.
+
+**Antipodal omission `[P]`.** Let `M ≥ 2` be even, `γ = −α`, and `δ^M ≠ α^M`. Write `β = α^M`. The quotient `U(x) = (x^M − β)/(x^2 − α^2)` is a polynomial in `x^2`, and `Λ = (x − δ) U` has coefficients
+
+`λ_j = α^{M−1−j}` when `j` is odd, `λ_j = −δ α^{M−2−j}` when `j` is even.
+
+For odd `s` the index `M − 1 − s` is even, so the leading coefficient of `L_β` is `−δ α^{s−1} ≠ 0`. The constant term of `L_β` is `β α^{s−1}`. The monic output has degree `M − 1`, which is odd, so the product of its roots is `β/δ`. The product of the kept roots is `β/α^2`, and the extra root is `α^2/δ`. That is the mirror value `−αγ/δ`, and the quadratic identity holds because `s − 1` and `s + 1` are even. The extra root lies in `μ_N`. It is not in `K` and it is not `δ`: either conclusion would put `δ` on the fibre. The output splits into the kept fibre and the point `α^2/δ`.
+
+For even `s` the same coefficient list matches `α^s Λ` in every degree, so `L_β = α^s Λ`. The output is the input. The root criterion at `δ`, where `δ^M ≠ β` and `L_β(δ) = 0`, forces `B_s(δ) = 0`. An even shift of an antipodal omission reproduces the locator and is not transverse.
+
+**The step a line still needs `[C]`.** A line of the key equation needs two distinct quotient values at which the output splits. On a transverse shift the root criterion allows only the occupied fibres as meeting values. Deficit zero occupies one fibre, and the output there is the input. Deficit two occupies two fibres. The heavy fibre splits precisely on the mirror quadric, and for an odd antipodal omission it splits for every external singleton. The fibre of that singleton has one root of `Λ`, so its cofactor has degree `M − 2`. A fibre of size at most `M − 3` leaves a cofactor of degree at least `2`. A value of `β` that meets no root of `Λ` is a coprime output. Each of those three cofactors is a splitting question of positive degree. The census finds none of them split at the three small horizons, and it finds that every transverse shift there has at most one `β`. The general non-splitting is not proved. If it holds for odd `s`, a transverse odd shift has at most one `β`, and the line does not occur in that regime.
+
+**Census `[T]`.** In `F_65537`, on every locator of degree `M − 1` supported on `μ_n`, every transverse shift has at most one `β` whose output splits, and every split output meets the input. The transverse splits are odd pure kernels, odd antipodal mirrors, and one even family cut out by the same mirror quadric on a non-antipodal pair.
+
+| `(n, M)` | odd kernels | odd antipodal mirrors | even mirror family | non-transverse shifts with two or more `β` |
+|---|---|---|---|---|
+| `(8, 4)` | `16` | `32` | `16`, all at `s = 2` | `16` |
+| `(16, 4)` | `32` | `192` | `32`, all at `s = 2` | `112` |
+| `(16, 8)` | `64` | `256` | `64`, all at `s = 4` | `224` |
+
+The odd rows are every antipodal slot: at `(16, 4)` there are `192` of them and at `(16, 8)` there are `256`, each transverse, each with mirror root `α^2/δ`, and each with exactly one split `β`. The singleton fibre of each of those slots contributes exactly one root of the output, the singleton itself. The `112` non-transverse shifts at `(16, 4)` are the `96` even antipodal slots together with the `16` pure kernels at `s = 2`; each even antipodal slot reproduces, and each of those `96` has at least two split values of `β`. At `(16, 8)` every even antipodal slot has exactly one split `β`, so the `224` shifts with two or more values are other non-transverse supports.
+
+A pure kernel has exactly one split `β` at every odd shift on `(16, 4)`, `(16, 8)` and `(32, 8)`, and at every shift on `(16, 8)`. The even escapes with three values are `s = 2` at `(16, 4)` and `s = 4` at `(32, 8)`.
+
+**The quadric past the census `[T]`.** On the fibre of `1`, with the omitted pair not antipodal and the singleton off the fibre, the odd-shift mirror equation has no solution for `(n, M)` among `(16, 4)`, `(16, 8)`, `(32, 8)`, `(32, 16)`, `(64, 16)` and `(64, 32)`. On `μ_128` it has `1024` solutions at `M = 32` and `5120` solutions at `M = 64`, and every one of them splits, with the extra root equal to the mirror value. The antipodal family is the whole odd-shift story at the small horizons. At conductor `128` the quadric is a further family, still one quadratic condition on the singleton.
+
+**Two model relations `[T]`.** In `F_65537` the residue `2` has order `32`, so `1 + 1 + (−2) = 0` is a vanishing sum of `2`-power roots of unity that is not an antipodal pairing. In the scalar field the same test gives `2^{2^{32}} ≠ 1`, so `2` lies outside the `2`-Sylow. Every vanishing sum of `4` elements of `μ_64`, and every vanishing sum of `8` elements, taken as a multiset, is a union of antipodal pairs. That is the range in which the characteristic-zero pairing survives reduction at `r`, for these lengths. It is not a proof for a sum of length `M` at the Planck fold.
+
+The odd shift is the transverse direction: the heavy fibre stays, the singleton moves to `α^2/δ`, and the root criterion leaves the cofactor of every other fibre as the place a second quotient value would have to split. For the shift by one place, section 17 names that cofactor and determines its roots through conductor `2^{24}`. It is not proved inert on the whole scalar `2`-Sylow, and the shifts `s > 1` are untouched. The prize is not proved.
+
+## 17. The butterfly writes the singleton cofactor
+
+The binary instruction of the crystal ISA is the butterfly `(a, b, w) ↦ (a + wb, a − wb)`. On a polynomial it is the polyphase split `p(z) = A(z^2) + z B(z^2)`, and the norm of the two halves is `A(y)^2 − y B(y)^2 = p(z) p(−z)`. For the shift by one place the high piece `B_1` is the constant `1`, so the same split writes the cofactor at the singleton fibre in closed form.
+
+**The scaled cofactor `[P]`.** Let `M = 2m ≥ 2`, let `α^M ≠ δ^M`, and let `Λ(x) = (x − δ)(x^M − α^M)/(x^2 − α^2)`. For the shift `s = 1` the division of section 16 gives `B_1 = 1` and
+
+`L_β(x) = x Λ(x) − x^M + β`.
+
+At `β = δ^M` the value `δ` is a root. Set `x = δ u` and `b = (α/δ)^2`, and write
+
+`S(u) = u(u − 1)(u^M − b^m) − (u^M − 1)(u^2 − b)`,
+
+`T(u) = Σ_{k=0}^{M−2} u^k − Σ_{j=1}^{m−1} b^j u^{M−1−2j}`.
+
+Clearing the denominator `x^2 − α^2` produces `δ^{M+2} S(u)` on the right-hand side. The polynomial identity
+
+`S(u) = −(u − 1)(u^2 − b) T(u)`
+
+holds in `ℤ[b][u]`. Indeed `(u − 1) T(u)` replaces the geometric sum by `u^{M−1} − 1` and the correction by `Σ_{j=1}^{m−1} b^j (u^{2(m−j)} − u^{2(m−j)−1})`, and multiplying through by `u^2 − b` leaves
+
+`(u^2 − b)(u^{M−1} − 1) − b u (u − 1)(u^{M−2} − b^{m−1})`,
+
+which expands to `u^M(u − b) − (u^2 − b) + b^m u(u − 1)`. Adding `S` cancels `b^m u(u − 1)` and leaves `u^{M+1}(u − 1) + u^M(u − b) − (u^2 − b) − (u^M − 1)(u^2 − b) = u^{M+2} − b u^M − u^M(u^2 − b) = 0`. Therefore the cofactor `C` of `L_{δ^M}`, normalised by `C(δ u) = −δ^{M−1} T(u)`, is this `T`.
+
+The even powers `0, 2, …, M − 2` all have coefficient `1`, so the even half is `E(y) = Σ_{i=0}^{m−1} y^i`. The odd power `u^{2i+1}` has coefficient `1 − b^{m−1−i}`. With `O` the polynomial carrying those coefficients, `T(u) = E(u^2) + u O(u^2)` and `T(−u) = E(u^2) − u O(u^2)`, so
+
+`T(u) T(−u) = E(y)^2 − y O(y)^2`, `y = u^2`.
+
+That is the butterfly norm. For `u` a `2`-power root of unity, so is `−u`, and the norm vanishes exactly when `T` does at one of those two points.
+
+**No root on the singleton fibre `[P]`.** Suppose `u^M = 1` and `u ≠ 1`. Then `S(u) = u(u − 1)(1 − b^m)`, so
+
+`T(u) = u (b^m − 1) / (u^2 − b)`,
+
+provided the denominator is nonzero. If `u^2 = b` and `u^M = 1`, then `b^m = 1`. That is `α^M = δ^M`, the case excluded by the singleton lying off the heavy fibre. The numerator is nonzero for the same reason. A root of the cofactor on the fibre `x^M = δ^M` would be a root of `T` on `u^M = 1`. There is none.
+
+**Degree four `[P]`.** For `M = 4` the correction is the single term `b u`, and `T(u) = u^2 + (1 − b) u + 1`. A root `u ≠ 0` is exactly
+
+`b = u + u^{−1} + 1`,
+
+equivalently `u + u^{−1} + 1 − b = 0`.
+
+**The folded signatures `[P]`.** Let `n = 2^v` with `v ≥ 2`, let `ζ` be primitive of order `n`, and let `h = n/2`, so `ζ^h = −1`. Every element of `ℤ[ζ]` is uniquely `Σ_{k<h} c_k ζ^k`: the relation `ζ^{h+k} = −ζ^k` folds the upper half onto the lower half and changes the sign. Two exponents determine the same basis index if and only if they agree modulo `h`. For `α = ζ^x + ζ^{−x} + 1 − ζ^y` the four contributions are `+1` at `x`, `+1` at `−x`, `+1` at `0`, and `−1` at `y`, each folded. If `0 < x < h`, then `−x` lies in the upper half, so the pair `(ζ^x, ζ^{−x})` lands at `x` and at `h − x` with opposite signs, and those indices agree if and only if `x = h/2`. The symmetric statement holds for `h < x < n`. The configurations are therefore:
+
+- `x ≡ 0`. Both copies of `u` sit at `0` with sign `+1`. With the constant, the index `0` carries `+3`, and `−ζ^y` contributes `−1` or, after a fold, `+1`. The nonzero shapes are `(2,)`, `(4,)`, `(−1, 3)` and `(1, 3)`.
+- `x ≡ h`. Both copies sit at `0` with sign `−1`. The shapes are `(−2,)`, the zero vector (when `y ≡ h`), `(−1, −1)` and `(−1, 1)`.
+- `x ≡ h/2` or `x ≡ 3h/2`. The pair cancels. What remains is `1 − ζ^y`, with shapes `()`, `(2,)`, `(−1, 1)` and `(1, 1)`.
+- Otherwise the indices of `ζ^x` and `ζ^{−x}` are distinct, and neither is `0`. A fourth index, distinct from both and from `0`, produces `(−1, −1, 1, 1)` or `(−1, 1, 1, 1)` according to the fold of `y`. A coincidence either cancels one contribution, leaving a two-term signature already listed, or produces `(−2, 1, 1)` or `(−1, 1, 2)`.
+
+No other signature occurs at any conductor. The zero vector is the integral relation: `u` of order `4` and `b = 1`, or `u = b = −1`.
+
+**Which signatures vanish in the scalar field `[P]`.** The zero vector is the excluded fibre `b = ±1`, since `b^2 = a^4 = 1` puts `δ` on the heavy fibre. A single coefficient `±2` or `4` is `±2 ζ^k` or `4`, nonzero in odd characteristic. A signature of two entries `±1` at distinct indices of the half basis would require one power to equal the other or its antipode, and the antipode of a lower-half power is an upper-half power. A signature `(±1, 3)` would require `3` itself to lie in `μ_{2^{32}}`. In the scalar field `3^{2^{32}} ≠ 1`, and the same power of `−3` is not `1`. Each of these signatures is nonzero at every conductor.
+
+The two signatures not covered by that arithmetic are the four-term shapes `(−1, −1, 1, 1)` and `(−1, 1, 1, 1)`, of square-mass `4`, and the shapes `(−2, 1, 1)` and `(−1, 1, 2)`, of square-mass `6`. The second pair vanishes only if `2` is a sum of two elements of `μ_{2^v}`: clearing the common power turns the coefficient `−2` into the constant term of that sum, and a folded sign `−1` is absorbed because `−1` already lies in the group.
+
+**The gate through `μ_{256}` `[P]`, the bracket `[T]`.** Section 12 records that the squared Euclidean mass of the basis coefficients equals the average of `|σ(α)|^2` over the complex embeddings, and that a prime above `r` dividing `α` forces that mass to be at least `r^{2/h}`. Here `h = 2^{v−1}`. At `v = 8` one has `h = 128` and `r^{2/128} = r^{1/64}`, which lies strictly between `15` and `16`. Both surviving masses satisfy `6 < 15`, so a vanishing in the scalar field would already be a vanishing in `ℤ[ζ_{256}]`. The only vanishing signature there is the zero vector. Thus on `μ_{256}` the equation `b = u + u^{−1} + 1` holds only for the excluded pairs, and `T` has no root in `μ_{256}`.
+
+**Census past the gate `[T]`.** In the scalar field the enumeration of `μ_{2^{24}}` finds exactly three elements `u` for which `u + u^{−1} + 1` lies in `μ_{2^{32}}`: the two elements of order `4`, where the value is `1`, and `u = −1`, where the value is `−1`. Every smaller conductor sits inside this group, so the same three elements are the whole solution set through `2^{24}`. The loop performs `2^{24}` steps of one addition and thirty-two squarings and runs in about three minutes. The separate equation `η + ξ = 2` on `μ_{2^{20}}`, which is the mass-`6` reduction, has the single solution `η = ξ = 1`.
+
+**Where the fold stops `[C]`.** Above conductor `2^{24}` the same two signatures are not ruled out. At `v = 9` the gate `r^{1/128}` lies strictly between `3` and `4`, so square-mass `4` and square-mass `6` both sit above it, and the norm of `u + u^{−1} + 1 − b` is not a pure power of `2`: already at conductor `8` that norm has odd prime factors. For `M ≥ 8` the same `T` is a longer sum. At `M = 8` its folded square-mass reaches `64`, above the sub-Planck gate, so the butterfly does not put the general cofactor under the gate. A root of `T` on `μ_N` would be a root of the singleton cofactor off the singleton fibre, and for `M = 4` no such root exists through conductor `2^{24}`. The existence of one at a higher conductor, and the splitting of `T` for `M > 4`, remain open. Either one would be a second quotient value. The prize is not proved.
+
+## 18. Status
 
 | claim | tag |
 |---|---|
@@ -526,5 +657,21 @@ The prize is not proved.
 | the square Vandermonde on a support has full rank, so the coset law is the rank-one case | `[P]` |
 | `2^{124} ≤ C(128, 64) < 2^{125}` and `C(128, 64) · 2^{128} < r`, while the two-star `C(256, 126) − C(254, 126)` lies strictly between `2^{251}` and `2^{252}` and over the budget | `[T]` |
 | faithful transport identifies the challenges with the subsets of the `128`-point quotient | `[X]` the isomorphism is on functions, and the Hankel rank of a support equals its size |
+| `x^s Λ = A_s + x^M B_s` with `B_s` monic of degree `s − 1`, and `L_β = A_s + β B_s` satisfies `x^s Λ − L_β = (x^M − β) B_s` | `[P]` |
+| a root of `Λ` lies on `L_β` if and only if `B_s` vanishes there or the root's `M`-th power equals `β`; a transverse shift meets `Λ` on at most one fibre per value of `β` | `[P]` |
+| a pure kernel reproduces as `L_β = α^s Λ` for every shift, and the shift is transverse if and only if `s` is odd | `[P]` |
+| for a deficit-two support the cofactor root equals the mirror `−αγ/δ` if and only if `α^{s+1} − γ^{s+1} = δ^2 (α^{s−1} − γ^{s−1})` | `[P]` |
+| an odd shift of an antipodal omission splits as the kept fibre plus `α^2/δ`; an even shift reproduces the locator and is not transverse | `[P]` |
+| on `(8, 4)`, `(16, 4)` and `(16, 8)` every transverse shift has at most one split `β`, every split output meets the input, and the transverse splits are the odd kernels, the odd antipodal mirrors, and one even mirror family | `[T]` |
+| the odd-shift mirror quadric on a non-antipodal pair is empty through conductor `64` and has `1024` and `5120` solutions on `μ_128` at `M = 32` and `M = 64`, each of which splits | `[T]` |
+| in the scalar field every vanishing sum of `4` or of `8` elements of `μ_64` is a union of antipodal pairs; in `F_65537` the residue `2` has order `32` | `[T]` |
+| a transverse odd shift has at most one split `β` at every conductor, so a line does not occur in that regime | `[C]` the cofactor of degree `≥ 1` on every fibre but the heavy one is not proved inert |
+| for the shift by one place, `S(u) = −(u−1)(u^2−b) T(u)` with `T` the geometric sum whose odd lanes are struck by powers of `b`, and the cofactor is the scalar multiple `C(δu) = −δ^{M−1} T(u)` | `[P]` |
+| the butterfly norm of the two halves is `T(u)T(−u) = E(y)^2 − y O(y)^2`, and `T` has no root on the fibre `u^M = 1` when `b^{M/2} ≠ 1` | `[P]` |
+| for `M = 4`, the folded signatures of `u + u^{−1} + 1 − b` are the thirteen shapes listed in section 17 | `[P]` |
+| the zero signature is the excluded fibre `b = ±1`; signatures of square-mass `2`, the monomials `±2` and `4`, and the coefficient-`3` shapes do not vanish in the scalar field | `[P]` |
+| the signatures of square-mass `4` and `6` do not vanish on `μ_{256}`, since both masses lie under the sub-Planck gate | `[P]`, gate `[T]` |
+| no element of `μ_{2^{24}}` satisfies `u + u^{−1} + 1 ∈ μ_{2^{32}}` except the two elements of order `4` and `u = −1` | `[T]` |
+| those two signatures vanish nowhere in `μ_{2^{32}}`, and `T` has no root on `μ_N` for `M > 4` | `[C]` |
 
 The prize is not proved.
