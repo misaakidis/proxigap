@@ -46,6 +46,12 @@ Claims checked here:
 [P] At M = 2^14 the window hits 8193 packets once and misses 8191. The Planck unread
     dimensions are 126 and 127, and 128 - 2 = 256/2 - 2. The sub-Planck gate is the square
     root of the Planck gate: 15^2 < 249 and 16^2 > 250, with 2^6 <= 126 < 2^7.
+[P] T^n - 1 is separable for n invertible. Functions on mu_n are the M Fourier coordinates
+    on the quotient. Subgroups of mu_{2^v} are the kernels of x |-> x^{2^j}. The power sum
+    of a coset alpha H is |H| alpha^k when |H| divides k, and 0 otherwise. The square
+    Vandermonde on a support has full rank.
+[T] 2^124 <= C(128, 64) < 2^125 and C(128, 64) * 2^128 < r. The two-star
+    C(256, 126) - C(254, 126) lies strictly between 2^251 and 2^252 and over the budget.
 The prize is not proved.
 """
 import itertools
@@ -998,6 +1004,137 @@ def planck_scale():
     return 126, coarse.count(0)
 
 
+def faithful_transport():
+    """Separability, Fourier inversion, coset power sums, and the two budget layers."""
+    p = 65537
+    # T^n - 1 and its derivative share no root on mu_n.
+    for n in (8, 16, 32):
+        Y = mu(n, p)
+        for z in Y:
+            assert pow(z, n, p) == 1
+            assert (n * pow(z, n - 1, p)) % p != 0
+
+    # Inversion: a point mass and a pullback, on one fibre of x |-> x^4 inside mu_16.
+    n, M = 16, 4
+    Y = mu(n, p)
+    zeta = mu(M, p)[1]
+    # fibre over y = 1 is mu_M, sitting in mu_16 as the 4th powers' kernel.
+    fibre = [z for z in Y if pow(z, M, p) == 1]
+    assert len(fibre) == M
+    # order the fibre as x0 * zeta^t
+    x0 = 1
+    ordered = [pow(zeta, t, p) for t in range(M)]
+    assert set(ordered) == set(fibre)
+
+    def invert(weights):
+        recovered = []
+        for t in range(M):
+            acc = 0
+            x = ordered[t]
+            for rho in range(M):
+                acc = (acc + weights[rho] * pow(x, -rho, p)) % p
+            recovered.append(acc * pow(M, p - 2, p) % p)
+        return recovered
+
+    # Point mass at zeta^1.
+    point = [1 if t == 1 else 0 for t in range(M)]
+    weights = []
+    for rho in range(M):
+        acc = 0
+        for t in range(M):
+            acc = (acc + point[t] * pow(ordered[t], rho, p)) % p
+        weights.append(acc)
+    assert invert(weights) == point
+    # Positive frequencies of a pullback vanish, and moment 0 is M times the value.
+    pull = [3, 3, 3, 3]
+    weights = []
+    for rho in range(M):
+        acc = sum(pull[t] * pow(ordered[t], rho, p) for t in range(M)) % p
+        weights.append(acc)
+    assert weights[0] == (3 * M) % p
+    assert weights[1:] == [0, 0, 0]
+    assert invert(weights) == pull
+
+    # Subgroups, progressions, and the character sum.
+    n = 32
+    Y = mu(n, p)
+    subgroups = []
+    for j in range(6):
+        group = [z for z in Y if pow(z, 1 << j, p) == 1]
+        assert len(group) == 1 << j
+        subgroups.append(group)
+        # Every proper subgroup of a larger group sits inside the next kernel.
+        if j:
+            assert set(subgroups[j - 1]) <= set(group)
+    # A progression of length equal to the order is the coset. A shorter one is not.
+    rho = Y[1]
+    assert pow(rho, n, p) == 1 and pow(rho, n // 2, p) != 1
+    full = [pow(rho, j, p) for j in range(n)]
+    assert set(full) == set(Y)
+    short = full[: n // 2]
+    assert len(set(short)) == n // 2
+    assert set(short) != set(Y)
+    for d, group in enumerate(subgroups):
+        m = 1 << d
+        for alpha in (1, rho, pow(rho, 3, p)):
+            coset = [alpha * h % p for h in group]
+            for k in range(n):
+                total = sum(pow(x, k, p) for x in coset) % p
+                if k % m == 0:
+                    assert total == m * pow(alpha, k, p) % p
+                else:
+                    assert total == 0
+    # Packet visibility at m = 3, M = 8, against the same sums. n = 32.
+    M = 8
+    for d, group in enumerate(subgroups):
+        for rho_idx in range(M):
+            for j in range(n // M):
+                k = rho_idx + j * M
+                total = sum(pow(x, k, p) for x in group) % p
+                if d <= 3:
+                    expect_nonzero = (rho_idx % (1 << d) == 0)
+                else:
+                    expect_nonzero = (rho_idx == 0) and (j % (1 << (d - 3)) == 0)
+                assert (total != 0) == expect_nonzero
+
+    # Square Vandermonde rank: a polynomial of degree < |S| has no |S| roots on mu_16.
+    Y = mu(16, p)
+    for size in (1, 2, 3, 5):
+        cols = list(range(size))
+        # det of (Y[c]^j)
+        mat = [[pow(Y[c], j, p) for c in cols] for j in range(size)]
+        # Gaussian elimination
+        rank = 0
+        used = [False] * size
+        for col in range(size):
+            pivot = None
+            for row in range(size):
+                if not used[row] and mat[row][col] % p:
+                    pivot = row
+                    break
+            if pivot is None:
+                continue
+            used[pivot] = True
+            rank += 1
+            inv = pow(mat[pivot][col], p - 2, p)
+            for row in range(size):
+                if row == pivot or mat[row][col] % p == 0:
+                    continue
+                factor = mat[row][col] * inv % p
+                for k in range(size):
+                    mat[row][k] = (mat[row][k] - factor * mat[pivot][k]) % p
+        assert rank == size
+
+    r = 0x73EDA753299D7D483339D80809A1D80553BDA402FFFE5BFEFFFFFFFF00000001
+    layer = C(128, 64)
+    assert (1 << 124) <= layer < (1 << 125)
+    assert layer << 128 < r
+    star = C(256, 126) - C(254, 126)
+    assert (1 << 251) < star < (1 << 252)
+    assert star << 128 > r
+    return layer.bit_length() - 1, star.bit_length() - 1
+
+
 def main():
     a5, m5, b5 = scan_prime(5, 11)
     a6, m6, b6 = scan_prime(6, 7)
@@ -1031,6 +1168,7 @@ def main():
     print("prime unbalance", prime_unbalance())
     print("mirror line", smooth_quotient_line())
     print("planck scale", planck_scale())
+    print("faithful transport", faithful_transport())
     print("the prize is not proved")
 
 
