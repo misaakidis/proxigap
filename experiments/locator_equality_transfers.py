@@ -27,6 +27,10 @@ Claims checked here:
     they run from 23300 to 62188, and every chord has cross factors generating F^x.
     Symmetry-related colliding pairs are 6 against 17245 on the adjacent chord of mu_16,
     and 1556 against 39357 on the antipodal chord.
+[P] With M invertible, the character matrix of a fibre satisfies C* C = M I, so every function
+    on the fibre, including a point mass and a full fibre, is its M Fourier coordinates.
+    A constant excites only frequency 0; a point mass excites every frequency.
+    At a* = 8193 the hit vector is (2,1,...,1) for M = 8192 and (3,2,...,2) for M = 4096.
 The prize is not proved.
 """
 import itertools
@@ -478,6 +482,80 @@ def symmetry_and_coincidence():
     return im16, images32
 
 
+def hit_vector(a, modulus):
+    return [((a - 1 - rho) // modulus) + 1 for rho in range(modulus)]
+
+
+def smooth_fibre():
+    """The fibre Fourier transform is an isomorphism precisely when M is invertible."""
+    p = 65537
+    M = 8
+    Y = mu(M, p)
+    zeta = Y[1]
+    # C* C = M I
+    for rho in range(M):
+        for sigma in range(M):
+            acc = sum(pow(zeta, (sigma - rho) * t, p) for t in range(M)) % p
+            expect = M % p if rho == sigma else 0
+            assert acc == expect, (rho, sigma, acc, expect)
+    # Round trip, including a one-point pattern and a constant pattern.
+    x_y = 3
+    y = pow(x_y, M, p)
+    fibre = [(x_y * Y[t]) % p for t in range(M)]
+    assert len(set(fibre)) == M and all(pow(x, M, p) == y for x in fibre)
+    for pattern in (
+        [1] + [0] * (M - 1),
+        [1] * M,
+        [(t * t + 3) % p for t in range(M)],
+    ):
+        W = []
+        for rho in range(M):
+            acc = 0
+            for t, val in enumerate(pattern):
+                acc = (acc + val * pow(fibre[t], rho, p)) % p
+            W.append(acc)
+        for s, val in enumerate(pattern):
+            back = 0
+            inv_x = pow(fibre[s], p - 2, p)
+            for rho in range(M):
+                back = (back + W[rho] * pow(inv_x, rho, p)) % p
+            back = back * pow(M, p - 2, p) % p
+            assert back == val, (pattern, s, back, val)
+        if pattern == [1] * M:
+            assert W[0] == M % p and all(w == 0 for w in W[1:])
+        if pattern == [1] + [0] * (M - 1):
+            assert all(w != 0 for w in W)
+    # Derivative of the fibre polynomial is nonzero on the fibre.
+    for x in fibre:
+        assert (M * pow(x, M - 1, p)) % p != 0
+    # Syndromes interlace as moments of the quotient functions.
+    N = 16
+    domain = mu(N, p)
+    word = {x: (3 * x + 1) % p for x in domain}
+    syndromes = []
+    for j in range(N):
+        syndromes.append(sum(word[x] * pow(x, j, p) for x in domain) % p)
+    for rho in range(M):
+        for k in range((N - rho) // M):
+            acc = 0
+            # quotient points are the M-th powers, each fibre once
+            seen = set()
+            for x in domain:
+                y = pow(x, M, p)
+                if y in seen:
+                    continue
+                seen.add(y)
+                Wy = sum(word[z] * pow(z, rho, p) for z in domain if pow(z, M, p) == y) % p
+                acc = (acc + Wy * pow(y, k, p)) % p
+            assert acc == syndromes[rho + M * k]
+    planck = hit_vector(8193, 8192)
+    sub = hit_vector(8193, 4096)
+    assert planck[0] == 2 and planck[1:] == [1] * 8191
+    assert sub[0] == 3 and sub[1:] == [2] * 4095
+    assert 1 not in sub
+    return planck[0], sub[0]
+
+
 def main():
     a5, m5, b5 = scan_prime(5, 11)
     a6, m6, b6 = scan_prime(6, 7)
@@ -507,6 +585,7 @@ def main():
     print("hankel sizes", sorted(sizes), "witness pair", two_star_pair(witness, 6))
     print("meeting images", meeting_derivative())
     print("chord images", symmetry_and_coincidence()[0])
+    print("smooth fibre", smooth_fibre())
     print("the prize is not proved")
 
 

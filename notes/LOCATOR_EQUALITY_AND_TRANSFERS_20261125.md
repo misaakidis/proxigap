@@ -236,7 +236,38 @@ A finite group of that order, acting on a fixed secant, leaves the product set a
 
 The prize is not proved.
 
-## 10. Status
+## 11. The smooth fibre sees the whole remainder
+
+The steps still open are the aliasing cutoff for a general pencil, the number of families on one line, and the supports that fill no fibre. They are three conditions on one object. The object exists because the fibre is smooth.
+
+**The isomorphism `[P]`.** Let `M` be invertible in `F` and let `μ_M ⊂ F^×`. The fibre `F_y = x_y μ_M` is the zero scheme of `X^M − y`. Its derivative is `M X^{M−1}`. On the fibre `x^M = y ≠ 0`, so `M x^{M−1} ≠ 0`. The fibre is `M` distinct points. The character matrix `C_{ρ,t} = ζ^{ρ t}` satisfies `C^* C = M I`, so it is invertible, and the inverse divides by `M`. If
+
+`Ŵ_y(ρ) = Σ_{x ∈ F_y} U(x) x^ρ`,
+
+then
+
+`U(x_y ζ^t) = M^{−1} Σ_ρ Ŵ_y(ρ) (x_y ζ^t)^{−ρ}`.
+
+Every function on the fibre is a unique `M`-tuple `(Ŵ_y(ρ))_ρ`. A full fibre is a function. A hole pattern is a function. A spread support, which meets the fibre in a proper subset, is a function. The quotient point `y` carries the whole fibre in these `M` coordinates. The word `U` on `μ_N` is exactly `M` functions `W_ρ` on `μ_{N/M}`, with `W_ρ(y) = Ŵ_y(ρ)`.
+
+The same matrix identity says what fails when the fibre is not smooth. If `M = 0` in the field, then `C^* C = 0` and `M x^{M−1} = 0`. The roots of `X^M − 1` are not simple, and a hole is not a free coordinate. Smoothness is the statement that the holes are coordinates of the same tuple as the full fibre.
+
+**What the frequencies see `[P]`.** On one fibre, the Fourier transform of the constant function `1` is `M` at frequency `0` and `0` at every other frequency. The Fourier transform of a point mass is a monomial in `ζ`, hence nonzero at every frequency. A full fibre excites one channel. A single occupied point of a fibre excites every channel.
+
+**The window is the interlacing `[P]`.** The syndrome identity `s_{ρ+Mk} = Σ_y y^k W_ρ(y)` says that row `ρ + Mk` is the moment of order `k` of the single quotient function `W_ρ`. The `a` rows of the window are these moments. The number of conditions on `W_ρ` is the number of `j ∈ {0, …, a − 1}` with `j ≡ ρ (mod M)`, which is `⌊(a − 1 − ρ)/M⌋ + 1`. At `a* = 8193` the hit vectors are:
+
+- `M = 8192`: residue `0` is hit twice, and residues `1, …, 8191` once.
+- `M = 4096`: residue `0` is hit three times, residues `1, …, 4095` twice, and no residue is hit once.
+
+A constant-row family needs a residue that is hit once. The Planck window has such residues. The sub-Planck window does not. For a general pencil the same hit vector is the whole window: every condition the excess imposes is a condition on one of the `M` functions. A second family is a second rank-1 pattern of this interlacing. A hole is a coordinate of the same functions, recovered by the inverse above. The factor `M` in the hole residue of §96(bb) is the derivative `M x^{M−1}`; it is present exactly when the fibre is smooth, so the hole term stands in the same identity as the full-fibre term.
+
+The coupling does not disappear. The inverse Fourier mixes the `M` functions inside each fibre, so the conditions on a general pencil do not factor into `M` independent quotient problems. The constant-row case is the case in which every function but one vanishes. The general case is the coupled system on the same tuple. Aliasing, a second family, and a spread support are visible there together. Evaluating the coupled system is the remainder of the proof.
+
+The discriminant `Δ_N` is not a discriminant of the domain. Over `Z[1/M]` the group scheme `μ_N` is étale, and the scalar prime is odd, so the domain is smooth at `r`. A prime that increases the number of bad challenges divides the discriminant of the rank locus of `(W_ρ)`, an equation in the functions on the quotient.
+
+The prize is not proved.
+
+## 12. Status
 
 | claim | tag |
 |---|---|
@@ -257,5 +288,9 @@ The prize is not proved.
 | the de Rham class of the connection form vanishes off the two poles, and `(T−α, T−β)` is a regular sequence | `[P]` |
 | on `μ_{32}` every chord has cross factors generating all of `F_{65537}^×`; the length-6 images run from `23300` to `62188` | `[T]` |
 | the dihedral stabilizer accounts for the measured coincidences | `[X]` on `μ_{16}`, length `6`, the non-symmetry pairs are `17245` against `6`, and `39357` against `1556` |
+| with `M` invertible, functions on a fibre `F_y` are the `M` Fourier coordinates `Ŵ_y(ρ)`, by `C^* C = M I` | `[P]` |
+| a constant function on the fibre excites only frequency `0`; a point mass excites every frequency | `[P]` |
+| at `a* = 8193` the Planck window hits residue `0` twice and the others once; the sub-Planck window hits no residue once | `[P]` |
+| that isomorphism evaluates the coupled system | `[X]` aliasing, a second family, and a spread support are conditions on the same `M` functions, and the count is not evaluated |
 
 The prize is not proved.
