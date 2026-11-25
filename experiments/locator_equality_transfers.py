@@ -1,9 +1,9 @@
 """Equality case and transfers for the degree-d locator theorem.
 
 Companion to notes/LOCATOR_EQUALITY_AND_TRANSFERS_20261125.md.
-Runtime about 9 minutes. The new cost is the scalar census of
-u + u^{-1} + 1 through mu_{2^24}, about three minutes, on top of the
-mirror-line census through C(29, 14) and C(61, 6).
+Runtime about 7 minutes. The scalar census of u + u^{-1} + 1 through
+mu_{2^24} is about three minutes, on top of the mirror-line census
+through C(29, 14) and C(61, 6). The trace-line checks add under a second.
 
 Claims checked here:
 [P]/[T] Every nonzero polynomial of total degree <= 2 in (e1, e2) whose zero set on the
@@ -80,6 +80,15 @@ Claims checked here:
     only at the two elements of order 4 and at u = -1. The loop takes about
     three minutes. The same count holds for the sum of two roots equal to 2
     on mu_{2^20}: only 1 + 1.
+[P] For M = 2^a, a >= 2, the centered cofactor is P(u) - b^{M/4} Q(b/u^2),
+    with P and Q the reciprocal kernels of lengths M-1 and M/2-1. On a
+    2-Sylow in characteristic not dividing M-1, a root is that ratio.
+[P] Over C, conjugation forces b^{M/2} = 1. Checked in Z[zeta] at conductors
+    16, 64 and 256: the only vanishing coefficient vectors lie on that fibre,
+    and the counts are 3, 21 and 105 at M = 4, 8 and 16.
+[T] F_65537 has 65533 roots of b = u + u^{-1} + 1 with b^2 != 1. At M = 8 the
+    pair (2, 57656) is a root with b^4 != 1. The same exponents have
+    square-mass 4 and 10 in Z[zeta_{2^16}].
 The prize is not proved.
 """
 import itertools
@@ -1740,6 +1749,141 @@ def butterfly_cofactor():
     return membership_counts(8)
 
 
+def _centered_difference(M):
+    """Centered correction minus b^{M/4} Q(b u^{-2}), as a Laurent polynomial."""
+    m = M // 2
+    corr = {}
+    for j in range(1, m):
+        _poly_term(corr, m - 2 * j, j, 1)
+    right = {}
+    half = m // 2
+    for k in range(-(half - 1), half):
+        _poly_term(right, -2 * k, half + k, 1)
+    return _poly_sub(corr, right)
+
+
+def _gcd(a, b):
+    while b:
+        a, b = b, a % b
+    return a
+
+
+def _integral_zero_count(M, level):
+    n = 1 << level
+    half = n >> 1
+    m = M // 2
+    # b^{M/2} = 1 iff n divides y*m iff y is a multiple of n/gcd(m, n).
+    step = n // _gcd(m, n)
+    zeros = 0
+    off = 0
+    for x in range(n):
+        for y in range(n):
+            acc = {}
+            for k in range(M - 1):
+                exp = (x * k) % n
+                sign = 1
+                if exp >= half:
+                    exp -= half
+                    sign = -1
+                acc[exp] = acc.get(exp, 0) + sign
+            for j in range(1, m):
+                exp = (y * j + x * (M - 1 - 2 * j)) % n
+                sign = -1
+                if exp >= half:
+                    exp -= half
+                    sign = -sign
+                acc[exp] = acc.get(exp, 0) + sign
+            if all(val == 0 for val in acc.values()):
+                zeros += 1
+                if y % step != 0:
+                    off += 1
+    return zeros, off
+
+
+def _folded_mass(M, level, x, y):
+    n = 1 << level
+    half = n >> 1
+    acc = {}
+
+    def add(exp, sign):
+        exp %= n
+        if exp >= half:
+            exp -= half
+            sign = -sign
+        acc[exp] = acc.get(exp, 0) + sign
+
+    for k in range(M - 1):
+        add(x * k, 1)
+    for j in range(1, M // 2):
+        add(y * j + x * (M - 1 - 2 * j), -1)
+    return sum(val * val for val in acc.values() if val)
+
+
+def trace_line():
+    """The reciprocal kernels, their complex zeros, and a place where reduction adds roots."""
+    for M in (4, 8, 16, 32, 64):
+        assert _centered_difference(M) == {}
+
+    # M = 4: Q is the constant 1, so the centered correction is b.
+    assert _centered_difference(4) == {}
+    m4 = {}
+    _poly_term(m4, 0, 1, 1)
+    corr4 = {}
+    for j in range(1, 2):
+        _poly_term(corr4, 2 - 2 * j, j, 1)
+    assert corr4 == m4
+
+    for level in (4, 6):
+        assert _integral_zero_count(4, level) == (3, 0)
+        assert _integral_zero_count(8, level) == (21, 0)
+        assert _integral_zero_count(16, level) == (105, 0)
+    assert _integral_zero_count(4, 8) == (3, 0)
+    assert _integral_zero_count(8, 8) == (21, 0)
+
+    scalar = 0x73EDA753299D7D483339D80809A1D80553BDA402FFFE5BFEFFFFFFFF00000001
+    generator = pow(5, (scalar - 1) >> 32, scalar)
+    step = pow(generator, 1 << (32 - 8), scalar)
+    u = 1
+    for M in (4, 8, 16, 32):
+        width = M - 1
+        for _ in range(1 << 8):
+            # P(u) = u^{-(m-1)} G(u). At a 2-power root this is nonzero.
+            if u == 1:
+                assert (M - 1) % scalar != 0
+            else:
+                geometric = (pow(u, width, scalar) - 1) * pow(u - 1, scalar - 2, scalar) % scalar
+                assert geometric != 0
+            u = u * step % scalar
+        u = 1
+
+    mod = 65537
+    assert pow(3, mod - 1, mod) == 1
+    off = 0
+    for unit in range(1, mod):
+        value = (unit + pow(unit, mod - 2, mod) + 1) % mod
+        assert value != 0
+        if pow(value, 2, mod) != 1:
+            off += 1
+    assert off == 65533
+    unit = 3
+    value = (unit + pow(unit, mod - 2, mod) + 1) % mod
+    assert value == 21850 and pow(value, 2, mod) != 1
+
+    u8, b8 = 2, 57656
+    tee = 0
+    power = 1
+    for k in range(7):
+        tee = (tee + power) % mod
+        power = power * u8 % mod
+    for j in range(1, 4):
+        tee = (tee - pow(b8, j, mod) * pow(u8, 7 - 2 * j, mod)) % mod
+    assert tee == 0 and pow(b8, 4, mod) == 10742
+
+    assert _folded_mass(4, 16, 1, 47047) == 4
+    assert _folded_mass(8, 16, 55296, 1591) == 10
+    return off, (u8, b8)
+
+
 def main():
     a5, m5, b5 = scan_prime(5, 11)
     a6, m6, b6 = scan_prime(6, 7)
@@ -1776,6 +1920,7 @@ def main():
     print("faithful transport", faithful_transport())
     print("parametric shift", parametric_shift())
     print("butterfly cofactor", butterfly_cofactor())
+    print("trace line", trace_line())
     print("the prize is not proved")
 
 

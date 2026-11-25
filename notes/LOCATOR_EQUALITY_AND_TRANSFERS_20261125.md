@@ -602,9 +602,49 @@ The two signatures not covered by that arithmetic are the four-term shapes `(−
 
 **Census past the gate `[T]`.** In the scalar field the enumeration of `μ_{2^{24}}` finds exactly three elements `u` for which `u + u^{−1} + 1` lies in `μ_{2^{32}}`: the two elements of order `4`, where the value is `1`, and `u = −1`, where the value is `−1`. Every smaller conductor sits inside this group, so the same three elements are the whole solution set through `2^{24}`. The loop performs `2^{24}` steps of one addition and thirty-two squarings and runs in about three minutes. The separate equation `η + ξ = 2` on `μ_{2^{20}}`, which is the mass-`6` reduction, has the single solution `η = ξ = 1`.
 
-**Where the fold stops `[C]`.** Above conductor `2^{24}` the same two signatures are not ruled out. At `v = 9` the gate `r^{1/128}` lies strictly between `3` and `4`, so square-mass `4` and square-mass `6` both sit above it, and the norm of `u + u^{−1} + 1 − b` is not a pure power of `2`: already at conductor `8` that norm has odd prime factors. For `M ≥ 8` the same `T` is a longer sum. At `M = 8` its folded square-mass reaches `64`, above the sub-Planck gate, so the butterfly does not put the general cofactor under the gate. A root of `T` on `μ_N` would be a root of the singleton cofactor off the singleton fibre, and for `M = 4` no such root exists through conductor `2^{24}`. The existence of one at a higher conductor, and the splitting of `T` for `M > 4`, remain open. Either one would be a second quotient value. The prize is not proved.
+**Where the fold stops `[C]`.** Above conductor `2^{24}` the same two signatures are not ruled out. At `v = 9` the gate `r^{1/128}` lies strictly between `3` and `4`, so square-mass `4` and square-mass `6` both sit above it, and the norm of `u + u^{−1} + 1 − b` is not a pure power of `2`: already at conductor `8` that norm has odd prime factors. For `M ≥ 8` the same `T` is a longer sum. At `M = 8` its folded square-mass reaches `64`, above the sub-Planck gate, so the butterfly does not put the general cofactor under the gate. A root of `T` on `μ_N` would be a root of the singleton cofactor off the singleton fibre, and for `M = 4` no such root exists through conductor `2^{24}`. Section 18 settles the characteristic-zero half, at every conductor and for every power-of-two `M`: over `ℂ` the cofactor has no root on the `2`-power torsion off the excluded fibre. The scalar vanishing, past conductor `2^{24}` and for `M > 4`, remains open. Either one in the scalar field would be a second quotient value. The prize is not proved.
 
-## 18. Status
+## 18. The trace line
+
+The S-plane is the logarithm, `z = e^s`. The fold `z ↦ z^2` is the homothety `s ↦ 2s`, the unit circle is the imaginary axis, and inversion `z ↦ z^{−1}` is the reflection `s ↦ −s`. A Laurent polynomial fixed by that reflection takes real values on the axis, and it is a polynomial in the Chebyshev coordinate of its argument. Each kernel below is of that form. The centered cofactor, divided by the monomial `b^{M/4}`, is the difference of two of them, and that shape does not grow with the conductor. The scalar prime does not see the reflection.
+
+**The centered identity `[P]`.** Let `M = 2^a` with `a ≥ 2`, and write `m = M/2`, so `m/2 = M/4` is an integer. Let
+
+`G(u) = Σ_{k=0}^{M−2} u^k`, `Corr(u, b) = Σ_{j=1}^{m−1} b^j u^{M−1−2j}`,
+
+and `T = G − Corr`, the cofactor polynomial of section 17. Let
+
+`P(u) = Σ_{k=−(m−1)}^{m−1} u^k`, `Q(z) = Σ_{k=−(m/2−1)}^{m/2−1} z^k`.
+
+In the Laurent ring `ℤ[u, u^{−1}, b, b^{−1}]`,
+
+`u^{−(m−1)} G(u) = P(u)`, `u^{−(m−1)} Corr(u, b) = b^{M/4} Q(b u^{−2})`,
+
+and therefore
+
+`u^{−(m−1)} T(u, b) = P(u) − b^{M/4} Q(b u^{−2})`.
+
+Indeed, with `z = b u^{−2}`, the centered correction is `Σ_{j=1}^{m−1} b^j u^{m−2j} = u^m Σ_{j=1}^{m−1} z^j`. The exponents `j − m/2` for `j = 1, …, m − 1` are exactly the integers from `−(m/2 − 1)` to `m/2 − 1`, so `Σ_{j=1}^{m−1} z^j = z^{m/2} Q(z)`, and `u^m z^{m/2} = b^{M/4}`. Both kernels are reciprocal: `P(u^{−1}) = P(u)` and `Q(z^{−1}) = Q(z)`. Each is the Dirichlet kernel of a centred boxcar, a polynomial in the Chebyshev coordinate of its argument. For `M = 4` the short kernel is `Q = 1`, and the identity is `b = u + u^{−1} + 1`.
+
+**The long kernel has no root on a `2`-Sylow `[P]`.** `P(u) = 0` means, after clearing `u^{m−1}`, that `G(u) = 0`, hence `u ≠ 1` and `u^{M−1} = 1`. The order of a `2`-power root of unity is a power of `2`, and `M − 1` is odd, so this forces `u = 1`. At `u = 1` one has `P(1) = M − 1`. In any field whose characteristic does not divide `M − 1`, `P(u) ≠ 0` for every `u` of `2`-power order. The scalar field and `F_{65537}` are such fields. Combined with the identity: if `T(u, b) = 0` and `u` has `2`-power order, then `Q(b u^{−2}) ≠ 0` and
+
+`b^{M/4} = P(u) / Q(b u^{−2})`.
+
+A root of the cofactor on the `2`-power torsion is a point where the ratio of the two reciprocal kernels equals the monomial `b^{M/4}`.
+
+**Reflection forces the excluded fibre `[P]`.** Let `u` and `b` be `2`-power roots of unity in `ℂ`. Complex conjugation is a field automorphism. It sends each of them to its inverse, and it fixes the values of `P` and of `Q`, because both kernels are reciprocal and the inverted argument `u^2/b` of `Q` is the conjugate of `b/u^2`. From `P = b^{M/4} Q` the conjugate equation is `P = b^{−M/4} Q`. Hence `Q (b^{M/4} − b^{−M/4}) = 0`. The kernel `Q` is nonzero by the previous paragraph, so `b^{M/2} = 1`.
+
+That is `α^M = δ^M`, the case excluded by the singleton lying off the heavy fibre. Over `ℂ`, for every `M = 2^a` with `a ≥ 2` and at every conductor, `T` has no zero on `μ_{2^∞} × μ_{2^∞}` outside that fibre. For `M = 2` the correction sum is empty and `T = 1`, so there is no root at all.
+
+**The same zeros at three conductors `[T]`.** Reading the relation in `ℤ[ζ_{2^v}]` and folding into the half basis, the coefficient vector vanishes for `(M, v)` among `(4, 4)`, `(8, 4)`, `(16, 4)`, `(4, 6)`, `(8, 6)`, `(16, 6)`, `(4, 8)` and `(8, 8)` only on the excluded fibre `b^{M/2} = 1`. The number of such pairs is `3` at `M = 4`, `21` at `M = 8` and `105` at `M = 16`, and it is the same number at each of these conductors. At `M = 4` the three pairs are the two elements of order `4`, with value `1`, and `u = −1`, with value `−1`.
+
+**The reflection does not descend `[T]`.** On the imaginary axis the division by `b^{M/4}` cancels the phase of the correction, a homothety of ratio `M/4` on the angle of `b`, and the quotient lies on the trace line. At the scalar prime the `2`-power roots already lie in `F_r`, since `r ≡ 1 (mod 2^{32})`. The automorphism group of a prime field is trivial, so inversion of the polygon does not extend to a field automorphism. In the cyclotomic extension the same fact is Galois-theoretic: Frobenius at a prime above `r` is `σ_r = σ_1`, and `σ_{−1}` sends that prime to a different one. A vanishing at one prime above `r` is not a vanishing at the reflected prime. The logarithm is blind on the same locus: the polygon is Teichmüller, in the kernel of `log_r`.
+
+`F_{65537}^×` is cyclic of order `2^{16}`, so the whole multiplicative group is a `2`-Sylow and the archimedean conclusion has room to fail. For `M = 4`, the value `u + u^{−1} + 1` is `0` only if `u` is a primitive cube root, and a `2`-group has none; it equals `1` for the two solutions of `u^2 = −1` and equals `−1` only at `u = −1`. The other `65533` group elements are roots of `T` with `b^2 ≠ 1`. One of them is `u = 3`, `b = 21850`. For `M = 8`, `u = 2` and `b = 57656` satisfy `T(u, b) = 0` with `b^4 = 10742 ≠ 1`. Relative to the primitive root `3`, these are the pairs of exponents `(1, 47047)` and `(55296, 1591)`. At conductor `2^{16}` the same exponents give nonzero elements of `ℤ[ζ]`, of square-mass `4` and `10`. The prime `65537` kills both. The trace line classifies the roots over `ℂ` and does not classify their reductions.
+
+**What the line leaves open `[C]`.** In the scalar field the identity is still the ratio of the two kernels. For `M = 4` the short kernel is `1`, and the ratio is `u + u^{−1} + 1`, open on `μ_{2^{32}}` past conductor `2^{24}`. For `M ≥ 8` the ratio is a longer kernel in the same line. The conductor has dropped out of the shape of the equation, and it remains in the degree of the field the ratio generates, which is where the mass gate decays. The committee floor, the laminar pair energy of a certificate, is a sublinear functional on a different object: `T` is already a closed form, and there is no further point to adjoin. A scalar root of either kernel ratio would be a second quotient value. The prize is not proved.
+
+## 19. Status
 
 | claim | tag |
 |---|---|
@@ -673,5 +713,11 @@ The two signatures not covered by that arithmetic are the four-term shapes `(−
 | the signatures of square-mass `4` and `6` do not vanish on `μ_{256}`, since both masses lie under the sub-Planck gate | `[P]`, gate `[T]` |
 | no element of `μ_{2^{24}}` satisfies `u + u^{−1} + 1 ∈ μ_{2^{32}}` except the two elements of order `4` and `u = −1` | `[T]` |
 | those two signatures vanish nowhere in `μ_{2^{32}}`, and `T` has no root on `μ_N` for `M > 4` | `[C]` |
+| `u^{−(m−1)} T(u, b) = P(u) − b^{M/4} Q(b u^{−2})`, with `P` and `Q` the reciprocal kernels of lengths `M − 1` and `M/2 − 1` | `[P]` |
+| on a `2`-Sylow, in characteristic not dividing `M − 1`, a root of `T` is exactly `b^{M/4} = P(u)/Q(b u^{−2})` with `Q ≠ 0` | `[P]` |
+| over `ℂ`, conjugation inverts both roots of unity and fixes both kernels, so `b^{M/2} = 1` | `[P]` |
+| in `ℤ[ζ_{2^v}]` the only zeros at `M = 4, 8, 16` and conductors `16`, `64`, and at `M = 4, 8` and conductor `256`, lie on `b^{M/2} = 1`; the counts are `3`, `21` and `105` | `[T]` |
+| `F_{65537}` has `65533` roots of the degree-four equation off `b^2 = 1`, and `(u, b) = (2, 57656)` is a root at `M = 8` with `b^4 ≠ 1`; the same exponents have square-mass `4` and `10` in `ℤ[ζ_{2^{16}}]` | `[T]` |
+| the kernel ratio has no root on the scalar `2`-Sylow off the excluded fibre | `[C]` |
 
 The prize is not proved.
