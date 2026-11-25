@@ -718,7 +718,61 @@ For `u` of order exactly `2^t` with `t ≥ 2`, the factor `φ_{t−2}(b)` vanish
 
 **What the parameters leave open `[C]`.** The reflection that kills the off-fibre zeros is conjugation. At the scalar prime it is not a field automorphism, for the same reason as in section 18: Frobenius at a prime above `r` is `σ_1`, and `σ_{−1}` moves that prime. The identity `W = b^p W_1 − (b^m − 1) R` holds in `F_r`, and off the fibre it does not reduce an odd shift to the shift by one place. The scalar vanishing of each of these polynomials, past conductor `2^{24}` and for `M > 4`, remains open. A scalar root would be a second quotient value. The prize is not proved.
 
-## 20. Status
+## 20. The fold unit
+
+The ratio at `M = 4` is one number on the trace line of section 18, `b = u + u^{−1} + 1`. This section treats that number as a cyclotomic unit and reads it by the binary fold. Smoothness, the fold, the trace norm, and the characteristic are identities in every odd characteristic. The angle, the binary product, and the variation of size live on the imaginary axis. The scalar gap stays open.
+
+**The value `±1` in every odd characteristic `[P]`.** In `ℤ[u]`,
+
+`(u^2 + u + 1)^2 − u^2 = (u^2 + 1)(u + 1)^2`.
+
+The left side is `u^2 (b^2 − 1)`. In any integral domain whose characteristic is not `2`, and for `u ≠ 0`, one has `b = ±1` if and only if `u = −1` or `u^2 = −1`. Those are the two excluded points of section 17: order `2`, with value `−1`, and order `4`, with value `1`. The same polynomial identity shows why the characteristic must be odd. In characteristic `2` one has `−1 = 1`, so `u^2 − u + 1 = u^2 + u + 1` and `u^2 − 1 = (u + 1)^2`. The two phenomena that the odd prime separates — the sign of the excluded fibre, and a simple derivative — collapse together.
+
+**Smoothness is the derivative `[P]`.** Write `b = (u^2 + u + 1)/u`. Then
+
+`db/du = (u^2 − 1)/u^2`.
+
+In characteristic not `2` this vanishes if and only if `u^2 = 1`. On the `2`-power torsion those points are `u = 1`, where the original ratio was undefined, and `u = −1`, the excluded value `−1`. At every other `2`-power root the parametrization is étale. A scalar root off the excluded fibre would be a simple root. Smoothness holds in `F_r` and leaves the root in place.
+
+**The fold `[P]`.** In `ℤ[u]`,
+
+`(u^2 + u + 1)(u^2 − u + 1) = u^4 + u^2 + 1`.
+
+Dividing by `u^2` gives the field identity `b(b − 2) = u^2 + u^{−2} + 1`, in any ring where `2 ≠ 0` and `u` is a unit. The right side is the same ratio at `u^2`. One octave lowers the order by exactly one power of `2`.
+
+On the imaginary axis, set `u = e^{iθ} = e^s` with `s = iθ`. The chord factorisation `e^{iα} − e^{iβ} = e^{i(α+β)/2} · 2i · sin((α − β)/2)`, and the universal phase `2i = 2 e^{iπ/2}`, put the same prefactor on `u^3 − 1` and on `u(u − 1)`. It cancels, and
+
+`b = sin(3θ/2) / sin(θ/2) = 1 + 2 cos θ`.
+
+The second equality is the angle addition: `sin(3θ/2)/sin(θ/2) = 2 cos^2(θ/2) + cos θ` and `2 cos^2(θ/2) = 1 + cos θ`. Thus `π/2` enters the chord and drops out of the ratio, which is why `b` is real. At `θ = π/2` one gets `u = i` and `b = 1`. At `θ = π` one gets `u = −1` and `b = −1`, a critical point of `θ ↦ 1 + 2 cos θ` since the derivative `−2 sin θ` vanishes there. At `θ = π/4` one gets `u = e^{iπ/4} = (1 + i)/√2` and `b = 1 + √2`. The fold identity in `ℤ[√2]` is `(1 + √2)(√2 − 1) = 1`, so one octave lands on the excluded value.
+
+**Binary harmonics `[P]`.** The double-angle formula iterates. For every positive integer `n`,
+
+`sin θ = 2^n sin(θ/2^n) ∏_{k=1}^n cos(θ/2^k)`.
+
+The factors `cos(θ/2^k)` are the harmonics at the dyadic frequencies. Dividing by `θ` and sending `n` to infinity on the archimedean place gives `sin θ / θ = ∏_{k≥1} cos(θ/2^k)`. From `log cos φ = −φ^2/2 + O(φ^4)` the partial sum of logarithms has quadratic term `−(θ^2/2) ∑_{k=1}^n 4^{−k}`, and the geometric sum equals `(1 − 4^{−n})/3`, so the coefficient tends to `−1/6`. That is the quadratic term of `log(sin θ / θ)`. The full sine product evaluates the same coefficient as `π^2/6`, the Basel value `[D]`. The series that produces it is archimedean: the `r`-adic exponential converges only in a neighbourhood of `1` and does not reach a nontrivial Teichmüller point.
+
+**The trace polynomial `[P]`.** Let `θ_v = 2 cos(2π/2^v)` and let `Q_v` be the monic polynomial whose roots are the numbers `2 cos(2π k/2^v)` for `k` odd. There are `2^{v−2}` of them, the Galois orbit of `θ_v`. The doubling map `β ↦ β^2 − 2` sends the orbit onto the orbit one conductor down, two-to-one by `β ↦ −β`, and the orbit is stable under negation. Therefore `Q_2(Y) = Y` and
+
+`Q_v(Y) = Q_{v−1}(Y^2 − 2)`.
+
+Clearing the denominator, `X^{2^{v−2}} Q_v(X + X^{−1}) = X^{2^{v−1}} + 1`, the cyclotomic polynomial `Φ_{2^v}`. In particular `Q_v(−1) = Q_2(−1) = −1` at every conductor: the norm computation is a constant on the trace coordinate and does not read `v`.
+
+Set `η_v = 1 + θ_v`. Then `Norm(η_v) = (−1)^{deg} Q_v(−1)`. The degree is `1` at `v = 2`, where `η_2 = 1` and the norm is `1`. For `v ≥ 3` the degree `2^{v−2}` is even and the norm is `−1`. So `η_v` is a unit. The same evaluations give `Q_v(0) = 2` and `Q_v(−2) = 2` for `v ≥ 4`, and `Q_3(0) = −2`, `Q_3(−2) = 2`. Hence `Norm(η_v − 1)` and `Norm(η_v + 1)` are `±2`. The only prime that divides either difference is `2`.
+
+**The product in the scalar field `[P]`.** Let the characteristic be an odd prime, and suppose the field contains a primitive `2^v`-th root `u`. The trace `θ = u + u^{−1}` folds, after `v − 2` applications of `β ↦ β^2 − 2`, to `u^{2^{v−2}} + u^{−2^{v−2}}`. That root has order `4`, so it equals a root of `X^2 + 1` and the folded trace is `0`. Thus `Q_v(θ) = 0`. Distinct pairs `{u, u^{−1}}` give distinct traces, and there are exactly `deg Q_v` of them, so `Q_v` splits into distinct linear factors. The product of `1 + θ` over those pairs is `(−1)^{deg} Q_v(−1)`. For `v = 2` the degree is odd and the product is `1`, the excluded value at order `4`. For `v ≥ 3` the degree is even and the product is `−1`.
+
+The characteristic of a ring is the non-negative generator of the kernel of the unique map from `ℤ`. It is `0` on the trace ring `ℤ[θ_v]` and it is the prime `r` on the scalar field. In `F_r` the splitting applies at every `v ≤ 32`, because `v_2(r − 1) = 32` and `r` is odd. For `3 ≤ v ≤ 32` the product of the kernel ratio over the pairs of exact order `2^v` is `−1`. None of the factors is `0`, because `r` would then divide `Norm(η_v) = −1`. None is `±1`, because `r` would then divide a norm `±2`. The values `±1` occur at orders `2` and `4`, which is the polynomial criterion above, now also the statement that an odd prime does not divide those norms.
+
+**Entropy of the unit `[P]`.** The absolute value of the norm is `1`, so the product of the archimedean sizes of the conjugates is `1` and the sum of their logarithms is `0`. The degree `2^{v−2}` is exponential in the number of bits of the conductor, and the relation that computes the norm is the single evaluation `Q_v(−1) = −1`. One trace coordinate carries it. The field `ℚ(ζ_{2^v})^+` is totally real, and the only real roots of unity are `±1`. Since `η_v` is neither, for `v ≥ 3`, the unit `η_v` is not a root of unity. The principal conjugate is `1 + 2 cos(2π/2^v)`. For `v ≥ 3` the angle `2π/2^v` lies in `(0, π/2)`, so this conjugate is strictly larger than `1`, and some other conjugate is strictly smaller than `1`. The principal size increases to `3`. The limit `3` is the value of the ratio at `u = 1`, and section 17 records that `3^{2^{32}} ≠ 1` in `F_r`.
+
+**Temperature `[D]`.** A unit has valuation `0` at every prime, so every non-archimedean absolute value of `η_v`, including every prime above `r`, equals `1`. The variation of size that separates `η_v` from a root of unity is archimedean. On the scalar torsion the `r`-adic logarithm vanishes for the reason in section 18: the Teichmüller lift lies in the torsion factor of `ℤ_r^×`. A Boltzmann weight built from a local size is constant at every finite place. The place where the weight varies, and where the angle `s = iθ` exists, is the imaginary axis.
+
+**The next octave leaves the scalar field `[P]`.** The valuation `v_2(r − 1) = 32` means `r ≡ 1 + 2^{32} (mod 2^{33})`. Then `r^2 ≡ 1 (mod 2^{33})` and `r ≢ ±1 (mod 2^{33})`, so Frobenius at `r` has order `2` on `ℚ(ζ_{2^{33}})` and its image has order `2` on the real subfield. The radical `1 + 2 cos(2π/2^{33})` does not lie in `F_r`. The binary nest meets the scalar field at every octave through `2^{32}` and leaves it at the next one.
+
+**Where the fold does not induct `[C]`.** Suppose `b = u + u^{−1} + 1` lies in `μ_{2^{32}}` and `u` has order `2^t` with `t ≥ 3`. The identity `b(b − 2) = u^2 + u^{−2} + 1` writes `b − 2` as the ratio at `u^2`, divided by `b`. The ratio at `u^2` is torsion only in the case the inductive hypothesis was meant to forbid, and a single torsion value whose double lies outside the Sylow satisfies the identity without producing a second torsion point. The distance-`2` equation `η − ξ = 2` on the Sylow is the special case in which both the value and its double are torsion. Section 17 settles that equation on `μ_{2^{20}}`: the only solution of `η + ξ = 2` is `1 + 1`, so the only solution of `η − ξ = 2` in that range is the excluded point `b = 1`. Past conductor `2^{20}` the distance remains open, and it does not cover a first torsion value at a higher order. The same holds for the odd shifts, whose complex zeros already lie on `b^{M/2} = 1` and whose scalar reductions are not reduced to `M = 4` off that fibre. The orders `2^{25}` through `2^{32}` remain open. A scalar root would be a second quotient value. The prize is not proved.
+
+## 21. Status
 
 | claim | tag |
 |---|---|
@@ -800,5 +854,17 @@ For `u` of order exactly `2^t` with `t ≥ 2`, the factor `φ_{t−2}(b)` vanish
 | at the conductors of section 18, every odd shift has the same integral zeros as `T`, and the off-fibre count is `0` | `[T]` |
 | `φ_v(Y) − 2 = (Y − 3)(Y + 1)(Y − 1)^2 ∏_{j=1}^{v−2} φ_j(Y)^2`, and its gcd in `ℚ[Y]` with `Y^{2^v} − 1` is `Y^2 − 1` | `[P]` |
 | `φ_{23}, …, φ_{30}` have no root in the scalar `2`-Sylow | `[C]` |
+| `(u^2 + u + 1)^2 − u^2 = (u^2 + 1)(u + 1)^2`, so in characteristic not `2` the ratio equals `±1` exactly at `u = −1` and at `u^2 = −1` | `[P]` |
+| `db/du = (u^2 − 1)/u^2`, zero on the `2`-power torsion only at the excluded point `u = −1` and at the pole `u = 1` | `[P]` |
+| `(u^2 + u + 1)(u^2 − u + 1) = u^4 + u^2 + 1`, hence `b(b − 2) = u^2 + u^{−2} + 1`; at `θ = π/4` the value is `1 + √2` and one fold lands on `1` | `[P]` |
+| `sin θ = 2^n sin(θ/2^n) ∏_{k=1}^n cos(θ/2^k)`, and the quadratic coefficient of the binary product tends to `−1/6` | `[P]` |
+| that coefficient is the one the Basel product evaluates as `π^2/6` | `[D]` |
+| `Q_2(Y) = Y`, `Q_v(Y) = Q_{v−1}(Y^2 − 2)`, and `Norm(1 + 2 cos(2π/2^v)) = −1` for every `v ≥ 3`; the norms of the differences from `±1` are `±2` | `[P]` |
+| in `F_r`, for `3 ≤ v ≤ 32`, the product of `u + u^{−1} + 1` over pairs of exact order `2^v` equals `−1`, and no factor is `0` or `±1` | `[P]` |
+| the product of the archimedean sizes of `η_v` is `1`; `η_v` is not a root of unity for `v ≥ 3`; the principal size tends to `3` | `[P]` |
+| an `r`-adic size of the unit `η_v` is `1`, so a temperature built from it is constant at every finite place | `[D]` |
+| `r ≡ 1 + 2^{32} (mod 2^{33})`, so Frobenius has order `2` on the real subfield of conductor `2^{33}` and the next radical does not lie in `F_r` | `[P]` |
+| both scalar images of `1 + √2` satisfy `x^{2^{32}} ≠ 1`, and the product of the kernel ratio over pairs equals `−1` through conductor `2^{16}` | `[T]` |
+| a torsion value of `u + u^{−1} + 1` at orders `2^{25}` through `2^{32}` | `[C]` the fold produces a second torsion point only when the doubled ratio is already torsion |
 
 The prize is not proved.

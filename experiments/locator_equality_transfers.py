@@ -101,6 +101,16 @@ Claims checked here:
     phi_v(Y) - 2 = (Y-3)(Y+1)(Y-1)^2 * prod_{j=1}^{v-2} phi_j(Y)^2.
     The gcd with Y^{2^v}-1 over Q is Y^2-1. For u of order exactly 2^t the
     factor phi_{t-2}(u+u^{-1}+1) vanishes identically.
+[P] (u^2+u+1)^2 - u^2 = (u^2+1)(u+1)^2, so in characteristic not 2 the ratio
+    equals ±1 exactly at u = -1 and at u^2 = -1. The derivative
+    (u^2-1)/u^2 vanishes on the 2-power torsion only at those poles.
+    (u^2+u+1)(u^2-u+1) = u^4+u^2+1. The trace polynomial satisfies
+    Q_2(Y) = Y and Q_v(Y) = Q_{v-1}(Y^2-2), with Norm(1+2cos(2π/2^v)) = -1
+    for v >= 3, and X^{deg} Q_v(X+X^{-1}) = X^{2^{v-1}} + 1.
+[T] In the scalar field both images of 1+√2 lie outside the 2-Sylow, the
+    product of u+u^{-1}+1 over pairs of exact order 2^v equals -1 through
+    conductor 2^16, and r ≡ 1+2^32 (mod 2^33). The fold-unit checks add a
+    few seconds.
 The prize is not proved.
 """
 import itertools
@@ -2154,6 +2164,203 @@ def _eval_w(M, s, u, b, mod):
     return acc
 
 
+def _coeff_add(left, right):
+    out = [0] * max(len(left), len(right))
+    for i, value in enumerate(left):
+        out[i] += value
+    for i, value in enumerate(right):
+        out[i] += value
+    return _coeff_trim(out)
+
+
+def _coeff_scale(poly, factor):
+    return [factor * value for value in poly]
+
+
+def _coeff_mul(left, right):
+    out = [0] * (len(left) + len(right) - 1)
+    for i, value in enumerate(left):
+        if value == 0:
+            continue
+        for j, other in enumerate(right):
+            out[i + j] += value * other
+    return _coeff_trim(out)
+
+
+def _coeff_trim(poly):
+    while len(poly) > 1 and poly[-1] == 0:
+        poly.pop()
+    return poly
+
+
+def _coeff_eval(poly, point):
+    acc = 0
+    for value in reversed(poly):
+        acc = acc * point + value
+    return acc
+
+
+def _subst_double(poly):
+    """Q(Y^2 - 2), low coefficients first."""
+    acc = [1]
+    result = [0]
+    step = [-2, 0, 1]
+    for value in poly:
+        if value:
+            result = _coeff_add(result, _coeff_scale(acc, value))
+        acc = _coeff_mul(acc, step)
+    return result
+
+
+def _trace_polynomials(max_v):
+    """Q_v for v = 2..max_v, with Q_2 = Y and Q_v = Q_{v-1}(Y^2 - 2)."""
+    current = [0, 1]
+    out = {2: current}
+    for v in range(3, max_v + 1):
+        current = _subst_double(current)
+        out[v] = current
+    return out
+
+
+def _cyclotomic_from_trace(poly):
+    """X^{deg} Q(X + X^{-1}) = sum_k a_k X^{deg-k} (X^2 + 1)^k."""
+    degree = len(poly) - 1
+    result = [0]
+    for power, value in enumerate(poly):
+        if value == 0:
+            continue
+        term = _coeff_scale(_pow_x2_plus_1(power), value)
+        shifted = [0] * (degree - power) + term
+        result = _coeff_add(result, shifted)
+    return result
+
+
+def _pow_x2_plus_1(power):
+    acc = [1]
+    step = [1, 0, 1]
+    for _ in range(power):
+        acc = _coeff_mul(acc, step)
+    return acc
+
+
+def _tonelli(value, prime):
+    value %= prime
+    if value == 0:
+        return 0
+    if pow(value, (prime - 1) // 2, prime) != 1:
+        raise ValueError("not a square")
+    shift = 0
+    odd = prime - 1
+    while odd % 2 == 0:
+        odd //= 2
+        shift += 1
+    nonresidue = 2
+    while pow(nonresidue, (prime - 1) // 2, prime) != prime - 1:
+        nonresidue += 1
+    level = shift
+    seed = pow(nonresidue, odd, prime)
+    root = pow(value, (odd + 1) // 2, prime)
+    current = pow(value, odd, prime)
+    while current != 1:
+        probe = (current * current) % prime
+        index = 1
+        while probe != 1:
+            probe = (probe * probe) % prime
+            index += 1
+        bridge = pow(seed, 1 << (level - index - 1), prime)
+        root = (root * bridge) % prime
+        seed = (bridge * bridge) % prime
+        current = (current * seed) % prime
+        level = index
+    return root
+
+
+def _sylow_generator(prime, valuation):
+    nonresidue = 2
+    while pow(nonresidue, (prime - 1) // 2, prime) != prime - 1:
+        nonresidue += 1
+    generator = pow(nonresidue, (prime - 1) // (1 << valuation), prime)
+    return generator
+
+
+def fold_unit():
+    """Norm of the fold unit 1 + 2 cos(2π/2^v), and its scalar product.
+
+    The trace polynomials are built through conductor 2^10, the cyclotomic
+    identification through conductor 2^8, and the product in the scalar field
+    through conductor 2^16. Runs in a few seconds.
+    """
+    left = _coeff_add(_coeff_mul([1, 1, 1], [1, 1, 1]), _coeff_scale([0, 0, 1], -1))
+    right = _coeff_mul([1, 0, 1], _coeff_mul([1, 1], [1, 1]))
+    assert left == right
+    assert _coeff_mul([1, 1, 1], [1, -1, 1]) == [1, 0, 1, 0, 1]
+    # (2u+1)u - (u^2+u+1) = u^2 - 1.
+    derivative = _coeff_add(_coeff_mul([1, 2], [0, 1]), _coeff_scale([1, 1, 1], -1))
+    assert derivative == [-1, 0, 1]
+    # In characteristic 2 the fold factors coincide and the derivative is a square.
+    assert [(c % 2) for c in [1, -1, 1]] == [1, 1, 1]
+    assert [(c % 2) for c in [-1, 0, 1]] == [1, 0, 1]
+
+    polynomials = _trace_polynomials(10)
+    assert polynomials[3] == [-2, 0, 1]
+    assert polynomials[4] == [2, 0, -4, 0, 1]
+    for v, poly in polynomials.items():
+        degree = len(poly) - 1
+        assert degree == 1 << (v - 2)
+        assert poly[-1] == 1
+        assert _coeff_eval(poly, -1) == -1
+        norm = ((-1) ** degree) * _coeff_eval(poly, -1)
+        if v == 2:
+            assert norm == 1
+            assert _coeff_eval(poly, 0) == 0
+        else:
+            assert norm == -1
+        if v >= 4:
+            assert _coeff_eval(poly, 0) == 2
+            assert _coeff_eval(poly, -2) == 2
+            assert _coeff_eval(poly, 2) == 2
+    assert _coeff_eval(polynomials[3], 0) == -2
+    assert _coeff_eval(polynomials[3], -2) == 2
+
+    for v in range(2, 9):
+        lifted = _cyclotomic_from_trace(polynomials[v])
+        expect = [0] * ((1 << (v - 1)) + 1)
+        expect[0] = 1
+        expect[-1] = 1
+        assert lifted == expect
+
+    # The partial binary product has quadratic coefficient (1 - 4^{-n})/6,
+    # which tends to 1/6. The cleared geometric sum is (4^n - 1)/3.
+    for n in range(1, 9):
+        total = sum(4 ** (n - k) for k in range(1, n + 1))
+        assert 3 * total == 4 ** n - 1
+
+    prime = 0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001
+    assert prime % 2 == 1
+    assert prime % (1 << 33) == 1 + (1 << 32)
+    root_two = _tonelli(2, prime)
+    assert (root_two * root_two) % prime == 2
+    for sign in (root_two, (-root_two) % prime):
+        eta = (1 + sign) % prime
+        assert (eta * eta - 2 * eta - 1) % prime == 0
+        assert pow(eta, 1 << 32, prime) != 1
+
+    generator = _sylow_generator(prime, 32)
+    assert pow(generator, 1 << 32, prime) == 1
+    assert pow(generator, 1 << 31, prime) == prime - 1
+    for v in range(3, 17):
+        zeta = pow(generator, 1 << (32 - v), prime)
+        step = pow(zeta, 2, prime)
+        element = zeta
+        product = 1
+        for _ in range(1 << (v - 2)):
+            inverse = pow(element, prime - 2, prime)
+            product = product * ((element + inverse + 1) % prime) % prime
+            element = element * step % prime
+        assert product == prime - 1
+    return -1
+
+
 def main():
     a5, m5, b5 = scan_prime(5, 11)
     a6, m6, b6 = scan_prime(6, 7)
@@ -2192,6 +2399,7 @@ def main():
     print("butterfly cofactor", butterfly_cofactor())
     print("trace line", trace_line())
     print("odd shift", odd_shift_parametric())
+    print("fold unit", fold_unit())
     print("the prize is not proved")
 
 
