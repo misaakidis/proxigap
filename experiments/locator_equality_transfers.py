@@ -123,6 +123,18 @@ Claims checked here:
     equation on Z/16Z has four free values, F_65537 has the exotic
     witness u = 3, and the forty Phi_12 primes below 2^50 have no exotic
     solution. These checks add under a minute.
+[P] The norm of 1+zeta+zeta^2-zeta^t under zeta |-> -zeta is
+    1+w+w^2-2w^s-2w^{s+1}+w^{2s} or 1+w+w^2+2w^{s+1}-w^{2s+1},
+    w=zeta^2. For degree m >= 8 its square-mass is at most 26, and at
+    most 12 off four residues. Those four are w^2+3w+4, 4w^2+3w+1 and
+    two quartics. Discriminant -63 is not a square in the scalar field,
+    and neither quartic has a root in the scalar 2-Sylow. Square-mass 12
+    lies under r^{2/128} and over r^{2/256}.
+[T] On groups of order 128, 256 and 512 the second fold has primitive
+    square-mass at most 258, with two residues at 258 and four under 16.
+    The third fold has six residues under 249 and maximum 66498.
+    The self-energy of the neutral charge on the 128-cycle is 5461/512.
+    These checks add under a second.
 The prize is not proved.
 """
 import itertools
@@ -2792,6 +2804,275 @@ def _v2(number):
     return power
 
 
+def _norm_poly(coeffs, prime):
+    coeffs = [c % prime for c in coeffs]
+    while coeffs and coeffs[-1] == 0:
+        coeffs.pop()
+    return coeffs
+
+
+def _divmod_poly(left, right, prime):
+    left = _norm_poly(left, prime)
+    right = _norm_poly(right, prime)
+    inverse = pow(right[-1], prime - 2, prime)
+    while len(left) >= len(right) and left:
+        coef = left[-1] * inverse % prime
+        shift = len(left) - len(right)
+        for index, value in enumerate(right):
+            left[index + shift] = (left[index + shift] - coef * value) % prime
+        left.pop()
+        left = _norm_poly(left, prime)
+    return left
+
+
+def _gcd_poly(left, right, prime):
+    left = _norm_poly(left, prime)
+    right = _norm_poly(right, prime)
+    while right:
+        left, right = right, _divmod_poly(left, right, prime)
+    return left
+
+
+def _x_power_mod(exp, poly, prime):
+    acc = [1]
+    base = [0, 1]
+    while exp:
+        if exp & 1:
+            acc = _divmod_poly(_mul_plain(acc, base, prime), poly, prime)
+        base = _divmod_poly(_mul_plain(base, base, prime), poly, prime)
+        exp >>= 1
+    return acc
+
+
+def _mul_plain(left, right, prime):
+    red = [0] * (len(left) + len(right) - 1)
+    for i, x in enumerate(left):
+        if x % prime == 0:
+            continue
+        for j, y in enumerate(right):
+            if y % prime:
+                red[i + j] = (red[i + j] + x * y) % prime
+    return red
+
+
+def _sylow_gcd_degree(coeffs, prime):
+    poly = _norm_poly(coeffs, prime)
+    power = _x_power_mod(1 << 32, poly, prime)
+    if not power:
+        difference = [prime - 1]
+    else:
+        difference = power[:]
+        difference[0] = (difference[0] - 1) % prime
+    common = _gcd_poly(poly, difference, prime)
+    return len(common) - 1 if common else 0
+
+
+def _place(length, exp, coef, acc):
+    exp %= 2 * length
+    if exp < length:
+        acc[exp] += coef
+    else:
+        acc[exp - length] -= coef
+
+
+def _square_mass(acc):
+    return sum(value * value for value in acc)
+
+
+def _even_vector(s, m):
+    acc = [0] * m
+    for exp, coef in ((0, 1), (1, 1), (2, 1), (s, -2), (s + 1, -2), (2 * s, 1)):
+        _place(m, exp, coef, acc)
+    return acc
+
+
+def _odd_vector(s, m):
+    acc = [0] * m
+    for exp, coef in ((0, 1), (1, 1), (2, 1), (s + 1, 2), (2 * s + 1, -1)):
+        _place(m, exp, coef, acc)
+    return acc
+
+
+def _ring_mul(left, right):
+    degree = len(left)
+    red = [0] * degree
+    for i, x in enumerate(left):
+        if not x:
+            continue
+        for j, y in enumerate(right):
+            if not y:
+                continue
+            k = i + j
+            if k < degree:
+                red[k] += x * y
+            else:
+                red[k - degree] -= x * y
+    return red
+
+
+def _relative_norm(vec):
+    degree = len(vec)
+    image = [0] * degree
+    for index, coef in enumerate(vec):
+        _place(degree, index, coef if index % 2 == 0 else -coef, image)
+    product = _ring_mul(vec, image)
+    half = degree // 2
+    return [product[2 * j] for j in range(half)]
+
+
+def _primitive_mass(vec):
+    from math import gcd
+    content = 0
+    for value in vec:
+        content = gcd(content, abs(value))
+    if content == 0:
+        return 0, 0
+    return content, sum((value // content) ** 2 for value in vec)
+
+
+def trit_fold():
+    """Square-mass of the fold zeta |-> -zeta, and the charge on the cycle."""
+    scalar = 0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001
+    # (-63/r) = -1 by reciprocity: r ≡ 1 (mod 4), r ≡ 3 (mod 7), and 3 is not a square mod 7.
+    assert scalar % 4 == 1 and scalar % 7 == 3
+    assert all(i * i % 7 != 3 for i in range(7))
+    assert pow(-63 % scalar, (scalar - 1) // 2, scalar) == scalar - 1
+    # The two mass-26 vectors norm to quadratics of this discriminant, so neither has a scalar root.
+    assert _sylow_gcd_degree([16, -1, 1], scalar) == 0
+    assert _sylow_gcd_degree([1, -1, 16], scalar) == 0
+    # Controls: 1 and i lie in the Sylow, and 2 does not.
+    assert _sylow_gcd_degree([-1, 1], scalar) == 1
+    assert _sylow_gcd_degree([1, 0, 1], scalar) == 2
+    assert _sylow_gcd_degree([-2, 1], scalar) == 0
+    # The two mass-16 vectors.
+    assert _sylow_gcd_degree([1, 2, 3, 1, 1], scalar) == 0
+    assert _sylow_gcd_degree([1, 1, 3, 2, 1], scalar) == 0
+    # Square-mass 12 is under the degree-128 gate and over the degree-256 gate.
+    assert 3 ** 256 < scalar * scalar < 4 ** 256
+    assert 12 < 15 and 12 > 4 and 26 > 16 and 26 < 249 and 258 > 250
+
+    for m in (8, 16, 32, 64, 128, 256, 1024):
+        heavy = {}
+        for s in range(2 * m):
+            even = _even_vector(s, m)
+            odd = _odd_vector(s, m)
+            even_mass = _square_mass(even)
+            odd_mass = _square_mass(odd)
+            assert even_mass <= 26 and odd_mass <= 12
+            if even_mass > 12:
+                heavy[s] = (even_mass, tuple(c for c in even if c))
+            else:
+                assert odd_mass <= 12
+        assert heavy[m][0] == 26 and heavy[m + 1][0] == 26
+        assert heavy[m - 1][0] == 16 and heavy[m + 2][0] == 16
+        assert list(heavy) == [m - 1, m, m + 1, m + 2]
+        assert _even_vector(m, m)[:3] == [4, 3, 1]
+        assert _even_vector(m + 1, m)[:3] == [1, 3, 4]
+        assert _even_vector(m + 2, m)[:5] == [1, 1, 3, 2, 1]
+        # s = m - 1 is associate to 1 + 2w + 3w^2 + w^3 + w^4.
+        cleared = [0] * m
+        for exp, coef in ((0, 3), (1, 1), (2, 1), (m - 2, -1), (m - 1, -2)):
+            _place(m, exp, coef, cleared)
+        unit = [0] * m
+        _place(m, 2, 1, unit)
+        folded = _ring_mul(unit, cleared)
+        assert folded[:5] == [1, 2, 3, 1, 1] and all(value == 0 for value in folded[5:])
+    # The twelve even and eight odd reductions, at one degree large enough that the residues are distinct.
+    m = 64
+    expected_even = {
+        0: {1: -1, 2: 1},
+        1: {0: 1, 1: -1},
+        2: {0: 1, 1: 1, 2: -1, 3: -2, 4: 1},
+        m // 2: {1: 1, 2: 1, m // 2: -2, m // 2 + 1: -2},
+        m // 2 + 1: {0: 1, 1: 1, m // 2 + 1: -2, m // 2 + 2: -2},
+        m - 1: {0: 3, 1: 1, 2: 1, m - 2: -1, m - 1: -2},
+        m: {0: 4, 1: 3, 2: 1},
+        m + 1: {0: 1, 1: 3, 2: 4},
+        m + 2: {0: 1, 1: 1, 2: 3, 3: 2, 4: 1},
+        3 * m // 2: {1: 1, 2: 1, m // 2: 2, m // 2 + 1: 2},
+        3 * m // 2 + 1: {0: 1, 1: 1, m // 2 + 1: 2, m // 2 + 2: 2},
+        2 * m - 1: {0: -1, 1: 1, 2: 1, m - 2: -1, m - 1: 2},
+    }
+    for s, support in expected_even.items():
+        vector = _even_vector(s, m)
+        assert {i: c for i, c in enumerate(vector) if c} == support
+    expected_odd = {
+        0: {0: 1, 1: 2, 2: 1},
+        1: {0: 1, 1: 1, 2: 3, 3: -1},
+        m // 2: {0: 1, 1: 2, 2: 1, m // 2 + 1: 2},
+        m - 1: {0: -1, 1: 1, 2: 1, m - 1: 1},
+        m: {0: 1, 1: -2, 2: 1},
+        m + 1: {0: 1, 1: 1, 2: -1, 3: -1},
+        3 * m // 2: {0: 1, 1: 2, 2: 1, m // 2 + 1: -2},
+        2 * m - 1: {0: 3, 1: 1, 2: 1, m - 1: 1},
+    }
+    for s, support in expected_odd.items():
+        vector = _odd_vector(s, m)
+        assert {i: c for i, c in enumerate(vector) if c} == support
+
+    # The product (syn - b)(anti - sigma b) equals the closed form, through degree 32.
+    for m in (8, 16, 32):
+        for s in range(2 * m):
+            degree = 2 * m
+            left = [0] * degree
+            right = [0] * degree
+            for exp, coef in ((0, 1), (1, 1), (2, 1), (2 * s, -1)):
+                _place(degree, exp, coef, left)
+            # sigma(zeta^{2s}) = zeta^{2s}.
+            for exp, coef in ((0, 1), (1, -1), (2, 1), (2 * s, -1)):
+                _place(degree, exp, coef, right)
+            product = _ring_mul(left, right)
+            assert all(product[i] == 0 for i in range(1, degree, 2))
+            assert [product[2 * j] for j in range(m)] == _even_vector(s, m)
+            left = [0] * degree
+            right = [0] * degree
+            t = 2 * s + 1
+            for exp, coef in ((0, 1), (1, 1), (2, 1), (t, -1)):
+                _place(degree, exp, coef, left)
+            # sigma(zeta^t) = -zeta^t, so the second factor adds +zeta^t.
+            for exp, coef in ((0, 1), (1, -1), (2, 1), (t, 1)):
+                _place(degree, exp, coef, right)
+            product = _ring_mul(left, right)
+            assert [product[2 * j] for j in range(m)] == _odd_vector(s, m)
+
+    from collections import Counter
+    for degree in (64, 128, 256):
+        second = Counter()
+        third = Counter()
+        for t in range(2 * degree):
+            vec = [0] * degree
+            for exp, coef in ((0, 1), (1, 1), (2, 1), (t, -1)):
+                _place(degree, exp, coef, vec)
+            once = _relative_norm(vec)
+            twice = _relative_norm(once)
+            content, mass = _primitive_mass(twice)
+            assert content == 1
+            second[mass] += 1
+            content, mass = _primitive_mass(_relative_norm(twice))
+            assert content == 1
+            third[mass] += 1
+        assert max(second) == 258 and second[258] == 2
+        assert all(mass == 258 or mass < 249 for mass in second)
+        assert sum(count for mass, count in second.items() if mass < 16) == 4
+        assert {mass for mass in third if mass < 249} == {2, 6, 20}
+        assert sum(count for mass, count in third.items() if mass < 249) == 6
+        assert max(third) == 66498
+
+    # Laplacian of d(n-d) on the cycle, and the mean-zero potential at the origin.
+    for n in (8, 16, 32, 128):
+        phi = [d * (n - d) for d in range(n)]
+        lap = []
+        for d in range(n):
+            lap.append(2 * phi[d] - phi[(d + 1) % n] - phi[(d - 1) % n])
+        assert lap[0] == -2 * (n - 1)
+        assert all(value == 2 for value in lap[1:])
+        assert sum(phi) == n * (n * n - 1) // 6
+    # G(0) = (n^2 - 1)/(12n) = 5461/512 at n = 128, under the sub-Planck gate.
+    assert (128 * 128 - 1) * 512 == 5461 * 12 * 128
+    assert 5461 < 15 * 512
+    return 26
+
+
 def main():
     a5, m5, b5 = scan_prime(5, 11)
     a6, m6, b6 = scan_prime(6, 7)
@@ -2832,6 +3113,7 @@ def main():
     print("odd shift", odd_shift_parametric())
     print("fold unit", fold_unit())
     print("syn anti", syn_anti_prime())
+    print("trit fold", trit_fold())
     print("the prize is not proved")
 
 

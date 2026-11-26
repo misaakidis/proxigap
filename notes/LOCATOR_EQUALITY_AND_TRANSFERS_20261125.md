@@ -820,7 +820,80 @@ In the scalar field, `N = 2^{32}` and `2^{2^{37}} ≠ 1`. The integer `2^{32}` d
 
 **What remains open `[C]`.** For the scalar prime, an exotic solution of order dividing `2^s` exists if and only if `r` divides `R_s`. The factorisations through `s = 5` show that each ratio introduces an odd prime, and at `s = 6` the resultant has `2295` bits. The factorisations stop before `s = 25`. The doubling identity leaves a space of H-components, and the product of `1 + g` leaves each factor free. The orders `2^{25}` through `2^{32}` remain open. A scalar root would be a second quotient value. The prize is not proved.
 
-## 22. Status
+## 22. The trit fold, and the charge on the unread cycle
+
+A folded signature has coefficients in `{−1, 0, +1}`, and a collision raises one of them to `±2`. A coefficient in that alphabet squares to `0` or `1`, so the square-mass of a pure trit vector is the number of nonzero places. The gate in section 12 compares that integer with `r^{2/h}`. The sign at one inverse fold is the automorphism `ζ ↦ −ζ` of the antiperiodic basis `Z^h = −1`. The relative norm under that automorphism is the fold of `1 + ζ + ζ^2 − ζ^t`, and the square-mass of the norm is the integer the gate can read. It is not a spin quantum number of the syndrome space.
+
+**The fold `[P]`.** Let `k ≥ 3`, let `ζ` be a primitive `2^k`-th root, and let `σ` send `ζ` to `−ζ`. Then `σ` fixes `w = ζ^2`, and `σ(ζ^t) = (−1)^t ζ^t`. Write `m = 2^{k−2}`, so the fixed field has degree `m` and `w^m = −1`.
+
+For `t = 2s`,
+
+`(1 + ζ + ζ^2 − ζ^t)(1 − ζ + ζ^2 − ζ^t) = (1 + w − w^s)^2 − w = 1 + w + w^2 − 2w^s − 2w^{s+1} + w^{2s}`.
+
+For `t = 2s + 1`,
+
+`(1 + ζ + ζ^2 − ζ^t)(1 − ζ + ζ^2 + ζ^t) = (1 + w)^2 − w(1 − w^s)^2 = 1 + w + w^2 + 2w^{s+1} − w^{2s+1}`.
+
+Both products lie in `ℤ[w]`.
+
+**The collisions `[P]`.** In the power basis of length `m`, two exponents determine the same coefficient if and only if they are congruent modulo `m`. For `m ≥ 8` the constant exponents `0, 1, 2` are distinct. On the even side the six exponents are `0, 1, 2, s, s+1, 2s`. Since `m` is even, `2s ≡ 1 (mod m)` has no solution, and the pairs that do meet are exactly the twelve residues
+
+`s ∈ {0, 1, 2, m/2, m/2+1, m−1, m, m+1, m+2, 3m/2, 3m/2+1, 2m−1}`.
+
+These twelve are distinct for `m ≥ 8`. Off them the six coefficients `1, 1, 1, −2, −2, 1` sit in six different basis positions and the square-mass is `1+1+1+4+4+1 = 12`. Reducing the twelve residues gives
+
+| `s` | basis vector | mass |
+|---|---|---|
+| `0` | `w^2 − w` | `2` |
+| `1` | `1 − w` | `2` |
+| `2` | `1 + w − w^2 − 2w^3 + w^4` | `8` |
+| `m/2` | `w + w^2 − 2w^{m/2} − 2w^{m/2+1}` | `10` |
+| `m/2+1` | `1 + w − 2w^{m/2+1} − 2w^{m/2+2}` | `10` |
+| `m−1` | `3 + w + w^2 − w^{m−2} − 2w^{m−1}` | `16` |
+| `m` | `4 + 3w + w^2` | `26` |
+| `m+1` | `1 + 3w + 4w^2` | `26` |
+| `m+2` | `1 + w + 3w^2 + 2w^3 + w^4` | `16` |
+| `3m/2` | `w + w^2 + 2w^{m/2} + 2w^{m/2+1}` | `10` |
+| `3m/2+1` | `1 + w + 2w^{m/2+1} + 2w^{m/2+2}` | `10` |
+| `2m−1` | `−1 + w + w^2 − w^{m−2} + 2w^{m−1}` | `8` |
+
+On the odd side the five exponents are `0, 1, 2, s+1, 2s+1`. The translate `s+1` meets `{0, 1, 2}` at `s ∈ {2m−1, 0, 1, m−1, m, m+1}`. Since `m` is even, `2s+1 ≡ 0 (mod m)` and `2s+1 ≡ 2 (mod m)` have no solution, and `2s+1 ≡ 1 (mod m)` is `s ∈ {0, m/2, m, 3m/2}`. The two moving exponents meet each other only for `s ≡ 0 (mod m)`. The exceptional set is therefore
+
+`s ∈ {0, 1, m/2, m−1, m, m+1, 3m/2, 2m−1}`,
+
+eight distinct residues for `m ≥ 8`. Off them the square-mass is `1+1+1+4+1 = 8`. The eight reductions are `1+2w+w^2`, `1+w+3w^2−w^3`, `1+2w+w^2+2w^{m/2+1}`, `−1+w+w^2+w^{m−1}`, `1−2w+w^2`, `1+w−w^2−w^3`, `1+2w+w^2−2w^{m/2+1}` and `3+w+w^2+w^{m−1}`, of square-masses `6, 12, 10, 4, 6, 4, 10, 12`. Every odd norm therefore has square-mass at most `12`, and every even norm has square-mass at most `26`, with square-mass greater than `12` only at `s = m−1, m, m+1, m+2`.
+
+**The four heavy residues `[P]`, the quartics `[T]`.** The two vectors of mass `26` are `w^2 + 3w + 4` and `4w^2 + 3w + 1`. One further fold `w ↦ −w`, with `z = w^2`, sends them to
+
+`(4 + 3w + w^2)(4 − 3w + w^2) = 16 − z + z^2`, `(1 + 3w + 4w^2)(1 − 3w + 4w^2) = 1 − z + 16z^2`.
+
+Each has square-mass `256 + 1 + 1 = 258`. Both quadratics have discriminant `1 − 64 = −63`. Now `−63 = −1 · 7 · 9` and `9` is a square, so `(−63/r) = (−1/r)(7/r)`. The scalar prime satisfies `r ≡ 1 (mod 4)`, hence `(−1/r) = 1`, and the exponent `(7−1)(r−1)/4` is even, hence `(7/r) = (r/7)`. The same division gives `r ≡ 3 (mod 7)`, so `(r/7) = (3/7)`. The squares modulo `7` are `0, 1, 2, 4`, and `3` is not among them, so `(3/7) = −1` and `(−63/r) = −1`. Neither quadratic has a root in `F_r`, and therefore neither mass-`26` vector does.
+
+The vector at `s = m+2` is already `1 + w + 3w^2 + 2w^3 + w^4`. The vector at `s = m−1` is `3 + w + w^2 − w^{m−2} − 2w^{m−1}`. Since `w^m = −1`, this is `w^{−2}(1 + 2w + 3w^2 + w^3 + w^4)`, and `w^{−2}` is a unit of the Sylow. In `F_r[X]` the gcd of either quartic with `X^{2^{32}} − 1` is `1`. Neither mass-`16` vector has a root in the scalar `2`-Sylow. The same gcd is `1` for `X − 2` and is the full polynomial for `X − 1` and for `X^2 + 1`.
+
+**Where `12` sits against the gate `[P]`.** Section 12 puts `r^{2/128} = r^{1/64}` strictly between `15` and `16`, and section 17 puts `r^{2/256} = r^{1/128}` strictly between `3` and `4`. Square-mass `12` lies under the first and over the second. The fixed field of one fold of `ℚ(ζ_{2^k})` has degree `2^{k−2}`. That degree is at most `128` for `k ≤ 9` and equals `256` at `k = 10`.
+
+Thus let `ζ` be a primitive `2^9`-th root. For every `t`, the fold of `1 + ζ + ζ^2 − ζ^t` is a nonzero element of `ℤ[ζ_{256}]`. Off the four heavy residues its square-mass is at most `12`, hence strictly under `r^{2/128}`, so no prime above `r` divides it, and none divides `1 + ζ + ζ^2 − ζ^t`. At the four heavy residues the fold is one of the four vectors above, none of which has a root in the Sylow. Every Gal(ℚ(ζ_{512})/ℚ)-conjugate is the same statement at another primitive root. Therefore `1 + ζ + ζ^2` is not a power of `ζ`. The excluded fibre of section 17, `u = −1` and the two elements of order `4`, lies in `μ_{256}` and is not a primitive `2^9`-th root. Membership of `u + u^{−1} + 1` in the full group `μ_{2^{32}}`, for `u` of order `2^9`, remains the census of section 17.
+
+At order `2^{10}` the same fold lands in degree `256`, where the gate lies below `4` and the generic square-mass is `12`. The trit bound of section 17 stops one octave earlier: the surviving signatures have square-mass `4` and `6`, which lie under the gate at degree `128` and over the gate at degree `256`.
+
+**The next folds `[T]`.** On the groups of order `128`, `256` and `512`, a second fold has primitive square-mass at most `258`. Exactly two group elements attain `258`, the two quadratics above, and exactly four have primitive square-mass under `16`. Every coefficient vector at this step has content `1`. A third fold has exactly six elements of primitive square-mass under `249`, of masses `2`, `6` and `20`, and the maximum is `66498`. Square-mass `258` lies over `r^{1/32}`, which lies between `249` and `250`. The second fold therefore clears a degree-`64` gate except at the two quadratics, which the discriminant has already removed, and it does not clear a degree-`128` gate. The third fold does not clear the Planck gate.
+
+**The charge on the unread cycle `[P]`.** Let `φ(d) = d(n − d)` on the cycle of `n` points, indices modulo `n`. The second difference is
+
+`2φ(d) − φ(d+1) − φ(d−1) = 2` for `d ≠ 0`, and `−2(n−1)` at `d = 0`,
+
+which is `−2n(δ_0 − 1/n)`. The sum of `φ` is `n(n^2 − 1)/6`, so its mean is `(n^2 − 1)/6`. Constants lie in the kernel of the Laplacian, and the mean-zero potential of the neutral charge `δ_0 − 1/n` is
+
+`G(d) = (n^2 − 1)/(12n) − d(n − d)/(2n)`.
+
+The self-energy is the value at the origin, `(n^2 − 1)/(12n)`. At `n = 128` this is `5461/512`. Since `5461 < 15 · 512`, the self-energy lies under the sub-Planck gate.
+
+Section 12 evaluates `Σ_{k < n} η^k`. For `χ_k(y) = y^k` that evaluation says `Σ χ_k` is `n` at `k ≡ 0` and `Σ y χ_k` is `n` at `k ≡ −1`. The window keeps moments `0` and `1` and drops moment `127`, the mirror of the dipole. The unread space contains the dropped mode. The two dipole modes have the same Laplacian eigenvalue, `2 − ζ − ζ^{−1}` at a primitive `n`-th root `ζ`, equal to `4 sin^2(π/n)`, and that value is the smallest positive eigenvalue of the cycle. The mode is one basis character, so its square-mass in the cyclotomic basis is `1`. The three-atom weights of section 13 already lie in this kernel: their total charge and their first moment vanish, and their third moment does not. The potential of any such charge is its convolution against `G`. The self-energy `5461/512` does not raise the square-mass the gate reads.
+
+**What the fold does not reach `[C]`.** One fold proves that `1 + ζ + ζ^2` is not a power of a primitive `2^9`-th root. The generic square-mass remains `12` at every larger conductor, and at degree `256` the gate lies below `4`. A further fold replaces `12` by integers whose primitive square-mass reaches `258` and then `66498`, both over the Planck gate. The orders `2^{10}` through `2^{32}`, read in the full Sylow, remain open. A scalar root would be a second quotient value. The prize is not proved.
+
+## 23. Status
 
 | claim | tag |
 |---|---|
@@ -923,5 +996,13 @@ In the scalar field, `N = 2^{32}` and `2^{2^{37}} ≠ 1`. The integer `2^{32}` d
 | in `F_{65537}` the residue `3` gives `1 + 3 + 9 = 13`, with both factors in `μ_{2^{16}}` and `3^4 ≠ 1` | `[T]` |
 | the forty primes `Φ_{12}(-2^a · odd)` below `2^{50}` in the stated range have no exotic solution and no solution of `1 + u ∈ μ_{2^v}`; the sum of `N^2/p` is about `1.10` | `[T]` |
 | the scalar prime divides `R_s` for some `s` from `25` to `32` | `[C]` |
+| the norm of `1+ζ+ζ^2−ζ^t` under `ζ ↦ −ζ` is `1+w+w^2−2w^s−2w^{s+1}+w^{2s}` or `1+w+w^2+2w^{s+1}−w^{2s+1}` | `[P]` |
+| for `m ≥ 8` that norm has square-mass at most `26`, and at most `12` off `s = m−1, m, m+1, m+2` | `[P]` |
+| the mass-`26` vectors are `4+3w+w^2` and `1+3w+4w^2`; their folds are `16−z+z^2` and `1−z+16z^2`, of discriminant `−63`, and `(−63/r) = −1` | `[P]` |
+| the mass-`16` vectors are associate to `X^4+X^3+3X^2+2X+1` and `X^4+2X^3+3X^2+X+1`, and neither has a root in the scalar `2`-Sylow | `[T]` |
+| square-mass `12` lies under `r^{2/128}` and over `r^{2/256}`; for a primitive `2^9`-th root, `1+ζ+ζ^2` is not a power of `ζ` | `[P]`, the quartics `[T]` |
+| on groups of order `128`, `256` and `512` the second fold has maximum primitive square-mass `258`, two residues at `258` and four under `16`; the third fold has six residues under `249` and maximum `66498` | `[T]` |
+| the mean-zero potential of `δ_0 − 1/n` is `(n^2−1)/(12n) − d(n−d)/(2n)`; at `n = 128` the self-energy `5461/512` lies under the sub-Planck gate | `[P]` |
+| the fold puts `1+ζ+ζ^2` outside `μ_{2^{32}}` at orders `2^{10}` through `2^{32}` | `[C]` the generic square-mass stays `12` and the gate at degree `256` lies below `4` |
 
 The prize is not proved.
