@@ -4142,3 +4142,17 @@ the base-locus structure theorem: every `F_r`-line in `Bs(I_U^{(m)})_d` is struc
 sub-Grassmannians `Gr(2, W_α)`, their Schubert cells and the near-CA/degenerate lines. With `m = 1` the statement is circular (base-locus
 lines are those with more than `d` bad points); the content is the multiplicity gain (`α(I^{(m)})/m` below generic), observed at
 `N = 8` (`48/7`) and absent at `N = 16` up to `m = 4`. The prize is not proved.
+
+**(uu) The base-locus structure theorem: equivalent to the spread bound; the literature that studies it `[D]`+`[C]`.** Statement: for
+some `m`, `d` with `d/m ≤ 2^{126}`, every `F_r`-line in `Bs(I_U^{(m)})_d` is structured (law, Schubert, near-CA). (1) It is equivalent to the
+spread bound: a spread line with more than `d/m` incidences lies in the base locus (§40 read backwards). (2) Explicit forms have
+the wrong degree: covering-design products `∏ H_{E'}` (`|E'| = D − 1`) have base locus only lines inside some `Π_{E'}` (near-CA at radius
+`D − 1`) but degree `≈ C(N, e)/C(D − 1, e)`. (3) Forms of the right degree exist only by dimension count (§40), with no control of
+the base locus. (4) At `m = 1` the statement is circular; its content is the multiplicity gain (`α(I^{(m)})/m` below generic), seen at
+`N = 8` (`48/7`), absent at `N = 16` through `m = 4`. Not proved. *Literature:* the secant arrangement on `μ_N` is a Fermat-type
+(roots-of-unity) configuration; such configurations give the classic containment failures `I^{(3)} ⊄ I²` (Dumnicki–Szemberg–Tutaj-Gasińska)
+and unexpected curves/hypersurfaces (Cook–Harbourne–Migliore–Nagel; Harbourne–Migliore–Nagel–Teitler; Di Marca–Malara–Oneto), whose
+existence is governed by splitting types of derivation (syzygy) bundles. The measured `dim (I^{(7)})_{48} = 2` at `N = 8` is an unexpected
+hypersurface of this kind. `[C]` Conjecture in that language: the unexpected hypersurfaces of the secant arrangement of `μ_N` come only
+from the dihedral symmetry and their base loci are the law sub-Grassmannians. Next: the splitting type of the derivation bundle
+of the `μ_8` and `μ_16` secant arrangements against the unexpectedness criteria. The prize is not proved.
