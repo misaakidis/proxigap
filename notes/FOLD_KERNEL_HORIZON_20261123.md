@@ -4168,3 +4168,732 @@ giving extra Jacobian syzygies; but `15 > (d − 1)/2 = 13.5`, so not free and t
 `[D]` In the planar analogue the dihedral symmetry lowers the syzygy degree without producing unexpected objects; the unexpected
 hypersurface at `N = 8` (degree 48, order 7 on secant lines in `P^3`) is a line-arrangement phenomenon in `P^3`, beyond the CHMN
 hyperplane / point theory, which would need its analogue for line arrangements in `P^3`. The prize is not proved.
+
+**(ww) Planck-scale phase sums at the prize prime, and the budget of a trace formula `[M]`+`[P]`+`[X]`+`[D]`** (`adv/phases_r.py 20 13
+3,11,19,2^4,2^8`, BLS12-381 scalar field `r`, generator 7; scratch log `phases_planck.log`, ~18 min). *Phases `[M]`.* Coset sums
+`T(u) = Σ_{t ∈ μ_M} χ(1 − ut)`, `N = 2^{20}`, `M = M_P = 2^{13}`, all 127 nontrivial cosets `u ∈ μ_N/μ_M`: `max |T|/√M = 2.55, 2.52, 2.13,
+2.64, 1.79` and `mean |T|²/M = 1.00, 0.91, 0.93, 1.18, 0.86` for `χ` of order `3, 11, 19, 16, 256` (independent phases: max `≈ √(2 ln 127) = 3.11`,
+mean 1); trivial coset `|T|/√M = 0.23–1.32`. These are short subgroup sums (`M ≈ r^{0.05}`, far below Burgess `r^{1/4}`; Weil trivial), and at
+the prize prime they show square-root cancellation with no hidden coherence: in the optical picture, speckle and no Bragg peak.
+This extends §96(dd) T2 (averages at `M ≈ p^{0.3}`) to the worst coset at the actual `(r, N, M_P)`.
+
+*The fold trace formula `[D]`.* Count bad `(λ, E)` with additive characters, `#bad = Σ_λ r^{−a} Σ_{φ ∈ F_r^a} Σ_E ψ(⟨φ, m_E(λ)⟩)`, and expand
+fibre by fibre ((I4) of (bb)): fibre-invariant character assignments give the coherent main term (law subspaces, Schubert
+values, the census `C(129, 63)`); fibre-varying ones give products of coset sums `T_χ(u_y)`, one per partial fibre.
+
+`[P]`+`[X]` *Budget: square-root cancellation cannot close.* At the prize (`D = 2^{19}`, `a = 8193`, `e = D − a`): `log₂ C(N, e) = 1 048 381`,
+`log₂ r^{a−1} = 2 087 789`, so the equidistribution main term `C(N, e) r^{1−a}` is `2^{−1 039 408}`: the spread count is **all error
+term**. The error is a sum of `r^{a}` terms (`φ`) of character sums over `C(N, e)` supports; square-root cancellation leaves
+`≥ C(N, e)^{1/2} = 2^{524 190}` against the target `2^{126}`. Per-fibre savings `(|T|/M)^k = 2^{−6.5k}` with `k ≤ 2^7` occupied fibres
+give at most `2^{−832}`. Any argument whose error term is an equidistribution error (GRH, Katz monodromy, large sieve) is off
+by a factor `2^{5·10^5}` in the extremal regime, where the expected count is 0 and the question is the worst line. `[X]` the
+closing step "GRH-strength cancellation of the coset sums bounds the spread stratum" (also the "analytic input" of (bb) read
+as an error bound): the coset sums are random, but randomness of phases bounds averages, not the worst line. What the phases
+can certify is the *absence of coherence* (no `T` of size `≫ √M`), i.e. that a support's intra-fibre choice carries no
+structure — an input to a structure theorem, not a counting bound.
+
+`[D]` *What the target actually is.* `2^{126} = N^{6.30}`: on the spread stratum the prize asks for a **polynomial** bound on the
+number of bad challenges of a line, far below its exponential ambient. The random model (union bound over `B`-tuples of
+incidences, each of codimension `a − 1` in `Gr(2, D)`, `dim = 1 048 572`, forced `K = 127`) gives `E #{lines with ≥ B bad} < 1` first at
+`B = 258 ≈ 2K`: random lines are amplified at most twofold, `2^{118}` below the budget. So the spread side has an enormous margin,
+and what it needs is a statement of list-decoding type (polynomial list size beyond Johnson for non-coherent lines), whose
+known proofs for generic/random domains (Brakensiek–Gopi–Makam, Guo–Zhang, Alrabiah–Guruswami–Li) are algebraic — nonvanishing of
+intersection-matrix determinants on the evaluation points — not analytic. On `μ_N` that is the good-reduction statement of
+(qq): the determinants are nonzero in characteristic 0 except on the coherent (law/Schubert) loci, and `r` divides none of the
+reachable nonzero ones. The analytic content compatible with the budget is a *distribution of prime divisors* of these norms
+(the uniform-`1/r` heuristic of §95), not cancellation of character sums. The prize is not proved.
+
+**(xx) The proof in abstract algebra; Galois averaging over the primes above `r`; Mahler measure `[P]`+`[D]`+`[C]`.** *Dictionary
+`[P]`* (consolidating §34, §49(a)–(d)). `A = Z[ζ_N]`: 2 totally ramified (uniformizer `π = 1 − ζ`), `r` split into `φ(N) = 2^{19}` primes
+`𝔭`, `A/𝔭 = F_r`. Syndrome space `= (F[X]_{<D})^∨` (Macaulay inverse system), `h_x = ev_x`, `Π_E = span{ev_x : x ∈ E} = (Λ_E)^⊥`; the
+Boolean set `𝔅_e` = monic degree-`e` divisors of `X^N − 1` (the torsion divisor). Bad `λ` ⇔ `κ(s_λ) = ker H_a(s_λ) ∋ Λ_E ∈ 𝔅_e` ⇔
+(Sylvester) `F_λ = F_u + λF_v` has a Waring decomposition of length `e` with all nodes in `μ_N` ⇔ `Ann(F_λ)_e` (apolar complete
+intersection `(g_1, g_2)`, `deg g_1 + deg g_2 = D + 1`, a moving module over `F[λ]`) contains a subdivisor of `div(X^N − 1)`. The fold is
+the invariant subring `F[X]^{μ_M} = F[X^M]` (over any domain containing `ζ_M`: `c_a(ζ^a − 1) = 0`, no `1/M` needed, so valid at the
+ramified prime); **coherence = `κ(s_λ)` contains a free `F[X^M]`-module slice `R·F[X^M]_{≤q}`** (law subspaces, Schubert cells), whose
+Boolean points are `R·Q(X^M)`, `Q | Y^{N/M} − 1`: the census is the quotient's divisor count. Coset power sums are the Reynolds
+operator. Correlated agreement = simultaneous decomposition.
+
+*Proof architecture.* (1) Elimination `[P]` (§49a): a line with `B` bad challenges ⇔ a configuration `c ∈ C(μ_N, e)^B` on an integral
+scheme `Z_B` (determinants `Δ_i(c)` in the points) with an `F_r`-rational transversal. (2) Characteristic-0 classification `[P]` per
+family / `[C]` in general: torsion points of `Z_B` off CA lie on the coherent locus or in the free range `B ≤ 2K`. (3) Reduction at `𝔭`
+`[C]`. (4) Accounting `[P]`: `2^{125.12} + 2^{126}` within the margin.
+
+*Tools proposed `[C]`.* For (2): **2-adic leading terms on the fold tree** — `v_π(ζ^i − ζ^j) = 2^{v_2(i − j)}`, so the `π`-adic leading term of
+any `Δ(c)` is combinatorial on the tree; Chebotarev's proof for prime-order DFT minors is this argument, and for `2^n` the
+leading term can cancel only by antipodal pairing (Lam–Leung: minimal vanishing sums of `2^n`-th roots are `ζ + (−ζ)`), i.e.
+by one fold of coherence — an effective induction down the tree where Laurent is ineffective. For (3): **Galois averaging**, below.
+
+`[P]` *Galois averaging (unconditional).* `Gal ≅ (Z/N)^×` permutes the configurations (`x ↦ x^t` maps supports to supports), the
+determinants are Galois-equivariant (`Δ(σc) = σΔ(c)`, integer formulas in the points), and acts simply transitively on the primes
+above `r` (decomposition group trivial). Hence `#{c : 𝔭 | Δ(c)}` does not depend on `𝔭`, and
+  `#{c : 𝔭 | Δ(c)} = (1/φ) Σ_c #{𝔭' | r : 𝔭' | Δ(c)} ≤ Σ_c log|N(Δ(c))| / (φ log r)`   (nonzero `Δ(c)`).
+The fixed-prime question becomes a question about **per-conjugate heights** `h(c) = (1/φ) log|NΔ(c)|`; no GRH. As a raw sum over
+all `≈ 2^{10^6}` configurations it is useless; it bites after (1)–(2) reduce each line to a polynomial-size candidate family, where
+a total height `B·poly(D)` bits against 255 bits gives a bound far inside `N^{6.3}`.
+
+`[D]` *Mahler measure* (Wikipedia scan: Mahler measure, Lehmer's conjecture, uncertainty principle, splitting of primes,
+Reynolds operator, Manin–Mumford/Bogomolov). `h(c)` is a Galois-orbit average of `log|Δ|` over a torsion point, so its average over
+configurations should approach the multivariable Mahler measure `m(Δ)` of the determinant as a polynomial in the point
+variables (Boyd–Lawton-type limits; Baker/Gelfond needed near the zero set; a Galois orbit is half of `μ_{2^k}`, so the
+`μ_n`-resultant identity on the Lehmer page does not apply verbatim). Kronecker in Boyd's form: `m(F) = 0` iff `F` is a product of
+monomials and extended cyclotomics `z^b Φ_m(z^v)`; for `2`-power order `Φ_{2^k}(z^v) = z^{v 2^{k−1}} + 1` is an antipodal relation on a
+torsion coset — **the height-zero class is the coherent class** (Lam–Leung + Laurent in height language). Lehmer's problem
+(`M ≥ 1.176` outside that class, Smyth `1.3247` for non-reciprocal) reads as a height gap between structured and generic
+configurations. Prediction: accident density at a split prime `≲ m(Δ)/log p` per configuration (an upper bound; glass is `≈ 1/p`
+per prime ideal). Also from the scan: Tao's `‖x‖_0 + ‖x̂‖_0 ≥ N + 1` holds for prime `N` and fails exactly at cosets for composite `N`;
+characteristic-`p` Manin–Mumford needs Frobenius hypotheses (Hrushovski, Pink–Rössler), while ours is reduction of
+characteristic-0 torsion at a split prime (Tate–Voloch setting, not on Wikipedia). Test: `adv/transversal.py` (five chords at
+`D = 4`, `a = 2`, `μ_16`, census running) and `adv/mahler.py`. The prize is not proved.
+
+**(yy) Mahler measure of the five-chord determinant and the Galois-averaging test `[T]`+`[X]`+`[C]`** (`adv/mahler.py`; `D = 4`, `a = 2`,
+`Δ = Klein(m, m)` of five chords of the twisted cubic, an integer polynomial in 10 point variables; ~1 min at `N = 16`).
+`[T]` `m(Δ) = 3.43 ± 0.01` (`M(Δ) ≈ 30.8`; Monte Carlo on the torus, three seeds agree). Per-conjugate heights over random 5-sets of
+disjoint chords of `μ_N`, `h(c) = (1/φ) log|NΔ(c)|`: mean `5.69` (`N = 16`), `4.71` (`32`), `4.12` (`64`), converging to `m(Δ)` with the gap
+`2.27, 1.28, 0.69` roughly halving per doubling (Boyd–Lawton behaviour; disjoint torsion points avoid the near-collisions that
+lower the torus average). Characteristic-0 zeros: `61/20 000` (`N = 16`), `2/8 000` (`32`), `0/3 000` (`64`). Accidents per configuration
+per prime ideal: `0.0346, 0.0087, 0.0072, 0.0049, 0.0036, 0.0036` at `p = 17, 97, 113, 193, 241, 257` (`N = 16`) against glass `1/p` =
+`0.0588, 0.0103, 0.0088, 0.0052, 0.0042, 0.0039`; at `N = 32, 64` ratios to `1/p` are `0.83–1.06`. **Accidents are glass: rate `1/p` per
+prime ideal, independent across ideals.**
+
+`[X]` *Galois averaging as a bound.* Its value `h/log p` is `1.0–2.0` here (trivial), and at the prize `m(Δ)/log r ≈ 0.019` per ideal per
+configuration against the true `≈ 2^{−255}`: it saves `log r`, not `r`. It is the product formula averaged over the orbit (the
+squeeze of (gg)/(nn) again), useful only for determinants of per-conjugate height `< log r`, i.e. descended ones; the prize-scale
+determinants have height growing with `D`. The `1/p` law the data show is equidistribution of `Δ(c) mod 𝔭` over the torsion grid.
+
+`[C]` *The tool this points to: Stepanov's method on multiplicative subgroups.* The question "how many points of the subgroup
+grid `μ_N^k ⊂ (F_r^×)^k` lie on `{Δ = 0}`" with `|μ_N| = N ≪ √r` is exactly the setting of Stepanov's auxiliary-polynomial method for
+subgroups (Heath-Brown–Konyagin: `#{x ∈ G : x + 1 ∈ G} ≪ |G|^{2/3}`; Garcia–Voloch for Fermat curves; Corvaja–Zannier for points of curves
+on subgroups in positive characteristic — from memory, to verify at source). It is unconditional, works only below `√p` (our
+regime: `N = r^{0.08}`), is a polynomial method with multiplicities (Waldschmidt side, (tt)), and uses the subgroup identity
+`x^N = 1` to keep auxiliary degrees low — the smooth domain as an algebraic input, not an analytic one. Next: verify the
+literature and test whether a Stepanov bound for `Δ` on `μ_N^{10}` mod `p` holds and scales. The prize is not proved.
+
+**(zz) Stepanov's method verified at source, and the saving each condition must deliver `[P]`+`[D]`+`[X]`.** *Literature* (search,
+abstracts only): Corvaja–Zannier, *Greatest common divisors of u − 1, v − 1 in positive characteristic and rational points on curves
+over finite fields*, JEMS 15 (2013) 1927–1942: the characteristic-0 gcd bound `≪ (deg u deg v χ)^{1/3}` survives in characteristic `p`
+as `max(that, 12 deg u deg v / p)`, nontrivial for degrees `< p/12`. Garcia–Voloch: `|G ∩ (G + μ)| ≤ 4|G|^{2/3}` for subgroups up to about
+`p^{3/4}`; Heath-Brown–Konyagin (Quart. J. Math. 51, 2000) reprove and extend it by Stepanov's method; for `P(x, y) = 0` with `x, y` in cosets of
+`G`, `#Ω < 12 m n² (m + n) |G|^{2/3}` (bidegree `(m, n)`); Konyagin–Shparlinski–Vyugin (arXiv 2005.05315) and arXiv 1711.05335: polynomial
+equations in several subgroup variables. All save a power of `|G|` over the trivial count, i.e. `O(log N)` bits per equation.
+
+`[P]` *The saving each Hankel condition must deliver.* A spread line has at most `2^{126}` bad supports out of `C(N, e) = 2^{1 048 381}`,
+and badness is `a − 1 = 8192` conditions (codimension of `V_ℓ = {E : Λ_E ∈ κ(s_λ) for some λ}`), so **uniformly over non-coherent lines each
+condition must cut the support grid by `2^{127.96}`** on average. Benchmarks per condition: Schwartz–Zippel on the grid (a nonzero
+polynomial of degree `d` has `≤ d|S|^{n−1}` zeros on `S^n`; for varieties `≤ deg·|S|^{dim}`): `log₂ N = 20` bits; Stepanov on subgroups:
+`≈ (4/3)·20 ≈ 27` bits; glass (equidistribution mod `𝔭`): `log₂ r = 254.9` bits. The requirement `127.96` is `0.502·log₂ r`: **half the field
+per condition, slightly more than square-root strength** (crossover `log₂ C(N, e) − (a − 1)·log₂√r` changes sign near `a = 8228`).
+`[D]` The `128` is the prize's security level (`2^{1 048 381}/2^{1 048 381 − 128·8192}` ≈ `C(N, e)` against `2^{128}` per condition, since
+`C(N, e) ≈ 2^N` and `N/a* = 128`); that it lands at `log₂√r` is the coincidence of a 128-bit target with a 255-bit field. Either way the
+consequence is structural: `[X]` **no grid method** (Schwartz–Zippel, Combinatorial Nullstellensatz, Stepanov, polynomial method
+with multiplicities on `μ_N`) can close the spread side, since each saves `O(log N)` bits per condition against `128` needed; the
+needed saving is a positive fraction of `log r`, so the proof must use the arithmetic of `r` per condition, at Weil (square-root)
+strength or better: a Lang–Weil-type count for the subgroup-supported points of `V_ℓ` with error `r^{dim − c/2}`, uniform in `ℓ`
+off the coherent locus. That is where a square-root (GRH/Weil-type) input has a natural place — per condition, not on the
+total count ((ww) showed the latter is hopeless). The prize is not proved.
+
+**(aaa) Rank-greedy split of a line's incidences `[P]`+`[T]`+`[X]`** (`adv/greedy.py`; `N = 16`, `D = 8`, `a = 3`). Each bad `(λ, E)` is the block
+`A_{λ,E} = [H_E | λH_E]` with `A_{λ,E}(s_u, s_v) = 0`; adding blocks greedily, an incidence is independent if it raises the rank. `[P]` At most
+`2D − 1` independent incidences (all blocks lie in `(s_u, s_v)^⊥`). `[T]` New challenges carried only by dependent incidences: `p = 998 244 353`:
+forced lines `≤ 1` (near-CA), law lines 16 (one residual family); `p = 193`: forced `≤ 2` (near-CA), law `≤ 17` (one residual); `p = 97`: forced
+`≤ 4` (near-CA on 10 lines, unstructured glass on 4), law `≤ 17` (one residual); random lines none. Independent challenges `≤ 8`. Generic
+control for the five-chord census (`transversal.py`, `GENERIC=7`, all 7 567 560 tuples at `N = 16`): no characteristic-0 zeros, no rank
+deficiency. `[X]` as a technique: at the prize the forced incidences already fill `(s_u, s_v)^⊥` (`K·a = 127·8193 ≈ 2D`), so beyond them every
+bad incidence is dependent by definition; the split is the tautology "`≤ 2D − 1` plus extras". It shows the extras at this horizon are coherent
+or near-CA (glass only at hot primes) but does not bound them. The prize is not proved.
+
+**(bbb) What hidden derivatives point to, tested directly: witness families are affine on `μ_N` `[D]`+`[T]`+`[P]`+`[C]`** (`adv/witness.py`,
+`adv/circuits.py`). *Mapping `[D]`.* Hidden-derivative interpolation (RSB note §53; Jeronimo 2026, Thm 5.5) proves that all witness
+codewords `c_z` of a line satisfy one algebraic ODE `Q(z, X, f, f^{[1]}, …, f^{[d]}) = 0`, hence lie in few algebraic families of dimension
+`≤ d`, and counts bad challenges as (families) × (chains `R^d`, `R = (n − k + 1)/(A − k + 1)`). At the prize `R ≈ 64` and `d ≈ 1/γ`, so `R^d` alone
+exceeds the budget: the method is right in shape, wrong in the chain charge. It points at the **families of witnesses**.
+
+`[T]` *Direct test* (witness `c = u + λv − ε_E`, `u, v` preimages of the syndromes): affine rank of a line's witnesses against their number.
+`p = 998 244 353`: law lines `N = 16, a = 3`: 21 challenges in an affine space of dimension **5** (12/12 lines); `a = 2`: 28 challenges in
+dimension **6** (10/10); forced lines: general position (4 witnesses, rank 3), and the one amplified forced line (7 challenges) has
+rank 3 (a near-CA simplex). The witness is **not** a low-degree polynomial in `z` inside a family (fitted curve degree = #witnesses − 1):
+families are linear in codeword space and the challenge is a linear-fractional function of the family parameter — the challenge
+law `λ = −⟨ℓ_u, v⟩/⟨ℓ_v, v⟩`. Hot primes (`p = 17, 97`, `a = 2`): glass fills the whole `k`-dimensional space (rank 9–10), uninformative.
+
+`[P]` *Circuit lemma.* If witnesses satisfy `Σ a_i c_i = 0`, `Σ a_i = 0`, then `(Σ a_i λ_i) v = Σ a_i ε_i` exactly. Hence, with `U = ∪ E_i`: either
+`Σ a_i λ_i ≠ 0` and `s_v, s_u ∈ Π_U` (the line lies in `Π_U`: correlated agreement at radius `|U|`, near-CA when `|U| ≤ D`), or `Σ a_i λ_i = 0` and
+`Σ a_i ε_i = 0` (a linear relation among the error words, a gauge relation). `[T]` Circuits: law lines `a = 3`: 105 of size 3 with
+`|U| = 7 ≤ D` and 315 of size 4 with `|U| > D`; `a = 2`: 336 of size 3 with `|U| = 6 ≤ D`; the amplified forced line: 14 of size 3 with `|U| = 5`.
+
+`[C]` *The extension: an affine dichotomy in codeword space.* Greedily, at most `k + 1` witnesses are affinely independent — exact linear
+algebra over `F_r`, `n`-exponent one, and **not** tautological at the prize (the forced witnesses use 127 of `k = 2^{19}` dimensions, unlike
+the syndrome-space split of (aaa)). Conjecture: every witness that is affinely dependent on others lies in a near-CA simplex, a gauge
+relation, or a coherent (law) family. Then `Bad(ℓ) ≤ (k + 1) + 2^{125.12} + (near-CA terms)`, inside the budget. This replaces the chain
+charge `R^d` by linear algebra and the algebraic families by affine ones, which on `μ_N` are the law subspaces (rotation = Frobenius,
+RSB §61: kernels of linear shift operators are isotypic affine spaces). The open step is the classification of circuits with `|U| > D`.
+The prize is not proved.
+
+**(ccc) Derivations: the witness code, the projection matroid, the cost of a word, and one mechanism behind every amplification
+`[P]`+`[D]`+`[C]`** (paper work only; no experiments). Notation: `C = RS[μ_N, k]`, `D = N − k`, `σ(w)_j = Σ_x w(x) x^j` (`j = 1..D`), `ker σ = C`,
+`h_x = σ(1_x) = (x^j)_j`, `Π_E = σ(F^E)`, line `ℓ̂ = ⟨s_u, s_v⟩` (2-dimensional), `e = D − a`, `a ≥ 2`.
+
+*(1) The witness code `[P]`.* `C' = C ⊕ ⟨u, v⟩` (`u, v` any preimages; independent mod `C` unless the line is degenerate). A word `x = αu + βv − c`
+is supported in `E` iff `αs_u + βs_v ∈ Π_E`. Words of `C` have weight `≥ D + 1 > e`. Hence **bad incidences = words of `C'` of weight `≤ e`
+(up to scalar), with slope `λ = β/α`**; CA on `E` iff `dim C'(E) = 2`. The intrinsic witness of an incidence is `(1, λ, x) ∈ F² × C'`; affine
+relations among witnesses are linear relations `Σ a_i x_i = 0` (which force `Σ a_i α_i = Σ a_i β_i = 0`, since `u, v` are independent mod `C`).
+
+*(2) The projection matroid `[P]`.* Let `h̄_x` be the image of `h_x` in `F^D/ℓ̂` (rank `D − 2`). For `|E| = e ≤ D`, `h_E` is independent, so
+`dim(Π_E + ℓ̂) = e + 2 − dim(Π_E ∩ ℓ̂)` and `rank h̄_E = e − dim(Π_E ∩ ℓ̂)`. **`E` is bad iff the projected points `h̄_E` have nullity exactly 1; CA iff
+nullity 2.** In the uniform matroid `U_{D−2, N}` every `e`-set (`e ≤ D − 2`) is independent: the prize counts the small circuits of the
+rank-2 quotient `M_ℓ = U_{D,N}/ℓ̂` realised by the moment points of `μ_N` (projection of the rational normal curve from `ℓ`), by slope.
+
+*(3) Local dimension and the small-union lemma `[P]`.* For `U ⊆ μ_N`: `dim C'(U) = max(0, |U| − D) + δ_U`, with `δ_U = 2` if `|U| ≥ D` and
+`δ_U = dim(ℓ̂ ∩ Π_U)` if `|U| < D` (the kernel of `C'(U) → (α, β)` is the shortened RS code `C(U)`, MDS). **Lemma A:** low-weight words whose
+supports have union `U` with `|U| ≤ D` span `≤ δ_U ≤ 2` dimensions; two distinct slopes force `ℓ̂ ⊂ Π_U` (CA at radius `|U|`). This is the
+gauge-flip lemma ((ii)) for any number of words. *Corrigendum to (bbb):* the size-3 "circuits" with `|U| ≤ D` measured there were
+dependencies among `c_i` alone; intrinsically (with the `λ` coordinate) they are either same-slope or near-CA by Lemma A.
+
+*(4) Circuits `[P]`.* A minimal dependent set of `B + 1` low-weight words with union `U` (non-CA line, distinct slopes): `|U| ≥ D + 1` (Lemma A),
+every point of `U` lies in at least two supports (else its coefficient vanishes), and `B ≤ dim C'(U) = |U| − D + 2`.
+
+*(5) The cost of a word `[P]`.* For a subspace `V` (dim `m`) and a zero set `Z`: a nonzero word of `V` vanishes on `Z` iff `rank(V|_Z) ≤ m − 1`. For
+`V = C'`, `Z = μ_N ∖ E` (`|Z| = k + a`): `rank(C|_Z) = k` (MDS), and `F^Z/C|_Z ≅ F^a` is the punctured code's syndrome space, where `u|_Z, v|_Z`
+map to the two columns `H_E s_u, H_E s_v`. So `rank(C'|_Z) = k + rank[H_E s_u | H_E s_v]`, and a word exists iff that `a × 2` matrix has
+rank `≤ 1`: **`a − 1` conditions per word** (the Hankel test). Every bad word of `C'` costs `a − 1` unless a sub-structure makes it cheaper.
+
+*(6) Blocks and the folded Singleton bound `[P]`.* Let `P` be a partition of `μ_N` into blocks and choose on each block `B` a vector `g_B ∈ F^B`
+(nonzero). Words that are proportional to `g_B` on every block: `V(P, g) = {Σ_B t_B g_B 1_B ∈ C'}`. Put `p_B := σ(g_B 1_B) = Σ_{x∈B} g_B(x) h_x ∈ Π_B`
+(the **block point**; every point of `Π_B` is one, uniquely, as `|B| ≤ D`). Then
+  `Σ_B t_B g_B 1_B ∈ C'`  ⇔  `Σ_B t_B p_B ∈ ℓ̂`,   so  `dim V(P, g) ∩ C = n − rank{p_B}`  and  `dim V(P, g) = n + 2 − rank{p_B, s_u, s_v}`.
+In `V(P, g)` vanishing on a whole block is **one** condition (`t_B = 0`), not `|B|`: costs are counted in blocks.
+
+**W-amplification lemma `[P]`.** Let `W ⊆ F^D` (dim `w`) contain `ℓ̂` and the block points `p_B` of `n'` pairwise disjoint blocks of size `b` with
+`(w − 1)b ≤ e`. For every set `S` of `w − 1` of these blocks whose points span a hyperplane `H_S` of `W` not containing `ℓ̂`, `H_S ∩ ℓ̂` is one
+point `αs_u + βs_v ≠ 0`, and `ε_S = Σ_{B∈S} t_B g_B 1_B` (with `Σ t_B p_B = αs_u + βs_v`) is a bad word of weight `≤ (w − 1)b ≤ e`, slope `β/α`.
+So the line has up to `C(n', w − 1)` bad challenges, **at zero cost per word beyond `ℓ̂ ⊂ W`**. In block terms the zero pattern has
+`n' − (w − 1)` blocks and the words live in a space of dimension `n' − w + 2` (restricted to these blocks): the folded code is at its
+Singleton bound (folded excess 1).
+
+*Every known amplification is an instance `[P]`.*
+- **Near-CA simplices** (blocks = singletons, `b = 1`): `p_x = h_x`; any `D` moment points are independent, so a `w`-dimensional `W` (`w < D`)
+  contains at most `w` of them, `n' ≤ w`, and the lemma gives at most `C(w, w − 1) = w` challenges: the simplex of all `(w − 1)`-subsets of
+  a `w`-set (§96(y): six supports = all 5-subsets of one 6-set; the amplified forced line of (bbb)).
+- **Coherent families** (blocks = cosets of `μ_M`, `g_B` a character `χ_j` of `μ_M` on each coset): `p_B ∈ W_α`, the isotypic component
+  (syndromes supported on one residue class of indices mod `M`: rotation by `ζ ∈ μ_M` multiplies `s_m` by `ζ^m`), `w = dim W_α ≈ D/M`, and **all** `n' = N/M` coset planes meet `W_α`.
+  The lemma gives `C(N/M, D/M − 1)`, the census `C(129, 63)` with the hole as the extra point; the weight condition
+  `(w − 1)M ≤ e` is `D − M ≤ D − a`, i.e. `a ≤ M` with no residual; a residual `R` (`ρ = |R|`) and the hole at the ramified point extend this to the single-row-channel
+  range `a ≤ 2M − 1`, the aliasing cutoff of (l). Dimension check against
+  (bbb) `[T]`: the family words span `k/M + 2` dimensions (`4 + 2` at `a = 3`, `5 + 2` at `a = 2`, `N = 16`, `M = 2`), affine rank `5` and `6`
+  as measured.
+- **Generic (spread, glass) words:** no `W ≠ F^D`; each word costs `a − 1` and words are independent up to `k + 2`.
+
+*(7) The dual formula for block structures `[P]`.* For blocks of size `b` the number of blocks whose plane meets a `w`-dimensional `W`
+generically is governed by: meeting `Π_B` (dim `b`) costs `D − w − b + 1` conditions on `W ∈ Gr(w, D)` (dim `w(D − w)`). With `(w − 1)b ≤ e < D`
+this is positive, so a generic `W` meets **no** block plane and a chosen `W` meets at most about `w(D − w)/(D − w − b + 1)` of them. The
+isotypic `W_α` meets all `N/M`: excess `(M − 1)D/M` in the rank-one subcode dimension `n − rank{p_B}` against the expected `n − D`.
+
+*(8) The core, restated `[C]` — meeting rigidity.* **A `w`-dimensional subspace `W ⊆ F_r^D` meets the secant planes of at most `w + c` pairwise
+disjoint `b`-subsets of `μ_N` with `2 ≤ b` and `(w − 1)b ≤ e`, unless the blocks are cosets of some `μ_M` and `W` contains the corresponding
+isotypic structure** (with `c` an absolute constant; `b = 1` is MDS, `n' ≤ w`, proved). Budget: a non-isotypic configuration then gives at most
+`C(w + c, w − 1) ≤ (w + c)^{c+1}` challenges; with `w ≤ D/b ≤ 2^{18}` this is `≤ 2^{126}` for `c ≤ 6`. Relation to the proved block rigidity
+theorem (`THE_BLOCK_RIGIDITY_THEOREM.md`, affine branch, char 0, `r ≥ 26`): there the locators of the blocks lie in a pencil, i.e. the planes
+`Π_{B_j}` all **contain** a common subspace of dimension `M − 1`; meeting rigidity asks the same conclusion from **meeting** a common `w`-space,
+a weaker hypothesis, so it needs the Galois-dilation argument for points `p_B` instead of locators. Over `F_r` it is a rank statement for
+explicit matrices `[p_{B_1} … p_{B_n'}]` (`D × n'`, entries `Σ_{x∈B} g_B(x)x^j`), i.e. good reduction of a determinantal variety at `𝔭`, with the
+per-condition half-field requirement of (zz) appearing as the cost `D − w − b + 1` per block.
+
+*(9) What would close `[C]`.* (i) **Structure extraction:** every set of bad words of a non-CA line with more than `poly(N)` distinct slopes
+contains a W-amplified sub-family (some `W ⊋ ℓ̂`, blocks `b ≥ 1`); the remaining words cost `a − 1` each and are bounded by the linear algebra
+of (5) (at most `k + 2` independent). (ii) **Meeting rigidity** (8). (iii) One family per line (proved, §96(m)) and the census. Then
+`Bad(ℓ) ≤ (k + 2) + 2^{125.12} + poly(N)`. The two open items are an inverse theorem in codeword space ((i)) and an incidence theorem for
+subspaces against block secant planes ((ii)); (ii) is the natural extension of block rigidity, (i) is where the half-field arithmetic of
+`r` must enter. The prize is not proved.
+
+**(ddd) Meeting rigidity as algebraic geometry of a glued curve: Riemann–Roch, Clifford, Lüroth, torsion pairs `[P]`+`[D]`+`[C]`**
+(paper work only). Setting of (ccc)(6): disjoint blocks `B_1, …, B_{n'}` of size `b`, nowhere-zero `g_i ∈ F^{B_i}`, block points
+`p_i = Σ_{x∈B_i} g_i(x) h_x`, `W = span{p_i}`, `w = dim W`, `U = ⊔ B_i` (`|U| = n'b ≤ N`), `δ := |U| − D`.
+
+*(1) Relations are codewords `[P]`.* `Σ t_i p_i = 0` iff `f = Σ t_i g_i 1_{B_i} ∈ C`. So `V := {f ∈ C : supp f ⊆ U, f|_{B_i} ∈ F g_i}` has
+`m := dim V = n' − w`. Every `f ∈ V` vanishes on `μ_N ∖ U`, so `f = Λ_{μ_N∖U}·φ` with `deg φ < k − (N − |U|) = δ`; put `g̃_i = g_i/Λ_{μ_N∖U}|_{B_i}`.
+Thus `V ≅ Φ := {φ ∈ F[X]_{<δ} : φ|_{B_i} ∈ F g̃_i ∀ i}`.
+
+*(2) The glued curve `[P]`.* Let `X'` be `P¹` with each block `B_i` glued to one point (seminormal; an ordinary node when `b = 2`), an integral
+curve of arithmetic genus `g = n'(b − 1)`. The scalars `g̃_i` are gluing data for `O_{P¹}(δ − 1)`, defining a line bundle `L` on `X'` of degree
+`δ − 1` with `H⁰(X', L) = Φ`. Riemann–Roch: `m = h⁰(L) = (δ − 1) + 1 − g + h¹(L) = n' − D + h¹(L)`. Hence
+  **`h¹(X', L) = D − w`: the excess of a meeting configuration is the speciality index of a line bundle on the glued curve.**
+(Generic expectation `w = D` is non-speciality; the isotypic coset configuration has `h¹ = D − D/M`.)
+
+*(3) Clifford ⇒ the aliasing cutoff at `M = 2`, in every characteristic `[P]`, modulo Clifford's inequality for line bundles on
+integral nodal curves (from memory, to verify at source; it holds over any algebraically closed field).* Take `b = 2`. If `w < D`,
+`L` is special and effective, so `2(h⁰(L) − 1) ≤ deg L`: `2(n' − w − 1) ≤ 2n' − D − 1`, i.e.
+  **`w ≥ (D − 1)/2`  for every pair configuration with `w < D`.**
+W-amplification needs `(w − 1)·2 ≤ e = D − a`, i.e. `w ≤ (D − a)/2 + 1`. Both hold only if **`a ≤ 3`** — exactly the aliasing cutoff
+`a ≤ 2M − 1` at `M = 2`. So for `a ≥ 4` no family of bad words can be built from 2-point blocks, over `F_r` as over `C`: no arithmetic of `r`
+enters. For `a ≤ 3`, `w ∈ [(D − 1)/2, (D − a)/2 + 1]` is Clifford-extremal, hence (Clifford's equality case / Mumford's refinement) `X'` is
+hyperelliptic with `L` a multiple of the `g¹_2`: **the pairs are the orbits of one involution `ι` of `P¹`** (Frégier), i.e. the `μ_2`-fold
+(`x ↦ −x`) or a reflection `x ↦ c/x`, or a non-dihedral involution with all `n'` pairs in `μ_N`.
+
+*(4) Larger blocks: what Clifford gives `[P]`.* For `b ≥ 3` (Clifford on `X'`, or on the nodal curve gluing `⌊b/2⌋` disjoint pairs per block;
+`L` is special because `n'b ≤ N` and `k ≤ N/2`): `n' − w − 1 ≤ (n'b − D − 1)/2`, i.e. `w ≥ (D − 1)/2 − n'(b − 2)/2`. With `(w − 1)b ≤ e` this
+forces `n' ≳ D(1 − 2/b)/(b − 2) ≈ D/b`: **amplifying `b`-block configurations must cover at least about `D` points.** Satisfied by the
+isotypic cosets (`n' = N/M = 2D/M`); not a contradiction for `b ≥ 3`. Clifford alone does not close `b ≥ 3`.
+
+*(5) Lüroth and the symmetry group `[P]`.* Every ratio `ρ = φ/φ'` (`φ, φ' ∈ Φ`, `deg ρ ≤ δ − 1`) is constant on each block. The field
+`F(Φ) := F(φ_2/φ_1, …, φ_m/φ_1)` is `F(π)` for some `π` (Lüroth), so `(φ_1 : … : φ_m) = Ψ ∘ π` with `Ψ` birational onto its image. Blocks lie in
+fibres of `π` (structured) or map to singular points of the rational curve `Ψ(P¹)` (sporadic).
+
+*(6) Torsion pairs `[P]` in characteristic 0 (Laurent; effective by Beukers–Smyth).* For `ρ` of degree `d`, `C_ρ = {(x, y) : ρ(x) = ρ(y)} ∖ Δ`
+has bidegree `(d − 1, d − 1)`. A 1-dimensional torsion coset `{x^α y^β = ζ}` (`gcd(α, β) = 1`) parametrised as `x = ζ_1 t^β`, `y = ζ_2 t^{−α}` lies in
+`C_ρ` only if `ρ(ζ_1 t^β) = ρ(ζ_2 t^{−α})` identically; comparing degrees in `t`, `|α| = |β| = 1`. So the only torsion-coset components are
+`y = ζx` (then `ρ(ζX) = ρ(X)`, `ρ ∈ F(X^M)`, `M = ord ζ`: **the fold**) and `xy = ζ` (then `ρ(ζ/X) = ρ(X)`, `ρ ∈ F(X + ζ/X)`: **a reflection**).
+All other pairs `(x, y) ∈ μ_N²` with `ρ(x) = ρ(y)` are isolated torsion points of `C_ρ`, at most `22·Vol(Newton polygon) ≤ 44(d − 1)²`
+(Beukers–Smyth, from memory). Applied to the stabiliser `G_Φ ⊆ D_N` of `Φ`: **in characteristic 0 every block is a union of `G_Φ`-orbits
+(cosets of `μ_M`, or dihedral orbits `xμ_M ∪ cx^{−1}μ_M`), apart from at most `44(deg Φ − 1)²` sporadic pairs.** For a non-dihedral
+involution in (3) (`d = 2`): at most 44 pairs.
+
+*(7) At the prize prime `[D]`.* Steps (1)–(5) are algebra over `F̄_r` (Riemann–Roch, Clifford, Lüroth are characteristic-free; `p > deg`).
+Only (6) changes: isolated torsion points of `C_ρ` over `F_r` are bounded not by Beukers–Smyth but by the positive-characteristic
+curve-on-subgroups bounds (Garcia–Voloch, Heath-Brown–Konyagin, Corvaja–Zannier: `≪_d N^{2/3}` for `N < r^{3/4}`, degree `< r/12`).
+**This is the place where Stepanov's method legitimately enters:** on one curve `C_ρ`, not per Hankel condition ((zz)).
+
+*(8) Status of the core after (ddd).*
+- `[P]` (mod Clifford for integral nodal curves): no W-amplification from 2-point blocks when `a ≥ 4`; for `a ≤ 3` only involution orbits.
+  This re-derives the `M = 2` aliasing cutoff from Clifford's theorem, in every characteristic.
+- `[P]` char 0: any amplifying block system is `G_Φ`-structured (fold or reflection) up to `44(deg Φ − 1)²` sporadic pairs.
+- Open `[C]`: (a) `b ≥ 3` without the symmetry: a Clifford-type bound for line bundles on curves with ordinary `b`-fold points that is
+  stronger than (4) (each such point imposes `b − 1` conditions, but Clifford sees only the degree); the natural route is induction down
+  the fold: a `2^j`-block contains antipodal pairs, and (3) applied to those pairs should force the `μ_2`-structure, then pass to the
+  quotient (`X ↦ X²`, `D ↦ D/2`, `a` fixed) — the aliasing cutoff `a ≤ 2M − 1` would then follow rung by rung; (b) degree control in (6)
+  (`deg Φ ≤ δ − 1` can be large; amplification with `m = n' − w` small keeps `δ ≲ (m + 1)b − a`); (c) structure extraction ((ccc)(9)(i)).
+The prize is not proved.
+
+**(eee) The block Singleton lemma: the aliasing cutoff for every block size, the large-block bound, and the link to block rigidity
+`[P]`+`[C]`** (paper work only). Setting of (ddd): disjoint blocks `B_1, …, B_{n'}` of sizes `b_1 ≥ b_2 ≥ … ≥ b_{n'}` (first equal sizes `b`), rank-one
+space `Φ ⊆ F[X]_{<δ}` of dimension `m = n' − w`, `δ = |U| − D`, `t_i(φ)` the scalar with `φ|_{B_i} = t_i(φ) g̃_i`.
+
+*(1) Block Singleton lemma `[P]` (any field).* For any `m − 1` blocks there is a nonzero `φ ∈ Φ` with `t_i(φ) = 0` on all of them (`m − 1` linear
+conditions on an `m`-dimensional space); it vanishes on all their points and has degree `≤ δ − 1`. Hence
+  **`b_1 + … + b_{m−1} ≤ δ − 1`;  for equal blocks  `m ≤ 1 + (δ − 1)/b`,  i.e.  `w ≥ (D + 1)/b − 1`.**
+(For `b = 2` this is the bound `w ≥ (D − 1)/2` obtained from Clifford in (ddd)(3), without Clifford.)
+
+*(2) The aliasing cutoff for every block size `[P]`.* W-amplification needs `(w − 1)b ≤ e = D − a`, i.e. `w ≤ (D − a)/b + 1`. With (1):
+`(D + 1)/b − 1 ≤ (D − a)/b + 1`, i.e.
+  **`a ≤ 2b − 1`:  every family of bad words built from equal blocks has block size `b ≥ (a + 1)/2`.**
+At `b = M` this is the aliasing cutoff `a ≤ 2M − 1` of (l), now derived for arbitrary (not necessarily coset) blocks, in every
+characteristic, with no arithmetic of `r`. At the prize: `b ≥ 4097`, hence `n' ≤ ⌊2^{20}/4097⌋ = 255` blocks.
+
+*(3) The large-block regime is inside the budget `[P]`.* If `b ≥ a + 1 = 8194` then `n' ≤ ⌊2^{20}/8194⌋ = 127` and the lemma of (ccc) gives at most
+`C(127, w − 1) ≤ C(127, 63) ≈ 2^{123.2}` challenges per family, whatever the blocks are. (Margin: the budget `2^{126.86}` admits about ten such
+families on one line; one family per line is proved only for the coherent ones, §96(m).)
+
+*(4) The equality case is block rigidity `[P]`.* Write `m − 1 = (δ − 1 − s)/b` with slack `s ≥ 0`. Combining with the weight condition as in (2):
+`s ≤ 2b − a − 1`. For a set `S` of `m − 1` blocks whose conditions are independent, the unique (up to scalar) `φ_S` vanishing on them is
+`φ_S = Λ_{B_S}·ψ_S` with `deg ψ_S ≤ s`. If `s = 0`: for blocks `i, j ∉ S'` (`|S'| = m − 2`) the ratio `φ_{S'∪i}/φ_{S'∪j} = Λ_{B_i}/Λ_{B_j}·const` lies in `F(Φ)` and is
+constant on every other block `B_l`, so `Λ_{B_i} − c_l Λ_{B_j}` vanishes on `B_l`; comparing degrees and leading coefficients (`c_l ≠ 1`),
+`Λ_{B_i} − c_l Λ_{B_j} = (1 − c_l) Λ_{B_l}`. **All block locators lie in one pencil** — exactly the hypothesis of the block rigidity theorem
+(`THE_BLOCK_RIGIDITY_THEOREM.md`, proved in characteristic 0 in the affine branch: with `r ≥ 26` blocks of size `M ≤ 15015` and distinct
+block products, the blocks are cosets of `μ_M`; the equal-products branch is conjecture FB3, dihedral orbits). So the extremal
+configurations of the block Singleton lemma are the coset (and conjecturally dihedral) configurations.
+
+*(5) What remains: the intermediate band `[C]`.* At the prize, `(a + 1)/2 ≤ b ≤ a` (i.e. `4097 ≤ b ≤ 8193`) with slack `s ≤ 2b − a − 1 < b`. Then every
+`φ_S = Λ_{B_S}ψ_S` with `deg ψ_S < b`, and the ratio argument gives `Λ_{B_i}ψ_{S'∪i} ≡ c_l Λ_{B_j}ψ_{S'∪j} (mod Λ_{B_l})`: **near-pencil**
+relations with correction factors of degree `≤ s`. Conjecture (near-pencil rigidity): with `n' > w + O(1)` blocks this forces `b` to be a
+power of two, the blocks cosets of `μ_b` (plus at most `s` residual points, the residual `R` and the hole of the coherent families).
+Since the only power of two in `[4097, 8193]` is `8192 = M_P`, the band is exactly the Planck scale, where the census `C(129, 63)` lives.
+Mixed block sizes: (1) gives `Σ_{i<m} b_i ≤ δ − 1` with the largest blocks; the same split applies with `b` replaced by the size of the
+`(m − 1)`-st largest block.
+
+*(6) The reduction, summarised.* Every amplification of bad challenges beyond linear algebra is a W-amplified block family ((ccc)); its
+blocks have size `≥ (a + 1)/2` ((2), proved); families with blocks `≥ a + 1` carry at most `C(127, 63) ≈ 2^{123.2}` challenges ((3), proved);
+the remaining band is the Planck scale, where the extremal case is block rigidity ((4), proved in char 0 for `s = 0`) and the general
+case is near-pencil rigidity ((5), open). Still open beside (5): structure extraction ((ccc)(9)(i)), the number of families per line,
+and the transfer of (4)–(5) from characteristic 0 to `r` (block rigidity's Galois-dilation step is a char-0 argument; at `r` it is the
+good-reduction question for the pencil condition). The prize is not proved.
+
+**(fff) Working on the core: divided differences, automatic structure extraction, the flat bound, and self-similarity `[P]`+`[C]`**
+(paper work only). Notation of (ccc): bad slopes `λ_i`, decoded codewords `p_i ∈ C`, bad words `x_i = u + λ_i v − p_i` with supports `E_i`
+(`|E_i| ≤ e = D − a`).
+
+*(1) Divided differences are codewords `[P]`.* For three bad slopes put `γ_i = λ_j − λ_k`, `γ_j = λ_k − λ_i`, `γ_k = λ_i − λ_j` (so `Σγ = 0`, `Σγλ = 0`). Then
+  `Δ_{ijk} := γ_i x_i + γ_j x_j + γ_k x_k = −(γ_i p_i + γ_j p_j + γ_k p_k) ∈ C`,
+which is `(λ_i − λ_j)(λ_j − λ_k)(λ_k − λ_i)` times the second divided difference of `λ ↦ p_λ`. It is supported in `U_3 = E_i ∪ E_j ∪ E_k`. Hence either
+`Δ_{ijk} = 0` (the three words are dependent: by Lemma A of (ccc) a small-union CA, or a pencil `x_k ∈ ⟨x_i, x_j⟩`, which forces `x_i/x_j` to be
+constant on `E_i ∩ E_j ∖ E_k`) or `|U_3| ≥ D + 1` and `Δ_{ijk}` has at most `|U_3| − D − 1` zeros in `U_3`; a zero at `y ∈ E_i ∩ E_j ∖ E_k` means
+`x_i(y)/x_j(y) = −γ_j/γ_i`. CA (`p_λ` affine in `λ`) is exactly the vanishing of all second divided differences. **Non-CA lines are measured by
+their second divided differences, which are RS codewords living on unions of error supports.**
+
+*(2) Structure extraction is automatic `[P]`.* Let `X` be any set of bad words, `V = span X` (dim `m`), `U = ∪ supp`. Each `y ∈ U` gives the functional
+`ℓ_y = ev_y|_V ∈ V^*`. Group the points of `U` by the projective class `[ℓ_y] ∈ P(V^*)`: these classes are **blocks** (sizes = multiplicities `w_c`), and
+`V` is rank-one on every block (all `f ∈ V` are proportional on it to one vector `g_c`): exactly the block systems of (ccc)–(eee), now canonical.
+A word `x ∈ V` vanishes on the classes in a hyperplane `H_x = x^⊥ ⊂ V^*`; **bad words in `V` are the heavy hyperplanes**, `w(H) ≥ |U| − e = δ + a`
+(`δ = |U| − D`). So (ccc)(9)(i) holds by construction: every set of bad words is a W-amplified block family, with `W` = span of block points.
+The singleton-block case is the general one; the coherent families are the case of a few heavy classes.
+
+*(3) The flat bound `[P]`.* `V ∩ C` has dimension `m − 2` (the projection `V → F²`, `x ↦ (α, β)`, is onto if `X` has two slopes). For any linear
+subspace `S ⊆ V^*` with `dim S ≤ m − 3` there is a nonzero codeword of `V ∩ C` vanishing on `S`, hence on all classes in `S` and on `μ_N ∖ U`; a nonzero
+RS codeword has at most `k − 1` zeros, so
+  **every subspace of `V^*` of dimension `≤ m − 3` carries weight `≤ δ − 1`, while every heavy hyperplane carries weight `≥ δ + a`.**
+For equal blocks this is the block Singleton lemma of (eee); in general it says: removing from a heavy hyperplane `H` any subspace of codimension
+`≥ 2` in `V^*` leaves weight `≥ a + 1` in `H`. Equivalently `V ∩ C`, restricted to `U`, is a code of length `|U|`, dimension `m − 2` and minimum distance
+`≥ D + 1`, and the bad words are words of `V` at weight `≤ D − a`, i.e. `a + 1` below that distance.
+
+*(4) Self-similarity `[P]`.* Bad words supported in a fixed `U` (`|U| ≥ D`) are the low-weight words of `C'(U) = C(U) ⊕ ⟨x, y⟩` with `C(U)` the shortened
+code, `C(U) ≅ Λ_{μ_N∖U}·F[X]_{<δ}` on `U`: a generalized RS code `GRS(U, δ)` of length `D + δ`, dimension `δ`, distance `D + 1`. Bad `λ` ⇔ `x + λy` lies within
+distance `e` of `GRS(U, δ)` (`x, y` the slope-0 and slope-∞ words of `C'(U)`). **The problem on `U` is the same problem for an RS code on the
+evaluation set `U`, with the same excess `a`** (agreement `δ + a = dim + a`). Consequence via the Johnson-radius proximity gap for RS on
+arbitrary evaluation sets (BCIKS): agreement `δ + a` exceeds the Johnson threshold `√((D + δ)δ)` iff `δ(D − 2a − 1) ≤ a² + D`, i.e. at the prize
+**`|U| ≤ D + 133`**; such a localised family has `poly(N)` slopes or is CA on `U` (BCIKS bound and constants not checked here).
+
+*(5) The core as one extremal problem `[C]`.* By (2)–(3), with `T = |U| = D + δ`: **a weighted point configuration in `P^{m−1}` (weights = block
+sizes, total `T`), arising as the projection of the points `(1, y, …, y^{k−1}, u(y), v(y))`, `y ∈ U`, in which every subspace of dimension `≤ m − 3`
+weighs `≤ δ − 1`; count the hyperplanes of weight `≥ δ + a`, by slope.** The coherent family: `m − 2 = k/M`, classes = the `N/M` cosets of weight `M`
+plus residual, heavy hyperplanes = `(D/M − 1)`-sets of cosets: `C(N/M + 1, D/M − 1)`. Points in general position (any `m` classes span) carry no heavy hyperplane at all (a hyperplane
+holds `≤ m − 1` singleton classes, and `m − 2 ≤ δ` by Singleton for `V ∩ C`, so weight `≤ δ + 1 < δ + a`): every bad word is a forced
+degeneracy of the configuration (`H_x` holds `≥ δ + a` points), the forced lines realise `K` of them by choice of `(u, v)`, and the question is
+how many heavy hyperplanes a configuration can have beyond those it was forced to have. The extremal question is
+how much weight concentration (heavy classes, or many classes on low-dimensional flats) the flat bound and the moment-curve origin
+allow. Heavy classes are blocks of size `≥ (a + 1)/2` ((eee)(2)); classes concentrated on flats are near-CA ((ccc) Lemma A, (6) of (ccc));
+the remaining case is the near-pencil band of (eee)(5). The prize is not proved.
+
+**(ggg) Zero-set combinatorics cannot see the spread core; the forcing numerology `[P]`+`[X]`+`[D]`** (paper work only).
+*(1) Intersection bounds from divided differences `[P]`.* Zero sets `Z_i = U ∖ E_i` (`|Z_i| ≥ δ + a`). Pairs: the plane `⟨x_i, x_j⟩` is transverse to
+`A = V ∩ C`, so `|Z_i ∩ Z_j| ≤ δ + a − 1` unless the line is CA on `U ∖ (Z_i ∩ Z_j)` (no gain). Triples: `Δ_{ijk} ∈ A ∖ 0` vanishes on `Z_i ∩ Z_j ∩ Z_k`, so
+`|Z_i ∩ Z_j ∩ Z_k| ≤ δ − 1`. `j`-tuples of independent words: `span ∩ A` has dimension `j − 2`, so the common zeros satisfy `|∩ Z| ≤ δ − j + 2`.
+*(2) Moment bound `[P]`.* With `d(y) = #{i : y ∈ Z_i}`, `Σ_y C(d(y), j) ≤ C(B, j)(δ − j + 2)` and `Σ_y d(y) ≥ B(δ + a)`; convexity gives, for large `B`,
+`(δ + a)^j ≤ (δ − j + 2)·T^{j−1}` (`T = D + δ`). The best `j` bounds `B` only when `δ ≲ a³/D² ≈ 2` (`j = 3`); for `δ = D` (full union) no `j` works.
+`[X]` as a route: random sets of size `k + a ≈ N/2` have triple intersections `≈ N/8 ≪ δ`, so every necessary condition from (1) is met by spread
+families; **the spread core is invisible to set-system combinatorics** (the Johnson barrier again). Spread words are constrained only by
+linear algebra in the line parameters: each costs `a − 1` conditions, and amplification is a rank drop (excess intersection of the
+Schubert conditions `σ_{a−1}(Π_E)` on `Gr(2, D)`).
+*(3) Forcing numerology `[P]`.* `B` incidences with free challenges impose `Ba` linear conditions on `(s_u, s_v) ∈ F^{2D}` with `B` free parameters `λ_i`,
+and the solution set is invariant under `GL_2` (dimension 4: `(s_u, s_v) ↦` invertible combinations, `λ` moving by Möbius maps). A line exists
+generically iff `B(a − 1) ≤ 2D − 4 = dim Gr(2, D)`. At the prize `a − 1 = 8192 = M_P`, so `B(a − 1) = 2^{13}B` and **`K = 127 = N/M_P − 1`, while `B = 128 = N/M_P`
+needs excess exactly 4 = dim GL_2**: the adversary's free count is one less than the number of Planck quotient points, and the first
+unforced incidence costs exactly the Möbius freedom of the challenge. Beyond 128 each incidence costs `8192` more.
+*(4) What the closing step must be `[D]`.* By (2) and (fff), every combinatorial or averaging argument stops at Johnson-type radii;
+by (ww) and (zz), analytic cancellation cannot supply `128` bits per condition. What remains is algebraic: **classify the excess
+components of the incidence locus `{(ℓ, E_1, …, E_B) : ℓ meets every Π_{E_i}}` for `B ≥ 128` over `Z[ζ_N]`** (in characteristic 0 these should be
+exactly the block families of (ccc)–(eee): cosets/dihedral blocks via block rigidity, and flats via Lemma A), **and show `r` is a prime of good
+reduction for that classification** (no new excess components mod `𝔭`). The block Singleton lemma already confines block components to
+the Planck band; the open pieces are near-pencil rigidity there and the good-reduction transfer. The prize is not proved.
+
+**(hhh) Near-pencil rigidity in characteristic 0 via Lüroth and Beukers–Smyth; the band count; the transfer to `r` stated
+`[P]`+`[T]`+`[C]`** (paper work; one closed-form evaluation). Setting of (eee)(4)–(5): equal blocks of size `b` in the band
+`(a + 1)/2 ≤ b ≤ a`, slack `s ≤ 2b − a − 1 < b`, rank-one space `Φ` of dimension `m ≥ 2`.
+*(1) All blocks are fibres of one rational function `[P]` (any field).* Every ratio of two elements of `Φ` is constant on every block, so the
+Lüroth generator `π_0` of `F(Φ) = F(π_0)` (a rational expression in those ratios) is constant on every block. Its degree is at most the degree
+of any non-constant ratio; the ratio `φ_{S'∪i}/φ_{S'∪j} = Λ_{B_i}ψ_{S'∪i}/(Λ_{B_j}ψ_{S'∪j})` of (eee)(4) has degree `≤ b + s`. So `b ≤ d_0 := deg π_0 ≤ b + s < 2b`:
+**each block lies in one fibre of `π_0`, and each fibre holds at most one block plus at most `s` other points.**
+*(2) Characteristic 0 `[P]` (Laurent; Beukers–Smyth, *Cyclotomic points on curves*: at most `22·V(f)` torsion points off torsion-coset factors,
+`V` the area of the Newton polygon, confirmed at source by search).* The curve `C_{π_0} = {π_0(x) = π_0(y)} ∖ Δ` has Newton polygon inside the
+`(d_0 − 1)`-square, and each block gives `b(b − 1)` ordered torsion points on it. By (ddd)(6) its torsion-coset components are `y = ζx` or `xy = ζ`.
+Either `π_0` is invariant under a rotation or a reflection — then `π_0 = π_1 ∘ X^M` (or `π_1 ∘ (X + c/X)`), blocks map into fibres of `π_1` on the
+quotient line, and the argument repeats with all degrees divided by `M` (the bound below is scale-invariant); it ends either with `π_k` a Möbius
+map (**every block is a coset of `μ_M` minus at most `s` points**: the coherent structure) or with a non-symmetric `π_k`. If `π_0` (or the
+last `π_k`, at its own scale) has no rotation or reflection symmetry, then
+  **`n'·b(b − 1) ≤ 22 (d_0 − 1)² ≤ 22 (b + s − 1)²`.**
+*(3) The band is inside the budget in characteristic 0 `[T]`* (closed-form evaluation of `max_j C(n', j)`, `j ≤ (D − a)/b`,
+`n' ≤ min(⌊N/b⌋, 22(b + s − 1)²/(b(b − 1)))`, `s = 2b − a − 1`, `b = 4097..8193`): **at most `2^{83.4}` challenges per non-symmetric family**
+(worst `b = 8102`, `n' = 87`). The budget `2^{126.86}` is met for any Beukers–Smyth-type constant `c ≤ 16.8` (in `c(d_0 − 1)²·2` ordered pairs; the true
+constant is `11` in that normalisation). Together with (eee): in characteristic 0, every equal-block family of bad words is either coherent
+(cosets of `μ_M` up to `s` points, at the Planck scale, counted by the census) or carries at most `2^{123.2}` (large blocks) or `2^{83.4}` (band)
+challenges. Gaps in this char-0 statement `[C]`: the descent bookkeeping when a block meets several cosets, mixed block sizes in one
+configuration ((fff)(2) produces arbitrary weights), and the number of families per line.
+*(4) The transfer to `r` `[D]`+`[C]`.* Over `F_r` the line, hence `π_0`, is `F_r`-rational and adversarial; Beukers–Smyth does not apply. The
+statement needed: **over `F_r`, a rational function of degree `d_0 < 2b` (`b ≥ 4097`) has at most `≈ 16.8·2(d_0 − 1)²/(b(b − 1))` fibres containing `b` points
+of `μ_N`, unless it is a Möbius transform of `X^M` or of `X^M + c/X^M`.** Positive-characteristic subgroup bounds do not reach it: Heath-Brown–
+Konyagin's `12mn²(m + n)|G|^{2/3}` with `m = n ≈ 2^{13}` gives `2^{70}` points against the `≈ 2^{31}` allowed, because here the degree (`2^{13}`) is
+comparable to `|G|^{2/3}` (`2^{13.3}`). Generically the count is tiny: `π_0` has `2d_0 + 2` coefficients and each block in a fibre imposes `b − 1`
+conditions, so at most `2(b + s)/(b − 1) ≤ 4` blocks are free; every further block is a rank drop of an explicit matrix over `Z[ζ_N]` (CRT/rational
+reconstruction `P ≡ t_i Q (mod Λ_{B_i})`) modulo `𝔭`. **The prize's arithmetic core is now this one statement: good reduction at `𝔭` of "many
+`μ_N`-blocks in the fibres of one low-degree rational function".** The prize is not proved.
+
+**(iii) The transfer to `r` as one uniform statement: at most 130 blocks `[T]`+`[P]`+`[C]`** (closed-form evaluation; paper work).
+*(1) The target is uniform `[T]`.* For each `b` in the band, the largest `n'` with `max_{j ≤ (D − a)/b} C(n', j) ≤ 2^{126.86}`: `n_max = 130` for every
+`b ≤ 8064` (`N/b` = 255, 209, 174, 149, 131 at `b` = 4097, 5000, 6000, 7000, 8000), and `n_max = ⌊N/b⌋` (trivial) for `b ≥ 8102`. So the needed statement is:
+  **(T130) Over `F_r`, for `4097 ≤ b ≤ 8193`, no rational function of degree `d_0 < 2b` has more than 130 fibres each containing at least `b` points of
+  `μ_{2^{20}}`.**
+No exception is needed: the structured functions stay below it (`X^M` with `M = 8192`: 128 fibres of 8192 points; `X^M + c/X^M` with `M = 4096`,
+`c ∈ μ_{N/M}`: 128 fibres of 8192 points; smaller `M` have fibres `< b`). (T130) asks for a factor `≤ 2` over the trivial bound `n' ≤ N/b`, and only
+for `b < 8102`.
+*(2) Heuristic `[D]`.* `π_0 = P/Q` has `2d_0 + 1 < 4b` free coefficients; a block in a fibre costs `b − 1` conditions (each `255` bits) and offers
+`log₂ C(N, b) ≈ 2^{15.3}` bits of choice: at most about 4 blocks are free, and 131 would need a coincidence of size `≈ 2^{27}` bits.
+*(3) Reformulations `[P]`.* (a) **Rational reconstruction:** with `τ` the block-constant interpolant (`τ = t_i` on `B_i`, `deg τ < n'b`),
+`P ≡ τQ (mod Λ_{∪B_i})` with `deg P, Q ≤ d_0 < 2b ≪ n'b/2`; generically this needs `n'b ≤ 2d_0 + 1`, i.e. `n' ≤ 3`. (b) **Graeffe fold:** with
+`A_T = P − TQ`, the `N`-th Graeffe transform `𝒢_T(Y) = Res_X(A_T(X), X^N − Y)` (degree `d_0` in `Y`, computed by 20 squarings
+`A(X)A(−X) = E(Y)² − Y·O(Y)²` along the tower) has a root of order `≥ b` at `Y = 1` for each block value `t_i`: (T130) bounds the number of `T` at
+which a 20-fold iterated norm of a pencil acquires a `b`-fold root at 1. (c) **Value set:** (T130) says `π_0|_{μ_N}` cannot be `≥ b`-to-1 on more
+than `130·b` points, a value-set statement for low-degree rational functions on a multiplicative subgroup of a prime field (Wan-type
+value-set bounds are for `π_0` on all of `F_q`; the subgroup version is what is needed).
+*(4) Assessment `[D]`.* The chain (ccc)–(iii) reduces the safety half, in characteristic 0 and modulo the bookkeeping gaps of (hhh)(3), to
+the census plus (T130) at the prize prime. (T130) has the same shape as the prize — a low-degree object agreeing with block-constant
+data on many points — but in a regime where the degree (`< 2^{14}`) is far below the domain (`2^{20}`), where the random model has a margin of
+`≈ 2^{27}` bits, and where no structured counterexample exists. The prize is not proved.
+
+**(jjj) Smooth-domain tricks against (T130) `[P]`+`[D]`+`[C]`+`[X]`** (paper work only). `π_0 = P/Q` over `F_r`, `deg = d_0 < 2b`, blocks `B_i` (`|B_i| ≥ b`) in
+fibres; `K(x, y) = (P(x)Q(y) − P(y)Q(x))/(x − y)` (bidegree `≤ (d_0 − 1, d_0 − 1)`); collision count `Σ_fibres f(f − 1) ≥ n'b(b − 1)`.
+*(1) Rotation collisions `[P]`.* For `ω ∈ μ_N ∖ 1`, `K_ω(x) = P(x)Q(ωx) − P(ωx)Q(x)` has degree `≤ 2d_0 − 2` (top and bottom coefficients cancel); it vanishes
+identically iff `π_0(ωX) = π_0(X)`. So a `π_0` with no rotation symmetry has at most `2d_0 − 2` collisions `(x, ωx)` per `ω`, and
+`n' ≤ (N − 1)(2d_0 − 2)/(b(b − 1)) < 4N/b`. Reflections `(x, c/x)` likewise. **Every rotation that carries more than `2d_0 − 2` collisions is a
+symmetry of `π_0`**, and a symmetry descends the problem to the quotient (hhh)(2). Short of (T130) by a factor `4N/b ÷ 130 ≈ 8` at `b = 4097`.
+Second moments of the ratio functions `r_{B_i}(ω) = |B_i ∩ ω^{−1}B_i|` (positive definite, pointwise `Σ_i r_{B_i}(ω) ≤ 2d_0 − 2`) give nothing more; higher
+collision moments (triples via common roots of `K_ω, K_{ω'}`) are weaker. `[X]` as a closing route on its own.
+*(2) Lift or accident `[P]`.* Teichmüller embeds `μ_N` in `Z_r`. A configuration (blocks, `π_0`) that lifts to characteristic 0 is bounded by Beukers–
+Smyth ((hhh), `≤ 2^{83.4}`). Non-liftable ones are rank drops mod `𝔭` of the CRT system `P ≡ t_i Q (mod Λ_{B_i})`. Hensel does not help: the system is
+overdetermined for `n' > 4` (no smooth points of expected dimension). If `π_0` has a rotation or reflection symmetry, (hhh)(2) descends to `π_k` on `μ_{N/M}`. When the descent reaches
+the Planck quotient (`M ≥ 4096`: degree `≤ 3`, blocks of size `≤ 2` on `μ_{256}` or `μ_{128}`), the obstruction integers live in `Q(ζ_{256})` and are short,
+and the squeeze of (nn) should apply (`|N| ≤ H^{φ} < r` needs house `H < 2^{1.99}` at `φ = 128`, `H < 2^{3.98}` at `φ = 64`; to check case by case).
+Otherwise the descent stops at a non-symmetric `π_k` on a larger quotient, which is the same problem with `N` replaced by `N/M`. So
+**the hard case of (T130) at `r` is a non-symmetric rational function** (at whatever level of the tower it first appears).
+*(3) The tool that would close it: a degree-linear Stepanov bound `[C]`.* For a non-symmetric `π_0` everything reduces to counting
+`#{(x, y) ∈ μ_N² : x ≠ y, π_0(x) = π_0(y)}` — points of a separated-variables curve on the subgroup grid. Trivial: `≤ N(d_0 − 1)` (gives `n' ≤ 2N/b`). Rotation
+collisions: same order. Heath-Brown–Konyagin / Corvaja–Zannier: `≪ d^4 |G|^{2/3}` (too weak at `d ≈ 2^{13}`, `|G|^{2/3} ≈ 2^{13.3}`). **If Stepanov's method gives
+`≤ C·d_0·N^{2/3}` for separated-variable curves `π_0(x) = π_0(y)` on a subgroup (`N < r^{3/4}`, `d_0 < r/12`), then `n' ≤ 2C·N^{2/3}/b ≈ 5C`, and (T130) holds for
+`C ≤ 26`;** with `d_0^{4/3}N^{2/3}` it holds for `C ≲ 1.3`. Stepanov's auxiliary polynomial uses `x^N = 1` on `μ_N` to keep the degree of `Ψ(X) = Σ c_{ij}(X)·(X^N)^j`
+low while its derivatives stay low-degree (`(X^N)' = N X^{N−1} = N/X` on `μ_N`) — the smooth domain as an algebraic input. For separated variables
+the natural auxiliary is `Ψ(X) = Σ_{i,j} c_{ij} X^i π_0(X)^j` (low degree in `π_0`, high multiplicity on the `n'` block values), with the subgroup entering
+through the collapse `X^{N+i} = X^i`. This is the precise smooth-domain lemma (T130) needs; it is a statement about one family of curves, at
+`|G| = r^{0.08}`, far inside Stepanov's range. The prize is not proved.
+
+**(kkk) Attempt at the degree-linear Stepanov lemma: the `d^{4/3}` version is a theorem, the linear one is not reachable this way
+`[P]`+`[X]`+`[T]`+`[C]`** (paper work; one closed-form evaluation). `S(π) = #{(x, y) ∈ μ_N², x ≠ y, π(x) = π(y)}`, `deg π = d`, `π` with no rotation
+`x ↦ ωx` and no reflection `x ↦ c/x` (`ω, c ∈ μ_N`) as a symmetry.
+*(0) Correction of the statement `[X]`.* `S ≤ C·d·N^{2/3}` is false as stated: a single fibre can be any `d` points of `μ_N` (`P − tQ = Λ_B`), giving
+`S ≥ d(d − 1)`, which exceeds `C d N^{2/3}` once `d > C N^{2/3}` (our band has `d` up to `2^{14} > N^{2/3} = 2^{13.3}`). The corrected target is
+`S ≤ C(d N^{2/3} + d²)`; it still gives `n' ≤ C(2N^{2/3}/b + 4) ≲ 9C` blocks, so (T130) for `C ≲ 14`.
+*(1) What is provable: `S ≪ N^{2/3} d^{4/3}` `[P]`, modulo the exact statement of Corvaja–Zannier, JEMS 15 (2013), Thm 2 (abstract level:
+for `u, v` multiplicatively independent on a curve over `F̄_p`, `Σ_ν min{ν(1 − u), ν(1 − v)} ≤ max{3·∛2·(deg u·deg v·χ)^{1/3}, 12 deg u deg v/p}`,
+`χ = |S| + 2g − 2`; constant to be checked).* Apply it on each component of `C_π` (bidegree `(d − 1, d − 1)`, arithmetic genus `≤ (d − 2)²`) with `u = x^N`,
+`v = y^N` (`deg u = deg v ≤ N(d − 1)`): `μ_N²`-points are common zeros of `1 − u, 1 − v`. `u, v` are multiplicatively independent on every
+component carrying `μ_N²`-points: a dependence `x^α y^β = const` is a coset component, which by the degree argument of (ddd)(6) is `y = cx`
+or `xy = c`, i.e. a symmetry with `c ∈ μ_N` (excluded) or a component without `μ_N²`-points. The characteristic-`p` term `12N²d²/r` is negligible.
+Summing over components (superadditivity of `e^{4/3}`): **`S ≤ c·N^{2/3} d^{4/3}`, `c ≈ 4.8`.**
+*(2) It does not reach (T130) `[T]`.* Against the trivial `S ≤ N(d − 1)`, the ratio is `c(d/N)^{1/3} = 0.75, 0.89, 1.0, 1.1, 1.18` at `b = 4097, 5000, 6000, 7000, 8000`
+(`d_0 ≤ 3b − a − 1`): the bound gives `n' ≤ 192` at `b = 4097` (need 130) and is weaker than trivial above `b ≈ 6000`. At the prize degrees
+(`d ≈ N^{0.6–0.7}`), Stepanov on the curve saves nothing.
+*(3) Why the method stops at `d^{4/3}` `[D]`.* Stepanov's auxiliary function on `C_π` must exist by Riemann–Roch, which costs the genus
+`g ≈ d²`; balancing against vanishing order gives `(deg u · deg v · g)^{1/3} ≈ (N d · N d · d²)^{1/3} = N^{2/3}d^{4/3}`. A degree-linear bound needs an
+auxiliary that does not pay for the genus of the collision curve, i.e. working on the base line `P¹_x` rather than on `C_π`. There the
+natural auxiliary `Ψ(X) = Σ c_{ijk} X^i X^{kN} π(X)^j Q(X)^J` fails: the block condition `π(x) = t_l` has unknown constants, and the derivatives of `π^j`
+are not constant on blocks, so the vanishing conditions do not collapse to low degree the way `(f^N)' = N f'/f · f^N` does for `f(x) ∈ G`.
+*(4) Status `[C]`.* The degree-linear (corrected) lemma is not proved; curve-Stepanov provably cannot give it at these degrees. Routes
+left for (T130): (a) a base-line Stepanov using a second subgroup condition (e.g. that the block **values** `t_l` or the block **products**
+`e_b(B_l)` lie in a structured set — for fibres inside `μ_N` the products `Π_{x∈B} x ∈ μ_N`, which is a usable `G`-membership); (b) exploiting `s`
+(near `b = 4097`, `s ≈ 0` and blocks are whole fibres, so `Π_{t∈T}(P − tQ)` divides `X^N − 1`: a composition-divisibility problem for `X^N − 1`);
+(c) the arithmetic route (lift or accident) of (jjj)(2). The prize is not proved.
+
+**(lll) Route (a): block products `[P]`+`[X]`+`[C]`** (paper work only). Pencil `A_t = P − tQ`, `deg = d`, leading coefficients `p, q`, constant terms
+`P_0, Q_0`; block value `t_l`, block `B_l ⊆ π^{−1}(t_l)`, `A_{t_l} = Λ_{B_l} R_l`, `deg R_l ≤ s`.
+*(1) Every symmetric function of a fibre is Möbius in its value `[P]`.* The monic fibre polynomial is `A_t/(p − tq)`, whose coefficients are
+`(P_j − tQ_j)/(p − tq)`: all elementary symmetric functions of `π^{−1}(t)` are linear-fractional in `t` with one common denominator. In particular
+the product of the fibre is `e(t) = ±(P_0 − tQ_0)/(p − tq) =: ±μ(t)`, and the block product is `e(B_l) = ±μ(t_l)/e(R_l)`.
+*(2) One subgroup condition `[P]`.* If `s = 0` (blocks are whole fibres; at the prize this is the bottom of the band, `b ≈ 4097`), `e(B_l) ∈ μ_N`, so
+**`μ(t_l) ∈ ±μ_N` for every block value: the block values lie in the preimage of the subgroup under one Möbius map.** For `s > 0` the same holds up to the
+`s` residual roots (`μ(t_l) ∈ ±μ_N·e(R_l)`).
+*(3) Why it does not close `[X]`.* Stepanov's method needs two subgroup conditions on one variable (classically `x ∈ G` and `x + 1 ∈ G`); with
+one, `|μ^{−1}(±μ_N)| = 2N` is the trivial bound. The candidate second conditions all collapse: (i) the reversed pencil `π^*(x) = π(1/x)` has the
+same block values and fibre product `1/μ(t)` (the same condition); (ii) reciprocity `e_j(B^{−1}) = e_{d−j}(B)/e_d(B)` is a tautology for pencils;
+(iii) fold traces `Tr_{π^{−1}(t)}(x^{N/2^j})` take values in sums of `2^j`-th roots of unity (for `j = 1`, integers in `[−d, d]`), but they are rational
+functions of `t` of degree `≈ N/2^j`, so preimage counting gives nothing; (iv) products of two blocks add nothing. The coherent case has two
+conditions (`π = X^M`: `t_l ∈ μ_{N/M}` and `μ(t_l) = ±t_l`); a general `π` has only the product condition.
+*(4) What would close route (a) `[C]`.* A second, independent subgroup condition on the block values — for instance that `T` lies in a coset of a
+subgroup, or that a second Möbius image of `T` lies in `μ_N`. Then the base-line Stepanov with `u = μ(t)^N`-type functions on `P¹_t` (genus 0, degree 1)
+would give `|T| ≪ N^{2/3}`, i.e. `n' ≤ 2^{13.3}` — still far above 130. **Even a successful two-condition Stepanov on the `t`-line is too weak for
+(T130)** (it bounds the number of block values by `N^{2/3}`, while (T130) needs 130 with blocks of size `≈ 2^{12}–2^{13}`); the block size must enter
+the count, which a one-point-per-block Stepanov does not see. So route (a) is closed as a route to (T130). The prize is not proved.
+
+**(mmm) Route (b): composition divisibility is block rigidity at `r`, and what its proof needs there `[P]`+`[X]`+`[C]`** (paper work only).
+Case `s = 0` (bottom of the band, `b = d ≈ 4097`): every block is a whole fibre, `Z := π^{−1}(T) ⊂ μ_N`, `Λ_Z = c·Q^{n'}h(π)` with `h(t) = Π_{t_l∈T}(t − t_l)`, and
+`Λ_Z·Λ_{μ_N∖Z} = X^N − 1`.
+*(1) Derivative identity `[P]`.* Differentiating at `x ∈ π^{−1}(t_l)` and using `Λ_Z'(x)Λ_{Z^c}(x) = N x^{N−1} = N/x` on `μ_N`:
+`Ω(X) := X·Λ_{Z^c}(X)·Q(X)^{n'−2}·W(X)` (`W = P'Q − PQ'`, `deg Ω ≤ N − 1`) is **constant on every fibre over `T`**, `Ω|_{π^{−1}(t_l)} = N/(c h'(t_l))`, and vanishes on
+`Z^c`. (No contradiction by degree: a function on `μ_N` is any polynomial of degree `< N`.)
+*(2) The pencil `[P]`.* The block locators `Λ_{B_l} = (P − t_l Q)/(p − t_l q)` all lie in the pencil `⟨P, Q⟩`. In the polynomial case (`Q` constant)
+they differ only in the constant term, so all blocks share `e_1, …, e_{d−1}` (equivalently the first `d − 1` power sums, i.e. the Fourier
+coefficients of `1_{B_l}` at frequencies `1..d − 1` agree), and by Kozen–Landau the right factor `P` is the polynomial part of `Λ_Z^{1/n'}`, a function of
+`Z` alone: **in the polynomial case the adversary disappears and (T130) becomes a property of subsets `Z ⊂ μ_N`.** In general: (T130) at `s = 0`
+**is the block rigidity statement (`THE_BLOCK_RIGIDITY_THEOREM.md`) over `F_r`**: disjoint `μ_N`-blocks of size `M = d` with locators in one pencil.
+*(3) Why the char-0 proof does not transfer `[X]`.* It uses two operations that `F_r` lacks: (i) **complex conjugation** for the normal form
+(`V^* = (−1)^M ω̄ V` for roots on the unit circle, giving `Ê = (−1)^M F̂^*`); over `F_r`, reversal without conjugation gives
+`V_B^* = (−1)^M e(B) V_{B^{−1}}`, which relates the pencil to the pencil of the **inverse** blocks, not to itself; (ii) **Galois dilation**
+`σ_a(V_B) = V_{B^a}`, which maps the pencil to the pencil of the dilated blocks; over the prime field `F_r` there is no field automorphism,
+and `V_{B^a}(X^a) = ±Π_{η∈μ_a} V_B(ηX)` (for `a | r − 1`, e.g. `a = 3, 11, 19`) is of degree `a` in the pencil parameter, so the dilated blocks
+need not lie in a pencil.
+*(4) What transfers `[P]`.* The proof of §§2–4 of the block rigidity theorem goes through over `F̄_r` verbatim **for any block system whose
+pencil is closed under inversion `B ↦ B^{−1}` and under the dilations `B ↦ B^a`, `a ∈ {3, 5, 7, 11, 13}`** (the polynomial `R` of degree `≤ 2ad` vanishing
+on `rM` points, and `G(ξX)^a = G(X)^a` with `ξ ∈ μ_a(F̄_r)`, are characteristic-free for `p > 2ad`). In characteristic 0 this closure is automatic
+(Galois and conjugation act on the pencil); over `F_r` **it is exactly the condition that the configuration lifts**: a pencil of `μ_N`-blocks
+defined over `Q(ζ_N)` is Galois-stable. So route (b) identifies the arithmetic core precisely: **(T130) at `s = 0` follows if every pencil of more than 130
+disjoint `μ_N`-blocks of size `≈ 2^{12}` over `F_r` is closed under inversion and dilation** (it is then a coset pencil, with at most 128 blocks). The case `s > 0` needs the
+near-pencil version. The prize is not proved.
+
+**(nnn) Route (c): lift or accident — the accident is a relation among reduced cyclotomic `{2}`-units `[P]`+`[X]`+`[D]`+`[C]`** (paper work only).
+Case `s = 0`: blocks `B_1, …, B_{n'} ⊂ μ_N`, locators in one pencil over `F_r`. Teichmüller: `μ_N ⊂ Z_r` and `Z[ζ_N] → Z[ζ_N]/𝔭 = F_r` is a bijection on `μ_N`.
+*(1) The pencil is defined in characteristic 0 `[P]`.* `Λ̃_{B_1}, Λ̃_{B_2} ∈ Z[ζ_N][X]` span a char-0 pencil `L̃`, with ratio function `ρ̃ = Λ̃_{B_1}/Λ̃_{B_2}` (degree `M`) defined
+over `Q(ζ_N)`. Mod `𝔭` every other block satisfies `Λ_{B_k} ≡ Λ_{B_2} + α_k(Λ_{B_1} − Λ_{B_2})` with `α_k = (ω_k − ω_2)/(ω_1 − ω_2)` (affine branch, block products
+`ω_k ∈ μ_N`), so **the pencil, and the value of each block, are determined by `B_1, B_2` and the block product.** The configuration lifts iff each
+`B_k` is a fibre of `ρ̃` in characteristic 0; otherwise `B_k` is an accident of the char-0 function `ρ̃`.
+*(2) The accident condition is multiplicative `[P]`.* For `x ∉ B`, `Λ̃_B(x) = Π_{z∈B}(x − z) = x^{|B|} Π_z (1 − z/x)`, and `N(1 − ζ^j)` is a power of 2: **`Λ̃_B(x)` is a
+`{2}`-unit** (the smooth-norm fact of (gg)). Hence `ρ̃(x) = Λ̃_{B_1}(x)/Λ̃_{B_2}(x)` is a `{2}`-unit for `x ∉ B_1 ∪ B_2`, with exponent vector
+`c(x) = 1_{x^{−1}B_1} − 1_{x^{−1}B_2}` on the generators `1 − ζ^j` (plus a root of unity). Two points `x, y` of one accidental block satisfy `ρ(x) = ρ(y)` mod `𝔭`
+with `ρ̃(x) ≠ ρ̃(y)`: **`c(x) − c(y)` lies in the lattice `L_r` of multiplicative relations among the reduced cyclotomic numbers `1 − ω^j ∈ F_r^×` but not
+in the char-0 relation lattice `L_0`** (generated by `1 − ζ^{−j} = −ζ^{−j}(1 − ζ^j)` and the distribution relations; Bass–Ennola).
+*(3) Why the standard tools fail `[X]`.* (i) Squeeze: `ρ̃(x) − ρ̃(y)` is a difference of two `{2}`-units (an `S`-unit equation shape) with house up to
+`2^{2M}`; its norm is far above `r`. (ii) Galois averaging ((yy)): saves `log r`, not `r`. (iii) Tate–Voloch (torsion points stay `𝔭`-adically far
+from a fixed subvariety; Tate–Voloch for linear forms, Scanlon in general): the constant depends on the subvariety and is not effective, while
+here the curve `C_{ρ̃}` varies with `(B_1, B_2)` and the prime is fixed. (iv) Short relations: `L_r ⊃ L_0` has index `≤ r − 1` in rank `≈ φ(N)/2 = 2^{18}`, so
+`L_r ∖ L_0` contains very short vectors (the `s(𝔭) ≈ 15`-term relations of §49(c)); a single accident is cheap. **What (T130) forbids is not one
+accident but a coherent family: `≈ n'M(M − 1) ≈ 2^{31}` relations `c(x) − c(y) ∈ L_r` all generated by one pair `(B_1, B_2)`, organised into `n' > 130` fibres.**
+*(4) Where the analytic and arithmetic inputs would act `[D]`+`[C]`.* The object is the reduction map `O_S^× → F_r^×` on the `{2}`-units of `Z[ζ_N]` (rank `2^{18}`,
+target cyclic of order `r − 1 = 2^{32}·(odd)`). Its image and kernel are computable data of the single prime `r` (the subgroup of `F_r^×` generated by the
+`1 − ω^j`, and the relation lattice `L_r`). Artin/Hooley-type statements (GRH-conditional) concern this image for most primes; for the fixed `r`
+it is a finite computation. **Route (c) reduces (T130) at `s = 0` to: the kernel lattice `L_r` contains no "block-coherent" family — `2^{31}` differences
+`c(x) − c(y)` of exponent vectors of one ratio function, organised into more than 130 fibres.** The random model puts this at `≈ 2^{−2^{27}}`; no
+proof. With routes (a), (b), (c) all reduced to statements about the single prime `r`, the remaining core is arithmetic of the reduction of
+cyclotomic `{2}`-units modulo `𝔭`. The prize is not proved.
+
+**(ooo) Special properties of the prize prime from the BLS construction `[T]`+`[X]`+`[D]`** (one short computation in `F_r`; sympy for the control
+primes). *`[T]` Facts.* `r = Φ_12(u) = u⁴ − u² + 1` with `u = −0xd201000000010000 = −2^{16}w`, `w ≡ −1 (mod 2^{32})`; hence `r − 1 = u²(u² − 1)` and `v_2(r − 1) = 32` comes
+entirely from `u²`. `r = (u² − 1)² + u²`: the Gaussian prime above `r` is `π_i = (u² − 1) + iu` with `u² − 1 ≡ −1 (mod 2^{32})` and `v_2(u) = 16`, i.e. **`π_i ≡ −1
+(mod 2^{16})`: the split prime is glued to the ramified prime `1 + i` to depth `(1 + i)^{32}`**. Control: for random primes with `v_2(p − 1) = 12, 16, 20`
+the even Gaussian coordinate has mean 2-adic valuation `2.98` (max 7–10 in ~100 primes each), independent of `v_2(p − 1)`; `r` has 16 — exceptional
+(heuristically a `≈ 2^{−13}` event among primes `≡ 1 mod 2^{32}`). In `F_r`: `u` is a primitive 12th root of unity, `i ≡ ±u³ = ∓2^{48}w³`, and `μ_{2^{32}} ⊂ F_r`
+(12 levels of the 2-tower beyond the domain `μ_{2^{20}}`; the Frobenius of `F_{r²}` acts on `μ_{2^{33}}` as the antipode `x ↦ −x`).
+*`[X]` The natural test of whether this depth reaches the accident lattice.* If the depth made the reduced cyclotomic numbers `1 − ω^j` high
+`2`-power residues, the 2-part of every relation in `L_r` ((nnn)) would be automatic. It does not: for `ω` a primitive `2^{20}`-th root, the 2-part
+of `1 − ω^j` has order `2^{25}`–`2^{32}` (`j = 1..19`), and none of `j = 1..199` lies in the odd-order subgroup. The 2-components are generic.
+*`[D]` Where the special structure could still act.* (i) Explicit reciprocity (Artin–Hasse type laws at the ramified prime) computes `2`-power
+residue symbols of cyclotomic numbers from the 2-adic expansion of a primary generator of `𝔭`; `r`'s generator in `Q(i)` is exceptionally deep, so
+the symbols of order `≤ 2^{16}` attached to `Q(i)`-rational data are constrained — but characters of order `≤ 2^{12}` are trivial on `μ_N` (`μ_N ⊂ (F_r^×)^{2^{12}}`),
+and the test above shows no degeneracy at the level that matters. (ii) Relations in `F_r` mixing the domain with small integers:
+`Π_{j odd}(1 − ω^j) = Φ_N(1) = 2`, so `2^{16} = u/w` gives `(Π_{j odd}(1 − ω^j))^{16} ≡ ζ_{12}^{±1}·w^{−1}`, a relation between cyclotomic numbers, a 12th root
+of unity and the odd integer `w` — not a relation inside `L_r` (`w` is not a cyclotomic number). So the BLS form makes `r` 2-adically special in
+`Q(i)` and `Q(ζ_{12})`, but no consequence for the reduction of `{2}`-units of `Z[ζ_{2^{20}}]` has been found. The prize is not proved.
+
+**(ppp) Explicit reciprocity with the deep Gaussian prime: the 2-part of the accident lattice is pseudo-random `[T]`+`[X]`+`[D]`** (scratch
+`recip.py`, BLS12-381 `r`, generator 7; ~1 min). *Setup.* `F_r^× = μ_{2^{32}} × H` (`|H|` odd); explicit reciprocity (Artin–Hasse-type laws at the ramified prime)
+can only compute the **2-part** `D(j) := dlog_{μ_{2^{32}}}(1 − ω^j)` of reduced cyclotomic numbers; a relation `c ∈ L_r` must have `Σ c_j D(j) ≡ 0 (mod 2^{32})`.
+*`[T]` Data* (`j = 1..2048` plus checks): the char-0 distribution relation `D(j) + D(j + N/2) = D(2j)` holds exactly; beyond `L_0`, `D` shows no structure:
+`D(j) − jD(1)` is spread over `Z/2^{32}`; `v_2(D(j))` is geometric (`1034, 506, 266, 121, 57, …` for `v = 0, 1, 2, 3, 4`, the random law `2^{−v−1}`); `D(j) mod 2^t` (`t ≤ 4`) is not
+a function of `j mod 64`; `D(j)` is odd for `50.5%` of `j` (the Legendre symbol of `1 − ω^j` is unbiased). *`[X]`* The deep Gaussian prime constrains
+residue symbols of `Q(i)`-rational quantities (e.g. `1 + i` is a quartic residue: with the primary generator `−π_i = (1 − u²) − iu`, the supplement
+`((1 + i)/π)_4 = i^{(a − b − b² − 1)/4} = i^{(u − 2u²)/4} = 1`), but the cyclotomic numbers `1 − ω^j` of `Q(ζ_{2^{20}})` are not `Q(i)`-rational, and their 2-parts are
+pseudo-random: reciprocity yields formulas (through a generator of a power of `𝔭` in `Q(ζ_{2^{20}})`, e.g. Gauss sums via Stickelberger), not structure.
+*`[D]` What the 2-part still gives.* A rigorous **necessary condition** on accident families of (nnn): with `s = 1_{B_1} − 1_{B_2}` in exponent coordinates,
+`F = s ⋆ D (mod 2^{32})` must be constant on every other block. Mod 2 this lives in the group ring `F_2[Z/2^{20}] = F_2[X]/(X − 1)^{2^{20}}`, a chain ring (the
+ramified world), where `s ↦ s·δ` (`δ` = Legendre pattern of `1 − ω^j`) is multiplication by `(X − 1)^{v}·unit`. It is a computable property of `r`, costing
+`≈ 32` bits per relation in the random model; turning it into a proof needs a statement that convolutions of the pseudo-random `D` cannot be
+block-constant on 130 blocks of size `≈ 2^{12}`, i.e. a mixing property of `D` — a finite but large computation, not a structural theorem.
+The prize is not proved.
+
+**(qqq) The antipode-Frobenius gives nothing; status ledger of (ww)–(ppp) `[X]`+`[D]`.** *`[X]`* In `F_{r²}`, `v_2(r² − 1) = 33` and Frobenius acts on `μ_{2^{33}}` as
+`x ↦ −x` (`x^{r−1} = (x^{2^{32}})^{(r−1)/2^{32}} = −1`), and trivially on `μ_{2^{32}} ⊂ F_r`. Every object of the problem (blocks in `μ_{2^{20}}`, the pencil, `π_0`) is `F_r`-rational, so
+Frobenius fixes it; substituting `X ↦ Y^{2^{13}}` gives `φ`-stable polynomials whose root sets the antipode permutes within themselves. No automorphism of
+the 2-tower acts nontrivially on `F_r`-rational data: the dilation step of block rigidity cannot be recovered from extension fields.
+*Ledger.*
+- `[P]` (characteristic-free): witness code `C'`; projection-matroid form; small-union Lemma A; circuit bounds; cost `a − 1` per word; divided
+  differences are RS codewords; structure extraction (blocks = proportionality classes); flat bound; self-similarity on `U`; **block Singleton
+  lemma ⇒ aliasing cutoff `a ≤ 2b − 1` for arbitrary blocks**; large blocks (`b ≥ a + 1`) carry `≤ C(127, 63) ≈ 2^{123.2}`; equality case = block-rigidity
+  hypothesis; Lüroth: all blocks are fibres of one `π_0`, `b ≤ deg π_0 ≤ b + s`; glued-curve speciality `h¹ = D − w`; forced count `K = 127 = N/M_P − 1`, the
+  128th incidence costs `dim GL_2 = 4`.
+- `[P]` (characteristic 0): torsion-pair lemma (only rotation/reflection cosets); Beukers–Smyth ⇒ non-symmetric band families `≤ 2^{83.4}`.
+- `[T]`/`[M]`: Planck-scale coset sums random at `r`; five-chord census controls; Mahler measure `m(Δ) = 3.43` with glass accidents `≈ 1/p`;
+  witness families affine; `(T130)` threshold 130 uniform; BLS prime: Gaussian prime `≡ −1 mod 2^{16}` (exceptional), 2-parts of reduced cyclotomic
+  numbers pseudo-random.
+- `[X]`: square-root cancellation as a bound; Galois averaging as a bound; grid/Stepanov per condition; zero-set combinatorics; rank-greedy
+  split; curve-Stepanov at prize degrees (`d^{4/3}`, no gain); block products (one subgroup condition); explicit reciprocity (2-part pseudo-random);
+  antipode-Frobenius.
+- `[C]` open: **(T130) at `r`** — equivalently block rigidity over `F_r` for pencils of `μ_N`-blocks (`s = 0`), its near-pencil version (`s > 0`), and
+  the absence of block-coherent families in the reduction lattice of cyclotomic `{2}`-units; plus the char-0 bookkeeping (mixed block sizes,
+  descent across cosets, families per line).
+The prize is not proved.
+
+**(rrr) A new technique: the derivative–Bezout method on the smooth domain (minimal-value-set theory for subgroups) `[P]`+`[C]`**
+(paper work only). Model: the classical theory of minimal value set polynomials over `F_q` (Carlitz–Lewis–Mills–Straus; Mills 1964) starts
+from `Π_{t∈V}(f − t) = (X^q − X)·L` and uses that `(X^q − X)' = −1` is trivial. On `μ_N` the analogue is `(X^N − 1)' = N X^{N−1} = N/X` on `μ_N`: the derivative of
+the domain polynomial is a monomial. (T130) asks exactly for a minimal-value-set statement on the subgroup: a degree-`d` map that is `b`-to-1 on
+more than half of `μ_N`.
+
+**Theorem (polynomial case, full fibres) `[P]`.** Let `F` be a field with `char F ∤ N d`, `P ∈ F[X]` of degree `d`, and `t_1, …, t_{n'}` distinct values whose fibres
+`P^{−1}(t_l)` consist of `d` distinct points of `μ_N` (so `Z = ⊔ P^{−1}(t_l) ⊂ μ_N`, `|Z| = n'd`). Then **either `n' ≤ (N + d)/(2d)`, or `d | N`** (and then `n' ≤ N/d`).
+*Proof.* Put `h(t) = Π(t − t_l)` and `W = Λ_{μ_N∖Z}` (degree `e_0 = N − n'd`), so `c·h(P)·W = X^N − 1` (`c` a constant, absorbed below). Differentiate and multiply by `X`;
+use `X^N = h(P)W + 1`:
+  `h(P)·(XW' − NW) + h'(P)·(XP'W) = N.`    (★)
+Since `gcd(h, h') = 1`, there are `u, v ∈ F[t]` (`deg v ≤ n' − 1`) with `uh + vh' = 1`, hence `u(P)h(P) + v(P)h'(P) = 1` and every solution of (★) is
+`(A, B) = (N u(P) + G h'(P), N v(P) − G h(P))`, `G ∈ F[X]`. Here `B = XP'W` has degree exactly `e_0 + d` (`char ∤ d`). If `e_0 + d < n'd`, i.e. `n' > (N + d)/(2d)`, then
+`G h(P) = N v(P) − B` has degree `< n'd = deg h(P)`, so `G = 0` and **`X P' W = N v(P)`**: a composition with `P`. Comparing degrees, `e_0 + d = d·deg v`, so `d | e_0 = N − n'd`,
+i.e. `d | N`. ∎
+*Further structure in the second case.* `XP' | v(P)` with `deg v = N/d − n' + 1`: `v` vanishes at `P(0)` and at every critical value of `P`, so `P` has at most
+`N/d − n' + 1` distinct finite critical values (a generic `P` has `d − 1`): `P` is close to a power map (Shabat-type rigidity), and `W = N v(P)/(XP')`, `XW' − NW = N u(P)` are
+explicit.
+
+**Consequence for (T130) `[P]` (polynomial case, `s = 0`).** With `N = 2^{20}`, `d = b ≥ 4097`: in the first case `n' ≤ N/(2d) + 1/2 ≤ 128.47`; in the second `d` is a power of 2,
+`d ≥ 4097` forces `d ≥ 8192`, and `n' ≤ N/d ≤ 128`. **So `n' ≤ 128 < 130` in every case, in every characteristic not dividing `2d`** — no arithmetic of `r`, no
+accidents, no lifting. The threshold of (T130) (`130 ≈ N/(2b)`, "more than half of `μ_N` covered") is exactly the threshold where (★) becomes rigid,
+and the smooth domain enters twice: `(X^N)' = N X^{N−1}` (the domain polynomial has a monomial derivative) and `N = 2^{20}` (a degree dividing `N` is a
+power of two, so it skips the band `4097 ≤ d ≤ 8191`).
+
+**What remains `[C]`.** (i) **Rational `π = P/Q`.** The same differentiation gives `H·A + H_P·B = N Q` with `H = Π(P − t_lQ)` (degree `n'd`), `H_P = ∂H/∂P`, `B = XW(P'Q − PQ')`
+(degree `≤ e_0 + 2d − 1`), `A = Q(XW' − NW) + n'XWQ'`; `gcd(H, H_P) = 1`, so `B` is the unique solution of degree `< n'd` once `e_0 + 2d − 1 < n'd` (again "more than half
+covered"), and on the fibre over `t_l`, `B·Q^{n'−2} = N/h'(t_l)`. The polynomial-case conclusion `B ∈ F[P]` must be replaced by a statement in the graded ring
+`F[P, Q]`; the degree bookkeeping does not yet force `d | N`. (ii) **Partial fibres (`s > 0`).** With `P − t_l = Λ_{B_l}R_l`, `R = ΠR_l`, the identity becomes
+`h(P)·[R(XW' − NW) − WXR'] + h'(P)·[RXP'W] = N R²`; uniqueness still holds when more than half of `μ_N` is covered, but the particular solution is
+`N R² v(P) mod h(P)`, not a composition, so the degree argument needs `R`'s contribution controlled (`deg R ≤ n's`). (iii) Then (T130) in full, and with
+it — modulo the char-0 bookkeeping of (hhh)(3) — the reduction of (ccc)–(iii) would close characteristic-free. The prize is not proved.
+
+**(sss) The reference framework behind (rrr): the invariant differential of `G_m` `[P]`+`[D]`+`[C]`** (paper work; (rrr) checked exhaustively at
+`p = 97`, `N = 16`, `d = 2, 3, 4` (scratch `mvs.py`): `d = 3 ∤ 16` gives at most 2 full fibres (bound 3.17), `d = 2, 4` reach `N/d` with power maps; `d ≥ 5` running).
+*(1) Restatement `[P]`.* `θ = X d/dX` is dual to the invariant differential `dX/X` of `G_m`; `μ_N = ker[N]` and `[N]^*(dX/X) = N·dX/X` — this is the content of
+"`(X^N − 1)'` is a monomial": `θ(X^N − 1) = N(X^N − 1) + N`. In this language the conclusion `XP'W = N v(P)` of (rrr) reads
+  **`W·dP = N·v(P)·dX/X`**, i.e. **`θP · Λ_{μ_N∖Z} = N·v(P)`**:
+the Euler derivative of `P`, times the locator of the uncovered torsion points, is a function of `P`. The torsion subgroup enters only through the
+invariant differential and its eigenvalue `N` under `[N]`; the field enters only through `char ∤ 2d`. This is the subgroup analogue of the minimal-
+value-set method over `F_q` (where Frobenius makes `d(X^q) = 0`), and of the differential methods for torsion points (Raynaud/Coleman-type
+arguments, where Frobenius or `[p]` acts on invariant differentials); here `[N]` plays that role.
+*(2) The rational case in this frame `[P]`+`[C]`.* With `Λ_Z = c Q^{n'} h(π)`, the logarithmic `θ`-derivative gives
+`h(π)·(N − n'θQ/Q − θW/W) + h'(π)·θπ = N/(cQ^{n'}W)`, and with `uh + vh' = 1`: `θπ = N v(π)/(cQ^{n'}W) − G h(π)`, `G ∈ F(X)`. Evaluating on the heavy fibres shows `G` is
+regular on `Z`; its remaining poles are simple poles at the uncovered torsion points (where `v(π) ≠ 0`) and poles of order `≤ deg v` at the poles of `π`;
+it vanishes at `∞`. The polynomial case is `Q = 1`, where no poles remain except at `∞` and degree forces `G = 0`. **Target lemma:** `G = 0` also in the
+rational case when more than half of `μ_N` is covered, i.e. `θπ · cQ^{n'}W = N v(π)` — a descent statement for the differential `θπ·(dX/X)` along `π`. A
+natural route: put one heavy value at `∞` (so `Q = Λ_{B_0}` is itself a torsion locator) and use that `div(dX/X) = −[0] − [∞]` is supported off the torsion,
+so every pole of `G` must be paid by a pole of `π` or an uncovered torsion point; count with Riemann–Hurwitz for `π`.
+*(3) A consistency constraint on any full proof `[D]`.* (rrr) holds for every prime not dividing `2d`, including the hot primes (`97, 193`) where glass
+lines exist. So the char-free part cannot be where small primes fail: wherever the remaining cases ((2) and partial fibres) are proved, the
+argument must use a hypothesis that fails at small primes (e.g. `p > N`, `p > d²`, or the size of blocks relative to `p`), or the glass must enter
+through a different branch of the reduction (singleton blocks, mixed sizes). This locates where the prime must enter in the final proof.
+The prize is not proved.
+
+**(ttt) The rational case: the naive descent is false; the real statement is ramification at `0` and `∞` `[P]`+`[X]`+`[C]`** (paper work only).
+*(1) `[X]` the target lemma of (sss)(2).* If `π = P/Q` has a finite pole `x_0` and `n' ≥ 4`, then `G ≠ 0`: at a simple pole, `θπ` has a pole of order 2 while
+`R̃ v(π) = N h(π)v(π)/(X^N − 1)` has a pole of order `n' + deg v` (`x_0 ∉ μ_N`) or `n' − 1 + deg v` (`x_0` an uncovered torsion point), so `θπ = R̃v(π)` is impossible.
+The descent `W·dπ = N v(π) dX/X` holds only for polynomials (all poles at `∞`). The mechanism of (rrr) is that the fibre-constant function `B = XP'W`
+has degree `< n'd`, so it equals its interpolant `N v(P)`; for rational `π` the fibre-constant function is `B·Q^{n'−2}` (`B = XW(P'Q − PQ')`), of degree
+`e_0 + n'd − 1 ≥ n'd`, and its interpolant `f(P, Q)/Q^{n'−1}` is not a polynomial: no degree forcing.
+*(2) What the polynomial case really used `[P]`.* `π` polynomial ⇔ `∞` is totally ramified (`e_∞(π) = d`) ⇔ the locator pencil `⟨P, Q⟩` contains a constant.
+In the block-rigidity normal form `V_ω = X^sG + ωG^*` the coset conclusion is exactly `G = 1`, i.e. the pencil `⟨X^M, 1⟩`. So **the rational case of (T130)
+is: show the locator pencil contains a constant**, or else that `π` is a dihedral map. The structured maps are `X^M` (`e_0 = e_∞ = M = d`) and `X^M + c/X^M`
+(`e_0 = e_∞ = M = d/2`): in both, **all the ramification over `π(0), π(∞)` sits at the two points `0, ∞` — the fixed points of the rotation group, the
+ramified points of `[N] : G_m → G_m`** (the "hole at the ramified point" of §96(o), now as ramification of `π`).
+*(3) An exact trace identity `[P]`.* The trace of the invariant differential under `π` has poles only at `π(0), π(∞)`, with residues `+1, −1`:
+  `π_*(dX/X) = d log((t − π(0))/(t − π(∞)))`  (exact, any field, `π(0) ≠ π(∞)`).
+Likewise `π_* d log(1 − X^{−N}) = Σ_l d·dt/(t − t_l) + Σ_{x ∈ μ_N∖Z} dt/(t − π(x)) − N dt/(t − π(0))`. These hold for every `π`; the monomial derivative of `X^N`
+must be used beyond them.
+*(4) The conjecture that would finish (T130) `[C]`.* **If more than half of `μ_N` lies in full fibres of a rational `π` of degree `d` (with `char ∤ 2Nd`), then
+`e_0(π) + e_∞(π) ≥ d`** (ramification concentrated at the fixed points of `[N]`). The hoped-for consequence (not derived: `e_0 + e_∞ ≥ d` alone does not classify `π`)
+is that, together with the heavy fibres, `π` is a Möbius transform of `X^d` (`e_0 = e_∞ = d`) or of `X^{d/2} + c/X^{d/2}` (`e_0 = e_∞ = d/2`), so `d | N` or `d/2 | N`,
+and in the band `n' ≤ 128`; the precise form of the conjecture should be whatever makes the derivative–Bezout degree argument go through. The polynomial theorem of (rrr) is the
+case `e_∞ = d` assumed. The prize is not proved.
+
+**(uuu) Rational maps with full fibres in `μ_N`: exhaustive data `[T]`+`[X]`+`[C]`** (scratch `ratmvs.py`: every `π = Λ_{B_1}/Λ_{B_2}` with disjoint `d`-blocks,
+rotation-normalised — up to Möbius this is every rational map with at least two full fibres in `μ_N`; `n'` = number of full fibres in `μ_N`).
+`N = 16`. `p = 97, 113, 193` (`d = 2..6`): **every map with `n' > (N + d)/(2d)` has `d | N`** — `d = 3`: max `n' = 3 ≤ 3.17`; `d = 5`: max `2 ≤ 2.1`; `d = 2`: up to `n' = 8 = N/d`; `d = 4`: up to
+`n' = 4 = N/d`. `p = 17 = N + 1` (`μ_N = F_p^×`): violations, `d = 3` with `n' = 5`, `d = 5` with `n' = 3` — the field is exhausted by the domain and the minimal-value-
+set phenomena of `F_17` itself appear. `[X]` the ramification conjecture of (ttt)(4): at `p = 97`, `d = 4`, 96 maps with `n' = 3 > 2.5` have `e_0 + e_∞ = 2 < d`; even
+among `n' = N/d = 4` maps (12 of 15) `e_0 + e_∞ = 4 = d` while 3 have `8 = 2d`. So concentration of ramification at `0, ∞` is not the mechanism; the robust
+conclusion is divisibility.
+**Rational derivative–Bezout conjecture `[C]`** (supported at `N = 16`, `p ∈ {97, 113, 193}`; larger `p`, `N = 32` running): for `p` large compared with `N` (at
+least `p > N + 1`; the precise condition to be found), a rational map of degree `d` with more than `(N + d)/(2d)` full fibres inside `μ_N` has `d | N`.
+Together with (rrr) this would give (T130) at `s = 0` for rational maps, characteristic-free except for a mild lower bound on `p` — exactly the
+"light" entry of the prime anticipated in (sss)(3). The prize is not proved.
+*(uuu) continued `[T]`.* `N = 16`, `p = 257, 337`: same as `97, 113, 193` (`d = 3`: max 3; `d = 5`: max 2; `d | N` beyond the bound). `N = 32` (`d = 2, 3`): `p = 193, 257`: `d = 3` max
+`n' = 5 ≤ 5.83`; **`p = 97 = 3N + 1`: violation, `d = 3` with `n' = 6`** (270 maps). Violations so far: `(N, p) = (16, 17)` (index `(p − 1)/N = 1`) and `(32, 97)` (index 3), both
+with `d = 3` (and `d = 5` at index 1); none at index `≥ 6`. Reading `[D]`: when the index `(p − 1)/N` is small, `μ_N` is a large piece of the ambient cyclic group
+`F_p^×` and maps of degree comparable to the index (the index-3 cube structure `μ_{3N} → μ_N`) produce extra full fibres. **Refined conjecture `[C]`: the rational
+statement "`n' > (N + d)/(2d)` ⇒ `d | N`" holds whenever the index `(p − 1)/N` exceeds a small function of `d`** (data: index `≥ 6` suffices for `d ≤ 6` at `N = 16`, `d ≤ 3` at
+`N = 32`). At the prize the index is `(r − 1)/2^{20} = 2^{12}·m`, astronomically larger than any `d`: the prime enters only through this index, the way
+anticipated in (sss)(3). The prize is not proved.
