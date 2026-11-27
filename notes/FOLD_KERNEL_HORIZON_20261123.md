@@ -3911,3 +3911,40 @@ counts 106, 136, 136. `[X]` as a bound: the identity has degree `≈ 2(r − 1)`
 count), and it determines the count only mod `r` (Chevalley–Warning / Ax–Katz give congruences, not sizes). It would fix the
 count if `I(ℓ) < r` were known, which is the statement to be proved; Chevalley–Warning's vanishing needs more variables than
 the total degree, which fails here (`e` points, degree up to `2e`). The prize is not proved.
+
+**(gg) Euclidean geometry, the squeeze, and the compression test `[P]`+`[T]`+`[D]`** (`adv/euclid.py`, `adv/compress.py`).
+`[P]`/`[T]` *Smooth norms.* `ζ^a − ζ^b = ζ^a(1 − ζ^{b−a})` and `N(1 − ζ^k)` is a power of 2 (checked for all `k` at `N = 16, 32`): every
+Vandermonde minor on `μ_N` is a `{2}`-unit, so MDS holds at every odd prime. Accidents need sums of `{2}`-units.
+`[T]` *Accidents versus glass* (`N = 16`, all 7444 nonzero concurrency integers `α = det[[1, a+b, ab], …]` up to rotation): split
+primes dividing some `N(α)`: 17 (1812), 97 (96), 113 (64), 193 (8); every split prime from 241 to 2000 divides none, against a
+glass prediction `#α·φ/p` of 30–250 each (total observed 1980, predicted 7487). `[P]` *The squeeze:* `𝔭 | α ≠ 0` forces
+`p ≤ |N(α)| = ∏|σ(α)|`; here `|N(α)| ≈ 2^{10}`, so large primes cannot divide. With `|σ(α)| ≈ √L` (`L` the coefficient length) an
+accident at `r` in a subfield of degree `d` needs `(d/2) log₂ L ≥ log₂ r = 255`: at degree 128 (the Planck quotient `Q(ζ_256)`) this
+excludes relations shorter than `≈ 16` terms (matching `s(𝔭) ≈ 15`), and at degree `2^{19}` it excludes nothing. Cyclotomic units
+`(1 − ζ^t)/(1 − ζ)` have a near-orthogonal log basis (Gram condition number 9.2 at `N = 16`, as in Cramer–Ducas–Peikert–Regev);
+unit-reduced accident and non-accident minors look alike (spread 0.49 versus 0.43).
+
+`[T]` *Compression test* (relative norms down the tower, `α ↦ α(x)α(−x) = β(x²)`, the fold; `N = 16`: 300 + 300 minors; `N = 32`:
+150 + 150). The norm is invariant; what increases under each fold is the **per-conjugate height** `log₂|N|/d`, which doubles
+exactly (accident minors at `N = 16`: `1.63 → 3.25 → 6.51 → 13.01`; at `N = 32`: `1.37 → 2.74 → 5.47 → 10.94 → 21.88`), together
+with the coefficient length (Graeffe root-squaring). Accident minors have larger norms (`log₂|N| = 13.0` versus `8.6` at `N = 16`;
+`21.9` versus `15.6` at `N = 32`) and live in the full field (conductor `N` for 299/300 and 150/150), while ~10% of non-accident
+minors lie in proper subfields (conductor 2–16); no subfield minor had an accident. `[X]` Folding by relative norms does not
+compress: it concentrates the same total height into fewer conjugates. `[D]` The two increasing quantities and their critical
+rungs: the coset size `M = 2^j` (structure), critical where the `a` rows stop aliasing (`a ≤ 2M − 1`, the Planck rung 13 at the
+prize), and the per-conjugate height (arithmetic), where an accident at `p` is possible only once the total height reaches
+`log₂ p` (255 bits at the prize). Minors that become structured (low conductor) at the Planck rung live in small degree, so
+their height stays below 255 bits unless they are long; full-field (spread) minors carry heights far above 255 bits, where the
+squeeze is silent. The prize is not proved.
+
+**(hh) In-fibre cancellation `[T]`** (`adv/infibre.py`, `N = 16`). Quotient pattern of a support = occupied fibres and occupancies
+`m_y`; intra-fibre choice = which `m_y` points of each fibre (at `M = 2`, the `Z/2` gauge sign of each singleton). Independence of
+badness from the intra-fibre choice predicts Poisson statistics over patterns. Glass lines (`a = 2`, `M = 2`; 10 lines each):
+`χ²/dof = 0.95, 0.99, 1.24` at `p = 97, 193, 257` (454, 224, 182 bad supports), patterns holding `≥ 2` bad supports `32 / 7 / 10`
+against Poisson `34.9 / 9.4 / 6.7`. Forced spread lines (`a = 3, M = 2` and `a = 5, M = 4`, all primes): `χ²/dof = 0.62–0.84`, multi-hit
+patterns at the Poisson level at the large prime. Law lines: strong concentration on particular patterns (`χ²/dof = 4.3–4.6` at
+`M = 2`, `20.9` at `M = 4`) but **exactly one** bad support per pattern (0 multi-hit patterns against Poisson 6.5 at the large prime).
+`[D]` Spread structure is an independent gauge: given the quotient pattern, the intra-fibre choice carries no coherence (the
+in-fibre cancellation hypothesis of (bb), on average). A coherent family is a deterministic gauge selection: one intra-fibre
+choice per quotient configuration, fixed by the challenge law. This is average-case evidence at small `N`; the prize needs the
+worst case over lines. The prize is not proved.
