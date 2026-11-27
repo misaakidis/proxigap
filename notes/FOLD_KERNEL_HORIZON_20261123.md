@@ -4038,3 +4038,36 @@ degree `d` with house `H` and `H^d < r`, then no line over `F_r` meets all `k` p
 witnessed by a small integer. `[C]` Unproved: spread tuples, whose resultants live in degree `2^{19}` with `H^d ≫ r`; closing needs a
 descent of resultants to a sub-configuration with small norm (not available from norms, (gg)) or a uniform `1/r` distribution of
 `𝔭 | 𝓡` (§95, (dd)). The prize is not proved.
+
+**(nn) Sector resultants and the squeeze at the prize prime `[P]`+`[T]`** (`adv/sector.py`). *Naturalness, sector form.* Within one
+channel of the fold the incidence minors are quotient Vandermondes, `{2}`-units, never divisible by an odd prime: each sector is
+MDS at every odd prime. Odd primes enter through transversal resultants of several incidences on the quotient line, which at
+the prize's Planck quotient `μ_{N/M} = μ_{128}` live in `Q(ζ_{128})`, of degree 64 (not `2^{19}`).
+
+`[P]` *Certificate.* A pencil-concurrency integer `α = det[[1, a+b, ab], [1, c+d, cd], [1, e+f, ef]]` (fibre size 2, quotient points)
+has at most 12 monomials, so `|σ(α)| ≤ 12` and `|N(α)| ≤ 12^{64} ≈ 2^{229.4} < r ≈ 2^{254.86}`; by the product formula `𝔭 ∤ α` unless `α = 0`.
+**Every fibre-size-2 concurrency that holds over `F_r` on the Planck quotient `μ_{128}` holds in characteristic 0** (structure). This
+is Theorem A (mm) applied in one sector at the actual BLS12-381 prime. `[T]` Sample of 20 000 such `α` on `μ_{128}`: max `|σ| = 10.3`,
+`log₂|N|` median 55.6, max 122.4; one vanished in characteristic 0. On `μ_{256}` (degree 128) the house threshold is `3.98`, so the
+crude bound does not certify (sample max `log₂|N| = 186.9 < 254.86`).
+
+*Limits.* Monomial bounds for fibre-size-`t` pencil resultants (3×3 minors of the `3 × (t + 1)` locator matrix): `L = 12, 54, 576, 3000`
+for `t = 2, 3, 4, 5`; the squeeze on `μ_{128}` needs `L < 15.8`, so only `t = 2` is certified; larger sector resultants need sharper
+house bounds than monomial counts. The spread side involves resultants coupling channels (the gauge), not single-sector ones.
+The prize is not proved.
+
+**(oo) The mechanism: arithmetic naturalness on the orthogonal 2-adic tower `[P]`+`[T]`+`[C]`** (`adv/energy.py`). `[P]` In
+`Z[ζ_{2^k}]` the power basis is orthogonal under the canonical embedding, so `Σ_σ |σ(α)|² = φ ‖c‖₂²` (Parseval; `c` the coefficient
+vector), and by AM–GM `|N(α)| ≤ ‖c‖₂^{φ}`: an accident (`𝔭 | α ≠ 0`, `|N(α)| ≥ r`) needs energy `‖c‖₂² ≥ r^{2/φ}`. This squeeze is quadratically
+stronger than the house bound: at the Planck quotient `μ_{128}` (`φ = 64`) the threshold is `‖c‖₂² < 249.7`. `[T]` Parseval holds to
+`10^{−12}` on all sampled minors. Sector resultants on `μ_{128}` (3×3 minors of fibre-size-`t` locator matrices): `t = 2`:
+`‖c‖₂² ≤ ‖c‖₁² ≤ 144 < 249.7` for every configuration `[P]` (certified, with room); `t = 3`: sample max 124 (certified on the sample;
+the worst case needs a collision bound on 54 monomials, crude bound 2916); `t = 4`: sample max 1916, not certified by energy
+(sampled `log₂|N| ≤ 204.2 < 254.86`, AM–GM loses).
+
+`[D]` *The mechanism.* Structure is characteristic-0 dependence (dyadic, free). An accident needs a nonzero cyclotomic witness of
+norm `≥ r`, i.e. energy `≥ r^{2/degree}` on the orthogonal tower. The fold localises witnesses into sectors of degree
+`N/(2M) = 64`, where the cost is unaffordable for small witnesses, so coherent structure at the Planck scale is exactly the
+characteristic-0 structure and the census is exact. `[C]` *Open:* spread witnesses couple channels through the in-fibre data and
+live in degree `2^{19}`, where the threshold `r^{2/2^{19}} ≈ 1.0007` is met by every nonzero witness; closing needs energy
+localisation — a spread accident's witness splits by the fold into sector witnesses of bounded energy. The prize is not proved.
