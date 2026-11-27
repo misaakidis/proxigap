@@ -4018,3 +4018,23 @@ scales like `p^{4−k}` (line space of dimension `2D − 4 = 4`, mean `∝ 1/p`)
 `2(D − 2)/(a − 1) = 4` consists only of the `p`-independent rigid strata. This is the low-rank Elitzur dichotomy over every line: a
 4-parameter family of lines pins about 4 points by chance, and more only through a symmetry it respects. Exhaustive at `μ_8`,
 not proved. The prize is not proved.
+
+**(mm) Information reading, and "only" below the squeeze `[P]`+`[D]`+`[C]`.** *Reading `[D]`:* challenge = 255-bit message; security
+`= 255 − log₂|Bad|` bits; census = entropy `log₂ C(129, 63) = 125.12` bits of the coherent configurations; one field condition costs
+`log₂ r ≈ 254.86` bits; a line carries `(2D − 4) log₂ r` bits of freedom, an independent incidence costs `(a − 1) log₂ r`, so a line buys
+at most the free count `(2D − 4)/(a − 1)` incidences by its own freedom (the exhaustive `μ_8` tail of (ll)); glass is negative
+information (`≈ 2^{20}` bits of support entropy against `≈ 2·10^6` bits of cost at the prize); coherence is compression
+(rigidity: `≈ D/(a − 1)` members determine a whole family; fixed gauge `H(choice | pattern, bad) = 0`, spread gauge `I ≈ 0`). The
+open core as a conservation law: shared information between incidences exists only through algebraic dependence of their
+conditions, and on `μ_N` only dyadic dependences are free.
+
+`[P]` *Theorem A.* For `k` incidences with `(a − 1)k > 2(D − 2)`, a common transversal line exists iff a finite system of transversal
+resultants `𝓡_i(E_1, …, E_k)` vanishes; the `𝓡_i` have integer coefficients in the domain points, so lie in `Z[ζ_N]` and do not
+depend on the line. If the supports have no common transversal in characteristic 0 and some nonzero `𝓡_i` lies in a subfield of
+degree `d` with house `H` and `H^d < r`, then no line over `F_r` meets all `k` planes: an `F_r`-transversal forces `𝓡_i ∈ 𝔭`, and
+`r ≤ |N(𝓡_i)| ≤ H^d < r`. So a shared bit is either free (a characteristic-0 dependence: structure, counted by the census) or costs
+`log₂ r` bits through `𝔭 | 𝓡_i ≠ 0`, impossible when `𝓡_i` is small. Together with the gauge-flip lemma (ii), the per-family converse
+(s), the absorbed-regime gauge selection (jj) and the `{2}`-unit Vandermonde minors (gg), "only" is proved for every dependence
+witnessed by a small integer. `[C]` Unproved: spread tuples, whose resultants live in degree `2^{19}` with `H^d ≫ r`; closing needs a
+descent of resultants to a sub-configuration with small norm (not available from norms, (gg)) or a uniform `1/r` distribution of
+`𝔭 | 𝓡` (§95, (dd)). The prize is not proved.
