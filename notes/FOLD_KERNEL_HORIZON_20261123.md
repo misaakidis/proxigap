@@ -4130,3 +4130,15 @@ outcomes "closed pinhole ⇒ CA", "twisted rays ⇒ CA", degenerate lines). Hori
 coherent). *Bekenstein form of the prize:* a line that has not collapsed into correlated agreement carries at most the census
 `2^{125.12}` bad challenges; exceeding it forces collapse — the MCA proximity gap. Proved: collapse under pairwise packing
 (gauge-flip lemma) and the structured matter at the census; open: incoherent sub-Planck matter. The prize is not proved.
+
+**(tt) The polynomial method with multiplicities: Waldschmidt results and the base locus `[T]`+`[C]`** (`adv/baselocus.py`; scratch
+runs `wald/`). Waldschmidt runs (blind predictions W1–W3 written before): `N = 8`, `m = 7`, `d = 47`: nullity 0, so `α(I^{(7)}) = 48` (W1);
+`m = 8`, `d = 55`: nullity 114, so `α(I^{(8)}) ≤ 55` (W2; `d = 54` unfinished); `N = 16`, `m = 4`, `d = 58, 59`: nullity 0, so
+`α(I^{(4)}) = 60 = 15·4`, no drop (W3). Base locus of the two degree-48 forms in `I^{(7)}` at `N = 8` (`p = 2 097 097`): random, forced
+(2–3 targets), law and near-CA lines lie outside it and meet `≤ 4` secant lines (`≤ ⌊48/7⌋ = 6`, the exhaustive census maximum at every
+good prime); the one line found inside it is degenerate (through a moment point `h_x`, meeting 13 secant lines, 7 of them at `h_x`). At
+`N = 8` the multiplicity method proves the right maximum off the base locus. `[C]` The prize reduces (§40 off-base-locus theorem) to
+the base-locus structure theorem: every `F_r`-line in `Bs(I_U^{(m)})_d` is structured; this session's candidate is the law
+sub-Grassmannians `Gr(2, W_α)`, their Schubert cells and the near-CA/degenerate lines. With `m = 1` the statement is circular (base-locus
+lines are those with more than `d` bad points); the content is the multiplicity gain (`α(I^{(m)})/m` below generic), observed at
+`N = 8` (`48/7`) and absent at `N = 16` up to `m = 4`. The prize is not proved.
