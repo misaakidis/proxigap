@@ -3948,3 +3948,23 @@ patterns at the Poisson level at the large prime. Law lines: strong concentratio
 in-fibre cancellation hypothesis of (bb), on average). A coherent family is a deterministic gauge selection: one intra-fibre
 choice per quotient configuration, fixed by the challenge law. This is average-case evidence at small `N`; the prize needs the
 worst case over lines. The prize is not proved.
+
+**(ii) Gauge correlation: what is proved and what it reduces to `[P]`+`[D]`+`[C]`.** At `M = 2` a support in a fixed quotient pattern
+with `s` singleton fibres is a sign vector `ε ∈ {±1}^s`, and `Λ_ε(X) = Σ_{S ⊆ Y} (−1)^{|S|} ε_S (∏_{y ∈ S} x_y) X^{e−|S|}` is multilinear in the
+signs, so the bad conditions are multilinear polynomials on the sign cube; "many correlated bad `ε` without coherence" is the
+multilinear inverse Littlewood–Offord problem over `F_r`, equivalent to the spread problem (§91, determinantal Halász).
+
+`[P]` *Gauge-flip lemma.* If `E, E'` are bad at `λ ≠ λ'` with `|E ∖ E'| ≤ a`, then `|E ∪ E'| ≤ D`, the moment vectors of `E ∪ E'` are
+independent (MDS), `Π_E, Π_{E'} ⊂ Π_{E ∪ E'}`, and the line (through two points of that subspace) lies in `Π_{E ∪ E'}`: correlated
+agreement at radius `e + |E ∖ E'| ≤ D`. If `λ = λ'`, uniqueness of the representation gives `s(λ) ∈ Π_{E ∩ E'}`, a lower-weight
+incidence. *Corollary:* on a line that is not near-CA at any radius `≤ e + a`, bad sign vectors within a pattern form a code of
+Hamming distance `≥ a + 1`, and bad supports across patterns are pairwise far (`|E ∖ E'| ≥ a + 1`). This is a pairwise constraint
+and yields only Johnson-type (constant-weight code) counts, the barrier of §41.
+
+`[C]` *What remains:* no line has many pairwise-far bad sign vectors satisfying the multilinear conditions without coherence.
+Degree-1 inverse Littlewood–Offord (Tao–Vu, Nguyen–Vu) would give generalized arithmetic progressions among the coefficients,
+and among 2-power roots of unity the only additive relations are antipodal (coset structure = coherence); but the conditions
+have sign degree up to `e`, where only weak polynomial Littlewood–Offord results exist (Meka–Nguyen–Vu; Razborov–Viola for low
+degree). Proposed route: linearise by the fold (polyphase lowers the sign degree level by level) and apply the degree-1
+inverse theorem at each level; the obstacle is that each fold doubles coefficient heights (§96(gg)) and inverse theorems lose
+polynomially per level. The prize is not proved.
