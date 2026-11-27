@@ -4104,3 +4104,29 @@ product of the bad primes by `exp(degree × height)`, with degree `≈ C(N, e)`,
 nothing excludes `r`. Proved good-reduction pieces: structured strata (exact census; pencil sector resultants below `r` on `μ_{128}`)
 and the pairwise and single-family parts (MDS, gauge-flip lemma, per-family converse). Open: good reduction of the spread
 strata, whose defining integers live in degree `2^{19}`. The prize is not proved.
+
+**(rr) Qubit reading `[P]`+`[T]`+`[C]`** (`adv/qubits.py`). `μ_N` with `N = 2^{20}` is a 20-qubit register (index in binary); a word is a
+20-qubit vector; syndromes are band amplitudes of the QFT over `Z/2^{20}`; a coset of `μ_M` (a fibre) fixes the low `log₂(N/M)` qubits
+and frees the high `log₂ M` qubits (a subcube); the Planck cut at `M = 8192` is 7 low qubits (the 128 quotient points) | 13 high qubits;
+a support is `|E⟩ = Σ_{k ∈ E} |k⟩`; one fold is one QFT layer (Hadamard plus controlled-phase twiddles); residue channels are the
+operator-Schmidt components of the band-limited QFT across the Planck cut (`ω^{(N/M) j u}` depends on `j mod M`). `[P]` Full-fibre unions
+have Schmidt rank 1 across the cut, pinhole families (full fibres plus a residual in one fibre) rank `≤ 2`. `[T]` Bad supports on law
+lines: all rank 2 (`N = 16`, `M = 4`), all rank 1 (`N = 32`, `M = 4` and `M = 8`), against base rates of ranks 2–4 (e.g. 69% rank 3 at
+`N = 16`); bad supports on forced lines follow the base rate (ranks 2–4). Coherence is low entanglement across the Planck cut;
+spread is entangled. `[D]` The cyclic group forces the QFT twiddles (the carries of `Z/2^{20}`, the Gauss-period phases); over
+`(Z/2)^{20}` with the Walsh–Hadamard transform (additive / binary domains, BKR) the transform is a tensor product without twiddles,
+every incidence factorises and lists blow up past Johnson. `[C]` Open core in this language: a line is a rank-2 pencil and cannot
+align with many supports entangled across the Planck cut; candidate tool: slice rank / the polynomial method on qubit tensors
+(Croot–Lev–Pach, Ellenberg–Gijswijt, Tao's slice rank, native to `(Z/4)^n`, `(Z/2)^n` registers). The prize is not proved.
+
+**(ss) Planck units, the black hole, and the prize as a Bekenstein bound `[D]`.** At `a* = 8193`, rate ½: length `M_P = 8192` points
+(13 high qubits); time 13 folds; energy `log₂ r ≈ 254.86` bits per unabsorbed condition; temperature `∝ 1/log r` (small primes hot);
+entropy `log₂ C(129, 63) = 125.12` bits; `ħ ↔ a` (`M_P ≈ a/2`; `a = 8192` unlocks `≈ 127` bits); speed of light = the Nyquist line `a = 2M`
+(coherent families inside the cone `a ≤ 2M − 1`, aliasing outside); propagation one qubit per fold (the 2-adic tree). *Black hole:*
+forcing more incidences than a line's freedom (the free count) collapses the line into one secant plane — correlated agreement,
+every challenge bad (entropy `≈ 255` bits, the maximum), allowed by the definition and hiding the sub-Planck structure (the forcing
+outcomes "closed pinhole ⇒ CA", "twisted rays ⇒ CA", degenerate lines). Horizon radius = agreement radius (a line inside `Π_F`,
+`|F| = e + 1, e + 2, …`, is near-horizon); Hawking radiation = the near-CA simplex (at most `C(|F|, e)` extra incidences, nothing
+coherent). *Bekenstein form of the prize:* a line that has not collapsed into correlated agreement carries at most the census
+`2^{125.12}` bad challenges; exceeding it forces collapse — the MCA proximity gap. Proved: collapse under pairwise packing
+(gauge-flip lemma) and the structured matter at the census; open: incoherent sub-Planck matter. The prize is not proved.
