@@ -4085,3 +4085,22 @@ squeeze for small energy, and only a `1/log r` saving in full degree (as in §38
 `[D]` Heuristically spread accidents at the prize have expectation `≈ 2^{−10^6}`, but `r` is fixed: averaging tools (glass, Galois,
 Chebotarev) do not give a worst case at one prime, and worst-case tools (squeeze, incidence bounds, inverse theorems) do not reach
 full degree. The prize is not proved.
+
+**(qq) The framework that sees the open core: good reduction of a constructible stratification `[P]`+`[D]`+`[C]`.** Let `𝒳 → Gr(2, D)`
+be the universal incidence scheme over `Spec Z[ζ_N]` (points: line, challenge, support with the syndrome in the support's plane), and
+stratify the Grassmannian of lines by the number of bad challenges. The generic fibre (characteristic 0) is the structured
+world: law subspaces and Schubert cells as strata, torsion cosets as point counts. `[P]` By constructibility and generic flatness
+(EGA IV) the stratification is constructible over `Z`: outside a finite set `S` of primes the `F_p`-stratification is the reduction
+of the characteristic-0 one. The prize is `𝔭 ∉ S` (good reduction at the BLS prime). Lines need not lift: every `F_r`-point of the
+Grassmannian lies in the reduction of some stratum. *Primes:* 2 (totally ramified) is where `μ_N` collapses (`ζ ≡ 1 mod (1 − ζ)`) and
+is the source of all structure (fold = Frobenius lift at 2, the 2-adic tree, cosets, the hole at the ramified points, Lubin–Tate,
+`{2}`-unit Vandermonde minors); split primes `p ≡ 1 (mod N)` are where `μ_N` reduces faithfully (étale), and the only question is the
+incidence (bad split primes divide norms of transversal resultants, §§263–264); non-split primes are irrelevant; `r` is split
+with `v_2(r − 1) = 32`. *Equivalent forms:* matroid good reduction of the transversal matroid of the moment vectors of `μ_N` on
+everything a line can reach; non-degeneration of the discriminant (dual variety) of the secant arrangement at `𝔭`; local
+constancy of `R^i f_*` of the incidence family at `𝔭` (smooth and proper base change); `𝔭` not dividing the leading coefficients of a
+Gröbner basis over `Z[ζ_N]` (`Δ_N`). `[C]` *Why it does not close:* arithmetic Bézout (Philippon; Krick–Pardo–Sombra) bounds the
+product of the bad primes by `exp(degree × height)`, with degree `≈ C(N, e)`, so `S` may contain astronomically large primes and
+nothing excludes `r`. Proved good-reduction pieces: structured strata (exact census; pencil sector resultants below `r` on `μ_{128}`)
+and the pairwise and single-family parts (MDS, gauge-flip lemma, per-family converse). Open: good reduction of the spread
+strata, whose defining integers live in degree `2^{19}`. The prize is not proved.
