@@ -4071,3 +4071,17 @@ norm `≥ r`, i.e. energy `≥ r^{2/degree}` on the orthogonal tower. The fold l
 characteristic-0 structure and the census is exact. `[C]` *Open:* spread witnesses couple channels through the in-fibre data and
 live in degree `2^{19}`, where the threshold `r^{2/2^{19}} ≈ 1.0007` is met by every nonzero witness; closing needs energy
 localisation — a spread accident's witness splits by the fold into sector witnesses of bounded energy. The prize is not proved.
+
+**(pp) Energy localisation for spread witnesses: equivalent to the core `[X]`+`[P]`+`[D]`.** Statement sought: every spread accident
+at `r` (tuple of supports with no full fibre at the Planck scale, transversal resultant `𝔭 | 𝓡 ≠ 0`, degree `2^{19}`) is witnessed in a
+sector (degree `≤ 64`, energy `< r^{2/64}`). `[X]` Strong form (the witness lies in a sector subfield up to a unit): false at small
+primes — accident minors at `μ_16`, `μ_32` have full conductor (gg) and divide 17, 97, 113, 193, …; at `r` it restates "no spread
+accidents". Via norms: false (gg; relative norms keep the norm and double the height). Via sectors: vacuous for spread supports
+(they occupy almost every fibre, `|Y| > D/M`, so single-channel quotient conditions are underdetermined; the content is in the
+coupling). So localisation for spread witnesses is equivalent to "no spread accidents at `r` beyond glass", the open core.
+`[P]` Galois averaging: `𝓡` is an integer polynomial in the support points, so `σ_t(𝓡(E)) = 𝓡(E^t)` and Galois permutes configurations;
+hence for any configuration type `#{E : 𝔭 | 𝓡(E)} ≤ Σ_{orbits} log|N(𝓡)|/log r`, i.e. the accident fraction is `≤ log₂‖c‖₂ / log₂ r` — the
+squeeze for small energy, and only a `1/log r` saving in full degree (as in §38), on average over configurations, not over lines.
+`[D]` Heuristically spread accidents at the prize have expectation `≈ 2^{−10^6}`, but `r` is fixed: averaging tools (glass, Galois,
+Chebotarev) do not give a worst case at one prime, and worst-case tools (squeeze, incidence bounds, inverse theorems) do not reach
+full degree. The prize is not proved.
