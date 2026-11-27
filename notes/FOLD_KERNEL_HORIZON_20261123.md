@@ -4156,3 +4156,15 @@ existence is governed by splitting types of derivation (syzygy) bundles. The mea
 hypersurface of this kind. `[C]` Conjecture in that language: the unexpected hypersurfaces of the secant arrangement of `μ_N` come only
 from the dihedral symmetry and their base loci are the law sub-Grassmannians. Next: the splitting type of the derivation bundle
 of the `μ_8` and `μ_16` secant arrangements against the unexpectedness criteria. The prize is not proved.
+
+**(vv) Derivation-bundle splitting types (planar analogue) `[T]`+`[D]`** (`adv/splitting.py`; `p = 2 013 265 921`). The CHMN
+unexpectedness criterion is for hyperplane arrangements / point sets (via the dual arrangement); our `P^3` object is a union of secant
+lines, so the faithful computable versions are planar (`D = 3`, conic `(1, x, x²)`): `A_Z` (lines dual to the moment points) and `A_sec`
+(the `C(N, 2)` secant lines). `mdr` = minimal degree of a Jacobian syzygy `a Q_x + b Q_y + c Q_z = 0`. Controls: a pencil of 4 lines `mdr = 0`;
+the Fermat arrangement `(x^n − y^n)(y^n − z^n)(z^n − x^n)` (free, exponents `(n + 1, 2n − 2)`): `mdr = 5` at `n = 4`, `9` at `n = 8` — correct. `A_Z`
+for `μ_8` on the conic: `mdr = 6 = d − 2` (generic), identical for random points on the conic: no unexpected curves. `A_sec` for `μ_8`: `mdr = 15`
+against 20 for random points — the regular polygon's chords have extra concurrences (the dihedral / Frégier concurrences of §262),
+giving extra Jacobian syzygies; but `15 > (d − 1)/2 = 13.5`, so not free and the generic splitting stays balanced: no unexpected curve.
+`[D]` In the planar analogue the dihedral symmetry lowers the syzygy degree without producing unexpected objects; the unexpected
+hypersurface at `N = 8` (degree 48, order 7 on secant lines in `P^3`) is a line-arrangement phenomenon in `P^3`, beyond the CHMN
+hyperplane / point theory, which would need its analogue for line arrangements in `P^3`. The prize is not proved.
