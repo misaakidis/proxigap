@@ -3968,3 +3968,53 @@ have sign degree up to `e`, where only weak polynomial Littlewood–Offord resul
 degree). Proposed route: linearise by the fold (polyphase lowers the sign degree level by level) and apply the degree-1
 inverse theorem at each level; the obstacle is that each fold doubles coefficient heights (§96(gg)) and inverse theorems lose
 polynomially per level. The prize is not proved.
+
+**(jj) Fold linearisation of the gauge `[P]`+`[C]`.** At `M = 2`, a support with full pairs and `s` singletons (signs `ε_y`, point
+`ε_y x_y`, `y = x_y²`) has, by polyphase, even channel `s^{(0)}_k = Σ_{y ∈ Y} a_y y^k` and odd channel
+`s^{(1)}_k = Σ_{pairs} b_y y^k + Σ_{singles} ε_y x_y a_y y^k` (`a_y = w(x) + w(−x)`, `b_y = x(w(x) − w(−x))`): the signs enter linearly, in the odd
+channel only. Unknowns `(a, c = εa, b)`: `2|Y|`; equations `D`; the solution space at fixed `λ` has dimension `s − a`.
+
+`[P]` *Absorbed regime `s ≤ a`.* `|Y| ≤ D/2`, so the even channel determines `a` (MDS on the quotient line); the odd channel is then
+the linear system `Σ_{singles} ε_y κ_y ≡ t` modulo the pair vectors, `κ_y = x_y a_y (y^k)_{k < D/2}`, and the projected `κ_y` are linearly
+independent (`s + #pairs ≤ D/2`, MDS). **At most one bad sign vector per challenge and quotient pattern.** This proves the
+deterministic gauge selection measured on law lines in (hh) (one bad support per pattern).
+
+`[C]` *Spread regime `s > a`.* The even channel leaves an `(s − a)`-dimensional affine space `A_λ` of `(a, c)`, and badness asks `A_λ`
+to meet the cross variety `{c_y = ±a_y}` (a product of line pairs, one per fibre plane): a bilinear condition, not a degree-1
+Littlewood–Offord problem. Each sign pattern is a codimension-`s` subspace, generically costing `a` conditions on the line (the
+glass law); correlated sign patterns would be an affine space meeting many of the `2^s` sign subspaces. A second fold does not
+help directly (the even channel at level `N/2` has negative excess `(a − s)/2`). The open core as an incidence question: how many
+of the subspaces `{c = εa}` can one affine `(s − a)`-space meet, uniformly over lines; candidate tools are polynomial-method
+incidence bounds over `F_r` for small configurations (Rudnev's point–plane theorem, Guth–Katz). The prize is not proved.
+
+**(kk) Rudnev's point–plane bound against the spread incidence `[D]`+`[X]`.** Rudnev: `m` points and `n` planes in `F_p^3`, `m ≤ n`,
+`m = O(p²)`: `I ≪ m√n + km` (`k` the maximal number of collinear points), the real bound transported to small configurations over
+`F_p`. Our incidence (from (jj)): parametrise `A_λ` by `(z, λ) ∈ F^d`, `d = s − a + 1`; `c_y = ε_y a_y` is "the point lies on `H_y^{ε_y}`", so
+bad sign vectors are the `s`-rich points of an arrangement of `2s` paired hyperplanes in dimension `s − a + 1` (one hyperplane from
+each pair), and the gauge-flip lemma says two rich points share at most `d − 2` hyperplanes. `[X]` as a route: (i) dimension and
+regime are wrong (few hyperplanes in high dimension, points of extreme richness; projecting to `F^3` destroys the concurrences);
+(ii) the bound is field-blind in its range of validity, and over `R` or `C` paired arrangements with an involution symmetry have
+exponentially many `s`-rich points (at `a = 1` all `2^s` choices are concurrent, the excess-1 quotient), so it cannot fall below
+the structured counts; (iii) it cannot produce the arithmetic factor `r^{−(a−1)}` per sign pattern, and polynomial bounds summed
+over `≈ 2^N` patterns are useless. `[D]` What the incidence form gives: the remaining statement is a symmetry-or-genericity
+dichotomy for arrangements — at the prime `r`, a line's paired arrangement has no `s`-rich points beyond those forced by an
+involution symmetry, except at rate `r^{−(a−1)}` each — the Manin–Mumford dichotomy on the arrangement side; the arithmetic input
+must come from the prime (§95 or the in-fibre phases of (bb)), not from incidence combinatorics. The prize is not proved.
+
+**(ll) Low-rank Elitzur via monodromy `[P]`+`[T]`+`[C]`.** `[P]` *Obstruction:* at a split prime every bad `(λ, E)` is `F_r`-rational
+(supports are sets of points of `μ_N ⊂ F_r`), so Frobenius acts trivially on the fibre of the incidence cover over the Grassmannian;
+Chebotarev-type monodromy carries no information there. The relevant monodromy is geometric, in the support torus: for the
+family `X = {(ℓ, z) : ℓ ∈ σ_z}` with fibres the incidence hypersurfaces `V_ℓ ⊂ T^e`, bad supports are torsion points of `V_ℓ`, and the
+dichotomy is an unlikely-intersections statement in a family (Zilber–Pink, Bombieri–Masser–Zannier): parameters `ℓ` where `V_ℓ` has
+many torsion points off its torsion cosets (the symmetries the line respects) are rare. `[D]` *Chebotarev-extremal heuristic:* if
+the spread part behaves like fixed points of random elements of a large group (Poisson per line) over `≈ r^{2D−4}` lines, the
+best line has `k` with `k! ≈ r^{2D−4}`, i.e. `k ≈ (2D − 4) log r / log k`, the order of the free count. Rigour would need an effective
+Chebotarev / Lang–Weil bound over the Grassmannian whose error term carries Betti numbers `≈ C(N, e)`: the recurring obstruction.
+
+`[T]` *Exhaustive check* (the `μ_8` census of (f): all lines of `P^3(F_p)`, `D = 4`, `a = 2`, `p = 41, 73, 89, 97, 113`). Observed versus
+Poisson(mean)×#lines: `k = 5`: `600` at every prime versus `1670 → 969`; `k = 6`: `280` at every prime versus `187 → 39.8`; `k = 3, 4` grow
+with `p` (one-parameter structured families, lines in the planes through three domain points) above Poisson. The Poisson tail
+scales like `p^{4−k}` (line space of dimension `2D − 4 = 4`, mean `∝ 1/p`) and vanishes for `k ≥ 5`; the tail beyond the free count
+`2(D − 2)/(a − 1) = 4` consists only of the `p`-independent rigid strata. This is the low-rank Elitzur dichotomy over every line: a
+4-parameter family of lines pins about 4 points by chance, and more only through a symmetry it respects. Exhaustive at `μ_8`,
+not proved. The prize is not proved.
