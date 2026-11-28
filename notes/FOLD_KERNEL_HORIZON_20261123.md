@@ -4985,3 +4985,28 @@ One family of `n'` disjoint blocks of size `b` contributes at most `max_{j ≤ (
 
 *(7) What remains `[D]`.* The argument uses Beukers–Smyth, so it is a characteristic-0 statement. A block that occupies `b < d` points of a fibre is not a union of orbits of `G`, and the subtraction above does not start; the partial-fibre bookkeeping of (hhh)(3) stays open. Over `F_r` the same curve meets `μ_N` in a subgroup fixed pointwise by Frobenius, and the cyclotomic bound does not apply. The prize is not proved.
 
+**(zzz) The stabilizer of `μ_N` is the dihedral group `[P]`+`[T]`**
+(harness `experiments/o026zzzo_dihedral_stabilizer.py`, under a second). The split symmetries that (yyy) quotients by, written so that the same sentences hold over any field whose characteristic exceeds `N`. The nonsplit image, which characteristic 0 does not see, is the zero set of one Hermitian binomial.
+
+*(1) Only monomials and inversions preserve `μ_N` `[P]`.* Let `N ≥ 3`, and let `F` be a field of characteristic `0` or of characteristic greater than `N`, containing a cyclic subgroup `μ_N` of order `N`. Let `φ(x) = (ax + b)/(cx + d)` lie in `PGL_2(F)` and satisfy `φ(μ_N) = μ_N`. A pole on `μ_N` would send a torsion point to infinity, so `cζ + d ≠ 0` for every `ζ ∈ μ_N`, and `(aζ + b)^N = (cζ + d)^N`. The polynomial `(aX + b)^N − (cX + d)^N` therefore vanishes on the `N` roots of `X^N − 1`.
+
+If `a^N = c^N`, the degree drops below `N`. A polynomial of degree less than `N` with `N` roots is identically zero, so `(aX + b)/(cX + d)` is an `N`th root of `1` in the function field, hence a constant in `F`. That contradicts `ad − bc ≠ 0`.
+
+If `a^N ≠ c^N`, the degree is `N` and `(aX + b)^N − (cX + d)^N = μ(X^N − 1)` with `μ = a^N − c^N`. For `0 < k < N` the coefficient of `X^k` is `C(N, k)(a^k b^{N − k} − c^k d^{N − k})`. Here `C(N, k) = N!/(k!(N − k)!)` and every factor of `N!` is invertible, so `a^k b^{N − k} = c^k d^{N − k}`.
+
+If `b = 0`, the relations give `c = 0`. Then `d ≠ 0`, since `b = d = 0` makes the constant term read `0 = −μ`. Hence `(a/d)^N = 1` and `φ(x) = ζx`. If `d = 0`, the same constant-term check gives `b ≠ 0` and the relations give `a = 0`, so `(b/c)^N = 1` and `φ(x) = ζ/x`. If `b` and `d` are both nonzero, then `c ≠ 0` and `(a/c)^k = (d/b)^{N − k}` for every `0 < k < N`. The cases `k = 1` and `k = 2` give `(d/b)^N = 1` and `a/c = b/d`, hence `ad = bc`. So every preserving map is `x ↦ ζx` or `x ↦ ζ/x` with `ζ^N = 1`. These `2N` maps are distinct for `N ≥ 3`.
+
+In particular, `μ_N` admits no automorphism of order `d > 2` in `PGL_2` unless `d` divides `N`, and every such automorphism is a monomial `x ↦ ζx`.
+
+*(2) The same count, read on small fields `[T]`.* For every pair `(p, N)` among `(13, 3)`, `(13, 4)`, `(13, 6)`, `(13, 12)`, `(17, 4)`, `(17, 8)`, `(17, 16)`, `(19, 3)`, `(19, 6)`, `(19, 9)`, `(19, 18)`, the normalized elements of `PGL_2(F_p)` that preserve `μ_N` number exactly `2N`, and each of them is a monomial or an inversion. On the same fields, every matrix whose middle coefficients satisfy `a^k b^{N − k} = c^k d^{N − k}` for all `0 < k < N` is singular, or a monomial, or an inversion.
+
+*(3) The nonsplit image is Hermitian `[P]`.* Let `q` be odd, let `β^2 = α` be a nonsquare in `F_q`, and let `ν(x) = (x + β)/(x − β)`, so `ν^{−1}(z) = β(z + 1)/(z − 1)`. For `σ(x) = (Ax + B)/(Cx + E)` in `PGL_2(F_q)`, the inverse is `σ^{−1}(y) = (Ey − B)/(−Cy + A)`. Substituting `y = ν^{−1}(z)` and clearing `z − 1` gives linear forms
+  `P(z) = (Eβ − B)z + (Eβ + B)`, `Q(z) = (A − Cβ)z + (−A − Cβ)`
+over `F_{q^2}`. The roots of `f = P^N − Q^N` are the points of `ν(σ(μ_N))`, off the pole of `ν^{−1}`. Conjugation `β ↦ −β` fixes `F_q` and sends `z \overline{P}(1/z)` to `−P(z)`, and the same for `Q`. Therefore `z^N \overline{f}(1/z) = (−1)^N f(z)`. When `N` is even, the coefficient of `z^{N − k}` is the conjugate of the coefficient of `z^k`.
+
+*(4) The identity on the census witnesses `[T]`.* The coefficient relation holds, with degree exactly `N`, for the identity and for `(0, 1, 1, 13)` over `F_113` at `N = 16`, for `(0, 1, 1, 6)` over `F_41` at `N = 20`, and for the identity and `(0, 1, 1, 3)` over `F_17` at `N = 4`. At odd order the sign is the one in (3): over `F_13` at `N = 3` the reverse coefficients are the negatives of the conjugates, and at `N = 6` they are the conjugates.
+
+*(5) A factor of two below the uniqueness line is false `[T]`.* Exhaustive search over `PGL_2(F_17)` gives one full fibre of `R_3` inside some image of `μ_4`. The index is `(17 − 1)/4 = 4`. Here `2 · 3 · 1 = 6 > 4`, so `n' ≤ N/(2d)` fails, while `6 ≤ 4 + 2 · 3 − 1`, so the row still satisfies the uniqueness inequality `2 d n' ≤ N + 2d − 1` of §266. The threshold `(N + 2d − 1)/(2d)` equals `3/2`, and `n' = 1` is the greatest integer that does not exceed it. On the same prime the index-`1` maximum on `μ_16` is `(17 + 1)/3 − 1 = 5`, and `2 · 3 · 5 = 30` exceeds both `16` and `16 + 2 · 3 − 1`.
+
+*(6) Where this sits `[D]`.* The split symmetries of `μ_N` are the dihedral group of order `2N`, in every characteristic larger than `N`. A nonsplit image is the zero set of one Hermitian binomial of degree `N`, and a Rédei fibre is a coset of `μ_d` on that zero set. Section (yyy) already forces a split quotient above the uniqueness line in characteristic `0`, because the threshold there exceeds `43` on the prize band. Over `F_r` the same forcing is open. Row (5) says that the forcing, if it holds, cannot be replaced by `2 d n' ≤ N` at every index greater than `1`. A block of size `b < d` is still outside this count. The prize is not proved.
+
