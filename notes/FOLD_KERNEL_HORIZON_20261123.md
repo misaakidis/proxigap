@@ -4897,3 +4897,30 @@ with `d = 3` (and `d = 5` at index 1); none at index `≥ 6`. Reading `[D]`: whe
 statement "`n' > (N + d)/(2d)` ⇒ `d | N`" holds whenever the index `(p − 1)/N` exceeds a small function of `d`** (data: index `≥ 6` suffices for `d ≤ 6` at `N = 16`, `d ≤ 3` at
 `N = 32`). At the prize the index is `(r − 1)/2^{20} = 2^{12}·m`, astronomically larger than any `d`: the prime enters only through this index, the way
 anticipated in (sss)(3). The prize is not proved.
+
+**(vvv) The rational threshold is not the polynomial one; the exceptions are Rédei functions `[P]`+`[T]`+`[M]`+`[X]`+`[C]`**
+(harness `experiments/o026zzzk_redei_threshold.py`, under a second). Two corrections to (uuu), and the shape of the maps that witness them.
+
+*(1) `[X]` the threshold `(N + d)/(2d)` for rational maps.* It is the point where `deg(XP'W) < deg h(P)` in the polynomial proof (rrr). For `π = P/Q` the same differentiation produces `B = XW(P'Q − PQ')` of degree `≤ e_0 + 2d − 1`, and `B` is the unique solution of degree `< n'd` only once `e_0 + 2d − 1 < n'd`, i.e.
+  `n' > (N + 2d − 1)/(2d) = N/(2d) + 1 − 1/(2d)`.
+Below that line a ratio of two block locators is already a counterexample to the polynomial threshold. `[T]` Over `F_97`, `N = 16`, `z = 8` a primitive 16th root, the locators of `{z^0,…,z^5}` and `{z^6,…,z^{11}}` give a degree-6 map with exactly two full fibres in `μ_16`. Here `2 > (16 + 6)/12 = 1.833` and `6 ∤ 16`, while `2 ≤ (16 + 12 − 1)/12 = 2.25`. The census of (uuu) builds every map with at least two full fibres, so for `d > N/3` the polynomial threshold is crossed by the enumeration itself.
+
+*(2) Cofactor degree `[P]`.* Let `H = Π(P − t_l Q) = γ Λ_Z`, `V = Q^{n'−1} v(P/Q)` the homogenisation of the Bézout cofactor of `h` (`deg v ≤ n' − 1`), and `m = 2n' − 3`. Fibre constancy says `H` divides `B Q^m − γ N V`. Write `B Q^m − γ N V = H K`. If `deg P = deg Q = d` and `deg(P'Q − PQ') = 2d − 2` (the coefficient of `X^{2d−2}` is `p_d q_{d−1} − p_{d−1} q_d`, the first non-cancelling jet at infinity), then
+  `deg(B Q^m) = e_0 + 2d − 1 + (2n' − 3)d = N − 1 + n'd − d`,
+which exceeds `deg V ≤ (n' − 1)d` by `N − 1`. Hence there is no cancellation against `V`, and
+  `deg K = N − d − 1`.
+`[T]` On `X + X^{−1}` over `F_97` (`n' = 7`, `deg Q = 1 < 2`) the same division is exact and the cofactor is `X^2 − 3`. On a degree-4 map with three finite full fibres and poles off `μ_16`, `deg Wr = 6`, `deg B = 11 < deg H = 12`, and `deg K = 11 = 16 − 4 − 1`.
+
+*(3) What sits above the uniqueness line when `d ∤ N` `[T]`.* It is a Rédei function: a rational function `F_p`-equivalent to `X^d` acting on the torus `μ_{p+1} ⊂ F_{p^2}`, via `ν(x) = (x − β^p)/(x − β)` for `β ∉ F_p`. Equivalently, for `α` a nonsquare,
+  `R_d(x, α) = (Σ_i C(d, 2i) α^i x^{d−2i}) / (Σ_i C(d, 2i+1) α^i x^{d−2i−1})`,
+the conjugate `ν^{−1} ∘ x^d ∘ ν`. When `d | (p + 1)` this map is `d`-to-1 on all of `P^1(F_p)`, with `(p + 1)/d` fibres. The two points of `P^1 \ F_p^×` spoil two fibres, and the remaining `(p + 1)/d − 2` fibres lie in `μ_{p−1}`.
+- `[T]` `p = 17`, `d = 3`, `3 | 18`. The map `P = X^3 + 9X^2 + 7`, `Q = X^3 + 13X^2 + 12X + 7` has value-set size 6 on `P^1(F_17)`, every fibre of size 3, and `n' = 5` fibres inside `μ_16`. Uniqueness threshold `(16 + 6 − 1)/6 = 3.5`, so `5` lies above it, and `3 ∤ 16`.
+- `[T]` Standard `R_7(x, 5)` over `F_97` (`7 | 98`, `7 ∤ 96`): `n' = 12` inside `μ_96`, and `12 > (96 + 14 − 1)/14`. The same function has `n' = 0` inside `μ_16`, `μ_32` and `μ_48`.
+The index-3 violation of (uuu) (`N = 32`, `p = 97`, `d = 3`, `n' = 6`) does not cross the uniqueness line: `(32 + 6 − 1)/6 = 37/6`.
+
+*(4) Source conjugates `[M]`.* A source Möbius map moves the Rédei partition. In 5000 random elements of `PGL_2(F_97)` (seed 0), the number of standard degree-7 fibres contained in the image of `μ_32` is 0 or 1, and 1 occurs. One fibre sits below every uniqueness threshold in the band; the sample does not produce two.
+
+*(5) Corrected conjecture `[C]`.* If `n' > (N + 2d − 1)/(2d)` and the index `(p − 1)/N > 1`, then `d | N`. At index 1 the Rédei maps are counterexamples whenever `d | (p + 1)` and `d ∤ (p − 1)`. The polynomial theorem (rrr) is the case `Q` constant, where the cofactor `K` vanishes and degree comparison gives `d | e_0` with no index hypothesis.
+
+*(6) What this would give for (T130) `[D]`.* `N = 2^{20}`. For `4097 ≤ d ≤ 8193` the uniqueness threshold is `< 129` (harness: integer comparison, every such `d`). The only such `d` dividing `N` is `8192`, with `N/d = 128`. So if (5) holds, a map with `n' ≥ 129` full fibres would need `d | N`, hence `n' ≤ 128`, a contradiction, and `n' ≤ 128 < 130` throughout the band. At the prize prime the index is `(r − 1)/2^{20} = 2^{12}·(odd) > 1`, the light entry of the prime anticipated in (sss)(3). Rédei degrees are not excluded by `d | (r + 1)` alone (`v_2(r + 1) = 1`, so a large odd factor of `r + 1` could divide a band degree); the index is what has to kill them. Partial fibres `s > 0` are untouched. The prize is not proved.
+
