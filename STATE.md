@@ -1,3 +1,14 @@
+## 2026-11-29 — Rethinking the core problem (round note §277, `o026zzzv`)
+
+**Result:**
+- `[P]` The deciding statement remains `max N_{a^*}(ℓ) ≤ 2^A` and `max N_{a^*−1}(ℓ) > 2^A`. Above the half-coverage line, `deg G ≤ 2 n' s − d`. Two or more proper fibres force `G ≠ 0`, so a configuration that clears the line is a heavy bath. A slack root `c ≠ 0` of multiplicity `m` occurs in `G` with multiplicity `m − 1`.
+- `[P]` For `n' ≥ 131` and `4097 ≤ b ≤ 8193`, every slack clears the line by at least `16645`. Packing stops at `255` blocks. The point `(131, 4097, 16)` is heavy and packs.
+- `[T]` `C(130, 65)·2^{128} ≤ r` and `C(131, 65)·2^{128} > r`. Over `F_{17}`, `X^4 + X^3 + 9X` has six square-free fibres and `deg G = 20`; `X^5 + X^3 + 3X` realises multiplicity `m − 1`. The fold of `1 + γX + γX^2` has `γ^2`-coefficient `Y^2 − Y`.
+
+**Next action:** a heavy-bath bound on `131 ≤ n' ≤ 255` for one polynomial, and, separately, the record-side condition that lets the quadratic fold descend. Neither is `N_{a^*}(ℓ)` by itself.
+
+**Do not repeat:** treating a fibre bound as the uniform bound on lines; stretching the light-bath vanishing into the heavy range (the cofactor degree is attained).
+
 ## 2026-11-24 — Meaning of the core statement, forcing adversary, gauge charge, Lee–Yang (working note §96; round note §265, `o026zzzi`)
 
 **Result:**
