@@ -1,3 +1,14 @@
+## 2026-11-29 — Squared residues of the heavy values (round note §278, `o026zzzw`)
+
+**Result:**
+- `[P]` Above the half-coverage line, a nonzero sum of squared residues `E = Σ 1/h'(t_l)^2` makes `deg G = 2 n' s − d`, with leading coefficient `−N E`. If `s(n' − 1) < b`, the sum cannot vanish. A polynomial at `(131, 4097, 16)` would have cofactor degree `79`.
+- `[P]` The moments of `P − P(0)` on `μ_N` vanish through `m = ⌊(N − 1)/d⌋`. Then `(b − 1) n' ≤ N − m − 1`.
+- `[T]` Over `F_17` the remainder degree and the exponent `b − 1` are attained. Over `F_7` the energy can vanish. On the band rectangle the moment difference is at least `1`, and equals `1` at three corners.
+
+**Next action:** a construction or an obstruction for one polynomial at `(131, 4097, 16)`, whose cofactor would have degree `79`, and, separately, the record-side condition that lets the quadratic fold descend. Neither is `N_{a^*}(ℓ)` by itself.
+
+**Do not repeat:** reading the moment inequality as a removal of the heavy range (it holds at every packing-feasible corner, with difference `1` at three of them); putting a zero sum of squared residues into the range `s(n' − 1) < b` (the sum is nonzero there).
+
 ## 2026-11-29 — Rethinking the core problem (round note §277, `o026zzzv`)
 
 **Result:**

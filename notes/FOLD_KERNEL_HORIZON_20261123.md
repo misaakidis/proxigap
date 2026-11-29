@@ -5111,3 +5111,16 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 *(5) The witnesses `[T]`.* At the BLS12-381 scalar, `C(130, 65) · 2^{128}` does not exceed `r`, and `C(131, 65) · 2^{128}` does. Over `F_{17}`, `X^4 + X^3 + 9X` has six square-free fibres of size `2` in `μ_{16}` and cofactor degree `20`. The polynomial `X^5 + X^3 + 3X` has four fibres of size `3`; the slack roots `7` and `10` have multiplicity `2`, and each occurs once in the cofactor, whose degree is `11`. The fold of `X^2 + γ` is `(Y + γ)^2`. The fold of `1 + γ X + γ X^2` is `1 + (2γ − γ^2) Y + γ^2 Y^2`.
 
 *(6) What remains `[D]`.* The heavy range `131 ≤ n' ≤ 255` is within the degree bound and is not removed by it. Rational fibres, unequal blocks, and the maximum of `N_{a^*}(ℓ)` are the same open objects as before this reduction. The prize is not proved.
+
+**(hhhh) Squared residues fix the cofactor degree, and the moment gap meets the packing bound `[P]`+`[T]`**
+(harness `experiments/o026zzzw_spectral_energy.py`, under a second). Read one polynomial as multiplication on the group algebra of `μ_N`. The pushforward of counting measure has an atom at each value. The sum of the squares of the residues of `1/h` at the heavy atoms is the leading coefficient of the Bézout cofactor.
+
+*(1) The degree is the squared residue `[P]`.* Above the half-coverage line, with the characteristic exceeding `d` and not dividing `N`, a nonzero sum `E = Σ_l 1/h'(t_l)^2` is the leading coefficient of `v`. Then `deg G = 2 n' s − d` and the leading coefficient of `G` is `−N E`. The two degrees in the differentiated norm differ by `(2 n' b − d − N) + (2 n' s − d)`, which is at least `1` when the configuration is heavy and clears the line.
+
+*(2) A light heavy slack has nonzero squared residue `[P]`.* If `s(n' − 1) < b`, vanishing of `E` drops `deg(R v(P))` by at least `d` and puts both summands strictly below `deg Λ`, so `G = 0`, which (gggg)(2) excludes. At `(131, 4097, 16)` one has `16 · 130 < 4097`, and the cofactor of any such polynomial has degree `79`.
+
+*(3) The moments `[P]`.* In characteristic greater than `N`, the polynomial `Q = P − P(0)` has vanishing moments on `μ_N` for every positive order up to `m = ⌊(N − 1)/d⌋`, because each exponent in `Q^k` lies strictly between `0` and `N`. Newton–Girard clears the top `m` elementary symmetric coefficients of the spectral polynomial. If `n'` distinct values are each attained at least `b` times, the operator `t d/dt − N` produces a factor `h^{b − 1}` of a polynomial of degree at most `N − m − 1`. Hence `(b − 1) n' ≤ N − m − 1`.
+
+*(4) Sharpness and the band `[T]`.* Over `F_17` the degree-`4` witness has remainder of degree `12 = N − m − 1`, and `h` divides the operated remainder while `h^2` does not. Over `F_7` the nodes `0, 1, 5` have squared-residue sum `0`. For every packing-feasible pair `(n', b)` in the band, at the least heavy slack, the moment inequality holds. The difference equals `1` at `(155, 6765)`, `(165, 6355)` and `(205, 5115)`.
+
+*(5) What remains `[D]`.* Degree `79` is a real cofactor, not an empty identity. The moment gap meets the packing bound on this rectangle. A rational fibre, an unequal block, and the maximum of `N_{a^*}(ℓ)` stay open. The prize is not proved.
