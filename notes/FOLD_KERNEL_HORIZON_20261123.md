@@ -5137,3 +5137,14 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 *(4) The census `[T]`.* Over `F_257`, `(16, 4)` and `(16, 8)` have `0` two-beta targets. The source `{0, 1, 8}` shares `{0, 7, 8}` at `β = 1` for shifts `1` and `3`, and the torque does not vanish at `β' = 2`.
 
 *(5) What remains `[D]`.* Shifts `s' ≥ 65` stay open at the prize prime. So do interleaved rank `2`, family completeness, and the spread side. The prize is not proved.
+
+**(jjjj) The step-1 boundary fails the polynomial abc test `[P]`+`[T]`**
+(harness `experiments/o026zzzy_mason_boundary.py`, under a second). Round note §280. Section 279 left shifts `64` and `65` open for every step. For step `1` the norm of a single polynomial closes them at the prime.
+
+*(1) One polynomial `[P]`.* A step of `1` moves only the constant term of the remainder. Every target root satisfies `γ^M = Y(γ)` for one `Y` of degree `s`. At `s = 64` one has `128 · 64 = 8192 = M`, so `Y^{128} − 1` has degree `M` and shares the target with `x^M − Y`.
+
+*(2) The radical `[P]`.* The identity is an abc sum of degree `M + 1`. Its radical has degree at most `132`. Mason–Stothers needs the characteristic to exceed the degree, and the BLS12-381 scalar does. The two degenerate ratios, `ρ = ρ_2` and `ρ = 0`, fail because `64 < 128`.
+
+*(3) The model `[T]`.* At `(N, M, s) = (32, 8, 2)` the same degree relation holds, and over `F_29` the identity has no solution. Over `F_17` a step-1 source can lie on `μ_16`. None of those sixteen sources has a second beta.
+
+*(4) What remains `[D]`.* Step `1` at shifts `s' ≥ 66`, every step `δ ≠ 1` at shifts `s' ≥ 65`, interleaved rank `2`, family completeness, and the spread side. A Fresnel integral is a Gauss sum, and §219 already stops square-root cancellation. The prize is not proved.

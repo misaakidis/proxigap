@@ -1,3 +1,14 @@
+## 2026-11-30 — The step-1 boundary fails Mason–Stothers at the prize prime (round note §280, `o026zzzy`)
+
+**Result:**
+- `[P]` For a step of `1`, every root `γ` of a two-beta target satisfies `γ^M = Y(γ)` for one polynomial `Y` of degree `s`. At shifts `64` and `65`, `q s = M` with `q = 128`, so `Y^q − 1` and `x^M − Y` give an abc identity of degree `M + 1`.
+- `[P]` Mason–Stothers applies whenever the characteristic exceeds that degree. The radical has degree at most `2s + 4 = 132`, and `M + 1 = 8193` does not fit. The BLS12-381 scalar is larger than `M`. The ratios `ρ = ρ_2` and `ρ = 0` fail by a degree comparison that does not divide by the characteristic.
+- `[T]` Over `F_29` the model identity at `(q, s, M) = (4, 2, 8)` has no solution, and the subleading quadratic does occur. Over `F_17`, sixteen step-1 ratio breaks lie on `μ_16` and none has a second beta.
+
+**Next action:** an obstruction for step `1` at some shift `s' ≥ 66`, where `Y^q` has degree at least `8320` and the quotient by the target is no longer linear; an obstruction for some step `δ ≠ 1` at a shift `s' ≥ 65`; and, separately, the spread side.
+
+**Do not repeat:** reading Mason's bound as a ban on every step-1 shift (it sees only `s = 64`); treating a Gauss sum, or the Fresnel integral it completes, as a replacement for the sector count (square-root cancellation stops at §219); treating the sixteen sources over `F_17` as a second beta.
+
 ## 2026-11-30 — A second beta is a torque on the sectors of `x^M` (round note §279, `o026zzzx`)
 
 **Result:**
