@@ -5148,3 +5148,14 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 *(3) The model `[T]`.* At `(N, M, s) = (32, 8, 2)` the same degree relation holds, and over `F_29` the identity has no solution. Over `F_17` a step-1 source can lie on `μ_16`. None of those sixteen sources has a second beta.
 
 *(4) What remains `[D]`.* Step `1` at shifts `s' ≥ 66`, every step `δ ≠ 1` at shifts `s' ≥ 65`, interleaved rank `2`, family completeness, and the spread side. A Fresnel integral is a Gauss sum, and §219 already stops square-root cancellation. The prize is not proved.
+
+**(kkkk) The Euler tail closes every step of 1 whose larger shift is at most 127 `[P]`+`[T]`**
+(harness `experiments/o026zzzz_euler_tail.py`, about forty seconds). Round note §281. The boundary identity of (jjjj) is the case `deg S = 1` of an Euler product that exists at every step-1 shift.
+
+*(1) The product `[P]`.* `Y^q − 1 = ∏ (Y − η)` over the `q` fibre values. The target divides it and leaves a tail `S` of degree `q s − M + 1`. The constant term of `Y` is the second beta, so the extra root of `x^M − Y` is not `0`.
+
+*(2) The budget `[P]`.* The abc sum has degree `q s + 1`. The two large terms have gcd of degree at most `1`, and the radical is at most `U(s) = s(2q + 2) − 2M + 4`. At the prize, `q s ≥ U(s)` for `s ≤ 126`, with equality `16128` at `s = 126`. The characteristic exceeds `16129`. Larger shifts `66` through `127` are impossible.
+
+*(3) The census `[T]`.* Outside the budget, `F_17` at `(16, 4)` has `16` sources and no second beta. Inside it, `F_257` at `(128, 32)` has no source at shifts `8`, `9`, `10`. Shift `11` is empty too, and the inequality does not cover it.
+
+*(4) What remains `[D]`.* Step `1` at shifts `127` and `128`, where the gap is `130 = q + 2`. Every step `δ ≠ 1` at larger shift `65` and above, interleaved rank `2`, family completeness, and the spread side. The prize is not proved.

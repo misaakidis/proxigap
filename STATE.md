@@ -1,3 +1,14 @@
+## 2026-11-30 — The Euler tail closes step 1 through larger shift 127 (round note §281, `o026zzzz`)
+
+**Result:**
+- `[P]` For a step of `1`, `Y^q − 1` is the product of the local factors `Y − η`. The target divides that product and leaves a tail `S` of degree `q s − M + 1`. The constant term of `Y` is the second beta, so the extra root `ρ` is not `0` at any step-1 shift.
+- `[P]` The abc sum has degree `q s + 1`. Its two large terms have gcd of degree at most `1`. The radical budget is `U(s) = s(2q + 2) − 2M + 4`. At `q = 128` and `M = 8192`, `q s ≥ U(s)` for every `s ≤ 126`, with equality `16128` at `s = 126`, and it fails at `s = 127`. The BLS12-381 characteristic exceeds `16129`.
+- `[T]` Over `F_17`, outside the budget, the two-ratio family at `(16, 4)` has `16` sources and no second beta, at both step-1 pairs. Over `F_257`, inside the budget, `(128, 32)` has no source at shifts `8`, `9`, `10`, and none at the uncovered shift `11`.
+
+**Next action:** an obstruction for step `1` at smaller shift `s ≥ 127`, where `q s` sits at least `130` under the radical budget; an obstruction for some step `δ ≠ 1` at a larger shift `s' ≥ 65`; and, separately, the spread side.
+
+**Do not repeat:** reading the budget as a ban on step `1` past larger shift `127` (at `s = 127` one has `16256` against `U = 16386`); treating `ρ = 0` as still open for a step of `1` (the constant term is the second beta); reading the empty census at shift `11` as an instance of the inequality.
+
 ## 2026-11-30 — The step-1 boundary fails Mason–Stothers at the prize prime (round note §280, `o026zzzy`)
 
 **Result:**
