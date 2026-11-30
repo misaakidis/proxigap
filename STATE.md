@@ -1,3 +1,15 @@
+## 2026-11-30 — A second beta is a torque on the sectors of `x^M` (round note §279, `o026zzzx`)
+
+**Result:**
+- `[P]` Two twisted shifts at betas `β ≠ β'` meet each fibre of `x ↦ x^M` in at most `s' − 1` points. The count uses no division and no lift, so it holds in every characteristic, including at the BLS12-381 scalar. At `M = 8192` this forbids every larger shift `s' ≤ 64`: `128 · 63 = 8064 < 8191`, while `128 · 64 = 8192 = 8191 + 1`.
+- `[P]` A hole has constant-to-leading ratio `β/σ` at every shift, so its line-level count is `1`.
+- `[P]` Over `C`, a step-`1` ratio break has no equal-modulus root set when `M` is a power of `2`. The exponent `2s − M + 1` is odd and nonzero. This does not descend to `F_r`.
+- `[T]` Over `F_257` the censuses at `(16, 4)` and `(16, 8)` have `0` two-beta targets, with `1072` and `2480` splitting triples.
+
+**Next action:** an obstruction for a second beta at some shift `s' ≥ 65`, where one fibre is allowed to be short by one point, and, separately, the spread side. The step-`1` case is closed over `C` and open modulo `r` past shift `64`.
+
+**Do not repeat:** reading the sector bound as `f_line = 1` (the capacity at shift `65` is `8192 = 8191 + 1`); treating the equal-modulus argument as a statement at the prize prime.
+
 ## 2026-11-29 — Squared residues of the heavy values (round note §278, `o026zzzw`)
 
 **Result:**

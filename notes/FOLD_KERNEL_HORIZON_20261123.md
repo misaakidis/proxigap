@@ -5124,3 +5124,16 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 *(4) Sharpness and the band `[T]`.* Over `F_17` the degree-`4` witness has remainder of degree `12 = N − m − 1`, and `h` divides the operated remainder while `h^2` does not. Over `F_7` the nodes `0, 1, 5` have squared-residue sum `0`. For every packing-feasible pair `(n', b)` in the band, at the least heavy slack, the moment inequality holds. The difference equals `1` at `(155, 6765)`, `(165, 6355)` and `(205, 5115)`.
 
 *(5) What remains `[D]`.* Degree `79` is a real cofactor, not an empty identity. The moment gap meets the packing bound on this rectangle. A rational fibre, an unequal block, and the maximum of `N_{a^*}(ℓ)` stay open. The prize is not proved.
+
+**(iiii) A second beta is a torque, and a short twist cannot pay it `[P]`+`[T]`**
+(harness `experiments/o026zzzx_angular_torque.py`, about ten seconds). Round note §279. The coefficient relations of §58(f) do not force one beta. The split condition does, up to one point, by counting roots in the sectors of `x ↦ x^M`.
+
+*(1) The torque `[P]`.* For shifts `s < s'` and betas `β ≠ β'`, the polynomial `Φ = (x^M − β') W + (β − β') x^δ Q_s` vanishes on the common target and has degree `M + δ − 1`. On the fibre `x^M = η` it specialises to a polynomial of degree `s' − 1`. Each of the `N/M` fibres therefore holds at most `s' − 1` points of the target.
+
+*(2) The prize `[P]`.* At `M = 8192` one has `128 · 63 = 8064 < 8191` and `128 · 64 = 8192 = 8191 + 1`. Every larger shift `s' ≤ 64` is impossible, in every characteristic. Shift `65` has room for one point.
+
+*(3) Holes, and step one over `C` `[P]`.* A hole has ratio `β/σ` at every shift, so it has one beta. Over `C`, a step-`1` ratio break has no equal-modulus roots when `M` is a power of `2`. Equal modulus does not descend to `F_r`.
+
+*(4) The census `[T]`.* Over `F_257`, `(16, 4)` and `(16, 8)` have `0` two-beta targets. The source `{0, 1, 8}` shares `{0, 7, 8}` at `β = 1` for shifts `1` and `3`, and the torque does not vanish at `β' = 2`.
+
+*(5) What remains `[D]`.* Shifts `s' ≥ 65` stay open at the prize prime. So do interleaved rank `2`, family completeness, and the spread side. The prize is not proved.
