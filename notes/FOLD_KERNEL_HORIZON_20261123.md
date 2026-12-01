@@ -5233,3 +5233,12 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 *(2) The plane `[P]`.* Three exponentials span a plane of transversals in every codimension, `(q − 1)²` of them off the vertices. Three chords of one ratio arise only for order `3`, and every point of such a line is a syndrome of that one 3-point support.
 
 *(3) What remains `[D]`.* Supports of size greater than `3`, and the branch `σ ≤ ω(ρ)`, stay open. The prize is not proved.
+
+**(tttt) The series at the critical rung terminates `[P]`+`[T]`**
+(harness `experiments/o026zzzzj_rung_jump.py`, under a second). Round note §290.
+
+*(1) The termination `[P]`.* A clique minus one point has locator `(1 − z^M)/(1 − z)`. The remainder `z^M/(1 − z)` is a second copy of the same series and keeps the pole. Off-multiple power sums jump from `0` to one root of unity.
+
+*(2) The minor `[P]`.* Inside a block the common ratio is constant, and the first Hankel minor that sees degree `M` is the unit `−α^{2M−2}`. Rung `8192` is `63` cliques; rung `8193` is one hole. The agreement binomial changes by `516096/532481`.
+
+*(3) What remains `[D]`.* Hull-free disagreement sets, and the branch `σ ≤ ω(ρ)`, stay open. The prize is not proved.

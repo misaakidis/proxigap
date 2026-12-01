@@ -1,3 +1,15 @@
+## 2026-12-01 — The series at the critical rung terminates (round note §290, `o026zzzzj`)
+
+**Result:**
+- `[P]` The locator of a clique minus one point is the partial geometric sum `(1 − z^M)/(1 − z)`. The remainder after `M` terms is `z^M/(1 − z)`, a second copy of the same series, with the same pole. At the other `M`-th roots the partial sum is `0` and the tail holds the whole sum.
+- `[P]` Off-multiple power sums jump from `0` to one root of unity. Inside a block of length `M` the common ratio is constant. The first Hankel minor that sees degree `M` equals `−α^{2M−2}`, a unit.
+- `[P]` At the prize, rung `8192` has disagreement `63 · 8192` and rung `8193` has one hole. The agreement binomial changes by `516096/532481`, strictly between `1/2` and `1`.
+- `[T]` The identities hold over `ℚ` and over `F_{97}` on `μ_{32}`, and the block ratio breaks from `1` to `−5`.
+
+**Next action:** bound a line whose disagreement set is far from every coset union, which is (RB) at rung `8193`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the one-hole geometric series as a bound on hull-free sets; reading the rational factor `516096/532481` as the size of (RB); reading the factor between `4` and `8` as a count of non-clique challenges.
+
 ## 2026-12-01 — The pole continues as 1 + tanh, and the lines that survive fill a plane (round note §289, `o026zzzzi`)
 
 **Result:**
