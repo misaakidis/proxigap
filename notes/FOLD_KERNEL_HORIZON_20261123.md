@@ -5288,5 +5288,14 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(3) What remains `[D]`.* The cap is the excess-`2` geometry, and only off the base locus. It does not bound a line at excess `8193`. The prize is not proved.
 
+**(zzzz) The fold writes two of the five sextics `[P]`+`[T]`**
+(harness `experiments/o026zzzzp_smooth_sextic.py`, under a second). Round note §296.
+
+*(1) The grading `[P]`.* Rotation by `ζ` permutes the sixteen transversals and grades the ideal by `Σ j e_j` modulo `8`. The five sextics are one line in each of the weights `0, 1, 5, 6, 7`. Inversion is the reversal `s_j ↦ s_{5−j}` and pairs those weights.
+
+*(2) The two relations `[P]`+`[T]`.* Even moments ignore the fibre sign and odd moments keep it, so the fibre coefficients satisfy `a_k^2 = b_k^2`. The two Cramer relations of that Veronese condition are the weight-`0` and weight-`6` sextics, built from the Hankel brackets `Δ(i, j)`. At codimension `7` the same grading leaves one cubic in each weight `3, 5, 7`.
+
+*(3) What remains `[D]`.* Weights `1, 5, 7` are three further lines, and the two relations can vanish off the union where the minor `m_4` is zero. The prize is not proved.
+
 
 

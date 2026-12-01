@@ -1,3 +1,14 @@
+## 2026-12-01 — The fold writes two of the five sextics (round note §296, `o026zzzzp`)
+
+**Result:**
+- `[P]` Rotation by `ζ` permutes the sixteen transversal spans and grades their ideal by `Σ j e_j` modulo `8`. The five sextics are one line in each of the weights `0, 1, 5, 6, 7`. The weights `2, 3, 4` are empty in degree `6`. Inversion `x ↦ x^{−1}` is the reversal `s_j ↦ s_{5−j}` and pairs weight `0` with `6` by `+1`, weight `1` with `5` by `−1`, and sends weight `7` to its negative.
+- `[P]`+`[T]` The fold splits a syndrome into even moments `(s_0, s_2, s_4)` and odd moments `(s_1, s_3, s_5)`. Fibre coefficients on the two affine preimages satisfy `a_k^2 = b_k^2`. That is a Veronese condition on a `4×5` matrix, and the two Cramer relations are the weight-`0` and weight-`6` sextics. The cubic factors are Hankel brackets `Δ(i, j) = s_i s_{j+1} − s_{i+1} s_j`. With the odd moments set to zero, the weight-`0` sextic is `(s_4^3 + s_0^2 s_4 − 2 s_0 s_2^2)^2`.
+- `[T]` At codimension `7` the same grading leaves one cubic in each weight `3, 5, 7`. Each vanishes on every span over `F_73` and over `F_257`.
+
+**Next action:** bound a line whose disagreement set is far from every coset union, which is (RB) at rung `8193`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the degree-`6` cap as a bound on a line inside the base locus; reading five projective meetings, or the private root of one sextic, as six spread parameters; reading the codimension-`7` cubic as a cap on a line inside its base locus; reading this sextic as a bound at excess `8193`; reading the two Cramer relations as the whole degree-`6` piece.
+
 ## 2026-12-01 — The sixteen transversal spans lie on five sextics (round note §295, `o026zzzzo`)
 
 **Result:**
