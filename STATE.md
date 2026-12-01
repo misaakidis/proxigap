@@ -1,3 +1,15 @@
+## 2026-12-01 — From codimension 6 every 2-power ring meets a line in at most two chords (round note §288, `o026zzzzh`)
+
+**Result:**
+- `[P]` The poles of two adjacent equal chords have midpoint equal to the shared vertex. The pole of the doubled chord lies on that ray, and the ray meets the line at infinity exactly when the doubled chord is a diameter.
+- `[P]` In the moment space the signed sums `ν(α)+ν(ρα)`, `ν(ρα)+ν(ρ²α)`, `ν(ρ²α)−ν(α)` are collinear in every codimension. They meet the parent ring twice and the child ring once. The child is a diameter when `ρ² = −1`, and it is the third side of the same triangle when `ρ³ = 1`.
+- `[P]` For codimension at least `6`, a line meets at most two chords of a ratio that is not of order `3`. On `μ_{2^n}`, and at the prize codimension `2^{19}`, every ring is capped at two chords.
+- `[T]` Over `F_{17}` the `μ_8` maxima are `4, 3, 2` at codimensions `4, 5, 6` for the non-antipodal steps and `4, 4, 2` for the antipodal step. The equilateral line over `F_7` and `F_13` meets all three sides in every tested codimension.
+
+**Next action:** lift the cap of two from weight `2` to the supports that enter (RB), the non-clique challenges at rung `8193`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the cap of two chords as a bound on supports of size greater than `2`; reading the equilateral line as a line on `μ_{2^n}`; reading the factor between `4` and `8` as a count of non-clique challenges.
+
 ## 2026-12-01 — The allowance lies between four and eight clique layers (round note §287, `o026zzzzg`)
 
 **Result:**

@@ -5215,3 +5215,12 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 *(2) The window `[P]`.* Stirling's bounds leave one factor `√(2π)` in `C(128, 63)`, the powers of `e` having cancelled. With `8/3 < π < 4` the allowance lies strictly between `4` and `8` times the clique binomial, and `3^{82}·2^{128}` lies over the scalar.
 
 *(3) What remains `[D]`.* The factor between `4` and `8` is the room above the clique layer. It is not a count of non-clique challenges. The prize is not proved.
+
+**(rrrr) The pole tree `[P]`+`[T]`**
+(harness `experiments/o026zzzzh_pole_tree.py`, about three seconds). Round note §288.
+
+*(1) The ray `[P]`.* The poles of two adjacent equal chords have midpoint equal to the shared vertex. The pole of the doubled chord lies on the ray through that vertex, and the ray ends at infinity exactly when the doubled chord is a diameter. The angle `2π/3` stays at radius `2`.
+
+*(2) The line `[P]`.* The signed sums of the same path are collinear in every codimension, meeting the parent ring twice and the child ring once. From codimension `6` there is no third chord of the same ratio unless the ratio has order `3`. On `μ_{2^n}` every ring is capped at two chords. Over `F_{17}` the `μ_8` maxima are `4, 3, 2` at codimensions `4, 5, 6` off the antipode.
+
+*(3) What remains `[D]`.* The cap is the weight-`2` geometry. Supports of size greater than `2`, and the branch `σ ≤ ω(ρ)`, stay open. The prize is not proved.
