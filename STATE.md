@@ -1,3 +1,14 @@
+## 2026-12-01 — The rate-1/2 code crosses the circle with phase −i (round note §300, `o026zzzzt`)
+
+**Result:**
+- `[P]` On the smooth domain a Reed–Solomon word of dimension `k` is an arbitrary function on any coset of size `k`. The Lagrange weight of that coset is the Dirichlet kernel `(1/k) Σ_{s<k} (β/α)^s`, and the word everywhere else is the convolution of the samples against this kernel.
+- `[P]` Two such cosets, parametrized in the same angular order, are coupled by a map diagonal on the monomials. The eigenvalue of `X^r` is the transport `(η/ζ)^r`, and the determinant is `(η/ζ)^{k(k−1)/2}`. At rate `1/2` and order at least `8` the determinant is `−i`.
+- `[T]` The kernel and the phase in `F_17`, `F_97`, `F_257`, `F_641` and `F_65537`, through order `64`, at rates `1/2`, `1/4` and `1/8`.
+
+**Next action:** bound a line whose disagreement set is far from every coset union, which is (RB) at rung `8193`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the quarter-turn phase `−i` as a bound on the number of codewords, or as a cap at rung `8193`; reading the one-window budget as a bound on the number of codewords that meet a near-coset; reading the distance `S ≤ ω(ρ) n` as a cap at rung `8193`.
+
 ## 2026-12-01 — The fold spends one window on the whole tower (round note §299, `o026zzzzs`)
 
 **Result:**

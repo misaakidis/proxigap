@@ -5324,5 +5324,14 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(3) What remains `[D]`.* An agreement farther than that window from every dyadic coset union is dismissed. The count of codewords that meet a set inside the window is still (RB) at rung `8193`. The prize is not proved.
 
+**(ddddd) The rate-`1/2` code crosses the circle with phase `−i` `[P]`+`[T]`**
+(harness `experiments/o026zzzzt_hemisphere_phase.py`, under a second). Round note §300.
+
+*(1) The kernel `[P]`.* On a coset of size `k` the Lagrange weight is the Dirichlet kernel `(1/k) Σ_{s<k} (β/α)^s`. A codeword is an arbitrary function on that coset, reproduced everywhere else by the kernel.
+
+*(2) The phase `[P]`.* The monomials diagonalize the coupling of two such cosets. The determinant is `(η/ζ)^{k(k−1)/2}`. At rate `1/2` and order at least `8` it equals `−i`.
+
+*(3) What remains `[D]`.* One filled coset determines the codeword. An agreement that fills none is still (RB) at rung `8193`. The prize is not proved.
+
 
 
