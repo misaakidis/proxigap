@@ -1,3 +1,15 @@
+## 2026-12-01 — The coordinate line meets the triple arrangement in five orbits (round note §303, `o026zzzzw`)
+
+**Result:**
+- `[P]` Three eighth roots of unity sum to a group element exactly when the subset is that element plus an antipodal pair, three ways for each element, and no triple sums to `0`. The other `32` sums are the orbits `(1+√2)μ_8`, `(√2−1)μ_8` and `(1±i√2)μ_8`.
+- `[P]` On the coordinate line in the length-`4` syndrome space the witness parameter of a triple is the reciprocal of the sum of its inverses. The witness set is five orbits, `μ_8` with three sheets and four simple orbits, and each orbit has trace `0`.
+- `[T]` The forty sums are distinct over `ℤ[√2, i]`, and every pairwise norm is of the form `2^a 3^b 5^c 7^d 17^e`. Through `F_641` the multiplicity on the group stays `3`. In `F_17` it rises to `4` on `μ_8` and the odd coset of `μ_16` carries multiplicity `3`. The element `(1−i√2)/3` lands in `μ_8` there.
+- `[D]` The trace test reads each orbit as a complete component. The antipodal orbit is the structured component, and the four exotic orbits are the remainder on this line. The same separation at rung `8193` is (RB).
+
+**Next action:** bound a line whose disagreement set is far from every coset union, which is (RB) at rung `8193`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the five orbits, or the vanishing trace, as a cap at rung `8193`; reading the collision at `17` as the field lemma for a general line; reading a coordinate-line witness set as the census of a pencil.
+
 ## 2026-12-01 — The logarithm of a shell is the same comb, with amplitudes 1/k (round note §302, `o026zzzzv`)
 
 **Result:**

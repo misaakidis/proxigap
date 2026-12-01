@@ -5353,5 +5353,16 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(4) What remains `[D]`.* The logarithm of the prime is the threshold in the bit count. The distance below capacity is the reciprocal of the block count. The prize is not proved.
 
+**(ggggg) The coordinate line meets the triple arrangement in five orbits `[P]`+`[T]`**
+(harness `experiments/o026zzzzw_witness_orbits.py`, under a second). Round note §303.
+
+*(1) The structured component `[P]`.* Three eighth roots sum to a group element exactly as that element plus an antipodal pair. There are three such subsets, and none sums to `0`.
+
+*(2) The witness set `[P]`.* The other thirty-two sums are four scaled copies of `μ_8`. The coordinate line reads the reciprocal of each sum, so the intersection is five orbits. Each orbit sums to `0`.
+
+*(3) The collision `[T]`.* Pairwise norms of the forty sums are supported on the primes `2, 3, 5, 7, 17`. Every larger split prime through `641` keeps multiplicity `3` on the group. In `F_17` the multiplicity on `μ_8` rises to `4`.
+
+*(4) What remains `[D]`.* The trace test separates the antipodal orbit from the four exotic orbits on this one line. It does not count the non-clique parameters at rung `8193`. The prize is not proved.
+
 
 
