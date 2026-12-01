@@ -5206,3 +5206,12 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 *(2) The margin `[P]`.* The quarter disk gives `8/3 < π < 4`. At `n = 65` those bounds place `C(130, 65)·2^{128}` under the BLS12-381 scalar and `C(131, 65)·2^{128}` over it. The pure power `2^{258}` lies over the scalar.
 
 *(3) What remains `[D]`.* The comparison is archimedean and binomial. It does not touch the heavy bath or `max N_{a^*}(ℓ)`. The prize is not proved.
+
+**(qqqq) Four to eight clique layers `[P]`+`[T]`**
+(harness `experiments/o026zzzzg_classical_margin.py`, under a second). Round note §287.
+
+*(1) The series `[P]`.* `∏_{j=1}^{n-1} 2|sin(π j/n)| = n`, the Abel sum of `−Σ e^{2π i k x}/k`.
+
+*(2) The window `[P]`.* Stirling's bounds leave one factor `√(2π)` in `C(128, 63)`, the powers of `e` having cancelled. With `8/3 < π < 4` the allowance lies strictly between `4` and `8` times the clique binomial, and `3^{82}·2^{128}` lies over the scalar.
+
+*(3) What remains `[D]`.* The factor between `4` and `8` is the room above the clique layer. It is not a count of non-clique challenges. The prize is not proved.

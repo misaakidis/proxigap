@@ -1,3 +1,14 @@
+## 2026-12-01 — The allowance lies between four and eight clique layers (round note §287, `o026zzzzg`)
+
+**Result:**
+- `[P]` The chord product `∏ 2|sin(π j/n)| = n` is the radial limit of `−Σ z^k/k`. Stirling's sequences give `√(2π n)(n/e)^n < n! < √(2π n)(n/e)^n e^{1/(12n)}` for `n ≥ 22`.
+- `[P]` The powers of `e` cancel in `C(128, 63)`. One factor `√(2π)` remains. With `8/3 < π < 4` the BLS12-381 allowance lies strictly between `4 · C(128, 63)` and `8 · C(128, 63)`. The ternary count satisfies `3^{82} · 2^{128} > r`.
+- `[T]` The exact binomial lies in the same window.
+
+**Next action:** fill the factor between `4` and `8`, which is (RB), the non-clique challenges at rung `8193`; or a cap on a non-antipodal ring.
+
+**Do not repeat:** reading the factor between `4` and `8` as a count of non-clique challenges; reading the square as the pair-free law.
+
 ## 2026-12-01 — The half-factorial is √π, and it is the margin at 130 blocks (round note §286, `o026zzzzf`)
 
 **Result:**
