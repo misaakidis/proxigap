@@ -5342,5 +5342,16 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(3) What remains `[D]`.* The cancellation is exact because the layer is a grating. The overlap is not a count of bad challenges. The prize is not proved.
 
+**(fffff) The logarithm of a shell is the harmonic comb `[P]`+`[T]`**
+(harness `experiments/o026zzzzv_shell_logarithm.py`, under a second). Round note §302.
+
+*(1) The product `[P]`.* The elements of order exactly `2^m` multiply to `1 + X^{2^{m−1}}`.
+
+*(2) The series `[P]`.* The formal logarithm is `Σ_{k≥1} (−1)^{k−1} X^{k·2^{m−1}}/k`. The frequencies are the positive teeth of the comb in (eeeee), the amplitudes are `1/k`, and the constant term is `0`.
+
+*(3) The two coordinates `[T]`.* At the BLS12-381 scalar, `log₂ r − 128` lies in `[126, 127)` and `C(128, 62)` lies between `2` and `3` bits under that allowance. The reciprocal of `8193/2^{20}` lies in `(127, 128)`.
+
+*(4) What remains `[D]`.* The logarithm of the prime is the threshold in the bit count. The distance below capacity is the reciprocal of the block count. The prize is not proved.
+
 
 

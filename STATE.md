@@ -1,3 +1,14 @@
+## 2026-12-01 — The logarithm of a shell is the same comb, with amplitudes 1/k (round note §302, `o026zzzzv`)
+
+**Result:**
+- `[P]` The elements of order exactly `2^m` are the roots of `X^φ + 1` with `φ = 2^{m−1}`, and `∏ (1 − ζ X) = 1 + X^φ`. The formal logarithm is `Σ_{k≥1} (−1)^{k−1} X^{k φ}/k`: the positive teeth of the §301 comb, amplitudes `1/k`, constant term `0`.
+- `[T]` The product through order `64` in `F_17`, `F_97`, `F_257`, `F_641` and `F_65537`; the series through degree `24` over `ℚ`; the complex branch through order `64`. For the BLS12-381 scalar, `4 · C(128, 62) · 2^{128} < r < 8 · C(128, 62) · 2^{128}`, `C(256, 126)` has `log₂` at least `251`, and `127 · 8193 < 2^{20} < 128 · 8193`.
+- `[D]` The bit-count threshold is `log₂ r − 128 ∈ [126, 127)`. The rate-`1/2` deficit below capacity has reciprocal in `(127, 128)`. Subtracting `log₂ r` once from the `256`-block entropy marks the attacked scale as safe.
+
+**Next action:** bound a line whose disagreement set is far from every coset union, which is (RB) at rung `8193`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the harmonic comb, or the quotient by `log r`, as a cap at rung `8193`; reading one subtraction of `log₂ r` from a block entropy as the distance below capacity; reading the alternating octave sum as a bound on the number of codewords.
+
 ## 2026-12-01 — The exact-order shells are gratings, and a codeword hears only their Bragg peaks (round note §301, `o026zzzzu`)
 
 **Result:**
