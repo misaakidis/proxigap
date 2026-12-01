@@ -5315,5 +5315,14 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(3) What remains `[D]`.* The determinant is one number on the eigenflag of the half-arc. It does not count the meetings of a line with a coset union. The prize is not proved.
 
+**(ccccc) The fold spends one window on the whole tower `[P]`+`[T]`**
+(harness `experiments/o026zzzzs_one_window_tower.py`, under a second). Round note §299.
+
+*(1) The telescope `[P]`.* The agreement splits as `A_0 = 2^t A_t + Σ_{i<t} 2^i s_i`. Each summand is a layer of clean blocks of length `2^i` whose partner is dirty, and the remainder is a union of cosets of the subgroup of order `2^t`.
+
+*(2) The window `[P]`.* The distance to that union is the broken mass. If the agreement is at most `√(k n)` and the folded count is still at least `k`, then `(S + k)² ≤ k n`. The allowance is one copy of `ω(ρ)`, for every depth.
+
+*(3) What remains `[D]`.* An agreement farther than that window from every dyadic coset union is dismissed. The count of codewords that meet a set inside the window is still (RB) at rung `8193`. The prize is not proved.
+
 
 

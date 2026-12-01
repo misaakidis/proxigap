@@ -1,3 +1,14 @@
+## 2026-12-01 — The fold spends one window on the whole tower (round note §299, `o026zzzzs`)
+
+**Result:**
+- `[P]` Along the antipodal tower, `A_0 = 2^t A_t + Σ_{i<t} 2^i s_i` and `α_t = α_0 − Σ_{i<t} σ_i`, with `σ_i = s_i/n_i`. The summands are disjoint layers of clean blocks whose partners are dirty. The remainder is a union of cosets of the subgroup of order `2^t`, and the symmetric distance to that union equals the broken mass `S`. The distance to a nearest union of the same cosets is at most `S`.
+- `[P]` If `A_0² ≤ k n` and `2^t A_t ≥ k`, then `(S + k)² ≤ k n`, so `S/n ≤ ω(ρ)`. The allowance is not reset when the domain is halved. An agreement farther than `(α_0 − ρ) n` from every such union, at any one depth, has folded agreement strictly below the rate. Under the Johnson hypothesis that threshold is at most one window `ω(ρ) n`.
+- `[T]` Every subset of the antipodal domains of orders `8` and `16`, at half and quarter rate, through every depth.
+
+**Next action:** bound a line whose disagreement set is far from every coset union, which is (RB) at rung `8193`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the one-window budget as a bound on the number of codewords that meet a near-coset; reading the distance `S ≤ ω(ρ) n` as a cap at rung `8193`; reading the determinant `2^{N−2}`, or the cotangent product `1`, as a bound on the syndrome window or on a line.
+
 ## 2026-12-01 — The odd flag of the half-arc has determinant a power of two (round note §298, `o026zzzzr`)
 
 **Result:**
