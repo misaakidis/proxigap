@@ -1,3 +1,15 @@
+## 2026-12-01 — The pole continues as 1 + tanh, and the lines that survive fill a plane (round note §289, `o026zzzzi`)
+
+**Result:**
+- `[P]` The pole of the chord from `1` to `e^{iφ}` is `1 + i tan(φ/2)` on the tangent line. On the unfolded plane it continues as `1 + tanh(w/2)`, with simple poles of residue `2` at the odd multiples of `iπ`.
+- `[P]` The fold `w ↦ 2w` acts on the pole by `T(p) = p² / (p² − 2p + 2)`. On the tangent line this is the double-angle formula for the tangent. Its poles are the right-angle points `1 ± i`, sent to infinity.
+- `[P]` Three exponentials span a plane in every codimension. The lines of that plane meet the three chords, and there are `(q − 1)²` that miss the vertices. The third chord has the same ratio only when that ratio has order `3`. A point of the plane is a syndrome supported on those three domain points.
+- `[T]` The rational identities hold over the tested slopes and over the primes from `5` through `41`. Over `F_7` the triangle has `36` interior transversals.
+
+**Next action:** bound a line whose distinct supports use more than three domain points, which is (RB) at rung `8193`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading a plane of three exponentials as a bound on supports larger than three; reading the equilateral planes as configurations on `μ_{2^n}`; reading the factor between `4` and `8` as a count of non-clique challenges.
+
 ## 2026-12-01 — From codimension 6 every 2-power ring meets a line in at most two chords (round note §288, `o026zzzzh`)
 
 **Result:**

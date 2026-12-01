@@ -5224,3 +5224,12 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 *(2) The line `[P]`.* The signed sums of the same path are collinear in every codimension, meeting the parent ring twice and the child ring once. From codimension `6` there is no third chord of the same ratio unless the ratio has order `3`. On `μ_{2^n}` every ring is capped at two chords. Over `F_{17}` the `μ_8` maxima are `4, 3, 2` at codimensions `4, 5, 6` off the antipode.
 
 *(3) What remains `[D]`.* The cap is the weight-`2` geometry. Supports of size greater than `2`, and the branch `σ ≤ ω(ρ)`, stay open. The prize is not proved.
+
+**(ssss) The pole continues by tanh `[P]`+`[T]`**
+(harness `experiments/o026zzzzi_pole_continuation.py`, under a second). Round note §289.
+
+*(1) The continuation `[P]`.* The pole on the tangent line is `1 + i tan(φ/2)`. On the unfolded plane it is `1 + tanh(w/2)`, with residue `2` at each antipode. The fold acts by `T(p) = p²/(p² − 2p + 2)`, the double-angle map.
+
+*(2) The plane `[P]`.* Three exponentials span a plane of transversals in every codimension, `(q − 1)²` of them off the vertices. Three chords of one ratio arise only for order `3`, and every point of such a line is a syndrome of that one 3-point support.
+
+*(3) What remains `[D]`.* Supports of size greater than `3`, and the branch `σ ≤ ω(ρ)`, stay open. The prize is not proved.
