@@ -5297,5 +5297,14 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(3) What remains `[D]`.* Weights `1, 5, 7` are three further lines, and the two relations can vanish off the union where the minor `m_4` is zero. The prize is not proved.
 
+**(aaaaa) The Gibbs defect is conjugate to the code `[P]`+`[T]`**
+(harness `experiments/o026zzzzq_gibbs_hessian.py`, under a second). Round note §297.
+
+*(1) The Hessian `[P]`.* The tail energy of an arc of length `M` is `NM/2 − ⌊M²/2⌋`. Arc length is geodesic, so the Riemannian Hessian is the second difference: `0` at even length and `−2` at odd length. That number is the Dirichlet kernel of the discarded band, summed by the pair identity. The half-arc is a critical point, and `N²/8` is constant on the three lengths around `N/2`.
+
+*(2) The defect `[P]`.* For even length the Nyquist coefficient vanishes, and the rate-`1/2` projection has symmetric part `(word + mean)/2`. A half-arc has real part `3/4` on its support and `1/4` off it. The conjugate defect at an endpoint equals `C(N)/N`, at least `1/4`, and the integral of the cotangent sends it to infinity. The first symmetric harmonic exceeds `1`.
+
+*(3) What remains `[D]`.* The real defect is flat, and the conjugate growth is archimedean. The Hessian vanishes on even arcs. The prize is not proved.
+
 
 

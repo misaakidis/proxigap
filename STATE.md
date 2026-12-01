@@ -1,3 +1,14 @@
+## 2026-12-01 — The Gibbs defect is conjugate to the code (round note §297, `o026zzzzq`)
+
+**Result:**
+- `[P]` The tail energy of an arc of length `M` on a circle of even order `N` is `NM/2 − ⌊M²/2⌋`, in every odd characteristic. Arc length is geodesic, so the Riemannian Hessian along the endpoint is the second difference: `0` at even length and `−2` at odd length. The same number is the Dirichlet kernel of the discarded band. The half-arc is a critical point, and the value `N²/8` is constant on the three lengths `N/2 − 1`, `N/2`, `N/2 + 1`.
+- `[P]` For even length the Nyquist coefficient vanishes, and the rate-`1/2` projection satisfies `Π + Π^σ = word + mean`. A half-arc has symmetric part `3/2` on its support and `1/2` off it: real part `3/4` and `1/4` over `ℂ`. The two defects have equal squared mass `N/16`. The conjugate defect at an endpoint is `C(N)/N`, at least `1/4` along the dyadic tower, and unbounded by the integral of the cotangent. The first symmetric harmonic exceeds `1` for every `N = 2^n` with `n ≥ 3`.
+- `[T]` The count, the Hessian, the projection and the cotangent identities in `F_65537` and `F_257`.
+
+**Next action:** bound a line whose disagreement set is far from every coset union, which is (RB) at rung `8193`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the flat real defect `1/4`, or the logarithmic conjugate, as a bound on the syndrome window; reading the vanishing Hessian on even arcs as a cap on spread supports; reading the three-point plateau of the tail energy as three bad parameters of a line; reading the two Cramer relations as the whole degree-`6` piece.
+
 ## 2026-12-01 — The fold writes two of the five sextics (round note §296, `o026zzzzp`)
 
 **Result:**
