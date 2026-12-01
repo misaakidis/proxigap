@@ -5261,3 +5261,13 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(3) What remains `[D]`.* The cap is weight `1`. The first spread weight already fills a line. The prize weight is on that side of the cut. The prize is not proved.
 
+**(wwww) Differentiation multiplies, and the arc keeps its rank `[P]`+`[T]`**
+(harness `experiments/o026zzzzm_fourier_rules.py`, under a second). Round note §293.
+
+*(1) The rule `[P]`.* The forward difference of a word has Fourier transform `(1 − γ^m) s_m`. Translation, modulation, reversal, convolution and the even-odd butterfly are the same rules, checked on `μ_16`.
+
+*(2) The arc and the chirp `[P]`.* An arc of length `L` clears to two endpoints. Its syndrome keeps Hankel rank `L`, the square of a Vandermonde product. A half-arc is the discrete sinc, zero on even frequencies and largest at frequency `1`. The Gauss sum on `2^n` equals `(1 + i^a) 2^{n/2}` for even `n` and odd `a`, because a shift by `2^{n−3}` cancels the odd samples and `2` is not a unit.
+
+*(3) What remains `[D]`.* The syndrome window is the low-frequency half, where the sinc is largest, and the chirp is flat. Neither cuts a locator. The prize is not proved.
+
+

@@ -1,3 +1,16 @@
+## 2026-12-01 — Differentiation multiplies by the frequency, and an arc keeps its rank (round note §293, `o026zzzzm`)
+
+**Result:**
+- `[P]` The forward difference has Fourier transform `(1 − γ^m) s_m`. Translation multiplies by `γ^{t m}`, modulation shifts the frequency, reversal negates it, convolution becomes a product, and decimation is the butterfly.
+- `[P]` An arc of length `L` clears to two endpoints, so the cleared sequence has Hankel rank `2`. The syndrome is still `L` distinct geometrics, and its Hankel minor is the square of their Vandermonde product.
+- `[P]` A half-arc vanishes at even frequencies, and `(1 − γ^m) s_m = 2` at odd frequencies. Inside the syndrome window the largest odd coefficient is the lowest frequency. The absolute mass exceeds the odd harmonic series. `e < 14/5` and `(14/5)^2 < 8`, so `log 2 > 2/3`.
+- `[P]` For odd curvature and even `n ≥ 2`, the quadratic Gauss sum on `2^n` equals `(1 + i^a) 2^{n/2}`. Odd samples cancel in pairs once `n ≥ 4`, and completing the square is illegal because `2` is not a unit modulo `2^n`.
+- `[T]` The rules, the arc minor, the half-arc, and the Gauss sums through level `12`, in `F_65537`. The odd harmonic sum through `2^{10}` exceeds `7/2`.
+
+**Next action:** bound a line whose disagreement set is far from every coset union, which is (RB) at rung `8193`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the cleared rank `2` as the locator degree of an arc; reading the sinc, or Riemann–Lebesgue decay, as a bound on the syndrome window; reading the Gauss sum phase `1 + i` as decay on the spread side.
+
 ## 2026-12-01 — On `μ_8` the degree-2 cut stops at the first spread weight (round note §292, `o026zzzzl`)
 
 **Result:**
