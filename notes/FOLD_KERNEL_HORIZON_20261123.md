@@ -5333,5 +5333,14 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(3) What remains `[D]`.* One filled coset determines the codeword. An agreement that fills none is still (RB) at rung `8193`. The prize is not proved.
 
+**(eeeee) The exact-order shells are gratings `[P]`+`[T]`**
+(harness `experiments/o026zzzzu_shell_waves.py`, under a second). Round note §301.
+
+*(1) The grating `[P]`.* The elements of order exactly `2^m` are the odd coset of the subgroup of order `2^{m−1}`. A wave sums to zero around that coset unless its frequency is a multiple of the spacing.
+
+*(2) The comb `[P]`.* The surviving teeth carry signs `(−1)^t`, and the shell is the inverse Fourier transform of that alternating comb. A codeword hears the overlap of its degree window with the comb. At rate `1/2` the generators overlap the code in the constant wave alone.
+
+*(3) What remains `[D]`.* The cancellation is exact because the layer is a grating. The overlap is not a count of bad challenges. The prize is not proved.
+
 
 

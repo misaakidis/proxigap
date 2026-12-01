@@ -1,3 +1,14 @@
+## 2026-12-01 — The exact-order shells are gratings, and a codeword hears only their Bragg peaks (round note §301, `o026zzzzu`)
+
+**Result:**
+- `[P]` On `μ_{2^v}` the elements of order exactly `2^m` are the odd coset of the subgroup of order `2^{m−1}`, a grating of `2^{m−1}` points. A monomial sums to zero around it unless the frequency is a multiple of that spacing, and the odd representative contributes the sign `(−1)^t`.
+- `[P]` The indicator of the shell is the inverse Fourier transform of this alternating comb. A polynomial `Σ_{r<k} a_r X^r` therefore sums over the shell as `2^{m−1} Σ_t a_{t·2^{m−1}} (−1)^t`, the sum running over the teeth inside the degree window. At rate `1/2` the generator shell meets the window only at frequency `0`, and the sum is `(n/2) a_0`.
+- `[T]` Every shell and every monomial through order `128`, in `F_17`, `F_97`, `F_257`, `F_641` and `F_65537`, including the reconstruction of each shell from its comb.
+
+**Next action:** bound a line whose disagreement set is far from every coset union, which is (RB) at rung `8193`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the alternating octave sum as a bound on the number of codewords, or as a cap at rung `8193`; reading the quarter-turn phase `−i` as a bound on the number of codewords; reading the one-window budget as a bound on the number of codewords that meet a near-coset.
+
 ## 2026-12-01 — The rate-1/2 code crosses the circle with phase −i (round note §300, `o026zzzzt`)
 
 **Result:**
