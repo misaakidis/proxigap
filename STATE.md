@@ -1,3 +1,15 @@
+## 2026-12-01 — One window for every rate (round note §284, `o026zzzzd`)
+
+**Result:**
+- `[X]` Section 283(a) assigned the square `α²` to a pair-free error set. The count is `α' = α − σ`. A pair-free set meets `max(2α − 1, 0)`. The square is the mean under independent retention.
+- `[P]` The window `ω(ρ) = √ρ − ρ` is the Johnson-to-capacity gap, the defect that drops a Johnson agreement to the rate, and the mean defect of an independent error set at Johnson. No nonnegative defect carries an agreement of at most `√ρ` into the region Cauchy–Schwarz already bounds.
+- `[P]` The shortened gap is `tD − G`. It is positive for every agreement from the dimension up to the Johnson threshold, and for no smaller agreement. A block fraction `θ` would move the distance along `δ(θ, ρ)` from `1 − √ρ` to `1 − ρ`.
+- `[T]` The budgeted reach is one function of `(n, k, B)`. It equals `13` at `(2^{20}, 2^{19}, 2^{126})`, `1` at `(40, 10, 2^{10})`, and it meets the dimension at `(32, 16, 2^{40})`.
+
+**Next action:** rule out the branch `σ ≤ ω(ρ)` inside agreements between the rate and Johnson, or prove a positive block fraction and read the radius off `δ(θ, ρ)`; an obstruction for step `1` at smaller shift `s ≥ 127` that does not ask the auxiliary factor of the fold to lie on `μ_{N/2}`; an obstruction for some step `δ ≠ 1` at a larger shift `s' ≥ 65`.
+
+**Do not repeat:** reading the square as the pair-free law; reading a generic fold as a certificate for any radius strictly between Johnson and capacity; reading a block fraction, or the thirteen coordinates, as a proved constant-fraction improvement.
+
 ## 2026-12-01 — The fold squares agreement, so Johnson is the preimage of capacity (round note §283, `o026zzzzc`)
 
 **Result:**

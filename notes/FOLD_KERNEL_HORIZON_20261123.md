@@ -5179,3 +5179,12 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 *(2) The threshold `[P]`.* At length `2^{20}` and dimension `2^{19}` the list is bounded from agreement `741455`, which is `307121` errors. Shortening by `207` coordinates reaches `13` further errors under the budget `2^{126}` and does not reach `14`.
 
 *(3) What remains `[D]`.* The thirteen coordinates are not a constant fraction of the gap to capacity. A generic fold has no radius in between. The prize is not proved.
+
+**(nnnn) One window, for every rate `[P]`+`[T]`**
+(harness `experiments/o026zzzzd_fold_window.py`, under a second). Round note §284.
+
+*(1) The defect `[X]`+`[P]`.* The child agreement is `α − σ`. A pair-free set meets `max(2α − 1, 0)`. The square is the independent mean, and §283(a) is retracted on that identification.
+
+*(2) The window `[P]`.* `ω(ρ) = √ρ − ρ` is the gap from Johnson to capacity, the defect that drops a Johnson agreement to the rate, and the mean defect of an independent error set at Johnson. No nonnegative defect carries an agreement of at most `√ρ` up into the Cauchy–Schwarz region. The shortened gap `tD − G` is positive from the dimension up to the Johnson threshold and for no smaller agreement. A block fraction `θ` moves the distance along `δ(θ, ρ)` from `1 − √ρ` to `1 − ρ`, if such a fraction is present.
+
+*(3) What remains `[D]`.* The branch `σ ≤ ω(ρ)` is not ruled out, and no positive block fraction is proved. The budgeted reach equals `13` at the prize parameters, `1` at `(40, 10, 2^{10})`, and the dimension at `(32, 16, 2^{40})`. The prize is not proved.
