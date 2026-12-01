@@ -1,3 +1,14 @@
+## 2026-11-30 — The mirror of a step of 1 is a fold (round note §282, `o026zzzzb`)
+
+**Result:**
+- `[P]` The antipode `x ↦ −x` is the deck transformation of `x ↦ x²`. If `Y` is not symmetric, a step-1 target meets its mirror in at most `s − 1` points. If `Y` is symmetric, the target is an antipodal set plus one point and the equation is the pullback of a graph at conductor `M/2`, with the same fibre count `q`.
+- `[P]` In every case `w^{M/2} − H(w) = (w − π²) L(w)` with `deg H ≤ ⌊s/2⌋` and `deg L = M/2 − 1`. At `s = 127` the half-size radical budget is `8066` against `8064`. The roots of the auxiliary factor of `L` are not the squares of the target.
+- `[T]` Over `F_{97}`, the `7`-subsets of `μ_{32}` on which `x^8` has degree at most `3` are `32` holes and `32` graphs of degree `3`. Each degree-`3` graph has empty overlap, folded degree `1`, and an auxiliary factor with no root in `F_{97}`.
+
+**Next action:** an obstruction for step `1` at smaller shift `s ≥ 127` that does not ask the auxiliary factor of the fold to lie on `μ_{N/2}`; an obstruction for some step `δ ≠ 1` at a larger shift `s' ≥ 65`; and, separately, the spread side.
+
+**Do not repeat:** reading the half-size deficit of `2` as a Mason contradiction (the auxiliary factor need not meet the circle, and `⌊s/2⌋` is attained); reading the overlap bound as a ban on step `1` past larger shift `127`; treating a symmetric `Y` as still open (it is the pullback of the half-size graph).
+
 ## 2026-11-30 — The Euler tail closes step 1 through larger shift 127 (round note §281, `o026zzzz`)
 
 **Result:**

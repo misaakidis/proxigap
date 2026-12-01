@@ -5159,3 +5159,14 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 *(3) The census `[T]`.* Outside the budget, `F_17` at `(16, 4)` has `16` sources and no second beta. Inside it, `F_257` at `(128, 32)` has no source at shifts `8`, `9`, `10`. Shift `11` is empty too, and the inequality does not cover it.
 
 *(4) What remains `[D]`.* Step `1` at shifts `127` and `128`, where the gap is `130 = q + 2`. Every step `δ ≠ 1` at larger shift `65` and above, interleaved rank `2`, family completeness, and the spread side. The prize is not proved.
+
+**(llll) The mirror of a step of 1 is a fold `[P]`+`[T]`**
+(harness `experiments/o026zzzzb_mirror_fold.py`, about forty seconds). Round note §282. The antipode is the deck transformation of the fold, and it cuts the step-1 polynomial into even and odd parts.
+
+*(1) The overlap `[P]`.* The odd part vanishes on every antipodal pair in the target, and at `0`. A target that is not symmetric meets its mirror in at most `s − 1` points. A symmetric polynomial is the pullback of a graph at half the conductor.
+
+*(2) The fold `[P]`.* `w^{M/2} − H(w) = (w − π²) L(w)` with `deg H ≤ ⌊s/2⌋` and `deg L = M/2 − 1`. At smaller shift `127` the half-size budget is `8066` against `8064`.
+
+*(3) The census `[T]`.* Over `F_{97}`, thirty-two `7`-subsets of `μ_{32}` are holes and thirty-two are degree-`3` graphs. The degree-`3` graphs have empty overlap, and the auxiliary factor has no root in the field.
+
+*(4) What remains `[D]`.* Step `1` at shifts `127` and `128`. The deficit of `2` is not a Mason contradiction. Every step `δ ≠ 1` at larger shift `65` and above, and the spread side. The prize is not proved.
