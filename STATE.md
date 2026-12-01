@@ -1,3 +1,14 @@
+## 2026-12-01 — Unfolding the circle straightens only in dimensions 4 and 5 (round note §285, `o026zzzze`)
+
+**Result:**
+- `[P]` Develop the circle to a segment and fold by the half-turn. The rate meets the diagonal at `ρ`, the independent parabola at `√ρ`, and the section line at `(1+ρ)/2`. The opening between the diagonal and the rate, read at the parabola, is the window `ω(ρ)`.
+- `[P]` The antipodal chords of the rational normal curve sweep a scroll cut out by quadrics. A line off the scroll meets at most two of them. A straight directrix, meeting every antipodal chord, exists only for codimension `4` and codimension `5`. From codimension `6` on the only lines on the scroll are the ruling chords.
+- `[T]` Over `F_{17}`, both small directrices meet all four antipodal chords of `μ_8`. In codimensions `6` and `7` no line meets three of them.
+
+**Next action:** a bound on a non-antipodal ring by the same scroll, or a proof that the branch `σ ≤ ω(ρ)` cannot occur; an obstruction for step `1` at smaller shift `s ≥ 127` that does not ask the auxiliary factor of the fold to lie on `μ_{N/2}`; an obstruction for some step `δ ≠ 1` at a larger shift `s' ≥ 65`.
+
+**Do not repeat:** reading a straight unfold of the child circle as a line in the prize space (the directrix has degree `2^{18} − 1` there); reading the antipodal cap of two as a bound on the other rings; reading the square as the pair-free law.
+
 ## 2026-12-01 — One window for every rate (round note §284, `o026zzzzd`)
 
 **Result:**

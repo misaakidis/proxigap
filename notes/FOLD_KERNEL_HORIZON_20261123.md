@@ -5188,3 +5188,12 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 *(2) The window `[P]`.* `ω(ρ) = √ρ − ρ` is the gap from Johnson to capacity, the defect that drops a Johnson agreement to the rate, and the mean defect of an independent error set at Johnson. No nonnegative defect carries an agreement of at most `√ρ` up into the Cauchy–Schwarz region. The shortened gap `tD − G` is positive from the dimension up to the Johnson threshold and for no smaller agreement. A block fraction `θ` moves the distance along `δ(θ, ρ)` from `1 − √ρ` to `1 − ρ`, if such a fraction is present.
 
 *(3) What remains `[D]`.* The branch `σ ≤ ω(ρ)` is not ruled out, and no positive block fraction is proved. The budgeted reach equals `13` at the prize parameters, `1` at `(40, 10, 2^{10})`, and the dimension at `(32, 16, 2^{40})`. The prize is not proved.
+
+**(oooo) Unfolding the circle `[P]`+`[T]`**
+(harness `experiments/o026zzzze_unfold_circle.py`, under a second). Round note §285.
+
+*(1) The segment `[P]`.* Translation by half the length folds the developed circle onto the child. The rate meets the diagonal at `ρ`, the parabola at `√ρ`, and the section line at `(1+ρ)/2`. The opening at the parabola is `ω(ρ)`.
+
+*(2) The scroll `[P]`.* Antipodal chords sweep a scroll cut out by quadrics, so a line off the scroll meets at most two of them. A straight directrix exists only for codimensions `4` and `5`. From codimension `6` on, the prize codimension included, the only lines on the scroll are the ruling chords. Over `F_{17}` the two small directrices meet all four chords of `μ_8`, and codimensions `6` and `7` have no triple transversal.
+
+*(3) What remains `[D]`.* The other rings are not this scroll. The branch `σ ≤ ω(ρ)` is untouched. The prize is not proved.
