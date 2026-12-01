@@ -1,3 +1,14 @@
+## 2026-12-01 — On `μ_8` the degree-2 cut stops at the first spread weight (round note §292, `o026zzzzl`)
+
+**Result:**
+- `[P]` The first Hankel minor of a syndrome line has degree at most `2`. The sum of two geometrics of distinct ratios has minor `−(a − b)^2`, so no line is made of geometrics. A line has at most two weight-`1` bad parameters, over every field.
+- `[P]` Three geometrics of length at least `3` are independent, so at weight `2` the correlated lines are exactly the `28` pairs.
+- `[T]` Over `F_17` every one of the `89030` lines obeys the weight-`1` cap; off the pairs, weight `2` has at most `7` bad parameters; at weight `3` a non-correlated line is bad at all `18` parameters. Over `F_41` the line `(34, 38, 6, 7)`, `(34, 29, 6, 28)` is bad at all `42` parameters, `22` of them only by spread supports.
+
+**Next action:** bound a line whose disagreement set is far from every coset union, which is (RB) at rung `8193`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the weight-`1` cap, or the two-chord cap, as a bound on supports of size greater than `2`; reading the weight-`2` maximum `7` over `F_17` as a bound in every field; reading a filled line at the first spread weight as a count of challenges at the prize.
+
 ## 2026-12-01 — A Fibonacci billiard misses the circle (round note §291, `o026zzzzk`)
 
 **Result:**

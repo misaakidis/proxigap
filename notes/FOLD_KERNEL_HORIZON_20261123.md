@@ -5251,3 +5251,13 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 *(2) The pole `[P]`.* The series `z/(1 − z − z^2)` poles inside the unit disk. Doubling `π/5` never meets a pole of the tangent, and `μ_{2^{20}}` has no element of order `5`. Modulo `2` the matrix has order `3`.
 
 *(3) What remains `[D]`.* Hull-free disagreement sets, and the branch `σ ≤ ω(ρ)`, stay open. The prize is not proved.
+
+**(vvvv) The degree-2 cut stops where a support can spread `[P]`+`[T]`**
+(harness `experiments/o026zzzzl_line_census.py`, about two minutes). Round note §292.
+
+*(1) The cut `[P]`.* The first Hankel minor of a syndrome line has degree at most `2`. The sum of two geometrics of distinct ratios has minor `−(a−b)^2`, so a line is not made of geometrics. A line therefore has at most two weight-`1` bad parameters.
+
+*(2) The census `[T]`.* On `μ_8` in codimension `4`, over `F_17`, weight `1` has no correlated line and at most `2` bad parameters; weight `2` has exactly the `28` pair lines, and every other line has at most `7`; weight `3` has a non-correlated line bad at all `18` parameters. Over `F_41` the line `(34, 38, 6, 7)`, `(34, 29, 6, 28)` is bad at all `42` parameters, `22` of them only by spread supports.
+
+*(3) What remains `[D]`.* The cap is weight `1`. The first spread weight already fills a line. The prize weight is on that side of the cut. The prize is not proved.
+
