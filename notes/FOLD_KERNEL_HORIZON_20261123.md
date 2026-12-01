@@ -5242,3 +5242,12 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 *(2) The minor `[P]`.* Inside a block the common ratio is constant, and the first Hankel minor that sees degree `M` is the unit `−α^{2M−2}`. Rung `8192` is `63` cliques; rung `8193` is one hole. The agreement binomial changes by `516096/532481`.
 
 *(3) What remains `[D]`.* Hull-free disagreement sets, and the branch `σ ≤ ω(ρ)`, stay open. The prize is not proved.
+
+**(uuuu) A Fibonacci billiard misses the circle `[P]`+`[T]`**
+(harness `experiments/o026zzzzk_fibonacci_billiard.py`, under a second). Round note §291.
+
+*(1) The line `[P]`.* The straight path to `(F_{n+1}, F_n)` meets no earlier lattice point. Cassini's minor is `(−1)^n` at every step. The diagonal hits the corner at once.
+
+*(2) The pole `[P]`.* The series `z/(1 − z − z^2)` poles inside the unit disk. Doubling `π/5` never meets a pole of the tangent, and `μ_{2^{20}}` has no element of order `5`. Modulo `2` the matrix has order `3`.
+
+*(3) What remains `[D]`.* Hull-free disagreement sets, and the branch `σ ≤ ω(ρ)`, stay open. The prize is not proved.

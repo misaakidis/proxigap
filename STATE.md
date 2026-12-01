@@ -1,3 +1,15 @@
+## 2026-12-01 — A Fibonacci billiard misses the circle (round note §291, `o026zzzzk`)
+
+**Result:**
+- `[P]` The straight line from `(0, 0)` to `(F_{n+1}, F_n)` meets no earlier lattice point. Cassini's minor `F_{n+1} F_{n−1} − F_n^2 = (−1)^n` is a unit at every step. The diagonal slope hits the corner at once.
+- `[P]` The series `z/(1 − z − z^2)` has a pole at `(-1 + √5)/2`, inside the unit disk. It diverges on the circle. The Hankel rank is `2`.
+- `[P]` Doubling `π/5` cycles through four angles and never meets a pole of the tangent. `μ_{2^{20}}` has no element of order `5`. Modulo `2` the Fibonacci matrix has order `3`.
+- `[T]` Cassini through `F_40`, the empty segments through `n = 20`, the angle orbit, and the matrix over `𝔽_2`.
+
+**Next action:** bound a line whose disagreement set is far from every coset union, which is (RB) at rung `8193`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the Fibonacci billiard as a trajectory on `μ_{2^n}`; reading the order-`3` reduction as a new family (it is §128); reading Cassini's unit as a bound on hull-free sets.
+
 ## 2026-12-01 — The series at the critical rung terminates (round note §290, `o026zzzzj`)
 
 **Result:**
