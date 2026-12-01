@@ -1,3 +1,14 @@
+## 2026-12-01 — The odd flag of the half-arc has determinant a power of two (round note §298, `o026zzzzr`)
+
+**Result:**
+- `[P]` The half-turn cuts the partial flag `0 ⊂ (code ∩ E_−) ⊂ E_− ⊂` (whole space), of signature `(N/4, N/2, N)`. The odd characters are a frame of `E_−`. In that frame the half-arc is diagonal: the zero frequency has mass `(N/2)^2`, every nonzero even frequency has mass `0`, and an odd frequency has mass `4/((1−ω^m)(1−ω^{−m}))`.
+- `[P]` The product of the odd masses is `2^{N−2}`, and the product on the odd frequencies inside the rate-`1/2` window is `2^{N/2−1}`. The sum of the reciprocals is `N/4`. The Gaussian integral on the odd coordinates is `(2π)^{N/4} · 2^{1−N/2}`, multiplied by `exp(½ Σ b_m²/λ_m)` when a linear term is present. The algebraic cotangents of the complementary angles `m` and `N/2−m` are reciprocals, and the product over the odd angles below a right angle is `1`.
+- `[T]` Both products, both sums, the eigenvalues and the reciprocity in `F_65537` and `F_257`, and the archimedean product of cosecants.
+
+**Next action:** bound a line whose disagreement set is far from every coset union, which is (RB) at rung `8193`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the determinant `2^{N−2}`, or the cotangent product `1`, as a bound on the syndrome window or on a line; reading a null even frequency as a cap on spread supports; reading the flat real defect `1/4`, or the logarithmic conjugate, as a bound on the syndrome window.
+
 ## 2026-12-01 — The Gibbs defect is conjugate to the code (round note §297, `o026zzzzq`)
 
 **Result:**

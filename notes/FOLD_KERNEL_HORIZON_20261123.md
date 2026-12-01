@@ -5306,5 +5306,14 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(3) What remains `[D]`.* The real defect is flat, and the conjugate growth is archimedean. The Hessian vanishes on even arcs. The prize is not proved.
 
+**(bbbbb) The odd flag has determinant a power of two `[P]`+`[T]`**
+(harness `experiments/o026zzzzr_flag_determinant.py`, under a second). Round note §298.
+
+*(1) The flag `[P]`.* The half-turn acts by `(−1)^m` on frequency `m`. Its minus space is the odd frequencies. The rate-`1/2` window meets that space in dimension `N/4`. The resulting partial flag carries the half-arc diagonally in the character frame.
+
+*(2) The determinant `[P]`.* The odd entries multiply to `2^{N−2}`, and the entries inside the window multiply to `2^{N/2−1}`. The Gaussian integral of that precision is `(2π)^{N/4} · 2^{1−N/2}`. The complementary algebraic cotangents are reciprocals, so their product is `1`.
+
+*(3) What remains `[D]`.* The determinant is one number on the eigenflag of the half-arc. It does not count the meetings of a line with a coset union. The prize is not proved.
+
 
 
