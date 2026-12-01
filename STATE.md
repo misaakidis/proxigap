@@ -1,3 +1,15 @@
+## 2026-12-01 — The geodesic equation is an arc on the circle and the fold on the disk (round note §294, `o026zzzzn`)
+
+**Result:**
+- `[P]` On the circle in arc length the Christoffel symbol vanishes and the geodesic equation is `θ'' = 0`. The solutions are constant-speed arcs. Their syndromes keep Hankel rank equal to their length.
+- `[P]` On the Poincaré disk `Γ^ρ_{ρρ} = 2ρ / (1 − ρ²)`. The ray `ρ = tanh(t/2)` is unit speed and solves the geodesic equation. Its time-2 map is `2ρ/(1+ρ²)`, which in the pole coordinate is the fold `T(p) = p² / (p² − 2p + 2)`.
+- `[P]` The radial Laplacian of the conformal factor is `4 / (1 − ρ²)²`, so the curvature is `−1`. The Jacobi field with `J(0) = 0` and `J'(0) = 1` is `sinh`, whose odd Taylor coefficients are positive. It has no later zero. On the sphere the same initial condition returns at the antipode, one fibre of `z ↦ z²`.
+- `[T]` The rational identities at the sample radii and slopes, the series cancellation through order `13`, and the second differences of an arc and of a broken path.
+
+**Next action:** bound a line whose disagreement set is far from every coset union, which is (RB) at rung `8193`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the vanishing Christoffel symbol of the arc-length circle as the connection on the disk; reading geodesic deviation as the fold's factor `1/2`; reading an arc, the solution of `θ'' = 0`, as a dropped locator rank.
+
 ## 2026-12-01 — Differentiation multiplies by the frequency, and an arc keeps its rank (round note §293, `o026zzzzm`)
 
 **Result:**

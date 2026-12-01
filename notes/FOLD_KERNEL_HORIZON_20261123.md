@@ -5270,4 +5270,14 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(3) What remains `[D]`.* The syndrome window is the low-frequency half, where the sinc is largest, and the chirp is flat. Neither cuts a locator. The prize is not proved.
 
+**(xxxx) The geodesic equation is an arc on the circle and the fold on the disk `[P]`+`[T]`**
+(harness `experiments/o026zzzzn_geodesic.py`, under a second). Round note §294.
+
+*(1) The circle `[P]`.* In arc length the Christoffel symbol vanishes, so `θ'' = 0`. The solutions are constant-speed arcs. Their syndromes keep Hankel rank equal to their length.
+
+*(2) The disk `[P]`.* The radial Christoffel symbol is `2ρ/(1−ρ²)`. The unit-speed solution is `tanh(t/2)`, the coordinate inside the pole `1 + tanh(w/2)`. Its time-2 map is the fold `T`. The curvature is `−1`, and the Jacobi field `sinh` has no later zero.
+
+*(3) What remains `[D]`.* Both solutions are configurations already accounted for. A set far from every coset union solves neither equation. The prize is not proved.
+
+
 
