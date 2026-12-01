@@ -5170,3 +5170,12 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 *(3) The census `[T]`.* Over `F_{97}`, thirty-two `7`-subsets of `μ_{32}` are holes and thirty-two are degree-`3` graphs. The degree-`3` graphs have empty overlap, and the auxiliary factor has no root in the field.
 
 *(4) What remains `[D]`.* Step `1` at shifts `127` and `128`. The deficit of `2` is not a Mason contradiction. Every step `δ ≠ 1` at larger shift `65` and above, and the spread side. The prize is not proved.
+
+**(mmmm) The fold squares agreement `[P]`+`[T]`**
+(harness `experiments/o026zzzzc_johnson_square.py`, under a second). Round note §283. A pair-free error set folds by squaring its agreement.
+
+*(1) The square `[P]`.* The child agreement is the square of the parent agreement. Johnson is the agreement `√ρ`, and its square is the rate, so the child sits at capacity.
+
+*(2) The threshold `[P]`.* At length `2^{20}` and dimension `2^{19}` the list is bounded from agreement `741455`, which is `307121` errors. Shortening by `207` coordinates reaches `13` further errors under the budget `2^{126}` and does not reach `14`.
+
+*(3) What remains `[D]`.* The thirteen coordinates are not a constant fraction of the gap to capacity. A generic fold has no radius in between. The prize is not proved.

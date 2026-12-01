@@ -1,3 +1,14 @@
+## 2026-12-01 — The fold squares agreement, so Johnson is the preimage of capacity (round note §283, `o026zzzzc`)
+
+**Result:**
+- `[P]` On a pair-free error set the child agreement is the square of the parent agreement. The Johnson agreement `√ρ` is the unique positive number whose square is the rate, so one generic fold of the Johnson radius is capacity.
+- `[P]` At length `2^{20}` and dimension `2^{19}` the integral threshold is agreement `741455`, hence `307121` errors. Shortening by `207` coordinates keeps the list at most `2^{126}` through `13` further errors. No shortening below `420` coordinates reaches a fourteenth under the same budget.
+- `[D]` Those thirteen coordinates are a relative `1.24 · 10^{-5}`. A constant gap past Johnson needs errors that fill fibres.
+
+**Next action:** a proved positive fibre fraction inside every bad agreement past agreement `741442`; an obstruction for step `1` at smaller shift `s ≥ 127` that does not ask the auxiliary factor of the fold to lie on `μ_{N/2}`; an obstruction for some step `δ ≠ 1` at a larger shift `s' ≥ 65`.
+
+**Do not repeat:** reading a generic fold as a certificate for any radius strictly between Johnson and capacity; reading the thirteen coordinates as a constant-fraction improvement; reading the block-fraction `1/4`, which would reach relative radius `0.317`, as proved.
+
 ## 2026-11-30 — The mirror of a step of 1 is a fold (round note §282, `o026zzzzb`)
 
 **Result:**
