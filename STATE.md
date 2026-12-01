@@ -1,3 +1,15 @@
+## 2026-12-01 — The one-hole minor bounds every non-singular line (round note §304, `o026zzzzx`)
+
+**Result:**
+- `[P]` For a hole at scale `M`, with `d = (t+1)/M` and window `a ≥ d`, a maximal minor of the locator pencil has degree at most `d`. A non-zero minor leaves at most `d` parameters on that hole and at most `n d` on the line. A null locator would make the minor identically zero.
+- `[P]` At the prize `t + 1 = 63 · 2^{13}`. The pencil is tall for every `M = 2^e` with `e ≥ 6`, and the largest union bound is `63 · 2^{27}`, which lies under the room above `\binom{128}{63}`.
+- `[T]` On `μ_{64}` at excess `9`, five random lines have minor degree `6` and at most `6` rank drops. Eight carrier envelopes are singular, realize all `21` coarse supports, and realize `15, 5, 9, 9, 6, 11, 12, 12` further supports.
+- `[X]` Those further supports are certificates. The fine kernel of a carrier is not the coarse pullback.
+
+**Next action:** bound a singular one-hole pencil at scale `M ≤ 4096`, which is the structured remainder of (RB) at rung `8193`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the degree bound as a bound on a singular pencil; reading the `21` coarse supports, or the further supports on `μ_{64}`, as a cap at rung `8193`; reading the five orbits, or the vanishing trace, as a cap at rung `8193`.
+
 ## 2026-12-01 — The coordinate line meets the triple arrangement in five orbits (round note §303, `o026zzzzw`)
 
 **Result:**

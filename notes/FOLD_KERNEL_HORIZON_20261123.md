@@ -5364,5 +5364,16 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(4) What remains `[D]`.* The trace test separates the antipodal orbit from the four exotic orbits on this one line. It does not count the non-clique parameters at rung `8193`. The prize is not proved.
 
+**(hhhhh) The one-hole minor `[P]`+`[T]`+`[X]`**
+(harness `experiments/o026zzzzx_hole_minor.py`, about a second). Round note §304.
+
+*(1) The degree `[P]`.* A locator of a `μ_M`-union minus one point lies in a space of dimension `d = (t+1)/M`. The window is an `a × d` pencil with affine entries. A maximal minor has degree at most `d`, and a non-zero minor leaves at most `d` parameters on that hole.
+
+*(2) The tall scales `[P]`.* At the prize the inequality `a ≥ d` holds for every `M = 2^e` with `e ≥ 6`. The union over the domain is at most `63 · 2^{33−e}`, and `63 · 2^{27}` lies under the room above the clique binomial.
+
+*(3) The singular case `[T]`+`[X]`.* A carrier on `μ_{64}` at excess `9` has the zero minor. Eight envelopes realize all `21` coarse supports and, past those, `15, 5, 9, 9, 6, 11, 12, 12` further supports. The parameter counts are `26, 24, 28, 26, 27, 30, 28, 31`. The pullback inclusion fails on these supports.
+
+*(4) What remains `[D]`.* Singular one-hole pencils at scales `M ≤ 4096` are the structured remainder. The prize is not proved.
+
 
 
