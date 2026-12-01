@@ -1,3 +1,14 @@
+## 2026-12-01 — The half-factorial is √π, and it is the margin at 130 blocks (round note §286, `o026zzzzf`)
+
+**Result:**
+- `[P]` `(-1/2)! = Γ(1/2) = √π`, by the Gaussian integral in polar coordinates.
+- `[P]` The same circle constant is the Wallis constant of the central binomial. With `8/3 < π < 4`, `C(130, 65)·2^{128}` lies under the BLS12-381 scalar and `C(131, 65)·2^{128}` lies over it. The pure power `2^{258}` lies over the scalar, so the half-factorial is the whole margin.
+- `[T]` The squared comparisons `2^{514}·3 < 130 r²` and `2^{516}·131² > r²·66²·262` hold, and the closed bounds hold for every `n` from 1 to 40.
+
+**Next action:** a bound on a non-antipodal ring by the scroll of §285, or a proof that the branch `σ ≤ ω(ρ)` cannot occur; an obstruction for the heavy bath past 130 fibres; an obstruction for step `1` at smaller shift `s ≥ 127` that does not ask the auxiliary factor of the fold to lie on `μ_{N/2}`.
+
+**Do not repeat:** reading the Wallis sandwich as a bound on a polynomial with 131 fibres, or as a bound on `max N_{a^*}(ℓ)`; reading the square as the pair-free law.
+
 ## 2026-12-01 — Unfolding the circle straightens only in dimensions 4 and 5 (round note §285, `o026zzzze`)
 
 **Result:**

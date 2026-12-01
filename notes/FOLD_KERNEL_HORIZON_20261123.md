@@ -5197,3 +5197,12 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 *(2) The scroll `[P]`.* Antipodal chords sweep a scroll cut out by quadrics, so a line off the scroll meets at most two of them. A straight directrix exists only for codimensions `4` and `5`. From codimension `6` on, the prize codimension included, the only lines on the scroll are the ruling chords. Over `F_{17}` the two small directrices meet all four chords of `μ_8`, and codimensions `6` and `7` have no triple transversal.
 
 *(3) What remains `[D]`.* The other rings are not this scroll. The branch `σ ≤ ω(ρ)` is untouched. The prize is not proved.
+
+**(pppp) The half-factorial `[P]`+`[T]`**
+(harness `experiments/o026zzzzf_half_factorial.py`, under a second). Round note §286.
+
+*(1) The constant `[P]`.* `(-1/2)! = √π`, by the Gaussian integral in polar coordinates. Wallis reads it as `4^n/√(π(n+1/2)) < C(2n, n) < 4^n/√(π n)`.
+
+*(2) The margin `[P]`.* The quarter disk gives `8/3 < π < 4`. At `n = 65` those bounds place `C(130, 65)·2^{128}` under the BLS12-381 scalar and `C(131, 65)·2^{128}` over it. The pure power `2^{258}` lies over the scalar.
+
+*(3) What remains `[D]`.* The comparison is archimedean and binomial. It does not touch the heavy bath or `max N_{a^*}(ℓ)`. The prize is not proved.
