@@ -5279,5 +5279,14 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(3) What remains `[D]`.* Both solutions are configurations already accounted for. A set far from every coset union solves neither equation. The prize is not proved.
 
+**(yyyy) The sixteen transversal spans lie on five sextics `[P]`+`[T]`**
+(harness `experiments/o026zzzzo_spread_sextic.py`, about half a minute). Round note §295.
+
+*(1) The sextics `[T]`.* At codimension `6` and weight `4` on `μ_8` the excess is `2`, so the only spread supports are the `16` full transversals. They lie on five integer sextics, of term counts `40, 39, 32, 39, 40`, and on no form of degree at most `5`. The pullback to each span vanishes on a grid of side `7`, which forces the pullback to be identically zero. In five coordinates no form of degree at most `6` contains the spans.
+
+*(2) The line `[P]`+`[T]`.* A sextic that is not identically zero on a projective line has at most six roots, and the union sits among those roots. Over `F_73` and over `F_257` an explicit line lies in no span, meets the union in five projective points, and contributes four affine parameters. The common zeros of the five sextics on each line are exactly those meetings. Pairs of spans meet in dimension `2` or `3`, so a line in an intersection is contained in a span and is bad at every parameter. At codimension `7` the first forms are a `3`-dimensional space of cubics.
+
+*(3) What remains `[D]`.* The cap is the excess-`2` geometry, and only off the base locus. It does not bound a line at excess `8193`. The prize is not proved.
+
 
 

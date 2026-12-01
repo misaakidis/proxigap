@@ -1,3 +1,15 @@
+## 2026-12-01 — The sixteen transversal spans lie on five sextics (round note §295, `o026zzzzo`)
+
+**Result:**
+- `[T]` On `μ_8` at codimension `6` and weight `4` the only spread supports are the `16` full transversals. Over `F_73` and `F_257` they lie on five independent integer sextics, term counts `40, 39, 32, 39, 40`, and on no form of degree at most `5`. Each pullback vanishes on a grid of side `7`, so the sextic vanishes on the span. The sample rank is `457 = 462 − 5`. In five coordinates no form of degree at most `6` contains the spans.
+- `[P]` A line on which one sextic is not identically zero meets the union in at most six projective points, because the restriction is univariate of degree at most `6`.
+- `[T]` The line through `(22, 61, 19, 8, 58, 24)` and `(28, 39, 49, 9, 35, 11)` over `F_73` has affine parameters `0, 23, 38, 42` and one meeting at infinity. The common finite zeros of the five sextics are exactly those four parameters; the private roots are `64, 27, 41, 60, 51`. Over `F_257` the line through `(127, 133, 135, 8, 93, 94)` and `(141, 174, 77, 50, 88, 21)` has affine parameters `0, 116, 167, 233` and one meeting at infinity. Seeded joins that lie in no span reach affine maximum `4`.
+- `[T]` Over both primes, `88` pairs of spans meet in dimension `2` and `32` meet in dimension `3`. A line in an intersection lies in a span and is bad at every parameter. At codimension `7` the spans lie on a `3`-dimensional space of cubics and on no form of lower degree. A line outside that base locus meets them in at most three points.
+
+**Next action:** bound a line whose disagreement set is far from every coset union, which is (RB) at rung `8193`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the degree-`6` cap as a bound on a line inside the base locus; reading five projective meetings, or the private root of one sextic, as six spread parameters; reading the codimension-`7` cubic as a cap on a line inside its base locus; reading this sextic as a bound at excess `8193`.
+
 ## 2026-12-01 — The geodesic equation is an arc on the circle and the fold on the disk (round note §294, `o026zzzzn`)
 
 **Result:**
