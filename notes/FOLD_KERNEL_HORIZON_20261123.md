@@ -5441,5 +5441,14 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(4) What remains `[D]`.* The chord lemma walks on from depth `2`. The prize is not proved.
 
+**(ooooo) Past the odd shell, depth at most 2 is empty `[P]`+`[T]`**
+(harness `experiments/o026zzzzze_depth_two.py`, under a second). Round note §311.
+
+*(1) The inequality `[P]`.* If `v(A) ≤ 2` and `v(B) ≥ 1`, then at depth `v(z) ≥ 2` the constant term is strictly shallower than `B z` and `C z^2`.
+
+*(2) The model `[T]`.* On orders `8` through `64`, the value at each of those points has depth exactly `2`.
+
+*(3) What remains `[D]`.* A deeper root asks for `v(A) ≥ 3`. The prize is not proved.
+
 
 

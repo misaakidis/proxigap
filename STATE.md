@@ -1,3 +1,13 @@
+## 2026-12-02 — Past the odd shell, depth at most 2 is empty (round note §311, `o026zzzzze`)
+
+**Result:**
+- `[P]` A tangent `A + Bz + Cz^2` with `C` a unit, `v(B) ≥ 1` and `v(A) ≤ 2` has no root of depth `≥ 2` on `μ_{2^n}`. Any root on the circle has depth `1`.
+- `[T]` On orders `8`, `16`, `32` and `64`, a constant of depth `2` keeps depth exactly `2` at every deeper point.
+
+**Next action:** the chord lemma at depth `3` and deeper, where a constant term is deep enough for a legal tie; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the empty shells of depth `≥ 2`, or the odd shell, as a cap on the chord lemma at rung `8193`; reading two roots of one base, or one proportional jet, as a cap on the union of slopes at rung `8193`.
+
 ## 2026-12-02 — The odd shell is empty for a shallow tangent (round note §310, `o026zzzzzd`)
 
 **Result:**

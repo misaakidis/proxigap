@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Depth at most 2 (round note §311; `o026zzzzze`) `[P]`+`[T]`:** a tangent whose constant term has depth at most `2` misses every shell of depth `2` and deeper. Any root on the circle has depth `1`. The prize is not proved.
 - **Odd shell (round note §310; `o026zzzzzd`) `[P]`+`[T]`:** on a smooth circle the depth of `ζ^a` is `2^{v_2(a)}`. A tangent whose next digit has depth `1` misses every point. The model tangent `x^2 + 1` meets the circle at the two primitive fourth roots. The prize is not proved.
 - **One peel, one quadratic (round note §309; `o026zzzzzc`) `[P]`+`[T]`:** the two jets of a locked register give one quadratic in the peeled root. A nonzero quadratic has at most two roots. Proportional jets are the star: every peel shares one slope. The prize is not proved.
 - **Sideband lock (round note §308; `o026zzzzzb`) `[P]`+`[T]`:** a slow envelope times one dipole radiates into two residue classes, and the hole copies one coarse transform onto both, with multiplier `−c`. For the hole at `1` the four-term kernel cancels every complete pair. On `μ_{64}` the window keeps two taps, and a pure coarse tone advances by its label. The prize is not proved.
