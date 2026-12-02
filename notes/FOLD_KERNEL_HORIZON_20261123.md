@@ -5386,5 +5386,16 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(4) What remains `[D]`.* The second wave is the oscillatory term. Its count at rung `8193` is open. The prize is not proved.
 
+**(jjjjj) The break is one quantum at the octave above the hole `[P]`+`[T]`**
+(harness `experiments/o026zzzzz_octave_energy.py`, under a second). Round note §306.
+
+*(1) The low octaves `[P]`.* A union of cosets of `μ_4`, with one point removed, has `E_0 = E_1 = 1`.
+
+*(2) The price of a break `[P]`.* `E_2 = (3 − 4ε)^2 + 16β`. It equals `1` exactly for the `21` gratings, and every break has `E_2 ≥ 25`.
+
+*(3) The carrier `[T]`.* On the eight envelopes the further certificates have energies `25, 57, 65, 89`, with counts `15, 5, 9, 9, 6, 11, 12, 12`.
+
+*(4) What remains `[D]`.* A locked side lobe carries a positive quantum at octave `2`. The number of its slopes is open. The prize is not proved.
+
 
 

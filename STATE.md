@@ -1,3 +1,13 @@
+## 2026-12-02 — The break is one quantum at the octave above the hole (round note §306, `o026zzzzz`)
+
+**Result:**
+- `[P]` A one-hole mask on `μ_{64}` has octave energies `E_0 = E_1 = 1`. The next energy is `(3 − 4ε)^2 + 16β`, where `ε` fills the partner bin and `β` counts antipodal pairs taken once. It equals `1` exactly on the `21` gratings, and every break has energy at least `25`.
+- `[T]` On the eight carrier envelopes, every grating certifies. The further certificates have energies `25, 57, 65, 89`, and the further counts are `15, 5, 9, 9, 6, 11, 12, 12`. The energy `33` does not occur on these eight envelopes.
+
+**Next action:** count the slopes of the masks with a positive quantum at the first octave above their period; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the quantum `16`, or `E_2 ≥ 25`, as a cap at rung `8193`; reading the absence of energy `33` on these eight envelopes as a vanishing law; reading the one-wave count `21`, or the omission of frequency `4`, as a cap at rung `8193`.
+
 ## 2026-12-02 — A grating is one wave, and a break is two (round note §305, `o026zzzzy`)
 
 **Result:**
