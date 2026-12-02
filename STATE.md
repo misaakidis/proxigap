@@ -1,3 +1,13 @@
+## 2026-12-02 — The hole locks the two sidebands (round note §308, `o026zzzzzb`)
+
+**Result:**
+- `[P]` For `(x − c) f(x^q)`, the Fourier transform satisfies `ŝ(q s) = −c ŝ(q s + 1)` and vanishes off those two classes. For the hole at `1`, the kernel `1+X+X^2+X^3` cancels every complete pair. On `μ_{64}` the rate-`1/2` window keeps two taps, and a coarse tone `χ` advances by `u_{i+2} = χ u_i`.
+- `[T]` The lock on `μ_{32}`, `μ_{64}` and `μ_{128}`, several holes and spacings. The register on all eight coarse tones of `μ_{64}`.
+
+**Next action:** bound the distinct ratios of a sum of tones `X^2 − χ`, which are the fresh slopes past the grating star; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the Euler factor `X^2 − χ`, or the collapse to two taps, as a cap on the number of ratios at rung `8193`; reading the fresh counts `5, 3, 7, 6, 6, 9, 8, 10`, or the one star of ten, as a cap at rung `8193`; reading the quantum `16`, or `E_2 ≥ 25`, as a cap at rung `8193`.
+
 ## 2026-12-02 — The star of a grating reuses one slope (round note §307, `o026zzzzza`)
 
 **Result:**

@@ -5408,5 +5408,16 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(4) What remains `[D]`.* The fresh directions are the slopes a positive quantum opens. The prize is not proved.
 
+**(lllll) The hole locks the two sidebands `[P]`+`[T]`**
+(harness `experiments/o026zzzzzb_sideband_lock.py`, under a second). Round note §308.
+
+*(1) The copy `[P]`.* `ŝ(q s) = −c ŝ(q s + 1)` for `(x − c) f(x^q)`, and every other frequency vanishes. One coarse transform determines both sidebands.
+
+*(2) The kernel `[P]`.* For the hole at `1` the weights agree, so `1+X+X^2+X^3` cancels every complete pair. The `μ_{64}` window keeps rows `1` and `5`.
+
+*(3) The tone `[P]`.* A delta at a coarse label `χ` has characteristic polynomial `X^2 − χ`.
+
+*(4) What remains `[D]`.* A mask selects a ratio of a sum of these tones. The product of the Euler factors does not bound the number of ratios. The prize is not proved.
+
 
 
