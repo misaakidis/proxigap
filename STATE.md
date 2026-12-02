@@ -1,3 +1,13 @@
+## 2026-12-02 — Peeling one root is one quadratic (round note §309, `o026zzzzzc`)
+
+**Result:**
+- `[P]` For a two-tap shift register, the locator `(Y − a) Q` certifies exactly on the roots of one quadratic in `a`, the three minors of the jets `(S_0, S_1, S_{−1})`. At most two roots, unless the jets are proportional, in which case every peel has the slope `−λ`.
+- `[T]` The expansion on random jets in `𝔽_{97}` and `𝔽_{193}`. On `μ_{64}` the grating star is the proportional jet at slope `172`, and the other grating bases have one root.
+
+**Next action:** bound the union of these quadratics over bases, which is the chord lemma; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading two roots of one base, or one proportional jet, as a cap on the union of slopes at rung `8193`; reading the Euler factor `X^2 − χ`, or the collapse to two taps, as a cap on the number of ratios at rung `8193`; reading the fresh counts `5, 3, 7, 6, 6, 9, 8, 10`, or the one star of ten, as a cap at rung `8193`.
+
 ## 2026-12-02 — The hole locks the two sidebands (round note §308, `o026zzzzzb`)
 
 **Result:**

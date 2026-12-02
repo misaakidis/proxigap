@@ -5419,5 +5419,16 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(4) What remains `[D]`.* A mask selects a ratio of a sum of these tones. The product of the Euler factors does not bound the number of ratios. The prize is not proved.
 
+**(mmmmm) Peeling one root is one quadratic `[P]`+`[T]`**
+(harness `experiments/o026zzzzzc_peel_quadratic.py`, under a second). Round note §309.
+
+*(1) The jet `[P]`.* `(Y − a) Q` reads `S_1 − a S_0` and `S_0 − a S_{−1}`. The certificate condition is the quadratic whose coefficients are the three minors of the two jets.
+
+*(2) The star `[P]`.* Vanishing minors mean the jets are proportional, and every peel has the slope `−λ`.
+
+*(3) The model `[T]`.* On `μ_{64}` one grating base is that jet, slope `172`. The other grating bases have one root.
+
+*(4) What remains `[D]`.* The union over bases is the chord lemma. The prize is not proved.
+
 
 
