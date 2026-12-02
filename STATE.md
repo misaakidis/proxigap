@@ -1,3 +1,9 @@
+## 2026-12-02 — Involution tails close the middle band (round note §318)
+
+- `[P]+[T]` Two disjoint pairs determine the completion involution. Counting the cores with many free pairs bounds the odd-record layer by `11.017941·C_1` uniformly over split fields for pencils without small even captures, including the former 4–32-label gap.
+- `[P]+[T]` A degree-61 even evaluation extended by a degree-62 coefficient gives a rank-two horizon example with raw weight above `15.092984·C_1` and distinct labels below `0.152675·C_1`. The label only sees the first moment, the record, and a four-term twist product.
+- **Next action.** For small even captures, classify when the remaining functional has many polygon records and bound distinct labels on those families. Other record types, higher layers, and full-scale structure and births remain open.
+
 ## 2026-12-02 — Capture propagation and exact deletion charges (round note §317)
 
 - `[P]` The empty-pair count after deleting two labels has an exact three-outcome distribution. A monotone charge makes the resulting tail bound pay for the actual completed part.
