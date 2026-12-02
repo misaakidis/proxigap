@@ -1,3 +1,9 @@
+## 2026-12-02 — Pierce and weight jointly (round note §314)
+
+- `[X]` The universal average in (H3) fails. At a common record and with rank two, a pencil can select only whole reflection pairs, all of weight `1122` against a population mean of `307.799`. Its sparse family does not imply an attack.
+- `[P]` Counting two empty reflection pairs before peeling gives `11.748690·C_1` at a fixed reflection for pencils without small captures. The full upper bound needs the record condition, the varying-record case, and the other layers. The attack at `8192` stands. Safety at `8193` is open.
+- **Next action.** Bound the compatible weighted sum in §164(b) using the record equation together with piercing. A product-coset average alone cannot prove it.
+
 ## 2026-12-02 — Symmetry and the prime: handoff (notes/SYMMETRY_AND_THE_PRIME_20261202.md)
 
 **Result:**

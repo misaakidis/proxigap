@@ -170,3 +170,54 @@ Scripts execute siblings by relative name and import from `experiments/` or `not
 by absolute path; run them from their own directory.
 
 The prize is not proved.
+
+## 9. The transition is a change in what the syndrome can distinguish
+
+Let `H = μ_M`. On functions on the domain, write `T_h f(x) = f(hx)`. The projector
+`P_j = (1/M) Σ_{h∈H} h^(−j) T_h` keeps the modes in residue `j mod M`. Orthogonality of characters proves
+this in every split field of characteristic prime to `M`. Filtering through the residual locator and multiplying
+by `Q(X^M)) leaves the sectors separate. The window tests each sector about `a/M` times. One test leaves one
+equation for the challenge. With two tests, eliminating the challenge requires a determinant to vanish. That
+determinant can vanish for reasons such as another symmetry or a conserved product. The next row can break the
+alignment of a specific family. This is the same decomposition as a symmetry-sector measurement in quantum
+mechanics. Over the complex numbers the projectors give orthogonal subspaces, and the finite-field proof uses
+the corresponding algebraic identities. `[P]` projector and row identities, `[D]` physical interpretation.
+
+At `8192`, a specific critical family at scale `4096` survives and the prime preserves `3^82` distinct
+challenges, about `2^{129.967}`, above the budget `2^{126.86}`. At `8193`, exact periodic structure at that
+scale loses its critical mechanism and the structured census shifts to scale `8192`. The full rank-one
+cutoff concerns the shared-row family. A statement about every pencil must also account for residual defects,
+other structured incidences and births. Read §3's entropy comparison as a prediction of where to look
+for the transition. It ignores finite-size factors and distinctness, and its strict inequality
+`M < c n/A` excludes the equality case. Use the exact budget comparison for each family if the heuristic
+threshold lies on a dyadic scale. [Certified lower bound](CLOSING_PROOF_ASSEMBLY_20261018.md)
+and [precise scope of the row cutoff](FOLD_KERNEL_HORIZON_20261123.md).
+
+The prime plays two arithmetic roles after the sector decomposition. It can merge different challenge
+values by making their cross-difference zero. It can let a prescribed collection of supports admit a
+transversal by making its incidence minors zero. Clearing denominators gives cyclotomic integers in both
+cases. The lower bound needs one family whose challenge differences survive. The upper bound needs a
+uniform restriction on rich pencils, so the cost of independent conditions for a random pencil is only a
+heuristic there. Characteristic-zero dependencies include the genuine relations of §2 and the geometry
+of chosen support spans.
+
+**Correction to §6 (H3) `[X]`.** Averaging over a product class controls an unselected population. A pencil
+can select only maximum-weight parts even when the record is fixed and all its piercings have rank two.
+At the prize the selected mean can be `1122` versus `307.799` for the population. The proof uses two disjoint
+unions of reflection pairs. Any split locator in their linear span inherits the reflection, and the field
+is large enough to avoid unintended incidences. This is a thin family and supplies no new attack at `8193`.
+The weighted form of the safety question counts ordered pairs of empty reflection orbits along with the
+selected supports. Counting the empty pairs first yields a rigorous `11.748690·C_1` bound for one fixed
+reflection and pencils without small captures. The next structural question is how often the same pencil
+can pierce a support *and* realize its record, with both conditions kept in the weighted count.
+See §314 for the [proof and exact horizon check](PRIZE_PROOF_O026_20260902.md).
+
+The holographic connection is reconstruction from restricted data. Holographic quantum codes let different
+boundary regions reconstruct the same logical information. Here a support supplies a possible reconstruction
+of a window of moments, and distinct supports can represent a single challenge. That analogy suggests
+tracking what remains distinguishable under restriction and quotienting. The exact bridge in this
+problem is the character projector and the finite-field test of rank and distinct challenge labels.
+[Almheiri, Dong and Harlow](https://arxiv.org/abs/1411.7041).
+[Pastawski, Yoshida, Harlow and Preskill](https://arxiv.org/abs/1503.06237).
+
+The prize is not proved.

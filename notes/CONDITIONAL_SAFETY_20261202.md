@@ -118,3 +118,10 @@ stated mean, or the mean to `1.562` with births at `2^{118}`. ∎ (conditional)
 | (H1) | open; needs `≤ 2^{118}`, heuristically `2^{−10^6}` | Theorem A; round note §313(e) |
 
 The prize is not proved.
+
+## 7. Correction to the population average `[X]`
+
+Round note §314 disproves a universal (H3) formulated as a population-mean bound for the pierced parts
+of each pencil. At the prize a pencil can select only maximum-weight parts even with the record fixed
+and the rank-two restriction. The weighted sum in §164(b) is the appropriate replacement. It is still
+open in the generality required for safety. The attack half at rung `8192` stands.
