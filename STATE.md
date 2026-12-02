@@ -1,3 +1,9 @@
+## 2026-12-02 — The odd record is the second root (round note §315)
+
+- `[P]` For pencils without small captures a base selects at most one completion across all odd records. The record and completion are the two roots of the base quadratic and lie in disjoint cosets.
+- `[P]` Counting weights directly gives `7.623559·C_1` for a fixed record and `12.258205·C_1` across varying odd records. The latter still exceeds the full twisted allowance.
+- **Next action.** Use the joint distribution of empty pairs across reflections or restrict which reflection the quadratic can select. Include the other record types, captures, higher layers, and births in the upper bound. Safety remains open.
+
 ## 2026-12-02 — Pierce and weight jointly (round note §314)
 
 - `[X]` The universal average in (H3) fails. At a common record and with rank two, a pencil can select only whole reflection pairs, all of weight `1122` against a population mean of `307.799`. Its sparse family does not imply an attack.

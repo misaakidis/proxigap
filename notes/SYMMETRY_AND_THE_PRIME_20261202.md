@@ -212,6 +212,14 @@ reflection and pencils without small captures. The next structural question is h
 can pierce a support *and* realize its record, with both conditions kept in the weighted count.
 See §314 for the [proof and exact horizon check](PRIZE_PROOF_O026_20260902.md).
 
+**The missing record gives a second root `[P]`.** After removing one label from a support, the pencil
+leaves exactly one quadratic in its kernel if it has no small evaluation capture. If the support has
+an odd record, its missing label and its record must be the roots of that quadratic. They lie in
+disjoint cosets, which gives at most one completion even across all odd records. Counting compatible
+reflection pairs gives `7.623559·C_1` for a fixed record. Allowing the record to vary gives
+`12.258205·C_1` by a union bound on empty-pair counts. The latter still exceeds the allowance. See
+§315 for the [proof and exact counts](PRIZE_PROOF_O026_20260902.md).
+
 The holographic connection is reconstruction from restricted data. Holographic quantum codes let different
 boundary regions reconstruct the same logical information. Here a support supplies a possible reconstruction
 of a window of moments, and distinct supports can represent a single challenge. That analogy suggests
