@@ -1,3 +1,9 @@
+## 2026-12-02 — Recovering mixed deletions from four moments (round note §321)
+
+- `[P]` A two-deletion core admits at most one ordered constant/reflection completion pair and odd record. A nonzero two-by-two moment determinant determines the even and odd roots.
+- `[P]+[T]` The weighted overlap with multiplicity `c(U)i(U)` is below `293.346557·C_1`. Supports with at least ten deletions of each type have combined weight below `2.933466·C_1`.
+- **Next action.** Bound the ranges where one exceptional type is scarce and combine all classes in a joint tally for the single-anchor pencil.
+
 ## 2026-12-02 — Mixed record involutions and short evaluation representations (round note §320)
 
 - `[P]+[T]` An ordinary non-reflection involution has at most two even-to-odd pairs at the prize prime. The exact charged upper bound for supports with every deletion ordinary is `11.135425·C_1`.
