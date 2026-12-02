@@ -1,3 +1,13 @@
+## 2026-12-02 — The star of a grating reuses one slope (round note §307, `o026zzzzza`)
+
+**Result:**
+- `[P]` `(Y − a) Q = (Y + 1) Q − (1 + a) Q`. A slope is a linear condition on the locator, so the star of a grating inherits that slope whenever the even pullback lies on it. Every mask of energy `25` is one such star.
+- `[T]` On the eight carrier envelopes this happens once: ten masks, slope `172`, on the first envelope. The gratings occupy `21, 21, 21, 20, 21, 21, 20, 21` slopes. The loud slopes outside that set number `5, 3, 7, 6, 6, 9, 8, 10`.
+
+**Next action:** bound the fresh slopes, the directions a positive quantum opens past the grating slopes; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the fresh counts `5, 3, 7, 6, 6, 9, 8, 10`, or the one star of ten, as a cap at rung `8193`; reading the quantum `16`, or `E_2 ≥ 25`, as a cap at rung `8193`; reading the absence of energy `33` on these eight envelopes as a vanishing law; reading the one-wave count `21`, or the omission of frequency `4`, as a cap at rung `8193`.
+
 ## 2026-12-02 — The break is one quantum at the octave above the hole (round note §306, `o026zzzzz`)
 
 **Result:**

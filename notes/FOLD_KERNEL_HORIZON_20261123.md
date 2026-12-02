@@ -5397,5 +5397,16 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(4) What remains `[D]`.* A locked side lobe carries a positive quantum at octave `2`. The number of its slopes is open. The prize is not proved.
 
+**(kkkkk) The star of a grating reuses one slope `[P]`+`[T]`**
+(harness `experiments/o026zzzzza_fresh_slopes.py`, under a second). Round note §307.
+
+*(1) The pencil `[P]`.* `(Y − a) Q = (Y + 1) Q − (1 + a) Q`. A slope is a linear condition, so the star inherits it when the even pullback lies on the grating slope. Every mask of energy `25` is one such star.
+
+*(2) One star `[T]`.* On the eight envelopes the pullback shares the slope for one grating, at slope `172`, and all ten neighbors inherit it. The gratings occupy `21, 21, 21, 20, 21, 21, 20, 21` slopes.
+
+*(3) Fresh slopes `[T]`.* Outside those slopes, the loud masks occupy `5, 3, 7, 6, 6, 9, 8, 10` slopes. Four of these exceed the locator dimension `6`.
+
+*(4) What remains `[D]`.* The fresh directions are the slopes a positive quantum opens. The prize is not proved.
+
 
 
