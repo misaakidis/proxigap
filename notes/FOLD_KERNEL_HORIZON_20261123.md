@@ -5430,5 +5430,16 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(4) What remains `[D]`.* The union over bases is the chord lemma. The prize is not proved.
 
+**(nnnnn) The odd shell is empty for a shallow tangent `[P]`+`[T]`**
+(harness `experiments/o026zzzzzd_odd_shell.py`, under a second). Round note §310.
+
+*(1) The depth `[P]`.* `v(ζ^a − 1) = 2^{v_2(a)}`. The shell of depth `2^k` has `2^{n−1−k}` points.
+
+*(2) The miss `[P]`.* If `v(A) = 1` and `v(B) ≥ 1`, the constant term is strictly shallower than the other two, so the quadratic has no root on the circle.
+
+*(3) The model `[P]`.* `x^2 + 1` meets the circle at the two primitive fourth roots, depth `2^{n−2}`.
+
+*(4) What remains `[D]`.* The chord lemma walks on from depth `2`. The prize is not proved.
+
 
 

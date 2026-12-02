@@ -1,3 +1,13 @@
+## 2026-12-02 — The odd shell is empty for a shallow tangent (round note §310, `o026zzzzzd`)
+
+**Result:**
+- `[P]` On `μ_{2^n}`, `v(ζ^a − 1) = 2^{v_2(a)}`. A tangent quadratic `A + Bz + Cz^2` with `C` a unit, `v(A) = 1` and `v(B) ≥ 1` has no root on the circle. `x^2 + 1` meets the circle at the two primitive fourth roots, both of depth `2^{n−2}`.
+- `[T]` The depths and the two fourth roots on the circles of order `8`, `16`, `32` and `64`.
+
+**Next action:** continue the chord lemma at depth `2` and deeper, on the tangent and degenerate bases; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the empty odd shell as a cap on the chord lemma at rung `8193`; reading two roots of one base, or one proportional jet, as a cap on the union of slopes at rung `8193`; reading the Euler factor `X^2 − χ`, or the collapse to two taps, as a cap on the number of ratios at rung `8193`.
+
 ## 2026-12-02 — Peeling one root is one quadratic (round note §309, `o026zzzzzc`)
 
 **Result:**
