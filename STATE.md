@@ -1,3 +1,10 @@
+## 2026-12-02 — Capture propagation and exact deletion charges (round note §317)
+
+- `[P]` The empty-pair count after deleting two labels has an exact three-outcome distribution. A monotone charge makes the resulting tail bound pay for the actual completed part.
+- `[P]` A parent of at most 56 even labels without an odd base point has at most two one-label extensions with an odd base point. A surviving short anchor reduces the corresponding off-anchor cap to one. The proof uses disjoint chords and six independent evaluations.
+- `[P]+[T]` Without small even captures, the odd-record weight fits the `11.2·C_1` reference allowance if the smallest one-odd capture uses `0–3` or at least 33 even labels. With no such capture through 57 even labels the upper bound improves to `9.650040·C_1`.
+- **Next action.** Bound the intermediate captures with 4–32 even labels, and handle pencils with small even captures. The upper bound at `8193` remains open.
+
 ## 2026-12-02 — Genus and Bézout bound pointing (round note §316)
 
 - `[P]` A base-point-free cubic pencil uses each record once. A birational plane quartic allows at most three pointed completions. Its conic double-cover exceptions use quadric cones through a degree-five space curve, whose degree allows at most one cone per smaller base.
