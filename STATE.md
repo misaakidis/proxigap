@@ -1,3 +1,14 @@
+## 2026-12-02 — A grating is one wave, and a break is two (round note §305, `o026zzzzy`)
+
+**Result:**
+- `[P]` `(X^M - x_0^M)/(X - x_0) · (X^M + x_0^M) = (X^{2M} - x_0^{2M})/(X - x_0)`, the Dirichlet kernel of length `2M`. The locators `(Y + 1)(Y^2 - s_1)(Y^2 - s_2)` are that kernel times an even polynomial, and there are `C(7, 2) = 21` of them on the seven fibres.
+- `[T]` On `μ_{64}` those `21` locators induce one wave, on the syndrome frequencies `{4, 5, 6, 7}` of `μ_8`. The other `2982` five-subsets induce two waves. For `2832` of them the second wave is supported on `{5, 6, 7}` and omits the order-`2` character.
+- `[T]` On one envelope every one-wave locator certifies, and fifteen two-wave locators certify.
+
+**Next action:** count the parameters on which the two waves agree, at scale `M ≤ 4096`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the one-wave count `21`, or the omission of frequency `4`, as a cap at rung `8193`; reading the degree bound as a bound on a singular pencil; reading the `21` coarse supports, or the further supports on `μ_{64}`, as a cap at rung `8193`.
+
 ## 2026-12-01 — The one-hole minor bounds every non-singular line (round note §304, `o026zzzzx`)
 
 **Result:**

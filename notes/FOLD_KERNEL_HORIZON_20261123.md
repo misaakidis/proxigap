@@ -5375,5 +5375,16 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(4) What remains `[D]`.* Singular one-hole pencils at scales `M ≤ 4096` are the structured remainder. The prize is not proved.
 
+**(iiiii) A grating is one wave, and a break is two `[P]`+`[T]`**
+(harness `experiments/o026zzzzy_two_wave.py`, about a second). Round note §305.
+
+*(1) The kernel `[P]`.* `(X^M - x_0^M)/(X - x_0) · (X^M + x_0^M)` is the Dirichlet kernel of length `2M`. The twenty-one locators `(Y + 1)(Y^2 - s_1)(Y^2 - s_2)` are that kernel times an even polynomial.
+
+*(2) The split `[T]`.* On `μ_{64}` those twenty-one induce one wave, supported on `{4, 5, 6, 7}`. The other `2982` five-subsets induce two waves, and `2832` of the second waves are supported on `{5, 6, 7}`.
+
+*(3) One envelope `[T]`.* All twenty-one one-wave locators certify, and fifteen two-wave locators certify.
+
+*(4) What remains `[D]`.* The second wave is the oscillatory term. Its count at rung `8193` is open. The prize is not proved.
+
 
 
