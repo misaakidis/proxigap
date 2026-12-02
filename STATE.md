@@ -1,3 +1,9 @@
+## 2026-12-02 — Genus and Bézout bound pointing (round note §316)
+
+- `[P]` A base-point-free cubic pencil uses each record once. A birational plane quartic allows at most three pointed completions. Its conic double-cover exceptions use quadric cones through a degree-five space curve, whose degree allows at most one cone per smaller base.
+- `[P]` The exceptional share is at most `1/72`, so the varying odd-record weight is at most `10.981758·C_1` under the even and extended small-capture exclusions of §316. The exact horizon and tail harness passed.
+- **Next action.** The remaining odd-record case has a small evaluation capture. Analyze those capture families and count distinct challenge labels across them. Other records, higher layers, full-scale structure and arithmetic births still need bounds.
+
 ## 2026-12-02 — The odd record is the second root (round note §315)
 
 - `[P]` For pencils without small captures a base selects at most one completion across all odd records. The record and completion are the two roots of the base quadratic and lie in disjoint cosets.
