@@ -1,3 +1,25 @@
+## 2026-12-02 — Symmetry and the prime: handoff (notes/SYMMETRY_AND_THE_PRIME_20261202.md)
+
+**Result:**
+- `[D]` One principle: every coincidence is forced by a symmetry (subgroups via Poisson/Nyquist, the fold, the Johnson scheme, Galois) or paid for by the prime. Answer point `a* = 2M_c + 1`, `M_c = 2^{⌊log₂(c·n/A)⌋}`, `c(½) = log₂3/2`; at the prize `M_c = 4096`, `a* = 8193`.
+- `[P]` conditional theorem (notes/CONDITIONAL_SAFETY_20261202.md): safety at `a*` from (H1) births at `r` `≤ 2^{118}`, (H2) chord closure `c̄ ≤ 1.562` (positivity gives `1.574`), (H3) average twisted weight.
+- `[T]` characteristic-`0` near-CA coincidences are 2-integral (78/78); symmetric only up to cones; no matched 2-adic depth profiles.
+
+**Next action:** (H3) by Young/Hölder with coset equality; then (H2) by three-point positivity; (H1) is the only arithmetic.
+
+**Do not repeat:** the falsified routes listed in §7 of the handoff note.
+
+## 2026-12-02 — Positivity bounds the doubles, the fold conserves the challenge, births are forced (round note §313, `o026zzzzzg`)
+
+**Result:**
+- `[P]` A double base forces the pencil into `span\{ev_U\}`, `|U| = m + 1`. For a non-degenerate pencil these sets form a code in `J(n', m+1)` of distance `≥ 3`. Delsarte's bound, exact: `C(128, 59)/3188.8`, so the mean completion count per base is at most `1.574` (§398 needs `1.560`).
+- `[T]` On `μ_16`, `m = 2`: all 64 extra families are fixed by `x ↦ ux + c`, `u ∈ \{3, 7\}`. Scratch: at most `m + 2` near-CA sets on non-degenerate pencils for `m ≤ 8`.
+- `[P]`+`[T]` Challenges descend unchanged (§215(a)). On law lines every challenge is inherited, and forcing adds exactly the forced challenges or collapses the family.
+
+**Next action:** close the chord lemma's last `0.9 %` with a three-point (triangle) positivity bound, or prove `m + O(1)` near-CA sets for a non-degenerate pencil; or prove the birth lemma in the pair-free layer of one fold level.
+
+**Do not repeat:** reading the Delsarte bound as closing the chord lemma (it misses by `0.9 %`); reading affine symmetry as the source of every near-CA coincidence (false at `m = 3`); reading the birth counts on law lines at `N ≤ 32` as a cap at rung `8193`.
+
 ## 2026-12-02 — A structured family hears only the rows its word reaches (round note §312, `o026zzzzzf`)
 
 **Result:**

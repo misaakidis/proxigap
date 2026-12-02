@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Fold charge (round note §313; `o026zzzzzg`) `[P]`+`[T]`:** a double base forces the pencil into the span of `m+1` evaluations, and Delsarte's bound on those sets gives at most `1.574` completions per base against `1.560`. The fold carries each challenge down unchanged, and on law lines every challenge is inherited while births equal the forced incidences. The prize is not proved.
 - **Heard rows (round note §312; `o026zzzzzf`) `[P]`+`[T]`:** a structured family `Q(x) f(x^M)` hears only the window rows in the classes its filtered word reaches. One row makes every pattern bad, two make none unless the coarse word is matched again. At `a = M + 1` a line takes the one-hole layer from its own hole only. The prize is not proved.
 - **Depth at most 2 (round note §311; `o026zzzzze`) `[P]`+`[T]`:** a tangent whose constant term has depth at most `2` misses every shell of depth `2` and deeper. Any root on the circle has depth `1`. The prize is not proved.
 - **Odd shell (round note §310; `o026zzzzzd`) `[P]`+`[T]`:** on a smooth circle the depth of `ζ^a` is `2^{v_2(a)}`. A tangent whose next digit has depth `1` misses every point. The model tangent `x^2 + 1` meets the circle at the two primitive fourth roots. The prize is not proved.
