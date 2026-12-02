@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Mixed record involutions (round note §320, `o026zzzzzn`) `[P]`+`[T]`:** a non-reflection involution has at most two even-to-odd pairs at the prize prime. All-ordinary supports fit below `11.135425·C_1`. Thirty constant or reflection deletions force a single short evaluation representation and label compression. The prize is not proved.
 - **Product-fibre uniqueness (round note §319, `o026zzzzzm`) `[P]`+`[T]`:** fixed-product swaps span the interior locator coefficients. Two different records holding on 65% of their slices force extreme moments and the compressed odd-record label bound. The prize is not proved.
 - **Involution tails (round note §318, `o026zzzzzl`) `[P]`+`[T]`:** the two-pair determination bounds free involution pairs without a prime census. The odd-record weight is at most `11.017941·C_1` for every one-odd capture size in the absence of small even captures. In a small even-capture pencil many witnesses share challenge labels. The prize is not proved.
 - **Capture propagation (round note §317, `o026zzzzzk`) `[P]`+`[T]`:** exact deletion charges and a Vandermonde bound on new mixed collisions put the odd-record weight below `11.2·C_1` for smallest one-odd captures with `0–3` or at least 33 even labels, provided there is no small even capture. The prize is not proved.

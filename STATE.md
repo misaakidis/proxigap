@@ -1,3 +1,9 @@
+## 2026-12-02 — Mixed record involutions and short evaluation representations (round note §320)
+
+- `[P]+[T]` An ordinary non-reflection involution has at most two even-to-odd pairs at the prize prime. The exact charged upper bound for supports with every deletion ordinary is `11.135425·C_1`.
+- `[P]` For a single even capture, interpolation weights identify the constant and reflection deletions. Thirty of either type force a single short representation and at most `0.152675·C_1` odd-record labels in that class. The two short-representation types cannot coexist.
+- **Next action.** Handle supports with 1–58 exceptional deletions and at most 29 of either type, and obtain a joint tally for the single-anchor pencil. General even captures and the full safety bound remain open.
+
 ## 2026-12-02 — From Fourier uniqueness to product-fibre tests (round note §319)
 
 - `[P]` Two-point swaps at fixed product span the interior locator coefficients. The product class spans the hyperplane linking the extremes.
