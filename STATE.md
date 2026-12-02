@@ -1,3 +1,9 @@
+## 2026-12-02 — From Fourier uniqueness to product-fibre tests (round note §319)
+
+- `[P]` Two-point swaps at fixed product span the interior locator coefficients. The product class spans the hyperplane linking the extremes.
+- `[P]+[T]` A test reading the interior fails on more than 35.3140% of each prize product slice with one even anchor. Two records holding on 65% of their slices force the extreme-moment form and at most `0.152675·C_1` distinct odd-record labels in this class.
+- **Next action.** Bound dispersed record hits within each slice and extend beyond one even evaluation. The full safety bound remains open.
+
 ## 2026-12-02 — Involution tails close the middle band (round note §318)
 
 - `[P]+[T]` Two disjoint pairs determine the completion involution. Counting the cores with many free pairs bounds the odd-record layer by `11.017941·C_1` uniformly over split fields for pencils without small even captures, including the former 4–32-label gap.
