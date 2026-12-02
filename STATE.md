@@ -1,3 +1,13 @@
+## 2026-12-02 — A structured family hears only the rows its word reaches (round note §312, `o026zzzzzf`)
+
+**Result:**
+- `[P]` For locators `Q(x) f(x^M)` the pencil is a stack of Toeplitz blocks in `h_m = Σ w Q x^m`, by class mod `M`. A word `(x − x_0) A(x^M) x^c` is matched to the hole `x_0` and reaches one class. A pattern is bad for at most one parameter unless it is bad for all.
+- `[T]` On `μ_{128}`, `F_{65537}`, `M = 8`, `a = 9`: one reached row gives `4791`–`4842` bad parameters (all `5005` patterns less birthday collisions), two rows give none. One matched line is bad at its own hole only (`4835`), and the matched spaces of distinct holes meet in zero. A second fold makes all `35` antipodal patterns bad. The §304 carriers reach two rows, and their further supports are consistent with the rank-`2` random rate.
+
+**Next action:** prove the rank lemma for stacked Toeplitz pencils over every field, and the disjointness of matched spaces for distinct holes at scale `M ≤ 4096`; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+
+**Do not repeat:** reading the matched-filter disjointness on `μ_{128}` as a cap at rung `8193`; reading the second fold as a proof of the descent, which is §§215–216; reading the rank-`2` random rate over a small field as a structural count.
+
 ## 2026-12-02 — Past the odd shell, depth at most 2 is empty (round note §311, `o026zzzzze`)
 
 **Result:**
