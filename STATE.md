@@ -4,9 +4,9 @@
 - `[P]` A tangent `A + Bz + Cz^2` with `C` a unit, `v(B) ≥ 1` and `v(A) ≤ 2` has no root of depth `≥ 2` on `μ_{2^n}`. Any root on the circle has depth `1`.
 - `[T]` On orders `8`, `16`, `32` and `64`, a constant of depth `2` keeps depth exactly `2` at every deeper point.
 
-**Next action:** the chord lemma at depth `3` and deeper, where a constant term is deep enough for a legal tie; or prove the branch `σ ≤ ω(ρ)` cannot occur.
+**Next action:** bound the weighted share of bases whose constant term has depth at least `3`, the patterns that can keep a legal tie. The layer fits if the mean number of dark places per pattern is at most `1.56`, and if the doubles carry the whole mean that share is at most `0.78`. Or prove the branch `σ ≤ ω(ρ)` cannot occur.
 
-**Do not repeat:** reading the empty shells of depth `≥ 2`, or the odd shell, as a cap on the chord lemma at rung `8193`; reading two roots of one base, or one proportional jet, as a cap on the union of slopes at rung `8193`.
+**Do not repeat:** walking another empty shell, or depth `3` for its own sake, as the step that closes the chord lemma; reading the empty shells of depth `≥ 2`, or the odd shell, as a cap on the chord lemma at rung `8193`; reading two roots of one base, or one proportional jet, as a cap on the union of slopes at rung `8193`.
 
 ## 2026-12-02 — The odd shell is empty for a shallow tangent (round note §310, `o026zzzzzd`)
 
