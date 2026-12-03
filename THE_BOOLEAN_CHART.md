@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Johnson link (round note §324, `o026zzzzzr`) `[P]`+`[T]`:** two neighbours at distance `a` from a set are at distance at most `2a` from each other. The Delsarte optimum on `J(128, 61)` meets the link bound at distance `3`, with value `449570`, and is positive at every farther distance. A split family can use every legal intersection size. The prize is not proved.
 - **Fourier uniqueness (round note §323, `o026zzzzzq`) `[P]`+`[T]`:** a spectrum supported on the two locked sidebands is one dipole times a slow envelope. The first harmonic of the second difference has gain above `2^{34}` at order `2^{20}`. The prize is not proved.
 - **Near-CA core (round note §322, `o026zzzzzp`) `[P]`+`[T]`:** an affine line of near-CA sets has disjoint fibres outside a core of size at most `d−3`, so it has at most `⌊(n−d+3)/3⌋` members. A full non-degenerate annihilator has core at most `1`. At the prize a line contributes less than `10^{−30}` of the double share. The prize is not proved.
 - **Mixed deletion overlap (round note §321, `o026zzzzzo`) `[P]`+`[T]`:** four core moments recover the constant deletion, the reflection deletion, and the odd record. The weight with multiplicity `c(U)i(U)` is below `293.346557·C_1` over every split field. The prize is not proved.

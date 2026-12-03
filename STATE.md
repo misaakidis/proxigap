@@ -1,3 +1,10 @@
+## 2026-12-03 — The nearest neighbours meet the link bound (round note §324)
+
+- `[P]` Two sets at Johnson distance `a` from a third are at distance at most `2a`. That inclusion count is the triangle inequality of the scheme, and the Eberlein transform is built from it.
+- `[T]` On `J(128, 61)` the Delsarte optimum is positive at every distance `3` through `61`. The distance-`3` coordinate equals the link bound `449570`. Five `6`-subsets in an affine `4`-flat use every intersection size `0, 1, 2, 3`.
+- **Next action.** Bound the joint distribution of two neighbours, the Terwilliger data, or a property of the locators finer than their intersection sizes. The Delsarte mean `1.574` still stands against the allowance `1.560`.
+- **Do not repeat:** reading the link bound `T(i, 61, i, 67, 6)`, or a short list of intersection sizes, as the step from `1.574` to `1.560`. The optimum already meets the link bound at distance `3`, and a split family can use every size from `0` through `d − 3`.
+
 ## 2026-12-03 — Fourier uniqueness on a locked spectrum (round note §323)
 
 - `[P]` A transform supported on the classes `0` and `1` modulo `q`, with `ŝ(q s) = −c ŝ(q s + 1)`, is the transform of `(x − c)` times a function of `x^q`.

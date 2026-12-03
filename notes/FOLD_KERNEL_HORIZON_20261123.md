@@ -5470,5 +5470,16 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(3) What remains `[D]`.* Uniqueness recovers a word that is already locked. A second difference of size `ε` still leaves a first harmonic larger than `ε · 2^{34}`. The prize is not proved.
 
+**(rrrrr) The nearest neighbours meet the link bound `[P]`+`[T]`**
+(harness `experiments/o026zzzzzr_johnson_link.py`, about a second). Round note §324.
+
+*(1) The triangle `[P]`.* Two sets at Johnson distance `a` from a third are at distance at most `2a`. The Eberlein transform is built from that vanishing.
+
+*(2) The cap `[T]`.* On `J(128, 61)` the optimizing marginal is positive at every distance `3` through `61`, and the distance-`3` coordinate equals the link bound `449570`.
+
+*(3) The sizes `[T]`.* Five `6`-subsets of a `16`-set, in an affine flat of dimension `4`, use every intersection size `0, 1, 2, 3`.
+
+*(4) What remains `[D]`.* The link bound is saturated, so the `0.9%` is in the joint distribution of two neighbours. The prize is not proved.
+
 
 
