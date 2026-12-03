@@ -138,3 +138,12 @@ So Lemma 5 improves from `1.574` to **`1.129`**, inside the `1.560` of §5. The 
 What remains of (H2) is the higher layers of the inherited census. (H3) stays in the weighted form of §7, and (H1)
 is unchanged. Schrijver's three-point bound gives no usable gain (`0.005 %` at `J(32,15)`), so the improvement comes
 from the tensor algebra and the size of the prime. The prize is not proved.
+
+## 9. The conclusion is false: retraction `[X]` (2026-12-03)
+
+Round note §349 attacks rung 12287 at BLS12-381 (the orbit pencil, from the better.codes record). By rung
+monotonicity rung 8193 is unsafe, so the theorem's conclusion `ε_mca(C, 1/2 − 8193/N) ≤ 2^{−128}` is false, and at
+least one hypothesis fails. The attacking family is inherited comb structure at spacing 4096, with a product
+condition and a free record point `α ∈ F_r` outside the 2-power tower. It is not covered by the budget arithmetic
+of §5, which counts the clique layer and twisted records in `μ_{2L}` only. Lemmas 1–5 and the §8 bound on the
+layer-one doubles remain true as stated. The prize is not proved.

@@ -189,7 +189,96 @@ the Galois averaging of §348 allows at a 31-bit prime and level 256. The direct
 genuine solution among `1.6·10^7` root-of-unity hits. The census over `r` itself is the binding check, and it is
 running.
 
-## 7. Open, in order
+## 7. Cubic lines are Poncelet triangles, and they descend through the fold `[T]`, `[P]` steps
+
+Scratch `tensor/poncelet.py` and inline checks.
+
+**Poncelet `[T]`.** Three triples on one line of cubics are three fibres of a degree-3 map, i.e. three inscribed
+triangles of one g¹₃. Classically these are triangles inscribed in the circle and circumscribed about a fixed conic
+`D`, which is Poncelet's porism closing at 3. Checked: for all 36, 540 and 3276 configurations at `n = 16, 32, 64`,
+**all nine sides are tangent to one conic** (residual ≤ `3·10^{−16}`). The conic is an ellipse
+(9, 207, 1323) or a hyperbola (27, 333, 1953). In the ellipse case the map is a degree-3 Blaschke product, and the
+conic is its Blaschke ellipse, whose foci are the non-trivial zeros (Daepp–Gorkin–Mortini; Helman–Laurain–Garcia–
+Reznik, arXiv:2106.00715). In the hyperbola case the sides meet `D` outside the disk, the analogue of exterior
+Frégier points. Involutions are the degree-2 case: a 2-gon is a chord, and the conic degenerates to the Frégier
+point.
+
+**The two right triangles `[P]`.** Write a cubic as `f(Y) = f_e(Y²) + Y f_o(Y²)`, with `f_e = c_0 + c_2 Z` and
+`f_o = c_1 + c_3 Z`. A member of the pencil contains an antipodal pair iff `c_0c_3 − c_1c_2 = 0`. That is a quadratic
+condition on the pencil `≅ ℙ¹`, so every pencil has exactly two fold-degenerate members over `ℂ`. Geometrically
+they are the triangles with a diameter as a side, cut out by the two tangents from the centre to `D`, and they are
+right triangles (Thales). The census says that **the three torsion fibres of a sporadic cubic pencil always include
+both fold-degenerate members**. Two free torsion fibres never share a pencil.
+
+**Descent through the fold `[T]`.** Let `τ: ζ_n ↦ −ζ_n` (it negates the odd-exponent labels; its fixed field is
+`ℚ(ζ_{n/2})`), and let `h: x ↦ −x` be the half-turn. **Every configuration at `n = 16, 32, 64` is fixed triangle by
+triangle by `τ` or by `τ∘h`**:
+
+| `n` | new, `τ`-fixed | new, `τ∘h`-fixed | inherited (all labels even) |
+|---|---|---|---|
+| 16 | 20 | 16 | 0 |
+| 32 | 344 | 160 | 36 |
+| 64 | 1904 | 832 | 540 |
+
+So the odd labels, or the even labels, of each triangle come in antipodal pairs, and these collapse under
+`x ↦ x²`. A `τ`-stable line of cubics is defined over `ℚ(ζ_{n/2})`, and a `τ∘h`-stable one over the same field after
+the twist `Y ↦ −Y`. **Every sporadic pencil at level `n` descends to level `n/2`.** Iterating stops at the horizon,
+consistent with the 50 types being complete by `n = 32`.
+
+The propagation step is `[P]`: if `τ` fixes two triangles of a line, it fixes the line, so it maps the third
+triangle to a disjoint torsion triangle on the same line, and capacity 3 forces `τ(T_3) = T_3`. Why two triangles
+are always fixed is open. The parity patterns up to a one-step rotation are `(0,0;0)` (inherited), `(0,2;0)` and
+`(1,1;3)` (odd labels in the two right triangles; in the free one).
+
+**This also explains the mixed capacity 2.** A mixed triangle `\{x, x′, κ\}` (one odd label) is invariant under
+neither `τ` nor `τ∘h` unless `x′ = −x`, so three mixed fibres cannot descend.
+
+**Literature found.** There is no classification of Poncelet triangles with vertices in a regular polygon. The
+closest are the Blaschke–Poncelet correspondence above and the classification of products of sines at rational
+angles: Myerson, *Rational products of sines of rational angles*, Aequationes Math. 45 (1993), with corrections by
+Luk–Cheung, as cited in arXiv:2610.22970.
+
+## 8. The start of the descent: the ρ-lemma and what it reduces to
+
+**Notation.** `τ: ζ_n ↦ −ζ_n` fixes the even labels and negates the odd ones. `g = τ∘h` fixes the odd labels and
+negates the even ones. For a triangle `T` write `E_T` and `O_T` for its even and odd labels. Put
+`R_S(Y) = ∏_{x∈S}(Y − x)/(Y + x)`; note that `R_{\{x,−x\}} = 1`. `T` is `τ`-fixed iff `O_T` is empty or an antipodal
+pair, and `g`-fixed iff `E_T` is.
+
+**ρ-lemma `[P]`.** Let `T_1, T_2, T_3` be torsion triangles on one line of cubics in characteristic 0, and
+`φ = f_1/f_2`. Then `ρ = φ/φ^τ = R_{O_1}/R_{O_2}`: the even factors cancel, and so do internal antipodal pairs.
+For even `y`, `φ^τ(y) = τ(φ(y))`, so **all even labels of `T_3` lie in one fibre of `R_{O_1}/R_{O_2}`**, the fibre
+over `t_3/τ(t_3)`. With `g` in place of `τ`, **all odd labels of `T_3` lie in one fibre of `R_{E_1}/R_{E_2}`**.
+Checked numerically on all 108, 1620 and 9828 fibre conditions at `n = 16, 32, 64`.
+
+**Counting `[P]`, insufficient.** A fibre of a degree-`d` map has at most `d` points, and
+`deg R_{O_i}/R_{O_j} = o′_i + o′_j` (odd labels outside internal pairs). This gives combinatorial constraints. Of
+the 52 parity-type combinations that satisfy them, 23 are all `τ`-fixed or all `g`-fixed, and 29 are not.
+
+**Tight degree 2 gives reflections `[P]`.** When a constraint is tight in degree 2, the fibre is swapped by the deck
+involution, which is a reflection:
+
+- `O′_i = \{p\}, O′_j = \{q\}` gives `Y ↦ −pq/Y`;
+- `O′_i = \{p, p′\}, O′_j = ∅` gives `Y ↦ pp′/Y`.
+
+Each such fibre gives a product relation. Example: if every triangle is (1 even, 2 odd, no antipodal pair), then
+`o_k o′_k = −e_i e_j`, all products equal `−e_1e_2e_3`, the line lies in a product plane, and the rest is exactly
+equation `B` of §3 with the parities swapped (a one-step rotation turns this type into the mixed fibres).
+
+**What remains `[C]`.** The non-fixed types reduce, through these reflections, to product-plane equations of the
+same kind as `B`. Their torsion solutions are known to be common-root only at `L ≤ 128` (direct search). The step
+from finitely many levels to all levels should follow from the pairing structure:
+
+- every torsion solution at 2-power level is a matching of the equation's signed monomials;
+- a matching is a linear congruence system `Ax ≡ b (mod L)` with `b` built from small constants and `L/2`;
+- its solvability and its non-coincidence are fixed for all `L ≥ 2^{k_0}`, with `k_0` bounded by the 2-adic
+  valuations of the elementary divisors of `A`.
+
+So a search up to `2^{k_0}` proves the statement for all levels, once `k_0` is computed. A Hadamard bound on `A`
+gives only `k_0 ≤ 15`, so the actual Smith forms of the matchings are needed. Enumerating the matchings of `B`'s
+30 monomials with constraint propagation is the next computation.
+
+## 9. Open, in order
 
 1. Carry the fold reduction of §4 to the horizon explicitly, and check that it ends in mirror or orthocentre
    configurations at level `n/2`.

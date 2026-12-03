@@ -1,3 +1,10 @@
+## 2026-12-03 — The orbit pencil attacks rung 12287; answer point 8193 retracted (round note §349)
+
+- `[P]` Over `N = k/M + 2` fibre labels with a fixed product, the line `f_2 = −R/(z−α)`, `f_1 = R·V_{U_0}(z)/(z(z−α))` is bad at `γ(U) = ΔV_U(α)/α` with agreement `k + 3M − 1`. The core, the product and the free root `α` are the three blocks. Taken from the better.codes `OrbitPencil` record.
+- `[P]+[T]` At BLS12-381, `M = 4096`: averaging over `α` gives more than `r·2^{−128}` distinct bad challenges at rung 12287, so `δ* ≤ 0.488282` and **`a* = 8193` is retracted `[X]`**. Rates 1/4 and 1/8 also reach 12287; rate 1/16 reaches 6143. Exact checks at `n = 256, 512`.
+- **Do not** cite safety at 8193, the CONDITIONAL_SAFETY theorem, or the Nyquist answer-point reading as live.
+- **Next action.** Re-derive the safe side with off-tower records (a free pole `α ∈ F_r`), starting from the `(256, 3)` cell. Look for a fourth cheap block, and find the first rung above 12287 where a census bound can hold.
+
 ## 2026-12-03 — Galois averaging over the primes above r (round note §348)
 
 - `[P]` Power maps permute the configurations and the primes above `r`, so the embedding drops out: accidents at the prize prime equal the average of `#\{𝔓 | r : 𝔓 | α_C\}`, at most `log|Norm α_C| / log r` per power-map orbit.

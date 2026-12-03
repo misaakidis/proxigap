@@ -57,3 +57,10 @@ the field: the census at spacing `2^{s*}`, about `C(128, 63)`, fits under `ε*|F
   the pair-free layer, where no comb structure exists at spacing 2.
 
 The prize is not proved.
+
+## Correction `[X]` (2026-12-03)
+
+The reading "the answer point `a* = 2^{s*} + 1` is a Nyquist rate" is retracted. The lemma itself stands: it is
+about **full** comb families. Round note §349 gives a partial comb family (fixed product of labels) on a line with a
+free pole `α ∉ μ_n`. It survives to `a = 3M − 1`, beyond `2M + 1`, because the product condition and the challenge
+each pay one block. At BLS12-381 it attacks rung 12287 at spacing 4096.
