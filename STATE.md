@@ -1,3 +1,9 @@
+## 2026-12-03 — Singleton selection with arbitrary forced labels (round note §328)
+
+- `[P]` The singleton labels determine the product-law reflection through an odd coefficient modulo 64. The remaining choices are whole pairs and admit an exact binomial count with arbitrary forced labels.
+- `[P]+[T]` The integer group algebra counts supports and the Boolean group algebra gives the exact distinct sums within each singleton fiber. Both agree with enumeration at the horizon.
+- **Next action.** Count the joint support-sum and allowed-twist images of the middle-range singleton fibers. The other thin families and safety at 8193 remain open.
+
 ## 2026-12-03 — Product-selector rotation (round note §327)
 
 - `[P]` A parity-class rotation shifts the profile by its translation and the product-selected record by an even multiple of it. The odd relative multiplier gives a bijection to the fixed-reflection profile on rotation-invariant record cosets.

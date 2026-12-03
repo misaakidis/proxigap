@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Singleton selection with forced labels (round note §328, `o026zzzzzv`) `[P]`+`[T]`:** singleton labels determine the product-law reflection. Integer coefficients count supports with arbitrary forced labels, and Boolean coefficients count their distinct sums in each fiber. The prize is not proved.
 - **Product record rotation (round note §327, `o026zzzzzu`) `[P]`+`[T]`:** rotating one label class transports the selected empty-pair profile to a fixed reflection on invariant families. The pure pinned product pencil has exact mean weight `977262/3175`. The prize is not proved.
 - **Opposite-reflection overlap (round note §326, `o026zzzzzt`) `[P]`+`[T]`:** four-cycles give the common-charge histogram and allow more exceptions outside the middle empty-pair range. The covered states and the 14/14 class together give fewer than `11.199525·C_1` labels. The prize is not proved.
 - **Joint ordinary charge (round note §325, `o026zzzzzs`) `[P]`+`[T]`:** track the pinned mate and charge through ordinary cores even with one exceptional deletion. The zero-or-one class and the 14/14 compressed class together give fewer than `11.176913·C_1` labels. The prize is not proved.
