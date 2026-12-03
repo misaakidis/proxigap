@@ -1,3 +1,9 @@
+## 2026-12-03 — Subfield trace inequalities for mixed-pair incidence (round note §338)
+
+- `[P]` Conditional mean squares retain cyclic autocorrelations. The first norm bound is `(S²−2C²)^32`, followed by the same inequality on the dyadic tower.
+- `[P]+[T]` These bounds eliminate 234,528 of the §336 residuals, leaving 99,156 scalar checks, all passing.
+- **Next action.** Extend these arithmetic inequalities to larger core constraints, where the middle-range support tally is still open.
+
 ## 2026-12-03 — Projective closure and the dyadic chord law (round note §337)
 
 - `[P]` Mixed-pair incidence is a chart-invariant cross-ratio comparison. At the prime above 2, unequal chord-product valuations give the determinant valuation exactly. Ties in every ordering require the two dyadic distance matrices to match.

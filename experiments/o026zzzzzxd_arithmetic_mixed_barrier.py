@@ -81,6 +81,25 @@ def arithmetic_test(order, coordinates, roots, prime):
     return (pow(a, order, prime) + pow(b, order, prime)) % prime == 0
 
 
+def cyclotomic_data(coordinates, order, terms, expansions):
+    coefficients = Counter()
+    binary = []
+    for offset, group in enumerate(terms, 1):
+        mask = 0
+        for row, sign in group:
+            exponent = offset + 2 * sum(a * b for a, b in zip(row, coordinates))
+            index = exponent % order
+            mask ^= expansions[index]
+            coefficients[index] += sign if (exponent // order) % 2 == 0 else -sign
+        binary.append(mask)
+
+    def depth(mask):
+        return (mask & -mask).bit_length() - 1 if mask else order
+
+    uniform_depth = max(4, min(depth(binary[0] ^ binary[1]), depth(binary[1]) + 2))
+    return coefficients, uniform_depth
+
+
 def test_horizon(terms, relations):
     order, prime = 8, 17
     roots = [pow(3, 2 * j, prime) for j in range(order)]
@@ -121,18 +140,7 @@ def test_prize(terms, relations):
         if trace_energy <= 16:
             continue
         high_energy += 1
-        bits = []
-        for offset, group in enumerate(terms, 1):
-            mask = 0
-            for row, _ in group:
-                exponent = offset + 2 * sum(a * b for a, b in zip(row, coordinates))
-                mask ^= expansions[exponent % order]
-            bits.append(mask)
-
-        def depth(mask):
-            return (mask & -mask).bit_length() - 1 if mask else order
-
-        uniform_depth = max(4, min(depth(bits[0] ^ bits[1]), depth(bits[1]) + 2))
+        _, uniform_depth = cyclotomic_data(coordinates, order, terms, expansions)
         if trace_energy**64 < prime << uniform_depth:
             excluded += 1
             continue

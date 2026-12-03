@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Subfield trace inequalities (round note §338, `o026zzzzzxf`) `[P]`+`[T]`:** retained autocorrelations tighten the cyclotomic norm bound at every dyadic level. Only 99,156 normalized triples still need scalar checks, which all pass. The prize is not proved.
 - **Cross-ratio closure and dyadic chords (round note §337, `o026zzzzzxe`) `[P]`+`[T]`:** projective closure is the ratio of two chord products. Dyadic distances give the exact ramified valuation off the tied distance matrices and rule out 25,047 above-energy configurations. The prize is not proved.
 - **Cyclotomic norm cut (round note §336, `o026zzzzzxd`) `[P]`+`[T]`:** trace energy and ramification rule out modular collinearity for all but 333,684 of 128,024,001 normalized mixed triples. Exact checks eliminate the remainder at the prize prime. The prize is not proved.
 - **Least biharmonic action (round note §335, `o026zzzzzxc`) `[P]`+`[T]`:** two observed reflection values determine the minimum-energy Green response and a bound on the remaining selected peak. The signed cross term matters. The prize is not proved.
