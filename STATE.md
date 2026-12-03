@@ -1,3 +1,9 @@
+## 2026-12-03 — Least biharmonic action with observed reflections (round note §335)
+
+- `[P]` Green responses have an exact signed cross term. The least-action profile constrained at observed reflections is their unique linear combination.
+- `[P]+[T]` Conditioning on two observations and an energy bound certifies a selected count below 22 in a 128-label fixture. The unconditioned bound still permits 25.
+- **Next action.** Obtain uniform energy bounds and observations for the actual middle-range families. Safety at 8193 remains open.
+
 ## 2026-12-03 — Product-selector defect charge under forcing (round note §334)
 
 - `[P]` The two relative phase multipliers for a product record are odd. On phase pairs in `U × V` a defect location is selected at most `min(|U|,|V|)` times.

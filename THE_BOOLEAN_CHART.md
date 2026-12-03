@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Least biharmonic action (round note §335, `o026zzzzzxc`) `[P]`+`[T]`:** two observed reflection values determine the minimum-energy Green response and a bound on the remaining selected peak. The signed cross term matters. The prize is not proved.
 - **Defect charge under forcing (round note §334, `o026zzzzzxb`) `[P]`+`[T]`:** odd relative phase coefficients bound the selector's multiplicity on the defect sumset even after forced labels filter the rotations. The prize is not proved.
 - **Biharmonic reflection profile (round note §333, `o026zzzzzxa`) `[P]`+`[T]`:** the fine profile is bilinear in the two symmetry defects. A cyclic quartic Green function gives exact bounds from the coset mean or a profile value. The prize is not proved.
 - **Balanced deletion recovery (round note §332, `o026zzzzzz`) `[P]`+`[T]`:** equal numbers of constant and reflection deletions recover both evaluation supports. Six of each pay only the ordinary-charge deficit. The new mixed range fits under the reference allowance with the completed reflection tree. The prize is not proved.
