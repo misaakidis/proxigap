@@ -1,3 +1,10 @@
+## 2026-12-03 — The three-block conjecture at the label horizon (round note §350)
+
+- `[D]` Block accounting: the rung is `M·b − 1`, with core and pole free, the product at `log₂ L` bits and each top coefficient at `log₂|F|` bits; palindromic families buy two blocks per paid coefficient at half the entropy.
+- `[T]` At `L = 16` (label rung = full rung after dividing out the core), the orbit pencil gives 504 at rung 2 and 0 at rung 3. Random, rational, constructive and hill-climbing searches stay at the generic count, and the one excess (21, reflection pool) is the two-block pencil.
+- `[C]` Conjecture: `a* = 12288` at BLS12-381 (rates 1/2–1/8), `6144` at 1/16.
+- **Next action.** Prove the pole-aware heard-rows lemma (a family bad at rung `a` pays `⌈(a+1)/M⌉ − 3` field-valued conditions) and redo the safety budget at 12288.
+
 ## 2026-12-03 — The orbit pencil attacks rung 12287; answer point 8193 retracted (round note §349)
 
 - `[P]` Over `N = k/M + 2` fibre labels with a fixed product, the line `f_2 = −R/(z−α)`, `f_1 = R·V_{U_0}(z)/(z(z−α))` is bad at `γ(U) = ΔV_U(α)/α` with agreement `k + 3M − 1`. The core, the product and the free root `α` are the three blocks. Taken from the better.codes `OrbitPencil` record.
