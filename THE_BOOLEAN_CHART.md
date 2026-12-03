@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Parity-resolved chord Euler product (round note §359, `o026zzzzzy01`) `[P]`+`[T]`:** parity retains the challenge normalization across fixed orientations. A two-chord fourth-moment bound excludes new coincidences of products up to sign through four moving factors. The prize is not proved.
 - **Line arrangement for moving chords (round note §358, `o026zzzzzy00`) `[P]`+`[T]`:** each selection gives a line with reciprocal-product slope and sum-over-product intercept. The lines remain distinct at the prize prime through 32 moves. The prize is not proved.
 - **Cyclotomic slope of one occupancy exchange (round note §357, `o026zzzzzzxz`) `[P]`+`[T]`:** phase-corrected Galois relabeling preserves signed record weights. At level 256, 33 slope models suffice up to inversion, and slope five has an exact local transfer. The prize is not proved.
 - **Nine-state signed record transfer (round note §356, `o026zzzzzzxy`) `[P]`+`[T]`:** for the multiplier `1+ζ+ζ⁻¹`, pairing coefficients from opposite ends yields exact weighted counts across the dyadic tower. Sparse equality transfers at the prize prime. The prize is not proved.
