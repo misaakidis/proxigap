@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Line arrangement for moving chords (round note §358, `o026zzzzzy00`) `[P]`+`[T]`:** each selection gives a line with reciprocal-product slope and sum-over-product intercept. The lines remain distinct at the prize prime through 32 moves. The prize is not proved.
 - **Cyclotomic slope of one occupancy exchange (round note §357, `o026zzzzzzxz`) `[P]`+`[T]`:** phase-corrected Galois relabeling preserves signed record weights. At level 256, 33 slope models suffice up to inversion, and slope five has an exact local transfer. The prize is not proved.
 - **Nine-state signed record transfer (round note §356, `o026zzzzzzxy`) `[P]`+`[T]`:** for the multiplier `1+ζ+ζ⁻¹`, pairing coefficients from opposite ends yields exact weighted counts across the dyadic tower. Sparse equality transfers at the prize prime. The prize is not proved.
 - **Half-size signed mirror record (round note §355, `o026zzzzzzxx`) `[P]`+`[T]`:** reflection determines the odd half from the even half, and real multiplication acts there by `BA−C bar(A)`. At the split prime the relative norm merges both signs. The prize is not proved.
