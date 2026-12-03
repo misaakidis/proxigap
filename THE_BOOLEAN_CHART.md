@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Torsion fibre pole budget (round note §341, `o026zzzzzzxi`) `[P]`+`[T]`:** endpoint orders bound the rotation-collision square sum. Full torsion fibres with endpoint orders summing above the degree force a power map up to output coordinates. The prize is not proved.
 - **CA puncture cover (round note §340, `o026zzzzzzxh`) `[P]`+`[T]`:** one joint agreement set containing all joint witnesses gives an exact union of punctured CA sets for MCA. Detached slopes have binomial multiplicity. The prize is not proved.
 - **Final phase norm (round note §339, `o026zzzzzxg`) `[P]`+`[T]`:** the final quadratic norm gives a signed interference loss. Two rational inequalities reduce the scalar remainder to 34,152 triples, which all pass. The prize is not proved.
 - **Subfield trace inequalities (round note §338, `o026zzzzzxf`) `[P]`+`[T]`:** retained autocorrelations tighten the cyclotomic norm bound at every dyadic level. Only 99,156 normalized triples still need scalar checks, which all pass. The prize is not proved.

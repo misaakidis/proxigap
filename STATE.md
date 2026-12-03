@@ -1,3 +1,9 @@
+## 2026-12-03 — Torsion fibre collisions and endpoint poles (round note §341)
+
+- `[P]` The endpoint local degrees give an exact intersection budget for coincidences with a rotation, with an extra resonant deduction when the corresponding leading term cancels.
+- `[P]+[T]` Full torsion fibres with endpoint degrees summing above the map degree force a power map up to an output change of coordinates. The mirror sits at equality. The complex reciprocal pole has an exact chord energy.
+- **Next action.** Determine the endpoint orders of the pencil fibre functions on the remaining families and use the partial full-fibre inequality. Safety at 8193 remains open.
+
 ## 2026-12-03 — Exact punctured CA cover (round note §340)
 
 - `[P]` When one joint agreement set contains all joint witnesses, puncturing it in just enough places gives an exact CA union for the MCA set at the same agreement size.
