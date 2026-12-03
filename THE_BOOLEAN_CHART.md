@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Pole-aware heard rows (round note §351, `o026zzzzzzxt`) `[P]`+`[T]`:** for orbit-type lines (simple poles, low polynomial parts, core reduction) every family bad at rung `a` pays `⌈(a+1)/M⌉ − 3` field-valued conditions, so §349's three blocks are all that is free in this class. The prize is not proved.
 - **Three blocks (round note §350, `o026zzzzzzxs`) `[D]`+`[T]`+`[C]`:** the rung is `M·b − 1`, with blocks priced as core and pole free, product `log₂ L` bits and coefficients `log₂|F|` bits. At the label horizon no construction buys a fourth block; the conjectured answer point is `a* = 12288`. The prize is not proved.
 - **Orbit pencil (round note §349, `o026zzzzzzxr`) `[P]`+`[T]`:** a line with a free pole `α` off the tower, `f_2 = −R/(z−α)`, attacks rung `3M − 1` with one product condition. At BLS12-381 (`M = 4096`) rung 12287 is attacked, so the answer point 8193 is retracted `[X]` and `δ* ≤ 0.488282`. The prize is not proved.
 - **Galois averaging (round note §348, `o026zzzzzzxp`) `[P]`+`[T]`:** for any power-map-invariant family, every prime above `r` sees the same accidents, bounded by the orbit norms. This gives exactness up to level 128, at most one accident per orbit at 256 and a `1.33 %` density above. Births need the norms themselves. The prize is not proved.

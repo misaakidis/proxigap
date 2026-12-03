@@ -1,3 +1,9 @@
+## 2026-12-03 — Pole-aware heard-rows lemma for orbit-type lines (round note §351)
+
+- `[P]` Residue formula: `D_j(U, 1/(Y−β)) = −β^j/V_U(β)`, `D_j(U, 1/Y) = −[j=0]/V_U(0)`, `D_j(U, Y^m) = h_{m+j−N+1}(U)`. The bad set is the preimage of a fixed determinantal set under the invariant map `U ↦ (x_0, x_β, h_s, …)`, where only the product invariant `x_0` is torsion-valued.
+- `[P]` Lines with simple poles `P` and polynomial parts of degree `≤ k′` need `|P| ≥ b′ − 1` poles to have two challenges at label rung `b′`, and bad `U` pay `≥ b′ − 2` field-valued conditions per product class. The core reduction is exact (full rung `M(b′+1) − 1` ↔ label rung `b′`), so orbit-type families pay `⌈(a+1)/M⌉ − 3`. `[T]` Constructive checks at `L = 16`.
+- **Next action.** (1) Extend the dimension count to higher-order poles and polynomial parts (where palindromic families live). (2) Prove the counting step: multiplicative independence of `V_U(β)` on subsets of `μ_L` up to dihedral symmetry. (3) Polyphase rank `> 1` via §312.
+
 ## 2026-12-03 — The three-block conjecture at the label horizon (round note §350)
 
 - `[D]` Block accounting: the rung is `M·b − 1`, with core and pole free, the product at `log₂ L` bits and each top coefficient at `log₂|F|` bits; palindromic families buy two blocks per paid coefficient at half the entropy.
