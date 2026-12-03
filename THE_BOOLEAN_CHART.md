@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Half-size signed mirror record (round note §355, `o026zzzzzzxx`) `[P]`+`[T]`:** reflection determines the odd half from the even half, and real multiplication acts there by `BA−C bar(A)`. At the split prime the relative norm merges both signs. The prize is not proved.
 - **Two mirror replacements (round note §354, `o026zzzzzzxw`) `[P]`+`[T]`:** a competing pair collides for at most one fixed sum. At the prize prime more than 98.75% of fixed orientations in the fixture separate all 684 options. The prize is not proved.
 - **One mirror replacement (round note §353, `o026zzzzzzxv`) `[P]`+`[T]`:** the challenge is a fractional linear function of the replacement dipole. It is injective with a nonzero fixed mirror sum and constant with none. Two moving pairs give a product-fibre equation. The prize is not proved.
 - **Real-subfield norm for mirror sheets (round note §352, `o026zzzzzzxu`) `[P]`+`[T]`:** a common cyclotomic factor puts the signed mirror sums in the real subfield. At the prize prime this excludes additional collisions within a pinned skeleton with fixed antipodal choices. The prize is not proved.
