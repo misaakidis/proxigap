@@ -1,3 +1,9 @@
+## 2026-12-03 — Projective closure and the dyadic chord law (round note §337)
+
+- `[P]` Mixed-pair incidence is a chart-invariant cross-ratio comparison. At the prime above 2, unequal chord-product valuations give the determinant valuation exactly. Ties in every ordering require the two dyadic distance matrices to match.
+- `[P]+[T]` The distance-based norm cut excludes 25,047 above-energy triples, recovering most of the ramified exclusions of §336. This is a local incidence result.
+- **Next action.** Extend the projective and ramified constraints to larger cores in the outstanding middle-range families. Safety at 8193 remains open.
+
 ## 2026-12-03 — Cyclotomic trace energy and modular incidence (round note §336)
 
 - `[P]` Trace energy and a uniform ramified norm factor rule out mixed non-reflection triples of energy at most 16. Higher energy requires two independent exponent collisions.
