@@ -1,3 +1,9 @@
+## 2026-12-03 — Complement identity for forced phases (round note §344)
+
+- `[P]` The record bias is exactly the centered score on excluded phase pairs times the product of the excluded-to-retained ratios.
+- `[P]+[T]` Forcing in reference-zero cosets bounds the exclusions by forced-label and defect counts. Forcing in a reference-hole coset can leave only a few phases. One-phase exclusions on the 128-label fixture give biases `+36/49` and `-12/49`.
+- **Next action.** Count the diffuse and localized rotation families in the remaining middle range. Safety at 8193 remains open.
+
 ## 2026-12-03 — Fold detail correlation of the product record (round note §343)
 
 - `[P]` Selector bias is the scale-by-scale correlation of the profile detail with the negacyclic product of the two phase details.
