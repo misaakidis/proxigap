@@ -1,3 +1,9 @@
+## 2026-12-03 — Product-selector rotation (round note §327)
+
+- `[P]` A parity-class rotation shifts the profile by its translation and the product-selected record by an even multiple of it. The odd relative multiplier gives a bijection to the fixed-reflection profile on rotation-invariant record cosets.
+- `[P]+[T]` The pure pinned product pencil has exact mean empty-pair weight `977262/3175`. The full rotation law requires a free parity class, with a subgroup version for constraints preserved by some rotations.
+- **Next action.** Control the middle-range supports of §326 when forced labels break the product-law rotations or the record follows a different law. Safety at 8193 remains open.
+
 ## 2026-12-03 — Opposite-reflection overlap and variable deletion budgets (round note §326)
 
 - `[P]+[T]` Pairing the two reflections with opposite parameters makes a disjoint four-cycle histogram. Their shared charge saves more than `0.002386·C_1`.
