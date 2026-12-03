@@ -1,3 +1,9 @@
+## 2026-12-03 — Final phase norm for mixed-pair incidence (round note §339)
+
+- `[P]` The quadratic norm is a two-term interference law. A direct relative trace and a weighted Cauchy bound retain phase loss uniformly over the odd pivot.
+- `[P]+[T]` The two bounds eliminate 65,004 of the 99,156 residual triples of §338. All 34,152 remaining scalar tests pass at the prize prime.
+- **Next action.** Use a related arithmetic certificate on larger core constraints or obtain the missing joint bound for the middle-range families. Safety at 8193 remains open.
+
 ## 2026-12-03 — Subfield trace inequalities for mixed-pair incidence (round note §338)
 
 - `[P]` Conditional mean squares retain cyclic autocorrelations. The first norm bound is `(S²−2C²)^32`, followed by the same inequality on the dyadic tower.

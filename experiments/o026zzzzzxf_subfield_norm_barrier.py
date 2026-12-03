@@ -66,6 +66,18 @@ def test_calibration():
     assert norm(trace) == (5**2 - 2 * 2**2)**2
 
 
+def subfield_bound(coefficients, trace_energy, target):
+    bound = trace_energy**64
+    for level in range(3, 8):
+        trace = projected_energy(coefficients, 256 >> level)
+        if not any(trace[1::2]):
+            continue  # This energy already belongs to the preceding field.
+        bound = norm(trace) ** (128 >> level)
+        if bound < target:
+            return bound, level
+    return bound, None
+
+
 def test_prize():
     order, prime = 128, PRIZE_PRIME
     terms, relations = collision_forms()
@@ -83,13 +95,9 @@ def test_prize():
         target = prime << depth
         if trace_energy**64 < target:
             continue
-        for level in range(3, 8):
-            trace = projected_energy(coefficients, 256 >> level)
-            if not any(trace[1::2]):
-                continue  # This energy already belongs to the preceding field.
-            if norm(trace) ** (128 >> level) < target:
-                excluded[level] += 1
-                break
+        _, level = subfield_bound(coefficients, trace_energy, target)
+        if level is not None:
+            excluded[level] += 1
         else:
             checked += 1
             assert not arithmetic_test(order, coordinates, roots, prime)
