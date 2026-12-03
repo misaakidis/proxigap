@@ -1,3 +1,9 @@
+## 2026-12-03 — Exact punctured CA cover (round note §340)
+
+- `[P]` When one joint agreement set contains all joint witnesses, puncturing it in just enough places gives an exact CA union for the MCA set at the same agreement size.
+- `[P]+[T]` Detached slopes have binomial multiplicity in that cover. At 8193 with a common set of exactly the threshold size, the cost is less than 65. One- and two-puncture horizons pass.
+- **Next action.** Bound CA on the needed punctured domains and extend the cover to pencils with dispersed joint supports. Safety at 8193 remains open.
+
 ## 2026-12-03 — Final phase norm for mixed-pair incidence (round note §339)
 
 - `[P]` The quadratic norm is a two-term interference law. A direct relative trace and a weighted Cauchy bound retain phase loss uniformly over the odd pivot.
