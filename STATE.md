@@ -1,3 +1,9 @@
+## 2026-12-03 — Product-selector defect charge under forcing (round note §334)
+
+- `[P]` The two relative phase multipliers for a product record are odd. On phase pairs in `U × V` a defect location is selected at most `min(|U|,|V|)` times.
+- `[P]+[T]` The positive fine charge is bounded by the defect convolution mass on the selected coset times that multiplicity. A forced 128-label fixture agrees exactly with the phase formula.
+- **Next action.** Cover or weight the actual middle-range representations by these phase families and deal with their coarse profiles. Safety at 8193 remains open.
+
 ## 2026-12-03 — Cyclic biharmonic profile and symmetry defects (round note §333)
 
 - `[P]` The biharmonic source of the reflection profile is `(La)*(Lb)`. Variation within a subgroup coset is the convolution of the two fine masks.
