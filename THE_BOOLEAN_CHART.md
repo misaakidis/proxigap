@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Affine locator quotient (round note §361, `o026zzzzzy02`) `[P]`+`[T]`:** clearing the denominator puts the pole and leading-coefficient tests in one quotient. Two generic poles preserve collinearity, and the common core bounds a split locator line by 63 at `L=256,T=131`. The prize is not proved.
 - **Parity-resolved chord Euler product (round note §359, `o026zzzzzy01`) `[P]`+`[T]`:** parity retains the challenge normalization across fixed orientations. A two-chord fourth-moment bound excludes new coincidences of products up to sign through four moving factors. The prize is not proved.
 - **Line arrangement for moving chords (round note §358, `o026zzzzzy00`) `[P]`+`[T]`:** each selection gives a line with reciprocal-product slope and sum-over-product intercept. The lines remain distinct at the prize prime through 32 moves. The prize is not proved.
 - **Cyclotomic slope of one occupancy exchange (round note §357, `o026zzzzzzxz`) `[P]`+`[T]`:** phase-corrected Galois relabeling preserves signed record weights. At level 256, 33 slope models suffice up to inversion, and slope five has an exact local transfer. The prize is not proved.
