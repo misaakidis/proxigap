@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Two-reflection correlation plane (round note §331, `o026zzzzzy`) `[P]`+`[T]`:** Bessel bounds the two centered empty-pair counts in an autocorrelation ellipse. Four occupancy cells and a residue coefficient retain the exact binary constraints and product record. The prize is not proved.
 - **Reflection forest overlap (round note §330, `o026zzzzzx`) `[P]`+`[T]`:** translation orders give alternating cycles at five scales. The shared charge permits 22 or 19 exceptions at 26 empty pairs, with the covered classes below `11.199931·C_1`. The prize is not proved.
 - **Joint support and twist images (round note §329, `o026zzzzzw`) `[P]`+`[T]`:** Boolean coefficients preserve compatibility of the support and twist. The product tag has a reciprocal complement symmetry. The prize is not proved.
 - **Singleton selection with forced labels (round note §328, `o026zzzzzv`) `[P]`+`[T]`:** singleton labels determine the product-law reflection. Integer coefficients count supports with arbitrary forced labels, and Boolean coefficients count their distinct sums in each fiber. The prize is not proved.

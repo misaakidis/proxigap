@@ -1,3 +1,9 @@
+## 2026-12-03 — Two-reflection correlation plane and integer refinement (round note §331)
+
+- `[P]` The sum and difference of two centered reflection profiles are orthogonal. Their norms, hence the Bessel ellipse, are fixed by the translation autocorrelation of the stationary holes.
+- `[P]+[T]` Four occupancy cells retain the exact binary count. The exponent residue filters the product-selected record on the same conditional family.
+- **Next action.** Bound the conditional coefficients over the relevant stationary sets in the middle-range families. Safety at 8193 remains open.
+
 ## 2026-12-03 — Reflection forest overlap at five scales (round note §330)
 
 - `[P]+[T]` The composition of two reflections gives the cycle length in the joint histogram. A forest of these overlaps deducts more than `0.003917·C_1` from the uncoupled charge.
