@@ -1,3 +1,9 @@
+## 2026-12-03 — Opposite-reflection overlap and variable deletion budgets (round note §326)
+
+- `[P]+[T]` Pairing the two reflections with opposite parameters makes a disjoint four-cycle histogram. Their shared charge saves more than `0.002386·C_1`.
+- `[P]+[T]` The new joint bound with the 14/14 compressed class is `11.199525·C_1`. It covers every uncompressed support with at most 16 or at least 27 empty pairs, and the intermediate budgets of §326.
+- **Next action.** Control supports with 17–26 empty pairs and an exceptional count above the state budget, using the shared moment and representation constraints. Safety at 8193 remains open.
+
 ## 2026-12-03 — Joint ordinary charge with one exception (round note §325)
 
 - `[P]+[T]` The pinned-mate state and the capped core maximum improve the all-ordinary bound to `10.940837·C_1`.

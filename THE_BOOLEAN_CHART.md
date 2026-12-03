@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Opposite-reflection overlap (round note §326, `o026zzzzzt`) `[P]`+`[T]`:** four-cycles give the common-charge histogram and allow more exceptions outside the middle empty-pair range. The covered states and the 14/14 class together give fewer than `11.199525·C_1` labels. The prize is not proved.
 - **Joint ordinary charge (round note §325, `o026zzzzzs`) `[P]`+`[T]`:** track the pinned mate and charge through ordinary cores even with one exceptional deletion. The zero-or-one class and the 14/14 compressed class together give fewer than `11.176913·C_1` labels. The prize is not proved.
 - **Pinned pair and Johnson positivity (round note §324, `o026zzzzzr`) `[P]`+`[T]`:** the pin and the evaluation-family distance improve the 14/14 label bound to `0.025439·C_1`. Either cutoff can be lowered to 13 while the covered classes fit the reference allowance. The prize is not proved.
 - **Fixed-size orbit count (round note §323, `o026zzzzzq`) `[P]`+`[T]`:** count only admissible orbit occupancies and retain the sum and product jointly. Supports with at least 14 exceptional deletions of either type give fewer than `0.054833·C_1` distinct labels. The prize is not proved.
