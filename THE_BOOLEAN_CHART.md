@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Coupled phase tensor (round note §345, `o026zzzzzzxm`) `[P]`+`[T]`:** the selector sees the coarse and checkerboard components of a joint phase field. The checkerboard energy bounds bias that can be invisible to the marginals. The prize is not proved.
 - **Excluded-phase interaction (round note §344, `o026zzzzzzxl`) `[P]`+`[T]`:** single-filter contributions cancel from the record bias. Forcing bounds either the joint exclusion bias or the number of retained phases. The prize is not proved.
 - **Fold selector correlation (round note §343, `o026zzzzzzxk`) `[P]`+`[T]`:** selector bias is the sum of detail correlations. The two phase filters can enforce complementary dyadic balances and give an exactly uniform record. The prize is not proved.
 - **Fold-time energy tensor (round note §342, `o026zzzzzzxj`) `[P]`+`[T]`:** the coarse tensor and the positive detail tensor add to the fine tensor. Antiperiodic Green functions bound the accumulated fold detail. The prize is not proved.

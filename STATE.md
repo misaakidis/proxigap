@@ -1,3 +1,9 @@
+## 2026-12-03 — Coupled phase tensor at each fold (round note §345)
+
+- `[P]` The selector contracts a joint phase tensor through its coarse and checkerboard channels. The carry sign is exact and the checkerboard energies bound the bias.
+- `[P]+[T]` Uniform marginals need not give a uniform record under coupled restrictions. On the 128-label fixture a coupled phase constraint gives 600 against the uniform mean 564.
+- **Next action.** Bound the checkerboard tensor for joint constraints in the actual middle-range families. Safety at 8193 remains open.
+
 ## 2026-12-03 — Complement identity for forced phases (round note §344)
 
 - `[P]` The record bias is exactly the centered score on excluded phase pairs times the product of the excluded-to-retained ratios.
