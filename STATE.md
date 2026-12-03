@@ -1,3 +1,10 @@
+## 2026-12-03 — Fourier uniqueness on a locked spectrum (round note §323)
+
+- `[P]` A transform supported on the classes `0` and `1` modulo `q`, with `ŝ(q s) = −c ŝ(q s + 1)`, is the transform of `(x − c)` times a function of `x^q`.
+- `[P]` The second difference multiplies the mode `x + x^{−1}` by `ζ^{−1}(ζ − 1)^2`. The reciprocal has size `1/(4 sin²(π/n))`, which exceeds `2^{34}` at order `2^{20}`.
+- **Next action.** Bound near-CA families whose split members span an affine flat of dimension at least `2`. The Delsarte mean `1.574` remains the bound for that class, against an allowance of `1.560`.
+- **Do not repeat:** reading Fourier uniqueness, or an `ε`-small second difference, as a cap on that class. The first harmonic is still free by more than `2^{34}`.
+
 ## 2026-12-03 — The core of a near-CA family (round note §322)
 
 - `[P]` On an affine line the roots outside the core are disjoint. The core has size at most `d − 3`, so the number of near-CA sets is at most `⌊(n − d + 3) / 3⌋`.

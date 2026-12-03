@@ -5461,5 +5461,14 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(4) What remains `[D]`.* The double share of an affine line at the prize is below `10^{−30}`. A family of affine dimension at least `2` is the remaining structure. The prize is not proved.
 
+**(qqqqq) A locked spectrum is one dipole `[P]`+`[T]`**
+(harness `experiments/o026zzzzzq_fourier_uniqueness.py`, under a second). Round note §323.
+
+*(1) The converse `[P]`.* If the transform lives on the classes `0` and `1` modulo `q` and the two classes are in the ratio `−c`, the word is `(x − c)` times a function of `x^q`.
+
+*(2) The gain `[P]`.* The mode `x + x^{−1}` is multiplied by `ζ^{−1}(ζ − 1)^2` under the second difference. The reciprocal exceeds `2^{34}` at order `2^{20}`.
+
+*(3) What remains `[D]`.* Uniqueness recovers a word that is already locked. A second difference of size `ε` still leaves a first harmonic larger than `ε · 2^{34}`. The prize is not proved.
+
 
 
