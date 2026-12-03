@@ -1,3 +1,9 @@
+## 2026-12-04 — The cheap block is the group law (round note §361)
+
+- `[P]+[T]` Additive orbit pencil: on an `F_2`-subspace fibred by a subspace polynomial, labels with equal **sum** give rung `3M − 1` (checked exactly in `GF(2^{20})`). The product on `μ_n` and the sum on subspaces are the same block: the domain's group law.
+- `[D]` Block economy: rung = `M·(blocks) − 1`; core and pole free, group law `log₂ L` bits, coefficients `log₂|base field|` bits, budget `log₂(ε|F|)`. It reproduces BLS12-381 (12287) and koalaIRS12 (8703, the better.codes record) and predicts rung 49151 for the better.codes binary profile (119.54 bits against the current 128.00).
+- **Next action.** Write the binary orbit pencil as a Lean upper certificate (the KoalaBear `OrbitPencil.lean` is the template), if the user wants to submit. On the safe side, prove that no condition other than the group law is cheap (Conjecture B, §360).
+
 ## 2026-12-04 — The counting step: exact symmetric part, generic energy (round note §360)
 
 - `[P]` With minimal poles the bad pole values lie on a Möbius graph through the origin. Dihedral dependencies are lines through it, and their exact census at BLS12-381 is at most `2^{123.1}` above rung 12287 (3.73 bits under the budget).
