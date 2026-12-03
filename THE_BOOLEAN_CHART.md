@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Cyclotomic slope of one occupancy exchange (round note §357, `o026zzzzzzxz`) `[P]`+`[T]`:** phase-corrected Galois relabeling preserves signed record weights. At level 256, 33 slope models suffice up to inversion, and slope five has an exact local transfer. The prize is not proved.
 - **Nine-state signed record transfer (round note §356, `o026zzzzzzxy`) `[P]`+`[T]`:** for the multiplier `1+ζ+ζ⁻¹`, pairing coefficients from opposite ends yields exact weighted counts across the dyadic tower. Sparse equality transfers at the prize prime. The prize is not proved.
 - **Half-size signed mirror record (round note §355, `o026zzzzzzxx`) `[P]`+`[T]`:** reflection determines the odd half from the even half, and real multiplication acts there by `BA−C bar(A)`. At the split prime the relative norm merges both signs. The prize is not proved.
 - **Two mirror replacements (round note §354, `o026zzzzzzxw`) `[P]`+`[T]`:** a competing pair collides for at most one fixed sum. At the prize prime more than 98.75% of fixed orientations in the fixture separate all 684 options. The prize is not proved.
