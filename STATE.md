@@ -1,3 +1,9 @@
+## 2026-12-03 — Joint Boolean support and twist projection (round note §329)
+
+- `[P]` Each optional pair has three exclusive roles. One coefficient yields both exact label images, preserving the empty-pair conditions for the twist.
+- `[P]+[T]` The constant-representation normalized square tag has reciprocal complement symmetry. Both label projections agree with direct enumeration in all tested 8- and 16-label fibers.
+- **Next action.** Bound the union of these images across middle-range singleton fibers and handle the other thin families. Safety at 8193 remains open.
+
 ## 2026-12-03 — Singleton selection with arbitrary forced labels (round note §328)
 
 - `[P]` The singleton labels determine the product-law reflection through an odd coefficient modulo 64. The remaining choices are whole pairs and admit an exact binomial count with arbitrary forced labels.
