@@ -1,3 +1,9 @@
+## 2026-12-03 — Joint ordinary charge with one exception (round note §325)
+
+- `[P]+[T]` The pinned-mate state and the capped core maximum improve the all-ordinary bound to `10.940837·C_1`.
+- `[P]+[T]` The joint zero-or-one class is below `11.151474·C_1` and fits with the 14/14 compressed class below `11.176913·C_1`.
+- **Next action.** Count supports with at least two exceptional deletions in total and at most 13 of either type in the same tally. Safety at 8193 remains open.
+
 ## 2026-12-03 — Pinned occupancy and Johnson positivity (round note §324)
 
 - `[P]+[T]` The pair containing the pin has one fewer allowed occupancy. Combining its exact count with the Johnson-scheme bound lowers the 14/14 cap to `0.025439·C_1`.
