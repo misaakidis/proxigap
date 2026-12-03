@@ -1,3 +1,9 @@
+## 2026-12-03 — Fold-time tensor balance (round note §342)
+
+- `[P]` The normalized convolution and biharmonic source commute with quotient averaging. The source sums to boundary flux at each level.
+- `[P]+[T]` The fine energy tensor splits into coarse and positive detail tensors. Antiperiodic Green functions bound the selected peak by the energy lost across scales.
+- **Next action.** Estimate the fold losses of the actual middle-range families. Safety at 8193 remains open.
+
 ## 2026-12-03 — Torsion fibre collisions and endpoint poles (round note §341)
 
 - `[P]` The endpoint local degrees give an exact intersection budget for coincidences with a rotation, with an extra resonant deduction when the corresponding leading term cancels.
