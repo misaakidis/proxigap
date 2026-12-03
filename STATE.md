@@ -1,3 +1,10 @@
+## 2026-12-03 — The core of a near-CA family (round note §322)
+
+- `[P]` On an affine line the roots outside the core are disjoint. The core has size at most `d − 3`, so the number of near-CA sets is at most `⌊(n − d + 3) / 3⌋`.
+- `[P]` A family that spans a non-degenerate annihilator of dimension `d − 1` has core at most `1`. Passing through one label drops the degree and the affine dimension by one.
+- `[T]` Five disjoint cubics on `F_{17}` show that a uniform cap of `m + 2` does not hold for every non-degenerate pencil. At `(128, 61)` an affine line contributes less than `10^{−30}` of the double share.
+- **Next action.** Bound near-CA families whose split members span an affine flat of dimension at least `2`. The Delsarte mean `1.574` is still the bound for that class, against an allowance of `1.560`. Do not read the fibre cap as a bound on that class, and do not read a core of size at most `1` as a cap on the number of sets.
+
 ## 2026-12-02 — Recovering mixed deletions from four moments (round note §321)
 
 - `[P]` A two-deletion core admits at most one ordered constant/reflection completion pair and odd record. A nonzero two-by-two moment determinant determines the even and odd roots.

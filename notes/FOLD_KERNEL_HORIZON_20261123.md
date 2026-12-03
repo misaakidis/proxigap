@@ -5450,5 +5450,16 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(3) What remains `[D]`.* A deeper root asks for `v(A) ≥ 3`. The prize is not proved.
 
+**(ppppp) The core of a near-CA family `[P]`+`[T]`**
+(harness `experiments/o026zzzzzp_near_ca_core.py`, under a second). Round note §322.
+
+*(1) The fibres `[P]`.* On an affine line `f + t g`, labels outside the core lie on one slope. The core has size at most `d − 3`, and the number of members is at most `⌊(n − d + 3) / 3⌋`.
+
+*(2) The full annihilator `[P]`.* If the members span a non-degenerate annihilator of dimension `d − 1`, the core has size at most `1`. One label at which the direction does not vanish drops both the degree and the affine dimension by one.
+
+*(3) The model `[T]`.* Five disjoint cubics on `F_{17}` meet the fibre count and pass `m + 2`. Four quartics span an affine plane with empty core; the three through one label are an affine line.
+
+*(4) What remains `[D]`.* The double share of an affine line at the prize is below `10^{−30}`. A family of affine dimension at least `2` is the remaining structure. The prize is not proved.
+
 
 
