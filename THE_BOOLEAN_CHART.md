@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Biharmonic reflection profile (round note §333, `o026zzzzzxa`) `[P]`+`[T]`:** the fine profile is bilinear in the two symmetry defects. A cyclic quartic Green function gives exact bounds from the coset mean or a profile value. The prize is not proved.
 - **Balanced deletion recovery (round note §332, `o026zzzzzz`) `[P]`+`[T]`:** equal numbers of constant and reflection deletions recover both evaluation supports. Six of each pay only the ordinary-charge deficit. The new mixed range fits under the reference allowance with the completed reflection tree. The prize is not proved.
 - **Two-reflection correlation plane (round note §331, `o026zzzzzy`) `[P]`+`[T]`:** Bessel bounds the two centered empty-pair counts in an autocorrelation ellipse. Four occupancy cells and a residue coefficient retain the exact binary constraints and product record. The prize is not proved.
 - **Reflection forest overlap (round note §330, `o026zzzzzx`) `[P]`+`[T]`:** translation orders give alternating cycles at five scales. The shared charge permits 22 or 19 exceptions at 26 empty pairs, with the covered classes below `11.199931·C_1`. The prize is not proved.

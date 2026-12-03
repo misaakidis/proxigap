@@ -1,3 +1,9 @@
+## 2026-12-03 — Cyclic biharmonic profile and symmetry defects (round note §333)
+
+- `[P]` The biharmonic source of the reflection profile is `(La)*(Lb)`. Variation within a subgroup coset is the convolution of the two fine masks.
+- `[P]+[T]` The quartic Green function and its difference give conditional bounds from the coset mean or another profile value. The two-defect fixture gives an exact response on one coset.
+- **Next action.** Bound symmetry defects and selector positions on the remaining middle-range families. Safety at 8193 remains open.
+
 ## 2026-12-03 — Balanced deletion recovery and the joint deficit (round note §332)
 
 - `[P]` Any equal numbers of constant and reflection deletions are uniquely recovered from a full moment sequence and an interior one on the same core.
