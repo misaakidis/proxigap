@@ -469,6 +469,8 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Galois averaging (round note §348, `o026zzzzzzxp`) `[P]`+`[T]`:** for any power-map-invariant family, every prime above `r` sees the same accidents, bounded by the orbit norms. This gives exactness up to level 128, at most one accident per orbit at 256 and a `1.33 %` density above. Births need the norms themselves. The prize is not proved.
+- **Cubic line capacity (round note §347, `o026zzzzzzxo`) `[P]`+`[T]`:** near-CA sets through a core lie on a line of cubic locators. At level 128 the prize prime adds no collinearity (`108^{32} < r`), and the census gives at most three, so layer-one doubles give mean completions `≤ 1.129`, inside the `1.560` of (H2). The prize is not proved.
 - **Unbalanced tensor pencils (round note §346, `o026zzzzzzxn`) `[P]`+`[T]`:** one extra exceptional deletion gives an explicit locator pencil. The prize-prime mixed/even involution bound recovers two constant and one reflection deletion from the same core. The prize is not proved.
 - **Coupled phase tensor (round note §345, `o026zzzzzzxm`) `[P]`+`[T]`:** the selector sees the coarse and checkerboard components of a joint phase field. The checkerboard energy bounds bias that can be invisible to the marginals. The prize is not proved.
 - **Excluded-phase interaction (round note §344, `o026zzzzzzxl`) `[P]`+`[T]`:** single-filter contributions cancel from the record bias. Forcing bounds either the joint exclusion bias or the number of retained phases. The prize is not proved.

@@ -1,0 +1,5 @@
+400/2667 89s {(3, False): 558}
+1600/2667 343s {(3, False): 2737}
+2600/2667 549s {(3, False): 5174}
+n=128 p=2147483777: reps 2667; lines through a rep with K pairwise-disjoint triples: {(3, False): 5220}
+K(n) <= 3  examples K>=4: []

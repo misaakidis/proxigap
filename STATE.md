@@ -1,3 +1,15 @@
+## 2026-12-03 — Galois averaging over the primes above r (round note §348)
+
+- `[P]` Power maps permute the configurations and the primes above `r`, so the embedding drops out: accidents at the prize prime equal the average of `#\{𝔓 | r : 𝔓 | α_C\}`, at most `log|Norm α_C| / log r` per power-map orbit.
+- `[P]+[T]` With energy `108` there is no accident at level 128, at most one per orbit at 256, and a density of at most `1.33 %` at any level. The bound is attained at small primes.
+- **Next action.** (H1) is the divisibility of the orbit norms (Theorem A resultants) by `r`; the averaging cannot make it exponentially small. Try level 256 on the higher layers of (H2) with an averaged census bound. Safety at 8193 remains open.
+
+## 2026-12-03 — Cubic line capacity of the doubles (round note §347)
+
+- `[P]` Contracting the pencil's two blossom tensors with an `(m−2)`-core leaves a line of cubics. Mean completions per base are at most `1 + 3K/(n'−m+2)`, with `K` the number of near-CA sets per core.
+- `[P]+[T]` At level 128 a trace-energy bound and a real-subfield norm show that `F_r` adds no collinear cubic locators. The census gives `K = 3`, hence `1.129 ≤ 1.560`: layer-one (H2) holds. Schrijver's three-point SDP gains only `0.005 %` over Delsarte at `J(32,15)`. Do not repeat it.
+- **Next action.** Carry the contraction to the higher layers of the inherited census, and prove `K ≤ 3` at every dyadic level (three complete fibres of a cubic map in `μ_{2^k}`). Safety at 8193 remains open.
+
 ## 2026-12-03 — Unbalanced moment tensors (round note §346)
 
 - `[P]` With one extra exceptional deletion the unknown locator lies in an explicit affine pencil. The cyclotomic parity split gives uniqueness for either imbalance in characteristic zero.

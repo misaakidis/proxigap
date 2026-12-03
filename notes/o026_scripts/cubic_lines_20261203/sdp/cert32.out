@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/tmp/claude-1000/-home-marios-source-proxigap/bdb92aee-eea0-4217-99a9-5213949864b3/scratchpad/sdp/cert2.py", line 82, in <module>
+    else: prob.solve(solver=SOLVER)
+          ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/marios/.local/lib/python3.14/site-packages/cvxpy/problems/problem.py", line 687, in solve
+    return solve_func(self, *args, **kwargs)
+  File "/home/marios/.local/lib/python3.14/site-packages/cvxpy/problems/problem.py", line 1148, in _solve
+    self.unpack_results(solution, solving_chain, inverse_data)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/marios/.local/lib/python3.14/site-packages/cvxpy/problems/problem.py", line 1453, in unpack_results
+    raise error.SolverError(
+    ...<2 lines>...
+            "information.")
+cvxpy.error.SolverError: Solver 'CLARABEL' failed. Try another solver, or solve with verbose=True for more information.
+  if SOLVER == "SCS": prob.solve(solver="SCS", eps=1e-9, max_iters=100000)
+numeric SDP: 2072134.9 [optimal_inaccurate, 284s]
+CERTIFIED: A(32,6,15) <= 2742219.8

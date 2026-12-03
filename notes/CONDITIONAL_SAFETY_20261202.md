@@ -113,7 +113,7 @@ stated mean, or the mean to `1.562` with births at `2^{118}`. ∎ (conditional)
 |---|---|---|
 | attack half | `[P]` at BLS12-381 | CLOSING_PROOF_ASSEMBLY §2 |
 | Lemmas 1–5 | `[P]` | this note; round note §§215, 312, 313; §96(l) |
-| (H2) | open; `0.9 %` short by positivity alone | round note §313(b) |
+| (H2) | layer one `[P]`+`[T]` (§8, round note §347); higher layers open | round note §§313(b), 347 |
 | (H3) | open; Young/Hölder suggested | framework §397 |
 | (H1) | open; needs `≤ 2^{118}`, heuristically `2^{−10^6}` | Theorem A; round note §313(e) |
 
@@ -125,3 +125,16 @@ Round note §314 disproves a universal (H3) formulated as a population-mean boun
 of each pencil. At the prize a pencil can select only maximum-weight parts even with the record fixed
 and the rank-two restriction. The weighted sum in §164(b) is the appropriate replacement. It is still
 open in the generality required for safety. The attack half at rung `8192` stands.
+
+## 8. (H2) on layer one is proved at the prize `[P]`+`[T]` (2026-12-03)
+
+Round note §347. Contract the pencil's two blossom tensors with an `(m−2)`-core. The near-CA sets through the core
+become disjoint 3-sets whose cubic locators lie on one line. With `K` such sets per core, the mean number of
+completions per base is at most `1 + 3K/(n' − m + 2)`. At level 128, `108^{32} < r` (trace energy) and
+`54^{32} < r` (real subfield on product planes) show that `F_r` adds no collinearity, and the census gives `K = 3`.
+So Lemma 5 improves from `1.574` to **`1.129`**, inside the `1.560` of §5. The arithmetic of §5 then has slack
+`(1.560 − 1.129) · 7.18 = 3.1·C_1` on the layer-one doubles.
+
+What remains of (H2) is the higher layers of the inherited census. (H3) stays in the weighted form of §7, and (H1)
+is unchanged. Schrijver's three-point bound gives no usable gain (`0.005 %` at `J(32,15)`), so the improvement comes
+from the tensor algebra and the size of the prime. The prize is not proved.

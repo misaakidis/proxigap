@@ -1,0 +1,5 @@
+L=128: degenerate (B free of s3) 0, root-of-unity hits 16184648, genuine (9 distinct labels): 0
+classes: 20  every class has a label common to all three pairs: True  records involved: False
+1999872 ('x1=x2', 'x1=x3', 'x2=x3')
+1999872 ('x1=x2p', 'x1=x3', 'x2p=x3')
+1999872 ('x1p=x2', 'x1p=x3p', 'x2=x3p')
