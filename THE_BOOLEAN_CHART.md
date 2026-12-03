@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Fold selector correlation (round note §343, `o026zzzzzzxk`) `[P]`+`[T]`:** selector bias is the sum of detail correlations. The two phase filters can enforce complementary dyadic balances and give an exactly uniform record. The prize is not proved.
 - **Fold-time energy tensor (round note §342, `o026zzzzzzxj`) `[P]`+`[T]`:** the coarse tensor and the positive detail tensor add to the fine tensor. Antiperiodic Green functions bound the accumulated fold detail. The prize is not proved.
 - **Torsion fibre pole budget (round note §341, `o026zzzzzzxi`) `[P]`+`[T]`:** endpoint orders bound the rotation-collision square sum. Full torsion fibres with endpoint orders summing above the degree force a power map up to output coordinates. The prize is not proved.
 - **CA puncture cover (round note §340, `o026zzzzzzxh`) `[P]`+`[T]`:** one joint agreement set containing all joint witnesses gives an exact union of punctured CA sets for MCA. Detached slopes have binomial multiplicity. The prize is not proved.

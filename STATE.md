@@ -1,3 +1,9 @@
+## 2026-12-03 — Fold detail correlation of the product record (round note §343)
+
+- `[P]` Selector bias is the scale-by-scale correlation of the profile detail with the negacyclic product of the two phase details.
+- `[P]+[T]` Complementary dyadic balances can give a uniform relative record even with two nonuniform forced phase sets. Aligned filters on the same fixture give an upward bias of `44/3`.
+- **Next action.** Bound the simultaneous phase imbalances of the real middle-range representation families. Safety at 8193 remains open.
+
 ## 2026-12-03 — Fold-time tensor balance (round note §342)
 
 - `[P]` The normalized convolution and biharmonic source commute with quotient averaging. The source sums to boundary flux at each level.
