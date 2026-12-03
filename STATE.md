@@ -1,3 +1,10 @@
+## 2026-12-04 — The counting step: exact symmetric part, generic energy (round note §360)
+
+- `[P]` With minimal poles the bad pole values lie on a Möbius graph through the origin. Dihedral dependencies are lines through it, and their exact census at BLS12-381 is at most `2^{123.1}` above rung 12287 (3.73 bits under the budget).
+- `[M]` Generic pole pairs: energy exactly `#U` (no collisions) at `L = 16, 32, 64`. Only dihedral pairs on lines through the origin concentrate.
+- `[C]` Conjecture B (energy form) plus Parseval gives `≤ 2^{121.3}` generic bad subsets per line, 5.5 bits under the budget. Positivity over `F_r` cannot prove it: the family is below `r` and the budget is `≈ √r`, the Weil scale.
+- **Next action.** Compute the energy exactly with fold transfer matrices at larger `L`; look for a label-side (unitary-fold) positivity argument for Conjecture B.
+
 ## 2026-12-03 — Pole-aware heard-rows lemma for orbit-type lines (round note §351)
 
 - `[P]` Residue formula: `D_j(U, 1/(Y−β)) = −β^j/V_U(β)`, `D_j(U, 1/Y) = −[j=0]/V_U(0)`, `D_j(U, Y^m) = h_{m+j−N+1}(U)`. The bad set is the preimage of a fixed determinantal set under the invariant map `U ↦ (x_0, x_β, h_s, …)`, where only the product invariant `x_0` is torsion-valued.
