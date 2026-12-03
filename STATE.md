@@ -1,3 +1,9 @@
+## 2026-12-03 — Forced evaluation points and compressed exceptional families (round note §322)
+
+- `[P]` At a 56-label parent two constant children force a fixed record across its children, and two reflection children force a product law. A constant and reflection child cannot coexist.
+- `[P]+[T]` Distinct same-type representations use at least 60 even labels in their union. Counting their mandatory labels in the orbit patterns bounds the combined class with at least 21 deletions of either type by `0.891202·C_1` distinct labels.
+- **Next action.** Combine the compressed classes with a direct tally for supports below 21 deletions of each type. Safety at 8193 remains open.
+
 ## 2026-12-02 — Recovering mixed deletions from four moments (round note §321)
 
 - `[P]` A two-deletion core admits at most one ordered constant/reflection completion pair and odd record. A nonzero two-by-two moment determinant determines the even and odd roots.
