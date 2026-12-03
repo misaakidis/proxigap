@@ -14,6 +14,10 @@ def occupancy_bounds(label_count, part_size, forced, doubled):
     singly_forced = forced - 2 * doubled
     free = label_count // 2 - singly_forced - doubled
     remaining = part_size - forced
+    return orbit_state_bounds(label_count, singly_forced, free, remaining)
+
+
+def orbit_state_bounds(label_count, singly_forced, free, remaining):
     constant = reflection = 0
     for added_mates in range(min(singly_forced, remaining) + 1):
         for singletons in range(min(free, remaining - added_mates) + 1):

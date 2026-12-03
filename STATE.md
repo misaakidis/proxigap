@@ -1,3 +1,9 @@
+## 2026-12-03 — Pinned occupancy and Johnson positivity (round note §324)
+
+- `[P]+[T]` The pair containing the pin has one fewer allowed occupancy. Combining its exact count with the Johnson-scheme bound lowers the 14/14 cap to `0.025439·C_1`.
+- `[P]+[T]` The 13-constant, 14-reflection cut together with all-ordinary is below `11.198573·C_1`. Interchanging the cutoffs also fits.
+- **Next action.** Jointly count the supports with some exceptions and at most 12 constant and 13 reflection deletions, or the interchanged range. Safety at 8193 remains open.
+
 ## 2026-12-03 — Fixed-size occupancy controls reflection labels (round note §323)
 
 - `[P]` Nearby two-reflection cores have the same evaluation representation on their intersection and the two extreme points. Their distinct representation families have disjoint radius-one neighborhoods.
