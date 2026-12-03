@@ -1,3 +1,9 @@
+## 2026-12-03 — Reflection forest overlap at five scales (round note §330)
+
+- `[P]+[T]` The composition of two reflections gives the cycle length in the joint histogram. A forest of these overlaps deducts more than `0.003917·C_1` from the uncoupled charge.
+- `[P]+[T]` At 26 empty pairs, the exception budgets rise to 22 with pinned mate absent and 19 with pinned mate present. The covered states and the 14/14 class fit below `11.199931·C_1`.
+- **Next action.** Count middle-range supports above the state budgets by their joint compatible label images. Safety at 8193 remains open.
+
 ## 2026-12-03 — Joint Boolean support and twist projection (round note §329)
 
 - `[P]` Each optional pair has three exclusive roles. One coefficient yields both exact label images, preserving the empty-pair conditions for the twist.

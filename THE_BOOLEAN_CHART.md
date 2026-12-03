@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Reflection forest overlap (round note §330, `o026zzzzzx`) `[P]`+`[T]`:** translation orders give alternating cycles at five scales. The shared charge permits 22 or 19 exceptions at 26 empty pairs, with the covered classes below `11.199931·C_1`. The prize is not proved.
 - **Joint support and twist images (round note §329, `o026zzzzzw`) `[P]`+`[T]`:** Boolean coefficients preserve compatibility of the support and twist. The product tag has a reciprocal complement symmetry. The prize is not proved.
 - **Singleton selection with forced labels (round note §328, `o026zzzzzv`) `[P]`+`[T]`:** singleton labels determine the product-law reflection. Integer coefficients count supports with arbitrary forced labels, and Boolean coefficients count their distinct sums in each fiber. The prize is not proved.
 - **Product record rotation (round note §327, `o026zzzzzu`) `[P]`+`[T]`:** rotating one label class transports the selected empty-pair profile to a fixed reflection on invariant families. The pure pinned product pencil has exact mean weight `977262/3175`. The prize is not proved.
