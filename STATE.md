@@ -1,3 +1,9 @@
+## 2026-12-03 — Cyclotomic trace energy and modular incidence (round note §336)
+
+- `[P]` Trace energy and a uniform ramified norm factor rule out mixed non-reflection triples of energy at most 16. Higher energy requires two independent exponent collisions.
+- `[P]+[T]` Out of 128,024,001 normalized triples, 333,684 need the scalar check. All pass at the prize prime. This gives another proof of the prime-specific rigidity of §320.
+- **Next action.** Seek comparable arithmetic cuts for larger core constraints in the outstanding middle-range families. Safety at 8193 remains open.
+
 ## 2026-12-03 — Least biharmonic action with observed reflections (round note §335)
 
 - `[P]` Green responses have an exact signed cross term. The least-action profile constrained at observed reflections is their unique linear combination.
