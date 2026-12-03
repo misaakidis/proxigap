@@ -1,3 +1,10 @@
+## 2026-12-03 — Fold axes, the orthocentre, and the groups on the polygon (round note §362)
+
+- `[P]` The sign is translation by `n/2` and the mirror is inversion. Both fixed labels square to `1`, so the two axes fold onto one. The trace keeps the even wing and the relative norm of the two wings is quadratic.
+- `[T]` All `3584` altitude triples of the `32`-gon fold to non-concurrent triples. Klein orbits have size `4` except two orbits of size `2`. The affine group has order a power of `2`.
+- `[P]` The rotation groups of the tetrahedron, octahedron and icosahedron have orders divisible by `3`, so they do not embed in that affine group and do not explain the symmetric, mirror, periodic, or orbit-pencil families. The BLS12-381 scalar is `1` modulo `2^{20}`.
+- **Next action.** Unchanged from §361: the safe side is still that no condition other than the group law is cheap. The Platonic solids are not that condition.
+
 ## 2026-12-04 — The cheap block is the group law (round note §361)
 
 - `[P]+[T]` Additive orbit pencil: on an `F_2`-subspace fibred by a subspace polynomial, labels with equal **sum** give rung `3M − 1` (checked exactly in `GF(2^{20})`). The product on `μ_n` and the sum on subspaces are the same block: the domain's group law.

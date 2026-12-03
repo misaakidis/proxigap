@@ -5450,5 +5450,16 @@ if and only if `φ` is fractional-linear in `((X − r_1)/(X − r_2))^d`. The p
 
 *(3) What remains `[D]`.* A deeper root asks for `v(A) ≥ 3`. The prize is not proved.
 
+**(ppppp) The fold axes and the orthocentre `[P]`+`[T]`**
+(harness `experiments/o026zzzzzzyc_fold_axes_orthocentre.py`, under a second). Round note §362.
+
+*(1) The axes `[P]`.* Diameters meet at the centre. The labels `1` and `−1` both square to `1`.
+
+*(2) The concurrence `[T]`.* All `3584` altitude triples of the `32`-gon fold to non-concurrent triples.
+
+*(3) The groups `[P]`.* The affine symmetry group is a `2`-group. The Platonic rotation groups are not subgroups of it, and they do not explain the families.
+
+*(4) What remains `[D]`.* The prize is not proved.
+
 
 
