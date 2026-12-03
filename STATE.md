@@ -1,3 +1,9 @@
+## 2026-12-03 — Balanced deletion recovery and the joint deficit (round note §332)
+
+- `[P]` Any equal numbers of constant and reflection deletions are uniquely recovered from a full moment sequence and an interior one on the same core.
+- `[P]+[T]` Six deletions of each type pay the ordinary-charge deficit below `0.000101436·C_1` for the stated high mixed range. The sixth forest level fits the extended covered classes below `11.199981·C_1`.
+- **Next action.** Handle the residual middle states with few deletions of at least one exceptional type or smaller total exceptional count. Safety at 8193 remains open.
+
 ## 2026-12-03 — Two-reflection correlation plane and integer refinement (round note §331)
 
 - `[P]` The sum and difference of two centered reflection profiles are orthogonal. Their norms, hence the Bessel ellipse, are fixed by the translation autocorrelation of the stationary holes.
