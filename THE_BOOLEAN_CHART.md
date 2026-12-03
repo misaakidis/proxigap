@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Fixed-size orbit count (round note §323, `o026zzzzzq`) `[P]`+`[T]`:** count only admissible orbit occupancies and retain the sum and product jointly. Supports with at least 14 exceptional deletions of either type give fewer than `0.054833·C_1` distinct labels. The prize is not proved.
 - **Forced evaluation points (round note §322, `o026zzzzzp`) `[P]`+`[T]`:** different same-type representations need at least 60 even labels in their union. Packing those sets and counting occupancy states compatible with their forced labels bounds supports with at least 21 exceptional deletions of either type by `0.891202·C_1` distinct labels. The prize is not proved.
 - **Mixed deletion overlap (round note §321, `o026zzzzzo`) `[P]`+`[T]`:** four core moments recover the constant deletion, the reflection deletion, and the odd record. The weight with multiplicity `c(U)i(U)` is below `293.346557·C_1` over every split field. The prize is not proved.
 - **Mixed record involutions (round note §320, `o026zzzzzn`) `[P]`+`[T]`:** a non-reflection involution has at most two even-to-odd pairs at the prize prime. All-ordinary supports fit below `11.135425·C_1`. Thirty constant or reflection deletions force a single short evaluation representation and label compression. The prize is not proved.

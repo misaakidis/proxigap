@@ -1,3 +1,9 @@
+## 2026-12-03 — Fixed-size occupancy controls reflection labels (round note §323)
+
+- `[P]` Nearby two-reflection cores have the same evaluation representation on their intersection and the two extreme points. Their distinct representation families have disjoint radius-one neighborhoods.
+- `[P]+[T]` Exact support size and a joint count of the sum and product bound the class with at least 14 deletions of either exceptional type by `0.054833·C_1` distinct labels. With the all-ordinary class this is below `11.190258·C_1`.
+- **Next action.** Obtain a joint bound that includes supports with exceptional deletions and at most 13 of each type. Safety at 8193 remains open.
+
 ## 2026-12-03 — Forced evaluation points and compressed exceptional families (round note §322)
 
 - `[P]` At a 56-label parent two constant children force a fixed record across its children, and two reflection children force a product law. A constant and reflection child cannot coexist.
