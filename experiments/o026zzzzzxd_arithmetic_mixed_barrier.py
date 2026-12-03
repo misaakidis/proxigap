@@ -25,6 +25,10 @@ def collision_forms():
         for sign, u, v in ((1, i, j), (-1, j, i)):
             terms[0].append((add(even[u], even[v], odd[v]), sign))
             terms[1].append((add(odd[u], even[v], odd[v]), sign))
+    return terms, collision_relations(terms)
+
+
+def collision_relations(terms):
     directions = defaultdict(list)
     for group in terms:
         for (first, sign), (second, other_sign) in combinations(group, 2):
@@ -35,10 +39,13 @@ def collision_forms():
     assert len(directions) == 15
     assert len({tuple(a % 2 for a in row) for row in directions}) == 15
     assert all(len(signs) == 2 and signs[0] == signs[1] for signs in directions.values())
-    return terms, [(row, signs[0]) for row, signs in directions.items()]
+    return [(row, signs[0]) for row, signs in directions.items()]
 
 
-def candidates(order, relations):
+def candidates(order, relations, admissible=None):
+    if admissible is None:
+        def admissible(x, y, z, w):
+            return 0 < x < y and z and w and z != w and ((x + z) % order or (y + w) % order)
     found = set()
     for (first, sign), (second, other_sign) in combinations(relations, 2):
         i, j = next((i, j) for i, j in combinations(range(4), 2)
@@ -56,8 +63,7 @@ def candidates(order, relations):
                 b = target_b - second[k] * u - second[l] * v
                 coordinates[i] = (a * second[j] - first[j] * b) * determinant % order
                 coordinates[j] = (first[i] * b - a * second[i]) * determinant % order
-                x, y, z, w = coordinates
-                if 0 < x < y and z and w and z != w and ((x + z) % order or (y + w) % order):
+                if admissible(*coordinates):
                     found.add(tuple(coordinates))
     return found
 

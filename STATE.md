@@ -1,3 +1,9 @@
+## 2026-12-03 — Unbalanced moment tensors (round note §346)
+
+- `[P]` With one extra exceptional deletion the unknown locator lies in an explicit affine pencil. The cyclotomic parity split gives uniqueness for either imbalance in characteristic zero.
+- `[P]+[T]` A 56-label core at the prize prime recovers two constant and one reflection deletion. The local arithmetic check admits the mixed/even phenomenon at the small-field horizon.
+- **Next action.** Extend the named-prime rigidity to larger or opposite unbalanced markings and charge the corresponding middle-range deficits. Safety at 8193 remains open.
+
 ## 2026-12-03 — Coupled phase tensor at each fold (round note §345)
 
 - `[P]` The selector contracts a joint phase tensor through its coarse and checkerboard channels. The carry sign is exact and the checkerboard energies bound the bias.

@@ -469,6 +469,7 @@ v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY
 linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
 Harness `experiments/o026_radial_escape.py`.
 
+- **Unbalanced tensor pencils (round note §346, `o026zzzzzzxn`) `[P]`+`[T]`:** one extra exceptional deletion gives an explicit locator pencil. The prize-prime mixed/even involution bound recovers two constant and one reflection deletion from the same core. The prize is not proved.
 - **Coupled phase tensor (round note §345, `o026zzzzzzxm`) `[P]`+`[T]`:** the selector sees the coarse and checkerboard components of a joint phase field. The checkerboard energy bounds bias that can be invisible to the marginals. The prize is not proved.
 - **Excluded-phase interaction (round note §344, `o026zzzzzzxl`) `[P]`+`[T]`:** single-filter contributions cancel from the record bias. Forcing bounds either the joint exclusion bias or the number of retained phases. The prize is not proved.
 - **Fold selector correlation (round note §343, `o026zzzzzzxk`) `[P]`+`[T]`:** selector bias is the sum of detail correlations. The two phase filters can enforce complementary dyadic balances and give an exactly uniform record. The prize is not proved.
