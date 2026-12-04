@@ -5,6 +5,12 @@
 - `[P]` The rotation groups of the tetrahedron, octahedron and icosahedron have orders divisible by `3`, so they do not embed in that affine group and do not explain the symmetric, mirror, periodic, or orbit-pencil families. The BLS12-381 scalar is `1` modulo `2^{20}`.
 - **Next action.** Unchanged from §361: the safe side is still that no condition other than the group law is cheap. The Platonic solids are not that condition.
 
+## 2026-12-04 — Residue coherence: how the prime enters (round note §364)
+
+- `[T]+[P]` At the Fermat prime 65537, the reflection ratio is coherent (dlog constant mod `2^8 = L`) exactly for `c = α²`, where the poles coincide and the condition becomes a product of labels that can never equal 1 (0 accidents). All other grid pairs are incoherent (depth 0).
+- `[D]` A condition costs log₂ of the smallest torus coset holding its values; the group law is the one coherent condition. The prime enters through the subgroup lattice of its torus (factors of `r ∓ 1`): Fermat all tower, Mersenne on the circle group, BLS12-381 with 2-adicity 32 and an odd part ≈ `2^{223}`. Conjecture B becomes "no condition other than the group law is coherent".
+- **Next action.** Test the circle (Mersenne) analogue of the group-law block and the orbit pencil; classify coherent conditions on the tower via power-residue symbols / Jacobi sums (the generators of `𝔭`).
+
 ## 2026-12-04 — The missing butterfly at level 256 (round note §363)
 
 - `[D]` Two signs: the geometric sign survives modulo `r`; the Galois sign (wing swap of the fold) is lost, one bit per level. Butterfly descent is the norm argument level by level, so the prime absorbs about 7 butterflies (`S = 108`), up to level 128.
