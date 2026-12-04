@@ -90,6 +90,10 @@ It remains to show:
   of (G) is the births (split locators on the generic witness scroll) and the local families.
 - **§379.** `r − 1` is fully smooth, and two-label (cyclotomic) pole conditions have no torus coherence at `r`. So
   (I) reduces to its energy form: no excess collisions of pole-value subset products in the full torus.
+- **§380, the mechanism in one line.** A family costs (its rung measured in its Lüroth hull `F(g)`) − 1 linear
+  conditions. Lüroth guarantees that every intermediate field is `F(g)`, and the domain admits only those `g` whose
+  fibres lie in it: powers, dihedral twists, subspace polynomials. The torus waives only the group law, and
+  collisions are roots of swap polynomials. Tight on every family tested.
 
 **(I) Incoherence.** For every pole `α ∈ F`, the shifted labels `α − y` (`y ∈ G/H`) have no unexpectedly short
 multiplicative relations modulo small subgroups of the torus, beyond those forced by the dihedral symmetry. The

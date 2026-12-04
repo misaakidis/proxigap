@@ -5,6 +5,12 @@
 - `[P]` The rotation groups of the tetrahedron, octahedron and icosahedron have orders divisible by `3`, so they do not embed in that affine group and do not explain the symmetric, mirror, periodic, or orbit-pencil families. The BLS12-381 scalar is `1` modulo `2^{20}`.
 - **Next action.** Unchanged from §361: the safe side is still that no condition other than the group law is cheap. The Platonic solids are not that condition.
 
+## 2026-12-04 — Lüroth hulls and the swap census (round note §380)
+
+- `[P]+[T]` The mechanism in one line: a family costs (its rung in its Lüroth hull `F(g)`) − 1 linear conditions. The domain admits only those `g` whose fibres lie in it, and the torus waives only the group law. The rule is tight on every family tested, and the fold of each family is detected automatically.
+- `[P]+[T]` Conjecture B's energy is a swap census (`V_U(β) = V_{U'}(β)` iff `β` is a root of `(V_A − V_B)/X`). Exhaustively over every pole at three primes, the excess sits at reflection fixed points (`μ_{2L}`) and 3-swap roots.
+- **Next action.** Enumerate the `2^{34.8}` 3-swap roots at `r` (a C program with an external sort) for pile-ups, and the births.
+
 ## 2026-12-04 — Heard-row pricing for every line; the smooth torus of r (round note §§378–379)
 
 - `[P]` Every line's witnesses split by heard row `ψ = [H_vΛ]`. A class with ≥ 2 colours needs codim `≥ c − 1` (in fold hulls: `⌊a/M⌋ − 1`). The rank-R lemma makes a minimal rich class unique per core. The conditions are Hankel kernels of the line's pole moments, and the group law is the pole set `{0, ∞}`.
