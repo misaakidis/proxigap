@@ -5,6 +5,12 @@
 - `[P]` The rotation groups of the tetrahedron, octahedron and icosahedron have orders divisible by `3`, so they do not embed in that affine group and do not explain the symmetric, mirror, periodic, or orbit-pencil families. The BLS12-381 scalar is `1` modulo `2^{20}`.
 - **Next action.** Unchanged from §361: the safe side is still that no condition other than the group law is cheap. The Platonic solids are not that condition.
 
+## 2026-12-04 — The missing butterfly at level 256 (round note §363)
+
+- `[D]` Two signs: the geometric sign survives modulo `r`; the Galois sign (wing swap of the fold) is lost, one bit per level. Butterfly descent is the norm argument level by level, so the prime absorbs about 7 butterflies (`S = 108`), up to level 128.
+- `[T]+[M]` At level 256, cyclotomic pole relations (reflection, half-turn) hold for random subsets at chance rate `1/p` per sign, the same as at level 128 (primes up to 786433, up to `6·10^6` samples). At BLS12-381 that is about `2^{−12.3}` accidents per line.
+- **Next action.** The open case is poles that are general elements of `F_r` (no cyclotomic identity). Alternatively, write the binary-track Lean certificate predicted by §361.
+
 ## 2026-12-04 — The cheap block is the group law (round note §361)
 
 - `[P]+[T]` Additive orbit pencil: on an `F_2`-subspace fibred by a subspace polynomial, labels with equal **sum** give rung `3M − 1` (checked exactly in `GF(2^{20})`). The product on `μ_n` and the sum on subspaces are the same block: the domain's group law.
