@@ -5,6 +5,13 @@
 - `[P]` The rotation groups of the tetrahedron, octahedron and icosahedron have orders divisible by `3`, so they do not embed in that affine group and do not explain the symmetric, mirror, periodic, or orbit-pencil families. The BLS12-381 scalar is `1` modulo `2^{20}`.
 - **Next action.** Unchanged from §361: the safe side is still that no condition other than the group law is cheap. The Platonic solids are not that condition.
 
+## 2026-12-04 — Pivot root budget and Kronecker flatness (round note §§375–376)
+
+- `[P]+[T]` Around one witness at `3M`, two-fibre neighbours lie in the kernel of the `M × 3` fold matrix `S_T`. At rank one the kept points are roots of one `P_T` of degree `< M`, so the total shortfall is at most `M − 1` (sharp at `n = 64`). Four labels give at most `M + 1` profiles, and one pivot carries at most `2^{58.35}` colours.
+- `[P]` The tensor criterion is a Hankel pencil `H_u + γH_v` (`a × (t+1)`). The Kronecker minimal basis gives a flat `Π` and a scroll of degree `D`, and colours ≤ `a − D` + split locators in `Π ∖ V_0`. For `D = 1`, every split locator in `Π` is bad.
+- `[T]` Random lines are curved (`D = a`). The orbit pencil is flat: `{0:4,1:1}` at `n = 16`, where `Π` is the group-law hyperplane and 504/504 split locators are bad, and `{0:10,1:1}` at `n = 64`.
+- **Next action.** The scroll conjecture (curvature never helps). Test it at the `n = 16` horizon by searching for curved lines with more colours than the dimension count. Then count split locators in flats of small codimension (line-free; prices the economy and (I)).
+
 ## 2026-12-04 — Polyphase rank above 1 never helps (round note §366)
 
 - `[P]` Normalising on the defect `S` (`s ≤ k`) gives an exact reduction: `T` bad iff `(u+γv)/R_S` agrees with a degree-`< k−s` polynomial on the full fibres. The polyphase rows split exactly, and a generic projection shows any line is dominated, per defect, by a rank-1 label line at label rung `≥ ⌈(a+1)/M⌉ − 1`.

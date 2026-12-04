@@ -74,6 +74,12 @@ It remains to show:
 - that supports not built from fibres (spread supports, the births of the old (H1)) pay the full price. A spread
   support has no coset structure, so the dimension count gives one zero per condition and the census is the
   counting threshold, about `n/log₂ |F|`. What is missing is the proof that no hidden cheap condition exists there.
+- **Reformulated in §§375–376.** Around one witness, the colours of neighbours with few lost fibres are bounded
+  (§375: a root budget of `M − 1`, at most `2^{58.35}` colours per pivot). Globally, every line is a Hankel pencil
+  `H_u + γH_v` whose bad set is the split locators on its Kronecker scroll inside a flat `Π` (§376, `[P]`). The attack
+  is flat (`D = 1`): every split locator in `Π` is bad, and the group law is one linear condition on locators. (G2)
+  becomes the scroll conjecture, *curvature never helps*. After it, safety is a line-free count of split locators in
+  a linear space, which is what the block economy and (I) price.
 
 **(I) Incoherence.** For every pole `α ∈ F`, the shifted labels `α − y` (`y ∈ G/H`) have no unexpectedly short
 multiplicative relations modulo small subgroups of the torus, beyond those forced by the dihedral symmetry. The
@@ -103,7 +109,9 @@ at 256 (§348), and measured at chance rate beyond (§§360, 363).
 
 1. ~~Prove (G) for polyphase rank above 1~~ — done (§366). Remaining in (G): the sum over different defects and
    supports with fewer than `a/M` full fibres.
-2. Prove (G) for spread supports: no hidden cheap condition without coset structure.
+2. Prove (G) for spread supports: no hidden cheap condition without coset structure. Since §376 the target is the
+   scroll conjecture: a curved Kronecker pencil (`D ≥ 2`) keeps at most an `r^{−(D−1)}` share of the split locators
+   in its flat, up to `poly(n)` and the dimension count.
 3. Attack (I) through the Stickelberger factorisation of `𝔭` (Jacobi sums, already in the repo). Coherent
    conditions should be exactly those whose residue symbols are products of Jacobi sums trivial on the labels.
 4. Optionally, turn the binary prediction into a Lean upper certificate (the KoalaBear `OrbitPencil.lean` is the
