@@ -5,6 +5,12 @@
 - `[P]` The rotation groups of the tetrahedron, octahedron and icosahedron have orders divisible by `3`, so they do not embed in that affine group and do not explain the symmetric, mirror, periodic, or orbit-pencil families. The BLS12-381 scalar is `1` modulo `2^{20}`.
 - **Next action.** Unchanged from §361: the safe side is still that no condition other than the group law is cheap. The Platonic solids are not that condition.
 
+## 2026-12-04 — The Lagrangian picture (round note §381)
+
+- `[P]+[T]` With the challenge as time: the heard row along a pathline has degree `ε − 1`, so straight pathlines are flat classes (§378) and curved ones spread over classes (the births). A pathline carries at most `ε·n/t` colours (visit conservation), with equality only for power maps. The vertex is the label space, and pole-value trajectories are §360's Möbius graphs.
+- `[T]` Bending the orbit pencil with any third pole, dihedral ones included, drops 502 colours to at most 2.
+- **Next action.** The births: bound how many curved pathlines of one line can each carry a colour. Then (B′): how many points of `Γ` a straight trajectory can cross.
+
 ## 2026-12-04 — Lüroth hulls and the swap census (round note §380)
 
 - `[P]+[T]` The mechanism in one line: a family costs (its rung in its Lüroth hull `F(g)`) − 1 linear conditions. The domain admits only those `g` whose fibres lie in it, and the torus waives only the group law. The rule is tight on every family tested, and the fold of each family is detected automatically.
