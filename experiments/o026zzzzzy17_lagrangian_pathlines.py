@@ -9,8 +9,9 @@ Claims.
      times (births).
  (b) [P] Visit conservation.  Each domain point is a root at most ε times along a pathline, so a pathline carries at
      most ε·n/t colours.  [T] n = 16, k = 8, rung 4 (t = 4), vertex-free flat pencils from (A, B): A = X⁴, B = 1 gives
-     exactly n/t = 4 colours (one class); random (A, B) and Möbius-twisted powers ((X−b)/(X−c))⁴ give 0.  A curved
-     line with a one-dimensional vertex has all its colours in singleton classes.
+     exactly n/t = 4 colours (one class); random (A, B) and Möbius-twisted powers ((X−b)/(X−c))⁴ give 0.  Lines through
+     3 prescribed witnesses have exactly the 3 prescribed colours; their witnesses (up to 114) spread over up to 58
+     heard-row classes, each with one colour.
  (c) [P]+[T] Pole-value trajectories.  Quotienting the vertex, a line with poles P and residues c_u, c_v moves along
      λ_β(γ) = k_β/(c_{u,β} + γ c_{v,β}) (§360(a)): a line through 0 iff two poles share the ratio.  Three-pole rational
      lines at n = 16, rung 2: generic residues are curved ({0:4, 2:1}), equal ratios flat ({0:4, 1:1}).
@@ -58,7 +59,7 @@ def classes4(u, v):
         hv = [sum(r[l] * lam[l] for l in range(t4 + 1)) % p4 for r in ln.Hv]
         j = next(i for i in range(a4) if hv[i]); iv = pow(hv[j], p4 - 2, p4)
         cls.setdefault(tuple(x * iv % p4 for x in hv), set()).add(g)
-    return ln.kronecker(), sorted((len(s) for s in cls.values()), reverse=True)
+    return ln.kronecker(), sorted((len(s) for s in cls.values()), reverse=True), len(set().union(*cls.values())) if cls else 0
 
 
 def powlin(r_, e):
@@ -78,7 +79,7 @@ def stats(u, v):
 
 if __name__ == "__main__":
     rng = random.Random(381)
-    eps, cl = classes4(*flat_line([0, 0, 0, 0, 1], [1, 0, 0, 0, 0], rng))
+    eps, cl, _ = classes4(*flat_line([0, 0, 0, 0, 1], [1, 0, 0, 0, 0], rng))
     rnd = max(classes4(*flat_line([rng.randrange(p4) for _ in range(4)] + [1], [rng.randrange(p4) for _ in range(5)], rng))[1] or [0] for _ in range(4))
     mob = max(sum(classes4(*flat_line(powlin(rng.randrange(p4), 4), powlin(rng.randrange(p4), 4), rng))[1]) for _ in range(3))
     print(f"(b) fold A=X^4,B=1: Kronecker {eps}, class sizes {cl}; random max class {rnd}; Mobius-twisted colours {mob}")
@@ -95,10 +96,11 @@ if __name__ == "__main__":
                 rows.append(r)
         sol = K.nullsp(rows, 2 * W4, p4); cc = [rng.randrange(p4) for _ in sol]
         m = [sum(c * s[j] for c, s in zip(cc, sol)) % p4 for j in range(2 * W4)]
-        e_, c_ = classes4(word(m[:W4]), word(m[W4:]))
-        if best is None or sum(c_) > sum(best[1]): best = (e_, c_)
-    print(f"(b) best prescribed curved line: Kronecker {best[0]}, colours {sum(best[1])}, max class size {max(best[1])}")
-    assert sum(best[1]) > 4 and max(best[1]) == 1
+        e_, c_, d_ = classes4(word(m[:W4]), word(m[W4:]))
+        if best is None or len(c_) > len(best[1]): best = (e_, c_, d_)
+    print(f"(b) prescribed line with the most classes: Kronecker {best[0]}, {len(best[1])} heard-row classes, "
+          f"distinct colours {best[2]}, max colours per class {max(best[1])}")
+    assert len(best[1]) > 4 and max(best[1]) == 1 and best[2] == 3
     # (c)
     def off():
         while True:
