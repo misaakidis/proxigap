@@ -80,6 +80,16 @@ It remains to show:
   is flat (`D = 1`): every split locator in `Π` is bad, and the group law is one linear condition on locators. (G2)
   becomes the scroll conjecture, *curvature never helps*. After it, safety is a line-free count of split locators in
   a linear space, which is what the block economy and (I) price.
+- **Corrected in §377 `[X]`.** Curvature of the whole pencil is the wrong invariant. A curved line can be flat on a
+  fold flat, and there it carries the whole Nyquist family. The target is now *restricted flatness*: apart from
+  `poly(n)` local colours, every colour lies on a flat restriction to a cheap flat (fold flats, dihedral quotients,
+  group-law hyperplanes), where all split locators are bad.
+- **Proved in §378 for every line.** Witnesses split into heard-row classes. A class with two or more colours needs
+  `⌊a/M⌋ − 1` linear conditions on its locators inside every fold hull. Rich classes of minimal codimension are
+  unique per core. The conditions are pole-value relations, with the group law as the poles `{0, ∞}`. What is left
+  of (G) is the births (split locators on the generic witness scroll) and the local families.
+- **§379.** `r − 1` is fully smooth, and two-label (cyclotomic) pole conditions have no torus coherence at `r`. So
+  (I) reduces to its energy form: no excess collisions of pole-value subset products in the full torus.
 
 **(I) Incoherence.** For every pole `α ∈ F`, the shifted labels `α − y` (`y ∈ G/H`) have no unexpectedly short
 multiplicative relations modulo small subgroups of the torus, beyond those forced by the dihedral symmetry. The
@@ -111,7 +121,9 @@ at 256 (§348), and measured at chance rate beyond (§§360, 363).
    supports with fewer than `a/M` full fibres.
 2. Prove (G) for spread supports: no hidden cheap condition without coset structure. Since §376 the target is the
    scroll conjecture: a curved Kronecker pencil (`D ≥ 2`) keeps at most an `r^{−(D−1)}` share of the split locators
-   in its flat, up to `poly(n)` and the dimension count.
+   in its flat, up to `poly(n)` and the dimension count. Since §377 (which retracts that form) the target is restricted
+   flatness: classify the flats `Φ` on which a line's restricted Hankel pencil can be flat, and count their split
+   locators.
 3. Attack (I) through the Stickelberger factorisation of `𝔭` (Jacobi sums, already in the repo). Coherent
    conditions should be exactly those whose residue symbols are products of Jacobi sums trivial on the labels.
 4. Optionally, turn the binary prediction into a Lean upper certificate (the KoalaBear `OrbitPencil.lean` is the

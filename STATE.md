@@ -5,6 +5,18 @@
 - `[P]` The rotation groups of the tetrahedron, octahedron and icosahedron have orders divisible by `3`, so they do not embed in that affine group and do not explain the symmetric, mirror, periodic, or orbit-pencil families. The BLS12-381 scalar is `1` modulo `2^{20}`.
 - **Next action.** Unchanged from §361: the safe side is still that no condition other than the group law is cheap. The Platonic solids are not that condition.
 
+## 2026-12-04 — Heard-row pricing for every line; the smooth torus of r (round note §§378–379)
+
+- `[P]` Every line's witnesses split by heard row `ψ = [H_vΛ]`. A class with ≥ 2 colours needs codim `≥ c − 1` (in fold hulls: `⌊a/M⌋ − 1`). The rank-R lemma makes a minimal rich class unique per core. The conditions are Hankel kernels of the line's pole moments, and the group law is the pole set `{0, ∞}`.
+- `[P]+[T]` `r − 1` is fully smooth (primes below `2^{28}`). Two-label cyclotomic ratios have zero torus coherence at `r` (all 255 gaps), and the group law has index `2^{246.86}`. The spectrum outside the group law and cores is random-like.
+- **Next action.** The two remaining pieces: the energy of pole-value subset products in the full torus (Conjecture B, Weil scale) and the births (split locators on the generic witness scroll of degree `a` and codimension `a − 1`).
+
+## 2026-12-04 — The scroll conjecture fails as stated; restricted flatness (round note §377)
+
+- `[T]+[X]` Curved lines (`D = 2`, `Π` everything) through 7 antipodal or reflection witnesses carry 56 colours at `n = 16`, more than the 18 that §376's conjecture allows. Their restriction to the fold flat is flat (`{0:2,1:1}`), and they carry the Nyquist families.
+- `[T]` The flat attack is rigid: keeping a 3-dimensional part of `V_0` forces the orbit pencil, and keeping 2 dimensions kills every colour. The unstructured excess is local (21/26 new colours one swap from a prescribed witness, at most 7 per line).
+- **Next action.** Restricted flatness: characterise the flats `Φ` on which a restricted Hankel pencil can be flat (conditions on `(u, v)`), and check that they are the fold, dihedral and group-law flats of the block economy. Then the census is the split-locator count of those flats.
+
 ## 2026-12-04 — Pivot root budget and Kronecker flatness (round note §§375–376)
 
 - `[P]+[T]` Around one witness at `3M`, two-fibre neighbours lie in the kernel of the `M × 3` fold matrix `S_T`. At rank one the kept points are roots of one `P_T` of degree `< M`, so the total shortfall is at most `M − 1` (sharp at `n = 64`). Four labels give at most `M + 1` profiles, and one pivot carries at most `2^{58.35}` colours.
