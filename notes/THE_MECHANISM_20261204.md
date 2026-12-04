@@ -69,7 +69,8 @@ pays full price.
 **(G) Geometric completeness.** The pricing lemma is proved for orbit-type lines (`u, v` of the form `R·F(x^M)`).
 It remains to show:
 
-- that lines of polyphase rank above 1, which hear more rows (§312), pay at least as much;
+- ~~that lines of polyphase rank above 1, which hear more rows (§312), pay at least as much~~ — **proved in §366**:
+  after normalising on the defect, any line is dominated per defect by a rank-1 label line;
 - that supports not built from fibres (spread supports, the births of the old (H1)) pay the full price. A spread
   support has no coset structure, so the dimension count gives one zero per condition and the census is the
   counting threshold, about `n/log₂ |F|`. What is missing is the proof that no hidden cheap condition exists there.
@@ -100,7 +101,8 @@ at 256 (§348), and measured at chance rate beyond (§§360, 363).
 
 ## 6. Next steps
 
-1. Prove (G) for polyphase rank above 1, from the heard-rows lemma with the pole column added.
+1. ~~Prove (G) for polyphase rank above 1~~ — done (§366). Remaining in (G): the sum over different defects and
+   supports with fewer than `a/M` full fibres.
 2. Prove (G) for spread supports: no hidden cheap condition without coset structure.
 3. Attack (I) through the Stickelberger factorisation of `𝔭` (Jacobi sums, already in the repo). Coherent
    conditions should be exactly those whose residue symbols are products of Jacobi sums trivial on the labels.
