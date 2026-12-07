@@ -5,6 +5,12 @@
 - `[P]` The rotation groups of the tetrahedron, octahedron and icosahedron have orders divisible by `3`, so they do not embed in that affine group and do not explain the symmetric, mirror, periodic, or orbit-pencil families. The BLS12-381 scalar is `1` modulo `2^{20}`.
 - **Next action.** Unchanged from §361: the safe side is still that no condition other than the group law is cheap. The Platonic solids are not that condition.
 
+## 2026-12-07 — Characteristic-0 descent and the exact fibre form of (B′) (round note §382)
+
+- `[P]+[T]` Rich lines of split locators are folds in characteristic 0 (Bézout plus cubing, threshold 6; the observed threshold is 4). (B′) is exactly `Θ(Λ'_β) ≤ 2^{37.9}`, via fibre ≤ `(4/π)^{255}Θ`.
+- `[T]` At `r`: 3-swap roots carry ≤ 50 swaps at every off-domain `β`; 4-swaps number 96 at the heaviest roots and 0 at random `β`. Half labels have fibre `2^{115}` (corrected from `2^{122}`). The moment route is retracted `[X]`.
+- **Next action.** The exponential-scale inverse Littlewood–Offord bound for the discrete-log vector of `β − μ_256` in `ℤ/(r−1)`. This is the remaining arithmetic step, at the Weil scale. Also remove the Ritt caveat in the descent lemma.
+
 ## 2026-12-04 — The Lagrangian picture (round note §381)
 
 - `[P]+[T]` With the challenge as time: the heard row along a pathline has degree `ε − 1`, so straight pathlines are flat classes (§378) and curved ones spread over classes (the births). A pathline carries at most `ε·n/t` colours (visit conservation), with equality only for power maps. The vertex is the label space, and pole-value trajectories are §360's Möbius graphs.
