@@ -5,6 +5,12 @@
 - `[P]` The rotation groups of the tetrahedron, octahedron and icosahedron have orders divisible by `3`, so they do not embed in that affine group and do not explain the symmetric, mirror, periodic, or orbit-pencil families. The BLS12-381 scalar is `1` modulo `2^{20}`.
 - **Next action.** Unchanged from §361: the safe side is still that no condition other than the group law is cheap. The Platonic solids are not that condition.
 
+## 2026-12-07 — Fibre recursion, saturation, chirality (round note §383)
+
+- `[P]` Fibres are Johnson-scheme codes whose distances are swaps. The bound is unconditional for ≥ 72% of poles; an earlier "all but `2^{−4.5}`" claim is `[X]`. The fibre recursion with partition by short-swap labels gives `2^{118.7}` at the heaviest pole (|Z| = 28 on `μ_64`).
+- `[T]` 3-swap multiplicities saturate at 50 (n = 64, 128 in characteristic 0; n = 256 at r). They are Galois-equivariant and mirror classes pair exactly; strict localization is `[X]`. Reflection collisions occur only at achiral poles (`β² ∈ μ_L`, the half labels).
+- **Next action.** Prove saturation from dyadic rigidity (antipodal cancellation of vanishing sums). Then 4-swap saturation, and medium-swap sparsity (sizes 5–38) at chiral poles.
+
 ## 2026-12-07 — Characteristic-0 descent and the exact fibre form of (B′) (round note §382)
 
 - `[P]+[T]` Rich lines of split locators are folds in characteristic 0 (Bézout plus cubing, threshold 6; the observed threshold is 4). (B′) is exactly `Θ(Λ'_β) ≤ 2^{37.9}`, via fibre ≤ `(4/π)^{255}Θ`.
