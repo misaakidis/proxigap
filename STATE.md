@@ -5,6 +5,11 @@
 - `[P]` The rotation groups of the tetrahedron, octahedron and icosahedron have orders divisible by `3`, so they do not embed in that affine group and do not explain the symmetric, mirror, periodic, or orbit-pencil families. The BLS12-381 scalar is `1` modulo `2^{20}`.
 - **Next action.** Unchanged from §361: the safe side is still that no condition other than the group law is cheap. The Platonic solids are not that condition.
 
+## 2026-12-07 — Angular/radial split of coincidences (round note §384)
+
+- `[P]+[T]` The s-plane at r splits into ℤ/2^32 (angular: torsion, rotations, reflections, group law; handled by dyadic rigidity) and the odd torus (radial: the fold permutes it). Fibres are contained in odd-torus fibres. At chiral poles the counts match exactly (3-subsets 50/50 and 0/0; 4-subsets 12,596/12,596 and 0/0). At the achiral half label the radial part is degenerate and the angular condition cuts it.
+- **Next action.** Prove radial anti-concentration at chiral poles. This is the one remaining arithmetic lemma, and it is invariant under the fold.
+
 ## 2026-12-07 — Fibre recursion, saturation, chirality (round note §383)
 
 - `[P]` Fibres are Johnson-scheme codes whose distances are swaps. The bound is unconditional for ≥ 72% of poles; an earlier "all but `2^{−4.5}`" claim is `[X]`. The fibre recursion with partition by short-swap labels gives `2^{118.7}` at the heaviest pole (|Z| = 28 on `μ_64`).
