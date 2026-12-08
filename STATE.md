@@ -5,6 +5,17 @@
 - `[P]` The rotation groups of the tetrahedron, octahedron and icosahedron have orders divisible by `3`, so they do not embed in that affine group and do not explain the symmetric, mirror, periodic, or orbit-pencil families. The BLS12-381 scalar is `1` modulo `2^{20}`.
 - **Next action.** Unchanged from §361: the safe side is still that no condition other than the group law is cheap. The Platonic solids are not that condition.
 
+## 2026-12-09 — No 3-swap accidents at r, through level 256 (round note §387)
+
+- `[T]` Exhaustive census of all 56,228,361 3-swap poles on `μ_256` mod `r`: 0 accidents, 14,234,376 characteristic-0 pairs (control prime: chance rate). With §386: at `r`, 3-swap coincidences are exactly the characteristic-0 ones for `n ≤ 256`.
+- **Next action.** The s-swap census for `4 ≤ s < 32` (sampled seal edge: `n ≤ 64` at `s = 4`; random swaps per pole cross 1 at `s = 32`).
+
+## 2026-12-09 — Light-cone geometry and the seal through level 128 (round note §386)
+
+- `[P]` Over `F_r` the circle is the hyperbola `uv = 1`: the group law is the light cone, the mirror swaps the rays, the fold doubles rapidity, the 3-swap pole is the Laguerre slope `v(Δ)/u(Δ)`. Swap polynomials are self-inversive; Cayley makes them real over `K⁺`.
+- `[P]+[T]` A 3-swap accident at `r` is a nonzero light-cone area in `𝔭`; the product formula with area ≤ lengths, `‖c‖² ≤ 8`, and a Jensen deficit (`Σ R² ≥ 8`, exact) seals every level `n ≤ 128`. Only the last fold (256) can leak. `r + 1` contains a 164-bit prime.
+- **Next action.** Level 256 (the tail `m(y) ≥ 1.99`) and the seal for `s ≥ 4` via `Res(Q, Q′)`.
+
 ## 2026-12-08 — 3-swap poles are cyclotomic phases (round note §385)
 
 - `[P]` `β = Δ*/Δ` with `Δ = Σ_A y − Σ_B y`; swaps share a pole iff `Δ'/Δ ∈ K⁺`. Pole to infinity turns the fibre into the group-law fibre of `σ_β(μ_L)`.
