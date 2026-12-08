@@ -5,6 +5,11 @@
 - `[P]` The rotation groups of the tetrahedron, octahedron and icosahedron have orders divisible by `3`, so they do not embed in that affine group and do not explain the symmetric, mirror, periodic, or orbit-pencil families. The BLS12-381 scalar is `1` modulo `2^{20}`.
 - **Next action.** Unchanged from §361: the safe side is still that no condition other than the group law is cheap. The Platonic solids are not that condition.
 
+## 2026-12-09 — W is phase dependence; one remaining lemma (round note §391)
+
+- `[P]+[T]` `1 + W(β) = E_{χ,ψ,θ}∏(1 + cos φ_y)` exactly. `[X]` The fold recursion (dropping wing differences) gives 3,498.6 at every pole. `[P]` A bad pole needs `k_s ≥ 1.26 s` independent relations at some scale.
+- **Next action.** Lemma (R): `W ≤ 3.12` off the structured poles, via a per-pole bound on medium relations (Stepanov / large sieve, or rank/Bézout over swap-rich subspaces).
+
 ## 2026-12-09 — Fibre² ≤ energy; the budget is one bit above √diagonal (round note §390)
 
 - `[P]+[T]` Parseval at `r`: `max|F| ≤ √E_N`, `E_N/C − 1 = Σ_s m_s(β) w_s`, `w_s ≈ 2^{−2s}` (exact check). `½ log₂ C(256,128) = 125.84` vs budget 126.86: a pole is safe once `W(β) ≤ 3.12`, uniformly in swap length.
