@@ -5,6 +5,11 @@
 - `[P]` The rotation groups of the tetrahedron, octahedron and icosahedron have orders divisible by `3`, so they do not embed in that affine group and do not explain the symmetric, mirror, periodic, or orbit-pencil families. The BLS12-381 scalar is `1` modulo `2^{20}`.
 - **Next action.** Unchanged from §361: the safe side is still that no condition other than the group law is cheap. The Platonic solids are not that condition.
 
+## 2026-12-09 — Bad poles are unlikely intersections (round note §392)
+
+- `[P]` Relations at `β` = the curve `β ↦ (β − y)` meeting subgroups of `𝔾_m^n`; by Bombieri–Masser–Zannier the rank ≥ 2 poles form a finite set of bounded height (`|S_16| = 9,952`). Accidents are vertical: a prime must divide the gcd of two resultant norms (odd part 1 in 95.5% of triples at `n = 16`).
+- **Next action.** A fixed-prime BMZ: `r ∤ N(J)` for configurations of short characters at `n = 256`; equivalently lemma (R).
+
 ## 2026-12-09 — W is phase dependence; one remaining lemma (round note §391)
 
 - `[P]+[T]` `1 + W(β) = E_{χ,ψ,θ}∏(1 + cos φ_y)` exactly. `[X]` The fold recursion (dropping wing differences) gives 3,498.6 at every pole. `[P]` A bad pole needs `k_s ≥ 1.26 s` independent relations at some scale.
