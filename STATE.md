@@ -5,6 +5,12 @@
 - `[P]` The rotation groups of the tetrahedron, octahedron and icosahedron have orders divisible by `3`, so they do not embed in that affine group and do not explain the symmetric, mirror, periodic, or orbit-pencil families. The BLS12-381 scalar is `1` modulo `2^{20}`.
 - **Next action.** Unchanged from §361: the safe side is still that no condition other than the group law is cheap. The Platonic solids are not that condition.
 
+## 2026-12-08 — 3-swap poles are cyclotomic phases (round note §385)
+
+- `[P]` `β = Δ*/Δ` with `Δ = Σ_A y − Σ_B y`; swaps share a pole iff `Δ'/Δ ∈ K⁺`. Pole to infinity turns the fibre into the group-law fibre of `σ_β(μ_L)`.
+- `[T]+[X]` Per-pole multiplicity ≤ 5 at `n = 32, 64`; the "50" is a rotation-class count. Descended poles are exactly the `σ`-stable ones; 448 heavy poles at `n = 64` have neither descent nor symmetry.
+- **Next action.** Enumerate the sporadic solutions of `Δ'/Δ ∈ K⁺ ∖ ℚ` at `n = 64, 128`; at `r`, count short `x − x̄` divisible by `𝔭`.
+
 ## 2026-12-07 — Angular/radial split of coincidences (round note §384)
 
 - `[P]+[T]` The s-plane at r splits into ℤ/2^32 (angular: torsion, rotations, reflections, group law; handled by dyadic rigidity) and the odd torus (radial: the fold permutes it). Fibres are contained in odd-torus fibres. At chiral poles the counts match exactly (3-subsets 50/50 and 0/0; 4-subsets 12,596/12,596 and 0/0). At the achiral half label the radial part is degenerate and the angular condition cuts it.
