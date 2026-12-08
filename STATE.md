@@ -5,6 +5,12 @@
 - `[P]` The rotation groups of the tetrahedron, octahedron and icosahedron have orders divisible by `3`, so they do not embed in that affine group and do not explain the symmetric, mirror, periodic, or orbit-pencil families. The BLS12-381 scalar is `1` modulo `2^{20}`.
 - **Next action.** Unchanged from §361: the safe side is still that no condition other than the group law is cheap. The Platonic solids are not that condition.
 
+## 2026-12-09 — Session synthesis: the fold at the prime (§§385–392)
+
+- **Read first:** `notes/THE_FOLD_AT_THE_PRIME_SYNTHESIS_20261209.md` — the picture (pole to infinity, light cone, fold), the table of results §§385–392, and the conjectured mechanism `[C]`: at a fixed prime the shifted-label curve meets torus subgroups only where characteristic 0 forces it, because extra meetings are codimension-≥2 events paid in the norm of an elimination ideal supported on small primes.
+- **Guessed proof.** Prize ⇐ `W ≤ 3.12` off the structured set (§390) ⇐ no non-structured point of `C_{256}` on a codimension-≥`1.26 s` short-character subgroup (§391) ⇐ effective fixed-prime Bombieri–Masser–Zannier: `log₂ N(J) < log₂ r` once `k ≥ 1.26 s` relations are imposed.
+- **Next action.** `N(J)` versus the number of relations `k` at `n = 16, 32`; `S_32` and `W` on it; literature on effective unlikely intersections and their reductions mod `p`.
+
 ## 2026-12-09 — Bad poles are unlikely intersections (round note §392)
 
 - `[P]` Relations at `β` = the curve `β ↦ (β − y)` meeting subgroups of `𝔾_m^n`; by Bombieri–Masser–Zannier the rank ≥ 2 poles form a finite set of bounded height (`|S_16| = 9,952`). Accidents are vertical: a prime must divide the gcd of two resultant norms (odd part 1 in 95.5% of triples at `n = 16`).
