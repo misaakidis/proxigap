@@ -5,6 +5,12 @@
 - `[P]` The rotation groups of the tetrahedron, octahedron and icosahedron have orders divisible by `3`, so they do not embed in that affine group and do not explain the symmetric, mirror, periodic, or orbit-pencil families. The BLS12-381 scalar is `1` modulo `2^{20}`.
 - **Next action.** Unchanged from §361: the safe side is still that no condition other than the group law is cheap. The Platonic solids are not that condition.
 
+## 2026-12-09 — Northcott–Liouville and the rank/Bézout mechanism (round note §389)
+
+- `[P]` Bad poles are shadows of small algebraic points; Liouville seals while `φ(n)·m(s) < log₂ r`, and `D·h` is fold-invariant. A separation bound for every `s`, with cofactors, seals 4-swaps at `r` for `n ≤ 32`.
+- `[P]+[T]` Relations at a pole form a swap-rich kernel subspace; heavy poles are characteristic-0 kernels (210/210 structural pairs at the horizon); rank-`k` accidents cost `k − 1` resultants (Poisson extremes).
+- **Next action.** Simultaneous resultant divisibility at `r` (rank ≥ 2, `4 ≤ s ≤ 31`); 4-swaps at `n = 64`.
+
 ## 2026-12-09 — The swap gas and a Landau-type orbit bound (round note §388)
 
 - `[P]+[T]` Per-pole swap counts = characteristic-0 clusters + accidents; `Var/mean − 1 = M₂/M₁` for an ideal gas. Structure share 7.41, 0.63, 0.04 for `s = 3, 4, 5`; Poisson for `s ≥ 5` at the `n = 16` horizon.
