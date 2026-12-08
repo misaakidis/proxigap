@@ -5,6 +5,11 @@
 - `[P]` The rotation groups of the tetrahedron, octahedron and icosahedron have orders divisible by `3`, so they do not embed in that affine group and do not explain the symmetric, mirror, periodic, or orbit-pencil families. The BLS12-381 scalar is `1` modulo `2^{20}`.
 - **Next action.** Unchanged from §361: the safe side is still that no condition other than the group law is cheap. The Platonic solids are not that condition.
 
+## 2026-12-09 — Fibre² ≤ energy; the budget is one bit above √diagonal (round note §390)
+
+- `[P]+[T]` Parseval at `r`: `max|F| ≤ √E_N`, `E_N/C − 1 = Σ_s m_s(β) w_s`, `w_s ≈ 2^{−2s}` (exact check). `½ log₂ C(256,128) = 125.84` vs budget 126.86: a pole is safe once `W(β) ≤ 3.12`, uniformly in swap length.
+- **Next action.** A crude rigorous bound `m_s(β) ≲ 2^{2s−3}` for `5 ≤ s ≲ 40` off the structured poles.
+
 ## 2026-12-09 — Northcott–Liouville and the rank/Bézout mechanism (round note §389)
 
 - `[P]` Bad poles are shadows of small algebraic points; Liouville seals while `φ(n)·m(s) < log₂ r`, and `D·h` is fold-invariant. A separation bound for every `s`, with cofactors, seals 4-swaps at `r` for `n ≤ 32`.
