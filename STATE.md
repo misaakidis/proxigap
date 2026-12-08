@@ -5,6 +5,12 @@
 - `[P]` The rotation groups of the tetrahedron, octahedron and icosahedron have orders divisible by `3`, so they do not embed in that affine group and do not explain the symmetric, mirror, periodic, or orbit-pencil families. The BLS12-381 scalar is `1` modulo `2^{20}`.
 - **Next action.** Unchanged from §361: the safe side is still that no condition other than the group law is cheap. The Platonic solids are not that condition.
 
+## 2026-12-09 — The swap gas and a Landau-type orbit bound (round note §388)
+
+- `[P]+[T]` Per-pole swap counts = characteristic-0 clusters + accidents; `Var/mean − 1 = M₂/M₁` for an ideal gas. Structure share 7.41, 0.63, 0.04 for `s = 3, 4, 5`; Poisson for `s ≥ 5` at the `n = 16` horizon.
+- `[T]` 4-swap clusters per product class double per level (3, 7, 14 at `n = 16, 32, 64`). `[P]` Each Galois orbit holds at most `⌊B/log₂ r⌋` accidents.
+- **Next action.** 4-swap clusters at `n = 128` (class 1, in C): do they keep doubling? Then equidistribution of one Frobenius over the swap family at fixed `r`.
+
 ## 2026-12-09 — No 3-swap accidents at r, through level 256 (round note §387)
 
 - `[T]` Exhaustive census of all 56,228,361 3-swap poles on `μ_256` mod `r`: 0 accidents, 14,234,376 characteristic-0 pairs (control prime: chance rate). With §386: at `r`, 3-swap coincidences are exactly the characteristic-0 ones for `n ≤ 256`.
