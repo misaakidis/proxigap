@@ -190,3 +190,137 @@ In particular, choose any \(1<\lambda<9.2587^{1/128}\). If every nonempty \(S\) 
 then induction gives \(Z(S)\le\lambda^{|S|}\), closing the exceptional fibre bound. The strict choice of \(\lambda\) keeps the final energy strictly below the stated threshold.
 
 **[C] Remaining problem.** Bound the total primitive activity or prove the local deletion condition at the selected prime. The channel checks exclude pure Walsh relations. They give no quantitative control over the number of mixed primitives. The mirror permutation used here requires \(\beta^2\in\Omega\), which for a nonzero off-domain pole is exactly the exceptional orbit. The ordinary-pole estimate and the prize remain open.
+
+## 8. Moving the observer at an ordinary pole
+
+**[P]** Write \(\Psi_U(z)=P_z(U)\). For any \(a\in\Omega\), reflection \(y\mapsto a/y\) preserves the polygon. Its invariant \(J_a(z)=z+a/z\) satisfies
+\[
+ J_{a^2}(z^2)=J_a(z)^2-2a,\qquad
+ \frac{\Psi_U(\beta)\Psi_U(a/\beta)}{C(U)}
+ =\prod_{y\in U}\bigl(J_a(y)-J_a(\beta)\bigr).
+\]
+The first formula commutes with octave doubling. The second follows by factoring each difference. Section 3 is the fixed-observer case \(a=\beta^2\). Two other exact identities, with \(p_k(U)=\sum_{y\in U}y^k\), are
+\[
+ \Psi_U(z)\Psi_{U^c}(z)=z^{256}-1,\qquad
+ (z^{256}-1)\frac{\Psi'_U(z)}{\Psi_U(z)}
+ =\sum_{k=0}^{255}p_k(U)z^{255-k}.
+\]
+The second uses the finite geometric series for each resolvent \(1/(z-y)\). Boolean occupation gives \(\sum_j p_jp_{k-j}=256p_k\) with indices modulo 256.
+
+For \(\beta^2\notin\Omega\), two distinct members of the same fibre at distance \(s\) agree at at most \(s-3\) of the reflected observers \(a/\beta\). Their cancelled comparison polynomial from §2 has degree at most \(s-2\), and the root \(\beta\) is separate from all reflected observers. The reflected evaluation words therefore have distance at least \(259-s\ge131\). If \(E_a\) counts ordered pairs in the fibre agreeing at \(a/\beta\), then
+\[
+ \sum_a(E_a-F)\le61F^2+3F.
+\]
+Indeed the sum of swap distances over ordered pairs is \(128F^2-\sum_y n_y^2\le64F^2\), where \(n_y\) counts members containing \(y\). This controls reflected coincidences. The next argument bounds the original fibre directly.
+
+## 9. Standing waves and primitive swaps at every admissible pole
+
+**[P]** Use §1 with \(h=140,\lambda=142\), normalizing the kernel to one at the origin. For swap distance \(s\) put
+\[
+ \Psi(s)=\sum_{i=0}^{27}a_i\sum_{j=0}^i(-1)^j
+ \binom{2s}{j}\binom{256-2s}{i-j},\qquad
+ K_s=\frac{116-4s}{116}\left(\frac{\Psi(s)}{\Psi(0)}\right)^2,
+ \qquad Z_\star=\frac{116\|a\|_1^2}{2\|a\|_2^2}.
+\]
+The norms include the cube multiplicities from §1. For any fibre \(\mathcal F\) of size \(F\),
+\[
+ \sum_{U,V\in\mathcal F}K_{|U\setminus V|}\ge F^2/Z_\star.
+\]
+Since \(K_{29}=0\) and \(K_s\le0\) thereafter, an oversized fibre \(F\ge B\) forces some row to have off-diagonal weight at least \(B/Z_\star-1\) through distance 28.
+
+**[T]** Exact rational evaluation gives \(B/Z_\star=9.9026127101\ldots\), \(K_s>0\) for \(3\le s\le28\), and \(K_s^2\ge K_{s-1}K_{s+1}\) for \(4\le s\le27\). The table gives rounded weights.
+
+| \(s\) | 3 | 4 | 5 | 6 | 8 | 12 | 16 | 20 | 24 | 28 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| \(K_s/K_3\) | 1 | 0.362689 | 0.128689 | 0.044621 | 0.004981 | \(4.42\,10^{-5}\) | \(2.24\,10^{-7}\) | \(5.29\,10^{-10}\) | \(3.86\,10^{-13}\) | \(2.04\,10^{-17}\) |
+
+**[P]** For a fixed \(U\), use swaps \(P=(A,B')\) with \(A\subseteq U,\ B'\subseteq\Omega\setminus U\) preserving size, original charge and shifted product. A primitive swap contains no proper nonempty subpair satisfying all three conditions. These are swaps on the original 256 sites, distinct from the 128 intensity relations in §7. Their length is at least three by §2. Define
+\[
+ \mathcal A_\beta(U)=\sum_{\substack{P\ {\rm primitive\ at}\ U\\s(P)\le28}}
+ \frac{K_{s(P)}}{K_3}.
+\]
+Every swap splits into disjoint primitives by cancellation. Log-concavity gives, for \(s_i\ge3\) and \(\sum_i s_i\le28\),
+\[
+ K_{\sum_i s_i}\le K_{3j}\prod_{i=1}^j\frac{K_{s_i}}{K_3}.
+\]
+Start at \(3j\) and append \(s_i-3\) increments for each \(i\). Successive ratios are nonincreasing, so each group of increments costs at most the corresponding ratio starting at 3. Each disjoint collection determines one endpoint and has \(j!\) orderings. Extending the resulting nonnegative sum to all ordered tuples gives
+\[
+ \sum_{V\in\mathcal F}K_{|U\setminus V|}
+ \le\sum_{j=0}^{9}\frac{K_{3j}}{j!}\mathcal A_\beta(U)^j.
+\]
+The constant term includes the diagonal. **[T]** At 51 the right side is \(9.6072609545\ldots<B/Z_\star\).
+
+**[P] General sufficient condition.** Every fibre with \(F\ge B\) contains a member \(U\) with \(\mathcal A_\beta(U)>51\). This removes the long tail from this sufficient test at every pole.
+
+## 10. Counting poles that can evade the bound
+
+**[P]** Let \(D_s\) count unordered disjoint equal-charge comparisons of length \(s\) on \(\Omega\), before imposing the shifted product. For characters of \(\Omega\), set
+\[
+ G_\chi(x,y)=\prod_{z\in\Omega}(1+x\chi(z)+y\chi(z)^{-1}),
+ \qquad D_s=\frac1{512}\sum_\chi[x^sy^s]G_\chi\quad(s>0).
+\]
+Character orthogonality imposes charge and the extra factor two removes ordering. For reproduction let \(f_d(a,b)\) be the coefficient at \(x^ay^b\) for character order \(d\mid256\), with \(f_d(0,0)=1\). Apply \(x\partial_x+y\partial_y\) to the formal logarithm of \(G_\chi\) and multiply by \(G_\chi\). For \(a+b>0\) this yields
+\[
+ (a+b)f_d(a,b)=256
+ \sum_{\substack{0\le i\le a,\ 0\le j\le b\\i+j>0,\ d\mid i-j}}
+ (-1)^{i+j-1}\binom{i+j}{i}f_d(a-i,b-j).
+\]
+Use \(512D_s=\sum_{d\mid256}\varphi(d)f_d(s,s)\). **[T]** Through degree 28 this integer recurrence gives, in particular, \(D_3=14394460416\) and \(D_4=56008792478016\).
+
+**[P]** Each comparison can hold at at most \(s-2\) admissible poles. Count all poles admitting any swap through length 14 by a union bound. At each remaining pole two primitives require distance at least 30. More directly, each short neighbour in a fixed row corresponds to a different unordered comparison. Thus any remaining pole supporting an oversized fibre consumes at least \(B/Z_\star-1\) in total comparison weight at lengths 15 through 28. Summing over poles gives
+\[
+ \#\{\beta:\max_{c,g}F_\beta(c,g)\ge B\}\le
+ \sum_{s=3}^{14}(s-2)D_s+
+ \frac{\sum_{s=15}^{28}(s-2)D_sK_s}{B/Z_\star-1}.
+\]
+**[T]** The right side has base-two logarithm \(176.1513942\ldots\). Dividing by the \(r-257\) admissible poles gives \(2.0287331\ldots\times10^{-24}<2^{-78}\). The strict comparison was checked with rational arithmetic using the displayed recurrences in the scratch programs wave_primitives.py and countpol.py.
+
+**[D] Frontier.** This improves the global estimate in §2 of the smooth-domain note. The count still permits rare bad poles. A pointwise proof could bound the weighted primitive swaps incident to each configuration or classify the concentrations above 51 and handle those families separately. The mirror orbit in §§3–7 illustrates why a concentration may need a different argument. The uniform fibre bound and the prize remain open.
+
+## 11. Closing intuition — how many configurations sustain the resonance?
+
+**[D]** Think of \(U\) as an aperture and \(P_\beta(U)\) as the amplitude at one detector. A short swap preserves the reading through a local change in the aperture. A mirror symmetry can produce many such changes around a single state. The standing wave in §9 measures how often this local freedom occurs throughout the fibre. Its positivity holds on every subfamily. This gives a way to remove highly resonant states and charge them to a separate count.
+
+### A test against the mirror orbit
+
+**[P]** Take any state of the even-parity family of §2. Flipping any two of its 64 quartets produces a distinct neighbour at swap distance four. Each swap is primitive since a proper decomposition would require at least two swaps of length at least three. Thus every one of these \(2^{63}\) states satisfies
+\[
+ \mathcal A_\beta(U)\ge\binom{64}{2}K_4/K_3>731.
+\]
+**[X]** A universal ceiling of 51 on individual rows is false. The implication in §9 still holds. The mirror example explains how many primitive moves can share a small set of underlying choices.
+
+### A necessary population of high-activity states
+
+**[P]** Put
+\[
+ p(t)=\sum_{j=0}^9 K_{3j}t^j/j!,\qquad
+ H_t=\{U\in\mathcal F:\mathcal A_\beta(U)>t\}.
+\]
+Apply §9 to \(\mathcal L=\mathcal F\setminus H_t\), retaining the original primitive counts. Every positive contribution in a restricted row was already counted in the full primitive expansion. For \(t\ge0\),
+\[
+ \frac{|\mathcal L|^2}{Z_\star}
+ \le\sum_{U,V\in\mathcal L}K_{|U\setminus V|}
+ \le|\mathcal L|p(t),\qquad
+ F\le Z_\star p(t)+|H_t|.
+\]
+This also covers the empty subfamily. In particular, if \(F\ge B\), then
+\[
+ \frac{|H_{51}|}{F}\ge 1-\frac{Z_\star p(51)}{B}
+ =0.0298256393\ldots,\qquad |H_{51}|>2^{121}.
+\]
+**[T]** Substituting the rational recurrence of §9 gives
+\(2^{121}<B-Z_\star p(51)<2^{122}\), with base-two logarithm about \(121.790\). The explicit mirror family is smaller than this threshold. Other states in its fibre still need to be counted.
+
+**[P]** One can keep the whole distribution. Set \(d_U=p(\mathcal A_\beta(U))\ge1\). Give state \(U\) amplitude \(x_U=1/d_U\). Fourier positivity bounds the quadratic form below by \((\sum_U x_U)^2/Z_\star\). Discard negative entries for the upper bound and use \(2x_Ux_V\le x_U^2+x_V^2\). The positive row sums are at most \(d_U\) by §9, so
+\[
+ \frac{(\sum_U x_U)^2}{Z_\star}
+ \le\sum_{U,V}x_Ux_V K_{|U\setminus V|}
+ \le\sum_U d_Ux_U^2=\sum_U x_U.
+\]
+Hence \(\sum_{U\in\mathcal F}1/d_U\le Z_\star\). This is a weighted packing inequality for one fixed pole and output.
+
+### The proposed arithmetic step
+
+**[D]** For a primitive comparison \(P=(A,B')\), the aperture must include \(A\) and avoid \(B'\). The comparison polynomial fixes the candidate poles. For a collection of simultaneous moves, put \(I=\bigcup A\) and \(J=\bigcup B'\). If \(I\cap J\ne\varnothing\), the collection is impossible at a single state. Otherwise write \(U=I\sqcup D\). The remaining count is exactly a smaller product-fibre problem on \(\Omega\setminus(I\cup J)\), of size \(128-|I|\), charge \(c/C(I)\) and output \(g/P_\beta(I)\). The mirror example suggests grouping moves with the same symmetry before counting their completions. For moves sharing a residue root, their polynomial gcd modulo the prime identifies the common observation. A characteristic-zero gcd can explain persistent families, while a nonzero resultant divisible at the selected prime records a coincidence created by reduction.
+
+**[C]** A sufficient closing lemma would bound the union of compatible completion families defining \(H_t\) by strictly less than \(B-Z_\star p(t)\) for some \(t\) with positive margin, separately for each pole and output. At \(t=51\), even the simpler bound \(|H_{51}|\le2^{121}\) would suffice. The missing estimate must control overlap among these families and the loss of polygon symmetry after sites are fixed. The global count of poles in §10 does not provide that estimate. The general proof remains open.
