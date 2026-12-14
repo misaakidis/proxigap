@@ -17,7 +17,6 @@ For a half-subset \(U\subset\mu_n\), put \(P_U(X)=\prod_{y\in U}(X-y)\). At an o
 Here \(c_U\) is the next digit at the chosen representative of \(\beta\), after removing the common residue digit. Distinct slopes give exactly one vote. Equal slopes give either no vote or agreement for every \(t\) at this step. In the dual plane of points \((d_U,c_U)\), a branch is a line \(c+td=k\).
 
 **[P]+[T]** The moments \(M_j(U)=\sum_{y\in U}(\beta-y)^{-j}\) determine Taylor coefficients through Newton identities in the characteristics tested. For an \(s\)-swap at \(\beta\ne0\), the bound on \(\deg Q\) puts the first differing moment at order at most \(s-2\). Every 3-swap is simple. One moment separated all members in 1,216 of 1,552 largest control fibres, and two moments separated all members in all 1,552. At both poles over 12289, the first moment separated every colliding pair. Distinct slopes are compatible with a common lift.
-e0), the first differing moment occurs by order (s-2), from the degree bound on (Q). Every 3-swap is simple. One moment separated all members in 1,216 of 1,552 largest control fibres, and two moments separated all members in all 1,552. At both poles over (12289), the first moment separated every colliding pair. Distinct slopes are compatible with a common lift.
 
 ## What the control tests found
 
